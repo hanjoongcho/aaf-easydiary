@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
@@ -402,6 +403,7 @@ internal fun SelectedDateEventsSection(
 @Composable
 fun DaysOfWeekTitle(daysOfWeek: Array<DayOfWeek>) {
     val context = LocalContext.current
+    val backgroundColor = Color(context.config.backgroundColor)
     Column(
         modifier =
             Modifier
@@ -424,8 +426,8 @@ fun DaysOfWeekTitle(daysOfWeek: Array<DayOfWeek>) {
                     fontWeight = FontWeight.Bold,
                     color =
                         when (dayOfWeek) {
-                            DayOfWeek.SUNDAY -> Color.Red
-                            DayOfWeek.SATURDAY -> Color.Blue
+                            DayOfWeek.SUNDAY -> sundayColor(backgroundColor)
+                            DayOfWeek.SATURDAY -> saturdayColor(backgroundColor)
                             else -> Color(context.config.textColor)
                         },
                 )
@@ -510,6 +512,7 @@ fun DayContent(
     val isCurrentMonth = day.position == DayPosition.MonthDate
     val displayEvents = events.take(3)
     val context = LocalContext.current
+    val backgroundColor = Color(context.config.backgroundColor)
 
     Box(
         modifier =
@@ -549,9 +552,9 @@ fun DayContent(
                     val isToday = day.date == LocalDate.now()
                     val dayColor =
                         when {
-                            events.any { it.isHoliday } -> Color.Red
-                            day.date.dayOfWeek == DayOfWeek.SUNDAY -> Color.Red
-                            day.date.dayOfWeek == DayOfWeek.SATURDAY -> Color.Blue
+                            events.any { it.isHoliday } -> sundayColor(backgroundColor)
+                            day.date.dayOfWeek == DayOfWeek.SUNDAY -> sundayColor(backgroundColor)
+                            day.date.dayOfWeek == DayOfWeek.SATURDAY -> saturdayColor(backgroundColor)
                             else -> Color(context.config.textColor)
                         }
                     Box(
@@ -625,3 +628,32 @@ fun DayContent(
         }
     }
 }
+
+/**
+ * The red a Sunday and a public holiday are painted with.
+ *
+ * The pure red of the app is hard to read once the theme's background is dark (the dark theme saves #464646), so
+ * on a dark background the number takes a softer coral red that keeps the red meaning of the day. A light
+ * background keeps the red it has always used.
+ */
+private fun sundayColor(backgroundColor: Color): Color =
+    if (backgroundColor.isDarkBackground()) DARK_BACKGROUND_SUNDAY_COLOR else Color.Red
+
+/**
+ * The blue a Saturday is painted with, lifted to a sky blue on a dark background for the same reason as
+ * [sundayColor]: pure blue is the darkest of the two and disappears first.
+ */
+private fun saturdayColor(backgroundColor: Color): Color =
+    if (backgroundColor.isDarkBackground()) DARK_BACKGROUND_SATURDAY_COLOR else Color.Blue
+
+/** A background this dark would swallow the pure red and blue the calendar has always used. */
+private fun Color.isDarkBackground(): Boolean = luminance() < DARK_BACKGROUND_LUMINANCE
+
+/** The luminance the calendar reads as a dark background, the threshold the statistics charts use as well. */
+private const val DARK_BACKGROUND_LUMINANCE = 0.35F
+
+/** Material's red A100, the coral red a day number takes on a dark background. */
+private val DARK_BACKGROUND_SUNDAY_COLOR = Color(0xFFFF8A80)
+
+/** Material's blue A100, the sky blue a day number takes on a dark background. */
+private val DARK_BACKGROUND_SATURDAY_COLOR = Color(0xFF82B1FF)
