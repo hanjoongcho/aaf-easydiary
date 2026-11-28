@@ -1264,4 +1264,5 @@
     <string name="symbol_filter_picker_title">심벌 선택</string>
     <string name="symbol_filter_picker_confirm">확인</string>
     <string name="symbol_filter_picker_remove">심벌 제거</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">선택한 심벌이 이미 필터 목록에 있습니다.</string>
 </resources>

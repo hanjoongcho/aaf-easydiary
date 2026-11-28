@@ -71,7 +71,7 @@ class SymbolFilterPickerViewModel @Inject constructor(
         if (currentSelected.contains(symbolSequence)) {
             _uiState.update {
                 it.copy(
-                    alertDialogMessage = "The selected symbol already exists in the filter list.",
+                    alertDialogMessage = context.getString(R.string.symbol_filter_picker_duplicate_guide_message),
                 )
             }
         } else {

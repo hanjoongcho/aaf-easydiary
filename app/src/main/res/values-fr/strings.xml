@@ -1264,4 +1264,5 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="symbol_filter_picker_title">Sélecteur de symboles</string>
     <string name="symbol_filter_picker_confirm">Confirmer</string>
     <string name="symbol_filter_picker_remove">Retirer le symbole</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">Le symbole sélectionné existe déjà dans la liste des filtres.</string>
 </resources>

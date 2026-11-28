@@ -1264,4 +1264,5 @@
     <string name="symbol_filter_picker_title">Выбор символа</string>
     <string name="symbol_filter_picker_confirm">Подтвердить</string>
     <string name="symbol_filter_picker_remove">Удалить символ</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">Выбранный символ уже есть в списке фильтров.</string>
 </resources>

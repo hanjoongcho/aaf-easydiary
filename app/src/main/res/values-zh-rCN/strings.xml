@@ -1264,4 +1264,5 @@
     <string name="symbol_filter_picker_title">选择符号</string>
     <string name="symbol_filter_picker_confirm">确认</string>
     <string name="symbol_filter_picker_remove">移除符号</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">所选符号已在筛选列表中。</string>
 </resources>

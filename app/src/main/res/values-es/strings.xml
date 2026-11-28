@@ -1264,4 +1264,5 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="symbol_filter_picker_title">Selector de símbolos</string>
     <string name="symbol_filter_picker_confirm">Confirmar</string>
     <string name="symbol_filter_picker_remove">Quitar símbolo</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">El símbolo seleccionado ya existe en la lista de filtros.</string>
 </resources>

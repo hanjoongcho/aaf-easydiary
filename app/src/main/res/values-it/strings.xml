@@ -1264,4 +1264,5 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="symbol_filter_picker_title">Selettore di simboli</string>
     <string name="symbol_filter_picker_confirm">Conferma</string>
     <string name="symbol_filter_picker_remove">Rimuovi simbolo</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">Il simbolo selezionato è già presente nell\'elenco dei filtri.</string>
 </resources>

@@ -1264,4 +1264,5 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="symbol_filter_picker_title">Symbol Picker</string>
     <string name="symbol_filter_picker_confirm">Confirm</string>
     <string name="symbol_filter_picker_remove">Remove symbol</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">The selected symbol already exists in the filter list.</string>
 </resources>

@@ -1264,4 +1264,5 @@
     <string name="symbol_filter_picker_title">प्रतीक चयनकर्ता</string>
     <string name="symbol_filter_picker_confirm">पुष्टि करें</string>
     <string name="symbol_filter_picker_remove">प्रतीक हटाएँ</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">चुना गया प्रतीक पहले से ही फ़िल्टर सूची में मौजूद है।</string>
 </resources>
