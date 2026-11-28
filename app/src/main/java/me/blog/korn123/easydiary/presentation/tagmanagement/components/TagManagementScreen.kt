@@ -1,6 +1,5 @@
 package me.blog.korn123.easydiary.presentation.tagmanagement.components
 
-import android.content.DialogInterface
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,10 +38,10 @@ import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagWithCount
-import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.components.TagChip
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
@@ -147,10 +146,11 @@ fun TagManagementScreen(
     }
 
     /*
-     * The question the screen waits on is asked with the app common dialog, so the tag manager looks like the
-     * rest of the app. uiState.alert stays set while the dialog is up: the buttons clear it themselves, and the
-     * dialog's cancel clears it for the exits that pick no button (a tap outside it or the back key), so a closed
-     * dialog never leaves the screen with a question that would not be asked again.
+     * The question the screen waits on is asked with the app common Compose dialog, so the tag manager looks like
+     * the rest of the app and the dialog follows the theme as the screen behind it does. uiState.alert stays set
+     * while the dialog is up: the buttons clear it themselves, and the dialog's cancel clears it for the exits that
+     * pick no button (a tap outside it or the back key), so a closed dialog never leaves the screen with a question
+     * that would not be asked again.
      */
     val alert = uiState.alert
     val emptyNameMessage = stringResource(R.string.tag_management_name_required)
@@ -171,55 +171,80 @@ fun TagManagementScreen(
     val mergeTitle = stringResource(R.string.tag_management_merge_title)
     val dialogTitle = stringResource(R.string.tag_management_title)
 
-    LaunchedEffect(alert) {
-        val dismissAlertListener = DialogInterface.OnCancelListener { onDismissAlert() }
-        when (alert) {
-            TagManagementAlert.EmptyName -> {
-                context.showAlertDialog(
-                    message = emptyNameMessage,
-                    positiveListener = { _, _ -> onDismissAlert() },
-                    negativeListener = null,
-                    dialogMode = DialogMode.INFO,
-                    paramTitle = dialogTitle,
-                    onCancelListener = dismissAlertListener,
-                )
+    when (alert) {
+        TagManagementAlert.EmptyName -> {
+            EasyDiaryAlertDialog(
+                onDismissRequest = onDismissAlert,
+                title = dialogTitle,
+                titleIconResId = R.drawable.ic_info,
+                buttons = {
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.ok),
+                        onClick = onDismissAlert,
+                    )
+                },
+            ) {
+                SimpleText(text = emptyNameMessage)
             }
-
-            is TagManagementAlert.DuplicateName -> {
-                context.showAlertDialog(
-                    message = duplicateNameMessage.orEmpty(),
-                    positiveListener = { _, _ -> onDismissAlert() },
-                    negativeListener = null,
-                    dialogMode = DialogMode.INFO,
-                    paramTitle = dialogTitle,
-                    onCancelListener = dismissAlertListener,
-                )
-            }
-
-            is TagManagementAlert.DeleteConfirm -> {
-                context.showAlertDialog(
-                    message = deleteMessage.orEmpty(),
-                    positiveListener = { _, _ -> onConfirmDelete() },
-                    negativeListener = { _, _ -> onDismissAlert() },
-                    dialogMode = DialogMode.WARNING,
-                    paramTitle = deleteTitle,
-                    onCancelListener = dismissAlertListener,
-                )
-            }
-
-            is TagManagementAlert.MergeConfirm -> {
-                context.showAlertDialog(
-                    message = mergeMessage.orEmpty(),
-                    positiveListener = { _, _ -> onConfirmMerge() },
-                    negativeListener = { _, _ -> onDismissAlert() },
-                    dialogMode = DialogMode.WARNING,
-                    paramTitle = mergeTitle,
-                    onCancelListener = dismissAlertListener,
-                )
-            }
-
-            null -> {}
         }
+
+        is TagManagementAlert.DuplicateName -> {
+            EasyDiaryAlertDialog(
+                onDismissRequest = onDismissAlert,
+                title = dialogTitle,
+                titleIconResId = R.drawable.ic_info,
+                buttons = {
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.ok),
+                        onClick = onDismissAlert,
+                    )
+                },
+            ) {
+                SimpleText(text = duplicateNameMessage.orEmpty())
+            }
+        }
+
+        is TagManagementAlert.DeleteConfirm -> {
+            EasyDiaryAlertDialog(
+                onDismissRequest = onDismissAlert,
+                title = deleteTitle,
+                titleIconResId = R.drawable.ic_warning,
+                buttons = {
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.cancel),
+                        onClick = onDismissAlert,
+                    )
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.ok),
+                        onClick = onConfirmDelete,
+                    )
+                },
+            ) {
+                SimpleText(text = deleteMessage.orEmpty())
+            }
+        }
+
+        is TagManagementAlert.MergeConfirm -> {
+            EasyDiaryAlertDialog(
+                onDismissRequest = onDismissAlert,
+                title = mergeTitle,
+                titleIconResId = R.drawable.ic_warning,
+                buttons = {
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.cancel),
+                        onClick = onDismissAlert,
+                    )
+                    EasyDiaryDialogButton(
+                        text = stringResource(id = R.string.ok),
+                        onClick = onConfirmMerge,
+                    )
+                },
+            ) {
+                SimpleText(text = mergeMessage.orEmpty())
+            }
+        }
+
+        null -> {}
     }
 }
 
