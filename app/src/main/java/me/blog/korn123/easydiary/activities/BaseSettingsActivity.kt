@@ -6,7 +6,9 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
@@ -33,14 +35,19 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
 
         binding.run {
             buttonAddSchedule.setContent {
+                // The temporary alarm is read from the database, so the screen opens it once the answer is in
+                // rather than blocking the main thread while the schedule page waits.
+                val scope = rememberCoroutineScope()
                 CustomElevatedButton(
                     text = getString(R.string.schedule_new),
                     iconResourceId = R.drawable.ic_outline_schedule_24,
                     iconSize = 18.dp,
                 ) {
-                    dotIndicatorPager2Adapter.instantiateItem(binding.viewPager, binding.viewPager.currentItem).run {
-                        if (this is SettingsScheduleFragment) {
-                            openAlarmDialog(alarmViewModel.makeTemporaryAlarm(), null)
+                    val schedulePage =
+                        dotIndicatorPager2Adapter.instantiateItem(binding.viewPager, binding.viewPager.currentItem) as? SettingsScheduleFragment
+                    schedulePage?.let { fragment ->
+                        scope.launch {
+                            fragment.openAlarmDialog(alarmViewModel.makeTemporaryAlarm(), null)
                         }
                     }
                 }

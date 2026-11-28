@@ -1261,4 +1261,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="schedule_backup_external_folder_not_allowed">Dieser Ordner kann nicht für ein geplantes Backup verwendet werden. Bitte einen anderen Ordner wählen.</string>
     <string name="schedule_backup_external_invalid_title">Backup-Ordner muss erneut ausgewählt werden</string>
     <string name="schedule_backup_external_invalid_message">Das geplante vollständige Backup konnte nicht in seinen Ordner schreiben, weil der Zugriff darauf verloren ging oder der Ordner nicht mehr existiert. Öffne die Zeitplan-Einstellung, bearbeite den Zeitplan und wähle den Ordner erneut.</string>
+    <string name="symbol_filter_picker_title">Symbolauswahl</string>
+    <string name="symbol_filter_picker_confirm">Bestätigen</string>
+    <string name="symbol_filter_picker_remove">Symbol entfernen</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">Das ausgewählte Symbol ist bereits in der Filterliste vorhanden.</string>
 </resources>

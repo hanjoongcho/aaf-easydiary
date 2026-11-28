@@ -1261,4 +1261,8 @@
     <string name="schedule_backup_external_folder_not_allowed">यह फ़ोल्डर निर्धारित बैकअप के लिए उपयोग नहीं किया जा सकता। दूसरा फ़ोल्डर चुनें।</string>
     <string name="schedule_backup_external_invalid_title">बैकअप फ़ोल्डर फिर से चुनना होगा</string>
     <string name="schedule_backup_external_invalid_message">निर्धारित पूर्ण बैकअप अपने फ़ोल्डर में नहीं लिख सका क्योंकि उस तक पहुँच चली गई या फ़ोल्डर अब मौजूद नहीं है। शेड्यूल सेटिंग खोलें, शेड्यूल संपादित करें और फ़ोल्डर फिर से चुनें।</string>
+    <string name="symbol_filter_picker_title">प्रतीक चयनकर्ता</string>
+    <string name="symbol_filter_picker_confirm">पुष्टि करें</string>
+    <string name="symbol_filter_picker_remove">प्रतीक हटाएँ</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">चुना गया प्रतीक पहले से ही फ़िल्टर सूची में मौजूद है।</string>
 </resources>

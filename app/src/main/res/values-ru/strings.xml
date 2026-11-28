@@ -1261,4 +1261,8 @@
     <string name="schedule_backup_external_folder_not_allowed">Эту папку нельзя использовать для резервной копии по расписанию. Выберите другую папку.</string>
     <string name="schedule_backup_external_invalid_title">Нужно заново выбрать папку резервных копий</string>
     <string name="schedule_backup_external_invalid_message">Запланированная полная резервная копия не смогла записать файл в свою папку: доступ к папке потерян или папка удалена. Откройте настройки расписания, измените расписание и выберите папку заново.</string>
+    <string name="symbol_filter_picker_title">Выбор символа</string>
+    <string name="symbol_filter_picker_confirm">Подтвердить</string>
+    <string name="symbol_filter_picker_remove">Удалить символ</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">Выбранный символ уже есть в списке фильтров.</string>
 </resources>

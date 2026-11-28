@@ -37,7 +37,7 @@ class DiaryRemoteDataSourceImpl
         override fun observeDiariesByDateString(
             dateString: String,
             isAsc: Boolean,
-        ): Flow<List<DiaryEntity>> = flowOf(emptyList())
+        ): Flow<List<DiaryWithPhotos>> = flowOf(emptyList())
 
         override suspend fun getDiariesByDateString(
             dateString: String,

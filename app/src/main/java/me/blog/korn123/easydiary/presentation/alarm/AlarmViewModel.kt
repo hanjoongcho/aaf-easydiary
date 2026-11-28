@@ -7,7 +7,6 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.runBlocking
 import me.blog.korn123.easydiary.domain.model.Alarm
 import me.blog.korn123.easydiary.domain.repository.AlarmRepository
 import me.blog.korn123.easydiary.helper.AlarmConstants
@@ -27,9 +26,15 @@ class AlarmViewModel
                     started = SharingStarted.WhileSubscribed(5000),
                     initialValue = emptyList(),
                 )
-        fun makeTemporaryAlarm(workMode: Int = AlarmConstants.WORK_MODE_DIARY_WRITING): Alarm {
-            val alarms =
-                runBlocking { alarmRepository.getAllAlarms() }.sortedBy { it.alarmId }
+        /**
+         * An alarm that is not stored yet, carrying the id a new one takes.
+         *
+         * The id is the smallest one the stored alarms leave free (or one past the highest one when none is
+         * free), so it is read here in the caller's coroutine instead of blocking one: reading on the main thread
+         * would freeze the screen that opened the schedule until the database answered.
+         */
+        suspend fun makeTemporaryAlarm(workMode: Int = AlarmConstants.WORK_MODE_DIARY_WRITING): Alarm {
+            val alarms = alarmRepository.getAllAlarms().sortedBy { it.alarmId }
             val maxId = alarms.maxOfOrNull { it.alarmId } ?: 0
             val count = alarms.size
             val sequence =

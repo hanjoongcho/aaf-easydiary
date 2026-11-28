@@ -56,7 +56,7 @@ class DiaryLocalDataSourceImpl
         override fun observeDiariesByDateString(
             dateString: String,
             isAsc: Boolean,
-        ): Flow<List<DiaryEntity>> = diaryDao.observeDiariesByDateString(dateString, isAsc)
+        ): Flow<List<DiaryWithPhotos>> = diaryDao.observeDiariesByDateString(dateString, isAsc)
 
         override suspend fun getDiariesByDateString(
             dateString: String,

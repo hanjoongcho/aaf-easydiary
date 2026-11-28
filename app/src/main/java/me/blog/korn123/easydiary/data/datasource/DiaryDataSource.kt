@@ -33,7 +33,7 @@ interface DiaryDataSource {
     fun observeDiariesByDateString(
         dateString: String,
         isAsc: Boolean,
-    ): Flow<List<DiaryEntity>>
+    ): Flow<List<DiaryWithPhotos>>
 
     suspend fun getDiariesByDateString(
         dateString: String,

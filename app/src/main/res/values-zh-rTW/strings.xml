@@ -1261,4 +1261,8 @@
     <string name="schedule_backup_external_folder_not_allowed">此資料夾不能用於排程備份。請選擇其他資料夾。</string>
     <string name="schedule_backup_external_invalid_title">請重新選擇備份資料夾</string>
     <string name="schedule_backup_external_invalid_message">排程完整備份因失去資料夾存取權或資料夾已刪除而無法寫入檔案。請開啟排程設定，編輯該排程並重新選擇資料夾。</string>
+    <string name="symbol_filter_picker_title">選擇符號</string>
+    <string name="symbol_filter_picker_confirm">確認</string>
+    <string name="symbol_filter_picker_remove">移除符號</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">所選符號已在篩選列表中。</string>
 </resources>

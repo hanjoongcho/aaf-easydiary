@@ -1261,4 +1261,8 @@
     <string name="schedule_backup_external_folder_not_allowed">此文件夹不能用于计划备份。请选择其他文件夹。</string>
     <string name="schedule_backup_external_invalid_title">请重新选择备份文件夹</string>
     <string name="schedule_backup_external_invalid_message">计划完整备份因失去文件夹访问权限或文件夹已被删除而无法写入文件。请打开计划设置，编辑该计划并重新选择文件夹。</string>
+    <string name="symbol_filter_picker_title">选择符号</string>
+    <string name="symbol_filter_picker_confirm">确认</string>
+    <string name="symbol_filter_picker_remove">移除符号</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">所选符号已在筛选列表中。</string>
 </resources>

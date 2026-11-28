@@ -1261,4 +1261,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_external_folder_not_allowed">This folder cannot be used for a scheduled backup. Choose another folder.</string>
     <string name="schedule_backup_external_invalid_title">Backup folder needs to be selected again</string>
     <string name="schedule_backup_external_invalid_message">The scheduled full backup could not write to its folder because access to the folder was lost or the folder no longer exists. Open Schedule setting, edit the schedule and choose the folder again.</string>
+    <string name="symbol_filter_picker_title">Symbol Picker</string>
+    <string name="symbol_filter_picker_confirm">Confirm</string>
+    <string name="symbol_filter_picker_remove">Remove symbol</string>
+    <string name="symbol_filter_picker_duplicate_guide_message">The selected symbol already exists in the filter list.</string>
 </resources>

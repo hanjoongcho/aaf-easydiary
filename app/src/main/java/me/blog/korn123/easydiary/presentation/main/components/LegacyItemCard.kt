@@ -9,6 +9,8 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,10 +20,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -55,11 +61,22 @@ import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SI
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
+import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils.createThumbnailGlideOptions
 import me.blog.korn123.easydiary.utils.FontUtils
+import java.util.WeakHashMap
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
+import me.blog.korn123.easydiary.domain.model.Tag as TagDomain
+
+/**
+ * The tag chip state of each inflated card (issue #270). [LegacyDiaryItemCard] is one Android view per entry and
+ * is rebound when the entry changes, so the Compose content of the chip row is set once per view and a rebind
+ * only puts a new list in the state instead of rebuilding the composition.
+ */
+private val legacyTagChipStates = WeakHashMap<ComposeView, MutableState<List<TagDomain>>>()
 
 @Composable
 fun LegacyDiaryItemCard(
@@ -273,6 +290,7 @@ fun LegacyDiaryItemCard(
                         binding.photoViews.addView(cardView)
                     }
                 }
+                binding.bindTags(diary)
                 binding.textContents.maxLines =
                     when (config.enableContentsSummary) {
                         true -> config.summaryMaxLines
@@ -281,6 +299,43 @@ fun LegacyDiaryItemCard(
             }
         },
     )
+}
+
+/**
+ * Draws the `#tag` chips of the card under the photos and above the location and contents length chips, the same
+ * place and style the main list and the dashboard use (issue #270). The row is gone while the entry carries no
+ * tag, so a card without tags keeps the height it always had. The card is read only: a chip is a label here and
+ * only holds the tap that lands on it, the same way [me.blog.korn123.easydiary.adapters.DiaryDashboardItemAdapter]
+ * draws it.
+ */
+private fun ItemDiaryMainMigBinding.bindTags(diary: DiaryDomain) {
+    val tagViews = tagViews
+    tagViews.visibility = if (diary.tags.isEmpty()) View.GONE else View.VISIBLE
+    val tagChipState =
+        legacyTagChipStates[tagViews] ?: mutableStateOf<List<TagDomain>>(emptyList()).also { state ->
+            tagViews.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            tagViews.setContent {
+                AppTheme {
+                    FlowRow(
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                // Room for the 2dp shadow of a chip, so the chips of the first and last column
+                                // and of the last row keep their shadow inside the ComposeView (issue #270).
+                                .padding(horizontal = 2.dp, vertical = 2.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        state.value.forEach { tag ->
+                            TagChip(name = tag.name)
+                        }
+                    }
+                }
+            }
+            legacyTagChipStates[tagViews] = state
+            state
+        }
+    tagChipState.value = diary.tags.toList()
 }
 
 @Composable
