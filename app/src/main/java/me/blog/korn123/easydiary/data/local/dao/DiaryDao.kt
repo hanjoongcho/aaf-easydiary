@@ -196,6 +196,14 @@ interface DiaryDao {
     )
     fun findParentDiariesOf(sequence: Long): Flow<List<DiaryEntity>>
 
+    /**
+     * The entries written on [dateString], each with its photos and tags (issue #270).
+     *
+     * The date screen of the calendar reads the entries through this query, so it has to return
+     * [DiaryWithPhotos] like the main list does: a plain [DiaryEntity] leaves the photos and the tags of the card
+     * empty, and the card draws neither its thumbnails nor its tag chips.
+     */
+    @Transaction
     @Query(
         """
         SELECT * FROM diaries 
@@ -208,7 +216,7 @@ interface DiaryDao {
     fun observeDiariesByDateString(
         dateString: String,
         isAsc: Boolean,
-    ): Flow<List<DiaryEntity>>
+    ): Flow<List<DiaryWithPhotos>>
 
     @Query(
         """
