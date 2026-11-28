@@ -2395,7 +2395,17 @@ fun classifyUriByExtension(uriString: String): UriFileType {
     }
 }
 
-suspend fun Context.exportRoomData(updateLocalBackupTime: Boolean = false): String {
+/**
+ * Writes the whole database export into `easy_diary.db_<yyyyMMdd_HHmmss>.zip`.
+ *
+ * A null or blank [password] keeps the plain single-entry archive this function has always produced. A password writes
+ * the same single entry ([RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME]) as an AES-256 archive, so a backup file that leaks
+ * cannot be read without it. Callers that want no encryption simply pass nothing.
+ */
+suspend fun Context.exportRoomData(
+    updateLocalBackupTime: Boolean = false,
+    password: String? = null,
+): String {
     val destFilePath = BACKUP_DB_DIRECTORY + RoomConstants.DIARY_DB_NAME + "_" + DateUtils.getCurrentDateTime("yyyyMMdd_HHmmss")
     val destFile = File(EasyDiaryUtils.getApplicationDataDirectory(this) + destFilePath + ".zip")
     val roomDataMap = generateRoomDataMap()
@@ -2403,12 +2413,21 @@ suspend fun Context.exportRoomData(updateLocalBackupTime: Boolean = false): Stri
         val jsonString =
             GsonBuilder().setPrettyPrinting().create().toJson(roomDataMap)
         FileOutputStream(destFile).use { outputStream ->
-            java.util.zip.ZipOutputStream(outputStream).use { zos ->
-                val entryName = RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME
-                val entry = java.util.zip.ZipEntry(entryName)
-                zos.putNextEntry(entry)
-                zos.write(jsonString.toByteArray(Charsets.UTF_8))
-                zos.closeEntry()
+            if (password.isNullOrEmpty()) {
+                java.util.zip.ZipOutputStream(outputStream).use { zos ->
+                    val entryName = RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME
+                    val entry = java.util.zip.ZipEntry(entryName)
+                    zos.putNextEntry(entry)
+                    zos.write(jsonString.toByteArray(Charsets.UTF_8))
+                    zos.closeEntry()
+                }
+            } else {
+                ZipHelper.writeEncryptedEntry(
+                    outputStream,
+                    RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME,
+                    jsonString.toByteArray(Charsets.UTF_8),
+                    password,
+                )
             }
         }
     }
@@ -2447,19 +2466,38 @@ suspend fun Context.generateRoomDataMap(): Map<String, Any> =
         "DIARY_TAG_CROSS_REF" to tagRepository.getTagLinks(),
     )
 
-suspend fun Context.exportRoomDataWithSAF(uri: Uri?) {
+/**
+ * Writes the whole database export into the document behind [uri], chosen with the SAF picker.
+ *
+ * A null or blank [password] streams the plain single-entry archive as before; a password writes the same entry as an
+ * AES-256 archive, so the file cannot be opened without it. The file name stays the caller's concern: it has to keep
+ * `db_` and `.zip` so [classifyUriByExtension] still offers the backup as a restore candidate.
+ */
+suspend fun Context.exportRoomDataWithSAF(
+    uri: Uri?,
+    password: String? = null,
+) {
     uri?.let {
         val roomDataMap = generateRoomDataMap()
         withContext(Dispatchers.IO) {
             val jsonString =
                 GsonBuilder().setPrettyPrinting().create().toJson(roomDataMap)
             contentResolver.openOutputStream(uri)?.use { outputStream ->
-                java.util.zip.ZipOutputStream(outputStream).use { zos ->
-                    val entryName = RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME
-                    val entry = java.util.zip.ZipEntry(entryName)
-                    zos.putNextEntry(entry)
-                    zos.write(jsonString.toByteArray(Charsets.UTF_8))
-                    zos.closeEntry()
+                if (password.isNullOrEmpty()) {
+                    java.util.zip.ZipOutputStream(outputStream).use { zos ->
+                        val entryName = RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME
+                        val entry = java.util.zip.ZipEntry(entryName)
+                        zos.putNextEntry(entry)
+                        zos.write(jsonString.toByteArray(Charsets.UTF_8))
+                        zos.closeEntry()
+                    }
+                } else {
+                    ZipHelper.writeEncryptedEntry(
+                        outputStream,
+                        RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME,
+                        jsonString.toByteArray(Charsets.UTF_8),
+                        password,
+                    )
                 }
             }
         }

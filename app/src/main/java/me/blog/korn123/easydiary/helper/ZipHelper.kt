@@ -22,6 +22,7 @@ import net.lingala.zip4j.ZipFile
 import net.lingala.zip4j.exception.ZipException as Zip4jException
 import net.lingala.zip4j.headers.HeaderReader
 import net.lingala.zip4j.io.inputstream.ZipInputStream as Zip4jInputStream
+import net.lingala.zip4j.io.outputstream.ZipOutputStream as Zip4jOutputStream
 import net.lingala.zip4j.model.LocalFileHeader
 import net.lingala.zip4j.model.ZipParameters
 import net.lingala.zip4j.model.enums.AesKeyStrength
@@ -32,6 +33,7 @@ import java.io.FileInputStream
 import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
+import java.io.OutputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
@@ -288,14 +290,40 @@ class ZipHelper(
         }
     }
 
-    private fun encryptedZipParameters(fileName: String) =
-        ZipParameters().apply {
-            fileNameInZip = fileName
-            isEncryptFiles = true
-            encryptionMethod = EncryptionMethod.AES
-            aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
-            compressionMethod = CompressionMethod.DEFLATE
+    companion object {
+        /**
+         * The parameters of one AES-256 encrypted entry, shared by the full backup and the database backup so both
+         * produce archives of the same shape (and the same reader can open them).
+         */
+        private fun encryptedZipParameters(fileName: String) =
+            ZipParameters().apply {
+                fileNameInZip = fileName
+                isEncryptFiles = true
+                encryptionMethod = EncryptionMethod.AES
+                aesKeyStrength = AesKeyStrength.KEY_STRENGTH_256
+                compressionMethod = CompressionMethod.DEFLATE
+            }
+
+        /**
+         * Writes [content] as the single encrypted entry [entryName] of an AES-256 zip into [outputStream].
+         *
+         * The database backup is generated in memory and has to reach both a file and a SAF document, so the archive is
+         * streamed straight into whatever stream the caller opened. Closing this writer closes [outputStream] too, the
+         * same way the plain writer does; the caller may close it again without harm.
+         */
+        fun writeEncryptedEntry(
+            outputStream: OutputStream,
+            entryName: String,
+            content: ByteArray,
+            password: String,
+        ) {
+            Zip4jOutputStream(outputStream, password.toCharArray()).use { zipOutputStream ->
+                zipOutputStream.putNextEntry(encryptedZipParameters(entryName))
+                zipOutputStream.write(content)
+                zipOutputStream.closeEntry()
+            }
         }
+    }
 
     /**
      * Counts the entries of the archive behind [uri], which is the total the recovery notification shows as "n/total".
