@@ -1261,4 +1261,7 @@
     <string name="schedule_backup_external_folder_not_allowed">このフォルダはスケジュールバックアップに使用できません。別のフォルダを選択してください。</string>
     <string name="schedule_backup_external_invalid_title">バックアップフォルダを選択し直してください</string>
     <string name="schedule_backup_external_invalid_message">スケジュールされたフルバックアップは、フォルダへのアクセスが失われたかフォルダが削除されたため書き込めませんでした。スケジュール設定を開き、該当するスケジュールを編集してフォルダを選択し直してください。</string>
+    <string name="symbol_filter_picker_title">シンボル選択</string>
+    <string name="symbol_filter_picker_confirm">確定</string>
+    <string name="symbol_filter_picker_remove">シンボルを削除</string>
 </resources>

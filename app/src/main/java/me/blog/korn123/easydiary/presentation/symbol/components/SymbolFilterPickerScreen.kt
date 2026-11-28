@@ -74,13 +74,13 @@ fun SymbolFilterPickerScreen(
     Scaffold(
         topBar = {
             EasyDiaryActionBar(
-                title = "Symbol Picker",
+                title = stringResource(id = R.string.symbol_filter_picker_title),
                 useCloseIcon = true,
                 actions = {
                     IconButton(onClick = onConfirmClick) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_check),
-                            contentDescription = "Confirm",
+                            contentDescription = stringResource(id = R.string.symbol_filter_picker_confirm),
                             tint = Color.White,
                         )
                     }
@@ -227,7 +227,7 @@ fun SelectedSymbolItem(
             )
             Image(
                 painter = painterResource(id = R.drawable.ic_delete),
-                contentDescription = "Remove symbol",
+                contentDescription = stringResource(id = R.string.symbol_filter_picker_remove),
                 modifier =
                     Modifier
                         .size(20.dp)

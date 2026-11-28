@@ -1261,4 +1261,7 @@
     <string name="schedule_backup_external_folder_not_allowed">이 폴더는 스케줄 백업에 사용할 수 없습니다. 다른 폴더를 선택해 주세요.</string>
     <string name="schedule_backup_external_invalid_title">백업 폴더를 다시 선택해 주세요</string>
     <string name="schedule_backup_external_invalid_message">스케줄 전체 백업이 폴더 접근 권한을 잃었거나 폴더가 삭제되어 파일을 쓰지 못했습니다. 스케줄 설정을 열어 해당 스케줄을 편집하고 폴더를 다시 선택해 주세요.</string>
+    <string name="symbol_filter_picker_title">심벌 선택</string>
+    <string name="symbol_filter_picker_confirm">확인</string>
+    <string name="symbol_filter_picker_remove">심벌 제거</string>
 </resources>
