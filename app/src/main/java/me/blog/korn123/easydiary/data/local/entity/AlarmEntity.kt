@@ -28,7 +28,16 @@ data class AlarmEntity(
     /** Display name of [backupFolderUri] at the time it was picked, so the edit screen can name the folder offline. */
     var backupFolderName: String? = null,
 
-    /** Optional zip password of the scheduled full backup. Null or empty writes an unencrypted archive. */
+    /**
+     * Zip password the scheduled backup is written with, sealed in the `ks1:` envelope of `AlarmBackupPasswordCipher`.
+     * Null or empty writes an unencrypted archive.
+     *
+     * Read by the runs of [AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL], [AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS] and
+     * [AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL], and cleared on every other work mode. The sealed value is
+     * what lets the row travel off the device - in the `ALARM` section of every database export and in the platform
+     * backup - without carrying the password the user typed; a value without the prefix is the plaintext saved before
+     * the envelope existed and is still read as it stands.
+     */
     var backupPassword: String? = null,
 
     /** [AlarmConstants.BACKUP_FILE_MODE_OVERWRITE] or [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED]. */

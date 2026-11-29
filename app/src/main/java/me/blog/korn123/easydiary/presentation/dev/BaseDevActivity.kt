@@ -127,6 +127,16 @@ open class BaseDevActivity : EasyDiaryActivity() {
             uri?.let { targetUri -> performJsonExport(targetUri) }
         }
 
+    protected fun launchJsonExport(
+        option: ExportOption,
+        fileName: String,
+        symbolSequence: Int = 0,
+    ) {
+        exportJsonOption = option
+        exportJsonSymbolSequence = symbolSequence
+        exportJsonLauncher.launch(fileName)
+    }
+
     fun performJsonExport(targetUri: Uri) {
         baseDevViewModel.isLoading = true
         lifecycleScope.launch {

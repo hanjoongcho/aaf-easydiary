@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import me.blog.korn123.easydiary.R
@@ -90,10 +91,26 @@ class SettingsActivity : BaseSettingsActivity() {
             pageChangeListener.onPageSelected(viewPager.currentItem)
             dotsIndicator.setViewPager(viewPager)
             getProgressContainer().setOnTouchListener { _, _ -> true }
-            // A scheduled backup that could not reach its folder opens this screen on the schedule page, so the
-            // schedule whose folder has to be picked again is one tap away. The page index is this flavor's list.
-            if (intent.getBooleanExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, false)) viewPager.currentItem = 4
+            showSchedulePageIfRequested(intent)
         }
+    }
+
+    /**
+     * A scheduled backup that could not reach its folder opens this screen on the schedule page, so the schedule whose
+     * folder has to be picked again is one tap away. The page index is this flavor's list.
+     */
+    private fun showSchedulePageIfRequested(intent: Intent) {
+        if (intent.getBooleanExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, false)) binding.viewPager.currentItem = 4
+    }
+
+    /**
+     * That same tap can arrive while this screen is already open: `CLEAR_TOP or SINGLE_TOP` reuses this instance and
+     * hands the intent here instead of stacking a second settings screen, so the page switch is repeated.
+     */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        showSchedulePageIfRequested(intent)
     }
 
     override fun manualUrl(): String =

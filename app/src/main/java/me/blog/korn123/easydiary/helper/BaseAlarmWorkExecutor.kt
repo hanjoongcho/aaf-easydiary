@@ -22,7 +22,8 @@ open class BaseAlarmWorkExecutor(
                     applicationScope.launch {
                         // A run has no way to ask for a password, so the schedule carries it: a password writes the
                         // archive encrypted, and an empty value keeps the plain zip every earlier schedule produces.
-                        exportRoomData(password = alarm.backupPassword)
+                        // The row holds the sealed value, so it is opened here, right before the writer sees it.
+                        exportRoomData(password = context.resolveScheduledBackupPassword(alarm))
                     }
 
                     openNotification(alarm)
@@ -58,7 +59,8 @@ open class BaseAlarmWorkExecutor(
         }
 
         // The same two exports the manual full backup runs before FullBackupWorker packs the working directory. The
-        // archive of the database stays plain here: FullBackupWorker encrypts the packed folder with alarm.backupPassword.
+        // archive of the database stays plain here: FullBackupWorker encrypts the packed folder with the schedule's
+        // password - opened from its stored envelope, exactly as the database backup above does it.
         context.exportLegacyRealmFile()
         context.exportRoomData()
         BackupOperations
@@ -66,7 +68,7 @@ open class BaseAlarmWorkExecutor(
                 context = context,
                 uriString = folderUri.orEmpty(),
                 workMode = WorkerConstants.WORK_MODE_BACKUP,
-                password = alarm.backupPassword,
+                password = context.resolveScheduledBackupPassword(alarm),
                 folderUriString = folderUri,
                 fileNameMode = alarm.backupFileNameMode,
                 alarmId = alarm.alarmId,

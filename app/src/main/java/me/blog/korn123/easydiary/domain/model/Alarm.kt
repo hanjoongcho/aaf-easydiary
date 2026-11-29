@@ -15,6 +15,14 @@ data class Alarm(
     var retryCount: Int = 0,
     var backupFolderUri: String? = null,
     var backupFolderName: String? = null,
+
+    /**
+     * Zip password the scheduled backup is written with, sealed in the `ks1:` envelope of `AlarmBackupPasswordCipher`:
+     * the value as stored is never the password the user typed, and the unattended run opens it right before the
+     * archive writer sees it. Null or empty writes an unencrypted archive. Read by
+     * [AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL], [AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS] and
+     * [AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL], and cleared on every other work mode.
+     */
     var backupPassword: String? = null,
     var backupFileNameMode: Int = AlarmConstants.BACKUP_FILE_MODE_OVERWRITE,
 )
