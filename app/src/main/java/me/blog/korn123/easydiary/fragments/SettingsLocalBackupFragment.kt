@@ -138,21 +138,7 @@ class SettingsLocalBackupFragment : Fragment() {
                                 }
                                 it.data?.data?.let { uri ->
                                     when (classifyUriByExtension(getFileNameFromUri(uri))) {
-                                        UriFileType.ROOM -> {
-                                            lifecycleScope.launch {
-                                                importRoomDataWithSAF(
-                                                    uri = uri,
-                                                    isMergeData = false,
-                                                    successCallback = { message ->
-                                                        makeSnackBar(message)
-                                                        refreshApp()
-                                                    },
-                                                    failCallback = { message ->
-                                                        makeSnackBar(message)
-                                                    },
-                                                )
-                                            }
-                                        }
+                                        UriFileType.ROOM -> importDatabaseArchive(uri)
 
                                         UriFileType.UNKNOWN -> {
                                             makeSnackBar("Unknown file type.")
@@ -428,31 +414,16 @@ class SettingsLocalBackupFragment : Fragment() {
                             val fileName = (itemInfo?.get("name") as? String) ?: String.EMPTY
                             when (classifyUriByExtension(fileName)) {
                                 UriFileType.ROOM -> {
-                                    lifecycleScope.launch {
-                                        val srcFile =
-                                            File(
-                                                EasyDiaryUtils.getApplicationDataDirectory(
-                                                    requireActivity(),
-                                                ) + BACKUP_DB_DIRECTORY + fileName,
-                                            )
-                                        requireActivity().run {
-                                            lifecycleScope.launch {
-                                                importRoomData(
-                                                    srcFile,
-                                                    false,
-                                                    isMergeData = false,
-                                                    successCallback = { message ->
-                                                        makeSnackBar(message)
-                                                        requireActivity().refreshApp()
-                                                    },
-                                                    failCallback = { message ->
-                                                        makeSnackBar(message)
-                                                    },
-                                                )
-                                            }
-                                        }
-                                        alertDialog?.cancel()
-                                    }
+                                    val srcFile =
+                                        File(
+                                            EasyDiaryUtils.getApplicationDataDirectory(
+                                                requireActivity(),
+                                            ) + BACKUP_DB_DIRECTORY + fileName,
+                                        )
+                                    // The list is closed here so the password prompt of an encrypted archive is
+                                    // not left behind a dialog that no longer applies to the file being restored.
+                                    alertDialog?.cancel()
+                                    importDatabaseArchive(Uri.fromFile(srcFile), srcFile)
                                 }
 
                                 UriFileType.UNKNOWN -> {
@@ -737,7 +708,7 @@ class SettingsLocalBackupFragment : Fragment() {
             if (!isAdded) return@launch
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> enqueueFullRecovery(uri, null)
-                ZipHelper.ArchiveStatus.ENCRYPTED -> showRecoveryPasswordDialog(uri)
+                ZipHelper.ArchiveStatus.ENCRYPTED -> showRecoveryPasswordDialog(uri) { password -> enqueueFullRecovery(uri, password) }
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
             }
@@ -745,13 +716,94 @@ class SettingsLocalBackupFragment : Fragment() {
     }
 
     /**
-     * Asks for the password of an encrypted full backup before anything is extracted.
+     * Routes a chosen database backup by what it holds, before anything is imported.
+     *
+     * An archive without a password is imported exactly as before. An encrypted one asks for its password first, so a
+     * prompt that is cancelled or never answered cannot touch the current data. A file that cannot be read as a zip is
+     * reported as such instead of starting an import that would fail later.
+     *
+     * [file] is the archive of `Restore from internal storage`, which the importer reads from the file system; the
+     * external entry point hands over the SAF [uri] alone.
+     */
+    private fun importDatabaseArchive(
+        uri: Uri,
+        file: File? = null,
+    ) {
+        val zipHelper = ZipHelper(requireContext())
+        lifecycleScope.launch {
+            val status =
+                withContext(Dispatchers.IO) {
+                    zipHelper.inspectArchive(uri)
+                }
+            if (!isAdded) return@launch
+            when (status) {
+                ZipHelper.ArchiveStatus.PLAIN -> executeDatabaseImport(uri, file, null)
+                ZipHelper.ArchiveStatus.ENCRYPTED ->
+                    showRecoveryPasswordDialog(uri) { password ->
+                        executeDatabaseImport(uri, file, password)
+                    }
+
+                ZipHelper.ArchiveStatus.INVALID ->
+                    requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
+            }
+        }
+    }
+
+    /**
+     * Imports the database export of an archive [importDatabaseArchive] accepted, carrying the password that unlocked
+     * it. A null [password] imports a plain archive, exactly as before.
+     */
+    private fun executeDatabaseImport(
+        uri: Uri,
+        file: File?,
+        password: String?,
+    ) {
+        val activity = requireActivity()
+        val successCallback: (String) -> Unit = { message ->
+            activity.makeSnackBar(message)
+            activity.refreshApp()
+        }
+        val failCallback: (String) -> Unit = { message -> activity.makeSnackBar(message) }
+        // The import runs in the activity scope, as it did before this change, so leaving the settings screen does
+        // not cancel a restore half way through.
+        activity.lifecycleScope.launch {
+            when (file) {
+                null ->
+                    activity.importRoomDataWithSAF(
+                        uri = uri,
+                        isMergeData = false,
+                        successCallback = successCallback,
+                        failCallback = failCallback,
+                        password = password,
+                    )
+
+                else ->
+                    activity.importRoomData(
+                        file = file,
+                        deleteImportedFile = false,
+                        isMergeData = false,
+                        successCallback = successCallback,
+                        failCallback = failCallback,
+                        password = password,
+                    )
+            }
+        }
+    }
+
+    /**
+     * Asks for the password of an encrypted backup archive before anything is imported or extracted.
      *
      * The password is checked against the archive while the dialog stays open, so a typo never starts a recovery and
-     * the user can simply correct it. Cancelling the prompt leaves the current data untouched, because nothing is
-     * enqueued until a password has been accepted.
+     * the user can simply correct it. Cancelling the prompt leaves the current data untouched, because [onConfirmed]
+     * is reached only with a password the archive accepted.
+     *
+     * The dialog is shared by `[BETA] Recover full data` and `Recover diary`, whose archives are written with the same
+     * AES-256 entry and read by the same [ZipHelper], so the wording of the existing strings fits both.
      */
-    private fun showRecoveryPasswordDialog(uri: Uri) {
+    private fun showRecoveryPasswordDialog(
+        uri: Uri,
+        onConfirmed: (String) -> Unit,
+    ) {
         var alertDialog: AlertDialog? = null
         val dialogBinding = DialogRecoveryPasswordBinding.inflate(layoutInflater)
         var isVerifying = false
@@ -788,7 +840,7 @@ class SettingsLocalBackupFragment : Fragment() {
                             when (status) {
                                 ZipHelper.PasswordStatus.CORRECT -> {
                                     currentDialog?.dismiss()
-                                    if (isAdded) enqueueFullRecovery(uri, password)
+                                    if (isAdded) onConfirmed(password)
                                 }
 
                                 ZipHelper.PasswordStatus.WRONG -> {
