@@ -183,14 +183,17 @@ class SettingsLocalBackupFragment : Fragment() {
 
                             REQUEST_CODE_SAF_WRITE_ROOM -> {
                                 it.data?.data?.let { uri ->
+                                    // The password typed for this run is used once and dropped, whatever the write does.
+                                    val password = pendingBackupPassword
+                                    pendingBackupPassword = null
                                     lifecycleScope.launch {
-                                        exportRoomDataWithSAF(uri)
+                                        exportRoomDataWithSAF(uri, password)
                                         makeSnackBar("Operation completed.")
                                     }
                                 }
                             }
                         }
-                    } else if (taskFlag == REQUEST_CODE_SAF_WRITE_ZIP) {
+                    } else if (taskFlag == REQUEST_CODE_SAF_WRITE_ZIP || taskFlag == REQUEST_CODE_SAF_WRITE_ROOM) {
                         // The destination was not chosen, so the password typed for this run is dropped.
                         pendingBackupPassword = null
                     }
@@ -204,13 +207,7 @@ class SettingsLocalBackupFragment : Fragment() {
                     if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
                         when (taskFlag) {
                             REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_REALM -> {
-                                showLocationSelectionPopup(
-                                    SettingLocalConstants.MODE_BACKUP,
-                                    getString(R.string.backup_internal_title),
-                                    getString(R.string.backup_internal_description),
-                                    getString(R.string.backup_external_title),
-                                    getString(R.string.backup_external_description),
-                                )
+                                showDatabaseBackupPasswordDialog()
                             }
 
                             REQUEST_CODE_EXTERNAL_STORAGE_WITH_IMPORT_REALM -> {
@@ -228,7 +225,7 @@ class SettingsLocalBackupFragment : Fragment() {
                             }
 
                             REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_FULL_BACKUP -> {
-                                showBackupPasswordDialog()
+                                showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
                             }
                         }
                     } else {
@@ -276,13 +273,7 @@ class SettingsLocalBackupFragment : Fragment() {
                     ) {
                         when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
                             true -> {
-                                showLocationSelectionPopup(
-                                    SettingLocalConstants.MODE_BACKUP,
-                                    getString(R.string.backup_internal_title),
-                                    getString(R.string.backup_internal_description),
-                                    getString(R.string.backup_external_title),
-                                    getString(R.string.backup_external_description),
-                                )
+                                showDatabaseBackupPasswordDialog()
                             }
 
                             false -> {
@@ -351,7 +342,7 @@ class SettingsLocalBackupFragment : Fragment() {
                     ) {
                         when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
                             true -> {
-                                showBackupPasswordDialog()
+                                showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
                             }
 
                             false -> {
@@ -390,9 +381,9 @@ class SettingsLocalBackupFragment : Fragment() {
      *   backup and recovery
      *
      ***************************************************************************************************/
-    private suspend fun exportRoomData() {
+    private suspend fun exportRoomData(password: String? = null) {
         requireActivity().run {
-            exportRoomData(updateLocalBackupTime = true)
+            exportRoomData(updateLocalBackupTime = true, password = password)
             makeSnackBar("Operation completed.")
         }
     }
@@ -574,13 +565,14 @@ class SettingsLocalBackupFragment : Fragment() {
     }
 
     /**
-     * Asks for the optional zip password of the full backup before the destination is chosen.
+     * Asks for the optional zip password of a backup before the destination is chosen, and hands the answer to
+     * [onConfirmed].
      *
      * An empty pair of fields is handed over as null, which keeps the plain archive the app has always produced. A
      * password has to be typed twice the same, because an archive whose password nobody knows can never be opened
-     * again: two different values keep the dialog open and write nothing.
+     * again: two different values keep the dialog open and write nothing. Cancelling the dialog writes nothing at all.
      */
-    private fun showBackupPasswordDialog() {
+    private fun showBackupPasswordDialog(onConfirmed: (String?) -> Unit) {
         var alertDialog: AlertDialog? = null
         val dialogBinding = DialogBackupPasswordBinding.inflate(layoutInflater)
 
@@ -591,12 +583,12 @@ class SettingsLocalBackupFragment : Fragment() {
                 when {
                     password.isEmpty() && confirmPassword.isEmpty() -> {
                         alertDialog?.dismiss()
-                        launchFullBackupDestination(null)
+                        onConfirmed(null)
                     }
 
                     password == confirmPassword -> {
                         alertDialog?.dismiss()
-                        launchFullBackupDestination(password)
+                        onConfirmed(password)
                     }
 
                     else -> {
@@ -672,6 +664,25 @@ class SettingsLocalBackupFragment : Fragment() {
                 )
                 getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { confirm() }
             }
+    }
+
+    /**
+     * Asks for the optional zip password of the database backup (`Backup diary`) before its destination is chosen.
+     *
+     * The value is kept in [pendingBackupPassword] until the write happens, because the location popup and the SAF
+     * picker sit in between. A blank password is kept as null and produces the plain archive of previous versions.
+     */
+    private fun showDatabaseBackupPasswordDialog() {
+        showBackupPasswordDialog { password ->
+            pendingBackupPassword = password
+            showLocationSelectionPopup(
+                SettingLocalConstants.MODE_BACKUP,
+                getString(R.string.backup_internal_title),
+                getString(R.string.backup_internal_description),
+                getString(R.string.backup_external_title),
+                getString(R.string.backup_external_description),
+            )
+        }
     }
 
     /**
@@ -899,7 +910,10 @@ class SettingsLocalBackupFragment : Fragment() {
         var dialog: AlertDialog? = null
         val builder =
             AlertDialog.Builder(requireActivity()).apply {
-                setNegativeButton(getString(android.R.string.cancel), null)
+                setNegativeButton(getString(android.R.string.cancel)) { _, _ ->
+                    // Nothing is written when the destination is dismissed, so the typed password is dropped here.
+                    pendingBackupPassword = null
+                }
             }
 
         val popupView =
@@ -911,10 +925,13 @@ class SettingsLocalBackupFragment : Fragment() {
 
                 root.setBackgroundColor(requireActivity().config.backgroundColor)
                 modeInternal.setOnClickListener {
+                    // The internal write consumes the password here; the external one keeps it until the SAF result.
+                    val backupPassword = pendingBackupPassword
+                    pendingBackupPassword = null
                     lifecycleScope.launch {
                         when (popupMode) {
                             SettingLocalConstants.MODE_BACKUP -> {
-                                exportRoomData()
+                                exportRoomData(password = backupPassword)
                             }
 
                             SettingLocalConstants.MODE_RECOVERY -> {
@@ -961,6 +978,7 @@ class SettingsLocalBackupFragment : Fragment() {
         builder.setView(popupView.root)
         dialog =
             builder.create().apply {
+                setOnCancelListener { pendingBackupPassword = null }
                 requireActivity().updateAlertDialogWithIcon(
                     DialogMode.SETTING,
                     this,
