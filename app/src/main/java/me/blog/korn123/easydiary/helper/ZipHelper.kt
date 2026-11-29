@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
+import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
@@ -42,8 +43,9 @@ class ZipHelper(
     val context: Context,
 ) {
     /**
-     * What a selected archive turned out to be, read from its first local file header before anything is extracted.
-     * [INVALID] covers everything that is not a readable zip, so a recovery can be refused without touching data.
+     * What a selected archive turned out to be, read from its headers before anything is extracted.
+     * [INVALID] covers everything a restore cannot use - a file that is not a readable zip, and for a full recovery an
+     * archive that is not a full backup - so a recovery can be refused without touching data.
      */
     enum class ArchiveStatus {
         PLAIN,
@@ -392,6 +394,55 @@ class ZipHelper(
         } catch (e: Exception) {
             e.printStackTrace()
             ArchiveStatus.INVALID
+        }
+    }
+
+    /**
+     * Decides what a chosen `[BETA] Recover full data` archive is, including whether it is a full backup at all.
+     *
+     * A full backup is built right after the database export, so a valid one always holds a file under
+     * `Backup/Database/`, while an unrelated zip or the database-only archive of `Backup diary` holds none. The entry
+     * names come from the central directory, which stays readable in an AES encrypted archive and needs neither the
+     * password nor the entry data, so an archive that is not a full backup is refused here - with the same
+     * [ArchiveStatus.INVALID] a broken file gets - before a password prompt or the recovery worker.
+     *
+     * [inspectArchive] answers instead when the archive cannot be read that way, for example because the document
+     * provider hands over a stream rather than a seekable file, so such an archive recovers exactly as it did before.
+     */
+    fun inspectFullBackupArchive(uri: Uri?): ArchiveStatus {
+        if (uri == null) return ArchiveStatus.INVALID
+        val centralDirectory = readCentralDirectory(uri) ?: return inspectArchive(uri)
+        // Entries are named relative to [WORKING_DIRECTORY], so this is the folder a full backup keeps its export in.
+        val databaseEntryPrefix = BACKUP_DB_DIRECTORY.removePrefix(WORKING_DIRECTORY)
+        val isFullBackup =
+            centralDirectory.entryNames.any { entryName ->
+                entryName.startsWith(databaseEntryPrefix) && !entryName.endsWith("/")
+            }
+        return when {
+            !isFullBackup -> ArchiveStatus.INVALID
+            centralDirectory.hasEncryptedEntry -> ArchiveStatus.ENCRYPTED
+            else -> ArchiveStatus.PLAIN
+        }
+    }
+
+    /**
+     * Reads the central directory of the archive behind [uri], or null when it cannot be read: the provider hands over
+     * a stream whose length it does not know (a pipe of a cloud document provider) instead of a seekable file, or the
+     * file carries no such directory.
+     */
+    private fun readCentralDirectory(uri: Uri): ZipCentralDirectory? {
+        return try {
+            val descriptor = context.contentResolver.openFileDescriptor(uri, "r") ?: return null
+            if (descriptor.statSize < 0) {
+                descriptor.close()
+                return null
+            }
+            ParcelFileDescriptor.AutoCloseInputStream(descriptor).use { inputStream ->
+                readZipCentralDirectory(inputStream.channel)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
         }
     }
 

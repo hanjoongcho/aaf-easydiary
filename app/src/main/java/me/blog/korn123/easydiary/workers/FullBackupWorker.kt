@@ -132,7 +132,7 @@ class FullBackupWorker(
         return isWritten
     }
 
-    /** `easy_diary_backup.zip` when the fixed name is chosen, `easy_diary_backup_<timestamp>.zip` when a new file per run is. */
+    /** `easy_diary.zip` when the fixed name is chosen, `easy_diary_<timestamp>.zip` when a new file per run is. */
     private fun externalArchiveFileName(): String =
         ExternalBackupFolder.archiveFileName(
             EXTERNAL_FULL_BACKUP_FILE_BASE_NAME,

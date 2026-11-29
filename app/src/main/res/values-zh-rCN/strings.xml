@@ -1255,8 +1255,8 @@
     <string name="schedule_backup_external_password_description">密码用于加密压缩包。留空则生成不加密的 zip 文件。忘记的密码无法找回。</string>
     <string name="schedule_backup_external_password_hint">密码</string>
     <string name="schedule_backup_external_file_mode">文件处理方式</string>
-    <string name="schedule_backup_external_file_mode_overwrite">用固定文件名覆盖 (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">每次运行创建新文件 (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">用固定文件名覆盖 (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">每次运行创建新文件 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">请选择保存备份文件的文件夹。</string>
     <string name="schedule_backup_external_folder_not_allowed">此文件夹不能用于计划备份。请选择其他文件夹。</string>
     <string name="schedule_backup_external_invalid_title">请重新选择备份文件夹</string>

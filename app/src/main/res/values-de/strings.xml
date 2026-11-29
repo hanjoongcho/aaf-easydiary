@@ -1255,8 +1255,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="schedule_backup_external_password_description">Das Passwort verschlüsselt das Archiv. Bleibt das Feld leer, entsteht eine unverschlüsselte zip-Datei. Ein vergessenes Passwort kann nicht wiederhergestellt werden.</string>
     <string name="schedule_backup_external_password_hint">Passwort</string>
     <string name="schedule_backup_external_file_mode">Dateibehandlung</string>
-    <string name="schedule_backup_external_file_mode_overwrite">Festen Dateinamen überschreiben (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">Bei jedem Lauf eine neue Datei anlegen (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">Festen Dateinamen überschreiben (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">Bei jedem Lauf eine neue Datei anlegen (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">Bitte den Ordner auswählen, in den das Backup geschrieben wird.</string>
     <string name="schedule_backup_external_folder_not_allowed">Dieser Ordner kann nicht für ein geplantes Backup verwendet werden. Bitte einen anderen Ordner wählen.</string>
     <string name="schedule_backup_external_invalid_title">Backup-Ordner muss erneut ausgewählt werden</string>

@@ -584,11 +584,12 @@ class SettingsLocalBackupFragment : Fragment() {
     }
 
     /**
-     * Routes a chosen backup archive by what it holds, before any extraction starts.
+     * Routes a chosen full backup archive by what it holds, before any extraction starts.
      *
-     * An archive without a password is imported exactly as before. An encrypted one asks for its password first, so a
-     * prompt that is cancelled or never answered cannot reach the recovery worker. A file that cannot be read as a zip
-     * is reported as such instead of starting a recovery that would fail later.
+     * An archive without a password is recovered exactly as before. An encrypted one asks for its password first, so a
+     * prompt that is cancelled or never answered cannot reach the recovery worker. A file that is not a full backup -
+     * a broken zip, an unrelated archive, or the database-only archive of `Backup diary` - is reported as such instead
+     * of starting a recovery that cannot restore anything.
      */
     private fun importFullBackupFile(uri: Uri?) {
         if (uri == null) return
@@ -596,7 +597,7 @@ class SettingsLocalBackupFragment : Fragment() {
         lifecycleScope.launch {
             val status =
                 withContext(Dispatchers.IO) {
-                    zipHelper.inspectArchive(uri)
+                    zipHelper.inspectFullBackupArchive(uri)
                 }
             if (!isAdded) return@launch
             when (status) {

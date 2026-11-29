@@ -1255,8 +1255,8 @@
     <string name="schedule_backup_external_password_description">パスワードはアーカイブを暗号化します。空のままにすると暗号化されない zip ファイルを作成します。忘れたパスワードは復元できません。</string>
     <string name="schedule_backup_external_password_hint">パスワード</string>
     <string name="schedule_backup_external_file_mode">ファイルの扱い</string>
-    <string name="schedule_backup_external_file_mode_overwrite">固定のファイル名で上書き (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">実行のたびに新しいファイルを作成 (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">固定のファイル名で上書き (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">実行のたびに新しいファイルを作成 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">バックアップを書き込むフォルダを選択してください。</string>
     <string name="schedule_backup_external_folder_not_allowed">このフォルダはスケジュールバックアップに使用できません。別のフォルダを選択してください。</string>
     <string name="schedule_backup_external_invalid_title">バックアップフォルダを選択し直してください</string>
