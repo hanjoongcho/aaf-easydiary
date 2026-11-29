@@ -234,19 +234,35 @@
                     android:layout_height="wrap_content"
                     style="@style/SettingsSummary"
                     />
-                <com.simplemobiletools.commons.views.MyEditText
-                    android:id="@+id/edit_alarm_backup_password"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/schedule_backup_external_password_hint"
-                    android:imeOptions="actionDone"
-                    android:importantForAutofill="no"
-                    android:inputType="textPassword"
-                    android:maxLines="1"
-                    android:paddingTop="0dp"
-                    style="@style/SettingsSummary"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
                     >
-                </com.simplemobiletools.commons.views.MyEditText>
+                    <com.simplemobiletools.commons.views.MyEditText
+                        android:id="@+id/edit_alarm_backup_password"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/schedule_backup_external_password_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingTop="0dp"
+                        style="@style/SettingsSummary"
+                        >
+                    </com.simplemobiletools.commons.views.MyEditText>
+                    <ImageButton
+                        android:id="@+id/button_alarm_backup_password_visibility"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_visibility_off"
+                        />
+                </LinearLayout>
             </LinearLayout>
             <!--
                 File handling of the full backup, which is the only schedule type that keeps a file in a folder of the

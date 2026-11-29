@@ -405,6 +405,10 @@ class SettingsScheduleFragment : Fragment() {
                     updateTextColors(root)
                     updateAppViews(root)
                     FontUtils.setFontsTypeface(this@activity, null, root)
+                    editAlarmBackupPassword.attachPasswordVisibilityToggle(
+                        buttonAlarmBackupPasswordVisibility,
+                        config.textColor,
+                    )
 
                     if (isFossFlavor()) radioDiaryBackupGms.visibility = View.GONE
                 }

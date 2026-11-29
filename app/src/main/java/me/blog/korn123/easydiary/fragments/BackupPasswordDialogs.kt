@@ -3,8 +3,12 @@ package me.blog.korn123.easydiary.fragments
 import android.net.Uri
 import android.text.Editable
 import android.text.TextWatcher
+import android.text.method.HideReturnsTransformationMethod
+import android.text.method.PasswordTransformationMethod
 import android.view.View
 import android.view.inputmethod.EditorInfo
+import android.widget.EditText
+import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
@@ -89,6 +93,9 @@ internal fun Fragment.showBackupPasswordDialog(onConfirmed: (String?) -> Unit) {
         FontUtils.setFontsTypeface(requireActivity(), null, this, true)
     }
     dialogBinding.textMismatch.setTextColor(requireActivity().config.primaryColor)
+    val iconTint = requireActivity().config.textColor
+    dialogBinding.editPassword.attachPasswordVisibilityToggle(dialogBinding.buttonPasswordVisibility, iconTint)
+    dialogBinding.editPasswordConfirm.attachPasswordVisibilityToggle(dialogBinding.buttonPasswordConfirmVisibility, iconTint)
     dialogBinding.editPassword.addTextChangedListener(clearMismatchMessage)
     dialogBinding.editPasswordConfirm.addTextChangedListener(clearMismatchMessage)
     dialogBinding.editPassword.setOnEditorActionListener { _, actionId, _ ->
@@ -228,6 +235,10 @@ internal fun Fragment.showRecoveryPasswordDialog(
         FontUtils.setFontsTypeface(requireActivity(), null, this, true)
     }
     dialogBinding.textInvalidPassword.setTextColor(requireActivity().config.primaryColor)
+    dialogBinding.editPassword.attachPasswordVisibilityToggle(
+        dialogBinding.buttonPasswordVisibility,
+        requireActivity().config.textColor,
+    )
     dialogBinding.editPassword.addTextChangedListener(clearErrorMessage)
     dialogBinding.editPassword.setOnEditorActionListener { _, actionId, _ ->
         when (actionId) {
@@ -264,4 +275,49 @@ internal fun Fragment.showRecoveryPasswordDialog(
                 onCancelled?.invoke()
             }
         }
+}
+
+/**
+ * Turns [toggleButton] into a switch that shows and hides the password typed into this field.
+ *
+ * The field starts hidden, the way `textPassword` inflates it, and [iconTint] paints the eye in the color of the
+ * current theme. Showing the password only swaps the transformation for one that keeps returns, because that is the
+ * whole difference a reader needs, but changing the transformation resets the caret and the typeface, so both are put
+ * back afterwards and a password typed or corrected in the middle of the field keeps the position of the caret.
+ */
+internal fun EditText.attachPasswordVisibilityToggle(
+    toggleButton: ImageView,
+    iconTint: Int,
+) {
+    var isPasswordVisible = false
+    toggleButton.setColorFilter(iconTint)
+    setPasswordVisible(false, toggleButton)
+    toggleButton.setOnClickListener {
+        isPasswordVisible = !isPasswordVisible
+        setPasswordVisible(isPasswordVisible, toggleButton)
+    }
+}
+
+/**
+ * Swaps the transformation for [visible] and puts the eye on the same state.
+ *
+ * The caret and the typeface are restored afterwards, because a swap resets both and would otherwise move the caret to
+ * the end of the field.
+ */
+private fun EditText.setPasswordVisible(
+    visible: Boolean,
+    toggleButton: ImageView,
+) {
+    val selectionStart = selectionStart
+    val selectionEnd = selectionEnd
+    val currentTypeface = typeface
+    transformationMethod =
+        when (visible) {
+            true -> HideReturnsTransformationMethod.getInstance()
+            false -> PasswordTransformationMethod.getInstance()
+        }
+    typeface = currentTypeface
+    val textLength = text?.length ?: 0
+    setSelection(selectionStart.coerceIn(0, textLength), selectionEnd.coerceIn(0, textLength))
+    toggleButton.setImageResource(if (visible) R.drawable.ic_visibility else R.drawable.ic_visibility_off)
 }
