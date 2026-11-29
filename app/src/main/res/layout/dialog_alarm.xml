@@ -143,11 +143,12 @@
                     />
             </RadioGroup>
             <!--
-                Settings of the full backup into a folder the user picks. They are shown only while that schedule type is
-                selected, but they stay in the layout so switching the type back and forth keeps what was typed.
+                Destination of the full backup, which is the only schedule type that writes into a folder the user picks
+                and decides how the file there is named. Shown only while that type is selected, but kept in the layout so
+                switching the type back and forth keeps what was typed.
             -->
             <LinearLayout
-                android:id="@+id/linear_full_backup_external_options"
+                android:id="@+id/linear_backup_external_folder_options"
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -171,6 +172,19 @@
                     tools:text="backups"
                     style="@style/SettingsSummary"
                     />
+            </LinearLayout>
+            <!--
+                Password of a backup, which both the database backup and the full backup read: the database backup writes
+                its archive into app-internal storage and the full backup into the folder above. It stays in the layout
+                while a schedule type that does not back up is selected, so switching back keeps what was typed.
+            -->
+            <LinearLayout
+                android:id="@+id/linear_backup_password_options"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                >
                 <com.simplemobiletools.commons.views.MyTextView
                     android:text="@string/schedule_backup_external_password"
                     android:layout_width="wrap_content"
@@ -196,6 +210,18 @@
                     style="@style/SettingsSummary"
                     >
                 </com.simplemobiletools.commons.views.MyEditText>
+            </LinearLayout>
+            <!--
+                File handling of the full backup, which is the only schedule type that keeps a file in a folder of the
+                user's choice. Shown and kept in the layout as the folder above.
+            -->
+            <LinearLayout
+                android:id="@+id/linear_backup_external_file_mode_options"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                >
                 <com.simplemobiletools.commons.views.MyTextView
                     android:text="@string/schedule_backup_external_file_mode"
                     android:layout_width="wrap_content"
