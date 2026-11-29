@@ -356,6 +356,7 @@ class SettingsScheduleFragment : Fragment() {
                         linearBackupPasswordOptions.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFolderOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFileModeOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
+                        viewBackupOptionsDivider.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                     }
 
                     when (targetAlarm.backupFileNameMode) {
