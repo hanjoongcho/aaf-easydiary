@@ -601,7 +601,12 @@ class SettingsLocalBackupFragment : Fragment() {
             if (!isAdded) return@launch
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> enqueueFullRecovery(uri, null)
-                ZipHelper.ArchiveStatus.ENCRYPTED -> showRecoveryPasswordDialog(uri) { password -> enqueueFullRecovery(uri, password) }
+                ZipHelper.ArchiveStatus.ENCRYPTED ->
+                    showRecoveryPasswordDialog(
+                        uri,
+                        onConfirmed = { password -> enqueueFullRecovery(uri, password) },
+                    )
+
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
             }
@@ -632,9 +637,12 @@ class SettingsLocalBackupFragment : Fragment() {
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> executeDatabaseImport(uri, file, null)
                 ZipHelper.ArchiveStatus.ENCRYPTED ->
-                    showRecoveryPasswordDialog(uri) { password ->
-                        executeDatabaseImport(uri, file, password)
-                    }
+                    showRecoveryPasswordDialog(
+                        uri,
+                        onConfirmed = { password ->
+                            executeDatabaseImport(uri, file, password)
+                        },
+                    )
 
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
