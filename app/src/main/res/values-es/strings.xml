@@ -804,6 +804,16 @@
         Se mejoró el desplazamiento en horizontal, la privacidad de las fotos de diarios bloqueados y la estabilidad
     </string>
 
+    <string name="release_357">
+        v1.4.357.202611290 / 2026.11.29\n
+        Se agregó cifrado opcional con contraseña ZIP para copias completas, de la base de datos Room y programadas\n
+        Se agregó la copia de seguridad completa programada a una carpeta externa\n
+        Las contraseñas de las copias programadas se guardan de forma segura en Android Keystore\n
+        Se agregó el registro de racha de escritura y la navegación por fechas del mapa de calor al panel\n
+        Se agregó el gráfico Top 10 de etiquetas y se muestran las etiquetas en las tarjetas del panel y del calendario\n
+        Se admite contraer y expandir el panel inferior principal y la sección D-Day del panel
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

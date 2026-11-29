@@ -804,6 +804,16 @@
         Improve landscape scrolling, encrypted diary photo privacy, and stability
     </string>
 
+    <string name="release_357">
+        v1.4.357.202611290 / 2026.11.29\n
+        Add optional ZIP password encryption for full, Room DB, and scheduled backups\n
+        Add scheduled full backup to an external folder\n
+        Store scheduled backup passwords securely with Android Keystore\n
+        Add writing streak tracking and heatmap date navigation to the dashboard\n
+        Add a Top 10 tags chart and show tags on dashboard and calendar diary cards\n
+        Support collapsing and expanding the main bottom sheet and the dashboard D-Day section
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
