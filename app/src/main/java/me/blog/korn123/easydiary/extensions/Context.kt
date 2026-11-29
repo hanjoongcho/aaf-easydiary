@@ -213,9 +213,12 @@ import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.views.FixedCardView
 import me.blog.korn123.easydiary.views.FixedTextView
 import me.blog.korn123.easydiary.views.ItemCardView
+import net.lingala.zip4j.io.inputstream.ZipInputStream as Zip4jInputStream
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.IOException
+import java.io.InputStream
 import java.util.Calendar
 import java.util.Locale
 import kotlin.math.ceil
@@ -2612,26 +2615,63 @@ suspend fun Context.importRoomData(
     }
 }
 
+/**
+ * Reads the database export of an archive that is already open as [inputStream].
+ *
+ * A null or blank [password] walks a plain archive with the standard reader, exactly as the import always has. A
+ * password reads an AES-256 archive with zip4j's reader, which is the only one that can decode an encrypted entry
+ * header. Returns null when the archive holds no [RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME] entry, so the caller can
+ * tell a missing entry apart from an empty one.
+ */
+private fun readRoomExportJson(
+    inputStream: InputStream,
+    password: String? = null,
+): String? {
+    val entryName = RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME
+    if (password.isNullOrEmpty()) {
+        java.util.zip.ZipInputStream(inputStream).use { zis ->
+            var entry = zis.nextEntry
+            while (entry != null) {
+                if (entry.name == entryName) return zis.bufferedReader().readText()
+                entry = zis.nextEntry
+            }
+        }
+        return null
+    }
+
+    Zip4jInputStream(inputStream, password.toCharArray()).use { zis ->
+        var entry = zis.getNextEntry()
+        while (entry != null) {
+            if (entry.fileName == entryName) return zis.bufferedReader().readText()
+            entry = zis.getNextEntry()
+        }
+    }
+    return null
+}
+
+/**
+ * Imports the database export of the archive behind [uri].
+ *
+ * A null or blank [password] imports a plain archive as before. A password reads the same entry out of an encrypted
+ * one; an archive without that entry is reported as a failure instead of a success that changed nothing, because an
+ * encrypted backup always holds it.
+ */
 suspend fun Context.importRoomDataWithSAF(
     uri: Uri?,
     isMergeData: Boolean,
     successCallback: (String) -> Unit,
     failCallback: (String) -> Unit,
+    password: String? = null,
 ) {
     uri?.let {
         try {
             withContext(Dispatchers.IO) {
                 contentResolver.openInputStream(uri)?.use { inputStream ->
-                    java.util.zip.ZipInputStream(inputStream).use { zis ->
-                        var entry = zis.nextEntry
-                        while (entry != null) {
-                            if (entry.name == RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME) {
-                                val jsonString = zis.bufferedReader().readText()
-                                importRoomData(jsonString, isMergeData)
-                                break // Found the file, so terminate the loop
-                            }
-                            entry = zis.nextEntry
-                        }
+                    val jsonString = readRoomExportJson(inputStream, password)
+                    when {
+                        jsonString != null -> importRoomData(jsonString, isMergeData)
+                        !password.isNullOrEmpty() ->
+                            throw IOException(getString(R.string.recovery_full_invalid_archive))
                     }
                 }
             }
@@ -2651,26 +2691,28 @@ suspend fun Context.importRoomDataWithSAF(
     }
 }
 
+/**
+ * Imports the database export of [file], which is what `Restore from internal storage` hands over.
+ *
+ * A null or blank [password] imports a plain archive as before. A password reads the same entry out of an encrypted
+ * one; an archive without that entry is reported as a failure instead of a success that changed nothing, because an
+ * encrypted backup always holds it.
+ */
 suspend fun Context.importRoomData(
     file: File,
     deleteImportedFile: Boolean,
     isMergeData: Boolean,
     successCallback: (String) -> Unit,
     failCallback: (String) -> Unit,
+    password: String? = null,
 ) {
     try {
         withContext(Dispatchers.IO) {
             FileInputStream(file).use { inputStream ->
-                java.util.zip.ZipInputStream(inputStream).use { zis ->
-                    var entry = zis.nextEntry
-                    while (entry != null) {
-                        if (entry.name == RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME) {
-                            val jsonString = zis.bufferedReader().readText()
-                            importRoomData(jsonString, isMergeData)
-                            break // Found the file, so terminate the loop
-                        }
-                        entry = zis.nextEntry
-                    }
+                val jsonString = readRoomExportJson(inputStream, password)
+                when {
+                    jsonString != null -> importRoomData(jsonString, isMergeData)
+                    !password.isNullOrEmpty() -> throw IOException(getString(R.string.recovery_full_invalid_archive))
                 }
             }
         }
