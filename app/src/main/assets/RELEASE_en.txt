@@ -11,9 +11,6 @@
   * Add writing streak tracking and heatmap date navigation to the dashboard
   * Add a Top 10 tags chart and show tags on dashboard and calendar diary cards
   * Support collapsing and expanding the main bottom sheet and the dashboard D-Day section
-  * Localize dashboard and symbol picker labels across supported languages
-  * Unify Compose dialogs and improve theme, calendar readability, and bottom sheet contrast
-  * Preserve diary location on edit and improve backup validation and stability
 
 # Changes in 1.4.356.202611250 (date: 2026.11.25)
   * Add multi-tag support, tag filtering, and tag management

@@ -811,10 +811,7 @@
         Las contraseñas de las copias programadas se guardan de forma segura en Android Keystore\n
         Se agregó el registro de racha de escritura y la navegación por fechas del mapa de calor al panel\n
         Se agregó el gráfico Top 10 de etiquetas y se muestran las etiquetas en las tarjetas del panel y del calendario\n
-        Se admite contraer y expandir el panel inferior principal y la sección D-Day del panel\n
-        Se tradujeron las etiquetas del panel y del selector de símbolos a todos los idiomas\n
-        Se unificaron los diálogos de Compose y se mejoraron el tema, la legibilidad del calendario y el contraste del panel inferior\n
-        Se conserva la ubicación del diario al editar y se mejoraron la validación de copias y la estabilidad
+        Se admite contraer y expandir el panel inferior principal y la sección D-Day del panel
     </string>
 
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

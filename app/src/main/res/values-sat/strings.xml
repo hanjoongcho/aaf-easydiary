@@ -811,10 +811,7 @@
         Store scheduled backup passwords securely with Android Keystore\n
         Add writing streak tracking and heatmap date navigation to the dashboard\n
         Add a Top 10 tags chart and show tags on dashboard and calendar diary cards\n
-        Support collapsing and expanding the main bottom sheet and the dashboard D-Day section\n
-        Localize dashboard and symbol picker labels across supported languages\n
-        Unify Compose dialogs and improve theme, calendar readability, and bottom sheet contrast\n
-        Preserve diary location on edit and improve backup validation and stability
+        Support collapsing and expanding the main bottom sheet and the dashboard D-Day section
     </string>
 
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
