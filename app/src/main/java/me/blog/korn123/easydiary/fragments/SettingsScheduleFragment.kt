@@ -45,7 +45,9 @@ import com.simplemobiletools.commons.extensions.applyColorFilter
 import com.simplemobiletools.commons.extensions.moveLastItemToFront
 import com.simplemobiletools.commons.extensions.toast
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.DialogAlarmBinding
 import me.blog.korn123.easydiary.databinding.FragmentSettingsScheduleBinding
@@ -66,6 +68,7 @@ import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.extensions.updateTextColors
+import me.blog.korn123.easydiary.helper.AlarmBackupPasswordCipher
 import me.blog.korn123.easydiary.helper.AlarmConstants
 import me.blog.korn123.easydiary.presentation.alarm.AlarmViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
@@ -370,7 +373,11 @@ class SettingsScheduleFragment : Fragment() {
                                 else -> AlarmConstants.BACKUP_FILE_MODE_OVERWRITE
                             }
                     }
-                    editAlarmBackupPassword.setText(targetAlarm.backupPassword.orEmpty())
+                    // The row keeps the sealed value of the password, not the password itself, so the field is filled
+                    // with the opened value to stay what the user typed. A schedule restored from another device,
+                    // or one whose Keystore key is gone, shows an empty field instead of the envelope, and saving it
+                    // then stores whatever is typed next - as if the password had been cleared.
+                    editAlarmBackupPassword.setText(AlarmBackupPasswordCipher().decrypt(targetAlarm.backupPassword).orEmpty())
                     showBackupFolder()
                     textAlarmBackupFolder.setOnClickListener {
                         backupFolderSelectedCallback = { folderUri, folderName ->
@@ -472,21 +479,27 @@ class SettingsScheduleFragment : Fragment() {
      * switched to diary writing or the calendar sync must not carry a folder and a password its runs never read. The
      * folder and the file handling belong to the full backup into a folder, while the password is read by every backup
      * type, so the app-internal database backup and the Drive backup keep it.
+     *
+     * The password is stored sealed ([AlarmBackupPasswordCipher]): the row travels off the device in every database
+     * export and in the platform backup, and only the device that sealed it can open it again. An empty field still
+     * means "plain archive", which is why the value is encrypted only once the field has decided it holds one. The
+     * sealing talks to the Keystore, so it happens off the main thread.
      */
-    private fun applyBackupOptions(
+    private suspend fun applyBackupOptions(
         alarm: AlarmDomain,
         passwordInput: String?,
-    ) {
+    ) = withContext(Dispatchers.IO) {
+        val cipher = AlarmBackupPasswordCipher()
         when (alarm.workMode) {
             AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> {
                 // An empty field writes a plain zip, the same way the manual full backup treats an empty password.
-                alarm.backupPassword = passwordInput?.takeIf { it.isNotEmpty() }
+                alarm.backupPassword = cipher.encrypt(passwordInput?.takeIf { it.isNotEmpty() })
             }
 
             AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL,
             AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> {
                 // The run that reads this value has no UI, so an empty field has to mean the plain archive explicitly.
-                alarm.backupPassword = passwordInput?.trim()?.takeIf { it.isNotEmpty() }
+                alarm.backupPassword = cipher.encrypt(passwordInput?.trim()?.takeIf { it.isNotEmpty() })
                 alarm.backupFolderUri = null
                 alarm.backupFolderName = null
             }
