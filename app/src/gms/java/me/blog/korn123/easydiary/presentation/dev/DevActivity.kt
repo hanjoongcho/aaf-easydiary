@@ -49,6 +49,7 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DialogMode
+import me.blog.korn123.easydiary.enums.ExportOption
 import me.blog.korn123.easydiary.extensions.actionLogRepository
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.makeSnackBar
@@ -127,23 +128,23 @@ class DevActivity : BaseDevActivity() {
                                         lifecycleScope,
                                         onExportDiary = {
                                             val fileName = "diary_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            exportJsonLauncher.launch(fileName)
+                                            launchJsonExport(ExportOption.DIARY, fileName)
                                         },
                                         onExportDiaryBySymbol = { seq ->
                                             val fileName = "diary_export_symbol_${seq}_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            exportJsonLauncher.launch(fileName)
+                                            launchJsonExport(ExportOption.DIARY_WITH_SYMBOL_SEQUENCE, fileName, seq)
                                         },
                                         onExportAlarm = {
                                             val fileName = "alarm_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            exportJsonLauncher.launch(fileName)
+                                            launchJsonExport(ExportOption.ALARM, fileName)
                                         },
                                         onExportActionLog = {
                                             val fileName = "action_log_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            exportJsonLauncher.launch(fileName)
+                                            launchJsonExport(ExportOption.ACTION_LOG, fileName)
                                         },
                                         onExportDDay = {
                                             val fileName = "d-day_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            exportJsonLauncher.launch(fileName)
+                                            launchJsonExport(ExportOption.D_DAY, fileName)
                                         },
                                     )
                                     CustomLauncher(settingCardModifier, maxItemsInEachRow)
