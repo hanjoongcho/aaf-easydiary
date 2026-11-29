@@ -332,7 +332,7 @@ val Context.applicationScope: CoroutineScope
  *
  ***************************************************************************************************/
 fun Context.openNotification(alarm: AlarmDomain) {
-    val pendingIntent = getOpenAlarmTabIntent(alarm)
+    val pendingIntent = getAlarmNotificationIntent(alarm)
     val notification = getAlarmNotification(pendingIntent, alarm)
     val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     notificationManager.notify(alarm.alarmId, notification)
@@ -491,14 +491,26 @@ fun Context.openBackupDestinationUnavailableNotification(
                 PendingIntent.getActivity(
                     this,
                     notificationId,
-                    Intent(this, SettingsActivity::class.java).apply {
-                        putExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, true)
-                    },
+                    scheduleSettingsPageIntent(),
                     pendingIntentFlag(),
                 ),
             )
     notificationManager.notify(notificationId, builder.build())
 }
+
+/**
+ * The settings screen opened on its schedule page: what the alarm clock shows for an upcoming run and what a
+ * notification about a schedule opens.
+ *
+ * `CLEAR_TOP or SINGLE_TOP` hands a tap to the settings screen when it is already in the task instead of stacking a
+ * second copy on top of it; [SettingsActivity] re-reads [SettingConstants.OPEN_SCHEDULE_SETTINGS] in `onNewIntent` for
+ * that case.
+ */
+private fun Context.scheduleSettingsPageIntent() =
+    Intent(this, SettingsActivity::class.java).apply {
+        putExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, true)
+        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
 
 fun Context.getOpenAlarmTabIntent(alarm: AlarmDomain): PendingIntent {
     val intent: Intent? =
@@ -515,10 +527,10 @@ fun Context.getOpenAlarmTabIntent(alarm: AlarmDomain): PendingIntent {
 
             AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> {
                 // The result of this schedule is a file in a folder the user picked, and the reason a run cannot write
-                // it is that folder. The schedule page lists the schedule that has to be edited, so it opens there.
-                Intent(this, SettingsActivity::class.java).apply {
-                    putExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, true)
-                }
+                // it is that folder. The schedule page lists the schedule that has to be edited, so the upcoming alarm
+                // shows it there. A run that finished keeps this off its notification - see
+                // [getAlarmNotificationIntent] - because there is nothing left to edit.
+                scheduleSettingsPageIntent()
             }
 
             else -> {
@@ -527,6 +539,28 @@ fun Context.getOpenAlarmTabIntent(alarm: AlarmDomain): PendingIntent {
         }
     return PendingIntent.getActivity(this, alarm.alarmId, intent, pendingIntentFlag())
 }
+
+/**
+ * The tap target of a schedule's own notification.
+ *
+ * The external full backup reports the archive it wrote into the folder the user picked, and a run that finished has
+ * nothing left to open: a tap only takes the message away, which the auto-cancelling notification does by itself once
+ * its content intent is sent. An empty broadcast is enough for that, and unlike an activity it is not held back by the
+ * background activity launch rules of Android 10 and later, which an unattended run firing with the app in the
+ * background runs into.
+ *
+ * The alarm clock keeps [getOpenAlarmTabIntent], so tapping the upcoming alarm still shows the schedule that will run.
+ */
+fun Context.getAlarmNotificationIntent(alarm: AlarmDomain): PendingIntent =
+    when (alarm.workMode) {
+        AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> {
+            PendingIntent.getBroadcast(this, alarm.alarmId, Intent(), pendingIntentFlag())
+        }
+
+        else -> {
+            getOpenAlarmTabIntent(alarm)
+        }
+    }
 
 fun Context.getAlarmIntent(alarm: AlarmDomain): PendingIntent {
     val intent = Intent(this, AlarmReceiver::class.java)
