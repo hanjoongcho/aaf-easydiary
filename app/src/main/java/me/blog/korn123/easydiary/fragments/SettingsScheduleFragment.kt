@@ -343,10 +343,20 @@ class SettingsScheduleFragment : Fragment() {
                             folderName ?: getString(R.string.schedule_backup_external_folder_none)
                     }
 
-                    /** The full backup settings only mean something to the schedule type that runs a full backup. */
-                    fun updateFullBackupOptionsVisibility() {
-                        linearFullBackupExternalOptions.visibility =
-                            if (targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL) View.VISIBLE else View.GONE
+                    /**
+                     * A password is read by every backup type, while the folder and the file handling only mean something
+                     * to the full backup into a folder.
+                     */
+                    fun updateBackupOptionsVisibility() {
+                        val isExternalFullBackup = targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL
+                        val isPasswordBackup =
+                            isExternalFullBackup ||
+                                targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL ||
+                                targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS
+                        linearBackupPasswordOptions.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
+                        linearBackupExternalFolderOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
+                        linearBackupExternalFileModeOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
+                        viewBackupOptionsDivider.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                     }
 
                     when (targetAlarm.backupFileNameMode) {
@@ -377,7 +387,7 @@ class SettingsScheduleFragment : Fragment() {
                             },
                         )
                     }
-                    updateFullBackupOptionsVisibility()
+                    updateBackupOptionsVisibility()
 
                     radioGroupWorkMode.setOnCheckedChangeListener { _, i ->
                         when (i) {
@@ -387,7 +397,7 @@ class SettingsScheduleFragment : Fragment() {
                             R.id.radio_diary_backup_gms -> targetAlarm.workMode = AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS
                             R.id.radio_calendar_schedule_sync -> targetAlarm.workMode = AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC
                         }
-                        updateFullBackupOptionsVisibility()
+                        updateBackupOptionsVisibility()
                     }
 
                     root.setBackgroundColor(config.backgroundColor)
@@ -395,6 +405,10 @@ class SettingsScheduleFragment : Fragment() {
                     updateTextColors(root)
                     updateAppViews(root)
                     FontUtils.setFontsTypeface(this@activity, null, root)
+                    editAlarmBackupPassword.attachPasswordVisibilityToggle(
+                        buttonAlarmBackupPasswordVisibility,
+                        config.textColor,
+                    )
 
                     if (isFossFlavor()) radioDiaryBackupGms.visibility = View.GONE
                 }
@@ -434,7 +448,7 @@ class SettingsScheduleFragment : Fragment() {
                                         // save alarm
                                         lifecycleScope.launch {
                                             targetAlarm.label = dialogAlarmBinding.editAlarmDescription.text.toString()
-                                            applyFullBackupOptions(targetAlarm, dialogAlarmBinding.editAlarmBackupPassword.text?.toString())
+                                            applyBackupOptions(targetAlarm, dialogAlarmBinding.editAlarmBackupPassword.text?.toString())
                                             // The folder of the previous choice is of no use to this schedule anymore.
                                             storedAlarm?.backupFolderUri
                                                 ?.takeIf { it != targetAlarm.backupFolderUri }
@@ -454,21 +468,34 @@ class SettingsScheduleFragment : Fragment() {
     }
 
     /**
-     * Keeps the settings of a full backup on the schedule that runs one, and clears them on every other type: a
-     * schedule switched to Google Drive or to the app-internal backup must not carry a folder and a password its runs
-     * never read.
+     * Keeps the settings of a backup on the schedule that runs one, and clears them on every other type: a schedule
+     * switched to diary writing or the calendar sync must not carry a folder and a password its runs never read. The
+     * folder and the file handling belong to the full backup into a folder, while the password is read by every backup
+     * type, so the app-internal database backup and the Drive backup keep it.
      */
-    private fun applyFullBackupOptions(
+    private fun applyBackupOptions(
         alarm: AlarmDomain,
         passwordInput: String?,
     ) {
-        if (alarm.workMode == AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL) {
-            // An empty field writes a plain zip, the same way the manual full backup treats an empty password.
-            alarm.backupPassword = passwordInput?.takeIf { it.isNotEmpty() }
-        } else {
-            alarm.backupFolderUri = null
-            alarm.backupFolderName = null
-            alarm.backupPassword = null
+        when (alarm.workMode) {
+            AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> {
+                // An empty field writes a plain zip, the same way the manual full backup treats an empty password.
+                alarm.backupPassword = passwordInput?.takeIf { it.isNotEmpty() }
+            }
+
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL,
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> {
+                // The run that reads this value has no UI, so an empty field has to mean the plain archive explicitly.
+                alarm.backupPassword = passwordInput?.trim()?.takeIf { it.isNotEmpty() }
+                alarm.backupFolderUri = null
+                alarm.backupFolderName = null
+            }
+
+            else -> {
+                alarm.backupFolderUri = null
+                alarm.backupFolderName = null
+                alarm.backupPassword = null
+            }
         }
     }
 

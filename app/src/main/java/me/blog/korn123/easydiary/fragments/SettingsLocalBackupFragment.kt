@@ -6,12 +6,9 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
 import android.widget.AdapterView
 import android.widget.ListView
 import androidx.activity.result.ActivityResultLauncher
@@ -34,8 +31,6 @@ import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.RealmFileItemAdapter
 import me.blog.korn123.easydiary.adapters.SimpleCheckboxAdapter
-import me.blog.korn123.easydiary.databinding.DialogBackupPasswordBinding
-import me.blog.korn123.easydiary.databinding.DialogRecoveryPasswordBinding
 import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupLocalBinding
 import me.blog.korn123.easydiary.databinding.PopupLocationSelectorBinding
 import me.blog.korn123.easydiary.enums.DialogMode
@@ -536,108 +531,6 @@ class SettingsLocalBackupFragment : Fragment() {
     }
 
     /**
-     * Asks for the optional zip password of a backup before the destination is chosen, and hands the answer to
-     * [onConfirmed].
-     *
-     * An empty pair of fields is handed over as null, which keeps the plain archive the app has always produced. A
-     * password has to be typed twice the same, because an archive whose password nobody knows can never be opened
-     * again: two different values keep the dialog open and write nothing. Cancelling the dialog writes nothing at all.
-     */
-    private fun showBackupPasswordDialog(onConfirmed: (String?) -> Unit) {
-        var alertDialog: AlertDialog? = null
-        val dialogBinding = DialogBackupPasswordBinding.inflate(layoutInflater)
-
-        val confirm =
-            {
-                val password = dialogBinding.editPassword.text?.toString().orEmpty()
-                val confirmPassword = dialogBinding.editPasswordConfirm.text?.toString().orEmpty()
-                when {
-                    password.isEmpty() && confirmPassword.isEmpty() -> {
-                        alertDialog?.dismiss()
-                        onConfirmed(null)
-                    }
-
-                    password == confirmPassword -> {
-                        alertDialog?.dismiss()
-                        onConfirmed(password)
-                    }
-
-                    else -> {
-                        dialogBinding.textMismatch.visibility = View.VISIBLE
-                    }
-                }
-            }
-
-        val clearMismatchMessage =
-            object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int,
-                ) {}
-
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int,
-                ) {}
-
-                override fun afterTextChanged(s: Editable?) {
-                    dialogBinding.textMismatch.visibility = View.GONE
-                }
-            }
-
-        dialogBinding.root.run {
-            setBackgroundColor(requireActivity().config.backgroundColor)
-            requireActivity().initTextSize(this)
-            requireActivity().updateTextColors(this)
-            requireActivity().updateAppViews(this)
-            FontUtils.setFontsTypeface(requireActivity(), null, this, true)
-        }
-        dialogBinding.textMismatch.setTextColor(requireActivity().config.primaryColor)
-        dialogBinding.editPassword.addTextChangedListener(clearMismatchMessage)
-        dialogBinding.editPasswordConfirm.addTextChangedListener(clearMismatchMessage)
-        dialogBinding.editPassword.setOnEditorActionListener { _, actionId, _ ->
-            when (actionId) {
-                EditorInfo.IME_ACTION_NEXT -> {
-                    dialogBinding.editPasswordConfirm.requestFocus()
-                    true
-                }
-
-                else -> false
-            }
-        }
-        dialogBinding.editPasswordConfirm.setOnEditorActionListener { _, actionId, _ ->
-            when (actionId) {
-                EditorInfo.IME_ACTION_DONE -> {
-                    confirm()
-                    true
-                }
-
-                else -> false
-            }
-        }
-
-        val builder =
-            AlertDialog.Builder(requireActivity()).apply {
-                setPositiveButton(getString(R.string.backup_full_password_continue), null)
-                setNegativeButton(getString(android.R.string.cancel), null)
-            }
-        alertDialog =
-            builder.create().apply {
-                requireActivity().updateAlertDialog(
-                    this,
-                    null,
-                    dialogBinding.root,
-                    getString(R.string.backup_full_password_title),
-                )
-                getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { confirm() }
-            }
-    }
-
-    /**
      * Asks for the optional zip password of the database backup (`Backup diary`) before its destination is chosen.
      *
      * The value is kept in [pendingBackupPassword] until the write happens, because the location popup and the SAF
@@ -708,7 +601,12 @@ class SettingsLocalBackupFragment : Fragment() {
             if (!isAdded) return@launch
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> enqueueFullRecovery(uri, null)
-                ZipHelper.ArchiveStatus.ENCRYPTED -> showRecoveryPasswordDialog(uri) { password -> enqueueFullRecovery(uri, password) }
+                ZipHelper.ArchiveStatus.ENCRYPTED ->
+                    showRecoveryPasswordDialog(
+                        uri,
+                        onConfirmed = { password -> enqueueFullRecovery(uri, password) },
+                    )
+
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
             }
@@ -739,9 +637,12 @@ class SettingsLocalBackupFragment : Fragment() {
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> executeDatabaseImport(uri, file, null)
                 ZipHelper.ArchiveStatus.ENCRYPTED ->
-                    showRecoveryPasswordDialog(uri) { password ->
-                        executeDatabaseImport(uri, file, password)
-                    }
+                    showRecoveryPasswordDialog(
+                        uri,
+                        onConfirmed = { password ->
+                            executeDatabaseImport(uri, file, password)
+                        },
+                    )
 
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
@@ -788,136 +689,6 @@ class SettingsLocalBackupFragment : Fragment() {
                     )
             }
         }
-    }
-
-    /**
-     * Asks for the password of an encrypted backup archive before anything is imported or extracted.
-     *
-     * The password is checked against the archive while the dialog stays open, so a typo never starts a recovery and
-     * the user can simply correct it. Cancelling the prompt leaves the current data untouched, because [onConfirmed]
-     * is reached only with a password the archive accepted.
-     *
-     * The dialog is shared by `[BETA] Recover full data` and `Recover diary`, whose archives are written with the same
-     * AES-256 entry and read by the same [ZipHelper], so the wording of the existing strings fits both.
-     */
-    private fun showRecoveryPasswordDialog(
-        uri: Uri,
-        onConfirmed: (String) -> Unit,
-    ) {
-        var alertDialog: AlertDialog? = null
-        val dialogBinding = DialogRecoveryPasswordBinding.inflate(layoutInflater)
-        var isVerifying = false
-        var isCancelled = false
-
-        fun showError(messageResId: Int) {
-            dialogBinding.textInvalidPassword.setText(messageResId)
-            dialogBinding.textInvalidPassword.visibility = View.VISIBLE
-        }
-
-        val submit: () -> Unit =
-            {
-                val password = dialogBinding.editPassword.text?.toString().orEmpty()
-                when {
-                    isVerifying -> {}
-
-                    password.isEmpty() -> {
-                        showError(R.string.recovery_full_password_empty)
-                    }
-
-                    else -> {
-                        isVerifying = true
-                        val currentDialog = alertDialog
-                        currentDialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = false
-                        val zipHelper = ZipHelper(requireContext())
-                        lifecycleScope.launch {
-                            val status =
-                                withContext(Dispatchers.IO) {
-                                    zipHelper.verifyPassword(uri, password)
-                                }
-                            isVerifying = false
-                            if (isCancelled) return@launch
-                            currentDialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.isEnabled = true
-                            when (status) {
-                                ZipHelper.PasswordStatus.CORRECT -> {
-                                    currentDialog?.dismiss()
-                                    if (isAdded) onConfirmed(password)
-                                }
-
-                                ZipHelper.PasswordStatus.WRONG -> {
-                                    showError(R.string.recovery_full_password_wrong)
-                                }
-
-                                ZipHelper.PasswordStatus.INVALID_ARCHIVE -> {
-                                    currentDialog?.dismiss()
-                                    activity?.let { it.makeSnackBar(it.getString(R.string.recovery_full_invalid_archive)) }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-        val clearErrorMessage =
-            object : TextWatcher {
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int,
-                ) {}
-
-                override fun onTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    before: Int,
-                    count: Int,
-                ) {}
-
-                override fun afterTextChanged(s: Editable?) {
-                    dialogBinding.textInvalidPassword.visibility = View.GONE
-                }
-            }
-
-        dialogBinding.root.run {
-            setBackgroundColor(requireActivity().config.backgroundColor)
-            requireActivity().initTextSize(this)
-            requireActivity().updateTextColors(this)
-            requireActivity().updateAppViews(this)
-            FontUtils.setFontsTypeface(requireActivity(), null, this, true)
-        }
-        dialogBinding.textInvalidPassword.setTextColor(requireActivity().config.primaryColor)
-        dialogBinding.editPassword.addTextChangedListener(clearErrorMessage)
-        dialogBinding.editPassword.setOnEditorActionListener { _, actionId, _ ->
-            when (actionId) {
-                EditorInfo.IME_ACTION_DONE -> {
-                    submit()
-                    true
-                }
-
-                else -> false
-            }
-        }
-
-        val builder =
-            AlertDialog.Builder(requireActivity()).apply {
-                setPositiveButton(getString(R.string.recovery_full_password_continue), null)
-                setNegativeButton(getString(android.R.string.cancel), null)
-            }
-        alertDialog =
-            builder.create().apply {
-                requireActivity().updateAlertDialog(
-                    this,
-                    null,
-                    dialogBinding.root,
-                    getString(R.string.recovery_full_password_title),
-                )
-                getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { submit() }
-                getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener {
-                    isCancelled = true
-                    dismiss()
-                }
-                setOnCancelListener { isCancelled = true }
-            }
     }
 
     /**

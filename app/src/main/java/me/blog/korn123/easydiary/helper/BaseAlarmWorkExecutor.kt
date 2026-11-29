@@ -20,7 +20,9 @@ open class BaseAlarmWorkExecutor(
             when (alarm.workMode) {
                 AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL -> {
                     applicationScope.launch {
-                        exportRoomData()
+                        // A run has no way to ask for a password, so the schedule carries it: a password writes the
+                        // archive encrypted, and an empty value keeps the plain zip every earlier schedule produces.
+                        exportRoomData(password = alarm.backupPassword)
                     }
 
                     openNotification(alarm)
@@ -55,7 +57,8 @@ open class BaseAlarmWorkExecutor(
             return
         }
 
-        // The same two exports the manual full backup runs before FullBackupWorker packs the working directory.
+        // The same two exports the manual full backup runs before FullBackupWorker packs the working directory. The
+        // archive of the database stays plain here: FullBackupWorker encrypts the packed folder with alarm.backupPassword.
         context.exportLegacyRealmFile()
         context.exportRoomData()
         BackupOperations

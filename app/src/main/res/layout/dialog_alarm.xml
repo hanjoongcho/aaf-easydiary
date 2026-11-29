@@ -142,12 +142,50 @@
                     android:layout_height="wrap_content"
                     />
             </RadioGroup>
+            <View
+                android:background="?attr/colorPrimary"
+                android:layout_marginVertical="15dp"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                />
+            <com.simplemobiletools.commons.views.MyTextView
+                android:text="@string/schedule_description"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                style="@style/SettingsTitle"
+                />
+            <com.simplemobiletools.commons.views.MyEditText
+                android:id="@+id/edit_alarm_description"
+                android:paddingTop="0dp"
+                android:hint="@string/schedule_description_hint"
+                android:inputType="text|textAutoCorrect|textAutoComplete"
+                android:imeOptions="actionDone"
+                android:maxLines="1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/SettingsSummary"
+                >
+            </com.simplemobiletools.commons.views.MyEditText>
             <!--
-                Settings of the full backup into a folder the user picks. They are shown only while that schedule type is
-                selected, but they stay in the layout so switching the type back and forth keeps what was typed.
+                Backup options, which follow the schedule description because they refine what the backup does. The
+                divider above them is shown only while one of them is visible, so a schedule that does not back up
+                ends at its description.
+            -->
+            <View
+                android:id="@+id/view_backup_options_divider"
+                android:background="?attr/colorPrimary"
+                android:layout_marginVertical="15dp"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:visibility="gone"
+                />
+            <!--
+                Destination of the full backup, which is the only schedule type that writes into a folder the user picks
+                and decides how the file there is named. Shown only while that type is selected, but kept in the layout so
+                switching the type back and forth keeps what was typed.
             -->
             <LinearLayout
-                android:id="@+id/linear_full_backup_external_options"
+                android:id="@+id/linear_backup_external_folder_options"
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -171,6 +209,19 @@
                     tools:text="backups"
                     style="@style/SettingsSummary"
                     />
+            </LinearLayout>
+            <!--
+                Password of a backup, which both the database backup and the full backup read: the database backup writes
+                its archive into app-internal storage and the full backup into the folder above. It stays in the layout
+                while a schedule type that does not back up is selected, so switching back keeps what was typed.
+            -->
+            <LinearLayout
+                android:id="@+id/linear_backup_password_options"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                >
                 <com.simplemobiletools.commons.views.MyTextView
                     android:text="@string/schedule_backup_external_password"
                     android:layout_width="wrap_content"
@@ -183,19 +234,47 @@
                     android:layout_height="wrap_content"
                     style="@style/SettingsSummary"
                     />
-                <com.simplemobiletools.commons.views.MyEditText
-                    android:id="@+id/edit_alarm_backup_password"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/schedule_backup_external_password_hint"
-                    android:imeOptions="actionDone"
-                    android:importantForAutofill="no"
-                    android:inputType="textPassword"
-                    android:maxLines="1"
-                    android:paddingTop="0dp"
-                    style="@style/SettingsSummary"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
                     >
-                </com.simplemobiletools.commons.views.MyEditText>
+                    <com.simplemobiletools.commons.views.MyEditText
+                        android:id="@+id/edit_alarm_backup_password"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/schedule_backup_external_password_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:maxLines="1"
+                        android:paddingTop="0dp"
+                        style="@style/SettingsSummary"
+                        >
+                    </com.simplemobiletools.commons.views.MyEditText>
+                    <ImageButton
+                        android:id="@+id/button_alarm_backup_password_visibility"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_visibility_off"
+                        />
+                </LinearLayout>
+            </LinearLayout>
+            <!--
+                File handling of the full backup, which is the only schedule type that keeps a file in a folder of the
+                user's choice. Shown and kept in the layout as the folder above.
+            -->
+            <LinearLayout
+                android:id="@+id/linear_backup_external_file_mode_options"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                >
                 <com.simplemobiletools.commons.views.MyTextView
                     android:text="@string/schedule_backup_external_file_mode"
                     android:layout_width="wrap_content"
@@ -225,30 +304,6 @@
                         />
                 </RadioGroup>
             </LinearLayout>
-            <View
-                android:background="?attr/colorPrimary"
-                android:layout_marginVertical="15dp"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                />
-            <com.simplemobiletools.commons.views.MyTextView
-                android:text="@string/schedule_description"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                style="@style/SettingsTitle"
-                />
-            <com.simplemobiletools.commons.views.MyEditText
-                android:id="@+id/edit_alarm_description"
-                android:paddingTop="0dp"
-                android:hint="@string/schedule_description_hint"
-                android:inputType="text|textAutoCorrect|textAutoComplete"
-                android:imeOptions="actionDone"
-                android:maxLines="1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/SettingsSummary"
-                >
-            </com.simplemobiletools.commons.views.MyEditText>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 </ScrollView>
