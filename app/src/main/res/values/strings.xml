@@ -1255,8 +1255,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_external_password_description">The password encrypts the archive. Leave it empty to write an unencrypted zip file. A password cannot be recovered if you forget it.</string>
     <string name="schedule_backup_external_password_hint">Password</string>
     <string name="schedule_backup_external_file_mode">File handling</string>
-    <string name="schedule_backup_external_file_mode_overwrite">Overwrite a fixed file name (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">Create a new file on every run (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">Overwrite a fixed file name (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">Create a new file on every run (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">Please select the folder the backup is written to.</string>
     <string name="schedule_backup_external_folder_not_allowed">This folder cannot be used for a scheduled backup. Choose another folder.</string>
     <string name="schedule_backup_external_invalid_title">Backup folder needs to be selected again</string>

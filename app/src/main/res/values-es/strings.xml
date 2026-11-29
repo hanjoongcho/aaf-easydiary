@@ -1255,8 +1255,8 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_backup_external_password_description">La contraseña cifra el archivo. Si la dejas vacía se crea un archivo zip sin cifrar. Una contraseña olvidada no se puede recuperar.</string>
     <string name="schedule_backup_external_password_hint">Contraseña</string>
     <string name="schedule_backup_external_file_mode">Tratamiento del archivo</string>
-    <string name="schedule_backup_external_file_mode_overwrite">Sobrescribir un nombre de archivo fijo (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">Crear un archivo nuevo en cada ejecución (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">Sobrescribir un nombre de archivo fijo (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">Crear un archivo nuevo en cada ejecución (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">Selecciona la carpeta en la que se escribe la copia de seguridad.</string>
     <string name="schedule_backup_external_folder_not_allowed">Esta carpeta no se puede usar para una copia programada. Elige otra carpeta.</string>
     <string name="schedule_backup_external_invalid_title">Hay que volver a seleccionar la carpeta de copia</string>

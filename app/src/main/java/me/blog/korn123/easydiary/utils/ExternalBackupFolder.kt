@@ -281,7 +281,7 @@ object ExternalBackupFolder {
             Log.w(TAG, "deleting $documentUri failed", it)
         }.getOrDefault(false)
 
-    /** File name of the archive written in [mode], e.g. `easy_diary_backup.zip` or `easy_diary_backup_20261128_090000.zip`. */
+    /** File name of the archive written in [mode], e.g. `easy_diary.zip` or `easy_diary_20261128_090000.zip`. */
     fun archiveFileName(
         baseName: String,
         mode: Int,

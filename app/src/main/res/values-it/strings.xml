@@ -1255,8 +1255,8 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_external_password_description">La password crittografa l\'archivio. Se la lasci vuota viene creato un file zip non crittografato. Una password dimenticata non può essere recuperata.</string>
     <string name="schedule_backup_external_password_hint">Password</string>
     <string name="schedule_backup_external_file_mode">Gestione del file</string>
-    <string name="schedule_backup_external_file_mode_overwrite">Sovrascrivi un nome file fisso (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">Crea un nuovo file a ogni esecuzione (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">Sovrascrivi un nome file fisso (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">Crea un nuovo file a ogni esecuzione (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">Seleziona la cartella in cui viene scritto il backup.</string>
     <string name="schedule_backup_external_folder_not_allowed">Questa cartella non può essere usata per un backup programmato. Scegli un\'altra cartella.</string>
     <string name="schedule_backup_external_invalid_title">La cartella di backup deve essere scelta di nuovo</string>

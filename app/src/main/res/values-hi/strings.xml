@@ -1255,8 +1255,8 @@
     <string name="schedule_backup_external_password_description">पासवर्ड संग्रह को एन्क्रिप्ट करता है। खाली छोड़ने पर बिना एन्क्रिप्शन वाली zip फ़ाइल बनती है। भूला हुआ पासवर्ड वापस नहीं पाया जा सकता।</string>
     <string name="schedule_backup_external_password_hint">पासवर्ड</string>
     <string name="schedule_backup_external_file_mode">फ़ाइल प्रबंधन</string>
-    <string name="schedule_backup_external_file_mode_overwrite">स्थिर फ़ाइल नाम पर लिखें (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">हर बार नई फ़ाइल बनाएँ (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">स्थिर फ़ाइल नाम पर लिखें (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">हर बार नई फ़ाइल बनाएँ (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">कृपया वह फ़ोल्डर चुनें जिसमें बैकअप लिखा जाएगा।</string>
     <string name="schedule_backup_external_folder_not_allowed">यह फ़ोल्डर निर्धारित बैकअप के लिए उपयोग नहीं किया जा सकता। दूसरा फ़ोल्डर चुनें।</string>
     <string name="schedule_backup_external_invalid_title">बैकअप फ़ोल्डर फिर से चुनना होगा</string>

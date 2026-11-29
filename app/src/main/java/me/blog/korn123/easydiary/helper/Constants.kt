@@ -419,7 +419,7 @@ const val BACKUP_EXCEL_DIRECTORY = "${WORKING_DIRECTORY}Backup/Excel/"
 const val BACKUP_DB_DIRECTORY = "${WORKING_DIRECTORY}Backup/Database/"
 
 /** Base name of the archive a scheduled full backup writes into the folder the user picked. */
-const val EXTERNAL_FULL_BACKUP_FILE_BASE_NAME = "easy_diary_backup"
+const val EXTERNAL_FULL_BACKUP_FILE_BASE_NAME = "easy_diary"
 
 /** Timestamp added to the archive name in [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED]. */
 const val EXTERNAL_FULL_BACKUP_TIMESTAMP_PATTERN = "yyyyMMdd_HHmmss"
@@ -428,7 +428,7 @@ const val EXTERNAL_FULL_BACKUP_TIMESTAMP_PATTERN = "yyyyMMdd_HHmmss"
  * Name of the document a scheduled full backup is written to before it is renamed to its final name. A leading dot
  * keeps it out of the way of a folder sync tool in the usual case.
  */
-const val EXTERNAL_FULL_BACKUP_TEMP_FILE_NAME = ".easy_diary_backup.part"
+const val EXTERNAL_FULL_BACKUP_TEMP_FILE_NAME = ".easy_diary.part"
 
 /***************************************************************************************************
  *   Request code constants
@@ -771,7 +771,7 @@ object AlarmConstants {
     /** Replace one fixed file name on every run: one file, bounded space, friendly to a folder sync tool. */
     const val BACKUP_FILE_MODE_OVERWRITE = 0
 
-    /** Write a new `easy_diary_backup_<timestamp>.zip` on every run, like the database export already does. */
+    /** Write a new `easy_diary_<timestamp>.zip` on every run, like the database export already does. */
     const val BACKUP_FILE_MODE_TIMESTAMPED = 1
 }
 

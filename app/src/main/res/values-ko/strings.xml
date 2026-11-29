@@ -1255,8 +1255,8 @@
     <string name="schedule_backup_external_password_description">비밀번호는 압축 파일을 암호화합니다. 비워 두면 암호화하지 않은 zip 파일을 만듭니다. 잊어버린 비밀번호는 되찾을 수 없습니다.</string>
     <string name="schedule_backup_external_password_hint">비밀번호</string>
     <string name="schedule_backup_external_file_mode">파일 처리 방식</string>
-    <string name="schedule_backup_external_file_mode_overwrite">고정 파일명으로 덮어쓰기 (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">실행할 때마다 새 파일 만들기 (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">고정 파일명으로 덮어쓰기 (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">실행할 때마다 새 파일 만들기 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">백업 파일을 저장할 폴더를 선택해 주세요.</string>
     <string name="schedule_backup_external_folder_not_allowed">이 폴더는 스케줄 백업에 사용할 수 없습니다. 다른 폴더를 선택해 주세요.</string>
     <string name="schedule_backup_external_invalid_title">백업 폴더를 다시 선택해 주세요</string>

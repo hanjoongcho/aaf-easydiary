@@ -1255,8 +1255,8 @@
     <string name="schedule_backup_external_password_description">密碼會加密壓縮檔。留空則建立未加密的 zip 檔案。忘記的密碼無法找回。</string>
     <string name="schedule_backup_external_password_hint">密碼</string>
     <string name="schedule_backup_external_file_mode">檔案處理方式</string>
-    <string name="schedule_backup_external_file_mode_overwrite">以固定檔名覆寫 (easy_diary_backup.zip)</string>
-    <string name="schedule_backup_external_file_mode_timestamped">每次執行建立新檔案 (easy_diary_backup_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_file_mode_overwrite">以固定檔名覆寫 (easy_diary.zip)</string>
+    <string name="schedule_backup_external_file_mode_timestamped">每次執行建立新檔案 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
     <string name="schedule_backup_external_folder_required">請選擇儲存備份檔案的資料夾。</string>
     <string name="schedule_backup_external_folder_not_allowed">此資料夾不能用於排程備份。請選擇其他資料夾。</string>
     <string name="schedule_backup_external_invalid_title">請重新選擇備份資料夾</string>
