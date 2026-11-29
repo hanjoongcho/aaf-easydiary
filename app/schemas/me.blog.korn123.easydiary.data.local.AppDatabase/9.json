@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 9,
-    "identityHash": "151d4ca112704fcd823c08758f0f4fd0",
+    "identityHash": "6449256ad27bdc82dbacf775e4276cd3",
     "entities": [
       {
         "tableName": "diaries",
@@ -456,7 +456,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '151d4ca112704fcd823c08758f0f4fd0')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '6449256ad27bdc82dbacf775e4276cd3')"
     ]
   }
 }
