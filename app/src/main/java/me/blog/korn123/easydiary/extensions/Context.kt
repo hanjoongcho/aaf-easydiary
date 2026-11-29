@@ -2551,6 +2551,16 @@ suspend fun Context.importRoomData(
         // so an alarm the backup does not hold (or holds as disabled) stops waking the app up, and a
         // restored alarm that reuses an id is scheduled once below. AlarmManager and PendingIntent may
         // be used from this background thread.
+        //
+        // The zip password of a schedule is stored sealed with a key of the device that saved it, and a Keystore key
+        // never leaves the device: a row restored from another device - or from the platform backup after the
+        // Keystore was reset - carries an envelope nothing here can open. It is dropped to null before the insert, so
+        // the restored schedule writes a plain archive instead of passing the envelope text as its zip password, and
+        // the edit screen shows an empty field to type the password again. A value this device can open is kept as it
+        // is: storing its plaintext would only put the secret back into the database, and a legacy plaintext is left
+        // alone so a schedule saved before the envelope keeps running.
+        val passwordCipher = AlarmBackupPasswordCipher()
+        list.forEach { alarm -> alarm.backupPassword = passwordCipher.clearIfUndecryptable(alarm.backupPassword) }
         alarmRepository.getAllAlarms().forEach { cancelAlarmClock(it) }
         alarmRepository.deleteAllAlarms()
         alarmRepository.insertAllAlarms(list)

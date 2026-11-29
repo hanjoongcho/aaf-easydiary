@@ -44,6 +44,7 @@ import me.blog.korn123.easydiary.helper.NOTIFICATION_INFO
 import me.blog.korn123.easydiary.helper.NotificationConstants
 import me.blog.korn123.easydiary.helper.RoomConstants
 import me.blog.korn123.easydiary.helper.SettingConstants
+import me.blog.korn123.easydiary.helper.resolveScheduledBackupPassword
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
@@ -434,8 +435,9 @@ class FullBackupService : Service() {
         workStatus: WorkStatus,
     ) {
         // A scheduled run has no way to ask for a password, so the schedule carries it: a password writes the archive
-        // encrypted, and an empty value keeps the plain zip every earlier schedule uploads.
-        val roomPath = applicationContext.exportRoomData(password = alarm.backupPassword)
+        // encrypted, and an empty value keeps the plain zip every earlier schedule uploads. The row holds the sealed
+        // value, so it is opened here, right before the writer sees it.
+        val roomPath = applicationContext.exportRoomData(password = applicationContext.resolveScheduledBackupPassword(alarm))
         authManager.getLastSignedInAccount()?.let { account ->
             val dbFileName =
                 RoomConstants.DIARY_DB_NAME + "_" + DateUtils.getCurrentDateTime("yyyyMMdd_HHmmss") + ".zip"
