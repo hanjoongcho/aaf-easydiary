@@ -433,7 +433,9 @@ class FullBackupService : Service() {
         alarm: AlarmDomain,
         workStatus: WorkStatus,
     ) {
-        val roomPath = applicationContext.exportRoomData()
+        // A scheduled run has no way to ask for a password, so the schedule carries it: a password writes the archive
+        // encrypted, and an empty value keeps the plain zip every earlier schedule uploads.
+        val roomPath = applicationContext.exportRoomData(password = alarm.backupPassword)
         authManager.getLastSignedInAccount()?.let { account ->
             val dbFileName =
                 RoomConstants.DIARY_DB_NAME + "_" + DateUtils.getCurrentDateTime("yyyyMMdd_HHmmss") + ".zip"

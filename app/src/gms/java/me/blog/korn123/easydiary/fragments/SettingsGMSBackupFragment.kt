@@ -84,6 +84,7 @@ import me.blog.korn123.easydiary.helper.SETTING_FLAG_EXPORT_GOOGLE_DRIVE
 import me.blog.korn123.easydiary.helper.SETTING_FLAG_EXPORT_PHOTO_GOOGLE_DRIVE
 import me.blog.korn123.easydiary.helper.SETTING_FLAG_IMPORT_GOOGLE_DRIVE
 import me.blog.korn123.easydiary.helper.SETTING_FLAG_IMPORT_PHOTO_GOOGLE_DRIVE
+import me.blog.korn123.easydiary.helper.ZipHelper
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCardWithImage
@@ -399,11 +400,22 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
         }
     }
 
+    /**
+     * Asks for the optional zip password of the Drive database backup before anything is written, then uploads it.
+     *
+     * A blank pair of fields keeps the plain archive the Drive backup has always produced, and cancelling the dialog
+     * writes and uploads nothing. The scheduled Drive backup carries the same value on its schedule instead of asking.
+     */
     private fun backupDiaryRoom() {
+        showBackupPasswordDialog { password -> uploadRoomBackup(password) }
+    }
+
+    private fun uploadRoomBackup(password: String?) {
+        if (!isAdded) return
         requireActivity().holdCurrentOrientation()
         progressContainer.visibility = View.VISIBLE
         lifecycleScope.launch {
-            val roomPath = requireActivity().exportRoomData()
+            val roomPath = requireActivity().exportRoomData(password = password)
 
             val finalResult =
                 runCatching {
@@ -514,22 +526,8 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                                             itemInfo["id"] as String,
                                             destFile.absolutePath,
                                         )
-                                        requireActivity().run {
-                                            importRoomData(
-                                                destFile,
-                                                true,
-                                                isMergeData = false,
-                                                successCallback = { message ->
-                                                    makeSnackBar(message)
-                                                    refreshApp()
-                                                },
-                                                failCallback = { message ->
-                                                    makeSnackBar(message)
-                                                },
-                                            )
-                                        }
-                                        destFile.delete()
                                         progressContainer.visibility = View.GONE
+                                        routeDownloadedRoomArchive(destFile)
                                     }
                                     alertDialog?.cancel()
                                 }
@@ -557,6 +555,82 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                     progressContainer.visibility = View.GONE
                     requireActivity().clearHoldOrientation()
                 }
+        }
+    }
+
+    /**
+     * Routes a downloaded Drive backup by what it holds, before anything is imported.
+     *
+     * An archive without a password is imported exactly as it always was. An encrypted one asks for its password
+     * first, so a prompt that is cancelled or never answered cannot touch the current data. A file that cannot be read
+     * as a zip is reported as such instead of starting an import that would fail later.
+     *
+     * The downloaded copy is temporary: it is removed once the import is done, and as soon as the attempt is given up
+     * ([ZipHelper.ArchiveStatus.INVALID], a cancelled prompt, or a screen that is gone), so it cannot pile up in the
+     * `Backup/Database/` list the local restore screen shows.
+     */
+    private fun routeDownloadedRoomArchive(destFile: File) {
+        val zipHelper = ZipHelper(requireContext())
+        val archiveUri = Uri.fromFile(destFile)
+        lifecycleScope.launch {
+            val status =
+                withContext(Dispatchers.IO) {
+                    zipHelper.inspectArchive(archiveUri)
+                }
+            if (!isAdded) {
+                destFile.delete()
+                return@launch
+            }
+            when (status) {
+                ZipHelper.ArchiveStatus.PLAIN -> importRoomArchive(destFile, null)
+                ZipHelper.ArchiveStatus.ENCRYPTED ->
+                    showRecoveryPasswordDialog(
+                        archiveUri,
+                        onConfirmed = { password -> importRoomArchive(destFile, password) },
+                        onCancelled = {
+                            destFile.delete()
+                            activity?.clearHoldOrientation()
+                        },
+                    )
+
+                ZipHelper.ArchiveStatus.INVALID -> {
+                    destFile.delete()
+                    requireActivity().clearHoldOrientation()
+                    requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
+                }
+            }
+        }
+    }
+
+    /**
+     * Imports the database export of a downloaded Drive backup, carrying the password that unlocked it.
+     * A null [password] imports a plain archive exactly as before.
+     */
+    private fun importRoomArchive(
+        destFile: File,
+        password: String?,
+    ) {
+        val activity = activity ?: run {
+            destFile.delete()
+            return
+        }
+        progressContainer.visibility = View.VISIBLE
+        // The import runs in the activity scope, so leaving the settings screen does not cancel a restore half way
+        // through, the same way `Restore from internal storage` runs it.
+        activity.lifecycleScope.launch {
+            activity.importRoomData(
+                file = destFile,
+                deleteImportedFile = true,
+                isMergeData = false,
+                successCallback = { message ->
+                    activity.makeSnackBar(message)
+                    activity.refreshApp()
+                },
+                failCallback = { message -> activity.makeSnackBar(message) },
+                password = password,
+            )
+            destFile.delete()
+            progressContainer.visibility = View.GONE
         }
     }
 

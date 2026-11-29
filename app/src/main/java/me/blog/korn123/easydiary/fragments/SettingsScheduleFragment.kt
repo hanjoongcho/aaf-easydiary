@@ -344,14 +344,16 @@ class SettingsScheduleFragment : Fragment() {
                     }
 
                     /**
-                     * A password is read by both backup types, while the folder and the file handling only mean
-                     * something to the full backup into a folder.
+                     * A password is read by every backup type, while the folder and the file handling only mean something
+                     * to the full backup into a folder.
                      */
                     fun updateBackupOptionsVisibility() {
                         val isExternalFullBackup = targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL
-                        val isBackup =
-                            isExternalFullBackup || targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL
-                        linearBackupPasswordOptions.visibility = if (isBackup) View.VISIBLE else View.GONE
+                        val isPasswordBackup =
+                            isExternalFullBackup ||
+                                targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL ||
+                                targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS
+                        linearBackupPasswordOptions.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFolderOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFileModeOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
                     }
@@ -462,9 +464,9 @@ class SettingsScheduleFragment : Fragment() {
 
     /**
      * Keeps the settings of a backup on the schedule that runs one, and clears them on every other type: a schedule
-     * switched to diary writing, Google Drive or the calendar sync must not carry a folder and a password its runs never
-     * read. The folder and the file handling belong to the full backup into a folder, while the password is read by both
-     * backup types, so the app-internal database backup keeps it.
+     * switched to diary writing or the calendar sync must not carry a folder and a password its runs never read. The
+     * folder and the file handling belong to the full backup into a folder, while the password is read by every backup
+     * type, so the app-internal database backup and the Drive backup keep it.
      */
     private fun applyBackupOptions(
         alarm: AlarmDomain,
@@ -476,7 +478,8 @@ class SettingsScheduleFragment : Fragment() {
                 alarm.backupPassword = passwordInput?.takeIf { it.isNotEmpty() }
             }
 
-            AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL -> {
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL,
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> {
                 // The run that reads this value has no UI, so an empty field has to mean the plain archive explicitly.
                 alarm.backupPassword = passwordInput?.trim()?.takeIf { it.isNotEmpty() }
                 alarm.backupFolderUri = null
