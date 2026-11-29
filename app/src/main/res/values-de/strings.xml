@@ -804,6 +804,19 @@
         Scrollen im Querformat, Fotoenschutz gesperrter Tagebücher und Stabilität verbessert
     </string>
 
+    <string name="release_357">
+        v1.4.357.202611290 / 2026.11.29\n
+        Optionale ZIP-Passwortverschlüsselung für Voll-, Room-DB- und geplante Backups hinzugefügt\n
+        Geplantes vollständiges Backup in einen externen Ordner hinzugefügt\n
+        Passwörter für geplante Backups werden sicher im Android Keystore gespeichert\n
+        Serienaufzeichnung und Datumsnavigation der Heatmap im Dashboard hinzugefügt\n
+        Top-10-Diagramm für Tags hinzugefügt und Tags auf Dashboard- und Kalenderkarten angezeigt\n
+        Ein- und Ausklappen des Haupt-Bottom-Sheets und des D-Day-Bereichs im Dashboard unterstützt\n
+        Beschriftungen von Dashboard und Symbolauswahl in allen Sprachen lokalisiert\n
+        Compose-Dialoge vereinheitlicht sowie Theme, Lesbarkeit des Kalenders und Kontrast des Bottom-Sheets verbessert\n
+        Standort beim Bearbeiten von Einträgen beibehalten sowie Backup-Prüfung und Stabilität verbessert
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

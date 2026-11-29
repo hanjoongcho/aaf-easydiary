@@ -804,6 +804,19 @@
         Amélioration du défilement en mode paysage, de la protection des photos des journaux verrouillés et de la stabilité
     </string>
 
+    <string name="release_357">
+        v1.4.357.202611290 / 2026.11.29\n
+        Ajout d\'un chiffrement ZIP facultatif par mot de passe pour les sauvegardes complètes, de la base Room et planifiées\n
+        Ajout d\'une sauvegarde complète planifiée vers un dossier externe\n
+        Les mots de passe des sauvegardes planifiées sont stockés en toute sécurité dans Android Keystore\n
+        Ajout du suivi des séries d\'écriture et de la navigation par date sur la carte de chaleur du tableau de bord\n
+        Ajout d\'un graphique Top 10 des étiquettes et affichage des étiquettes sur les cartes du tableau de bord et du calendrier\n
+        Prise en charge du repli et du dépli du panneau inférieur principal et de la section D-Day du tableau de bord\n
+        Libellés du tableau de bord et du sélecteur de symboles traduits dans toutes les langues\n
+        Unification des boîtes de dialogue Compose et amélioration du thème, de la lisibilité du calendrier et du contraste du panneau inférieur\n
+        Conservation du lieu de la note lors de la modification et amélioration de la validation des sauvegardes et de la stabilité
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

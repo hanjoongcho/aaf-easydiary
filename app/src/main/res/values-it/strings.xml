@@ -804,6 +804,19 @@
         Migliorati lo scorrimento in orizzontale, la privacy delle foto dei diari bloccati e la stabilità
     </string>
 
+    <string name="release_357">
+        v1.4.357.202611290 / 2026.11.29\n
+        Aggiunta la crittografia ZIP opzionale con password per i backup completi, del database Room e pianificati\n
+        Aggiunto il backup completo pianificato su una cartella esterna\n
+        Le password dei backup pianificati sono archiviate in modo sicuro in Android Keystore\n
+        Aggiunti il conteggio delle serie di scrittura e la navigazione per data nella mappa di calore della dashboard\n
+        Aggiunto il grafico Top 10 delle etichette e visualizzazione delle etichette sulle schede della dashboard e del calendario\n
+        Supporto per comprimere ed espandere il pannello inferiore principale e la sezione D-Day della dashboard\n
+        Etichette della dashboard e del selettore dei simboli tradotte in tutte le lingue\n
+        Dialoghi Compose unificati e migliorati tema, leggibilità del calendario e contrasto del pannello inferiore\n
+        La posizione del diario viene mantenuta durante la modifica; migliorati la verifica dei backup e la stabilità
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -4,6 +4,17 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.357.202611290 (date: 2026.11.29)
+  * Add optional ZIP password encryption for full, Room DB, and scheduled backups
+  * Add scheduled full backup to an external folder
+  * Store scheduled backup passwords securely with Android Keystore
+  * Add writing streak tracking and heatmap date navigation to the dashboard
+  * Add a Top 10 tags chart and show tags on dashboard and calendar diary cards
+  * Support collapsing and expanding the main bottom sheet and the dashboard D-Day section
+  * Localize dashboard and symbol picker labels across supported languages
+  * Unify Compose dialogs and improve theme, calendar readability, and bottom sheet contrast
+  * Preserve diary location on edit and improve backup validation and stability
+
 # Changes in 1.4.356.202611250 (date: 2026.11.25)
   * Add multi-tag support, tag filtering, and tag management
   * Add built-in sketchpad for attaching drawings to diaries
