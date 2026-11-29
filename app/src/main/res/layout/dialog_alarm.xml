@@ -91,7 +91,7 @@
                 android:background="?attr/colorPrimary"
                 android:layout_marginVertical="15dp"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
+                android:layout_height="3dp"
                 />
             <com.simplemobiletools.commons.views.MyTextView
                 android:text="@string/schedule_type"
@@ -146,7 +146,7 @@
                 android:background="?attr/colorPrimary"
                 android:layout_marginVertical="15dp"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
+                android:layout_height="3dp"
                 />
             <com.simplemobiletools.commons.views.MyTextView
                 android:text="@string/schedule_description"
@@ -176,7 +176,7 @@
                 android:background="?attr/colorPrimary"
                 android:layout_marginVertical="15dp"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
+                android:layout_height="3dp"
                 android:visibility="gone"
                 />
             <!--
