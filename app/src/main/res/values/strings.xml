@@ -1162,6 +1162,21 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="pdf_export_continued">(continued)</string>
     <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
 
+    <!-- Tree view -->
+    <string name="tree_option_title">Tree View Options</string>
+    <string name="tree_option_node_full_path">Show node full path</string>
+    <string name="tree_option_stretch_card">Stretch item cards</string>
+    <string name="tree_search_hint">[Total: %d] category or title</string>
+    <string name="tree_search_clear">Clear</string>
+    <string name="tree_action_close">Close</string>
+    <string name="tree_action_new_entry">New Entry</string>
+    <string name="tree_action_today">TODAY</string>
+    <string name="tree_action_expand_all">Expand All</string>
+    <string name="tree_action_collapse_all">Collapse All</string>
+    <string name="tree_action_top">Top</string>
+    <string name="tree_action_bottom">Bottom</string>
+    <string name="tree_action_clear_focus">Clear Focus</string>
+
     <string name="sketchpad">Sketchpad</string>
     <string name="sketchpad_eraser">Eraser</string>
     <string name="sketchpad_undo">Undo</string>

@@ -1162,6 +1162,21 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="pdf_export_continued">(suite)</string>
     <string name="pdf_export_encrypted_entry_note">Cette entrée est chiffrée. Son contenu n’est pas inclus dans ce PDF.</string>
 
+    <!-- Tree view -->
+    <string name="tree_option_title">Options de la vue arborescente</string>
+    <string name="tree_option_node_full_path">Afficher le chemin complet des nœuds</string>
+    <string name="tree_option_stretch_card">Étirer les cartes des éléments</string>
+    <string name="tree_search_hint">[Total : %d] catégorie ou titre</string>
+    <string name="tree_search_clear">Effacer</string>
+    <string name="tree_action_close">Fermer</string>
+    <string name="tree_action_new_entry">Nouvelle entrée</string>
+    <string name="tree_action_today">AUJOURD’HUI</string>
+    <string name="tree_action_expand_all">Tout développer</string>
+    <string name="tree_action_collapse_all">Tout réduire</string>
+    <string name="tree_action_top">Haut</string>
+    <string name="tree_action_bottom">Bas</string>
+    <string name="tree_action_clear_focus">Effacer le focus</string>
+
     <string name="sketchpad">Bloc à croquis</string>
     <string name="sketchpad_eraser">Gomme</string>
     <string name="sketchpad_undo">Annuler</string>
