@@ -1141,26 +1141,26 @@
     <string name="language_system_default">सिस्टम डिफ़ॉल्ट</string>
 
     <!-- PDF export -->
-    <string name="pdf_export_title">Save as PDF</string>
-    <string name="pdf_export_export_selected">Export as PDF</string>
-    <string name="pdf_export_include_photos">Include photos</string>
-    <string name="pdf_export_text_only">Text only</string>
-    <string name="pdf_export_confirm_single_message">Save this entry as a PDF document.</string>
-    <string name="pdf_export_confirm_message">Save %d entries as a single PDF document.</string>
-    <string name="pdf_export_choose_photos">Choose whether to include attached photos.</string>
-    <string name="pdf_export_unencrypted_warning">The generated PDF file is not encrypted, so anyone who opens the file can read its contents.</string>
-    <string name="pdf_export_encrypted_entries_warning">%d encrypted entries will be exported without their contents. Export encrypted entries one at a time to enter the password.</string>
-    <string name="pdf_export_limit_exceeded">You can export up to %d entries at a time. Reduce the selection and try again.</string>
-    <string name="pdf_export_in_progress">Creating the PDF file…</string>
-    <string name="pdf_export_success">Saved the PDF file (%d pages).</string>
-    <string name="pdf_export_failed">Could not create the PDF file.</string>
-    <string name="pdf_export_open">Open</string>
-    <string name="pdf_export_share">Share</string>
-    <string name="pdf_export_close">Close</string>
-    <string name="pdf_export_no_app_to_open">There is no app that can open the PDF file.</string>
-    <string name="pdf_export_pin_guide">Enter the password of this encrypted entry. The generated PDF file itself is not encrypted.</string>
-    <string name="pdf_export_continued">(continued)</string>
-    <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
+    <string name="pdf_export_title">PDF के रूप में सहेजें</string>
+    <string name="pdf_export_export_selected">PDF के रूप में निर्यात करें</string>
+    <string name="pdf_export_include_photos">फ़ोटो शामिल करें</string>
+    <string name="pdf_export_text_only">केवल टेक्स्ट</string>
+    <string name="pdf_export_confirm_single_message">इस प्रविष्टि को PDF दस्तावेज़ के रूप में सहेजें।</string>
+    <string name="pdf_export_confirm_message">%d प्रविष्टियों को एक PDF दस्तावेज़ के रूप में सहेजें।</string>
+    <string name="pdf_export_choose_photos">चुनें कि संलग्न फ़ोटो शामिल करनी हैं या नहीं।</string>
+    <string name="pdf_export_unencrypted_warning">बनाई गई PDF फ़ाइल एन्क्रिप्टेड नहीं है, इसलिए फ़ाइल खोलने वाला कोई भी व्यक्ति उसकी सामग्री पढ़ सकता है।</string>
+    <string name="pdf_export_encrypted_entries_warning">%d एन्क्रिप्टेड प्रविष्टियाँ उनकी सामग्री के बिना निर्यात की जाएँगी। पासवर्ड दर्ज करने के लिए एन्क्रिप्टेड प्रविष्टियों को एक-एक करके निर्यात करें।</string>
+    <string name="pdf_export_limit_exceeded">आप एक बार में अधिकतम %d प्रविष्टियाँ निर्यात कर सकते हैं। चयन कम करें और फिर से प्रयास करें।</string>
+    <string name="pdf_export_in_progress">PDF फ़ाइल बनाई जा रही है…</string>
+    <string name="pdf_export_success">PDF फ़ाइल सहेजी गई (%d पृष्ठ)।</string>
+    <string name="pdf_export_failed">PDF फ़ाइल नहीं बनाई जा सकी।</string>
+    <string name="pdf_export_open">खोलें</string>
+    <string name="pdf_export_share">साझा करें</string>
+    <string name="pdf_export_close">बंद करें</string>
+    <string name="pdf_export_no_app_to_open">ऐसा कोई ऐप नहीं है जो PDF फ़ाइल खोल सके।</string>
+    <string name="pdf_export_pin_guide">इस एन्क्रिप्टेड प्रविष्टि का पासवर्ड दर्ज करें। बनाई गई PDF फ़ाइल स्वयं एन्क्रिप्टेड नहीं है।</string>
+    <string name="pdf_export_continued">(जारी)</string>
+    <string name="pdf_export_encrypted_entry_note">यह प्रविष्टि एन्क्रिप्टेड है। इसकी सामग्री इस PDF में शामिल नहीं है।</string>
 
     <string name="sketchpad">स्केचपैड</string>
     <string name="sketchpad_eraser">इरेज़र</string>

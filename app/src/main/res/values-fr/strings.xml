@@ -1141,26 +1141,26 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="language_system_default">Par défaut du système</string>
 
     <!-- PDF export -->
-    <string name="pdf_export_title">Save as PDF</string>
-    <string name="pdf_export_export_selected">Export as PDF</string>
-    <string name="pdf_export_include_photos">Include photos</string>
-    <string name="pdf_export_text_only">Text only</string>
-    <string name="pdf_export_confirm_single_message">Save this entry as a PDF document.</string>
-    <string name="pdf_export_confirm_message">Save %d entries as a single PDF document.</string>
-    <string name="pdf_export_choose_photos">Choose whether to include attached photos.</string>
-    <string name="pdf_export_unencrypted_warning">The generated PDF file is not encrypted, so anyone who opens the file can read its contents.</string>
-    <string name="pdf_export_encrypted_entries_warning">%d encrypted entries will be exported without their contents. Export encrypted entries one at a time to enter the password.</string>
-    <string name="pdf_export_limit_exceeded">You can export up to %d entries at a time. Reduce the selection and try again.</string>
-    <string name="pdf_export_in_progress">Creating the PDF file…</string>
-    <string name="pdf_export_success">Saved the PDF file (%d pages).</string>
-    <string name="pdf_export_failed">Could not create the PDF file.</string>
-    <string name="pdf_export_open">Open</string>
-    <string name="pdf_export_share">Share</string>
-    <string name="pdf_export_close">Close</string>
-    <string name="pdf_export_no_app_to_open">There is no app that can open the PDF file.</string>
-    <string name="pdf_export_pin_guide">Enter the password of this encrypted entry. The generated PDF file itself is not encrypted.</string>
-    <string name="pdf_export_continued">(continued)</string>
-    <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
+    <string name="pdf_export_title">Enregistrer en PDF</string>
+    <string name="pdf_export_export_selected">Exporter en PDF</string>
+    <string name="pdf_export_include_photos">Inclure les photos</string>
+    <string name="pdf_export_text_only">Texte uniquement</string>
+    <string name="pdf_export_confirm_single_message">Enregistrer cette entrée au format PDF.</string>
+    <string name="pdf_export_confirm_message">Enregistrer %d entrées dans un seul document PDF.</string>
+    <string name="pdf_export_choose_photos">Choisissez si vous souhaitez inclure les photos jointes.</string>
+    <string name="pdf_export_unencrypted_warning">Le fichier PDF généré n’est pas chiffré, donc toute personne qui l’ouvre peut en lire le contenu.</string>
+    <string name="pdf_export_encrypted_entries_warning">%d entrées chiffrées seront exportées sans leur contenu. Exportez les entrées chiffrées une par une pour saisir le mot de passe.</string>
+    <string name="pdf_export_limit_exceeded">Vous pouvez exporter jusqu’à %d entrées à la fois. Réduisez la sélection et réessayez.</string>
+    <string name="pdf_export_in_progress">Création du fichier PDF…</string>
+    <string name="pdf_export_success">Fichier PDF enregistré (%d pages).</string>
+    <string name="pdf_export_failed">Impossible de créer le fichier PDF.</string>
+    <string name="pdf_export_open">Ouvrir</string>
+    <string name="pdf_export_share">Partager</string>
+    <string name="pdf_export_close">Fermer</string>
+    <string name="pdf_export_no_app_to_open">Aucune application ne peut ouvrir le fichier PDF.</string>
+    <string name="pdf_export_pin_guide">Saisissez le mot de passe de cette entrée chiffrée. Le fichier PDF généré n’est pas chiffré.</string>
+    <string name="pdf_export_continued">(suite)</string>
+    <string name="pdf_export_encrypted_entry_note">Cette entrée est chiffrée. Son contenu n’est pas inclus dans ce PDF.</string>
 
     <string name="sketchpad">Bloc à croquis</string>
     <string name="sketchpad_eraser">Gomme</string>

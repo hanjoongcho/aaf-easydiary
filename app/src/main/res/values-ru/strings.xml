@@ -1141,26 +1141,26 @@
     <string name="language_system_default">По умолчанию</string>
 
     <!-- PDF export -->
-    <string name="pdf_export_title">Save as PDF</string>
-    <string name="pdf_export_export_selected">Export as PDF</string>
-    <string name="pdf_export_include_photos">Include photos</string>
-    <string name="pdf_export_text_only">Text only</string>
-    <string name="pdf_export_confirm_single_message">Save this entry as a PDF document.</string>
-    <string name="pdf_export_confirm_message">Save %d entries as a single PDF document.</string>
-    <string name="pdf_export_choose_photos">Choose whether to include attached photos.</string>
-    <string name="pdf_export_unencrypted_warning">The generated PDF file is not encrypted, so anyone who opens the file can read its contents.</string>
-    <string name="pdf_export_encrypted_entries_warning">%d encrypted entries will be exported without their contents. Export encrypted entries one at a time to enter the password.</string>
-    <string name="pdf_export_limit_exceeded">You can export up to %d entries at a time. Reduce the selection and try again.</string>
-    <string name="pdf_export_in_progress">Creating the PDF file…</string>
-    <string name="pdf_export_success">Saved the PDF file (%d pages).</string>
-    <string name="pdf_export_failed">Could not create the PDF file.</string>
-    <string name="pdf_export_open">Open</string>
-    <string name="pdf_export_share">Share</string>
-    <string name="pdf_export_close">Close</string>
-    <string name="pdf_export_no_app_to_open">There is no app that can open the PDF file.</string>
-    <string name="pdf_export_pin_guide">Enter the password of this encrypted entry. The generated PDF file itself is not encrypted.</string>
-    <string name="pdf_export_continued">(continued)</string>
-    <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
+    <string name="pdf_export_title">Сохранить как PDF</string>
+    <string name="pdf_export_export_selected">Экспортировать как PDF</string>
+    <string name="pdf_export_include_photos">Включить фотографии</string>
+    <string name="pdf_export_text_only">Только текст</string>
+    <string name="pdf_export_confirm_single_message">Сохранить эту запись как документ PDF.</string>
+    <string name="pdf_export_confirm_message">Сохранить %d записей в один документ PDF.</string>
+    <string name="pdf_export_choose_photos">Выберите, включать ли прикреплённые фотографии.</string>
+    <string name="pdf_export_unencrypted_warning">Созданный PDF-файл не зашифрован, поэтому любой, кто его откроет, сможет прочитать его содержимое.</string>
+    <string name="pdf_export_encrypted_entries_warning">%d зашифрованных записей будут экспортированы без содержимого. Экспортируйте зашифрованные записи по одной, чтобы ввести пароль.</string>
+    <string name="pdf_export_limit_exceeded">За один раз можно экспортировать не более %d записей. Уменьшите выбор и повторите попытку.</string>
+    <string name="pdf_export_in_progress">Создание PDF-файла…</string>
+    <string name="pdf_export_success">PDF-файл сохранён (%d стр.).</string>
+    <string name="pdf_export_failed">Не удалось создать PDF-файл.</string>
+    <string name="pdf_export_open">Открыть</string>
+    <string name="pdf_export_share">Поделиться</string>
+    <string name="pdf_export_close">Закрыть</string>
+    <string name="pdf_export_no_app_to_open">Нет приложения, которое может открыть PDF-файл.</string>
+    <string name="pdf_export_pin_guide">Введите пароль этой зашифрованной записи. Сам созданный PDF-файл не зашифрован.</string>
+    <string name="pdf_export_continued">(продолжение)</string>
+    <string name="pdf_export_encrypted_entry_note">Эта запись зашифрована. Её содержимое не включено в этот PDF.</string>
 
     <string name="sketchpad">Блокнот для рисования</string>
     <string name="sketchpad_eraser">Ластик</string>
