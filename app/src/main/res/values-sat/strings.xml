@@ -1271,6 +1271,9 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_external_folder_not_allowed">This folder cannot be used for a scheduled backup. Choose another folder.</string>
     <string name="schedule_backup_external_invalid_title">Backup folder needs to be selected again</string>
     <string name="schedule_backup_external_invalid_message">The scheduled full backup could not write to its folder because access to the folder was lost or the folder no longer exists. Open Schedule setting, edit the schedule and choose the folder again.</string>
+    <string name="schedule_backup_password_unreadable_title">Scheduled backup turned off</string>
+    <string name="schedule_backup_password_unreadable_message">The backup password saved for this schedule could not be opened on this device, so the scheduled backup was skipped and the schedule was turned off. Open the schedule settings, enter the backup password again and turn the schedule on.</string>
+    <string name="schedule_backup_password_unreadable_restored_message">The backup password saved for this restored schedule could not be opened on this device, so the schedule was turned off. Open the schedule settings, enter the backup password again and turn the schedule on.</string>
     <string name="symbol_filter_picker_title">Symbol Picker</string>
     <string name="symbol_filter_picker_confirm">Confirm</string>
     <string name="symbol_filter_picker_remove">Remove symbol</string>

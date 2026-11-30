@@ -4,7 +4,6 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import me.blog.korn123.easydiary.domain.model.Alarm
-import me.blog.korn123.easydiary.extensions.alarmRepository
 import java.security.KeyStore
 import java.util.Base64
 import javax.crypto.Cipher
@@ -76,11 +75,29 @@ class AlarmBackupPasswordCipher(
     fun isEncrypted(stored: String?): Boolean = stored?.startsWith(Envelope.PREFIX) == true
 
     /**
-     * The value to keep when a row arrives from somewhere else, which is what a restore does: an envelope this device
-     * can open stays as it is - storing its plaintext instead would only move the secret back into the database - and
-     * one it cannot open is dropped to null, so the restored schedule writes a plain archive.
+     * What a restore keeps of one restored row, and whether that row's schedule had to be turned off.
+     *
+     * A row arrives here from another device, from a device-to-device transfer or from the platform backup, and the
+     * Keystore key that sealed its password never leaves the device that sealed it, so the envelope may well be one
+     * nothing here can open. Keeping it would hand the envelope text to the archive writer as if it were the password
+     * and lock every later archive with a value nobody knows, so it is dropped. A schedule that was on is turned off
+     * too, and the caller tells the user: a run without the password would write the archive in plain form, which is
+     * exactly what the user asked not to happen when they set one. A row that was already off only loses the value,
+     * silently - there is no run to explain and turning off what is off says nothing.
+     *
+     * A value this device can open, a legacy plaintext password and a row without one are left as they are: the first
+     * two keep working, and the last has nothing to repair.
+     *
+     * @return true when the row's schedule was turned off and the user has to be told.
      */
-    fun clearIfUndecryptable(stored: String?): String? = if (isEncrypted(stored) && decrypt(stored) == null) null else stored
+    fun repairBackupPasswordForRestore(alarm: Alarm): Boolean {
+        val stored = alarm.backupPassword ?: return false
+        if (!isEncrypted(stored) || decrypt(stored) != null) return false
+        alarm.backupPassword = null
+        if (!alarm.isEnabled) return false
+        alarm.isEnabled = false
+        return true
+    }
 
     /** The envelope format alone, so the parsing rules can be reasoned about without a Keystore. */
     private object Envelope {
@@ -189,34 +206,42 @@ class AndroidKeystoreAead : AlarmBackupPasswordCipher.Aead {
     }
 }
 
+/** What a scheduled run should do with the password its row carries. */
+sealed interface ScheduledBackupPassword {
+    /**
+     * The password to write the archive with; null writes the plain archive, which is what a schedule without a
+     * password asks for and what every schedule written before the envelope produced.
+     */
+    data class Opened(
+        val password: String?,
+    ) : ScheduledBackupPassword
+
+    /**
+     * The row holds an envelope this device cannot open, so the run must not write an archive at all: a plain archive
+     * would be exactly what the user believed was encrypted, and the envelope text itself is not a password anyone
+     * knows. The run turns the schedule off instead - see `disableScheduleWithUnreadableBackupPassword`.
+     */
+    data object Unavailable : ScheduledBackupPassword
+}
+
 /**
- * The password a scheduled run writes its archive with, or null when the schedule carries none.
+ * The password a scheduled run writes its archive with, or the reason it must not write one.
  *
  * The row holds the envelope, so an unattended run has to open it before the archive writer sees the value - handing
  * the envelope text itself to `exportRoomData()` or `BackupOperations` would lock the archive with a password nobody
  * knows. A legacy value without the prefix is returned as it stands, which keeps schedules saved before this change
  * writing the archives they always wrote.
  *
- * An envelope this device cannot open leaves the run with no password and clears it on the row: the schedule keeps
- * producing backups instead of failing on every run, the archive is one the user can open without a password, and the
- * edit screen shows an empty field where the password can be typed again.
+ * An envelope this device cannot open [ScheduledBackupPassword.Unavailable] rather than an empty password: the user
+ * asked for an encrypted archive, so falling back to a plain one would leave a readable copy where they expect a
+ * locked one. The row is left untouched here; the caller turns the schedule off and reports it, so a run that cannot
+ * open the password is skipped instead of repeated.
  */
-suspend fun Context.resolveScheduledBackupPassword(alarm: Alarm): String? {
+fun Context.resolveScheduledBackupPassword(alarm: Alarm): ScheduledBackupPassword {
     val stored = alarm.backupPassword
     val cipher = AlarmBackupPasswordCipher()
-    if (!cipher.isEncrypted(stored)) return stored
-    cipher.decrypt(stored)?.let { return it }
-
-    alarm.backupPassword = null
-    // The repair is best effort: a failure to write it must not fail the run it was made for, because the archive is
-    // written without a password either way.
-    try {
-        alarmRepository.getAlarmById(alarm.alarmId)?.let { row ->
-            row.backupPassword = null
-            alarmRepository.updateAlarm(row)
-        }
-    } catch (e: Exception) {
-        e.printStackTrace()
-    }
-    return null
+    if (!cipher.isEncrypted(stored)) return ScheduledBackupPassword.Opened(stored)
+    return cipher.decrypt(stored)
+        ?.let { ScheduledBackupPassword.Opened(it) }
+        ?: ScheduledBackupPassword.Unavailable
 }
