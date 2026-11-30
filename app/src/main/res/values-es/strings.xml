@@ -1271,6 +1271,9 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_backup_external_folder_not_allowed">Esta carpeta no se puede usar para una copia programada. Elige otra carpeta.</string>
     <string name="schedule_backup_external_invalid_title">Hay que volver a seleccionar la carpeta de copia</string>
     <string name="schedule_backup_external_invalid_message">La copia completa programada no pudo escribir en su carpeta porque se perdió el acceso a ella o la carpeta ya no existe. Abre los ajustes de programación, edita la programación y elige la carpeta de nuevo.</string>
+    <string name="schedule_backup_password_unreadable_title">Copia programada desactivada</string>
+    <string name="schedule_backup_password_unreadable_message">No se pudo abrir en este dispositivo la contraseña de copia guardada para esta programación, así que la copia programada se omitió y la programación se desactivó. Abre los ajustes de programación, vuelve a introducir la contraseña de copia y activa la programación.</string>
+    <string name="schedule_backup_password_unreadable_restored_message">No se pudo abrir en este dispositivo la contraseña de copia guardada para esta programación restaurada, así que la programación se desactivó. Abre los ajustes de programación, vuelve a introducir la contraseña de copia y activa la programación.</string>
     <string name="symbol_filter_picker_title">Selector de símbolos</string>
     <string name="symbol_filter_picker_confirm">Confirmar</string>
     <string name="symbol_filter_picker_remove">Quitar símbolo</string>

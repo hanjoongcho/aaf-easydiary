@@ -1271,6 +1271,9 @@
     <string name="schedule_backup_external_folder_not_allowed">यह फ़ोल्डर निर्धारित बैकअप के लिए उपयोग नहीं किया जा सकता। दूसरा फ़ोल्डर चुनें।</string>
     <string name="schedule_backup_external_invalid_title">बैकअप फ़ोल्डर फिर से चुनना होगा</string>
     <string name="schedule_backup_external_invalid_message">निर्धारित पूर्ण बैकअप अपने फ़ोल्डर में नहीं लिख सका क्योंकि उस तक पहुँच चली गई या फ़ोल्डर अब मौजूद नहीं है। शेड्यूल सेटिंग खोलें, शेड्यूल संपादित करें और फ़ोल्डर फिर से चुनें।</string>
+    <string name="schedule_backup_password_unreadable_title">निर्धारित बैकअप बंद कर दिया गया</string>
+    <string name="schedule_backup_password_unreadable_message">इस शेड्यूल के लिए सहेजा गया बैकअप पासवर्ड इस डिवाइस पर नहीं खोला जा सका, इसलिए निर्धारित बैकअप छोड़ दिया गया और शेड्यूल बंद कर दिया गया। शेड्यूल सेटिंग खोलें, बैकअप पासवर्ड फिर से दर्ज करें और शेड्यूल चालू करें।</string>
+    <string name="schedule_backup_password_unreadable_restored_message">इस पुनर्स्थापित शेड्यूल के लिए सहेजा गया बैकअप पासवर्ड इस डिवाइस पर नहीं खोला जा सका, इसलिए शेड्यूल बंद कर दिया गया। शेड्यूल सेटिंग खोलें, बैकअप पासवर्ड फिर से दर्ज करें और शेड्यूल चालू करें।</string>
     <string name="symbol_filter_picker_title">प्रतीक चयनकर्ता</string>
     <string name="symbol_filter_picker_confirm">पुष्टि करें</string>
     <string name="symbol_filter_picker_remove">प्रतीक हटाएँ</string>

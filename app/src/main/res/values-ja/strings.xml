@@ -1271,6 +1271,9 @@
     <string name="schedule_backup_external_folder_not_allowed">このフォルダはスケジュールバックアップに使用できません。別のフォルダを選択してください。</string>
     <string name="schedule_backup_external_invalid_title">バックアップフォルダを選択し直してください</string>
     <string name="schedule_backup_external_invalid_message">スケジュールされたフルバックアップは、フォルダへのアクセスが失われたかフォルダが削除されたため書き込めませんでした。スケジュール設定を開き、該当するスケジュールを編集してフォルダを選択し直してください。</string>
+    <string name="schedule_backup_password_unreadable_title">スケジュールバックアップをオフにしました</string>
+    <string name="schedule_backup_password_unreadable_message">このスケジュールに保存されたバックアップパスワードをこの端末で開けなかったため、スケジュールバックアップを実行せずスケジュールをオフにしました。スケジュール設定を開き、バックアップパスワードを再入力してスケジュールをオンにしてください。</string>
+    <string name="schedule_backup_password_unreadable_restored_message">復元されたスケジュールに保存されたバックアップパスワードをこの端末で開けなかったため、スケジュールをオフにしました。スケジュール設定を開き、バックアップパスワードを再入力してスケジュールをオンにしてください。</string>
     <string name="symbol_filter_picker_title">シンボル選択</string>
     <string name="symbol_filter_picker_confirm">確定</string>
     <string name="symbol_filter_picker_remove">シンボルを削除</string>

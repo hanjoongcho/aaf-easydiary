@@ -1271,6 +1271,9 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="schedule_backup_external_folder_not_allowed">Ce dossier ne peut pas servir à une sauvegarde programmée. Choisissez un autre dossier.</string>
     <string name="schedule_backup_external_invalid_title">Le dossier de sauvegarde doit être choisi à nouveau</string>
     <string name="schedule_backup_external_invalid_message">La sauvegarde complète programmée n\'a pas pu écrire dans son dossier, car l\'accès a été perdu ou le dossier n\'existe plus. Ouvrez les réglages de programmation, modifiez la programmation et choisissez à nouveau le dossier.</string>
+    <string name="schedule_backup_password_unreadable_title">Sauvegarde programmée désactivée</string>
+    <string name="schedule_backup_password_unreadable_message">Le mot de passe de sauvegarde enregistré pour cette programmation n\'a pas pu être ouvert sur cet appareil ; la sauvegarde programmée a donc été ignorée et la programmation désactivée. Ouvrez les réglages de programmation, saisissez à nouveau le mot de passe de sauvegarde et activez la programmation.</string>
+    <string name="schedule_backup_password_unreadable_restored_message">Le mot de passe de sauvegarde enregistré pour cette programmation restaurée n\'a pas pu être ouvert sur cet appareil ; la programmation a donc été désactivée. Ouvrez les réglages de programmation, saisissez à nouveau le mot de passe de sauvegarde et activez la programmation.</string>
     <string name="symbol_filter_picker_title">Sélecteur de symboles</string>
     <string name="symbol_filter_picker_confirm">Confirmer</string>
     <string name="symbol_filter_picker_remove">Retirer le symbole</string>

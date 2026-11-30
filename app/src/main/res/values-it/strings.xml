@@ -1271,6 +1271,9 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_external_folder_not_allowed">Questa cartella non può essere usata per un backup programmato. Scegli un\'altra cartella.</string>
     <string name="schedule_backup_external_invalid_title">La cartella di backup deve essere scelta di nuovo</string>
     <string name="schedule_backup_external_invalid_message">Il backup completo programmato non ha potuto scrivere nella sua cartella perché l\'accesso è stato perso o la cartella non esiste più. Apri le impostazioni della programmazione, modifica la programmazione e scegli di nuovo la cartella.</string>
+    <string name="schedule_backup_password_unreadable_title">Backup programmato disattivato</string>
+    <string name="schedule_backup_password_unreadable_message">La password di backup salvata per questa programmazione non può essere aperta su questo dispositivo, quindi il backup programmato è stato saltato e la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
+    <string name="schedule_backup_password_unreadable_restored_message">La password di backup salvata per questa programmazione ripristinata non può essere aperta su questo dispositivo, quindi la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
     <string name="symbol_filter_picker_title">Selettore di simboli</string>
     <string name="symbol_filter_picker_confirm">Conferma</string>
     <string name="symbol_filter_picker_remove">Rimuovi simbolo</string>

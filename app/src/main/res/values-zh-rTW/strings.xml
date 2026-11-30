@@ -1271,6 +1271,9 @@
     <string name="schedule_backup_external_folder_not_allowed">此資料夾不能用於排程備份。請選擇其他資料夾。</string>
     <string name="schedule_backup_external_invalid_title">請重新選擇備份資料夾</string>
     <string name="schedule_backup_external_invalid_message">排程完整備份因失去資料夾存取權或資料夾已刪除而無法寫入檔案。請開啟排程設定，編輯該排程並重新選擇資料夾。</string>
+    <string name="schedule_backup_password_unreadable_title">排程備份已關閉</string>
+    <string name="schedule_backup_password_unreadable_message">無法在此裝置上開啟此排程儲存的備份密碼，因此已略過排程備份並關閉此排程。請開啟排程設定，重新輸入備份密碼並開啟此排程。</string>
+    <string name="schedule_backup_password_unreadable_restored_message">無法在此裝置上開啟此還原排程儲存的備份密碼，因此已關閉此排程。請開啟排程設定，重新輸入備份密碼並開啟此排程。</string>
     <string name="symbol_filter_picker_title">選擇符號</string>
     <string name="symbol_filter_picker_confirm">確認</string>
     <string name="symbol_filter_picker_remove">移除符號</string>
