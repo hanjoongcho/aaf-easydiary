@@ -10,6 +10,8 @@
         <!-- 백업에서 제외할 항목 (보안이 중요한 데이터나 임시 파일) -->
         <exclude domain="file" path="cache" />
         <exclude domain="file" path="no_backup" />
+        <!-- PIN·지문 잠금 설정만 담은 파일이라 복원된 기기에서는 잠금 없이 시작하도록 제외합니다. -->
+        <exclude domain="sharedpref" path="aaf_lock_prefs.xml" />
     </cloud-backup>
 
     <!-- 기기 간 전송(Device-to-device transfer) 설정을 정의합니다. -->
@@ -19,5 +21,7 @@
         <include domain="file" />
 
         <exclude domain="file" path="cache" />
+        <!-- 클라우드 백업과 같은 이유로 잠금 설정 파일은 전송하지 않습니다. -->
+        <exclude domain="sharedpref" path="aaf_lock_prefs.xml" />
     </device-transfer>
 </data-extraction-rules>

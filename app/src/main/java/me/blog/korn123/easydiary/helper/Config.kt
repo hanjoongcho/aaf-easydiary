@@ -15,6 +15,7 @@ import me.blog.korn123.easydiary.enums.DateTimeFormat
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
+import java.security.KeyStore
 import java.util.*
 import me.blog.korn123.easydiary.domain.model.PhotoUri as PhotoUriDomain
 
@@ -30,6 +31,13 @@ class Config(
 ) {
     private val legacyPrefs = PreferenceManager.getDefaultSharedPreferences(context)!!
     private val prefs = context.getSharedPrefs()
+
+    /** The PIN and fingerprint lock state, in a file of its own so [LOCK_PREFS_NAME] can be excluded from a backup. */
+    private val lockPrefs = context.getSharedPreferences(LOCK_PREFS_NAME, Context.MODE_PRIVATE)
+
+    init {
+        migrateLockPreferencesOnce()
+    }
 
     // / ------------------------------------------------------------------
     // / Simple Mobile Tools properties
@@ -65,8 +73,8 @@ class Config(
     // / Awesome Application Factory legacy properties
     // / ------------------------------------------------------------------
     var aafPinLockPauseMillis: Long
-        get() = prefs.getLong(AAF_PIN_LOCK_PAUSE_MILLIS, 0L)
-        set(aafPinLockPauseMillis) = prefs.edit { putLong(AAF_PIN_LOCK_PAUSE_MILLIS, aafPinLockPauseMillis) }
+        get() = lockPrefs.getLong(AAF_PIN_LOCK_PAUSE_MILLIS, 0L)
+        set(aafPinLockPauseMillis) = lockPrefs.edit { putLong(AAF_PIN_LOCK_PAUSE_MILLIS, aafPinLockPauseMillis) }
 
     var isThemeChanged: Boolean
         get() = prefs.getBoolean(AAF_THEME_CHANGE, false)
@@ -95,8 +103,8 @@ class Config(
         set(settingFontName) = legacyPrefs.edit { putString(SETTING_FONT_NAME, settingFontName) }
 
     var aafPinLockSavedPassword: String
-        get() = legacyPrefs.getString(APP_LOCK_SAVED_PASSWORD, APP_LOCK_DEFAULT_PASSWORD)!!
-        set(aafPinLockSavedPassword) = legacyPrefs.edit { putString(APP_LOCK_SAVED_PASSWORD, aafPinLockSavedPassword) }
+        get() = lockPrefs.getString(APP_LOCK_SAVED_PASSWORD, APP_LOCK_DEFAULT_PASSWORD)!!
+        set(aafPinLockSavedPassword) = lockPrefs.edit { putString(APP_LOCK_SAVED_PASSWORD, aafPinLockSavedPassword) }
 
     var previousActivity: Int
         get() = legacyPrefs.getInt(PREVIOUS_ACTIVITY, -1)
@@ -111,8 +119,8 @@ class Config(
         set(diarySearchQueryCaseSensitive) = legacyPrefs.edit { putBoolean(DIARY_SEARCH_QUERY_CASE_SENSITIVE, diarySearchQueryCaseSensitive) }
 
     var aafPinLockEnable: Boolean
-        get() = legacyPrefs.getBoolean(APP_LOCK_ENABLE, false)
-        set(aafPinLockEnable) = legacyPrefs.edit { putBoolean(APP_LOCK_ENABLE, aafPinLockEnable) }
+        get() = lockPrefs.getBoolean(APP_LOCK_ENABLE, false)
+        set(aafPinLockEnable) = lockPrefs.edit { putBoolean(APP_LOCK_ENABLE, aafPinLockEnable) }
 
     var lineSpacingScaleFactor: Float
         get() = legacyPrefs.getFloat(LINE_SPACING_SCALE_FACTOR, LINE_SPACING_SCALE_DEFAULT)
@@ -135,20 +143,20 @@ class Config(
 //        set(multiPickerEnable) = prefs.edit().putBoolean(SETTING_MULTIPLE_PICKER, multiPickerEnable).apply()
 
     var fingerprintLockEnable: Boolean
-        get() = prefs.getBoolean(SETTING_FINGERPRINT_LOCK, false)
-        set(fingerprintLockEnable) = prefs.edit { putBoolean(SETTING_FINGERPRINT_LOCK, fingerprintLockEnable) }
+        get() = lockPrefs.getBoolean(SETTING_FINGERPRINT_LOCK, false)
+        set(fingerprintLockEnable) = lockPrefs.edit { putBoolean(SETTING_FINGERPRINT_LOCK, fingerprintLockEnable) }
 
     var fingerprintEncryptData: String
-        get() = prefs.getString(FINGERPRINT_ENCRYPT_DATA, String.EMPTY) ?: String.EMPTY
-        set(fingerprintEncryptData) = prefs.edit { putString(FINGERPRINT_ENCRYPT_DATA, fingerprintEncryptData) }
+        get() = lockPrefs.getString(FINGERPRINT_ENCRYPT_DATA, String.EMPTY) ?: String.EMPTY
+        set(fingerprintEncryptData) = lockPrefs.edit { putString(FINGERPRINT_ENCRYPT_DATA, fingerprintEncryptData) }
 
     var fingerprintEncryptDataIV: String
-        get() = prefs.getString(FINGERPRINT_ENCRYPT_DATA_IV, String.EMPTY) ?: String.EMPTY
-        set(fingerprintEncryptDataIV) = prefs.edit { putString(FINGERPRINT_ENCRYPT_DATA_IV, fingerprintEncryptDataIV) }
+        get() = lockPrefs.getString(FINGERPRINT_ENCRYPT_DATA_IV, String.EMPTY) ?: String.EMPTY
+        set(fingerprintEncryptDataIV) = lockPrefs.edit { putString(FINGERPRINT_ENCRYPT_DATA_IV, fingerprintEncryptDataIV) }
 
     var fingerprintAuthenticationFailCount: Int
-        get() = prefs.getInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, 0)
-        set(fingerprintAuthenticationFailCount) = prefs.edit { putInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, fingerprintAuthenticationFailCount) }
+        get() = lockPrefs.getInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, 0)
+        set(fingerprintAuthenticationFailCount) = lockPrefs.edit { putInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, fingerprintAuthenticationFailCount) }
 
     var enableCardViewPolicy: Boolean
         get() = prefs.getBoolean(ENABLE_CARD_VIEW_POLICY, true)
@@ -398,7 +406,129 @@ class Config(
         }
         set(value) = prefs.edit { putString(SETTING_CUSTOM_SYMBOL_PATHS, Gson().toJson(value)) }
 
+    /**
+     * Moves the seven lock keys out of [legacyPrefs] and [prefs] into [lockPrefs], once per install.
+     *
+     * The platform backup copies every file of `shared_prefs/`, and `<exclude domain="sharedpref">` takes a whole
+     * `.xml` rather than single keys, so a lock that has to stay out of a cloud backup or a device transfer needs a
+     * file of its own - `data_extraction_rules.xml` excludes that one. These keys have lived in the two general bags
+     * until this version, which is why they are copied over once and then removed: leaving them behind would keep them
+     * inside the next backup of those two files, and the problem would only move one backup cycle forward.
+     *
+     * The order is what a crash may interrupt safely. The copied values are persisted first, then the source keys are
+     * removed with `commit()`, and only then is [LOCK_PREFS_MIGRATED] written. A run interrupted before the removals
+     * leaves the values in both files, and one interrupted before the marker copies nothing on the next launch (the
+     * sources no longer hold the keys) and writes the marker alone, so no window leaves the app either unlocked or
+     * half copied. Two threads racing the first construction write the same values to the same file and are harmless
+     * for the same reason; the in-memory flag keeps every later construction out of the function.
+     */
+    private fun migrateLockPreferencesOnce() {
+        if (lockPreferencesMigrated) return
+        // The marker keeps this to once per install, but the bag is checked as well: an older version installed over
+        // this one cannot see the lock file and writes the keys back into the general bags, so a lock set or changed
+        // while downgraded has to be picked up on the next upgrade instead of staying behind in the platform backup.
+        if (lockPrefs.getBoolean(LOCK_PREFS_MIGRATED, false) && !legacyBagsHoldLockKey()) {
+            lockPreferencesMigrated = true
+            return
+        }
+
+        // A key is copied only when its bag actually holds it, so an install that never set a lock gets no false or
+        // "0000" row written into the new file.
+        val lockEditor = lockPrefs.edit()
+        val legacyEditor = legacyPrefs.edit()
+        val prefsEditor = prefs.edit()
+
+        if (legacyPrefs.contains(APP_LOCK_ENABLE)) {
+            lockEditor.putBoolean(APP_LOCK_ENABLE, legacyPrefs.getBoolean(APP_LOCK_ENABLE, false))
+            legacyEditor.remove(APP_LOCK_ENABLE)
+        }
+        if (legacyPrefs.contains(APP_LOCK_SAVED_PASSWORD)) {
+            lockEditor.putString(APP_LOCK_SAVED_PASSWORD, legacyPrefs.getString(APP_LOCK_SAVED_PASSWORD, APP_LOCK_DEFAULT_PASSWORD))
+            legacyEditor.remove(APP_LOCK_SAVED_PASSWORD)
+        }
+        if (prefs.contains(AAF_PIN_LOCK_PAUSE_MILLIS)) {
+            lockEditor.putLong(AAF_PIN_LOCK_PAUSE_MILLIS, prefs.getLong(AAF_PIN_LOCK_PAUSE_MILLIS, 0L))
+            prefsEditor.remove(AAF_PIN_LOCK_PAUSE_MILLIS)
+        }
+
+        // The guard blob is sealed with a Keystore key that never leaves the device that made it, so a blob this
+        // device cannot open is dropped together with the settings that would ask for it: on the restored device the
+        // fingerprint screen could only show its error guide, and the PIN lock the user still has is the lock that
+        // works. containsAlias is a metadata check with no crypto operation and no prompt, so it runs here silently.
+        val fingerprintGuardBlob = prefs.getString(FINGERPRINT_ENCRYPT_DATA, String.EMPTY).orEmpty()
+        if (fingerprintGuardBlob.isEmpty() || containsFingerprintLockKey()) {
+            if (prefs.contains(SETTING_FINGERPRINT_LOCK)) {
+                lockEditor.putBoolean(SETTING_FINGERPRINT_LOCK, prefs.getBoolean(SETTING_FINGERPRINT_LOCK, false))
+                prefsEditor.remove(SETTING_FINGERPRINT_LOCK)
+            }
+            if (prefs.contains(FINGERPRINT_ENCRYPT_DATA)) {
+                lockEditor.putString(FINGERPRINT_ENCRYPT_DATA, fingerprintGuardBlob)
+                prefsEditor.remove(FINGERPRINT_ENCRYPT_DATA)
+            }
+            if (prefs.contains(FINGERPRINT_ENCRYPT_DATA_IV)) {
+                lockEditor.putString(FINGERPRINT_ENCRYPT_DATA_IV, prefs.getString(FINGERPRINT_ENCRYPT_DATA_IV, String.EMPTY).orEmpty())
+                prefsEditor.remove(FINGERPRINT_ENCRYPT_DATA_IV)
+            }
+            if (prefs.contains(FINGERPRINT_AUTHENTICATION_FAIL_COUNT)) {
+                lockEditor.putInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, prefs.getInt(FINGERPRINT_AUTHENTICATION_FAIL_COUNT, 0))
+                prefsEditor.remove(FINGERPRINT_AUTHENTICATION_FAIL_COUNT)
+            }
+        } else {
+            // Nothing of the fingerprint lock is copied: no blob this device cannot open, no counter that belongs to
+            // it, and the switch that would start that screen is written as off.
+            lockEditor.putBoolean(SETTING_FINGERPRINT_LOCK, false)
+            prefsEditor.remove(SETTING_FINGERPRINT_LOCK)
+            prefsEditor.remove(FINGERPRINT_ENCRYPT_DATA)
+            prefsEditor.remove(FINGERPRINT_ENCRYPT_DATA_IV)
+            prefsEditor.remove(FINGERPRINT_AUTHENTICATION_FAIL_COUNT)
+        }
+
+        lockEditor.commit()
+        legacyEditor.commit()
+        prefsEditor.commit()
+        lockPrefs.edit().putBoolean(LOCK_PREFS_MIGRATED, true).commit()
+        lockPreferencesMigrated = true
+    }
+
+    /** Whether the two general bags still hold a lock key, which only a version built before [lockPrefs] writes. */
+    private fun legacyBagsHoldLockKey(): Boolean = LOCK_KEYS.any { legacyPrefs.contains(it) || prefs.contains(it) }
+
+    /** Whether this device holds the Keystore key the fingerprint guard blob was sealed with. */
+    private fun containsFingerprintLockKey(): Boolean =
+        try {
+            KeyStore.getInstance(ANDROID_KEY_STORE).apply { load(null) }.containsAlias(FingerprintLockConstants.KEY_NAME)
+        } catch (_: Exception) {
+            false
+        }
+
     companion object {
+        /** The file holding the PIN and fingerprint lock state; `data_extraction_rules.xml` excludes it from backups. */
+        private const val LOCK_PREFS_NAME = "aaf_lock_prefs"
+
+        /** Set once the lock keys have been moved into [LOCK_PREFS_NAME], so the migration happens once per install. */
+        private const val LOCK_PREFS_MIGRATED = "lock_prefs_migrated"
+
+        /** The seven keys [migrateLockPreferencesOnce] owns, wherever an older version of the app left them. */
+        private val LOCK_KEYS =
+            listOf(
+                APP_LOCK_ENABLE,
+                APP_LOCK_SAVED_PASSWORD,
+                AAF_PIN_LOCK_PAUSE_MILLIS,
+                SETTING_FINGERPRINT_LOCK,
+                FINGERPRINT_ENCRYPT_DATA,
+                FINGERPRINT_ENCRYPT_DATA_IV,
+                FINGERPRINT_AUTHENTICATION_FAIL_COUNT,
+            )
+
+        private const val ANDROID_KEY_STORE = "AndroidKeyStore"
+
+        /**
+         * Whether this process already ran the lock migration. `Context.config` builds a [Config] on every access, so
+         * this keeps the common case to one field read, and [LOCK_PREFS_MIGRATED] on disk is what survives a restart.
+         */
+        @Volatile
+        private var lockPreferencesMigrated = false
+
         fun newInstance(context: Context) = Config(context)
     }
 }
