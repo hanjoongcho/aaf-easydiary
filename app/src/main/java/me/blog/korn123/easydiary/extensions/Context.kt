@@ -499,6 +499,98 @@ fun Context.openBackupDestinationUnavailableNotification(
 }
 
 /**
+ * Reports a schedule that was turned off because the backup password it keeps could not be opened on this device.
+ *
+ * The password is sealed with a key of the Android Keystore, and such a key never leaves the device that made it: a row
+ * restored from another device, from a device-to-device transfer or from the platform backup after the Keystore was
+ * reset carries an envelope nothing here can open, and so does a row whose key was dropped. The run is skipped rather
+ * than written without the password - the user asked for an encrypted archive, and a plain one in its place would be a
+ * readable copy where they expect a locked one - so the schedule is turned off and this message says why and what to do.
+ *
+ * It is posted on its own id, in [NOTIFICATION_BACKUP_PASSWORD_UNREADABLE_ID_BASE] and up, so it stays beside the
+ * result notification a schedule's runs post under the alarm id. A tap opens the schedule page of the settings, where
+ * the password is entered again and the schedule is turned back on.
+ */
+@SuppressLint("NewApi", "LaunchActivityFromNotification")
+fun Context.openBackupPasswordUnreadableNotification(
+    notificationId: Int,
+    scheduleLabel: String?,
+    message: String,
+) {
+    val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+    if (isOreoPlus()) {
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel =
+            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        notificationManager.createNotificationChannel(channel)
+    }
+
+    val label = scheduleLabel?.takeIf { it.isNotBlank() }
+    val title =
+        when {
+            config.enableDebugOptionVisibleAlarmSequence && label != null -> "[$notificationId] $label"
+            config.enableDebugOptionVisibleAlarmSequence -> "[$notificationId] ${getString(R.string.schedule_backup_password_unreadable_title)}"
+            label != null -> label
+            else -> getString(R.string.schedule_backup_password_unreadable_title)
+        }
+    val builder =
+        NotificationCompat
+            .Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_alarm")
+            .setDefaults(Notification.DEFAULT_ALL)
+            .setWhen(System.currentTimeMillis())
+            .setSmallIcon(R.drawable.ic_easydiary)
+            .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.ic_schedule_error))
+            .setOngoing(false)
+            .setAutoCancel(true)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(
+                NotificationCompat
+                    .BigTextStyle()
+                    .bigText(message)
+                    .setSummaryText(getString(R.string.schedule_backup_password_unreadable_title)),
+            ).setContentIntent(
+                PendingIntent.getActivity(
+                    this,
+                    notificationId,
+                    scheduleSettingsPageIntent(),
+                    pendingIntentFlag(),
+                ),
+            )
+    notificationManager.notify(notificationId, builder.build())
+}
+
+/**
+ * Turns a schedule off because the backup password it keeps could not be opened, and says so.
+ *
+ * The password is dropped and the schedule is disabled on the row, so the edit screen shows an empty password field and
+ * a switch the user has to turn back on, and the pending alarm is cancelled so no run fires before that. The row is
+ * re-read before the write, the same way the edit screen saves, so a change made in the meantime is not overwritten
+ * with this copy of the alarm. The repair is best effort: failing to write it must not fail the run that asked for it,
+ * and the message is posted either way, because the schedule is being skipped whatever the row ends up holding.
+ */
+suspend fun Context.disableScheduleWithUnreadableBackupPassword(alarm: AlarmDomain) {
+    alarm.backupPassword = null
+    alarm.isEnabled = false
+    try {
+        alarmRepository.getAlarmById(alarm.alarmId)?.let { row ->
+            row.backupPassword = null
+            row.isEnabled = false
+            alarmRepository.updateAlarm(row)
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+    cancelAlarmClock(alarm)
+    openBackupPasswordUnreadableNotification(
+        notificationId = NOTIFICATION_BACKUP_PASSWORD_UNREADABLE_ID_BASE + alarm.alarmId,
+        scheduleLabel = alarm.label,
+        message = getString(R.string.schedule_backup_password_unreadable_message),
+    )
+}
+
+/**
  * The settings screen opened on its schedule page: what the alarm clock shows for an upcoming run and what a
  * notification about a schedule opens.
  *
@@ -2588,17 +2680,28 @@ suspend fun Context.importRoomData(
         //
         // The zip password of a schedule is stored sealed with a key of the device that saved it, and a Keystore key
         // never leaves the device: a row restored from another device - or from the platform backup after the
-        // Keystore was reset - carries an envelope nothing here can open. It is dropped to null before the insert, so
-        // the restored schedule writes a plain archive instead of passing the envelope text as its zip password, and
-        // the edit screen shows an empty field to type the password again. A value this device can open is kept as it
-        // is: storing its plaintext would only put the secret back into the database, and a legacy plaintext is left
-        // alone so a schedule saved before the envelope keeps running.
+        // Keystore was reset - carries an envelope nothing here can open. It is dropped to null before the insert, and
+        // with it the schedule is turned off: a run left on would write the archive in plain form, which is exactly
+        // what the password the user set was there to prevent. Those schedules are reported after the insert, below,
+        // so the user knows why one they expected to run is no longer on. A row that was already off only loses the
+        // value. A value this device can open is kept as it is: storing its plaintext would only put the secret back
+        // into the database, and a legacy plaintext is left alone so a schedule saved before the envelope keeps
+        // running.
         val passwordCipher = AlarmBackupPasswordCipher()
-        list.forEach { alarm -> alarm.backupPassword = passwordCipher.clearIfUndecryptable(alarm.backupPassword) }
+        val turnedOffSchedules = list.filter { alarm -> passwordCipher.repairBackupPasswordForRestore(alarm) }
         alarmRepository.getAllAlarms().forEach { cancelAlarmClock(it) }
         alarmRepository.deleteAllAlarms()
         alarmRepository.insertAllAlarms(list)
         list.forEach { if (it.isEnabled) scheduleNextAlarm(it, false) }
+        // The ids of the restored rows are assigned by the insert, so the notifications are numbered by their order in
+        // the backup rather than by an alarm id that belongs to the device the backup came from.
+        turnedOffSchedules.forEachIndexed { index, alarm ->
+            openBackupPasswordUnreadableNotification(
+                notificationId = NOTIFICATION_BACKUP_PASSWORD_UNREADABLE_ID_BASE + index,
+                scheduleLabel = alarm.label,
+                message = getString(R.string.schedule_backup_password_unreadable_restored_message),
+            )
+        }
     }
 
     // Save D-Day

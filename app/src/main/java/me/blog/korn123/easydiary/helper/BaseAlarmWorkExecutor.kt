@@ -3,6 +3,7 @@ package me.blog.korn123.easydiary.helper
 import android.content.Context
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.extensions.applicationScope
+import me.blog.korn123.easydiary.extensions.disableScheduleWithUnreadableBackupPassword
 import me.blog.korn123.easydiary.extensions.exportLegacyRealmFile
 import me.blog.korn123.easydiary.extensions.exportRoomData
 import me.blog.korn123.easydiary.extensions.openBackupDestinationUnavailableNotification
@@ -23,10 +24,26 @@ open class BaseAlarmWorkExecutor(
                         // A run has no way to ask for a password, so the schedule carries it: a password writes the
                         // archive encrypted, and an empty value keeps the plain zip every earlier schedule produces.
                         // The row holds the sealed value, so it is opened here, right before the writer sees it.
-                        exportRoomData(password = context.resolveScheduledBackupPassword(alarm))
-                    }
+                        when (val resolved = context.resolveScheduledBackupPassword(alarm)) {
+                            is ScheduledBackupPassword.Opened -> {
+                                try {
+                                    exportRoomData(password = resolved.password)
+                                } finally {
+                                    // Still the notification and the next run, as before: an export that failed must
+                                    // not leave the schedule silent.
+                                    openNotification(alarm)
+                                }
+                            }
 
-                    openNotification(alarm)
+                            ScheduledBackupPassword.Unavailable -> {
+                                // Fail closed: a password this device cannot open means no archive is written at all,
+                                // because a plain one would be exactly what the user asked not to have. The schedule
+                                // goes off and the notification says so, instead of a run that keeps handing out a
+                                // readable archive.
+                                context.disableScheduleWithUnreadableBackupPassword(alarm)
+                            }
+                        }
+                    }
                 }
 
                 AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> {
@@ -52,6 +69,19 @@ open class BaseAlarmWorkExecutor(
      */
     private suspend fun executeExternalFullBackup(alarm: AlarmDomain) {
         val folderUri = alarm.backupFolderUri
+
+        // The password is decided before the folder is looked at: without it there is nothing to write wherever the
+        // folder is, and the schedule has to be turned off rather than left to write a plain archive into a folder
+        // the user believes holds encrypted ones.
+        val resolved =
+            when (val password = context.resolveScheduledBackupPassword(alarm)) {
+                is ScheduledBackupPassword.Opened -> password
+                ScheduledBackupPassword.Unavailable -> {
+                    context.disableScheduleWithUnreadableBackupPassword(alarm)
+                    return
+                }
+            }
+
         if (ExternalBackupFolder.status(context, folderUri) != ExternalBackupFolder.Status.READY) {
             context.openBackupDestinationUnavailableNotification(alarm.alarmId, alarm.label)
             context.scheduleNextAlarm(alarm, false)
@@ -68,7 +98,7 @@ open class BaseAlarmWorkExecutor(
                 context = context,
                 uriString = folderUri.orEmpty(),
                 workMode = WorkerConstants.WORK_MODE_BACKUP,
-                password = context.resolveScheduledBackupPassword(alarm),
+                password = resolved.password,
                 folderUriString = folderUri,
                 fileNameMode = alarm.backupFileNameMode,
                 alarmId = alarm.alarmId,

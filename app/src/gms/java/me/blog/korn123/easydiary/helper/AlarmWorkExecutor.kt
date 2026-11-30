@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.extensions.applicationScope
+import me.blog.korn123.easydiary.extensions.disableScheduleWithUnreadableBackupPassword
 import me.blog.korn123.easydiary.extensions.isScreenOn
 import me.blog.korn123.easydiary.extensions.openNotification
 import me.blog.korn123.easydiary.extensions.reExecuteGmsBackup
@@ -24,6 +25,19 @@ class AlarmWorkExecutor(
         context.run {
             when (alarm.workMode) {
                 AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> {
+                    // The database archive this schedule uploads is written with the password it keeps, and a value
+                    // this device cannot open has to stop the run before the upload starts - the photos of this run
+                    // would otherwise be synced for a schedule that is about to be turned off. The service checks the
+                    // same value again before it writes the archive.
+                    when (context.resolveScheduledBackupPassword(alarm)) {
+                        is ScheduledBackupPassword.Opened -> {}
+
+                        ScheduledBackupPassword.Unavailable -> {
+                            applicationScope.launch { context.disableScheduleWithUnreadableBackupPassword(alarm) }
+                            return
+                        }
+                    }
+
                     scheduleNextAlarm(alarm, isScreenOn())
                     authManager.getLastSignedInAccount()?.let { account ->
                         val alarmId = alarm.alarmId

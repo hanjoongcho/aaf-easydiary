@@ -403,6 +403,13 @@ const val NOTIFICATION_COMPRESS_ID = 1004
 const val NOTIFICATION_DECOMPRESS_ID = 1005
 const val NOTIFICATION_FOREGROUND_FULL_BACKUP_GMS_ID = 1006
 const val NOTIFICATION_COMPRESS_COMPLETE_ID = 1007
+
+/**
+ * First id of the notifications that a schedule was turned off because the backup password it keeps could not be
+ * opened on this device. A schedule's own notifications use its alarm id, so this range is kept apart from those and
+ * from the foreground ids above to leave both messages readable side by side.
+ */
+const val NOTIFICATION_BACKUP_PASSWORD_UNREADABLE_ID_BASE = 1100
 const val NOTIFICATION_ID = "notification_id"
 const val NOTIFICATION_INFO = "notification_info"
 

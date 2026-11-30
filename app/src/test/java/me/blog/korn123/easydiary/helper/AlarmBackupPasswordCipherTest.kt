@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.helper
 
+import me.blog.korn123.easydiary.domain.model.Alarm
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -15,8 +16,8 @@ import javax.crypto.spec.GCMParameterSpec
 /**
  * The envelope of [AlarmBackupPasswordCipher] is what the schedule row, every database export and the platform backup
  * carry, so its parsing rules are tested on the JVM with a plain AES-GCM key standing in for the Android Keystore one:
- * the format itself, the round trip, the passthrough of a password saved before the envelope, and every shape of value
- * that must come back as null instead of an exception.
+ * the format itself, the round trip, the passthrough of a password saved before the envelope, every shape of value
+ * that must come back as null instead of an exception, and what a restore keeps of a row this device cannot open.
  */
 class AlarmBackupPasswordCipherTest {
     private val cipher = AlarmBackupPasswordCipher(JceAead())
@@ -141,19 +142,43 @@ class AlarmBackupPasswordCipherTest {
     }
 
     @Test
-    fun clearIfUndecryptable_keepsWhatThisDeviceCanUse_andDropsTheRest() {
+    fun repairBackupPasswordForRestore_keepsWhatThisDeviceCanUse_andDropsTheRest() {
         val otherDevice = AlarmBackupPasswordCipher(JceAead())
         val envelope = requireNotNull(cipher.encrypt(PASSWORD))
         val foreignEnvelope = requireNotNull(otherDevice.encrypt(PASSWORD))
 
         // Kept as it stands: storing the plaintext instead would only move the secret back into the database.
-        assertEquals(envelope, cipher.clearIfUndecryptable(envelope))
-        assertEquals(PASSWORD, cipher.clearIfUndecryptable(PASSWORD))
-        assertNull(cipher.clearIfUndecryptable(null))
+        val openable = Alarm(backupPassword = envelope, isEnabled = true)
+        assertFalse(cipher.repairBackupPasswordForRestore(openable))
+        assertEquals(envelope, openable.backupPassword)
+        assertTrue("A schedule whose password still opens must stay on", openable.isEnabled)
 
-        // A row restored onto a device whose key cannot open it behaves like a schedule with no password.
-        assertNull(cipher.clearIfUndecryptable(foreignEnvelope))
-        assertNull(cipher.clearIfUndecryptable("ks1:$PREFIX:broken"))
+        val legacy = Alarm(backupPassword = PASSWORD, isEnabled = true)
+        assertFalse(cipher.repairBackupPasswordForRestore(legacy))
+        assertEquals(PASSWORD, legacy.backupPassword)
+        assertTrue(legacy.isEnabled)
+
+        val none = Alarm(backupPassword = null, isEnabled = true)
+        assertFalse(cipher.repairBackupPasswordForRestore(none))
+        assertTrue(none.isEnabled)
+
+        // A row restored onto a device whose key cannot open it becomes a schedule with no password, turned off: left
+        // on, its next run would write the plain archive the user set a password to prevent.
+        val foreign = Alarm(backupPassword = foreignEnvelope, isEnabled = true)
+        assertTrue("The restore has to report the schedule it turned off", cipher.repairBackupPasswordForRestore(foreign))
+        assertNull("The envelope text must not stay as if it were a password", foreign.backupPassword)
+        assertFalse(foreign.isEnabled)
+
+        // A schedule that was already off only loses the value, silently: there is no run to explain.
+        val alreadyOff = Alarm(backupPassword = foreignEnvelope, isEnabled = false)
+        assertFalse(cipher.repairBackupPasswordForRestore(alreadyOff))
+        assertNull(alreadyOff.backupPassword)
+        assertFalse(alreadyOff.isEnabled)
+
+        val malformed = Alarm(backupPassword = "ks1:$PREFIX:broken", isEnabled = true)
+        assertTrue(cipher.repairBackupPasswordForRestore(malformed))
+        assertNull(malformed.backupPassword)
+        assertFalse(malformed.isEnabled)
     }
 
     private fun decode(value: String): ByteArray = Base64.getDecoder().decode(value)

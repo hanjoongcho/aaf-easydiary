@@ -22,6 +22,10 @@ data class Alarm(
      * archive writer sees it. Null or empty writes an unencrypted archive. Read by
      * [AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL], [AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS] and
      * [AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL], and cleared on every other work mode.
+     *
+     * An envelope this device cannot open never falls back to an unencrypted archive: the run is skipped, the value is
+     * cleared, the schedule is turned off and the user is told, because a readable archive where an encrypted one was
+     * asked for is worse than no archive at all.
      */
     var backupPassword: String? = null,
     var backupFileNameMode: Int = AlarmConstants.BACKUP_FILE_MODE_OVERWRITE,
