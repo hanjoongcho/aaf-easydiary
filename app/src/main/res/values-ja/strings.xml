@@ -1141,26 +1141,41 @@
     <string name="language_system_default">システムデフォルト</string>
 
     <!-- PDF export -->
-    <string name="pdf_export_title">Save as PDF</string>
-    <string name="pdf_export_export_selected">Export as PDF</string>
-    <string name="pdf_export_include_photos">Include photos</string>
-    <string name="pdf_export_text_only">Text only</string>
-    <string name="pdf_export_confirm_single_message">Save this entry as a PDF document.</string>
-    <string name="pdf_export_confirm_message">Save %d entries as a single PDF document.</string>
-    <string name="pdf_export_choose_photos">Choose whether to include attached photos.</string>
-    <string name="pdf_export_unencrypted_warning">The generated PDF file is not encrypted, so anyone who opens the file can read its contents.</string>
-    <string name="pdf_export_encrypted_entries_warning">%d encrypted entries will be exported without their contents. Export encrypted entries one at a time to enter the password.</string>
-    <string name="pdf_export_limit_exceeded">You can export up to %d entries at a time. Reduce the selection and try again.</string>
-    <string name="pdf_export_in_progress">Creating the PDF file…</string>
-    <string name="pdf_export_success">Saved the PDF file (%d pages).</string>
-    <string name="pdf_export_failed">Could not create the PDF file.</string>
-    <string name="pdf_export_open">Open</string>
-    <string name="pdf_export_share">Share</string>
-    <string name="pdf_export_close">Close</string>
-    <string name="pdf_export_no_app_to_open">There is no app that can open the PDF file.</string>
-    <string name="pdf_export_pin_guide">Enter the password of this encrypted entry. The generated PDF file itself is not encrypted.</string>
-    <string name="pdf_export_continued">(continued)</string>
-    <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
+    <string name="pdf_export_title">PDFで保存</string>
+    <string name="pdf_export_export_selected">PDFでエクスポート</string>
+    <string name="pdf_export_include_photos">写真を含める</string>
+    <string name="pdf_export_text_only">テキストのみ</string>
+    <string name="pdf_export_confirm_single_message">この日記をPDF文書として保存します。</string>
+    <string name="pdf_export_confirm_message">選択した%d件の日記を1つのPDF文書として保存します。</string>
+    <string name="pdf_export_choose_photos">添付写真を含めるかどうかを選択してください。</string>
+    <string name="pdf_export_unencrypted_warning">作成されるPDFファイルは暗号化されないため、ファイルを開いた人は誰でも内容を読むことができます。</string>
+    <string name="pdf_export_encrypted_entries_warning">暗号化された日記%d件は内容を含めずにエクスポートされます。暗号化された日記は1件ずつエクスポートしてパスワードを入力してください。</string>
+    <string name="pdf_export_limit_exceeded">一度に最大%d件までエクスポートできます。選択範囲を減らしてからもう一度お試しください。</string>
+    <string name="pdf_export_in_progress">PDFファイルを作成しています…</string>
+    <string name="pdf_export_success">PDFファイルを保存しました（%dページ）。</string>
+    <string name="pdf_export_failed">PDFファイルを作成できませんでした。</string>
+    <string name="pdf_export_open">開く</string>
+    <string name="pdf_export_share">共有</string>
+    <string name="pdf_export_close">閉じる</string>
+    <string name="pdf_export_no_app_to_open">PDFファイルを開けるアプリがありません。</string>
+    <string name="pdf_export_pin_guide">暗号化された日記のパスワードを入力してください。作成されるPDFファイル自体は暗号化されません。</string>
+    <string name="pdf_export_continued">（続き）</string>
+    <string name="pdf_export_encrypted_entry_note">暗号化された日記です。このPDFには内容が含まれていません。</string>
+
+    <!-- Tree view -->
+    <string name="tree_option_title">ツリー表示のオプション</string>
+    <string name="tree_option_node_full_path">ノードのフルパスを表示</string>
+    <string name="tree_option_stretch_card">アイテムカードを広げる</string>
+    <string name="tree_search_hint">[合計: %d] カテゴリまたはタイトル</string>
+    <string name="tree_search_clear">クリア</string>
+    <string name="tree_action_close">閉じる</string>
+    <string name="tree_action_new_entry">新規日記</string>
+    <string name="tree_action_today">今日</string>
+    <string name="tree_action_expand_all">すべて展開</string>
+    <string name="tree_action_collapse_all">すべて折りたたむ</string>
+    <string name="tree_action_top">先頭</string>
+    <string name="tree_action_bottom">末尾</string>
+    <string name="tree_action_clear_focus">フォーカスを解除</string>
 
     <string name="sketchpad">スケッチパッド</string>
     <string name="sketchpad_eraser">消しゴム</string>

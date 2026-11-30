@@ -244,7 +244,7 @@ fun TreeContent(
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 TreeToolbar(
-                    title = "[Total: $total] category or title",
+                    title = stringResource(R.string.tree_search_hint, total),
                     currentQuery = currentQuery,
                     modifier =
                         Modifier
@@ -380,7 +380,7 @@ fun TreeToolbar(
                         text = ""
                         callback("")
                     }) {
-                        Icon(Icons.Default.Close, contentDescription = "Clear", tint = Color.White)
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.tree_search_clear), tint = Color.White)
                     }
                 }
             },
@@ -541,15 +541,15 @@ fun OptionDialog(
 
     EasyDiaryAlertDialog(
         onDismissRequest = onDismiss,
-        title = "트리뷰 옵션설정",
+        title = stringResource(R.string.tree_option_title),
         titleIconResId = R.drawable.ic_easydiary,
         buttons = {
-            EasyDiaryDialogButton(text = "확인", onClick = onDismiss)
+            EasyDiaryDialogButton(text = stringResource(R.string.ok), onClick = onDismiss)
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OptionSwitchRow("Node 전체경로 표시", visibleSubTitle, visibleSubTitleChaneCallback)
-            OptionSwitchRow("아이템 카드 스트레치", stretchCard, stretchCardChaneCallback)
+            OptionSwitchRow(stringResource(R.string.tree_option_node_full_path), visibleSubTitle, visibleSubTitleChaneCallback)
+            OptionSwitchRow(stringResource(R.string.tree_option_stretch_card), stretchCard, stretchCardChaneCallback)
         }
     }
 }
@@ -606,15 +606,15 @@ fun BottomToolBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Spacer(modifier = Modifier.width(5.dp))
-            CustomElevatedSquareButton("Close", R.drawable.ic_cross) { closeCallback() }
-            CustomElevatedSquareButton("New Entry", R.drawable.ic_outline_list_alt_add) { writeDiaryCallback() }
-            CustomElevatedSquareButton("TODAY", R.drawable.ic_time_8_w) { moveToTodayEntry() }
-            CustomElevatedSquareButton("Expand All", R.drawable.ic_expand) { expandTreeCallback() }
-            CustomElevatedSquareButton("Collapse All", R.drawable.ic_collapse) { collapseTreeCallback() }
-            CustomElevatedSquareButton("Top", R.drawable.ic_arrow_top) { scrollTop() }
-            CustomElevatedSquareButton("Bottom", R.drawable.ic_arrow_bottom) { scrollEnd() }
-            CustomElevatedSquareButton("Clear Focus", R.drawable.ic_update) { focusManager.clearFocus() }
-            CustomElevatedSquareButton("Settings", R.drawable.ic_settings_7) { showOptionDialog(true) }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_close), R.drawable.ic_cross) { closeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_new_entry), R.drawable.ic_outline_list_alt_add) { writeDiaryCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_today), R.drawable.ic_time_8_w) { moveToTodayEntry() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_expand_all), R.drawable.ic_expand) { expandTreeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_collapse_all), R.drawable.ic_collapse) { collapseTreeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_top), R.drawable.ic_arrow_top) { scrollTop() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_bottom), R.drawable.ic_arrow_bottom) { scrollEnd() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_clear_focus), R.drawable.ic_update) { focusManager.clearFocus() }
+            CustomElevatedSquareButton(stringResource(R.string.settings), R.drawable.ic_settings_7) { showOptionDialog(true) }
             Spacer(modifier = Modifier.width(5.dp))
         }
     }

@@ -1141,26 +1141,41 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="language_system_default">Predeterminado del sistema</string>
 
     <!-- PDF export -->
-    <string name="pdf_export_title">Save as PDF</string>
-    <string name="pdf_export_export_selected">Export as PDF</string>
-    <string name="pdf_export_include_photos">Include photos</string>
-    <string name="pdf_export_text_only">Text only</string>
-    <string name="pdf_export_confirm_single_message">Save this entry as a PDF document.</string>
-    <string name="pdf_export_confirm_message">Save %d entries as a single PDF document.</string>
-    <string name="pdf_export_choose_photos">Choose whether to include attached photos.</string>
-    <string name="pdf_export_unencrypted_warning">The generated PDF file is not encrypted, so anyone who opens the file can read its contents.</string>
-    <string name="pdf_export_encrypted_entries_warning">%d encrypted entries will be exported without their contents. Export encrypted entries one at a time to enter the password.</string>
-    <string name="pdf_export_limit_exceeded">You can export up to %d entries at a time. Reduce the selection and try again.</string>
-    <string name="pdf_export_in_progress">Creating the PDF file…</string>
-    <string name="pdf_export_success">Saved the PDF file (%d pages).</string>
-    <string name="pdf_export_failed">Could not create the PDF file.</string>
-    <string name="pdf_export_open">Open</string>
-    <string name="pdf_export_share">Share</string>
-    <string name="pdf_export_close">Close</string>
-    <string name="pdf_export_no_app_to_open">There is no app that can open the PDF file.</string>
-    <string name="pdf_export_pin_guide">Enter the password of this encrypted entry. The generated PDF file itself is not encrypted.</string>
-    <string name="pdf_export_continued">(continued)</string>
-    <string name="pdf_export_encrypted_entry_note">This entry is encrypted. Its contents are not included in this PDF.</string>
+    <string name="pdf_export_title">Guardar como PDF</string>
+    <string name="pdf_export_export_selected">Exportar como PDF</string>
+    <string name="pdf_export_include_photos">Incluir fotos</string>
+    <string name="pdf_export_text_only">Solo texto</string>
+    <string name="pdf_export_confirm_single_message">Guardar esta entrada como documento PDF.</string>
+    <string name="pdf_export_confirm_message">Guardar %d entradas como un único documento PDF.</string>
+    <string name="pdf_export_choose_photos">Elige si quieres incluir las fotos adjuntas.</string>
+    <string name="pdf_export_unencrypted_warning">El archivo PDF generado no está cifrado, así que cualquiera que lo abra podrá leer su contenido.</string>
+    <string name="pdf_export_encrypted_entries_warning">Se exportarán %d entradas cifradas sin su contenido. Exporta las entradas cifradas de una en una para introducir la contraseña.</string>
+    <string name="pdf_export_limit_exceeded">Puedes exportar hasta %d entradas a la vez. Reduce la selección e inténtalo de nuevo.</string>
+    <string name="pdf_export_in_progress">Creando el archivo PDF…</string>
+    <string name="pdf_export_success">Archivo PDF guardado (%d páginas).</string>
+    <string name="pdf_export_failed">No se pudo crear el archivo PDF.</string>
+    <string name="pdf_export_open">Abrir</string>
+    <string name="pdf_export_share">Compartir</string>
+    <string name="pdf_export_close">Cerrar</string>
+    <string name="pdf_export_no_app_to_open">No hay ninguna aplicación que pueda abrir el archivo PDF.</string>
+    <string name="pdf_export_pin_guide">Introduce la contraseña de esta entrada cifrada. El archivo PDF generado no está cifrado.</string>
+    <string name="pdf_export_continued">(continuación)</string>
+    <string name="pdf_export_encrypted_entry_note">Esta entrada está cifrada. Su contenido no se incluye en este PDF.</string>
+
+    <!-- Tree view -->
+    <string name="tree_option_title">Opciones de la vista de árbol</string>
+    <string name="tree_option_node_full_path">Mostrar la ruta completa de los nodos</string>
+    <string name="tree_option_stretch_card">Estirar las tarjetas de elementos</string>
+    <string name="tree_search_hint">[Total: %d] categoría o título</string>
+    <string name="tree_search_clear">Borrar</string>
+    <string name="tree_action_close">Cerrar</string>
+    <string name="tree_action_new_entry">Nueva entrada</string>
+    <string name="tree_action_today">HOY</string>
+    <string name="tree_action_expand_all">Expandir todo</string>
+    <string name="tree_action_collapse_all">Contraer todo</string>
+    <string name="tree_action_top">Arriba</string>
+    <string name="tree_action_bottom">Abajo</string>
+    <string name="tree_action_clear_focus">Quitar foco</string>
 
     <string name="sketchpad">Libreta de bocetos</string>
     <string name="sketchpad_eraser">Borrador</string>
