@@ -1246,6 +1246,8 @@
     <string name="dashboard_dday_collapse">收合</string>
     <string name="dashboard_daily_symbol_calendar">日曆</string>
     <string name="dashboard_daily_symbol_no_data">無</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">體重</string>
     <string name="dashboard_chart_stock">股票</string>
     <string name="backup_full_password_title">備份密碼 (選填)</string>

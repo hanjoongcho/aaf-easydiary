@@ -1246,6 +1246,8 @@
     <string name="dashboard_dday_collapse">접기</string>
     <string name="dashboard_daily_symbol_calendar">캘린더</string>
     <string name="dashboard_daily_symbol_no_data">없음</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">체중</string>
     <string name="dashboard_chart_stock">주가</string>
     <string name="backup_full_password_title">백업 비밀번호 (선택)</string>

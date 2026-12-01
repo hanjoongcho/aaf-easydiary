@@ -1246,6 +1246,8 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="dashboard_dday_collapse">Réduire</string>
     <string name="dashboard_daily_symbol_calendar">Calendrier</string>
     <string name="dashboard_daily_symbol_no_data">N/D</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Poids</string>
     <string name="dashboard_chart_stock">Actions</string>
     <string name="backup_full_password_title">Mot de passe de sauvegarde (facultatif)</string>

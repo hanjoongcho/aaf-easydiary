@@ -1246,6 +1246,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="dashboard_dday_collapse">Collapse</string>
     <string name="dashboard_daily_symbol_calendar">ᱠᱮᱞᱮᱱᱰᱚᱨ</string>
     <string name="dashboard_daily_symbol_no_data">ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">ᱳᱡᱚᱱ</string>
     <string name="dashboard_chart_stock">ᱥᱴᱚᱠ</string>
     <string name="backup_full_password_title">Backup password (optional)</string>
