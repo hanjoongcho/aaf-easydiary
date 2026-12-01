@@ -1291,6 +1291,12 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_password_unreadable_title">Scheduled backup turned off</string>
     <string name="schedule_backup_password_unreadable_message">The backup password saved for this schedule could not be opened on this device, so the scheduled backup was skipped and the schedule was turned off. Open the schedule settings, enter the backup password again and turn the schedule on.</string>
     <string name="schedule_backup_password_unreadable_restored_message">The backup password saved for this restored schedule could not be opened on this device, so the schedule was turned off. Open the schedule settings, enter the backup password again and turn the schedule on.</string>
+    <string name="schedule_calendar_sync_sign_in_required_title">Google Calendar sign-in required</string>
+    <string name="schedule_calendar_sync_sign_in_required_message">The calendar sync schedule could not read Google Calendar because no Google account is signed in on this device. Sign in again on the Google Drive screen, and the next run will sync. The schedule keeps its next run.</string>
+    <string name="schedule_gms_backup_sign_in_required_title">Google sign-in required</string>
+    <string name="schedule_gms_backup_sign_in_required_message">The Google Drive backup schedule skipped this run because no Google account is signed in on this device. Sign in again on the Google Drive screen, and the next run will upload the backup. The schedule keeps its next run.</string>
+    <string name="schedule_calendar_sync_unsupported_title">Calendar sync not supported</string>
+    <string name="schedule_calendar_sync_unsupported_message">This version of Easy Diary has no Google integration, so the calendar sync schedule restored from a backup was turned off. Add a schedule of a type this version supports, or use the Google Play version.</string>
     <string name="symbol_filter_picker_title">Symbol Picker</string>
     <string name="symbol_filter_picker_confirm">Confirm</string>
     <string name="symbol_filter_picker_remove">Remove symbol</string>

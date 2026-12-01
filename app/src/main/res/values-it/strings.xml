@@ -1291,6 +1291,12 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_password_unreadable_title">Backup programmato disattivato</string>
     <string name="schedule_backup_password_unreadable_message">La password di backup salvata per questa programmazione non può essere aperta su questo dispositivo, quindi il backup programmato è stato saltato e la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
     <string name="schedule_backup_password_unreadable_restored_message">La password di backup salvata per questa programmazione ripristinata non può essere aperta su questo dispositivo, quindi la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
+    <string name="schedule_calendar_sync_sign_in_required_title">Accesso a Google Calendar richiesto</string>
+    <string name="schedule_calendar_sync_sign_in_required_message">La programmazione di sincronizzazione del calendario non ha potuto leggere Google Calendar perché su questo dispositivo non è connesso alcun account Google. Accedi di nuovo dalla schermata Google Drive: la prossima esecuzione sincronizzerà. La programmazione mantiene la prossima esecuzione.</string>
+    <string name="schedule_gms_backup_sign_in_required_title">Accesso a Google richiesto</string>
+    <string name="schedule_gms_backup_sign_in_required_message">La programmazione del backup su Google Drive ha saltato questa esecuzione perché su questo dispositivo non è connesso alcun account Google. Accedi di nuovo dalla schermata Google Drive: la prossima esecuzione caricherà il backup. La programmazione mantiene la prossima esecuzione.</string>
+    <string name="schedule_calendar_sync_unsupported_title">Sincronizzazione del calendario non supportata</string>
+    <string name="schedule_calendar_sync_unsupported_message">Questa versione di Easy Diary non integra Google, quindi la programmazione di sincronizzazione del calendario ripristinata da un backup è stata disattivata. Aggiungi una programmazione di un tipo supportato da questa versione oppure usa la versione Google Play.</string>
     <string name="symbol_filter_picker_title">Selettore di simboli</string>
     <string name="symbol_filter_picker_confirm">Conferma</string>
     <string name="symbol_filter_picker_remove">Rimuovi simbolo</string>

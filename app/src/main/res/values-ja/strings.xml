@@ -1291,6 +1291,12 @@
     <string name="schedule_backup_password_unreadable_title">スケジュールバックアップをオフにしました</string>
     <string name="schedule_backup_password_unreadable_message">このスケジュールに保存されたバックアップパスワードをこの端末で開けなかったため、スケジュールバックアップを実行せずスケジュールをオフにしました。スケジュール設定を開き、バックアップパスワードを再入力してスケジュールをオンにしてください。</string>
     <string name="schedule_backup_password_unreadable_restored_message">復元されたスケジュールに保存されたバックアップパスワードをこの端末で開けなかったため、スケジュールをオフにしました。スケジュール設定を開き、バックアップパスワードを再入力してスケジュールをオンにしてください。</string>
+    <string name="schedule_calendar_sync_sign_in_required_title">Google カレンダーへの再ログインが必要です</string>
+    <string name="schedule_calendar_sync_sign_in_required_message">この端末で Google アカウントにログインしていないため、カレンダー同期スケジュールは Google カレンダーを読み取れませんでした。Google ドライブ画面で再ログインすると、次回から同期されます。スケジュールの次回実行は予約されたままです。</string>
+    <string name="schedule_gms_backup_sign_in_required_title">Google へのログインが必要です</string>
+    <string name="schedule_gms_backup_sign_in_required_message">この端末で Google アカウントにログインしていないため、Google ドライブの自動バックアップは今回の実行をスキップしました。Google ドライブ画面で再ログインすると、次回からバックアップがアップロードされます。スケジュールの次回実行は予約されたままです。</string>
+    <string name="schedule_calendar_sync_unsupported_title">カレンダー同期はサポートされていません</string>
+    <string name="schedule_calendar_sync_unsupported_message">このバージョンの Easy Diary には Google 連携機能がないため、バックアップから復元されたカレンダー同期スケジュールをオフにしました。このバージョンで利用できる種類のスケジュールを登録するか、Google Play 版をご利用ください。</string>
     <string name="symbol_filter_picker_title">シンボル選択</string>
     <string name="symbol_filter_picker_confirm">確定</string>
     <string name="symbol_filter_picker_remove">シンボルを削除</string>
