@@ -18,16 +18,12 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import com.simplemobiletools.commons.activities.BaseSimpleActivity
-import com.simplemobiletools.commons.dialogs.WhatsNewDialog
 import com.simplemobiletools.commons.helpers.*
-import com.simplemobiletools.commons.models.Release
 import com.simplemobiletools.commons.models.SharedTheme
 import com.simplemobiletools.commons.views.MyTextView
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.DialogTitleBinding
 import java.io.File
-import java.util.*
 
 fun Activity.toast(
     id: Int,
@@ -120,25 +116,6 @@ fun Activity.tryGenericMimeType(
     }
 }
 
-fun BaseSimpleActivity.checkWhatsNew(
-    releases: List<Release>,
-    currVersion: Int,
-) {
-    if (baseConfig.lastVersion == 0) {
-        baseConfig.lastVersion = currVersion
-        return
-    }
-
-    val newReleases = arrayListOf<Release>()
-    releases.filterTo(newReleases) { it.id > baseConfig.lastVersion }
-
-    if (newReleases.isNotEmpty() && !baseConfig.avoidWhatsNew) {
-        WhatsNewDialog(this, newReleases)
-    }
-
-    baseConfig.lastVersion = currVersion
-}
-
 private fun deleteRecursively(file: File): Boolean {
     if (file.isDirectory) {
         val files = file.listFiles() ?: return file.delete()
@@ -165,18 +142,6 @@ fun Activity.showKeyboard(et: EditText) {
 fun Activity.hideKeyboard(view: View) {
     val inputMethodManager = getSystemService(Activity.INPUT_METHOD_SERVICE) as InputMethodManager
     inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
-}
-
-fun BaseSimpleActivity.useEnglishToggled() {
-    val conf = resources.configuration
-    conf.locale = if (baseConfig.useEnglish) Locale.ENGLISH else Locale.getDefault()
-    resources.updateConfiguration(conf, resources.displayMetrics)
-    restartActivity()
-}
-
-fun BaseSimpleActivity.restartActivity() {
-    finish()
-    startActivity(intent)
 }
 
 fun Activity.isActivityDestroyed() = isJellyBean1Plus() && isDestroyed
