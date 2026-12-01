@@ -7,6 +7,7 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM
@@ -275,11 +276,16 @@ class SettingsScheduleFragment : Fragment() {
     /**
      * Opens the system screen that allows exact alarms, which is where the permission is granted for this app.
      *
-     * The screen only exists from Android 12 on, the same version the permission itself belongs to.
+     * The screen only exists from Android 12 on, the same version the permission itself belongs to. The intent names this
+     * app in its package data, so the screen lands on the app's own entry instead of a list of every app that asks for it.
      */
     private fun openExactAlarmPermissionSettings() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
-        currentActivity.startActivity(Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+        val intent =
+            Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
+                data = Uri.fromParts("package", currentActivity.packageName, null)
+            }
+        currentActivity.startActivity(intent)
     }
 
     fun openAlarmDialog(
