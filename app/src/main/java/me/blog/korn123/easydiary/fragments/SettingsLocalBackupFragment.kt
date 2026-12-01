@@ -36,10 +36,8 @@ import me.blog.korn123.easydiary.databinding.PopupLocationSelectorBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.UriFileType
-import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.classifyUriByExtension
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.confirmExternalStoragePermission
 import me.blog.korn123.easydiary.extensions.exportLegacyRealmFile
 import me.blog.korn123.easydiary.extensions.exportRoomData
 import me.blog.korn123.easydiary.extensions.exportRoomDataWithSAF
@@ -58,13 +56,8 @@ import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.BACKUP_DB_DIRECTORY
 import me.blog.korn123.easydiary.helper.DateUtilConstants
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.MIME_TYPE_XLS
 import me.blog.korn123.easydiary.helper.MIME_TYPE_ZIP
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_DELETE_REALM
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_FULL_BACKUP
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_REALM
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_IMPORT_REALM
 import me.blog.korn123.easydiary.helper.REQUEST_CODE_SAF_READ_ROOM
 import me.blog.korn123.easydiary.helper.REQUEST_CODE_SAF_READ_ZIP
 import me.blog.korn123.easydiary.helper.REQUEST_CODE_SAF_WRITE_ROOM
@@ -91,7 +84,6 @@ class SettingsLocalBackupFragment : Fragment() {
      *
      ***************************************************************************************************/
     private lateinit var binding: FragmentSettingsBackupLocalBinding
-    private lateinit var requestExternalStoragePermissionLauncher: ActivityResultLauncher<Array<String>>
     private lateinit var requestWriteFileWithSAF: ActivityResultLauncher<Intent>
     private lateinit var requestReadFileWithSAF: ActivityResultLauncher<Intent>
     private var taskFlag = 0
@@ -150,11 +142,7 @@ class SettingsLocalBackupFragment : Fragment() {
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 requireActivity().run {
                     pauseLock()
-                    if (it.resultCode == Activity.RESULT_OK && it.data != null &&
-                        checkPermission(
-                            EXTERNAL_STORAGE_PERMISSIONS,
-                        )
-                    ) {
+                    if (it.resultCode == Activity.RESULT_OK && it.data != null) {
                         when (taskFlag) {
                             REQUEST_CODE_SAF_WRITE_ZIP -> {
                                 it.data?.data?.let { uri ->
@@ -177,43 +165,6 @@ class SettingsLocalBackupFragment : Fragment() {
                     } else if (taskFlag == REQUEST_CODE_SAF_WRITE_ZIP || taskFlag == REQUEST_CODE_SAF_WRITE_ROOM) {
                         // The destination was not chosen, so the password typed for this run is dropped.
                         pendingBackupPassword = null
-                    }
-                }
-            }
-
-        requestExternalStoragePermissionLauncher =
-            registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-                requireActivity().run {
-                    pauseLock()
-                    if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                        when (taskFlag) {
-                            REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_REALM -> {
-                                showDatabaseBackupPasswordDialog()
-                            }
-
-                            REQUEST_CODE_EXTERNAL_STORAGE_WITH_IMPORT_REALM -> {
-                                showLocationSelectionPopup(
-                                    SettingLocalConstants.MODE_RECOVERY,
-                                    getString(R.string.recovery_internal_title),
-                                    getString(R.string.recovery_internal_description),
-                                    getString(R.string.recovery_external_title),
-                                    getString(R.string.recovery_external_description),
-                                )
-                            }
-
-                            REQUEST_CODE_EXTERNAL_STORAGE_WITH_DELETE_REALM -> {
-                                deleteRealmFile()
-                            }
-
-                            REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_FULL_BACKUP -> {
-                                showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
-                            }
-                        }
-                    } else {
-                        makeSnackBar(
-                            requireActivity().findViewById(android.R.id.content),
-                            getString(R.string.guide_message_3),
-                        )
                     }
                 }
             }
@@ -252,20 +203,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.export_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                showDatabaseBackupPasswordDialog()
-                            }
-
-                            false -> {
-                                setupLauncher(REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_REALM) {
-                                    requireActivity().confirmExternalStoragePermission(
-                                        EXTERNAL_STORAGE_PERMISSIONS,
-                                        requestExternalStoragePermissionLauncher,
-                                    )
-                                }
-                            }
-                        }
+                        showDatabaseBackupPasswordDialog()
                     }
 
                     SimpleCard(
@@ -273,26 +211,13 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.import_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                showLocationSelectionPopup(
-                                    SettingLocalConstants.MODE_RECOVERY,
-                                    getString(R.string.recovery_internal_title),
-                                    getString(R.string.recovery_internal_description),
-                                    getString(R.string.recovery_external_title),
-                                    getString(R.string.recovery_external_description),
-                                )
-                            }
-
-                            false -> {
-                                setupLauncher(REQUEST_CODE_EXTERNAL_STORAGE_WITH_IMPORT_REALM) {
-                                    requireActivity().confirmExternalStoragePermission(
-                                        EXTERNAL_STORAGE_PERMISSIONS,
-                                        requestExternalStoragePermissionLauncher,
-                                    )
-                                }
-                            }
-                        }
+                        showLocationSelectionPopup(
+                            SettingLocalConstants.MODE_RECOVERY,
+                            getString(R.string.recovery_internal_title),
+                            getString(R.string.recovery_internal_description),
+                            getString(R.string.recovery_external_title),
+                            getString(R.string.recovery_external_description),
+                        )
                     }
 
                     SimpleCard(
@@ -300,20 +225,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.delete_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                deleteRealmFile()
-                            }
-
-                            false -> {
-                                setupLauncher(REQUEST_CODE_EXTERNAL_STORAGE_WITH_DELETE_REALM) {
-                                    requireActivity().confirmExternalStoragePermission(
-                                        EXTERNAL_STORAGE_PERMISSIONS,
-                                        requestExternalStoragePermissionLauncher,
-                                    )
-                                }
-                            }
-                        }
+                        deleteRealmFile()
                     }
 
                     SimpleCard(
@@ -321,20 +233,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.export_full_backup_description),
                         modifier = settingCardModifier,
                     ) {
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
-                            }
-
-                            false -> {
-                                setupLauncher(REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_FULL_BACKUP) {
-                                    requireActivity().confirmExternalStoragePermission(
-                                        EXTERNAL_STORAGE_PERMISSIONS,
-                                        requestExternalStoragePermissionLauncher,
-                                    )
-                                }
-                            }
-                        }
+                        showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
                     }
 
                     SimpleCard(

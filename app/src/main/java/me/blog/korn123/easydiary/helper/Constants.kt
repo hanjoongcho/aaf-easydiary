@@ -1,6 +1,5 @@
 package me.blog.korn123.easydiary.helper
 
-import android.Manifest
 
 /**
  * Created by CHO HANJOONG on 2018-02-09.
@@ -451,17 +450,7 @@ const val EXTERNAL_FULL_BACKUP_TEMP_FILE_NAME = ".easy_diary.part"
  *
  ***************************************************************************************************/
 // startActivityForResult Request Code: Permission
-const val REQUEST_CODE_EXTERNAL_STORAGE = 1
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_SHARE_DIARY_CARD = 2
-
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_MARKDOWN = 4
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_REALM = 6
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_IMPORT_REALM = 7
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_DELETE_REALM = 8
-
 // const val REQUEST_CODE_CAPTURE_CAMERA = 9
-const val REQUEST_CODE_EXTERNAL_STORAGE_WITH_EXPORT_FULL_BACKUP = 10
-
 // const val REQUEST_CODE_ACTION_LOCATION_SOURCE_SETTINGS = 11
 const val REQUEST_CODE_NOTIFICATION = 12
 
@@ -557,10 +546,6 @@ const val SETTING_ENABLE_JETPACK_ROOM_DATABASE = "setting_enable_jetpack_room_da
  *   Etc constants
  *
  ***************************************************************************************************/
-val EXTERNAL_STORAGE_PERMISSIONS =
-    arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE)
-
-
 const val APP_LOCK_ENABLE = "application_lock"
 
 // const val APP_LOCK_REQUEST_PASSWORD = "lock_password"
@@ -653,11 +638,6 @@ const val UPDATE_SHARED_PREFERENCE = "update_shared_preference"
 const val APP_EXECUTION_COUNT = "count_app_execution"
 const val APP_EXECUTION_COUNT_DEFAULT = 0
 const val SETTING_CUSTOM_SYMBOL_PATHS = "setting_custom_symbol_paths"
-
-const val SETTING_FLAG_EXPORT_GOOGLE_DRIVE = 1
-const val SETTING_FLAG_IMPORT_GOOGLE_DRIVE = 2
-const val SETTING_FLAG_EXPORT_PHOTO_GOOGLE_DRIVE = 3
-const val SETTING_FLAG_IMPORT_PHOTO_GOOGLE_DRIVE = 4
 
 const val PREVIOUS_ACTIVITY = "previous_activity"
 const val PREVIOUS_ACTIVITY_CREATE = 1

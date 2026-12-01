@@ -53,7 +53,6 @@ import me.blog.korn123.easydiary.extensions.applyTextCursorColor
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.confirmPermission
 import me.blog.korn123.easydiary.extensions.createTemporaryPhotoFile
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryRepository
@@ -64,7 +63,6 @@ import me.blog.korn123.easydiary.extensions.getLastKnownLocation
 import me.blog.korn123.easydiary.extensions.getUriForFile
 import me.blog.korn123.easydiary.extensions.isAccessFromOutside
 import me.blog.korn123.easydiary.extensions.isLandScape
-import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
@@ -78,13 +76,11 @@ import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_SCROLL_Y
 import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.FILE_URI_PREFIX
 import me.blog.korn123.easydiary.helper.KeyboardIncognitoHelper
 import me.blog.korn123.easydiary.helper.LIST_URI_STRING
 import me.blog.korn123.easydiary.helper.MIME_TYPE_JPEG
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE
 import me.blog.korn123.easydiary.helper.SELECTED_DAY
 import me.blog.korn123.easydiary.helper.SELECTED_HOUR
 import me.blog.korn123.easydiary.helper.SELECTED_MINUTE
@@ -273,20 +269,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
             when (view.id) {
                 R.id.photoView -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-//                        if (checkPermission(arrayOf(Manifest.permission.READ_MEDIA_IMAGES))) {
-//                            callImagePicker()
-//                        } else {
-//                            confirmPermission(arrayOf(Manifest.permission.READ_MEDIA_IMAGES), REQUEST_CODE_EXTERNAL_STORAGE)
-//                        }
-                        callImagePicker()
-                    } else {
-                        if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            callImagePicker()
-                        } else {
-                            confirmPermission(EXTERNAL_STORAGE_PERMISSIONS, REQUEST_CODE_EXTERNAL_STORAGE)
-                        }
-                    }
+                    callImagePicker()
                 }
 
                 R.id.captureCamera -> {
@@ -417,34 +400,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             }
         }
         return true
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            REQUEST_CODE_EXTERNAL_STORAGE -> {
-                val permissionsToCheck =
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        arrayOf(Manifest.permission.READ_MEDIA_IMAGES)
-                    } else {
-                        EXTERNAL_STORAGE_PERMISSIONS
-                    }
-                if (checkPermission(permissionsToCheck)) {
-                    callImagePicker()
-                } else {
-                    makeSnackBar(
-                        findViewById(android.R.id.content),
-                        getString(R.string.guide_message_3),
-                    )
-                }
-            }
-
-            else -> {}
-        }
     }
 
     override fun onResume() {

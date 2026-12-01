@@ -8,14 +8,8 @@ import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.extensions.EMPTY
-import me.blog.korn123.easydiary.extensions.checkPermission
-import me.blog.korn123.easydiary.extensions.confirmPermission
-import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
-import me.blog.korn123.easydiary.extensions.pauseLock
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.MarkdownConstants
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_MARKDOWN
 import me.blog.korn123.easydiary.presentation.base.EasyDiaryComposeBaseActivity
 import me.blog.korn123.easydiary.presentation.markdown.components.MarkDownViewerScreen
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -37,11 +31,7 @@ class MarkDownViewerActivity : EasyDiaryComposeBaseActivity() {
             forceAppendCodeBlock = forceAppendCodeBlock,
         )
 
-        if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-            markDownViewModel.loadMarkdownFile()
-        } else {
-            confirmPermission(EXTERNAL_STORAGE_PERMISSIONS, REQUEST_CODE_EXTERNAL_STORAGE_WITH_MARKDOWN)
-        }
+        markDownViewModel.loadMarkdownFile()
 
         setContent {
             AppTheme {
@@ -59,34 +49,12 @@ class MarkDownViewerActivity : EasyDiaryComposeBaseActivity() {
                     isLoading = uiState.isLoading,
                     markdownText = uiState.markdownText,
                     onRefreshClick = {
-                        if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            markDownViewModel.refreshMarkdownFile()
-                        } else {
-                            confirmPermission(EXTERNAL_STORAGE_PERMISSIONS, REQUEST_CODE_EXTERNAL_STORAGE_WITH_MARKDOWN)
-                        }
+                        markDownViewModel.refreshMarkdownFile()
                     },
                     onCloseClick = {
                         finishActivityWithTransition()
                     },
                 )
-            }
-        }
-    }
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        pauseLock()
-        when (requestCode) {
-            REQUEST_CODE_EXTERNAL_STORAGE_WITH_MARKDOWN -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    markDownViewModel.loadMarkdownFile()
-                } else {
-                    makeSnackBar("Permission denied")
-                }
             }
         }
     }

@@ -29,13 +29,10 @@ import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.actionBarHeight
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.checkPermission
-import me.blog.korn123.easydiary.extensions.confirmPermission
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.getUriForFile
-import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.saveBitmapToFileCache
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.statusBarHeight
@@ -43,13 +40,10 @@ import me.blog.korn123.easydiary.extensions.updateTextSize
 import me.blog.korn123.easydiary.helper.DIARY_POSTCARD_DIRECTORY
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.DateUtilConstants
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.POSTCARD_BG_COLOR
 import me.blog.korn123.easydiary.helper.POSTCARD_BG_COLOR_VALUE
 import me.blog.korn123.easydiary.helper.POSTCARD_TEXT_COLOR
 import me.blog.korn123.easydiary.helper.POSTCARD_TEXT_COLOR_VALUE
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE_WITH_SHARE_DIARY_CARD
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -190,33 +184,6 @@ class PostcardActivity : EasyDiaryActivity() {
         updateTextSize(binding.postContainer, this@PostcardActivity, addFontSize)
     }
 
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            REQUEST_CODE_EXTERNAL_STORAGE -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    exportDiaryCard(true)
-                } else {
-                    makeSnackBar(findViewById(android.R.id.content), getString(R.string.guide_message_3))
-                }
-            }
-
-            REQUEST_CODE_EXTERNAL_STORAGE_WITH_SHARE_DIARY_CARD -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    exportDiaryCard(false)
-                } else {
-                    makeSnackBar(findViewById(android.R.id.content), getString(R.string.guide_message_3))
-                }
-            }
-
-            else -> {}
-        }
-    }
-
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.activity_postcard, menu)
         return true
@@ -237,19 +204,11 @@ class PostcardActivity : EasyDiaryActivity() {
             }
 
             R.id.save -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    exportDiaryCard(true)
-                } else {
-                    confirmPermission(EXTERNAL_STORAGE_PERMISSIONS, REQUEST_CODE_EXTERNAL_STORAGE)
-                }
+                exportDiaryCard(true)
             }
 
             R.id.share -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    exportDiaryCard(false)
-                } else {
-                    confirmPermission(EXTERNAL_STORAGE_PERMISSIONS, REQUEST_CODE_EXTERNAL_STORAGE_WITH_SHARE_DIARY_CARD)
-                }
+                exportDiaryCard(false)
             }
         }
         return super.onOptionsItemSelected(item)
