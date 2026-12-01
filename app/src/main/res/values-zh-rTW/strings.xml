@@ -1303,6 +1303,8 @@
     <string name="schedule_exact_alarm_permission_required_message">Android 未允許 Easy Diary 使用精確鬧鐘，因此已開啟的排程不會在設定時間執行。在系統設定中允許 Easy Diary 使用精確鬧鐘後，排程將重新執行。</string>
     <string name="schedule_exact_alarm_permission_restored_message">從備份還原的排程仍處於開啟狀態，但 Android 未允許 Easy Diary 使用精確鬧鐘，因此目前還都無法執行。允許精確鬧鐘後，還原的排程將重新註冊。</string>
     <string name="schedule_exact_alarm_permission_toggle_message">Android 未允許 Easy Diary 使用精確鬧鐘，因此此排程無法在設定時間執行。請在系統設定中允許精確鬧鐘，然後開啟排程。</string>
+    <string name="schedule_notification_permission_required_title">需要通知權限</string>
+    <string name="schedule_notification_permission_required_message">Android 未允許 Easy Diary 傳送通知，因此已執行的排程無法通知您。請在系統設定中允許 Easy Diary 傳送通知後，排程將重新通知其執行情形。</string>
     <string name="symbol_filter_picker_title">選擇符號</string>
     <string name="symbol_filter_picker_confirm">確認</string>
     <string name="symbol_filter_picker_remove">移除符號</string>

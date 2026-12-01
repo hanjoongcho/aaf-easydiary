@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.core.app.ActivityCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -63,7 +64,9 @@ import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.alarmRepository
 import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
+import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.confirmPermission
@@ -75,6 +78,7 @@ import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
+import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
 import me.blog.korn123.easydiary.extensions.openOverDueNotification
@@ -309,18 +313,23 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             }
 
             REQUEST_CODE_NOTIFICATION -> {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    if (!checkPermission(
-                            arrayOf(
-                                Manifest.permission.POST_NOTIFICATIONS,
-                            ),
-                        )
-                    ) {
-                        makeSnackBar(
-                            findViewById(android.R.id.content),
-                            getString(R.string.guide_message_3),
-                        )
-                    }
+                // An interrupted request comes back with no permission at all, and the state it was asked in is still
+                // the one the screens read, so nothing is said about a request that never reached the user.
+                if (!permissions.contains(Manifest.permission.POST_NOTIFICATIONS)) return
+                if (canPostNotifications()) return
+                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)) {
+                    // The system dialog was shown and the user declined it: it can still be shown again, so the
+                    // schedules page is where the state is explained and the switch is turned back on.
+                    makeSnackBar(
+                        findViewById(android.R.id.content),
+                        getString(R.string.guide_message_3),
+                    )
+                } else {
+                    // Android answered without showing its dialog, which is what it does once notifications were
+                    // turned off in the system settings or the dialog was denied for good. A snackbar leaves the user
+                    // without the reason and without the way out, so the reason is stated and the app's own
+                    // notification settings are one press away.
+                    showNotificationPermissionSettingsDialog()
                 }
             }
 
@@ -706,15 +715,43 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
         }
     }
 
-    private fun confirmPrePermissions() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (!checkPermission(arrayOf(Manifest.permission.POST_NOTIFICATIONS))) {
-                confirmPermission(
-                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                    REQUEST_CODE_NOTIFICATION,
-                )
-            }
-        }
+    /**
+     * Asks for the notification permission only for a user who actually has a schedule to be told about.
+     *
+     * A schedule that is on raises its notification when it runs, and Android drops that notification while
+     * `POST_NOTIFICATIONS` is off. A user who only writes diaries has nothing behind the permission, so the request
+     * waits until at least one schedule is turned on instead of meeting them on the first launch with no explanation.
+     *
+     * When Android will not put its dialog up any more the request returns denied straight away and
+     * [onRequestPermissionsResult] explains the state with a way into the system settings.
+     */
+    private suspend fun confirmPrePermissions() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (canPostNotifications()) return
+        if (alarmRepository.getAllAlarms().none { it.isEnabled }) return
+        confirmPermission(
+            arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+            REQUEST_CODE_NOTIFICATION,
+        )
+    }
+
+    /**
+     * Explains that Android is not allowing notifications for this app and offers the screen that allows them.
+     *
+     * The schedules stay on the rows and still run; what is missing is the notification behind a run, which the system
+     * drops without a word while the permission is off. The state is read on every launch, so the explanation is gone
+     * from the next one once the switch has been turned on in the system settings.
+     */
+    private fun showNotificationPermissionSettingsDialog() {
+        showAlertDialog(
+            message = getString(R.string.schedule_notification_permission_required_message),
+            positiveListener = { _, _ -> openAppNotificationSettings() },
+            negativeListener = { _, _ -> },
+            dialogMode = DialogMode.WARNING,
+            paramTitle = getString(R.string.schedule_notification_permission_required_title),
+            positiveButtonLabel = getString(R.string.settings),
+            negativeButtonLabel = getString(android.R.string.cancel),
+        )
     }
 
     private fun openCustomOptionMenu() {

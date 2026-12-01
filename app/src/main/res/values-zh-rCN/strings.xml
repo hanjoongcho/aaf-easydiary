@@ -1303,6 +1303,8 @@
     <string name="schedule_exact_alarm_permission_required_message">Android 未允许 Easy Diary 使用精确闹钟，因此已开启的日程不会在设定时间执行。在系统设置中允许 Easy Diary 使用精确闹钟后，日程将重新执行。</string>
     <string name="schedule_exact_alarm_permission_restored_message">从备份恢复的日程仍处于开启状态，但 Android 未允许 Easy Diary 使用精确闹钟，因此目前还都无法执行。允许精确闹钟后，恢复的日程将重新注册。</string>
     <string name="schedule_exact_alarm_permission_toggle_message">Android 未允许 Easy Diary 使用精确闹钟，因此此日程无法在设定时间执行。请在系统设置中允许精确闹钟，然后开启日程。</string>
+    <string name="schedule_notification_permission_required_title">需要通知权限</string>
+    <string name="schedule_notification_permission_required_message">Android 未允许 Easy Diary 发送通知，因此已执行的日程无法通知您。请在系统设置中允许 Easy Diary 发送通知后，日程将重新通知其执行情况。</string>
     <string name="symbol_filter_picker_title">选择符号</string>
     <string name="symbol_filter_picker_confirm">确认</string>
     <string name="symbol_filter_picker_remove">移除符号</string>
