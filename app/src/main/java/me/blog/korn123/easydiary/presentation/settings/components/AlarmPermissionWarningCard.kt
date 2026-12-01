@@ -58,7 +58,7 @@ fun AlarmPermissionWarningCard(
                 .shadow(3.dp, RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)),
     ) {
         Column(
-            modifier = Modifier.padding(15.dp),
+            modifier = Modifier.padding(start = 15.dp, top = 15.dp, end = 15.dp, bottom = 3.dp),
         ) {
             SimpleText(
                 text = title,
