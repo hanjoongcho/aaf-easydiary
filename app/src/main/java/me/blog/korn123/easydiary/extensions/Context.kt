@@ -591,16 +591,20 @@ suspend fun Context.disableScheduleWithUnreadableBackupPassword(alarm: AlarmDoma
 }
 
 /**
- * Turns off a calendar sync schedule this build cannot run, and says so.
+ * Turns off a schedule of a type this build cannot run, and says which type it was.
  *
- * The calendar sync needs the Google Play services of the Google Play build, so a build without Google integration can
- * only hold such a schedule when a database export or the platform backup of the Google Play build was restored into
- * it. Its runs would fire, do nothing and never come back - the executor of this build has no branch for the type - so
- * the schedule is turned off the same way the password case does it: disabled on the row, its pending alarm cancelled,
- * and this message explains why. A tap opens the schedule page of the settings, where the schedule is deleted or
- * replaced with a type this build supports.
+ * The calendar sync and the Google Drive backup both need the Google Play services of the Google Play build, so a build
+ * without Google integration can only hold such a schedule when a database export or the platform backup of the Google
+ * Play build was restored into it. Its runs would fire, do nothing and never come back - the executor of this build has
+ * no branch for the type - so the schedule is turned off the same way the password case does it: disabled on the row,
+ * its pending alarm cancelled, and a message that names [titleResId] explains why. A tap opens the schedule page of the
+ * settings, where the schedule is deleted or replaced with a type this build supports.
  */
-suspend fun Context.disableUnsupportedCalendarSchedule(alarm: AlarmDomain) {
+suspend fun Context.disableUnsupportedSchedule(
+    alarm: AlarmDomain,
+    titleResId: Int,
+    messageResId: Int,
+) {
     alarm.isEnabled = false
     try {
         alarmRepository.getAlarmById(alarm.alarmId)?.let { row ->
@@ -614,8 +618,8 @@ suspend fun Context.disableUnsupportedCalendarSchedule(alarm: AlarmDomain) {
     openScheduleProblemNotification(
         notificationId = alarm.alarmId,
         scheduleLabel = alarm.label,
-        title = getString(R.string.schedule_calendar_sync_unsupported_title),
-        message = getString(R.string.schedule_calendar_sync_unsupported_message),
+        title = getString(titleResId),
+        message = getString(messageResId),
         contentIntent = PendingIntent.getActivity(this, alarm.alarmId, scheduleSettingsPageIntent(), pendingIntentFlag()),
     )
 }
