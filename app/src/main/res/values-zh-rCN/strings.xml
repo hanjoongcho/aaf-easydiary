@@ -1291,6 +1291,14 @@
     <string name="schedule_backup_password_unreadable_title">计划备份已关闭</string>
     <string name="schedule_backup_password_unreadable_message">无法在此设备上打开该计划保存的备份密码，因此已跳过计划备份并关闭了该计划。请打开计划设置，重新输入备份密码并开启该计划。</string>
     <string name="schedule_backup_password_unreadable_restored_message">无法在此设备上打开此恢复的计划保存的备份密码，因此已关闭该计划。请打开计划设置，重新输入备份密码并开启该计划。</string>
+    <string name="schedule_calendar_sync_sign_in_required_title">需要重新登录 Google 日历</string>
+    <string name="schedule_calendar_sync_sign_in_required_message">此设备未登录 Google 账号，因此日历同步计划无法读取 Google 日历。请在 Google 云端硬盘界面重新登录，下次运行即可同步。该计划的下次运行仍已安排。</string>
+    <string name="schedule_gms_backup_sign_in_required_title">需要登录 Google</string>
+    <string name="schedule_gms_backup_sign_in_required_message">此设备未登录 Google 账号，因此 Google 云端硬盘备份计划跳过了本次运行。请在 Google 云端硬盘界面重新登录，下次运行就会上传备份。该计划的下次运行仍已安排。</string>
+    <string name="schedule_calendar_sync_unsupported_title">不支持日历同步</string>
+    <string name="schedule_calendar_sync_unsupported_message">此版本的 Easy Diary 没有 Google 集成功能，因此从备份恢复的日历同步计划已被关闭。请添加此版本支持的计划类型，或使用 Google Play 版本。</string>
+    <string name="schedule_gms_backup_unsupported_title">不支持 Google 云端硬盘备份</string>
+    <string name="schedule_gms_backup_unsupported_message">此版本的 Easy Diary 没有 Google 集成功能，因此从备份恢复的 Google 云端硬盘备份计划已被关闭。请添加此版本支持的类型的计划，或使用 Google Play 版本。</string>
     <string name="symbol_filter_picker_title">选择符号</string>
     <string name="symbol_filter_picker_confirm">确认</string>
     <string name="symbol_filter_picker_remove">移除符号</string>

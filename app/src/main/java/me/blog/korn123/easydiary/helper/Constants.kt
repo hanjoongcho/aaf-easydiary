@@ -710,6 +710,9 @@ object SettingConstants {
 
     /** Opens Settings on the schedule page instead of the first page, e.g. from a notification that needs the user to re-pick a folder. */
     const val OPEN_SCHEDULE_SETTINGS = "open_schedule_settings"
+
+    /** Opens Settings on the Google Drive page, e.g. from a notification that says the Google sign-in is missing. */
+    const val OPEN_GOOGLE_SETTINGS = "open_google_settings"
 }
 
 object SettingLocalConstants {
