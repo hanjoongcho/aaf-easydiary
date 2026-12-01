@@ -1246,6 +1246,8 @@
     <string name="dashboard_dday_collapse">छोटा करें</string>
     <string name="dashboard_daily_symbol_calendar">कैलेंडर</string>
     <string name="dashboard_daily_symbol_no_data">लागू नहीं</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">वज़न</string>
     <string name="dashboard_chart_stock">स्टॉक</string>
     <string name="backup_full_password_title">बैकअप पासवर्ड (वैकल्पिक)</string>

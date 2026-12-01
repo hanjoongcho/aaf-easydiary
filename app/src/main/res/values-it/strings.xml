@@ -1246,6 +1246,8 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="dashboard_dday_collapse">Comprimi</string>
     <string name="dashboard_daily_symbol_calendar">Calendario</string>
     <string name="dashboard_daily_symbol_no_data">N/D</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Peso</string>
     <string name="dashboard_chart_stock">Azioni</string>
     <string name="backup_full_password_title">Password del backup (facoltativa)</string>

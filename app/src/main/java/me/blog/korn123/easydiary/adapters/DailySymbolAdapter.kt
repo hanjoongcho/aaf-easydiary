@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import me.blog.korn123.commons.utils.FlavorUtils
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ItemDailySymbolBinding
 import me.blog.korn123.easydiary.databinding.PartialDailySymbolBinding
 import me.blog.korn123.easydiary.domain.model.Diary
@@ -68,19 +69,62 @@ class DailySymbolAdapter(
             )
             val pair = map[dailySymbol.dateString] ?: Pair(emptyList(), emptyList())
 
-            when (pair.first.isEmpty()) {
+            // Group the day's diaries by symbol so a symbol used several times is drawn once with its
+            // count, then order the kinds by how often they appear. Ties fall back to the earliest
+            // entry of each kind so the order stays stable instead of following the query result.
+            // Symbols below 1 have no drawable (FlavorUtils.initWeatherView hides them), so they are
+            // left out rather than taking up a place among the five kinds.
+            val symbolGroups =
+                pair.first
+                    .filter { it.symbolSequence > 0 }
+                    .groupBy { it.symbolSequence }
+                    .map { (symbolSequence, diaries) -> symbolSequence to diaries }
+                    .sortedWith(
+                        compareByDescending<Pair<Int, List<Diary>>> { it.second.size }
+                            .thenBy { it.second.minOf { diary -> diary.currentTimeMillis } },
+                    )
+
+            when (symbolGroups.isEmpty()) {
                 true -> binding.noItemMessage.visibility = View.VISIBLE
                 false -> binding.noItemMessage.visibility = View.GONE
             }
 
             binding.symbolFlexbox.removeAllViews()
-            pair.first.forEach { diary ->
+            symbolGroups.take(MAX_SYMBOL_KIND_COUNT).forEach { (symbolSequence, diaries) ->
                 val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(activity.layoutInflater)
-                FlavorUtils.initWeatherView(activity, partialDailySymbolBinding.dailySymbol, diary.symbolSequence)
+                FlavorUtils.initWeatherView(activity, partialDailySymbolBinding.dailySymbol, symbolSequence)
+                when (diaries.size > 1) {
+                    true -> {
+                        partialDailySymbolBinding.symbolCount.text =
+                            activity.getString(R.string.dashboard_daily_symbol_count, diaries.size)
+                        partialDailySymbolBinding.symbolCount.visibility = View.VISIBLE
+                    }
+
+                    false -> partialDailySymbolBinding.symbolCount.visibility = View.GONE
+                }
                 binding.symbolFlexbox.addView(partialDailySymbolBinding.root)
             }
+
+            val overflowCount = symbolGroups.size - MAX_SYMBOL_KIND_COUNT
+            when (overflowCount > 0) {
+                true -> {
+                    binding.symbolOverflow.text =
+                        activity.getString(R.string.dashboard_daily_symbol_overflow, overflowCount)
+                    binding.symbolOverflow.visibility = View.VISIBLE
+                }
+
+                false -> binding.symbolOverflow.visibility = View.GONE
+            }
+
             activity.updateAppViews(binding.symbolFlexbox)
+            activity.updateTextColors(binding.symbolFlexbox)
+            FontUtils.setFontsTypeface(activity, null, binding.symbolFlexbox)
         }
+    }
+
+    companion object {
+        /** Kinds of symbol drawn on a day card before the rest are folded into "+N". */
+        const val MAX_SYMBOL_KIND_COUNT = 5
     }
 
     data class DailySymbol(

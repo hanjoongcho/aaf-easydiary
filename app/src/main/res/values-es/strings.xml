@@ -1246,6 +1246,8 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="dashboard_dday_collapse">Contraer</string>
     <string name="dashboard_daily_symbol_calendar">Calendario</string>
     <string name="dashboard_daily_symbol_no_data">N/D</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Peso</string>
     <string name="dashboard_chart_stock">Acciones</string>
     <string name="backup_full_password_title">Contraseña de la copia de seguridad (opcional)</string>

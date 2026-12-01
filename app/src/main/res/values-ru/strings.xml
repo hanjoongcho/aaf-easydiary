@@ -1246,6 +1246,8 @@
     <string name="dashboard_dday_collapse">Свернуть</string>
     <string name="dashboard_daily_symbol_calendar">Календарь</string>
     <string name="dashboard_daily_symbol_no_data">Н/Д</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Вес</string>
     <string name="dashboard_chart_stock">Акции</string>
     <string name="backup_full_password_title">Пароль резервной копии (необязательно)</string>

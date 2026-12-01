@@ -1246,6 +1246,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="dashboard_dday_collapse">Einklappen</string>
     <string name="dashboard_daily_symbol_calendar">Kalender</string>
     <string name="dashboard_daily_symbol_no_data">k. A.</string>
+    <string name="dashboard_daily_symbol_count">×%d</string>
+    <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Gewicht</string>
     <string name="dashboard_chart_stock">Aktien</string>
     <string name="backup_full_password_title">Backup-Passwort (optional)</string>
