@@ -54,6 +54,7 @@ import me.blog.korn123.easydiary.databinding.FragmentSettingsScheduleBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.addBit
 import me.blog.korn123.easydiary.extensions.alarmRepository
+import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.canScheduleExactAlarms
 import me.blog.korn123.easydiary.extensions.cancelAlarmClock
 import me.blog.korn123.easydiary.extensions.config
@@ -61,6 +62,7 @@ import me.blog.korn123.easydiary.extensions.getFormattedTime
 import me.blog.korn123.easydiary.extensions.getSelectedDaysString
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isFossFlavor
+import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.removeBit
 import me.blog.korn123.easydiary.extensions.rescheduleEnabledAlarms
 import me.blog.korn123.easydiary.extensions.scheduleNextAlarm
@@ -107,6 +109,14 @@ class SettingsScheduleFragment : Fragment() {
      */
     private var isExactAlarmPermissionGranted by mutableStateOf(true)
 
+    /**
+     * Whether Android currently lets the app post a notification, read again on every return to this screen.
+     *
+     * A schedule that is on raises its notification when it runs, and the system drops that notification while the
+     * permission is off: without this the cards would look like they report their runs when nothing arrives.
+     */
+    private var isNotificationPermissionGranted by mutableStateOf(true)
+
     private val backupFolderPickerLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val callback = backupFolderSelectedCallback ?: return@registerForActivityResult
@@ -140,6 +150,7 @@ class SettingsScheduleFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         updateFragmentUI(binding.root)
         isExactAlarmPermissionGranted = currentActivity.canScheduleExactAlarms()
+        isNotificationPermissionGranted = currentActivity.canPostNotifications()
         initProperties()
 
         binding.composeView.setContent {
@@ -168,6 +179,16 @@ class SettingsScheduleFragment : Fragment() {
                                 actionLabel = getString(R.string.settings),
                                 modifier = Modifier.fillMaxWidth(),
                                 onActionClick = { showExactAlarmPermissionDialog() },
+                            )
+                        }
+
+                        if (!isNotificationPermissionGranted && alarmList.any { it.isEnabled }) {
+                            AlarmPermissionWarningCard(
+                                title = getString(R.string.schedule_notification_permission_required_title),
+                                message = getString(R.string.schedule_notification_permission_required_message),
+                                actionLabel = getString(R.string.settings),
+                                modifier = Modifier.fillMaxWidth(),
+                                onActionClick = { currentActivity.openAppNotificationSettings() },
                             )
                         }
 
@@ -242,6 +263,9 @@ class SettingsScheduleFragment : Fragment() {
         // every return: the warning above the schedules goes away with it, and the schedules that could not be
         // registered get the next run they were missing without the app having to be restarted.
         isExactAlarmPermissionGranted = currentActivity.canScheduleExactAlarms()
+        // The notification switch is on a system screen the warning card sends the user to, so the card goes away on the
+        // return from it without the app being restarted.
+        isNotificationPermissionGranted = currentActivity.canPostNotifications()
         if (isExactAlarmPermissionGranted) {
             currentActivity.rescheduleEnabledAlarms()
         }
