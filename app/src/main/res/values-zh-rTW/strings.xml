@@ -1299,6 +1299,10 @@
     <string name="schedule_calendar_sync_unsupported_message">此版本的 Easy Diary 沒有 Google 整合功能，因此從備份還原的日曆同步排程已關閉。請新增此版本支援的排程類型，或使用 Google Play 版本。</string>
     <string name="schedule_gms_backup_unsupported_title">不支援 Google 雲端硬碟備份</string>
     <string name="schedule_gms_backup_unsupported_message">此版本的 Easy Diary 沒有 Google 整合功能，因此從備份還原的 Google 雲端硬碟備份排程已關閉。請新增此版本支援的排程類型，或使用 Google Play 版本。</string>
+    <string name="schedule_exact_alarm_permission_required_title">需要精確鬧鐘權限</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android 未允許 Easy Diary 使用精確鬧鐘，因此已開啟的排程不會在設定時間執行。在系統設定中允許 Easy Diary 使用精確鬧鐘後，排程將重新執行。</string>
+    <string name="schedule_exact_alarm_permission_restored_message">從備份還原的排程仍處於開啟狀態，但 Android 未允許 Easy Diary 使用精確鬧鐘，因此目前還都無法執行。允許精確鬧鐘後，還原的排程將重新註冊。</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android 未允許 Easy Diary 使用精確鬧鐘，因此此排程無法在設定時間執行。請在系統設定中允許精確鬧鐘，然後開啟排程。</string>
     <string name="symbol_filter_picker_title">選擇符號</string>
     <string name="symbol_filter_picker_confirm">確認</string>
     <string name="symbol_filter_picker_remove">移除符號</string>

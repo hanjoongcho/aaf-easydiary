@@ -699,6 +699,28 @@ private fun Context.openScheduleProblemNotification(
 }
 
 /**
+ * Says that Android is not allowing the app to schedule exact alarms, so the schedules that are turned on have no next
+ * run registered.
+ *
+ * It is posted on its own id rather than on a schedule's, because the cause is one setting of the whole app and one
+ * message covers every schedule it holds. A tap opens the schedule page of the settings, where the state is shown above
+ * the schedules and the system screen that grants the permission is one press away.
+ */
+@SuppressLint("NewApi", "LaunchActivityFromNotification")
+fun Context.openExactAlarmPermissionRequiredNotification(
+    notificationId: Int,
+    message: String,
+) {
+    openScheduleProblemNotification(
+        notificationId = notificationId,
+        scheduleLabel = null,
+        title = getString(R.string.schedule_exact_alarm_permission_required_title),
+        message = message,
+        contentIntent = PendingIntent.getActivity(this, notificationId, scheduleSettingsPageIntent(), pendingIntentFlag()),
+    )
+}
+
+/**
  * The settings screen opened on its schedule page: what the alarm clock shows for an upcoming run and what a
  * notification about a schedule opens.
  *
@@ -786,12 +808,34 @@ fun Context.cancelAlarmClock(alarm: AlarmDomain) {
     alarmManager.cancel(getAlarmIntent(alarm))
 }
 
+/**
+ * Whether this device lets the app register an alarm that has to start at an exact time.
+ *
+ * `SCHEDULE_EXACT_ALARM` is not a runtime permission the app can ask for in a dialog but a special access the user gives
+ * in the system settings, and the platform both starts a fresh install without it (Android 14 and later, for an app
+ * targeting 33 or later) and deletes every alarm already registered as soon as it is taken away. So the schedules can
+ * be on the rows and still have nothing behind them, which is what the screens and the messages read this for.
+ */
+fun Context.canScheduleExactAlarms(): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
+    val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+    return alarmManager.canScheduleExactAlarms()
+}
+
+/**
+ * Registers the next run of [alarm] as an alarm clock.
+ *
+ * Returns whether an alarm was registered. Without the exact alarm permission Android refuses the registration, and
+ * this says so through the result instead of returning without a word: a schedule that is on, dismissed with the
+ * remaining time in [showToast], and never wakes the app up is the failure this guards against. The caller decides what
+ * the user is told, because only the caller knows whether the user is looking (see
+ * [openExactAlarmPermissionRequiredNotification] and `SettingsScheduleFragment`).
+ */
 fun Context.scheduleNextAlarm(
     alarm: AlarmDomain,
     showToast: Boolean,
-) {
-    val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) return
+): Boolean {
+    if (!canScheduleExactAlarms()) return false
 
     val calendar = Calendar.getInstance()
     calendar.firstDayOfWeek = Calendar.MONDAY
@@ -806,11 +850,12 @@ fun Context.scheduleNextAlarm(
             if (showToast) {
                 showRemainingTimeMessage(triggerInMinutes)
             }
-            break
+            return true
         } else {
             calendar.add(Calendar.DAY_OF_MONTH, 1)
         }
     }
+    return false
 }
 
 fun Context.setupAlarmClock(
@@ -833,12 +878,35 @@ fun Context.executeScheduledTask(alarm: AlarmDomain) {
     AlarmWorkExecutor(this).run { executeWork(alarm) }
 }
 
-fun Context.rescheduleEnabledAlarms() {
+fun Context.rescheduleEnabledAlarms(reportWhenBlocked: Boolean = false) {
     applicationScope.launch {
-        alarmRepository.getAllAlarms().forEach {
-            if (it.isEnabled) scheduleNextAlarm(it, false)
-        }
+        rescheduleEnabledAlarmsNow(reportWhenBlocked)
     }
+}
+
+/**
+ * [rescheduleEnabledAlarms] itself, for a caller that has to stay alive until the schedules are registered - a broadcast
+ * receiver, which the platform may kill as soon as `onReceive` returns.
+ */
+suspend fun Context.rescheduleEnabledAlarmsNow(reportWhenBlocked: Boolean = false) {
+    val enabledAlarms = alarmRepository.getAllAlarms().filter { it.isEnabled }
+    if (enabledAlarms.isEmpty()) return
+    if (!canScheduleExactAlarms()) {
+        // Android deleted every exact alarm when the permission went away, so these schedules have nothing waiting
+        // behind them. They stay on the rows - the user turned them on, and the next run is only one permission
+        // away - and the caller decides whether this is said out loud: a reboot and the permission broadcast have
+        // no screen to show it on, while the schedule page shows the state beside the schedules themselves.
+        if (reportWhenBlocked) {
+            openExactAlarmPermissionRequiredNotification(
+                notificationId = NOTIFICATION_EXACT_ALARM_PERMISSION_ID_BASE,
+                message = getString(R.string.schedule_exact_alarm_permission_required_message),
+            )
+        }
+        return
+    }
+    // The permission is back, or never left: whatever an earlier revocation said is no longer true.
+    (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_EXACT_ALARM_PERMISSION_ID_BASE)
+    enabledAlarms.forEach { scheduleNextAlarm(it, false) }
 }
 
 @SuppressLint("NewApi")
@@ -2814,6 +2882,15 @@ suspend fun Context.importRoomData(
         alarmRepository.deleteAllAlarms()
         alarmRepository.insertAllAlarms(list)
         list.forEach { if (it.isEnabled) scheduleNextAlarm(it, false) }
+        // The alarms of the replaced data are gone by now, so a device without the exact alarm permission holds the
+        // restored schedules on their rows and nothing registered for any of them. Said here, because the import that
+        // brought them back is the only place that knows they are expected to run from now on.
+        if (!canScheduleExactAlarms() && list.any { it.isEnabled }) {
+            openExactAlarmPermissionRequiredNotification(
+                notificationId = NOTIFICATION_EXACT_ALARM_PERMISSION_ID_BASE,
+                message = getString(R.string.schedule_exact_alarm_permission_restored_message),
+            )
+        }
         // The ids of the restored rows are assigned by the insert, so the notifications are numbered by their order in
         // the backup rather than by an alarm id that belongs to the device the backup came from.
         turnedOffSchedules.forEachIndexed { index, alarm ->

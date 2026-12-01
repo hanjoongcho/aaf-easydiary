@@ -1299,6 +1299,10 @@
     <string name="schedule_calendar_sync_unsupported_message">このバージョンの Easy Diary には Google 連携機能がないため、バックアップから復元されたカレンダー同期スケジュールをオフにしました。このバージョンで利用できる種類のスケジュールを登録するか、Google Play 版をご利用ください。</string>
     <string name="schedule_gms_backup_unsupported_title">Google ドライブのバックアップはサポートされていません</string>
     <string name="schedule_gms_backup_unsupported_message">このバージョンの Easy Diary には Google 連携機能がないため、バックアップから復元された Google ドライブの自動バックアップスケジュールをオフにしました。このバージョンで利用できる種類のスケジュールを登録するか、Google Play 版をご利用ください。</string>
+    <string name="schedule_exact_alarm_permission_required_title">正確なアラームの権限が必要です</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android が Easy Diary に正確なアラームを許可していないため、オンにしたスケジュールは設定した時刻に実行されません。システム設定で Easy Diary に正確なアラームを許可すると、スケジュールが再び実行されます。</string>
+    <string name="schedule_exact_alarm_permission_restored_message">バックアップから復元したスケジュールはオンのままですが、Android が Easy Diary に正確なアラームを許可していないため、まだどれも実行できません。正確なアラームを許可すると、復元したスケジュールが再び登録されます。</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android が Easy Diary に正確なアラームを許可していないため、このスケジュールは設定した時刻に実行できません。システム設定で正確なアラームを許可してから、スケジュールをオンにしてください。</string>
     <string name="symbol_filter_picker_title">シンボル選択</string>
     <string name="symbol_filter_picker_confirm">確定</string>
     <string name="symbol_filter_picker_remove">シンボルを削除</string>

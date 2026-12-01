@@ -1299,6 +1299,10 @@
     <string name="schedule_calendar_sync_unsupported_message">이 버전의 Easy Diary에는 Google 연동 기능이 없어 백업에서 복원된 달력 동기화 스케줄을 껐습니다. 이 버전에서 지원하는 종류의 스케줄을 등록하거나 Google Play 버전을 사용해 주세요.</string>
     <string name="schedule_gms_backup_unsupported_title">Google 드라이브 백업은 지원되지 않습니다</string>
     <string name="schedule_gms_backup_unsupported_message">이 버전의 Easy Diary에는 Google 연동 기능이 없어 백업에서 복원된 Google 드라이브 백업 스케줄을 껐습니다. 이 버전에서 지원하는 종류의 스케줄을 등록하거나 Google Play 버전을 사용해 주세요.</string>
+    <string name="schedule_exact_alarm_permission_required_title">정확한 알람 권한이 필요합니다</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android가 Easy Diary의 정확한 알람을 허용하지 않아 켜 둔 스케줄이 지정한 시각에 실행되지 않습니다. 시스템 설정에서 Easy Diary에 정확한 알람(알람 및 리마인더)을 허용하면 스케줄이 다시 실행됩니다.</string>
+    <string name="schedule_exact_alarm_permission_restored_message">백업에서 복원한 스케줄은 켜진 상태로 남아 있지만 Android가 Easy Diary의 정확한 알람을 허용하지 않아 아직 하나도 실행될 수 없습니다. 정확한 알람을 허용하면 복원한 스케줄이 다시 등록됩니다.</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android가 Easy Diary의 정확한 알람을 허용하지 않아 이 스케줄이 지정한 시각에 실행될 수 없습니다. 시스템 설정에서 정확한 알람을 허용한 뒤 스케줄을 켜 주세요.</string>
     <string name="symbol_filter_picker_title">심벌 선택</string>
     <string name="symbol_filter_picker_confirm">확인</string>
     <string name="symbol_filter_picker_remove">심벌 제거</string>

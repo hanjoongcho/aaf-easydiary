@@ -1299,6 +1299,10 @@
     <string name="schedule_calendar_sync_unsupported_message">В этой версии Easy Diary нет интеграции с Google, поэтому расписание синхронизации календаря, восстановленное из резервной копии, отключено. Добавьте расписание типа, поддерживаемого этой версией, или используйте версию из Google Play.</string>
     <string name="schedule_gms_backup_unsupported_title">Резервное копирование Google Диска не поддерживается</string>
     <string name="schedule_gms_backup_unsupported_message">В этой версии Easy Diary нет интеграции с Google, поэтому расписание резервного копирования на Google Диск, восстановленное из резервной копии, отключено. Добавьте расписание типа, поддерживаемого этой версией, или используйте версию из Google Play.</string>
+    <string name="schedule_exact_alarm_permission_required_title">Нужно разрешение на точные будильники</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android не разрешает Easy Diary точные будильники, поэтому включённые расписания не запускаются в заданное время. Разрешите Easy Diary точные будильники в настройках системы, и расписания снова заработают.</string>
+    <string name="schedule_exact_alarm_permission_restored_message">Восстановленные из резервной копии расписания остаются включёнными, но Android не разрешает Easy Diary точные будильники, поэтому пока ни одно из них не может запуститься. Разрешите Easy Diary точные будильники в настройках системы, и восстановленные расписания будут снова зарегистрированы.</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android не разрешает Easy Diary точные будильники, поэтому это расписание не может запуститься в заданное время. Разрешите Easy Diary точные будильники в настройках системы, а затем включите расписание.</string>
     <string name="symbol_filter_picker_title">Выбор символа</string>
     <string name="symbol_filter_picker_confirm">Подтвердить</string>
     <string name="symbol_filter_picker_remove">Удалить символ</string>
