@@ -417,7 +417,20 @@ class SettingsScheduleFragment : Fragment() {
                         config.textColor,
                     )
 
-                    if (isFossFlavor()) radioDiaryBackupGms.visibility = View.GONE
+                    // This build has no Google integration, so the two types that reach Google are not offered here.
+                    // A schedule of one of them can still arrive from a database export or the platform backup of the
+                    // Google Play build: the dialog then shows a type this build can run instead, so pressing OK does
+                    // not save a schedule whose runs have nothing to do here.
+                    if (isFossFlavor()) {
+                        radioDiaryBackupGms.visibility = View.GONE
+                        radioCalendarScheduleSync.visibility = View.GONE
+                        if (targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS ||
+                            targetAlarm.workMode == AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC
+                        ) {
+                            targetAlarm.workMode = AlarmConstants.WORK_MODE_DIARY_WRITING
+                            radioDiaryWriting.isChecked = true
+                        }
+                    }
                 }
 
                 alertDialog =
