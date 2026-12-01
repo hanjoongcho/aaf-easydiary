@@ -37,6 +37,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.preference.PreferenceManager
+import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableString
 import android.text.Spanned
@@ -820,6 +821,34 @@ fun Context.canScheduleExactAlarms(): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
     val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
     return alarmManager.canScheduleExactAlarms()
+}
+
+/**
+ * Whether this device lets the app post a notification.
+ *
+ * `POST_NOTIFICATIONS` is a runtime permission since Android 13, so a fresh install answers no until the user allows it,
+ * and a notification posted without it is dropped by the system without a word. The screens read this to say why a
+ * schedule that is on may run silently; below Android 13 the permission does not exist and nothing is in the way.
+ */
+fun Context.canPostNotifications(): Boolean =
+    Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        checkPermission(arrayOf(Manifest.permission.POST_NOTIFICATIONS))
+
+/**
+ * Opens the system screen that holds this app's notification switch.
+ *
+ * Notifications are not granted through a dialog once the app cannot put one up any more (the user turned them off in
+ * the system settings, or the system dialog was denied enough times), so this is the way out offered beside the
+ * explanation. `EXTRA_APP_PACKAGE` names this app, so the screen lands on its own notification page instead of the
+ * list of every app that posts notifications.
+ */
+fun Context.openAppNotificationSettings() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+    startActivity(
+        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+            putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        },
+    )
 }
 
 /**
