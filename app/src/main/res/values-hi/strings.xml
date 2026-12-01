@@ -1303,6 +1303,8 @@
     <string name="schedule_exact_alarm_permission_required_message">Android Easy Diary को सटीक अलार्म की अनुमति नहीं दे रहा है, इसलिए चालू शेड्यूल तय समय पर नहीं चलते। सिस्टम सेटिंग में Easy Diary को सटीक अलार्म की अनुमति दें, फिर शेड्यूल दोबारा चलेंगे।</string>
     <string name="schedule_exact_alarm_permission_restored_message">बैकअप से पुनर्स्थापित शेड्यूल चालू रहते हैं, लेकिन Android Easy Diary को सटीक अलार्म की अनुमति नहीं दे रहा है, इसलिए अभी उनमें से कोई नहीं चल सकता। सिस्टम सेटिंग में Easy Diary को सटीक अलार्म की अनुमति दें, फिर पुनर्स्थापित शेड्यूल दोबारा पंजीकृत होंगे।</string>
     <string name="schedule_exact_alarm_permission_toggle_message">Android Easy Diary को सटीक अलार्म की अनुमति नहीं दे रहा है, इसलिए यह शेड्यूल तय समय पर नहीं चल सकता। सिस्टम सेटिंग में Easy Diary को सटीक अलार्म की अनुमति दें, फिर शेड्यूल चालू करें।</string>
+    <string name="schedule_notification_permission_required_title">सूचना की अनुमति आवश्यक है</string>
+    <string name="schedule_notification_permission_required_message">Android Easy Diary को सूचनाएं नहीं दे रहा है, इसलिए चलने वाला शेड्यूल आपको इसकी जानकारी नहीं दे सकता। सिस्टम सेटिंग में Easy Diary को सूचनाओं की अनुमति दें, फिर शेड्यूल अपने चलने की सूचना देंगे।</string>
     <string name="symbol_filter_picker_title">प्रतीक चयनकर्ता</string>
     <string name="symbol_filter_picker_confirm">पुष्टि करें</string>
     <string name="symbol_filter_picker_remove">प्रतीक हटाएँ</string>
