@@ -1,9 +1,7 @@
 package me.blog.korn123.easydiary.fragments
 
 import android.app.Activity
-import android.app.AlarmManager
 import android.app.TimePickerDialog
-import android.content.Context
 import android.content.Context.INPUT_METHOD_SERVICE
 import android.content.DialogInterface
 import android.content.Intent
@@ -21,6 +19,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +53,7 @@ import me.blog.korn123.easydiary.databinding.FragmentSettingsScheduleBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.addBit
 import me.blog.korn123.easydiary.extensions.alarmRepository
+import me.blog.korn123.easydiary.extensions.canScheduleExactAlarms
 import me.blog.korn123.easydiary.extensions.cancelAlarmClock
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getFormattedTime
@@ -61,6 +61,7 @@ import me.blog.korn123.easydiary.extensions.getSelectedDaysString
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isFossFlavor
 import me.blog.korn123.easydiary.extensions.removeBit
+import me.blog.korn123.easydiary.extensions.rescheduleEnabledAlarms
 import me.blog.korn123.easydiary.extensions.scheduleNextAlarm
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialog
@@ -72,6 +73,7 @@ import me.blog.korn123.easydiary.helper.AlarmBackupPasswordCipher
 import me.blog.korn123.easydiary.helper.AlarmConstants
 import me.blog.korn123.easydiary.presentation.alarm.AlarmViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
+import me.blog.korn123.easydiary.presentation.settings.components.AlarmPermissionWarningCard
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.ExternalBackupFolder
@@ -95,6 +97,14 @@ class SettingsScheduleFragment : Fragment() {
      * persisted in [backupFolderPickerLauncher] before this runs, so the dialog only has to show the choice.
      */
     private var backupFolderSelectedCallback: ((folderUri: String, folderName: String?) -> Unit)? = null
+
+    /**
+     * Whether Android currently allows the app to schedule exact alarms, read again on every return to this screen.
+     *
+     * Without it nothing is registered behind a schedule that is on, so the screen says so above the schedules instead
+     * of letting a switched-on card look like one that will run.
+     */
+    private var isExactAlarmPermissionGranted by mutableStateOf(true)
 
     private val backupFolderPickerLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -128,6 +138,7 @@ class SettingsScheduleFragment : Fragment() {
     ) {
         super.onViewCreated(view, savedInstanceState)
         updateFragmentUI(binding.root)
+        isExactAlarmPermissionGranted = currentActivity.canScheduleExactAlarms()
         initProperties()
 
         binding.composeView.setContent {
@@ -148,53 +159,74 @@ class SettingsScheduleFragment : Fragment() {
                         )
                     }
                 } else {
-                    FlowRow(
-                        maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
-                        modifier = Modifier,
-                    ) {
-                        val settingCardModifier =
-                            Modifier
-                                .fillMaxWidth()
-
-                        alarmList.forEach { alarm ->
-                            val prefix = if (currentActivity.config.enableDebugOptionVisibleAlarmSequence) "[${alarm.alarmId}] " else ""
-                            val alarmTag =
-                                when (alarm.workMode) {
-                                    AlarmConstants.WORK_MODE_DIARY_WRITING -> "${prefix}diary-writing"
-                                    AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL -> "${prefix}diary-backup-local"
-                                    AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> "${prefix}diary-backup-external"
-                                    AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> "${prefix}diary-backup-gms"
-                                    AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC -> "${prefix}calendar-schedule-sync"
-                                    else -> "${prefix}unclassified"
-                                }
-
-                            var isOn by remember(alarm.alarmId, alarm.isEnabled) { mutableStateOf(alarm.isEnabled) }
-
-                            AlarmCard(
-                                alarmTime = alarm.timeInMinutes,
-                                alarmDays = currentActivity.getSelectedDaysString(alarm.days),
-                                alarmDescription = alarm.label ?: "",
-                                modifier = settingCardModifier,
-                                isOn = isOn,
-                                alarmTag = alarmTag,
-                                checkedChangeCallback = {
-                                    isOn = isOn.not()
-                                    alarm.isEnabled = isOn
-                                    if (isOn) {
-                                        currentActivity.scheduleNextAlarm(alarm, true)
-                                    } else {
-                                        currentActivity.cancelAlarmClock(alarm)
-                                    }
-                                    lifecycleScope.launch {
-                                        currentActivity.alarmRepository.updateAlarm(alarm)
-                                    }
-                                },
-                            ) {
-                                openAlarmDialog(alarm.copy(), alarm)
-                            }
+                    Column {
+                        if (!isExactAlarmPermissionGranted && alarmList.any { it.isEnabled }) {
+                            AlarmPermissionWarningCard(
+                                title = getString(R.string.schedule_exact_alarm_permission_required_title),
+                                message = getString(R.string.schedule_exact_alarm_permission_required_message),
+                                actionLabel = getString(R.string.settings),
+                                modifier = Modifier.fillMaxWidth(),
+                                onActionClick = { showExactAlarmPermissionDialog() },
+                            )
                         }
 
-                        SettingsBottomSpacer()
+                        FlowRow(
+                            maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
+                            modifier = Modifier,
+                        ) {
+                            val settingCardModifier =
+                                Modifier
+                                    .fillMaxWidth()
+
+                            alarmList.forEach { alarm ->
+                                val prefix = if (currentActivity.config.enableDebugOptionVisibleAlarmSequence) "[${alarm.alarmId}] " else ""
+                                val alarmTag =
+                                    when (alarm.workMode) {
+                                        AlarmConstants.WORK_MODE_DIARY_WRITING -> "${prefix}diary-writing"
+                                        AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL -> "${prefix}diary-backup-local"
+                                        AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL -> "${prefix}diary-backup-external"
+                                        AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS -> "${prefix}diary-backup-gms"
+                                        AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC -> "${prefix}calendar-schedule-sync"
+                                        else -> "${prefix}unclassified"
+                                    }
+
+                                var isOn by remember(alarm.alarmId, alarm.isEnabled) { mutableStateOf(alarm.isEnabled) }
+
+                                AlarmCard(
+                                    alarmTime = alarm.timeInMinutes,
+                                    alarmDays = currentActivity.getSelectedDaysString(alarm.days),
+                                    alarmDescription = alarm.label ?: "",
+                                    modifier = settingCardModifier,
+                                    isOn = isOn,
+                                    alarmTag = alarmTag,
+                                    checkedChangeCallback = toggle@{
+                                        if (isOn) {
+                                            isOn = false
+                                            alarm.isEnabled = false
+                                            currentActivity.cancelAlarmClock(alarm)
+                                        } else if (!currentActivity.canScheduleExactAlarms()) {
+                                            // Nothing would be registered behind a schedule that is on: Android refuses
+                                            // the exact alarm, and the card would promise a run it has no alarm for.
+                                            // The switch stays off and the screen that allows exact alarms is offered
+                                            // here instead.
+                                            showExactAlarmPermissionDialog()
+                                            return@toggle
+                                        } else {
+                                            isOn = true
+                                            alarm.isEnabled = true
+                                            currentActivity.scheduleNextAlarm(alarm, true)
+                                        }
+                                        lifecycleScope.launch {
+                                            currentActivity.alarmRepository.updateAlarm(alarm)
+                                        }
+                                    },
+                                ) {
+                                    openAlarmDialog(alarm.copy(), alarm)
+                                }
+                            }
+
+                            SettingsBottomSpacer()
+                        }
                     }
                 }
             }
@@ -205,6 +237,13 @@ class SettingsScheduleFragment : Fragment() {
         super.onResume()
         updateFragmentUI(binding.root)
         currentActivity.updateDrawableColorInnerCardView(R.drawable.ic_delete_w)
+        // The system screen that allows exact alarms is one press away from this page, so the state is read again on
+        // every return: the warning above the schedules goes away with it, and the schedules that could not be
+        // registered get the next run they were missing without the app having to be restarted.
+        isExactAlarmPermissionGranted = currentActivity.canScheduleExactAlarms()
+        if (isExactAlarmPermissionGranted) {
+            currentActivity.rescheduleEnabledAlarms()
+        }
     }
 
     /***************************************************************************************************
@@ -213,6 +252,35 @@ class SettingsScheduleFragment : Fragment() {
      ***************************************************************************************************/
     private lateinit var temporaryAlarm: AlarmDomain
     private var refreshAlarmsCallback: (() -> Unit)? = null
+
+    /**
+     * Explains that Android is not allowing exact alarms and offers the system screen that allows them.
+     *
+     * The permission is a special access rather than a dialog the app can put up, so the user leaves for the system
+     * settings and comes back: [onResume] reads the state again and registers the schedules that were waiting for it.
+     */
+    private fun showExactAlarmPermissionDialog() {
+        if (!isAdded) return
+        currentActivity.showAlertDialog(
+            message = getString(R.string.schedule_exact_alarm_permission_toggle_message),
+            positiveListener = { _, _ -> openExactAlarmPermissionSettings() },
+            negativeListener = { _, _ -> },
+            dialogMode = DialogMode.WARNING,
+            positiveButtonLabel = getString(R.string.settings),
+            negativeButtonLabel = getString(android.R.string.cancel),
+            paramTitle = getString(R.string.preferences_category_schedule),
+        )
+    }
+
+    /**
+     * Opens the system screen that allows exact alarms, which is where the permission is granted for this app.
+     *
+     * The screen only exists from Android 12 on, the same version the permission itself belongs to.
+     */
+    private fun openExactAlarmPermissionSettings() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        currentActivity.startActivity(Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+    }
 
     fun openAlarmDialog(
         targetAlarm: AlarmDomain,
@@ -223,19 +291,8 @@ class SettingsScheduleFragment : Fragment() {
         refreshAlarmsCallback = onAlarmChanged
 
         currentActivity.run activity@{
-            val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-                showAlertDialog(
-                    message = getString(R.string.guide_message_3),
-                    positiveListener = { _, _ ->
-                        startActivity(Intent(ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
-                    },
-                    negativeListener = { _, _ -> },
-                    dialogMode = DialogMode.WARNING,
-                    positiveButtonLabel = getString(R.string.settings),
-                    negativeButtonLabel = getString(android.R.string.cancel),
-                    paramTitle = getString(R.string.preferences_category_schedule),
-                )
+            if (!currentActivity.canScheduleExactAlarms()) {
+                showExactAlarmPermissionDialog()
             } else {
                 val dialogAlarmBinding = DialogAlarmBinding.inflate(layoutInflater)
                 var alertDialog: AlertDialog? = null

@@ -410,6 +410,15 @@ const val NOTIFICATION_COMPRESS_COMPLETE_ID = 1007
  * from the foreground ids above to leave both messages readable side by side.
  */
 const val NOTIFICATION_BACKUP_PASSWORD_UNREADABLE_ID_BASE = 1100
+
+/**
+ * Id of the notification that Android is not allowing the app to schedule exact alarms, so the schedules that are on
+ * have no next run registered.
+ *
+ * The cause is one setting for the whole app rather than one schedule, so the message is posted once on this id instead
+ * of the alarm id range, and a message that is already up is replaced rather than stacked.
+ */
+const val NOTIFICATION_EXACT_ALARM_PERMISSION_ID_BASE = 1200
 const val NOTIFICATION_ID = "notification_id"
 const val NOTIFICATION_INFO = "notification_info"
 
