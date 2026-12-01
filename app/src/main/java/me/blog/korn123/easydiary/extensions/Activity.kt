@@ -49,6 +49,7 @@ import me.blog.korn123.easydiary.activities.EasyDiaryActivity
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
 import me.blog.korn123.easydiary.adapters.SymbolPagerAdapter
 import me.blog.korn123.easydiary.dialogs.WhatsNewDialog
+import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
 import me.blog.korn123.easydiary.helper.EXECUTION_MODE_ACCESS_FROM_OUTSIDE
@@ -76,12 +77,13 @@ fun Activity.confirmPermission(
     requestCode: Int,
 ) {
     if (permissions.any { permission -> ActivityCompat.shouldShowRequestPermissionRationale(this, permission) }) {
-        AlertDialog
-            .Builder(this)
-            .setMessage(getString(R.string.permission_confirmation_dialog_message))
-            .setTitle(getString(R.string.permission_confirmation_dialog_title))
-            .setPositiveButton(getString(R.string.ok)) { _, _ -> ActivityCompat.requestPermissions(this, permissions, requestCode) }
-            .show()
+        showAlertDialog(
+            message = getString(R.string.permission_confirmation_dialog_message),
+            positiveListener = { _, _ -> ActivityCompat.requestPermissions(this, permissions, requestCode) },
+            negativeListener = null,
+            dialogMode = DialogMode.DEFAULT,
+            paramTitle = getString(R.string.permission_confirmation_dialog_title),
+        )
     } else {
         ActivityCompat.requestPermissions(this, permissions, requestCode)
     }
@@ -92,12 +94,13 @@ fun Activity.confirmExternalStoragePermission(
     activityResultLauncher: ActivityResultLauncher<Array<String>>,
 ) {
     if (permissions.any { permission -> ActivityCompat.shouldShowRequestPermissionRationale(this, permission) }) {
-        AlertDialog
-            .Builder(this)
-            .setMessage(getString(R.string.permission_confirmation_dialog_message))
-            .setTitle(getString(R.string.permission_confirmation_dialog_title))
-            .setPositiveButton(getString(R.string.ok)) { _, _ -> activityResultLauncher.launch(permissions) }
-            .show()
+        showAlertDialog(
+            message = getString(R.string.permission_confirmation_dialog_message),
+            positiveListener = { _, _ -> activityResultLauncher.launch(permissions) },
+            negativeListener = null,
+            dialogMode = DialogMode.DEFAULT,
+            paramTitle = getString(R.string.permission_confirmation_dialog_title),
+        )
     } else {
         activityResultLauncher.launch(permissions)
     }
