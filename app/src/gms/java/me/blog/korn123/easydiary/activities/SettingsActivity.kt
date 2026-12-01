@@ -100,6 +100,7 @@ class SettingsActivity : BaseSettingsActivity() {
 
             applyBottomNavigationInsets(dotsIndicator)
             showSchedulePageIfRequested(intent)
+            showGooglePageIfRequested(intent)
         }
     }
 
@@ -112,13 +113,23 @@ class SettingsActivity : BaseSettingsActivity() {
     }
 
     /**
-     * That same tap can arrive while this screen is already open: `CLEAR_TOP or SINGLE_TOP` reuses this instance and
+     * A schedule whose Google sign-in is missing opens this screen on the Google Drive page, where the account is signed
+     * in and the calendar sync lives, so the sign-in the notification asks for is one tap away. The page index is this
+     * flavor's list.
+     */
+    private fun showGooglePageIfRequested(intent: Intent) {
+        if (intent.getBooleanExtra(SettingConstants.OPEN_GOOGLE_SETTINGS, false)) binding.viewPager.currentItem = 3
+    }
+
+    /**
+     * Such a tap can arrive while this screen is already open: `CLEAR_TOP or SINGLE_TOP` reuses this instance and
      * hands the intent here instead of stacking a second settings screen, so the page switch is repeated.
      */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         showSchedulePageIfRequested(intent)
+        showGooglePageIfRequested(intent)
     }
 
     override fun manualUrl(): String =

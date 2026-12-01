@@ -591,6 +591,110 @@ suspend fun Context.disableScheduleWithUnreadableBackupPassword(alarm: AlarmDoma
 }
 
 /**
+ * Turns off a calendar sync schedule this build cannot run, and says so.
+ *
+ * The calendar sync needs the Google Play services of the Google Play build, so a build without Google integration can
+ * only hold such a schedule when a database export or the platform backup of the Google Play build was restored into
+ * it. Its runs would fire, do nothing and never come back - the executor of this build has no branch for the type - so
+ * the schedule is turned off the same way the password case does it: disabled on the row, its pending alarm cancelled,
+ * and this message explains why. A tap opens the schedule page of the settings, where the schedule is deleted or
+ * replaced with a type this build supports.
+ */
+suspend fun Context.disableUnsupportedCalendarSchedule(alarm: AlarmDomain) {
+    alarm.isEnabled = false
+    try {
+        alarmRepository.getAlarmById(alarm.alarmId)?.let { row ->
+            row.isEnabled = false
+            alarmRepository.updateAlarm(row)
+        }
+    } catch (e: Exception) {
+        e.printStackTrace()
+    }
+    cancelAlarmClock(alarm)
+    openScheduleProblemNotification(
+        notificationId = alarm.alarmId,
+        scheduleLabel = alarm.label,
+        title = getString(R.string.schedule_calendar_sync_unsupported_title),
+        message = getString(R.string.schedule_calendar_sync_unsupported_message),
+        contentIntent = PendingIntent.getActivity(this, alarm.alarmId, scheduleSettingsPageIntent(), pendingIntentFlag()),
+    )
+}
+
+/**
+ * Reports a schedule whose Google sign-in is missing on this device, and opens the settings page where it is signed in.
+ *
+ * Neither the calendar sync nor the Drive backup can reach Google without an account, and both keep their next run:
+ * the schedule is only waiting for the sign-in, so it resumes by itself once the user is signed in again.
+ */
+fun Context.openScheduleSignInRequiredNotification(
+    notificationId: Int,
+    scheduleLabel: String?,
+    titleResId: Int,
+    messageResId: Int,
+) {
+    openScheduleProblemNotification(
+        notificationId = notificationId,
+        scheduleLabel = scheduleLabel,
+        title = getString(titleResId),
+        message = getString(messageResId),
+        contentIntent = PendingIntent.getActivity(this, notificationId, googleSettingsPageIntent(), pendingIntentFlag()),
+    )
+}
+
+/**
+ * Posts a message about a schedule that could not do its work: a Google sign-in it needs is missing, or its type does
+ * not exist in this build.
+ *
+ * Such a run posts no result of its own, so the message takes the id of the schedule's own notification and the run
+ * leaves one message about itself instead of a "completed" beside a failure. A tap opens [contentIntent], the screen
+ * where the user repairs what the message names.
+ */
+@SuppressLint("NewApi", "LaunchActivityFromNotification")
+private fun Context.openScheduleProblemNotification(
+    notificationId: Int,
+    scheduleLabel: String?,
+    title: String,
+    message: String,
+    contentIntent: PendingIntent,
+) {
+    val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+    if (isOreoPlus()) {
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel =
+            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        notificationManager.createNotificationChannel(channel)
+    }
+
+    val label = scheduleLabel?.takeIf { it.isNotBlank() }
+    val contentTitle =
+        when {
+            config.enableDebugOptionVisibleAlarmSequence && label != null -> "[$notificationId] $label"
+            config.enableDebugOptionVisibleAlarmSequence -> "[$notificationId] $title"
+            label != null -> label
+            else -> title
+        }
+    val builder =
+        NotificationCompat
+            .Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_alarm")
+            .setDefaults(Notification.DEFAULT_ALL)
+            .setWhen(System.currentTimeMillis())
+            .setSmallIcon(R.drawable.ic_easydiary)
+            .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.ic_schedule_error))
+            .setOngoing(false)
+            .setAutoCancel(true)
+            .setContentTitle(contentTitle)
+            .setContentText(message)
+            .setStyle(
+                NotificationCompat
+                    .BigTextStyle()
+                    .bigText(message)
+                    .setSummaryText(title),
+            ).setContentIntent(contentIntent)
+    notificationManager.notify(notificationId, builder.build())
+}
+
+/**
  * The settings screen opened on its schedule page: what the alarm clock shows for an upcoming run and what a
  * notification about a schedule opens.
  *
@@ -601,6 +705,19 @@ suspend fun Context.disableScheduleWithUnreadableBackupPassword(alarm: AlarmDoma
 private fun Context.scheduleSettingsPageIntent() =
     Intent(this, SettingsActivity::class.java).apply {
         putExtra(SettingConstants.OPEN_SCHEDULE_SETTINGS, true)
+        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+    }
+
+/**
+ * The settings screen opened on its Google Drive page, where the Google account is signed in and the calendar sync
+ * lives: what a notification about a missing sign-in opens.
+ *
+ * It carries the same reuse flags as [scheduleSettingsPageIntent], and [SettingsActivity] re-reads
+ * [SettingConstants.OPEN_GOOGLE_SETTINGS] in `onNewIntent` for the same reason.
+ */
+private fun Context.googleSettingsPageIntent() =
+    Intent(this, SettingsActivity::class.java).apply {
+        putExtra(SettingConstants.OPEN_GOOGLE_SETTINGS, true)
         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 
