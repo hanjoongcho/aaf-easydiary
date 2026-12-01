@@ -1299,6 +1299,10 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_calendar_sync_unsupported_message">Esta versión de Easy Diary no tiene integración con Google, así que la programación de sincronización del calendario restaurada de una copia se desactivó. Añade una programación de un tipo compatible con esta versión o usa la versión de Google Play.</string>
     <string name="schedule_gms_backup_unsupported_title">Copia de Google Drive no compatible</string>
     <string name="schedule_gms_backup_unsupported_message">Esta versión de Easy Diary no tiene integración con Google, así que la programación de copia de Google Drive restaurada de una copia se desactivó. Añade una programación de un tipo compatible con esta versión o usa la versión de Google Play.</string>
+    <string name="schedule_exact_alarm_permission_required_title">Se necesita permiso para alarmas exactas</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android no permite alarmas exactas a Easy Diary, así que las programaciones activadas no se ejecutan a la hora que fijaste. Permite las alarmas exactas a Easy Diary en los ajustes del sistema y las programaciones volverán a ejecutarse.</string>
+    <string name="schedule_exact_alarm_permission_restored_message">Las programaciones restauradas desde la copia de seguridad siguen activadas, pero Android no permite alarmas exactas a Easy Diary, así que todavía no puede ejecutarse ninguna. Permite las alarmas exactas a Easy Diary en los ajustes del sistema y las programaciones restauradas se registrarán de nuevo.</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android no permite alarmas exactas a Easy Diary, así que esta programación no se ejecuta a la hora que fijaste. Permite las alarmas exactas a Easy Diary en los ajustes del sistema y luego activa la programación.</string>
     <string name="symbol_filter_picker_title">Selector de símbolos</string>
     <string name="symbol_filter_picker_confirm">Confirmar</string>
     <string name="symbol_filter_picker_remove">Quitar símbolo</string>

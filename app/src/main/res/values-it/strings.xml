@@ -1299,6 +1299,10 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_calendar_sync_unsupported_message">Questa versione di Easy Diary non integra Google, quindi la programmazione di sincronizzazione del calendario ripristinata da un backup è stata disattivata. Aggiungi una programmazione di un tipo supportato da questa versione oppure usa la versione Google Play.</string>
     <string name="schedule_gms_backup_unsupported_title">Backup su Google Drive non supportato</string>
     <string name="schedule_gms_backup_unsupported_message">Questa versione di Easy Diary non integra Google, quindi la programmazione del backup su Google Drive ripristinata da un backup è stata disattivata. Aggiungi una programmazione di un tipo supportato da questa versione oppure usa la versione Google Play.</string>
+    <string name="schedule_exact_alarm_permission_required_title">Autorizzazione alle sveglie esatte necessaria</string>
+    <string name="schedule_exact_alarm_permission_required_message">Android non consente a Easy Diary le sveglie esatte, quindi le pianificazioni attive non si avviano all\'ora impostata. Consenti a Easy Diary le sveglie esatte nelle impostazioni di sistema e le pianificazioni riprenderanno a funzionare.</string>
+    <string name="schedule_exact_alarm_permission_restored_message">Le pianificazioni ripristinate dal backup restano attive, ma Android non consente a Easy Diary le sveglie esatte, quindi nessuna di esse può ancora avviarsi. Consenti a Easy Diary le sveglie esatte nelle impostazioni di sistema e le pianificazioni ripristinate verranno registrate di nuovo.</string>
+    <string name="schedule_exact_alarm_permission_toggle_message">Android non consente a Easy Diary le sveglie esatte, quindi questa pianificazione non può avviarsi all\'ora impostata. Consenti a Easy Diary le sveglie esatte nelle impostazioni di sistema, poi attiva la pianificazione.</string>
     <string name="symbol_filter_picker_title">Selettore di simboli</string>
     <string name="symbol_filter_picker_confirm">Conferma</string>
     <string name="symbol_filter_picker_remove">Rimuovi simbolo</string>
