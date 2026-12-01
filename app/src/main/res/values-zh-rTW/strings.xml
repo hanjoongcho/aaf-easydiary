@@ -1297,6 +1297,8 @@
     <string name="schedule_gms_backup_sign_in_required_message">此裝置未登入 Google 帳號，因此 Google 雲端硬碟備份排程略過了這次執行。請在 Google 雲端硬碟畫面重新登入，下次執行就會上傳備份。此排程的下次執行仍已排定。</string>
     <string name="schedule_calendar_sync_unsupported_title">不支援日曆同步</string>
     <string name="schedule_calendar_sync_unsupported_message">此版本的 Easy Diary 沒有 Google 整合功能，因此從備份還原的日曆同步排程已關閉。請新增此版本支援的排程類型，或使用 Google Play 版本。</string>
+    <string name="schedule_gms_backup_unsupported_title">不支援 Google 雲端硬碟備份</string>
+    <string name="schedule_gms_backup_unsupported_message">此版本的 Easy Diary 沒有 Google 整合功能，因此從備份還原的 Google 雲端硬碟備份排程已關閉。請新增此版本支援的排程類型，或使用 Google Play 版本。</string>
     <string name="symbol_filter_picker_title">選擇符號</string>
     <string name="symbol_filter_picker_confirm">確認</string>
     <string name="symbol_filter_picker_remove">移除符號</string>

@@ -1297,6 +1297,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_gms_backup_sign_in_required_message">The Google Drive backup schedule skipped this run because no Google account is signed in on this device. Sign in again on the Google Drive screen, and the next run will upload the backup. The schedule keeps its next run.</string>
     <string name="schedule_calendar_sync_unsupported_title">Calendar sync not supported</string>
     <string name="schedule_calendar_sync_unsupported_message">This version of Easy Diary has no Google integration, so the calendar sync schedule restored from a backup was turned off. Add a schedule of a type this version supports, or use the Google Play version.</string>
+    <string name="schedule_gms_backup_unsupported_title">Google Drive backup not supported</string>
+    <string name="schedule_gms_backup_unsupported_message">This version of Easy Diary has no Google integration, so the Google Drive backup schedule restored from a backup was turned off. Add a schedule of a type this version supports, or use the Google Play version.</string>
     <string name="symbol_filter_picker_title">Symbol Picker</string>
     <string name="symbol_filter_picker_confirm">Confirm</string>
     <string name="symbol_filter_picker_remove">Remove symbol</string>

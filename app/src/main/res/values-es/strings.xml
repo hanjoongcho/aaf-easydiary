@@ -1297,6 +1297,8 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_gms_backup_sign_in_required_message">La programación de copia de Google Drive omitió esta ejecución porque no hay ninguna cuenta de Google con sesión iniciada en este dispositivo. Inicia sesión de nuevo en la pantalla de Google Drive y la próxima ejecución subirá la copia. La programación mantiene su próxima ejecución.</string>
     <string name="schedule_calendar_sync_unsupported_title">Sincronización del calendario no compatible</string>
     <string name="schedule_calendar_sync_unsupported_message">Esta versión de Easy Diary no tiene integración con Google, así que la programación de sincronización del calendario restaurada de una copia se desactivó. Añade una programación de un tipo compatible con esta versión o usa la versión de Google Play.</string>
+    <string name="schedule_gms_backup_unsupported_title">Copia de Google Drive no compatible</string>
+    <string name="schedule_gms_backup_unsupported_message">Esta versión de Easy Diary no tiene integración con Google, así que la programación de copia de Google Drive restaurada de una copia se desactivó. Añade una programación de un tipo compatible con esta versión o usa la versión de Google Play.</string>
     <string name="symbol_filter_picker_title">Selector de símbolos</string>
     <string name="symbol_filter_picker_confirm">Confirmar</string>
     <string name="symbol_filter_picker_remove">Quitar símbolo</string>

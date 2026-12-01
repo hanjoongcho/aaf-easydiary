@@ -1297,6 +1297,8 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="schedule_gms_backup_sign_in_required_message">La programmation de sauvegarde Google Drive a ignoré cette exécution car aucun compte Google n\'est connecté sur cet appareil. Reconnectez-vous depuis l\'écran Google Drive : la prochaine exécution enverra la sauvegarde. La programmation conserve sa prochaine exécution.</string>
     <string name="schedule_calendar_sync_unsupported_title">Synchronisation de l\'agenda non prise en charge</string>
     <string name="schedule_calendar_sync_unsupported_message">Cette version d\'Easy Diary n\'intègre pas Google : la programmation de synchronisation de l\'agenda restaurée depuis une sauvegarde a donc été désactivée. Ajoutez une programmation d\'un type pris en charge par cette version ou utilisez la version Google Play.</string>
+    <string name="schedule_gms_backup_unsupported_title">Sauvegarde Google Drive non prise en charge</string>
+    <string name="schedule_gms_backup_unsupported_message">Cette version d\'Easy Diary n\'intègre pas Google : la programmation de sauvegarde Google Drive restaurée depuis une sauvegarde a donc été désactivée. Ajoutez une programmation d\'un type pris en charge par cette version ou utilisez la version Google Play.</string>
     <string name="symbol_filter_picker_title">Sélecteur de symboles</string>
     <string name="symbol_filter_picker_confirm">Confirmer</string>
     <string name="symbol_filter_picker_remove">Retirer le symbole</string>

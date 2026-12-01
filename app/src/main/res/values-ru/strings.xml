@@ -1297,6 +1297,8 @@
     <string name="schedule_gms_backup_sign_in_required_message">Расписание резервного копирования Google Диска пропустило этот запуск, так как на этом устройстве не выполнен вход в аккаунт Google. Войдите снова на экране Google Диска, и следующий запуск загрузит резервную копию. Следующий запуск расписания остаётся запланированным.</string>
     <string name="schedule_calendar_sync_unsupported_title">Синхронизация календаря не поддерживается</string>
     <string name="schedule_calendar_sync_unsupported_message">В этой версии Easy Diary нет интеграции с Google, поэтому расписание синхронизации календаря, восстановленное из резервной копии, отключено. Добавьте расписание типа, поддерживаемого этой версией, или используйте версию из Google Play.</string>
+    <string name="schedule_gms_backup_unsupported_title">Резервное копирование Google Диска не поддерживается</string>
+    <string name="schedule_gms_backup_unsupported_message">В этой версии Easy Diary нет интеграции с Google, поэтому расписание резервного копирования на Google Диск, восстановленное из резервной копии, отключено. Добавьте расписание типа, поддерживаемого этой версией, или используйте версию из Google Play.</string>
     <string name="symbol_filter_picker_title">Выбор символа</string>
     <string name="symbol_filter_picker_confirm">Подтвердить</string>
     <string name="symbol_filter_picker_remove">Удалить символ</string>

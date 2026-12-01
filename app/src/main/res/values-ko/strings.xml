@@ -1297,6 +1297,8 @@
     <string name="schedule_gms_backup_sign_in_required_message">이 기기에 Google 계정이 로그인되어 있지 않아 Google 드라이브 자동 백업을 건너뛰었습니다. Google 드라이브 화면에서 다시 로그인하면 다음 회차부터 백업이 업로드됩니다. 스케줄의 다음 회차는 그대로 예약되어 있습니다.</string>
     <string name="schedule_calendar_sync_unsupported_title">달력 동기화를 지원하지 않습니다</string>
     <string name="schedule_calendar_sync_unsupported_message">이 버전의 Easy Diary에는 Google 연동 기능이 없어 백업에서 복원된 달력 동기화 스케줄을 껐습니다. 이 버전에서 지원하는 종류의 스케줄을 등록하거나 Google Play 버전을 사용해 주세요.</string>
+    <string name="schedule_gms_backup_unsupported_title">Google 드라이브 백업은 지원되지 않습니다</string>
+    <string name="schedule_gms_backup_unsupported_message">이 버전의 Easy Diary에는 Google 연동 기능이 없어 백업에서 복원된 Google 드라이브 백업 스케줄을 껐습니다. 이 버전에서 지원하는 종류의 스케줄을 등록하거나 Google Play 버전을 사용해 주세요.</string>
     <string name="symbol_filter_picker_title">심벌 선택</string>
     <string name="symbol_filter_picker_confirm">확인</string>
     <string name="symbol_filter_picker_remove">심벌 제거</string>

@@ -1297,6 +1297,8 @@
     <string name="schedule_gms_backup_sign_in_required_message">Google Drive बैकअप शेड्यूल ने यह बार छोड़ दिया क्योंकि इस डिवाइस पर कोई Google खाता साइन इन नहीं है। Google Drive स्क्रीन पर फिर से साइन इन करें, अगली बार बैकअप अपलोड हो जाएगा। शेड्यूल का अगला रन निर्धारित रहता है।</string>
     <string name="schedule_calendar_sync_unsupported_title">कैलेंडर सिंक समर्थित नहीं है</string>
     <string name="schedule_calendar_sync_unsupported_message">Easy Diary के इस संस्करण में Google का एकीकरण नहीं है, इसलिए बैकअप से पुनर्स्थापित कैलेंडर सिंक शेड्यूल बंद कर दिया गया। इस संस्करण में समर्थित प्रकार का शेड्यूल जोड़ें या Google Play संस्करण का उपयोग करें।</string>
+    <string name="schedule_gms_backup_unsupported_title">Google Drive बैकअप समर्थित नहीं है</string>
+    <string name="schedule_gms_backup_unsupported_message">Easy Diary के इस संस्करण में Google का एकीकरण नहीं है, इसलिए बैकअप से पुनर्स्थापित Google Drive बैकअप शेड्यूल बंद कर दिया गया। इस संस्करण में समर्थित प्रकार का शेड्यूल जोड़ें या Google Play संस्करण का उपयोग करें।</string>
     <string name="symbol_filter_picker_title">प्रतीक चयनकर्ता</string>
     <string name="symbol_filter_picker_confirm">पुष्टि करें</string>
     <string name="symbol_filter_picker_remove">प्रतीक हटाएँ</string>
