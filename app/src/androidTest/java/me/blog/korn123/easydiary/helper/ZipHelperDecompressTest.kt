@@ -3,9 +3,9 @@ package me.blog.korn123.easydiary.helper
 import android.content.Context
 import android.net.Uri
 import android.os.Build
-import android.os.Environment
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -36,7 +36,9 @@ class ZipHelperDecompressTest {
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
         testId = "ziphelper-containment-${UUID.randomUUID()}"
-        workingRoot = File(Environment.getExternalStorageDirectory(), "EasyDiary")
+        // ZipHelper extracts every entry under the app working directory inside the app data directory, which is also
+        // where a full backup is recovered now that no storage permission is asked for.
+        workingRoot = File(EasyDiaryUtils.getApplicationDataDirectory(context) + WORKING_DIRECTORY)
         assertTrue("The configured EasyDiary working directory must be available to extraction", workingRoot.exists() || workingRoot.mkdirs())
     }
 
