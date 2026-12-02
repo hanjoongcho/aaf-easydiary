@@ -2,7 +2,7 @@ package me.blog.korn123.easydiary.storage
 
 import android.Manifest
 import android.content.Context
-import android.content.ContextCompat
+import androidx.core.content.ContextCompat
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
