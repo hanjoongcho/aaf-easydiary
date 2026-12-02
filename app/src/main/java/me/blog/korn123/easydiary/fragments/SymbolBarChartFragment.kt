@@ -35,11 +35,13 @@ import me.blog.korn123.easydiary.chart.DiaryCountingAxisValueFormatter
 import me.blog.korn123.easydiary.chart.IValueFormatterExt
 import me.blog.korn123.easydiary.chart.XYMarkerView
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.customSymbolDrawable
 import me.blog.korn123.easydiary.extensions.darkenColor
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.scaledDrawable
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.helper.ChartConstants
+import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.helper.StatisticsConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
@@ -160,14 +162,23 @@ class SymbolBarChartFragment : Fragment() {
         coroutineJob =
             lifecycleScope.launch(Dispatchers.IO) {
                 val sortedMap = diaryViewModel.getSymbolUsedCountMap(true)
+                val iconSize = requireContext().dpToPixel(20F)
+                val customSymbolIcons = hashMapOf<Int, Drawable?>()
+                sortedMap.keys.forEach { key ->
+                    if (key >= SYMBOL_USER_CUSTOM_START) {
+                        customSymbolIcons[key] = requireContext().customSymbolDrawable(key, iconSize, iconSize)
+                    }
+                }
+
                 withContext(Dispatchers.Main) {
                     val barEntries = ArrayList<BarEntry>()
                     var index = 1.0F
                     sortedMap.forEach { (key, value) ->
                         val drawable: Drawable? =
-                            when (FlavorUtils.sequenceToSymbolResourceId(key) > 0) {
-                                true -> scaledDrawable(FlavorUtils.sequenceToSymbolResourceId(key), requireContext().dpToPixel(20F), requireContext().dpToPixel(20F))
-                                false -> null
+                            when {
+                                key >= SYMBOL_USER_CUSTOM_START -> customSymbolIcons[key]
+                                FlavorUtils.sequenceToSymbolResourceId(key) > 0 -> scaledDrawable(FlavorUtils.sequenceToSymbolResourceId(key), iconSize, iconSize)
+                                else -> null
                             }
                         sequences.add(key)
                         barEntries.add(BarEntry(index++, value.toFloat(), drawable))
