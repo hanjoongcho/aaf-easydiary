@@ -34,14 +34,6 @@
     <string name="font_line_spacing">폰트 줄간격</string>
     <string name="font_line_spacing_summary">설정된 비율에 맞춰 폰트의 줄간격을 변경합니다.</string>
     <string name="guide_message_4">해당일에 작성된 일기가 없습니다.</string>
-    <string name="range_a">1시~3시</string>
-    <string name="range_b">4시~6시</string>
-    <string name="range_c">7시~9시</string>
-    <string name="range_d">10시~12시</string>
-    <string name="range_e">13시~15시</string>
-    <string name="range_f">16시~18시</string>
-    <string name="range_g">19시~21시</string>
-    <string name="range_h">22시~24시</string>
     <string name="write_count">작성건수</string>
     <string name="photo_view_error_info">사진을 찾을 수 없습니다.\n갤러리에서 첨부한 사진이 삭제되었거나 위치가 변경되었을 수 있습니다.</string>
     <string name="diary_card_share_info">다이어리카드 공유</string>
@@ -901,6 +893,11 @@
     <string name="statistics_tag_top_ten">태그별 통계 TOP10</string>
     <string name="statistics_tag_empty">아직 사용한 태그가 없어요. 일기에 태그를 달면 많이 쓴 태그부터 여기에 표시됩니다.</string>
     <string name="statistics_tag_total">합계</string>
+    <string name="statistics_writing_time_empty">아직 쓴 일기가 없어요. 일기를 쓰면 가장 많이 쓰는 시간대가 여기에 그려집니다.</string>
+    <string name="statistics_writing_time_segment_dawn">새벽</string>
+    <string name="statistics_writing_time_segment_morning">오전</string>
+    <string name="statistics_writing_time_segment_afternoon">오후</string>
+    <string name="statistics_writing_time_segment_night">밤</string>
     <string name="category_flag">플래그</string>
     <string name="preferences_category_backup_restore_device">백업 및 복구</string>
     <string name="preferences_category_backup_restore_device_sub">디바이스 저장소</string>

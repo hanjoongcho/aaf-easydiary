@@ -34,14 +34,6 @@
     <string name="font_line_spacing">フォントの行間隔</string>
     <string name="font_line_spacing_summary">設定された割合に合わせてフォントの行間を変更します。</string>
     <string name="guide_message_4">その日に作成された日記はありません。</string>
-    <string name="range_a">1H~3H</string>
-    <string name="range_b">4H~6H</string>
-    <string name="range_c">7H~9H</string>
-    <string name="range_d">10H~12H</string>
-    <string name="range_e">13H~15H</string>
-    <string name="range_f">16H~18H</string>
-    <string name="range_g">19H~21H</string>
-    <string name="range_h">22H~24H</string>
     <string name="write_count">作成件数</string>
     <string name="photo_view_error_info">写真を見つけることができませんでした。\nギャラリーから添付した画像が削除されたか、場所が変更された可能性があります。</string>
     <string name="diary_card_share_info">日記カードを共有</string>
@@ -901,6 +893,11 @@
     <string name="statistics_tag_top_ten">タグごとの統計TOP10</string>
     <string name="statistics_tag_empty">まだタグを使っていません。日記にタグを付けると、よく使うタグからここに表示されます。</string>
     <string name="statistics_tag_total">合計</string>
+    <string name="statistics_writing_time_empty">まだ日記を書いていません。日記を書くと、よく書く時間帯がここに表示されます。</string>
+    <string name="statistics_writing_time_segment_dawn">深夜</string>
+    <string name="statistics_writing_time_segment_morning">午前</string>
+    <string name="statistics_writing_time_segment_afternoon">午後</string>
+    <string name="statistics_writing_time_segment_night">夜</string>
     <string name="category_flag">フラグ</string>
     <string name="preferences_category_backup_restore_device">バックアップとリストア</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>

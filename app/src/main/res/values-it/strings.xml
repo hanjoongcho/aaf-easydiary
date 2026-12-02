@@ -34,14 +34,6 @@
     <string name="font_line_spacing">Interlinea</string>
     <string name="font_line_spacing_summary">Imposta l\'interlinea alla proporzione desiderata.</string>
     <string name="guide_message_4">Nessun diario in questo giorno.</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">Conteggio </string>
     <string name="photo_view_error_info">Foto non trovate.\nLe foto allegate dalla Galleria sono state rimosse o spostate.</string>
     <string name="diary_card_share_info">Condividi scheda diario</string>
@@ -901,6 +893,11 @@
     <string name="statistics_tag_top_ten">Prime 10 statistiche per tag</string>
     <string name="statistics_tag_empty">Nessun tag usato finora. Aggiungi tag alle tue voci e qui vedrai quelli che usi di più.</string>
     <string name="statistics_tag_total">Totale</string>
+    <string name="statistics_writing_time_empty">Nessuna voce scritta finora. Scrivi una voce e qui vedrai l\'ora in cui scrivi di più.</string>
+    <string name="statistics_writing_time_segment_dawn">Alba</string>
+    <string name="statistics_writing_time_segment_morning">Mattina</string>
+    <string name="statistics_writing_time_segment_afternoon">Pomeriggio</string>
+    <string name="statistics_writing_time_segment_night">Sera</string>
     <string name="category_flag">BANDIERE</string>
     <string name="preferences_category_backup_restore_device">Backup e ripristino applicazione</string>
     <string name="preferences_category_backup_restore_device_sub">Memoria del dispositivo</string>

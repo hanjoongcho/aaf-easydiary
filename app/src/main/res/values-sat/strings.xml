@@ -35,14 +35,6 @@
     <string name="font_line_spacing">ᱪᱤᱠᱤ ᱞᱟᱹᱭᱤᱱ ᱡᱟᱭᱜᱟ</string>
     <string name="font_line_spacing_summary">ᱨᱮᱥᱤᱭᱚ ᱠᱚ ᱥᱮᱴ ᱞᱟᱹᱜᱤᱫ ᱪᱤᱠᱤ ᱨᱮᱭᱟᱜ ᱞᱟᱹᱭᱤᱱ ᱪᱷᱟᱲ ᱠᱚ ᱵᱚᱫᱚᱞ ᱢᱮ ᱾</string>
     <string name="guide_message_4">ᱚᱱᱟ ᱫᱤᱱ ᱨᱮ ᱚᱠᱟ ᱰᱟᱭᱨᱤ ᱦᱚᱸ ᱵᱟᱝ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱᱟ ᱾</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">ᱚᱞ ᱦᱤᱥᱟᱹᱵ</string>
     <string name="photo_view_error_info">ᱚᱠᱟ ᱪᱤᱛᱟᱹᱨ ᱦᱚᱸ ᱵᱟᱭ ᱧᱟᱢ ᱞᱮᱱᱟ ᱾\nᱜᱮᱞᱨᱭ ᱠᱷᱟᱱ ᱞᱟᱴᱷᱟ ᱟᱠᱟᱱ ᱪᱤᱛᱟᱹᱨ ᱫᱚ ᱯᱟᱪᱮ ᱢᱮᱴᱟᱣ ᱟᱠᱟᱱᱟ ᱟᱨ ᱵᱟᱝ ᱩᱪᱟᱹᱲ ᱠᱚᱜᱼᱟ ᱾</string>
     <string name="diary_card_share_info">ᱦᱟᱹᱴᱤᱧ ᱟᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱠᱟᱰ</string>
@@ -901,6 +893,11 @@
     <string name="statistics_tag_top_ten">Top 10 statistics by tag</string>
     <string name="statistics_tag_empty">No tag has been used yet. Add tags to your entries and the ones you use most are listed here.</string>
     <string name="statistics_tag_total">Total</string>
+    <string name="statistics_writing_time_empty">No entry has been written yet. Write an entry and the hour you write in most is shown here.</string>
+    <string name="statistics_writing_time_segment_dawn">Dawn</string>
+    <string name="statistics_writing_time_segment_morning">Morning</string>
+    <string name="statistics_writing_time_segment_afternoon">Afternoon</string>
+    <string name="statistics_writing_time_segment_night">Night</string>
     <string name="category_flag">ᱯᱚᱛᱠᱟ</string>
     <string name="preferences_category_backup_restore_device">ᱮᱯ ᱵᱮᱠᱟᱹᱯ ᱟᱨ ᱨᱤᱥᱴᱚᱨ</string>
     <string name="preferences_category_backup_restore_device_sub">ᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ</string>
