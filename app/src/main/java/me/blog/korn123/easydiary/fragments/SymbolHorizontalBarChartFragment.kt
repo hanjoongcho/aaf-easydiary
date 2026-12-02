@@ -89,7 +89,6 @@ class SymbolHorizontalBarChartFragment : Fragment() {
             textColor = requireContext().config.textColor
             setDrawGridLines(false)
             granularity = 1f
-            labelCount = 7
             valueFormatter = xAxisFormatter
         }
 
@@ -200,6 +199,8 @@ class SymbolHorizontalBarChartFragment : Fragment() {
                         val barData = BarData(dataSets)
                         barData.setValueTextSize(10f)
                         barData.barWidth = 0.9f
+                        // Keep one x-axis label per bar so no label falls between two entries
+                        barChart.xAxis.labelCount = itemArray.size
                         barChart.data = barData
 
                         barChart.animateY(2000)
@@ -219,9 +220,9 @@ class SymbolHorizontalBarChartFragment : Fragment() {
             value: Float,
             axis: AxisBase?,
         ): String =
-            when {
-                value > 0 && value <= sequences.size -> symbolMap[sequences[value.toInt() - 1]] ?: "None"
-                else -> "None"
-            }
+            sequences
+                .getOrNull(value.toInt() - 1)
+                ?.let { symbolMap[it] }
+                .orEmpty()
     }
 }

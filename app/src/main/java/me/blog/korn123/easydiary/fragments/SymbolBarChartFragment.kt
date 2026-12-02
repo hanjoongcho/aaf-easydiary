@@ -223,9 +223,9 @@ class SymbolBarChartFragment : Fragment() {
             value: Float,
             axis: AxisBase?,
         ): String =
-            when {
-                value > 0 && value <= sequences.size -> symbolMap[sequences[value.toInt() - 1]] ?: "None"
-                else -> "None"
-            }
+            sequences
+                .getOrNull(value.toInt() - 1)
+                ?.let { symbolMap[it] }
+                .orEmpty()
     }
 }
