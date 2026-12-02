@@ -67,7 +67,6 @@ import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.alarmRepository
 import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
 import me.blog.korn123.easydiary.extensions.canPostNotifications
-import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.confirmPermission
 import me.blog.korn123.easydiary.extensions.diaryMainSpanCount
@@ -97,13 +96,11 @@ import me.blog.korn123.easydiary.fragments.PhotoHighlightFragment
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DIARY_MODE
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.GridItemDecorationDiaryMain
 import me.blog.korn123.easydiary.helper.NOTIFICATION_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_INFO
 import me.blog.korn123.easydiary.helper.PREVIOUS_ACTIVITY_CREATE
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
-import me.blog.korn123.easydiary.helper.REQUEST_CODE_EXTERNAL_STORAGE
 import me.blog.korn123.easydiary.helper.REQUEST_CODE_NOTIFICATION
 import me.blog.korn123.easydiary.helper.SELECTED_SEARCH_QUERY
 import me.blog.korn123.easydiary.helper.SELECTED_SYMBOL_SEQUENCE
@@ -301,17 +298,6 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         when (requestCode) {
-            REQUEST_CODE_EXTERNAL_STORAGE -> {
-                if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                    openPostcardViewer()
-                } else {
-                    makeSnackBar(
-                        findViewById(android.R.id.content),
-                        getString(R.string.guide_message_3),
-                    )
-                }
-            }
-
             REQUEST_CODE_NOTIFICATION -> {
                 // An interrupted request comes back with no permission at all, and the state it was asked in is still
                 // the one the screens read, so nothing is said about a request that never reached the user.
@@ -653,18 +639,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             View.OnClickListener {
                 when (it.id) {
                     R.id.postCard -> {
-                        when (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                openPostcardViewer()
-                            }
-
-                            false -> {
-                                confirmPermission(
-                                    EXTERNAL_STORAGE_PERMISSIONS,
-                                    REQUEST_CODE_EXTERNAL_STORAGE,
-                                )
-                            }
-                        }
+                        openPostcardViewer()
                     }
 
                     R.id.attachedPhotoGallery -> {

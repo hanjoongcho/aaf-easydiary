@@ -33,17 +33,13 @@ import me.blog.korn123.easydiary.activities.SettingsActivity
 import me.blog.korn123.easydiary.adapters.FontItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsFontBinding
 import me.blog.korn123.easydiary.enums.DialogMode
-import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.confirmExternalStoragePermission
 import me.blog.korn123.easydiary.extensions.getBaseName
 import me.blog.korn123.easydiary.extensions.getExtension
-import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.FontSize
@@ -64,7 +60,6 @@ class SettingsFontFragment : Fragment() {
     private lateinit var binding: FragmentSettingsFontBinding
     private lateinit var progressContainer: ConstraintLayout
     private lateinit var requestFontPick: ActivityResultLauncher<Intent>
-    private lateinit var requestExternalStoragePermissionLauncher: ActivityResultLauncher<Array<String>>
     private val settingsViewModel: SettingsViewModel by activityViewModels()
 
     /***************************************************************************************************
@@ -106,17 +101,6 @@ class SettingsFontFragment : Fragment() {
                                 )
                             }
                         }
-                    }
-                }
-            }
-
-        requestExternalStoragePermissionLauncher =
-            registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-                requireActivity().run {
-                    pauseLock()
-                    when (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                        true -> openFontSettingDialog()
-                        false -> makeSnackBar(binding.root, getString(R.string.guide_message_3))
                     }
                 }
             }
@@ -166,11 +150,7 @@ class SettingsFontFragment : Fragment() {
                         fontFamily = fontFamily,
                     ) {
                         requireActivity().run {
-                            if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                                openFontSettingDialog()
-                            } else {
-                                confirmExternalStoragePermission(EXTERNAL_STORAGE_PERMISSIONS, requestExternalStoragePermissionLauncher)
-                            }
+                            openFontSettingDialog()
                         }
                     }
 

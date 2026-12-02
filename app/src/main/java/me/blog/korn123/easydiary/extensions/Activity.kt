@@ -89,23 +89,6 @@ fun Activity.confirmPermission(
     }
 }
 
-fun Activity.confirmExternalStoragePermission(
-    permissions: Array<String>,
-    activityResultLauncher: ActivityResultLauncher<Array<String>>,
-) {
-    if (permissions.any { permission -> ActivityCompat.shouldShowRequestPermissionRationale(this, permission) }) {
-        showAlertDialog(
-            message = getString(R.string.permission_confirmation_dialog_message),
-            positiveListener = { _, _ -> activityResultLauncher.launch(permissions) },
-            negativeListener = null,
-            dialogMode = DialogMode.DEFAULT,
-            paramTitle = getString(R.string.permission_confirmation_dialog_title),
-        )
-    } else {
-        activityResultLauncher.launch(permissions)
-    }
-}
-
 /***************************************************************************************************
  *   Messages
  *

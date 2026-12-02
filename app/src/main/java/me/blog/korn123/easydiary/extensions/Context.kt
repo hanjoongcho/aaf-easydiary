@@ -96,11 +96,9 @@ import com.simplemobiletools.commons.helpers.PERMISSION_CALL_PHONE
 import com.simplemobiletools.commons.helpers.PERMISSION_CAMERA
 import com.simplemobiletools.commons.helpers.PERMISSION_READ_CALENDAR
 import com.simplemobiletools.commons.helpers.PERMISSION_READ_CONTACTS
-import com.simplemobiletools.commons.helpers.PERMISSION_READ_STORAGE
 import com.simplemobiletools.commons.helpers.PERMISSION_RECORD_AUDIO
 import com.simplemobiletools.commons.helpers.PERMISSION_WRITE_CALENDAR
 import com.simplemobiletools.commons.helpers.PERMISSION_WRITE_CONTACTS
-import com.simplemobiletools.commons.helpers.PERMISSION_WRITE_STORAGE
 import com.simplemobiletools.commons.helpers.PRIMARY_COLOR
 import com.simplemobiletools.commons.helpers.SATURDAY_BIT
 import com.simplemobiletools.commons.helpers.SETTING_CARD_VIEW_BACKGROUND_COLOR
@@ -178,7 +176,6 @@ import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.DOZE_SCHEDULE
 import me.blog.korn123.easydiary.helper.ENABLE_CARD_VIEW_POLICY
 import me.blog.korn123.easydiary.helper.EXECUTION_MODE_ACCESS_FROM_OUTSIDE
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.HOLD_POSITION_ENTER_EDIT_SCREEN
 import me.blog.korn123.easydiary.helper.LINE_SPACING_SCALE_FACTOR
 import me.blog.korn123.easydiary.helper.MIME_TYPE_BINARY
@@ -1820,20 +1817,13 @@ fun Context.changeDrawableIconColor(
     }
 }
 
-fun Context.checkPermission(permissions: Array<String>): Boolean =
-    when (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && permissions === EXTERNAL_STORAGE_PERMISSIONS) {
-        true -> {
-            true
+fun Context.checkPermission(permissions: Array<String>): Boolean {
+    val listDeniedPermissions: List<String> =
+        permissions.filter { permission ->
+            ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_DENIED
         }
-
-        false -> {
-            val listDeniedPermissions: List<String> =
-                permissions.filter { permission ->
-                    ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_DENIED
-                }
-            listDeniedPermissions.isEmpty()
-        }
-    }
+    return listDeniedPermissions.isEmpty()
+}
 
 fun Context.preferencesContains(key: String): Boolean {
     val preferences = PreferenceManager.getDefaultSharedPreferences(this)
@@ -2387,8 +2377,6 @@ fun Context.hasPermission(permId: Int) = ContextCompat.checkSelfPermission(this,
 
 fun Context.getPermissionString(id: Int) =
     when (id) {
-        PERMISSION_READ_STORAGE -> Manifest.permission.READ_EXTERNAL_STORAGE
-        PERMISSION_WRITE_STORAGE -> Manifest.permission.WRITE_EXTERNAL_STORAGE
         PERMISSION_CAMERA -> Manifest.permission.CAMERA
         PERMISSION_RECORD_AUDIO -> Manifest.permission.RECORD_AUDIO
         PERMISSION_READ_CONTACTS -> Manifest.permission.READ_CONTACTS

@@ -54,7 +54,6 @@ import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupGmsBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.UriFileType
-import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.classifyUriByExtension
 import me.blog.korn123.easydiary.extensions.clearHoldOrientation
 import me.blog.korn123.easydiary.extensions.config
@@ -77,13 +76,8 @@ import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.BACKUP_DB_DIRECTORY
 import me.blog.korn123.easydiary.helper.DriveServiceHelper
-import me.blog.korn123.easydiary.helper.EXTERNAL_STORAGE_PERMISSIONS
 import me.blog.korn123.easydiary.helper.GDriveConstants
 import me.blog.korn123.easydiary.helper.RoomConstants
-import me.blog.korn123.easydiary.helper.SETTING_FLAG_EXPORT_GOOGLE_DRIVE
-import me.blog.korn123.easydiary.helper.SETTING_FLAG_EXPORT_PHOTO_GOOGLE_DRIVE
-import me.blog.korn123.easydiary.helper.SETTING_FLAG_IMPORT_GOOGLE_DRIVE
-import me.blog.korn123.easydiary.helper.SETTING_FLAG_IMPORT_PHOTO_GOOGLE_DRIVE
 import me.blog.korn123.easydiary.helper.ZipHelper
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
@@ -107,9 +101,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
      ***************************************************************************************************/
     private lateinit var mBinding: FragmentSettingsBackupGmsBinding
     private lateinit var progressContainer: ConstraintLayout
-    private lateinit var mRequestExternalStoragePermissionLauncher: ActivityResultLauncher<Array<String>>
     private lateinit var googleAuthLauncher: ActivityResultLauncher<Intent>
-    private var mTaskFlag = 0
     private val mSettingsViewModel: SettingsViewModel by activityViewModels()
     private val authManager by lazy { GoogleAuthManager(requireContext()) }
 
@@ -119,26 +111,6 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
      ***************************************************************************************************/
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        mRequestExternalStoragePermissionLauncher =
-            registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-                requireActivity().run {
-                    pauseLock()
-                    if (checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                        when (mTaskFlag) {
-                            SETTING_FLAG_EXPORT_GOOGLE_DRIVE -> backupDiaryRoom()
-                            SETTING_FLAG_IMPORT_GOOGLE_DRIVE -> recoverDiaryRoom()
-                            SETTING_FLAG_EXPORT_PHOTO_GOOGLE_DRIVE -> backupDiaryPhoto()
-                            SETTING_FLAG_IMPORT_PHOTO_GOOGLE_DRIVE -> recoverDiaryPhoto()
-                        }
-                    } else {
-                        makeSnackBar(
-                            requireActivity().findViewById(android.R.id.content),
-                            getString(R.string.guide_message_3),
-                        )
-                    }
-                }
-            }
 
         googleAuthLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
@@ -244,14 +216,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         modifier = settingCardModifier,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
-                        mTaskFlag = SETTING_FLAG_EXPORT_GOOGLE_DRIVE
-                        if (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            backupDiaryRoom()
-                        } else { // Permission has already been granted
-                            mRequestExternalStoragePermissionLauncher.launch(
-                                EXTERNAL_STORAGE_PERMISSIONS,
-                            )
-                        }
+                        backupDiaryRoom()
                     }
                     SimpleCardWithImage(
                         title = getString(R.string.restore_diary),
@@ -259,14 +224,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         modifier = settingCardModifier,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
-                        mTaskFlag = SETTING_FLAG_IMPORT_GOOGLE_DRIVE
-                        if (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            recoverDiaryRoom()
-                        } else { // Permission has already been granted
-                            mRequestExternalStoragePermissionLauncher.launch(
-                                EXTERNAL_STORAGE_PERMISSIONS,
-                            )
-                        }
+                        recoverDiaryRoom()
                     }
                     SimpleCardWithImage(
                         title = getString(R.string.backup_attach_photo_title),
@@ -274,18 +232,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         modifier = settingCardModifier,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
-                        mTaskFlag = SETTING_FLAG_EXPORT_PHOTO_GOOGLE_DRIVE
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                backupDiaryPhoto()
-                            }
-
-                            false -> {
-                                mRequestExternalStoragePermissionLauncher.launch(
-                                    EXTERNAL_STORAGE_PERMISSIONS,
-                                )
-                            }
-                        }
+                        backupDiaryPhoto()
                     }
                     SimpleCardWithImage(
                         title = getString(R.string.recover_attach_photo_title),
@@ -293,18 +240,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         modifier = settingCardModifier,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
-                        mTaskFlag = SETTING_FLAG_IMPORT_PHOTO_GOOGLE_DRIVE
-                        when (requireActivity().checkPermission(EXTERNAL_STORAGE_PERMISSIONS)) {
-                            true -> {
-                                recoverDiaryPhoto()
-                            }
-
-                            false -> {
-                                mRequestExternalStoragePermissionLauncher.launch(
-                                    EXTERNAL_STORAGE_PERMISSIONS,
-                                )
-                            }
-                        }
+                        recoverDiaryPhoto()
                     }
                     SimpleCardWithImage(
                         title = getString(R.string.sync_google_calendar_event_title),
