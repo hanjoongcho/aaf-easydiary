@@ -34,14 +34,6 @@
     <string name="font_line_spacing">Espacement de la police</string>
     <string name="font_line_spacing_summary">Modifier l\'interligne de la police de caractères en fonction du ratio défini.</string>
     <string name="guide_message_4">Il n\'y a pas de journal créé ce jour-là.</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">nombre de caractères</string>
     <string name="photo_view_error_info">Aucune photo trouvée. \nLes photos jointes de la galerie peuvent avoir été supprimées ou déplacées.</string>
     <string name="diary_card_share_info">Partager la carte du journal</string>
@@ -901,6 +893,7 @@
     <string name="statistics_tag_top_ten">Top 10 des statistiques par étiquette</string>
     <string name="statistics_tag_empty">Aucune étiquette utilisée pour l\'instant. Ajoutez des étiquettes à vos entrées et celles que vous utilisez le plus apparaîtront ici.</string>
     <string name="statistics_tag_total">Total</string>
+    <string name="statistics_writing_time_empty">Aucune entrée écrite pour l\'instant. Écrivez une entrée et l\'heure où vous écrivez le plus apparaîtra ici.</string>
     <string name="category_flag">DRAPEAU</string>
     <string name="preferences_category_backup_restore_device">Sauvegarde et restauration de l\'application</string>
     <string name="preferences_category_backup_restore_device_sub">Espace de stockage de l\'appareil</string>

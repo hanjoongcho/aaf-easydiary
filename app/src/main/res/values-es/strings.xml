@@ -34,14 +34,6 @@
     <string name="font_line_spacing">Espaciado de línea de fuente</string>
     <string name="font_line_spacing_summary">Cambie el interlineado de la fuente a la proporción establecida.</string>
     <string name="guide_message_4">No hay un diario creado ese día.</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">Conteo</string>
     <string name="photo_view_error_info">No se encontraron fotos.\nEs posible que las fotos adjuntas de la Galería se hayan eliminado o movido.</string>
     <string name="diary_card_share_info">Compartir tarjeta de diario</string>
@@ -901,6 +893,7 @@
     <string name="statistics_tag_top_ten">Las 10 mejores estadísticas por etiqueta</string>
     <string name="statistics_tag_empty">Todavía no has usado ninguna etiqueta. Añade etiquetas a tus entradas y aquí aparecerán las que más uses.</string>
     <string name="statistics_tag_total">Total</string>
+    <string name="statistics_writing_time_empty">Todavía no has escrito ninguna entrada. Escribe una entrada y aquí se mostrará la hora en la que más escribes.</string>
     <string name="category_flag">Bandera</string>
     <string name="preferences_category_backup_restore_device">Copia de seguridad y restauración de aplicaciones</string>
     <string name="preferences_category_backup_restore_device_sub">Almacenamiento del dispositivo</string>

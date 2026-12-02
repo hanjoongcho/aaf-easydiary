@@ -34,14 +34,6 @@
     <string name="font_line_spacing">Zeilenabstand</string>
     <string name="font_line_spacing_summary">Lege den Zeilenabstand der Schrift fest.</string>
     <string name="guide_message_4">Für diesen Tag gibt es keinen Eintrag.</string>
-    <string name="range_a">1–3 Uhr</string>
-    <string name="range_b">4–6 Uhr</string>
-    <string name="range_c">7–9 Uhr</string>
-    <string name="range_d">10–12 Uhr</string>
-    <string name="range_e">13–15 Uhr</string>
-    <string name="range_f">16–18 Uhr</string>
-    <string name="range_g">19–21 Uhr</string>
-    <string name="range_h">22–24 Uhr</string>
     <string name="write_count">Anzahl</string>
     <string name="photo_view_error_info">Keine Fotos gefunden. Die angehängten Fotos aus der Galerie wurden entfernt oder verschoben.</string>
     <string name="diary_card_share_info">Eintrag teilen</string>
@@ -901,6 +893,7 @@
     <string name="statistics_tag_top_ten">Top-10-Statistik nach Tags</string>
     <string name="statistics_tag_empty">Noch kein Tag verwendet. Versehen Sie Ihre Einträge mit Tags, dann werden die meistgenutzten hier aufgelistet.</string>
     <string name="statistics_tag_total">Gesamt</string>
+    <string name="statistics_writing_time_empty">Noch kein Eintrag geschrieben. Schreiben Sie einen Eintrag, dann wird hier die Stunde gezeigt, in der Sie am meisten schreiben.</string>
     <string name="category_flag">Markierung</string>
     <string name="preferences_category_backup_restore_device">Sicherung und Wiederherstellung von Anwendungen</string>
     <string name="preferences_category_backup_restore_device_sub">Gerätespeicherung</string>

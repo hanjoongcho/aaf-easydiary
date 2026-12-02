@@ -34,14 +34,6 @@
     <string name="font_line_spacing">字体行距</string>
     <string name="font_line_spacing_summary">将字体的行距更改为设置的比例。</string>
     <string name="guide_message_4">这一天没有记录。</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">写数量</string>
     <string name="photo_view_error_info">没有照片\nGallery的照片可能已被删除或移动。</string>
     <string name="diary_card_share_info">分享日记卡</string>
@@ -901,6 +893,7 @@
     <string name="statistics_tag_top_ten">按标签的前十名统计</string>
     <string name="statistics_tag_empty">还没有使用过标签。给日记添加标签后，使用最多的标签会显示在这里。</string>
     <string name="statistics_tag_total">合计</string>
+    <string name="statistics_writing_time_empty">还没有写过日记。写一篇日记后，这里会显示你最常写的时间段。</string>
     <string name="category_flag">旗帜</string>
     <string name="preferences_category_backup_restore_device">应用备份及还原</string>
     <string name="preferences_category_backup_restore_device_sub">设备储存</string>

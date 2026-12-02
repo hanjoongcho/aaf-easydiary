@@ -34,14 +34,6 @@
     <string name="font_line_spacing">字體行距</string>
     <string name="font_line_spacing_summary">Change the line spacing of the font to the set ratio.</string>
     <string name="guide_message_4">沒有這天的日記</string>
-    <string name="range_a">1h~3h</string>
-    <string name="range_b">4h~6h</string>
-    <string name="range_c">7h~9h</string>
-    <string name="range_d">10h~12h</string>
-    <string name="range_e">13h~15h</string>
-    <string name="range_f">16h~18h</string>
-    <string name="range_g">19h~21h</string>
-    <string name="range_h">22h~24h</string>
     <string name="write_count">寫作數量</string>
     <string name="photo_view_error_info">No photos found.\nAttached photos from Gallery may have been deleted or moved.</string>
     <string name="diary_card_share_info">分享日記卡</string>
@@ -901,6 +893,7 @@
     <string name="statistics_tag_top_ten">依標籤的前十名統計</string>
     <string name="statistics_tag_empty">還沒有使用過標籤。為日記加上標籤後，最常用的標籤會顯示在這裡。</string>
     <string name="statistics_tag_total">合計</string>
+    <string name="statistics_writing_time_empty">還沒有寫過日記。寫一篇日記後，這裡會顯示你最常寫的時間段。</string>
     <string name="category_flag">FLAG</string>
     <string name="preferences_category_backup_restore_device">備份與還原</string>
     <string name="preferences_category_backup_restore_device_sub">裝置儲存空間</string>
