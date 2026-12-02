@@ -70,8 +70,6 @@ import me.blog.korn123.easydiary.domain.model.WritingSegmentShare
 import me.blog.korn123.easydiary.domain.model.WritingTimeStatistics
 import me.blog.korn123.easydiary.domain.model.WritingTimeSummary
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.darkenColor
-import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartUiState
@@ -348,12 +346,6 @@ private fun WritingSegmentSummary(
     val context = LocalContext.current
     val density = LocalDensity.current
     val lineSpacingScaleFactor = context.config.lineSpacingScaleFactor
-    // The card under the cells, a shade off the card they sit on, the way the other cards of the app set a panel
-    // inside a card and follow the theme instead of naming a color.
-    val cellColor =
-        remember(context.config.backgroundColor) {
-            Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor()))
-        }
     val segments = summary.segments
     val busiestSegmentCount = segments.maxOfOrNull { share -> share.diaryCount } ?: 0
 
@@ -389,7 +381,6 @@ private fun WritingSegmentSummary(
                                 },
                             primaryColor = primaryColor,
                             textColor = textColor,
-                            cellColor = cellColor,
                             labelFontSize = labelFontSize * fontScale,
                             modifier = Modifier.weight(1F).fillMaxHeight(),
                             onClick = {
@@ -425,7 +416,6 @@ private fun WritingSegmentCell(
     barFraction: Float,
     primaryColor: Color,
     textColor: Color,
-    cellColor: Color,
     labelFontSize: Float,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
@@ -446,7 +436,11 @@ private fun WritingSegmentCell(
         modifier =
             modifier
                 .clip(shape)
-                .background(cellColor)
+                .background(
+                    primaryColor.copy(
+                        alpha = if (isChosen) SEGMENT_CELL_CHOSEN_TINT_ALPHA else SEGMENT_CELL_TINT_ALPHA,
+                    ),
+                )
                 .then(if (isChosen) Modifier.border(SEGMENT_CHOSEN_BORDER_WIDTH, primaryColor, shape) else Modifier)
                 .clickable(onClick = onClick)
                 .padding(horizontal = SEGMENT_CELL_HORIZONTAL_PADDING, vertical = SEGMENT_CELL_VERTICAL_PADDING),
@@ -1122,6 +1116,8 @@ private const val PERCENT_SUFFIX = "%"
 private const val SEGMENT_RANGE_ALPHA = 0.6F
 private const val SEGMENT_PERCENT_ALPHA = 0.7F
 private const val SEGMENT_BAR_TRACK_ALPHA = 0.12F
+private const val SEGMENT_CELL_TINT_ALPHA = 0.06F
+private const val SEGMENT_CELL_CHOSEN_TINT_ALPHA = 0.14F
 private const val SUMMARY_SECTION = 0
 private const val SERIES_SECTION = 1
 private const val SEGMENT_SECTION = 2
