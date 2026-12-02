@@ -896,6 +896,8 @@
     <string name="statistics_creation_time">Statistics by creation time</string>
     <string name="statistics_symbol_all">All statistics by symbol</string>
     <string name="statistics_symbol_top_ten">Top 10 statistics by symbol</string>
+    <string name="statistics_symbol_empty">No symbol has been used yet. Choose a symbol for your entries and the ones you use most are listed here.</string>
+    <string name="statistics_symbol_more">and %d more</string>
     <string name="statistics_tag_top_ten">Top 10 statistics by tag</string>
     <string name="statistics_tag_empty">No tag has been used yet. Add tags to your entries and the ones you use most are listed here.</string>
     <string name="statistics_tag_total">Total</string>

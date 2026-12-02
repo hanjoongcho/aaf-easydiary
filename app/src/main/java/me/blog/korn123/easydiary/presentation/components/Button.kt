@@ -159,7 +159,6 @@ fun SymbolIconButton(
     symbolSize: Dp = 32.dp,
     onClick: () -> Unit,
 ) {
-    val context = LocalContext.current
     IconButton(
         onClick = onClick,
         modifier =
@@ -167,40 +166,59 @@ fun SymbolIconButton(
                 .size(symbolSize)
                 .clip(CircleShape),
     ) {
-        if (symbolSequence < SYMBOL_USER_CUSTOM_START) {
-            val symbolResourceId = FlavorUtils.sequenceToSymbolResourceId(symbolSequence)
-            val symbolPainter = if (symbolResourceId > 0) painterResource(id = symbolResourceId) else painterResource(id = R.drawable.ic_select_symbol)
+        SymbolIcon(symbolSequence = symbolSequence, symbolSize = symbolSize)
+    }
+}
+
+/**
+ * The icon of a diary symbol, the way a screen shows one: the drawable of a built-in symbol, the photo of a user
+ * custom symbol, and the empty symbol as the fallback when neither can be resolved.
+ *
+ * It is split out of [SymbolIconButton] so a screen that lists symbols (the all-symbol statistics) draws the same
+ * icon without a button around it. [contentDescription] is what a screen reader announces; a list passes null when
+ * it states the symbol's name beside the icon.
+ */
+@Composable
+fun SymbolIcon(
+    symbolSequence: Int,
+    modifier: Modifier = Modifier,
+    symbolSize: Dp = 32.dp,
+    contentDescription: String? = "Symbol",
+) {
+    val context = LocalContext.current
+    if (symbolSequence < SYMBOL_USER_CUSTOM_START) {
+        val symbolResourceId = FlavorUtils.sequenceToSymbolResourceId(symbolSequence)
+        val symbolPainter = if (symbolResourceId > 0) painterResource(id = symbolResourceId) else painterResource(id = R.drawable.ic_select_symbol)
+        Image(
+            painter = symbolPainter,
+            contentDescription = contentDescription,
+            modifier = Modifier.size(symbolSize),
+        )
+    } else {
+        val targetIndex = symbolSequence - SYMBOL_USER_CUSTOM_START
+        val filePath =
+            if (context.config.customSymbolPaths.size > targetIndex) {
+                context.config.customSymbolPaths[targetIndex].getFilePath()
+            } else {
+                ""
+            }
+        val fullPath = EasyDiaryUtils.getApplicationDataDirectory(context) + filePath
+        val bitmap =
+            remember(symbolSequence, fullPath) {
+                BitmapFactory.decodeFile(fullPath)
+            }
+        if (bitmap != null) {
             Image(
-                painter = symbolPainter,
-                contentDescription = "Symbol",
+                bitmap = bitmap.asImageBitmap(),
+                contentDescription = contentDescription,
                 modifier = Modifier.size(symbolSize),
             )
         } else {
-            val targetIndex = symbolSequence - SYMBOL_USER_CUSTOM_START
-            val filePath =
-                if (context.config.customSymbolPaths.size > targetIndex) {
-                    context.config.customSymbolPaths[targetIndex].getFilePath()
-                } else {
-                    ""
-                }
-            val fullPath = EasyDiaryUtils.getApplicationDataDirectory(context) + filePath
-            val bitmap =
-                remember(symbolSequence, fullPath) {
-                    BitmapFactory.decodeFile(fullPath)
-                }
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap.asImageBitmap(),
-                    contentDescription = "Custom Symbol",
-                    modifier = Modifier.size(symbolSize),
-                )
-            } else {
-                Image(
-                    painter = painterResource(id = R.drawable.ic_select_symbol),
-                    contentDescription = "Symbol Fallback",
-                    modifier = Modifier.size(symbolSize),
-                )
-            }
+            Image(
+                painter = painterResource(id = R.drawable.ic_select_symbol),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(symbolSize),
+            )
         }
     }
 }

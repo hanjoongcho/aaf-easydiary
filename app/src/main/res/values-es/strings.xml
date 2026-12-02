@@ -896,6 +896,8 @@
     <string name="statistics_creation_time">Estadísticas por hora de creación</string>
     <string name="statistics_symbol_all">Todas las estadísticas por símbolo</string>
     <string name="statistics_symbol_top_ten">Las 10 mejores estadísticas por símbolo</string>
+    <string name="statistics_symbol_empty">Todavía no has usado ningún símbolo. Elige un símbolo para tus entradas y aquí aparecerán los que más uses.</string>
+    <string name="statistics_symbol_more">y %d más</string>
     <string name="statistics_tag_top_ten">Las 10 mejores estadísticas por etiqueta</string>
     <string name="statistics_tag_empty">Todavía no has usado ninguna etiqueta. Añade etiquetas a tus entradas y aquí aparecerán las que más uses.</string>
     <string name="statistics_tag_total">Total</string>
