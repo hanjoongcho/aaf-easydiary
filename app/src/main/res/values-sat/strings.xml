@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">No tag has been used yet. Add tags to your entries and the ones you use most are listed here.</string>
     <string name="statistics_tag_total">Total</string>
     <string name="statistics_writing_time_empty">No entry has been written yet. Write an entry and the hour you write in most is shown here.</string>
+    <string name="statistics_writing_time_segment_dawn">Dawn</string>
+    <string name="statistics_writing_time_segment_morning">Morning</string>
+    <string name="statistics_writing_time_segment_afternoon">Afternoon</string>
+    <string name="statistics_writing_time_segment_night">Night</string>
     <string name="category_flag">ᱯᱚᱛᱠᱟ</string>
     <string name="preferences_category_backup_restore_device">ᱮᱯ ᱵᱮᱠᱟᱹᱯ ᱟᱨ ᱨᱤᱥᱴᱚᱨ</string>
     <string name="preferences_category_backup_restore_device_sub">ᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ</string>

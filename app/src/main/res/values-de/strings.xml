@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">Noch kein Tag verwendet. Versehen Sie Ihre Einträge mit Tags, dann werden die meistgenutzten hier aufgelistet.</string>
     <string name="statistics_tag_total">Gesamt</string>
     <string name="statistics_writing_time_empty">Noch kein Eintrag geschrieben. Schreiben Sie einen Eintrag, dann wird hier die Stunde gezeigt, in der Sie am meisten schreiben.</string>
+    <string name="statistics_writing_time_segment_dawn">Früh</string>
+    <string name="statistics_writing_time_segment_morning">Morgen</string>
+    <string name="statistics_writing_time_segment_afternoon">Nachmittag</string>
+    <string name="statistics_writing_time_segment_night">Abend</string>
     <string name="category_flag">Markierung</string>
     <string name="preferences_category_backup_restore_device">Sicherung und Wiederherstellung von Anwendungen</string>
     <string name="preferences_category_backup_restore_device_sub">Gerätespeicherung</string>

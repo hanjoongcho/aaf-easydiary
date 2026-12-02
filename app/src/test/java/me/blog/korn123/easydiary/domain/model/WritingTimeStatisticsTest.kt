@@ -14,6 +14,10 @@ import java.time.ZoneId
  * was written in that are still part of the line, the peak of a day and the year of a tie, the clock the hour is
  * read on, and that a draft row does not count until it is saved. They pin the empty case as well, which is what
  * lets the chart tell a day without entries from a day of zeros.
+ *
+ * The four segments under the line are pinned the same way: which hours each of them holds, that the four add up to
+ * the day, that their percents add up to 100, the busiest segment and the earlier one of a tie, and the hour a
+ * segment opens the line on.
  */
 class WritingTimeStatisticsTest {
     private fun diary(
@@ -139,6 +143,124 @@ class WritingTimeStatisticsTest {
 
         assertEquals(2, summary.countAt(4))
         assertEquals(summary, reversed)
+    }
+
+    @Test
+    fun `the four segments of a day add up to the day`() {
+        val summary =
+            WritingTimeStatistics.summarize(
+                listOf(
+                    diary(millisAt(1, 10)),
+                    diary(millisAt(5, 59)),
+                    diary(millisAt(8, 0)),
+                    diary(millisAt(9, 30)),
+                    diary(millisAt(12, 1)),
+                    diary(millisAt(20, 15)),
+                    diary(millisAt(23, 55)),
+                ),
+                zoneId = SEOUL,
+            )
+
+        assertEquals(
+            listOf(WritingDaySegment.DAWN, WritingDaySegment.MORNING, WritingDaySegment.AFTERNOON, WritingDaySegment.NIGHT),
+            summary.segments.map { it.segment },
+        )
+        assertEquals(listOf(2, 2, 1, 2), summary.segments.map { it.diaryCount })
+        assertEquals(summary.totalDiaryCount, summary.segments.sumOf { it.diaryCount })
+        assertEquals(2, summary.countIn(WritingDaySegment.MORNING))
+    }
+
+    @Test
+    fun `an hour on a boundary belongs to the segment that starts there`() {
+        // One entry in every hour the boundaries touch: 05 stays in dawn, 06 opens the morning, and so on.
+        val summary =
+            WritingTimeStatistics.summarize(
+                listOf(0, 5, 6, 11, 12, 17, 18, 23).map { hour -> diary(millisAt(hour, 30)) },
+                zoneId = SEOUL,
+            )
+
+        assertEquals(listOf(2, 2, 2, 2), summary.segments.map { it.diaryCount })
+        assertEquals(2, summary.countIn(WritingDaySegment.DAWN))
+        assertEquals(6, WritingDaySegment.DAWN.endHourExclusive)
+        assertEquals(12, WritingDaySegment.MORNING.endHourExclusive)
+        assertEquals(18, WritingDaySegment.AFTERNOON.endHourExclusive)
+        assertEquals(24, WritingDaySegment.NIGHT.endHourExclusive)
+        // Every hour of the day is in exactly one segment, and no hour is in two.
+        (0 until WritingTimeStatistics.HOURS_PER_DAY).forEach { hour ->
+            assertEquals(1, WritingDaySegment.entries.count { segment -> segment.contains(hour) })
+        }
+    }
+
+    @Test
+    fun `the segments state the day in percents that add up to 100`() {
+        val summary =
+            WritingTimeStatistics.summarize(
+                listOf(
+                    diary(millisAt(2, 10)),
+                    diary(millisAt(7, 10)),
+                    diary(millisAt(8, 10)),
+                    diary(millisAt(19, 10)),
+                    diary(millisAt(20, 10)),
+                    diary(millisAt(21, 10)),
+                    diary(millisAt(22, 10)),
+                ),
+                zoneId = SEOUL,
+            )
+
+        // 1 of 7, 2 of 7, none and 4 of 7 cut down are 14 + 28 + 0 + 57 = 99: the point left over goes to the
+        // largest cut-off part, which is the morning, and not on the last segment.
+        assertEquals(listOf(14, 29, 0, 57), summary.segments.map { it.percent })
+        assertEquals(100, summary.segments.sumOf { it.percent })
+    }
+
+    @Test
+    fun `the busiest segment is stated, the earlier one of a tie`() {
+        val tied =
+            WritingTimeStatistics.summarize(
+                listOf(diary(millisAt(3, 0)), diary(millisAt(4, 0)), diary(millisAt(13, 0)), diary(millisAt(14, 0))),
+                zoneId = SEOUL,
+            )
+        val night =
+            WritingTimeStatistics.summarize(
+                listOf(diary(millisAt(3, 0)), diary(millisAt(20, 0)), diary(millisAt(21, 0)), diary(millisAt(22, 0))),
+                zoneId = SEOUL,
+            )
+
+        assertEquals(WritingDaySegment.DAWN, tied.peakSegment)
+        assertEquals(WritingDaySegment.NIGHT, night.peakSegment)
+        assertEquals(true, night.isPeakSegment(WritingDaySegment.NIGHT))
+        assertEquals(false, night.isPeakSegment(WritingDaySegment.MORNING))
+    }
+
+    @Test
+    fun `a segment opens the chart on its busiest hour`() {
+        val summary =
+            WritingTimeStatistics.summarize(
+                listOf(
+                    diary(millisAt(3, 10)),
+                    diary(millisAt(3, 40)),
+                    diary(millisAt(4, 20)),
+                    diary(millisAt(21, 5)),
+                    diary(millisAt(21, 25)),
+                ),
+                zoneId = SEOUL,
+            )
+
+        // The earlier hour of a tie, and nothing for a segment the day holds no entry in.
+        assertEquals(3, summary.peakHourIn(WritingDaySegment.DAWN))
+        assertEquals(21, summary.peakHourIn(WritingDaySegment.NIGHT))
+        assertNull(summary.peakHourIn(WritingDaySegment.MORNING))
+        assertNull(summary.peakHourIn(WritingDaySegment.AFTERNOON))
+    }
+
+    @Test
+    fun `a day without entries has no share and no busiest segment`() {
+        val summary = WritingTimeStatistics.summarize(emptyList(), zoneId = SEOUL)
+
+        assertEquals(WritingDaySegment.entries, summary.segments.map { it.segment })
+        assertEquals(listOf(0, 0, 0, 0), summary.segments.map { it.diaryCount })
+        assertEquals(listOf(0, 0, 0, 0), summary.segments.map { it.percent })
+        assertNull(summary.peakSegment)
     }
 
     private companion object {

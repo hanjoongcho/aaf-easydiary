@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">아직 사용한 태그가 없어요. 일기에 태그를 달면 많이 쓴 태그부터 여기에 표시됩니다.</string>
     <string name="statistics_tag_total">합계</string>
     <string name="statistics_writing_time_empty">아직 쓴 일기가 없어요. 일기를 쓰면 가장 많이 쓰는 시간대가 여기에 그려집니다.</string>
+    <string name="statistics_writing_time_segment_dawn">새벽</string>
+    <string name="statistics_writing_time_segment_morning">오전</string>
+    <string name="statistics_writing_time_segment_afternoon">오후</string>
+    <string name="statistics_writing_time_segment_night">밤</string>
     <string name="category_flag">플래그</string>
     <string name="preferences_category_backup_restore_device">백업 및 복구</string>
     <string name="preferences_category_backup_restore_device_sub">디바이스 저장소</string>

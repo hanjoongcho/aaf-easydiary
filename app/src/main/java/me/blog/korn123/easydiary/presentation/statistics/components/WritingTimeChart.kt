@@ -3,19 +3,25 @@ package me.blog.korn123.easydiary.presentation.statistics.components
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -37,29 +44,41 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.WritingDaySegment
 import me.blog.korn123.easydiary.domain.model.WritingHourCount
+import me.blog.korn123.easydiary.domain.model.WritingSegmentShare
 import me.blog.korn123.easydiary.domain.model.WritingTimeStatistics
 import me.blog.korn123.easydiary.domain.model.WritingTimeSummary
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.darkenColor
+import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
+import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.FontUtils
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
@@ -78,6 +97,11 @@ import kotlin.math.sqrt
  *
  * [isDashboardMode] draws the chart for the dashboard card, which is 500dp high and loses the title's room off that:
  * the chart keeps a slightly tighter margin there so the axis labels of the narrower card still have their room.
+ *
+ * The chart reads the shape of the room it is given as well as its size. A wide chart — a landscape phone, or the
+ * statistics screen on its side — draws just the line, which over that width is a natural shape for a day. A tall
+ * chart gives the line the height its width asks for and states the same day in four segments under it, because a
+ * day drawn down the whole height of a phone turns into 24 needles. See [WritingTimeChartBody].
  *
  * The chart paints nothing of its own but the line and its fill: the card it sits in carries the background, and the
  * colors and the font come from the theme the rest of the app is drawn with, so a theme change or a font setting
@@ -128,43 +152,436 @@ fun WritingTimeChart(
                     primaryColor = primaryColor,
                     textColor = textColor,
                     labelFontSize = labelFontSize,
+                    isDashboardMode = isDashboardMode,
                 )
             }
         }
     }
 }
 
-/** The summary above the line and the line itself, with the hour the chart is reading. */
+/**
+ * The summary above the line and the line itself, with the hour the chart is reading: the two alone on a wide chart,
+ * and under each other with the four segments of the day on a tall one.
+ *
+ * The line the chart had took the whole height the card left it, which reads well over a landscape phone where that
+ * height is a little over the width and the twenty-four hours spread out sideways. Stand the same chart up and the
+ * same height is several times the width: the day stretches into a day of needles, thin and hard to read, which is
+ * what the tall chart here fixes. There the line keeps the proportion the width gives it ([TALL_SERIES_ASPECT]) and
+ * the room under it states the day in its four segments, so neither the line nor the card is left stretched.
+ */
 @Composable
 private fun WritingTimeChartBody(
     summary: WritingTimeSummary,
     primaryColor: Color,
     textColor: Color,
     labelFontSize: Float,
+    isDashboardMode: Boolean,
 ) {
     // The hour the writer holds instead of the peak, kept across a card that leaves the dashboard and comes back
     // so the chart does not jump to the peak under the writer's hands.
     var chosenHour by rememberSaveable { mutableStateOf(NO_HOUR) }
+    val onChoose: (Int) -> Unit = { hour -> chosenHour = hour }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        WritingTimeSummaryBar(
-            summary = summary,
-            chosenHour = chosenHour,
-            primaryColor = primaryColor,
-            textColor = textColor,
-            labelFontSize = labelFontSize,
-        )
-        Spacer(modifier = Modifier.height(SUMMARY_GAP))
-        WritingTimeSeries(
-            summary = summary,
-            chosenHour = chosenHour,
-            primaryColor = primaryColor,
-            textColor = textColor,
-            labelFontSize = labelFontSize,
-            modifier = Modifier.fillMaxWidth().weight(1F),
-            onChoose = { hour -> chosenHour = hour },
-        )
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        if (maxWidth > maxHeight) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                WritingTimeSummaryBar(
+                    summary = summary,
+                    chosenHour = chosenHour,
+                    primaryColor = primaryColor,
+                    textColor = textColor,
+                    labelFontSize = labelFontSize,
+                )
+                Spacer(modifier = Modifier.height(SUMMARY_GAP))
+                WritingTimeSeries(
+                    summary = summary,
+                    chosenHour = chosenHour,
+                    primaryColor = primaryColor,
+                    textColor = textColor,
+                    labelFontSize = labelFontSize,
+                    modifier = Modifier.fillMaxWidth().weight(1F),
+                    onChoose = onChoose,
+                )
+            }
+        } else {
+            WritingTimeTallChart(
+                summary = summary,
+                chosenHour = chosenHour,
+                primaryColor = primaryColor,
+                textColor = textColor,
+                labelFontSize = labelFontSize,
+                isDashboardMode = isDashboardMode,
+                onChoose = onChoose,
+            )
+        }
     }
+}
+
+/**
+ * The chart stood up: the line at the height its width asks for, the four segments of the day under it, and the
+ * room left over split evenly above, between and under the three.
+ *
+ * The line is measured from the width (`width / 1.55`, the proportion a landscape phone draws the day in) and is
+ * never taller than [TALL_SERIES_MAX_HEIGHT], so a wide tablet does not stretch it again. The segments keep at
+ * least [SEGMENT_MIN_HEIGHT] of the card, the smallest that holds two rows of two, and the line gives that room
+ * back on a short card rather than pushing the segments under the card's edge.
+ *
+ * The three sections are placed here instead of in a column with a weight because the two gaps between them and
+ * the room above and below them all have to come out of the same leftover: a fixed gap under the segments leaves
+ * the card's lower part empty and crowds its top, which is the balance [TagTopTenChart] measures out the same way.
+ */
+@Composable
+private fun WritingTimeTallChart(
+    summary: WritingTimeSummary,
+    chosenHour: Int,
+    primaryColor: Color,
+    textColor: Color,
+    labelFontSize: Float,
+    isDashboardMode: Boolean,
+    onChoose: (Int) -> Unit,
+) {
+    val sectionGap = if (isDashboardMode) COMPACT_SECTION_GAP else SECTION_GAP
+    val sectionGapMax = if (isDashboardMode) COMPACT_SECTION_GAP_MAX else SECTION_GAP_MAX
+    val segmentMinHeight = if (isDashboardMode) COMPACT_SEGMENT_MIN_HEIGHT else SEGMENT_MIN_HEIGHT
+    val segmentMaxHeight = if (isDashboardMode) COMPACT_SEGMENT_MAX_HEIGHT else SEGMENT_MAX_HEIGHT
+
+    Layout(
+        modifier = Modifier.fillMaxSize(),
+        content = {
+            // The order the measure below reads: the line's summary, the line, the segments of the day.
+            WritingTimeSummaryBar(
+                summary = summary,
+                chosenHour = chosenHour,
+                primaryColor = primaryColor,
+                textColor = textColor,
+                labelFontSize = labelFontSize,
+            )
+            WritingTimeSeries(
+                summary = summary,
+                chosenHour = chosenHour,
+                primaryColor = primaryColor,
+                textColor = textColor,
+                labelFontSize = labelFontSize,
+                modifier = Modifier.fillMaxWidth(),
+                onChoose = onChoose,
+            )
+            WritingSegmentSummary(
+                summary = summary,
+                chosenHour = chosenHour,
+                primaryColor = primaryColor,
+                textColor = textColor,
+                labelFontSize = labelFontSize,
+                onChoose = onChoose,
+                modifier = Modifier.fillMaxSize(),
+            )
+        },
+    ) { measurables, constraints ->
+        val width = constraints.maxWidth
+        val height =
+            if (constraints.hasBoundedHeight) {
+                constraints.maxHeight
+            } else {
+                FALLBACK_TALL_CHART_HEIGHT.roundToPx()
+            }
+        val summaryPlaceable = measurables[SUMMARY_SECTION].measure(Constraints(maxWidth = width))
+        val gapMin = sectionGap.roundToPx()
+        val gapMax = sectionGapMax.roundToPx()
+        val segmentMin = segmentMinHeight.roundToPx()
+        val segmentMax = segmentMaxHeight.roundToPx()
+        val seriesMin = TALL_SERIES_MIN_HEIGHT.roundToPx()
+        val seriesMax = TALL_SERIES_MAX_HEIGHT.roundToPx()
+
+        val room = (height - summaryPlaceable.height).coerceAtLeast(0)
+        val seriesByWidth = (width / TALL_SERIES_ASPECT).roundToInt().coerceAtMost(seriesMax)
+        val seriesHeight =
+            seriesByWidth
+                .coerceAtMost((room - gapMin * 2 - segmentMin).coerceAtLeast(seriesMin))
+                .coerceAtLeast(minOf(seriesMin, room / 2))
+        val segmentRoom = (room - seriesHeight - gapMin * 2).coerceAtLeast(0)
+        val segmentHeight = segmentRoom.coerceAtMost(segmentMax)
+
+        // Four gaps: above the summary, between the summary and the line, between the line and the segments,
+        // and under the segments. The two at the ends are equal so the chart sits centred in the card.
+        val leftover = (room - seriesHeight - segmentHeight).coerceAtLeast(0)
+        val gap = minOf(gapMax, maxOf(gapMin, leftover / 4))
+        val outerGap = ((leftover - gap * 2) / 2).coerceAtLeast(0)
+
+        val seriesPlaceable = measurables[SERIES_SECTION].measure(Constraints.fixed(width, seriesHeight))
+        val segmentPlaceable = measurables[SEGMENT_SECTION].measure(Constraints.fixed(width, segmentHeight))
+
+        layout(width, height) {
+            var top = outerGap
+            summaryPlaceable.placeRelative(0, top)
+            top += summaryPlaceable.height + gap
+            seriesPlaceable.placeRelative(0, top)
+            top += seriesHeight + gap
+            segmentPlaceable.placeRelative(0, top)
+        }
+    }
+}
+
+/**
+ * The four parts of the day under the line: how many entries each of them holds, the share of the day it is, and a
+ * bar that compares the four at a glance. The busiest part of the day is written in the primary color, the way the
+ * summary above the line states the busiest hour.
+ *
+ * A tap on a segment takes the chart into that part of the day: the line holds the hour inside the segment the most
+ * entries were written in (its first hour when the segment holds none), the summary above the line states that hour,
+ * and the segment's cell takes a border in the primary color so the two are read as one. A tap on the same segment
+ * again lets it go and the chart goes back to the peak of the day.
+ *
+ * A cell is measured from the room the card leaves it. Two lines of the chart's font and the bar under them are what
+ * it holds, so a card that is shorter than that — the 500dp dashboard card at the largest font setting, or a phone
+ * split across two apps — draws the same cell a little smaller ([segmentFontScale]) instead of cutting its numbers
+ * off, and the bar is what stays when the room is at its tightest.
+ */
+@Composable
+private fun WritingSegmentSummary(
+    summary: WritingTimeSummary,
+    chosenHour: Int,
+    primaryColor: Color,
+    textColor: Color,
+    labelFontSize: Float,
+    onChoose: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val lineSpacingScaleFactor = context.config.lineSpacingScaleFactor
+    // The card under the cells, a shade off the card they sit on, the way the other cards of the app set a panel
+    // inside a card and follow the theme instead of naming a color.
+    val cellColor =
+        remember(context.config.backgroundColor) {
+            Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor()))
+        }
+    val segments = summary.segments
+    val busiestSegmentCount = segments.maxOfOrNull { share -> share.diaryCount } ?: 0
+
+    BoxWithConstraints(modifier = modifier) {
+        // One row per pair of segments, and the rows share the room the card leaves them.
+        val rowCount = (WritingDaySegment.entries.size + SEGMENTS_PER_ROW - 1) / SEGMENTS_PER_ROW
+        val rowHeight =
+            ((maxHeight - SEGMENT_ROW_GAP * (rowCount - 1)) / rowCount.coerceAtLeast(1)).coerceAtLeast(0.dp)
+        val fontScale = segmentFontScale(rowHeight, with(density) { labelFontSize.toDp() }, lineSpacingScaleFactor)
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(SEGMENT_ROW_GAP),
+        ) {
+            WritingDaySegment.entries.chunked(SEGMENTS_PER_ROW).forEach { rowSegments ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().weight(1F),
+                    horizontalArrangement = Arrangement.spacedBy(SEGMENT_COLUMN_GAP),
+                ) {
+                    rowSegments.forEach { segment ->
+                        val share =
+                            segments.firstOrNull { row -> row.segment == segment }
+                                ?: WritingSegmentShare(segment = segment, diaryCount = 0, percent = 0)
+                        val isChosen = chosenHour != NO_HOUR && segment.contains(chosenHour)
+                        WritingSegmentCell(
+                            share = share,
+                            isBusiest = summary.isPeakSegment(segment),
+                            isChosen = isChosen,
+                            barFraction =
+                                if (busiestSegmentCount <= 0) {
+                                    0F
+                                } else {
+                                    share.diaryCount.toFloat() / busiestSegmentCount
+                                },
+                            primaryColor = primaryColor,
+                            textColor = textColor,
+                            cellColor = cellColor,
+                            labelFontSize = labelFontSize * fontScale,
+                            modifier = Modifier.weight(1F).fillMaxHeight(),
+                            onClick = {
+                                onChoose(
+                                    if (isChosen) {
+                                        NO_HOUR
+                                    } else {
+                                        summary.peakHourIn(segment) ?: segment.startHour
+                                    },
+                                )
+                            },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One of the four segments: its name and its hours, the entries it holds with their share, and its mini bar.
+ *
+ * The two lines of the cell are measured against the width it was given, so a long name ("Nachmittag", or a card
+ * narrowed by the largest font setting) draws both lines a little smaller instead of ending the name in an ellipsis
+ * beside an hours range the name no longer has room for. The height the cell has is the second limit, applied by
+ * [segmentFontScale] where the four cells are placed.
+ */
+@Composable
+private fun WritingSegmentCell(
+    share: WritingSegmentShare,
+    isBusiest: Boolean,
+    isChosen: Boolean,
+    barFraction: Float,
+    primaryColor: Color,
+    textColor: Color,
+    cellColor: Color,
+    labelFontSize: Float,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val textMeasurer = rememberTextMeasurer()
+    val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
+    val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
+    val barShape = RoundedCornerShape(SEGMENT_BAR_HEIGHT)
+    val valueColor = if (isBusiest) primaryColor else textColor
+    val labelText = segmentLabel(share.segment)
+    val rangeText = segmentRangeLabel(share.segment)
+    val countText = share.diaryCount.toString()
+    val percentText = share.percent.toString() + PERCENT_SUFFIX
+
+    BoxWithConstraints(
+        modifier =
+            modifier
+                .clip(shape)
+                .background(cellColor)
+                .then(if (isChosen) Modifier.border(SEGMENT_CHOSEN_BORDER_WIDTH, primaryColor, shape) else Modifier)
+                .clickable(onClick = onClick)
+                .padding(horizontal = SEGMENT_CELL_HORIZONTAL_PADDING, vertical = SEGMENT_CELL_VERTICAL_PADDING),
+    ) {
+        val roomPx = constraints.maxWidth.toFloat()
+        val labelWidth = measuredWidth(textMeasurer, labelText, labelFontSize * SEGMENT_LABEL_FONT_SCALE, fontFamily, density)
+        val rangeWidth = measuredWidth(textMeasurer, rangeText, labelFontSize * SEGMENT_RANGE_FONT_SCALE, fontFamily, density)
+        val countWidth = measuredWidth(textMeasurer, countText, labelFontSize * SEGMENT_COUNT_FONT_SCALE, fontFamily, density)
+        val percentWidth = measuredWidth(textMeasurer, percentText, labelFontSize * SEGMENT_PERCENT_FONT_SCALE, fontFamily, density)
+        val gapPx = with(density) { SEGMENT_TEXT_GAP.toPx() }
+        // Both lines share one scale, so the name and its hours are drawn at the same size: whichever line is
+        // tighter decides it, and a cell that has the room keeps the font it was given. The gap between the two
+        // texts keeps its size, so the texts are fitted into the room the gap leaves them.
+        val textRoom = (roomPx - gapPx).coerceAtLeast(0F)
+        val textScale =
+            minOf(
+                fitScale(labelWidth + rangeWidth, textRoom),
+                fitScale(countWidth + percentWidth, textRoom),
+            )
+        val fontSize = labelFontSize * textScale
+
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SimpleText(
+                    text = labelText,
+                    modifier = Modifier.weight(1F),
+                    fontSize = fontSize * SEGMENT_LABEL_FONT_SCALE,
+                    fontWeight = FontWeight.SemiBold,
+                    fontColor = valueColor,
+                    maxLines = 1,
+                )
+                Spacer(modifier = Modifier.width(SEGMENT_TEXT_GAP))
+                SimpleText(
+                    text = rangeText,
+                    fontSize = fontSize * SEGMENT_RANGE_FONT_SCALE,
+                    fontColor = textColor,
+                    alpha = SEGMENT_RANGE_ALPHA,
+                    maxLines = 1,
+                )
+            }
+            // The count sits at the foot of the cell, on the bar it is drawn as, so the cells of a taller card grow
+            // their empty middle instead of spacing the two lines apart from each other.
+            Spacer(modifier = Modifier.weight(1F))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                SimpleText(
+                    text = countText,
+                    modifier = Modifier.weight(1F),
+                    fontSize = fontSize * SEGMENT_COUNT_FONT_SCALE,
+                    fontWeight = FontWeight.SemiBold,
+                    fontColor = valueColor,
+                    maxLines = 1,
+                )
+                Spacer(modifier = Modifier.width(SEGMENT_TEXT_GAP))
+                SimpleText(
+                    text = percentText,
+                    fontSize = fontSize * SEGMENT_PERCENT_FONT_SCALE,
+                    fontColor = textColor,
+                    alpha = SEGMENT_PERCENT_ALPHA,
+                    maxLines = 1,
+                )
+            }
+            Spacer(modifier = Modifier.height(SEGMENT_BAR_GAP))
+            Box(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(SEGMENT_BAR_HEIGHT)
+                        .clip(barShape)
+                        .background(textColor.copy(alpha = SEGMENT_BAR_TRACK_ALPHA)),
+            ) {
+                Box(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth(barFraction.coerceIn(0F, 1F))
+                            .fillMaxHeight()
+                            .clip(barShape)
+                            .background(primaryColor),
+                )
+            }
+        }
+    }
+}
+
+/** The width [text] takes at [fontSize], which is a px value the way [SimpleText] reads one. */
+private fun measuredWidth(
+    textMeasurer: TextMeasurer,
+    text: String,
+    fontSize: Float,
+    fontFamily: FontFamily?,
+    density: Density,
+): Float =
+    with(density) {
+        textMeasurer
+            .measure(AnnotatedString(text), TextStyle(fontFamily = fontFamily, fontSize = fontSize.toDp().toSp()))
+            .size
+            .width
+            .toFloat()
+    }
+
+/** How much of [width] a line that needs [needed] keeps, down to a size the numbers are still read at. */
+private fun fitScale(
+    needed: Float,
+    width: Float,
+): Float {
+    if (needed <= 0F || width <= 0F) return 1F
+    return (width / needed).coerceIn(SEGMENT_TEXT_SCALE_MIN, 1F)
+}
+
+/**
+ * How much of the chart's font the segment cells get out of the room one row of them has.
+ *
+ * A cell holds two lines of the chart's font at the app's line spacing ([lineSpacingScaleFactor]), the gap between
+ * them and the bar under them, and the card's own padding around all of it. A row shorter than that draws the same
+ * cell smaller rather than cutting its numbers off, and [SEGMENT_FONT_SCALE_MIN] keeps the numbers readable on a
+ * card that is far too short for them instead of shrinking them to nothing.
+ */
+private fun segmentFontScale(
+    rowHeight: Dp,
+    fontHeight: Dp,
+    lineSpacingScaleFactor: Float,
+): Float {
+    val needed =
+        fontHeight * lineSpacingScaleFactor * (SEGMENT_LABEL_FONT_SCALE + SEGMENT_COUNT_FONT_SCALE) +
+            SEGMENT_LINE_GAP +
+            SEGMENT_BAR_GAP +
+            SEGMENT_BAR_HEIGHT +
+            SEGMENT_CELL_VERTICAL_PADDING * 2
+    if (needed <= 0.dp) return 1F
+    return (rowHeight.value / needed.value).coerceIn(SEGMENT_FONT_SCALE_MIN, 1F)
 }
 
 /**
@@ -626,6 +1043,22 @@ private fun hourMarkLabel(hour: Int): String = hourText(hour) + ":00"
 
 private fun hourRangeLabel(hour: Int): String = hourText(hour) + ":00–" + hourText(hour) + ":59"
 
+/** The name of a segment of the day in the language the app is read in. */
+@Composable
+private fun segmentLabel(segment: WritingDaySegment): String =
+    stringResource(
+        when (segment) {
+            WritingDaySegment.DAWN -> R.string.statistics_writing_time_segment_dawn
+            WritingDaySegment.MORNING -> R.string.statistics_writing_time_segment_morning
+            WritingDaySegment.AFTERNOON -> R.string.statistics_writing_time_segment_afternoon
+            WritingDaySegment.NIGHT -> R.string.statistics_writing_time_segment_night
+        },
+    )
+
+/** The six hours of a segment as `00–06`, built from numbers so no locale needs a string for it. */
+private fun segmentRangeLabel(segment: WritingDaySegment): String =
+    hourText(segment.startHour) + "–" + hourText(segment.endHourExclusive)
+
 @Preview(showBackground = true, backgroundColor = 0xFFFFFFFF, widthDp = 392, heightDp = 500)
 @Composable
 private fun WritingTimeChartDashboardPreview() {
@@ -642,6 +1075,15 @@ private fun WritingTimeChartDashboardPreview() {
 @Composable
 private fun WritingTimeChartPreview() {
     AppTheme {
+        WritingTimeChart(uiState = WritingChartUiState(summary = previewSummary(), isLoading = false))
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFFFFFF, widthDp = 640, heightDp = 360)
+@Composable
+private fun WritingTimeChartLandscapePreview() {
+    AppTheme {
+        // A landscape phone keeps the chart the screen had: the line alone, over the whole height it is given.
         WritingTimeChart(uiState = WritingChartUiState(summary = previewSummary(), isLoading = false))
     }
 }
@@ -668,6 +1110,21 @@ private const val MONOTONE_TENSION_LIMIT = 9F
 private const val AXIS_FONT_SCALE = 0.78F
 private const val SUMMARY_FONT_SCALE = 0.95F
 private const val TOTAL_FONT_SCALE = 0.85F
+private const val TALL_SERIES_ASPECT = 1.55F
+private const val SEGMENTS_PER_ROW = 2
+private const val SEGMENT_LABEL_FONT_SCALE = 0.95F
+private const val SEGMENT_RANGE_FONT_SCALE = 0.78F
+private const val SEGMENT_COUNT_FONT_SCALE = 0.9F
+private const val SEGMENT_PERCENT_FONT_SCALE = 0.78F
+private const val SEGMENT_FONT_SCALE_MIN = 0.6F
+private const val SEGMENT_TEXT_SCALE_MIN = 0.55F
+private const val PERCENT_SUFFIX = "%"
+private const val SEGMENT_RANGE_ALPHA = 0.6F
+private const val SEGMENT_PERCENT_ALPHA = 0.7F
+private const val SEGMENT_BAR_TRACK_ALPHA = 0.12F
+private const val SUMMARY_SECTION = 0
+private const val SERIES_SECTION = 1
+private const val SEGMENT_SECTION = 2
 private const val AXIS_LABEL_ALPHA = 0.62F
 private const val GRID_ALPHA = 0.10F
 private const val BASELINE_ALPHA = 0.26F
@@ -691,9 +1148,29 @@ private val SELECTED_DOT_RADIUS = 4.5.dp
 private val HALO_RADIUS = 9.dp
 private val SUMMARY_GAP = 6.dp
 private val SUMMARY_HORIZONTAL_GAP = 10.dp
+private val SECTION_GAP = 12.dp
+private val SECTION_GAP_MAX = 24.dp
+private val COMPACT_SECTION_GAP = 8.dp
+private val COMPACT_SECTION_GAP_MAX = 16.dp
+private val TALL_SERIES_MIN_HEIGHT = 96.dp
+private val TALL_SERIES_MAX_HEIGHT = 300.dp
+private val SEGMENT_MIN_HEIGHT = 132.dp
+private val SEGMENT_MAX_HEIGHT = 320.dp
+private val COMPACT_SEGMENT_MIN_HEIGHT = 104.dp
+private val COMPACT_SEGMENT_MAX_HEIGHT = 200.dp
+private val SEGMENT_ROW_GAP = 8.dp
+private val SEGMENT_COLUMN_GAP = 8.dp
+private val SEGMENT_CELL_HORIZONTAL_PADDING = 8.dp
+private val SEGMENT_CELL_VERTICAL_PADDING = 6.dp
+private val SEGMENT_LINE_GAP = 2.dp
+private val SEGMENT_TEXT_GAP = 4.dp
+private val SEGMENT_BAR_GAP = 4.dp
+private val SEGMENT_BAR_HEIGHT = 4.dp
+private val SEGMENT_CHOSEN_BORDER_WIDTH = 1.dp
 private val PROGRESS_SIZE = 28.dp
 private val CHART_HORIZONTAL_PADDING = 12.dp
 private val CHART_VERTICAL_PADDING = 12.dp
 private val COMPACT_CHART_HORIZONTAL_PADDING = 8.dp
 private val COMPACT_CHART_VERTICAL_PADDING = 8.dp
 private val FALLBACK_CHART_HEIGHT = 200.dp
+private val FALLBACK_TALL_CHART_HEIGHT = 420.dp

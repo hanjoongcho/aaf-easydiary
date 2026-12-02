@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">Todavía no has usado ninguna etiqueta. Añade etiquetas a tus entradas y aquí aparecerán las que más uses.</string>
     <string name="statistics_tag_total">Total</string>
     <string name="statistics_writing_time_empty">Todavía no has escrito ninguna entrada. Escribe una entrada y aquí se mostrará la hora en la que más escribes.</string>
+    <string name="statistics_writing_time_segment_dawn">Madrugada</string>
+    <string name="statistics_writing_time_segment_morning">Mañana</string>
+    <string name="statistics_writing_time_segment_afternoon">Tarde</string>
+    <string name="statistics_writing_time_segment_night">Noche</string>
     <string name="category_flag">Bandera</string>
     <string name="preferences_category_backup_restore_device">Copia de seguridad y restauración de aplicaciones</string>
     <string name="preferences_category_backup_restore_device_sub">Almacenamiento del dispositivo</string>

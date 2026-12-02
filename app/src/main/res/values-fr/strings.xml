@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">Aucune étiquette utilisée pour l\'instant. Ajoutez des étiquettes à vos entrées et celles que vous utilisez le plus apparaîtront ici.</string>
     <string name="statistics_tag_total">Total</string>
     <string name="statistics_writing_time_empty">Aucune entrée écrite pour l\'instant. Écrivez une entrée et l\'heure où vous écrivez le plus apparaîtra ici.</string>
+    <string name="statistics_writing_time_segment_dawn">Aube</string>
+    <string name="statistics_writing_time_segment_morning">Matin</string>
+    <string name="statistics_writing_time_segment_afternoon">Après-midi</string>
+    <string name="statistics_writing_time_segment_night">Soir</string>
     <string name="category_flag">DRAPEAU</string>
     <string name="preferences_category_backup_restore_device">Sauvegarde et restauration de l\'application</string>
     <string name="preferences_category_backup_restore_device_sub">Espace de stockage de l\'appareil</string>

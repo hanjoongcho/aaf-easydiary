@@ -32,7 +32,8 @@ import me.blog.korn123.easydiary.views.FixedCardView
  * eight separate numbers instead of the rhythm of a day. The fragment is now the same shell the tag chart uses, a
  * [FixedCardView] with a ComposeView, and the drawing is [WritingTimeChart]: one line over the twenty-four hours of
  * the day, filled under it, with the hour the most entries were written in stated above it and any hour of the line
- * readable by tapping or dragging it.
+ * readable by tapping or dragging it. On a tall card the same chart keeps the line at the proportion its width
+ * gives it and states the day in four segments under it, so the line is not stretched down the whole height.
  *
  * It fills the chart area of [StatisticsActivity], or sits in a dashboard card with the chart title the dashboard
  * hands it and an icon that opens the chart on the whole screen. The dashboard card is 500dp high, so there the

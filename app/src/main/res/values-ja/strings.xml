@@ -894,6 +894,10 @@
     <string name="statistics_tag_empty">まだタグを使っていません。日記にタグを付けると、よく使うタグからここに表示されます。</string>
     <string name="statistics_tag_total">合計</string>
     <string name="statistics_writing_time_empty">まだ日記を書いていません。日記を書くと、よく書く時間帯がここに表示されます。</string>
+    <string name="statistics_writing_time_segment_dawn">深夜</string>
+    <string name="statistics_writing_time_segment_morning">午前</string>
+    <string name="statistics_writing_time_segment_afternoon">午後</string>
+    <string name="statistics_writing_time_segment_night">夜</string>
     <string name="category_flag">フラグ</string>
     <string name="preferences_category_backup_restore_device">バックアップとリストア</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>
