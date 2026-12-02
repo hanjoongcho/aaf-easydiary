@@ -44,12 +44,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
@@ -79,7 +81,8 @@ import kotlin.math.sqrt
  * [isDashboardMode] draws the same chart for the dashboard card, which is 500dp high and loses the title's room
  * off that: there the tags are chips that wrap two or three to a line under the ring, so all ten stay inside the
  * card instead of being cut off below its edge. The statistics screen opens the chart without the flag and keeps
- * the ten rows.
+ * the ten rows. Under each other the ring and the legend take the height between them and leave the same gap
+ * above the ring, between the two and under the legend, so neither the card nor the screen ends in empty space.
  *
  * The chart paints nothing of its own: the card it sits in carries the background, and the colors come from the
  * theme the rest of the app is drawn with, so a theme change or a different font setting reaches it as well.
@@ -99,13 +102,15 @@ fun TagTopTenChart(
     val palette = remember(context.config.backgroundColor) { tagChartPalette(Color(context.config.backgroundColor)) }
     val labelFontSize = context.config.settingFontSize
 
+    // The chart keeps only the card's width to itself: in the column layout the ring and the legend share the whole
+    // height, so the room above the ring, the room between the two and the room under the legend are measured from
+    // one area. A fixed padding above and below would be added to the last of the three and make it the widest.
     Box(
         modifier =
             modifier
                 .fillMaxSize()
                 .padding(
                     horizontal = if (isDashboardMode) COMPACT_CHART_HORIZONTAL_PADDING else CHART_HORIZONTAL_PADDING,
-                    vertical = if (isDashboardMode) COMPACT_CHART_VERTICAL_PADDING else CHART_VERTICAL_PADDING,
                 ),
     ) {
         when {
@@ -156,6 +161,10 @@ fun TagTopTenChart(
  * Puts the ring and the rows in the room the chart was given: under each other on a tall chart, beside each other
  * on a wide one, so a landscape phone keeps a ring large enough to read and still shows all ten rows.
  *
+ * Under each other the two do not simply share what is left: [BalancedVerticalChart] splits the room the chart has
+ * over between the space above the ring, the space between the ring and the rows and the space under the rows, so
+ * the ten rows end above the card's edge instead of leaving the card's lower part empty.
+ *
  * In dashboard mode the rows become the chips of [CompactTagLegend] and the ring is capped a little tighter, so
  * the ring and all ten tags fit the 500dp card without a scroll in both portrait and landscape.
  */
@@ -171,13 +180,20 @@ private fun TagChartBody(
     onChoose: (Int) -> Unit,
 ) {
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        // The column layout below measures its own gaps out of the whole height, so the padding that keeps the ring
+        // and the legend off the card's edges is applied here, where the row has no gap to give them that room.
+        val verticalPadding = if (isDashboardMode) COMPACT_CHART_VERTICAL_PADDING else CHART_VERTICAL_PADDING
         if (maxWidth > maxHeight) {
+            val rowHeight = (maxHeight - verticalPadding * 2).coerceAtLeast(0.dp)
             val ringSize =
                 minOf(
-                    maxHeight,
+                    rowHeight,
                     maxWidth * (if (isDashboardMode) COMPACT_WIDE_RING_WIDTH_FRACTION else WIDE_RING_WIDTH_FRACTION),
                 )
-            Row(modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxSize().padding(vertical = verticalPadding),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Box(modifier = Modifier.width(ringSize).fillMaxHeight(), contentAlignment = Alignment.Center) {
                     TagRing(
                         shares = shares,
@@ -226,8 +242,10 @@ private fun TagChartBody(
                 } else {
                     minOf(maxWidth, maxHeight * TALL_RING_HEIGHT_FRACTION, RING_MAX_SIZE)
                 }
-            Column(modifier = Modifier.fillMaxSize()) {
-                Box(modifier = Modifier.fillMaxWidth().height(ringSize), contentAlignment = Alignment.Center) {
+            BalancedVerticalChart(
+                ringSize = ringSize,
+                sectionGap = if (isDashboardMode) COMPACT_SECTION_GAP else SECTION_GAP,
+                ring = {
                     TagRing(
                         shares = shares,
                         totalCount = totalCount,
@@ -238,32 +256,75 @@ private fun TagChartBody(
                         textColor = textColor,
                         onChoose = onChoose,
                     )
-                }
-                Spacer(modifier = Modifier.height(if (isDashboardMode) COMPACT_SECTION_GAP else SECTION_GAP))
-                // Ten rows are taller than what is left under the ring on a landscape phone or at a large font
-                // size, so the rows scroll instead of losing the tags below the card's edge.
-                if (isDashboardMode) {
-                    CompactTagLegend(
-                        shares = shares,
-                        chosenIndex = chosenIndex,
-                        palette = palette,
-                        labelFontSize = labelFontSize,
-                        textColor = textColor,
-                        onChoose = onChoose,
-                        modifier = Modifier.weight(1F).fillMaxWidth(),
-                    )
-                } else {
-                    TagLegend(
-                        shares = shares,
-                        chosenIndex = chosenIndex,
-                        palette = palette,
-                        labelFontSize = labelFontSize,
-                        textColor = textColor,
-                        onChoose = onChoose,
-                        modifier = Modifier.weight(1F).fillMaxWidth(),
-                    )
-                }
-            }
+                },
+                legend = {
+                    // Ten rows are taller than what is left under the ring on a landscape phone or at a large font
+                    // size, so the rows scroll inside the room that is left instead of losing the tags below the
+                    // card's edge.
+                    if (isDashboardMode) {
+                        CompactTagLegend(
+                            shares = shares,
+                            chosenIndex = chosenIndex,
+                            palette = palette,
+                            labelFontSize = labelFontSize,
+                            textColor = textColor,
+                            onChoose = onChoose,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        TagLegend(
+                            shares = shares,
+                            chosenIndex = chosenIndex,
+                            palette = palette,
+                            labelFontSize = labelFontSize,
+                            textColor = textColor,
+                            onChoose = onChoose,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                },
+            )
+        }
+    }
+}
+
+/**
+ * Stacks the ring over its legend so the room the chart does not need is spent on its three gaps alike: the one
+ * above the ring, the one between the ring and the legend and the one under the legend.
+ *
+ * The legend measures itself into the room under the ring, so it never takes more than what is left there and
+ * still scrolls when ten rows (or the chips of the compact legend at a large font setting) are taller than the
+ * card. Three section gaps are kept off that room, so no gap ever falls under the section gap.
+ * [VERTICAL_GAP_MAX] stops the gaps from growing on a chart with far more room than the ring and the legend need,
+ * where the two are centred instead.
+ */
+@Composable
+private fun BalancedVerticalChart(
+    ringSize: Dp,
+    sectionGap: Dp,
+    ring: @Composable () -> Unit,
+    legend: @Composable () -> Unit,
+) {
+    Layout(
+        content = {
+            Box(modifier = Modifier.fillMaxWidth().height(ringSize), contentAlignment = Alignment.Center) { ring() }
+            legend()
+        },
+        modifier = Modifier.fillMaxSize(),
+    ) { measurables, constraints ->
+        val ringHeight = ringSize.roundToPx()
+        val gapMin = sectionGap.roundToPx()
+        val gapMax = VERTICAL_GAP_MAX.roundToPx()
+        val ringPlaceable = measurables[0].measure(Constraints.fixed(constraints.maxWidth, ringHeight))
+        val legendRoom = (constraints.maxHeight - ringHeight - gapMin * 3).coerceAtLeast(0)
+        val legendPlaceable =
+            measurables[1].measure(Constraints(maxWidth = constraints.maxWidth, maxHeight = legendRoom))
+        val leftover = constraints.maxHeight - ringHeight - legendPlaceable.height
+        val gap = minOf(gapMax, maxOf(gapMin, leftover / 3))
+        val above = (leftover - gap) / 2
+        layout(constraints.maxWidth, constraints.maxHeight) {
+            ringPlaceable.placeRelative(0, above)
+            legendPlaceable.placeRelative(0, above + ringHeight + gap)
         }
     }
 }
@@ -757,6 +818,10 @@ private val SECTION_GAP = 16.dp
 private val COMPACT_CHART_HORIZONTAL_PADDING = 12.dp
 private val COMPACT_CHART_VERTICAL_PADDING = 8.dp
 private val COMPACT_SECTION_GAP = 8.dp
+
+/** The widest a gap of [BalancedVerticalChart] grows, so the ring does not drift off its legend on a chart with
+ * room to spare. */
+private val VERTICAL_GAP_MAX = 56.dp
 private val COMPACT_CHIP_SPACING = 6.dp
 private val COMPACT_CHIP_HORIZONTAL_PADDING = 6.dp
 private val COMPACT_CHIP_VERTICAL_PADDING = 3.dp

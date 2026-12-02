@@ -34,11 +34,13 @@ import me.blog.korn123.easydiary.activities.StatisticsActivity
 import me.blog.korn123.easydiary.chart.IValueFormatterExt
 import me.blog.korn123.easydiary.chart.XYMarkerView
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.customSymbolDrawable
 import me.blog.korn123.easydiary.extensions.darkenColor
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.scaledDrawable
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.helper.ChartConstants
+import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.helper.StatisticsConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
@@ -87,7 +89,6 @@ class SymbolHorizontalBarChartFragment : Fragment() {
             textColor = requireContext().config.textColor
             setDrawGridLines(false)
             granularity = 1f
-            labelCount = 7
             valueFormatter = xAxisFormatter
         }
 
@@ -162,16 +163,27 @@ class SymbolHorizontalBarChartFragment : Fragment() {
                 itemArray.reverse()
                 sequences.reverse()
 
+                val iconSize = requireContext().dpToPixel(24F)
+                val customSymbolIcons = hashMapOf<Int, Drawable?>()
+                itemArray.forEach { item ->
+                    val key = item["key"]!!
+                    if (key >= SYMBOL_USER_CUSTOM_START) {
+                        customSymbolIcons[key] = requireContext().customSymbolDrawable(key, iconSize, iconSize)
+                    }
+                }
+
                 withContext(Dispatchers.Main) {
                     if (itemArray.isNotEmpty()) {
                         val colorItems = arrayListOf<Int>()
                         val defaultColor = Color.rgb(209, 232, 255)
                         itemArray.forEachIndexed { itemIndex, item ->
+                            val key = item["key"]!!
                             colorItems.add(defaultColor.darkenColor(itemIndex * 2))
                             val drawable: Drawable? =
-                                when (FlavorUtils.sequenceToSymbolResourceId(item["key"]!!) > 0) {
-                                    true -> scaledDrawable(FlavorUtils.sequenceToSymbolResourceId(item["key"]!!), requireContext().dpToPixel(24F), requireContext().dpToPixel(24F))
-                                    false -> null
+                                when {
+                                    key >= SYMBOL_USER_CUSTOM_START -> customSymbolIcons[key]
+                                    FlavorUtils.sequenceToSymbolResourceId(key) > 0 -> scaledDrawable(FlavorUtils.sequenceToSymbolResourceId(key), iconSize, iconSize)
+                                    else -> null
                                 }
                             barEntries.add(BarEntry((itemIndex + 1F), item["value"]!!.toFloat(), drawable))
                         }
@@ -187,6 +199,8 @@ class SymbolHorizontalBarChartFragment : Fragment() {
                         val barData = BarData(dataSets)
                         barData.setValueTextSize(10f)
                         barData.barWidth = 0.9f
+                        // Keep one x-axis label per bar so no label falls between two entries
+                        barChart.xAxis.labelCount = itemArray.size
                         barChart.data = barData
 
                         barChart.animateY(2000)
@@ -206,9 +220,9 @@ class SymbolHorizontalBarChartFragment : Fragment() {
             value: Float,
             axis: AxisBase?,
         ): String =
-            when {
-                value > 0 && value <= sequences.size -> symbolMap[sequences[value.toInt() - 1]] ?: "None"
-                else -> "None"
-            }
+            sequences
+                .getOrNull(value.toInt() - 1)
+                ?.let { symbolMap[it] }
+                .orEmpty()
     }
 }
