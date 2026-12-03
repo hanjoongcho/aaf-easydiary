@@ -40,11 +40,11 @@ import me.blog.korn123.easydiary.presentation.components.SimpleText
  * the same font of the app. A tap opens the dialog of the fragment, which adds a D-Day for the `ADD` card and
  * changes or deletes one for a stored card.
  *
- * A stored D-Day is one line of a title, the target date under it and, at the right edge under the date, one status
- * badge: the remaining days in the color of their state — today orange, a day that has passed red, a day still to
- * come green — beside a dot of the same color. The card has always carried the three states at once as three lights,
- * two of them almost invisible; one badge states the state the card is actually in, and leaves the remaining days as
- * the boldest line of the card.
+ * A stored D-Day is one line of a title, the target date with its weekday under it and, at the right edge under the
+ * date, one status badge: the remaining days in the color of their state — today orange, a day that has passed red, a
+ * day still to come green — beside a dot of the same color. The card has always carried the three states at once as
+ * three lights, two of them almost invisible; one badge states the state the card is actually in, and leaves the
+ * remaining days as the boldest line of the card.
  *
  * The `ADD` card stays the small card it was: one label so it stands out beside the much taller stored cards, which
  * is why it is not given the height of its line ([DdayCardFlow]) nor the padding of a stored card.
@@ -110,11 +110,12 @@ private fun DdayAddLabel(textColor: Color) {
 /**
  * The title, the target date under it and, at the right edge under the date, the status badge of the card.
  *
- * The lines are told apart by their size and color rather than by an even spacing: the title is the crisp line of
- * the card, the date is a step smaller and softer and belongs to the title, and the badge stands a little apart
- * under the date so the state of the D-Day reads before the details of it. The title is the only line that may be
- * cut short, and it is cut at the width the card got, so a long title of a card that fills its line hides the end of
- * the name instead of widening the card past the card of the dashboard.
+ * The title and the date are the same size and are told apart by weight and color instead: the title is the bold,
+ * crisp line of the card, and the date is the plain weight of the app at 65% alpha, so it reads as the second line
+ * of the title rather than as a line of its own even at the same size. The badge stands a little apart under the
+ * date so the state of the D-Day reads before the details of it. The title is the only line that may be cut short,
+ * and it is cut at the width the card got, so a long title of a card that fills its line hides the end of the name
+ * instead of widening the card past the card of the dashboard.
  */
 @Composable
 private fun DdayContent(
@@ -131,7 +132,7 @@ private fun DdayContent(
         SimpleText(
             text = item.title,
             fontSize = titleSize,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Bold,
             fontColor = textColor,
             maxLines = 1,
             lineSpacingScaleFactor = 1F,
@@ -233,18 +234,23 @@ private val CARD_CONTENT_PADDING = PaddingValues(horizontal = 14.dp, vertical = 
 /** `dashboard_card_padding` left and right and the 5dp of the card style above and below: the padding of the `ADD` card. */
 private val NEW_ITEM_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertical = 5.dp)
 
-/** `basic_text_medium`, and the sizes the three lines of a stored card take from it. */
+/**
+ * `basic_text_medium`, and the sizes the three lines of a stored card take from it: the title and the target date
+ * take it, so the two lines differ by weight and alpha rather than by size, and the remaining days sit one step
+ * above them in the badge.
+ */
 private const val ADD_LABEL_TEXT_SIZE_SP = 15F
 private const val TITLE_TEXT_SIZE_SP = 15F
-private const val TARGET_DATE_TEXT_SIZE_SP = 12.5F
+private const val TARGET_DATE_TEXT_SIZE_SP = TITLE_TEXT_SIZE_SP
 private const val DAY_REMAINING_TEXT_SIZE_SP = 16F
 private const val TARGET_DATE_ALPHA = 0.65F
 
 /**
  * The room the lines of a stored card are set apart with.
  *
- * The date stays close to the title it belongs to, and the status badge stands further below so it reads as the
- * state of the whole card rather than as a third line of the same block.
+ * The date stays close to the title it belongs to - the two are the same size, so a small gap and the softer color
+ * are what keep them two lines instead of one - and the status badge stands further below so it reads as the state
+ * of the whole card rather than as a third line of the same block.
  */
 private val TITLE_TARGET_DATE_SPACING = 2.dp
 private val TARGET_DATE_STATUS_SPACING = 6.dp
