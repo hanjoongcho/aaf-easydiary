@@ -66,6 +66,29 @@ class DateUtilsTest {
     }
 
     @Test
+    fun `getDateStringWithWeekdayFromTimeMillis adds the short weekday of the locale to the medium date`() {
+        withDefaultTimeZone(UTC_PLUS_2) {
+            val mediumDate = DateUtils.getDateStringFromTimeMillis(timeMillis, SimpleDateFormat.MEDIUM, Locale.KOREA)
+
+            val result = DateUtils.getDateStringWithWeekdayFromTimeMillis(timeMillis, Locale.KOREA)
+
+            // 2018-03-04 was a Sunday, and the Korean short weekday of it is 일.
+            assertEquals("$mediumDate (일)", result)
+        }
+    }
+
+    @Test
+    fun `getDateStringWithWeekdayFromTimeMillis writes the weekday of each locale in its own language`() {
+        withDefaultTimeZone(UTC_PLUS_2) {
+            val usMediumDate = DateUtils.getDateStringFromTimeMillis(timeMillis, SimpleDateFormat.MEDIUM, Locale.US)
+
+            val result = DateUtils.getDateStringWithWeekdayFromTimeMillis(timeMillis, Locale.US)
+
+            assertEquals("$usMediumDate (Sun)", result)
+        }
+    }
+
+    @Test
     fun `getTimeStringFromTimeMillis returns expected time string`() {
         val result = DateUtils.getTimeStringFromTimeMillis(
             timeMillis = timeMillis,
