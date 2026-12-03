@@ -132,64 +132,13 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 </p>
 
 ## 빌드 방법
-### GMS 플레이버
-GMS(Google Mobile Services) 플레이버를 빌드하려면 Google 프로젝트 설정을 구성하고 Flaticon에서 날씨 아이콘을 수동으로 가져와야 합니다.
+FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없이 바로 빌드됩니다. Google(GMS) 플레이버는 저장소에 없는 OAuth 클라이언트 ID와 플레이버별 아이콘 리소스가 필요합니다.
 
-```
-Step 1. 'aaf-easydiary' 프로젝트를 포크하거나 다운로드합니다.
-Step 2. 안드로이드 스튜디오에서 프로젝트를 엽니다.
-Step 3. 'local.properties' 파일에 'storeFile' 및 'storePassword'를 설정합니다.
-       +++++++ local.properties +++++++++++++++++++++++++++++++++++
-       storeFile=서명 키 경로
-       storePassword=비밀번호
-       ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-       +++++++ 예시 ++++++++++++++++++++++++++++++++++++++++++++
-       storeFile=C:/dev/android/app-signing.jks
-       storePassword=sjdiSDAss3!@#
-       ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-       서명 키가 없는 경우 다음 링크에서 생성할 수 있습니다:
-       https://developer.android.com/studio/publish/app-signing#generate-key
-Step 4. 아래 링크에서 Flaticon의 SVG 이미지를 다운로드합니다.
-Step 5. 10개의 SVG 파일을 프로젝트에 임포트합니다.
-       프로젝트 우클릭 > New > Vector Asset... (Res Directory를 'gms'로 설정)
-       리소스 매핑:
-       clouds-and-sun.svg -> ic_clouds_and_sun.xml
-       umbrella-1.svg     -> ic_umbrella_1.xml
-       sunny.svg          -> ic_sunny.xml
-       stars-2.svg        -> ic_stars_2.xml
-       snowing.svg        -> ic_snowing.xml
-       raindrops.svg      -> ic_raindrops.xml
-       rainbow.svg        -> ic_rainbow.xml
-       night-rain.svg     -> ic_night_rain.xml
-       moon-9.svg         -> ic_moon_9.xml
-       bolt.svg           -> ic_bolt.xml
-Step 6. Google Drive API 활성화:
-       https://console.developers.google.com/
-Step 7. OAuth 2.0 클라이언트 ID 생성:
-       https://console.developers.google.com/
-Step 8. '/app/src/gms/res/values/keys.xml'에 OAuth 2.0 클라이언트 ID 정의:
-       <resources>
-           <string name="oauth_request_id_token">YOUR_CLIENT_ID.apps.googleusercontent.com</string>
-       </resources>          
-Step 9. 안드로이드 스튜디오에서 프로젝트 빌드.
-       a. Build > Select Build Variant
-       b. 'gmsDevRelease' 선택 후 실행.
-```
-[Flaticon에서 'weather-set-2' SVG 이미지 다운로드](https://www.flaticon.com/packs/weather-set-2)
+* FOSS(`foss`) — 추가 설정 없이 `./gradlew assembleFossRelease`
+* GMS(`gmsDev`, `gmsProd`, `lab`) — `keys.xml`의 OAuth 클라이언트 ID와 Flaticon 날씨 아이콘 10개가 필요하고, `gmsProd`는 `.gitignore`로 빠져 있는 심벌 드로어블까지 채워야 합니다
 
-### FOSS 플레이버
-FOSS(Free and Open Source Software) 플레이버는 추가 설정이 필요 없습니다. Google Mobile Services가 제외되므로 Google Drive 백업 기능은 사용할 수 없으며, 간소화된 날씨 아이콘 세트가 사용됩니다.  
-
-*참고: 새로운 기능은 GMS 플레이버에 우선 적용되며 FOSS 버전에는 지연될 수 있습니다.*
-
-```
-Step 1. 'aaf-easydiary' 프로젝트를 포크하거나 다운로드합니다.
-Step 2. 안드로이드 스튜디오에서 프로젝트를 엽니다.
-Step 3. 'local.properties' 파일에 'storeFile' 및 'storePassword'를 설정합니다.
-Step 4. 안드로이드 스튜디오에서 프로젝트 빌드.
-       a. Build > Select Build Variant
-       b. 'fossRelease' 선택 후 실행.
-```
+서명 키(`local.properties`), 준비물, 플레이버별 아이콘 목록과 빌드 명령은 **[빌드 가이드](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B9%8C%EB%93%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)** 에 정리되어 있습니다.
+백업·잠금 등 나머지 문서는 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있습니다.
 
 ## 번역
 이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 지원되는 언어는 다음과 같습니다:   
