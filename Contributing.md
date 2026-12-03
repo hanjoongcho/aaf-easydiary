@@ -23,18 +23,42 @@ When submitting a feature request, please make a single issue for each feature r
 
 ---
 
-## Code Contribtuion
+## Code Contribution
 
 Do you have ideas of some new cool functionalities, a bug fix or other code you wish to contribute? This is the perfect section to guide you on that path.
 
+### Before you build
+
+The `foss` flavor builds from a clean clone: `./gradlew assembleFossDebug`. Its `keys.xml`, its weather and task symbol sets and its icons are committed. The `gmsProd` and `gmsDev` flavors cannot be built from the public sources alone: `.gitignore` excludes their `res/values/keys.xml` and their `res/drawable/ic_*` icon sets (`gmsProd` also excludes its PNG assets), which the maintainer keeps private. The required JDK, Android SDK and Gradle versions and the full flavor table are in the [Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide).
+
 ### Code Quality
 
-When submitting code it is preferred to ensure the code quality is up to par (or better) than the existing one and unit-test don't fail.
+When submitting code it is preferred to ensure the code quality is up to par (or better) than the existing one, and that the tests pass: `./gradlew test` runs the unit tests in `app/src/test`, and `./gradlew connectedAndroidTest` runs `app/src/androidTest` on a device or emulator.
 
 ### Tests
 Wherever possible please include tests, especially if your change implements or impacts a library routine. Even the slightest change can have a ripple effect of chaos.
 
+`StringTranslationTest` compares every locale's `strings.xml` and fails when one of them lacks a key another has, so run it after touching a string resource.
+
 For code contributions that will lead to huge operational changes, please first discuss the changes you wish to make via issue, email, or any other method before making a change. <hr>
+
+## Branches and releases
+
+* Open pull requests against the **`develop`** branch. `develop` is where the next release is prepared; `master` holds the released sources and is updated by the maintainer at release time.
+* The version number lives in `app/build.gradle.kts` (`appVersionCode`, `appVersionName`). Do not raise it in a pull request unless the maintainer asks; it is set with the release.
+* The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt` and `EasyDiaryActivity.checkWhatsNewDialog()`, and are written together with the release.
+
+## UI strings and the 13 locales
+
+Text the user sees lives in `app/src/main/res/values*/strings.xml`. There are 13 locales: `values` (the default, English), `values-en`, `values-de`, `values-es`, `values-fr`, `values-hi`, `values-it`, `values-ja`, `values-ko`, `values-ru`, `values-sat`, `values-zh-rCN` and `values-zh-rTW`.
+
+When you add or change a string, change all 13 files in the same pull request. A key that only some locales carry shows up untranslated to the rest of the users, and `StringTranslationTest` reports it.
+
+## Code rules and architecture
+
+* `GEMINI.md` holds the coding rules an AI agent follows in this repository (Compose first, Hilt, Room, naming).
+* `.agents/skills/*/SKILL.md` holds the review checklists (refactoring, flavor build verification, Compose performance, coroutine safety).
+* `docs/adr/` records architecture decisions and `docs/README.en.md` explains how they are written.
 
 ## Bug & Crash Reports
 
@@ -76,10 +100,14 @@ Simply put, the way to create a Pull request is first to;
 
 1. Fork the repository of the project which in this case is [Easy Diary](https://github.com/hanjoongcho/aaf-easydiary)
 2. Commit modifications and changes to your fork
-3. Send a [pull request](https://help.github.com/articles/creating-a-pull-request) to the original repository you forked your repository from in step 1
+3. Send a [pull request](https://help.github.com/articles/creating-a-pull-request) to the original repository you forked your repository from in step 1, with `develop` as the base branch
 
 ## Contact
 
 For further inquiries, you can contact the developer via email. Send an email to hanjoongcho@gmail.com. The developer can also be contacted by opening an issue on the repository.
 
 You can also check out the developer's profile [here](https://github.com/hanjoongcho).
+
+## License
+
+Easy Diary is released under the [GNU General Public License v3.0](LICENSE). By contributing you agree that your contribution is licensed under the same terms.
