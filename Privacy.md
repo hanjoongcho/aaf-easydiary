@@ -1,12 +1,16 @@
 ## Easy Diary Privacy policy [(한국어)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy_ko.md)
 ![](https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/app/src/main/res/mipmap-xxhdpi/ic_launcher.png)
 
-v2023.07.29-01   
+v2026.12.03-01   
+This document describes Easy Diary v1.4.358 and later.
+
 The Awesome Application Factory ("AAF"), which develops and distributes Easy Diary, is not a for-profit corporation or sole proprietorship.
 It aims to develop and distribute applications by mashup of open source libraries so that users can use convenient applications free of charge and without advertisements.
-Therefore, AAF's application does not operate a separate server to store user's data and personal information, and does not handle user's personal information unnecessarily. If the user wants to back up and restore the application in use, the application data is stored in the user's personal Google Drive through Google's OAuth authentication with the user's consent and used when requesting a backup afterwards.
+Therefore, AAF's application does not operate a separate server to store the user's data and personal information, and does not handle the user's personal information unnecessarily.
 
-Backup data is not disclosed to the outside unless the user sets up sharing in Google Drive.
+The diary, attached photos, postcards, fonts and settings are stored in the application's own private storage on the user's device. If the user wants to back up the data, the user chooses where it goes: a file or a folder the user picks in the system file picker, or, in the Google Play build, the user's own Google Drive after signing in with a Google account and giving consent. A backup that the user protects with a password is written as an AES-256 encrypted ZIP. The password of a scheduled backup is kept sealed with a key in the Android Keystore and is never stored as plain text.
+
+Backup data is not disclosed to the outside unless the user sets up sharing in the place where it is stored, for example in Google Drive.
 
 ### ☑️ Privacy Policy
 
@@ -14,65 +18,65 @@ This privacy policy document is to clearly state, and provide information on wha
 
 The objective of this policy document is to provide an open environment between developer and users of this software by openly stating what information the developer collects or not. By utilizing this software, it means you accept all the terms and conditions of the developer peculiar to only Easy Diary software. This Policy applies to this software only, and the developer would not be held responsible for the content or privacy practices on any third party app not operated by the developer to which this software links or that links to this software, therefore it is advisable to read up the privacy policies of third party services that may be linked to this software. 
 
-### ☑️ Normal permission requested and the reason for the request
-Normal Permissions are Permissions that are automatically granted when an application is installed without the user's additional approval.
+### ☑️ Permissions requested and the reason for the request
 
-#### SET_ALARM
-* Allows an application to broadcast an Intent to set an alarm for the user.   
+Easy Diary declares the permissions listed below in its Android manifest. Normal permissions are granted automatically when the application is installed. Dangerous permissions are granted only after the user approves them, and the application asks for each of them at the moment its function is used.
+
+#### SET_ALARM (normal)
+* Allows an application to broadcast an Intent to set an alarm for the user.
 * When using the Easy Diary Scheduler function, this permission is required to provide a notification at the time set by the user and proceed with the scheduled task.
- 
-#### INTERNET
+
+#### INTERNET (normal)
 * Allows applications to open network sockets.
-* This permission is required when the user reads the manual, frequently asked questions, and privacy policy.
-  
-#### FOREGROUND_SERVICE
+* This permission is required when the user reads the manual, frequently asked questions and privacy policy, when the user opens the store page or writes a review, and when the Google Play build signs in to Google, backs up to Google Drive or reads Google Calendar.
+
+#### FOREGROUND_SERVICE (normal)
 * Allows a regular application to use Service.startForeground.
-* This permission is required to provide progress status in the notification window when backing up or restoring all data.
-  
-#### RECEIVE_BOOT_COMPLETED
+* This permission is required to provide progress status in the notification window when backing up or restoring all data and attached photos.
+
+#### FOREGROUND_SERVICE_DATA_SYNC (normal)
+* Allows the data sync foreground service type used by the backup and recovery work.
+* This permission is required together with FOREGROUND_SERVICE for the same backup and recovery notifications.
+
+#### RECEIVE_BOOT_COMPLETED (normal)
 * Allows an application to receive the Intent.ACTION_BOOT_COMPLETED that is broadcast after the system finishes booting. If you don't request this permission, you will not receive the broadcast at that time. Though holding this permission does not have any security implications, it can have a negative impact on the user experience by increasing the amount of time it takes the system to start and allowing applications to have themselves running without the user being aware of them. As such, you must explicitly declare your use of this facility to make that visible to the user.
 * This permission is required to re-register the task set in the scheduler when the device is restarted.
-  
-#### VIBRATE
+
+#### VIBRATE (normal)
 * Allows access to the vibrator.
 * This permission is required to give a vibration notification to the user when a task scheduled with the scheduler is started or completed.
-  
-#### SCHEDULE_EXACT_ALARM
-* Allows applications to use exact alarm APIs.
-* When using the Easy Diary Scheduler function, this permission is required to provide a notification at the time set by the user and proceed with the scheduled task.
-  
-#### USE_BIOMETRIC
+
+#### USE_BIOMETRIC (normal)
 * Allows an app to use device supported biometric modalities.
 * This permission is required when the user uses the fingerprint lock function.
-  
-#### USE_FINGERPRINT
-* Allows an app to use fingerprint hardware.
-* This permission is required when the user uses the fingerprint lock function.
 
-### ☑️ Dangerous permission requested and the reason for the request
+#### HIGH_SAMPLING_RATE_SENSORS (normal)
+* Allows an app to access sensor data at a rate higher than 200 Hz.
+* This permission is required for the optional shake gesture, which opens the quick settings screen when the user shakes the device.
 
-Dangerous Permissions은 사용자의 추가 승인을 받은 경우에만 부여되는 Permission입니다.  
+#### SCHEDULE_EXACT_ALARM (special access)
+* Allows applications to use exact alarm APIs.
+* When using the Easy Diary Scheduler function, this permission is required to provide a notification at the time set by the user and proceed with the scheduled task. It is not granted by a permission dialog: the user allows it in the system settings, Android 14 and later start a fresh install without it, and the app shows a warning on the schedule screen while it is missing.
 
-#### READ_EXTERNAL_STORAGE
-* Allows an application to read from external storage.
-* This permission is necessary to read font files or photos in the user's storage.
-  
-#### WRITE_EXTERNAL_STORAGE
-* Allows an application to write to external storage.
-* This permission is required to save post cards, backup files, etc. in the user's storage.
-  
-#### ACCESS_FINE_LOCATION
-* Allows an app to access precise location. Alternatively, you might want ACCESS_COARSE_LOCATION.
-* If the user activates the option to save the diary writing location, it is a necessary permission to acquire the exact address information of the diary writing location.
-  
-#### ACCESS_COARSE_LOCATION
-* Allows an app to access approximate location. Alternatively, you might want ACCESS_FINE_LOCATION.
-* If the user activates the option to save the diary writing location, it is a necessary permission to acquire the approximate address information of the diary writing location.  
+#### POST_NOTIFICATIONS (dangerous, Android 13 and later)
+* Allows an app to post notifications.
+* This permission is required for the notification that reports the result of a schedule, and for the progress of a backup or recovery. The app asks for it only when at least one schedule is turned on, because a user who only writes diaries has nothing behind the permission.
+
+#### ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION (dangerous)
+* Allows an app to access precise or approximate location.
+* If the user activates the "Location information display" option, these permissions are required to acquire the address information of the place where the diary is written. The location is saved with the entry and is not sent anywhere.
+
+#### Permissions the app does not request
+* **Storage.** The app reads and writes its own private storage, and reaches anything else only through the system photo picker, the system file picker or the folder picker, which hand back access to just the file or folder the user chose. A legacy `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` request that older versions declared for Android 12 and lower was removed in v1.4.358, so the app asks for no storage permission on any Android version.
+* **Camera.** A photo is taken by the device's camera app through a system intent, so the app does not need the camera permission.
+* **Microphone.** Voice input is handled by the system speech recognizer or the keyboard, so the app does not need the microphone permission.
+* **Contacts, SMS, call log, and "all files access".** Easy Diary uses none of them.
 
 ### ☑️ Information Collection And Use
 In order to provide more advanced functions, Easy Diary may request permission to allow the software to operate normally, and use the acquired permission to access the storage of the device or acquire location information.
 The information obtained in this way may be stored on the user's device storage along with the content created by the user, but is not viewed by the developer or transmitted to a separate server.
 Even if the user connects the user's personal Google Drive through Google's OAuth authentication and stores the diary data in the personal Google Drive, the developer cannot view the information.  
+Easy Diary contains no analytics, advertising or crash-reporting library, and no account is created on any server operated by the developer.
 
 ### ☑️ Types of Data Collected
 
@@ -86,20 +90,33 @@ __Location__
 
 __Use of network data__  
 * Easy Diary does not use data by default, but does use data in the following cases:
-  1. When a user performs a backup or restore function using Google Drive
-  2. When users share diary postcards
-  3. When the user reads the manual, frequently asked questions, privacy policy, etc.
+  1. When a user performs a backup or restore function using Google Drive (Google Play build)
+  2. When a user creates a schedule that reads Google Calendar (Google Play build)
+  3. When a user signs in with a Google account to use Google Drive or Google Calendar
+  4. When users share diary postcards or a diary link
+  5. When the user reads the manual, frequently asked questions, privacy policy, etc.
+  6. When the user opens the store page or writes an in-app review
 
 __Use of device data__  
-* When repository access rights are enabled, non-developer software will have the following rights:
-  1. Read contents of SD card  
-  2. Modify or delete the contents of the SD card  
+* The diary database, attached photos, sketches, postcards, fonts and settings are stored in the application's own private storage. Only Easy Diary can read them, and they are deleted when the application is uninstalled.
+* When the user exports a backup, a postcard, a PDF or an Excel file, the system file picker lets the user choose the destination, and the application can write only to what the user chose.
 
----
+### ☑️ Backup and storage
 
-## Security Of Data
+Easy Diary offers several ways to keep a copy of the data, and they differ in where the copy goes.
+
+* **Database backup.** The entries, tags, schedules, D-Days and settings are written as one JSON file inside a ZIP (`easy_diary.db_<yyyyMMdd_HHmmss>.zip`). It is saved in the application's private storage by default, or in a file the user picks with the system file picker.
+* **Full data backup.** The whole working directory (database snapshot, attached photos, postcards, added fonts) is compressed into a single ZIP at a location the user picks.
+* **Backup password (optional).** If the user enters a password, the archive is written as an AES-256 encrypted ZIP and cannot be opened without that password. A password cannot be recovered by the developer.
+* **Google Drive backup (Google Play build only).** The database backup and the attached photos are uploaded to a folder in the user's own Google Drive. The F-Droid build has no Google integration and offers no Google Drive backup.
+* **Scheduled backup.** A schedule can write a database backup, a Google Drive backup or a full backup archive to an external folder the user picked. The password of that schedule is stored sealed with a key in the Android Keystore. If the sealed password can no longer be opened on the device, the schedule does not fall back to an unencrypted archive: it skips the run, turns itself off and posts a notification.
+* **Android's own backup.** The application allows the Android platform backup defined in `res/xml/data_extraction_rules.xml`. On Android 12 and later, the database, shared preferences (except the lock settings file) and files are included in the Google cloud backup and in device-to-device transfer, subject to the platform's per-app quota. On Android 11 and earlier the application opts out of this backup. The PIN and fingerprint lock settings are excluded in every case, so a restored device starts without an app lock.
+
+### ☑️ Security Of Data
 
 The security of your data is important, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure therefore the developer doesn't guarantee its absolute security. 
+
+Passwords the user chooses are never stored by the developer: a diary-encryption PIN protects the title and body of that entry, a backup password protects the archive, and neither can be recovered if it is forgotten.
 
 ---
 
@@ -111,8 +128,12 @@ This software is intended for general use and has no restrictions on utilization
 
 ## Links To Other Sites
 
-Easy Diary does not contain links to any other service provider. The software works independently on its own.
- 
+Easy Diary works independently, and the only outside places it can open are the ones listed here. Each of them is opened by the user, in the user's browser or in the app that handles it, and each has its own privacy policy.
+* The user manual on Notion, opened from the help icon of a settings screen.
+* The frequently asked questions and this privacy policy on GitHub, opened from Settings → Application Information.
+* The Google Play listing or the F-Droid page, opened when the user rates the app or invites a friend.
+* Google Drive and Google Calendar, used only in the Google Play build after the user signs in and consents.
+
 ---
 
 ## Changes To This Privacy Policy
@@ -122,21 +143,21 @@ The developer reserves the right to make modifications to the policy statement a
 ---
 
 ## Detailed information on Google API integration function
-* EasyDiary can access the user's Profile, Googel Drive, and Google Calendar data using the Google OAuth API if the user agrees.
+* EasyDiary can access the user's profile, Google Drive and Google Calendar data using the Google OAuth API if the user agrees.
 
 |API|Request API details|Information displayed to users|Description|
 |---|---|---|---|
-| OAuth | openid  | Google에서 내 개인 정보를 나와 연결 |  |  
-| OAuth | /auth/userinfo.profile  | 개인정보(공개로 설정한 개인정보 포함) 보기  | Display the user's account and profile picture in the diary |  
-| Google Drive API | /auth/drive.appdata  | Google Drive의 앱 구성 데이터 확인, 생성, 삭제 | Search diary backup file |  
-| Google Drive API | /auth/drive.file  | 앱에서 사용하는 특정 Google Drive 파일에 한해 확인, 수정, 생성, 삭제 | Upload or download diary backup file |  
-| Google Calendar API | /auth/calendar.calendars.readonly  | 액세스 권한이 있는 Google Calendar의 제목, 설명, 기본 시간대 및 기타 속성 조회 | Calendar list lookup |  
-| Google Calendar API | /auth/calendar.events.readonly  | 모든 캘린더의 일정 보기 | Automatic diary creation using calendar events |  
+| OAuth | openid | Associate you with your personal info on Google | Identifies the Google account the user chose |
+| OAuth | /auth/userinfo.email | See your primary Google Account email address | Shows which account is signed in and addresses the backup to that account |
+| OAuth | /auth/userinfo.profile | See your personal info, including any personal info you've made publicly available | Displays the user's account and profile picture in the diary |
+| Google Drive API | /auth/drive.file | See, edit, create and delete only the specific Google Drive files you use with this app | Upload or download the diary backup file and the attached photos |
+| Google Calendar API | /auth/calendar.readonly | See and download any calendar you can access using your Google Calendar | Calendar list lookup |
+| Google Calendar API | /auth/calendar.events.readonly | View events on all your calendars | Automatic diary creation using calendar events |
 
 * EasyDiary complies with the [Google API Service User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) in using Google API.  
 * Example of user consent for Google API integration
 
-|Google Drive|Goolge Calendar|
+|Google Drive|Google Calendar|
 |---|---|
 |![image](https://github.com/AAFactory/aafactory.github.io/assets/7098851/2ae20a0a-218b-45cf-9562-8b4fe54ba900)|![image](https://github.com/AAFactory/aafactory.github.io/assets/7098851/39531151-13fc-4195-8160-0c87d83dedb1)|  
 
