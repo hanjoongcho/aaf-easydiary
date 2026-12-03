@@ -237,12 +237,12 @@ private val NEW_ITEM_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertica
 /**
  * `basic_text_medium`, and the sizes the three lines of a stored card take from it: the title and the target date
  * take it, so the two lines differ by weight and alpha rather than by size, and the remaining days sit one step
- * above them in the badge.
+ * under them in the badge.
  */
 private const val ADD_LABEL_TEXT_SIZE_SP = 15F
 private const val TITLE_TEXT_SIZE_SP = 15F
 private const val TARGET_DATE_TEXT_SIZE_SP = TITLE_TEXT_SIZE_SP
-private const val DAY_REMAINING_TEXT_SIZE_SP = 16F
+private const val DAY_REMAINING_TEXT_SIZE_SP = 14F
 private const val TARGET_DATE_ALPHA = 0.65F
 
 /**
@@ -252,8 +252,8 @@ private const val TARGET_DATE_ALPHA = 0.65F
  * are what keep them two lines instead of one - and the status badge stands further below so it reads as the state
  * of the whole card rather than as a third line of the same block.
  */
-private val TITLE_TARGET_DATE_SPACING = 2.dp
-private val TARGET_DATE_STATUS_SPACING = 6.dp
+private val TITLE_TARGET_DATE_SPACING = 4.dp
+private val TARGET_DATE_STATUS_SPACING = 8.dp
 
 /** The dot of the status badge and the room between it and the remaining days. */
 private val STATUS_DOT_SIZE = 6.dp
