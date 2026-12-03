@@ -1,6 +1,6 @@
 # EasyDiary 모델 ERD (Room)
 
-`develop`의 Room 스키마 `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/8.json`과 `data/local/entity/*`를 기준으로 작성했습니다. Realm 시절의 `<<RealmObject>>` 모델은 `v1.4.353`에서 모두 제거되었습니다.
+`develop`의 Room 스키마 `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/9.json`과 `data/local/entity/*`를 기준으로 작성했습니다. Realm 시절의 `<<RealmObject>>` 모델은 `v1.4.353`에서 모두 제거되었습니다.
 
 ```mermaid
 classDiagram
@@ -64,6 +64,10 @@ classDiagram
         +String? label
         +Int workMode
         +Int retryCount
+        +String? backupFolderUri
+        +String? backupFolderName
+        +String? backupPassword
+        +Int backupFileNameMode
     }
 
     class ActionLogEntity {
@@ -147,7 +151,16 @@ classDiagram
 
 ### `alarms` ← `AlarmEntity`
 
-`alarmId`(PK), `timeInMinutes`, `days`, `isEnabled`, `vibrate`, `soundTitle`, `soundUri`, `label`, `workMode`, `retryCount`.
+`alarmId`(PK), `timeInMinutes`, `days`, `isEnabled`, `vibrate`, `soundTitle`, `soundUri`, `label`, `workMode`, `retryCount`, `backupFolderUri`, `backupFolderName`, `backupPassword`, `backupFileNameMode`.
+
+뒤의 네 컬럼은 스케줄이 외부 폴더로 전체 백업을 하도록 하며(#302), 8→9 마이그레이션 `MIGRATION_8_9`에서 추가되었습니다.
+
+| 컬럼 | 타입 | 제약·설명 |
+| --- | --- | --- |
+| `backupFolderUri` | TEXT | nullable. 사용자가 고른 폴더의 tree uri 문자열. `takePersistableUriPermission`으로 권한을 유지하며, `WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL`이 아닌 작업 모드에서는 null |
+| `backupFolderName` | TEXT | nullable. 폴더를 고를 때의 표시 이름. 오프라인에서도 편집 화면이 폴더를 표시할 수 있게 합니다 |
+| `backupPassword` | TEXT | nullable. 예약 백업 ZIP의 비밀번호. `AlarmBackupPasswordCipher`의 `ks1:` 봉투로 Android Keystore에 봉인된 값이며, null·빈 값이면 암호화하지 않은 ZIP을 씁니다 |
+| `backupFileNameMode` | INTEGER | NOT NULL, 기본값 `0`. `BACKUP_FILE_MODE_OVERWRITE`(0) 또는 `BACKUP_FILE_MODE_TIMESTAMPED`(1) |
 
 ### `d_days` ← `DDayEntity`
 

@@ -13,10 +13,10 @@ graph TD
     Qualifier{"@LocalDataSource / @RemoteDataSource"}
     LocalDS["data/local/datasource/*LocalDataSourceImpl"]
     DAO["data/local/dao/*Dao<br/>DiaryDao · TagDao · AlarmDao · DDayDao · ActionLogDao"]
-    AppDB[("AppDatabase (Room)<br/>easy_diary.db · schema v8")]
+    AppDB[("AppDatabase (Room)<br/>easy_diary.db · schema v9")]
     Tables["data/local/entity/*<br/>diaries · photo_uris · tags<br/>diary_tag_cross_ref · alarms · d_days · action_logs"]
     RemoteDS["data/remote/datasource/*RemoteDataSourceImpl<br/>(전환기 스텁: 빈 결과 반환)"]
-    Backup["Context.exportRoomData() / importRoomData()<br/>ZIP + easy_diary_all.json"]
+    Backup["Context.exportRoomData() / importRoomData()<br/>ZIP + easy_diary_all.json (선택적 AES-256)"]
     Config["Config.enableJetpackRoomDatabase<br/>(기본 false: 날짜 범위 조회 분기)"]
 
     Screen --> VM
@@ -47,7 +47,7 @@ graph TD
 | `ActionLogRepository` | `ActionLogRepositoryImpl` | `ActionLogDataSource` → `ActionLogLocalDataSourceImpl` | `ActionLogDao` |
 
 * 인터페이스는 `domain/repository/`, 구현은 `data/repository/`에 있고 `di/RepositoryModule.kt`가 `@Binds` + `@Singleton`으로 연결합니다.
-* `AppDatabase`와 DAO는 `data/local/di/DatabaseModule.kt`가 제공합니다. DB 빌드 시 `MIGRATION_1_2` ~ `MIGRATION_7_8`을 모두 등록합니다.
+* `AppDatabase`와 DAO는 `data/local/di/DatabaseModule.kt`가 제공합니다. DB 빌드 시 `MIGRATION_1_2` ~ `MIGRATION_8_9`을 모두 등록합니다.
 * `TagRepository`는 일기와 무관한 태그 작업(생성·이름 변경·병합·삭제·사용 수 조회)만 맡습니다. 일기에 태그를 붙이는 쓰기는 일기 저장과 한 트랜잭션이어야 하므로 `DiaryRepository`가 처리합니다.
 
 ## 트랜잭션과 쓰기 규칙
@@ -63,22 +63,26 @@ graph TD
 | 항목 | 값 |
 | --- | --- |
 | DB 파일 | `easy_diary.db` (`RoomConstants.DIARY_DB_NAME`) |
-| 스키마 버전 | 8 (`AppDatabase.version`) |
-| 스키마 스냅샷 | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` ~ `8.json` |
-| 마이그레이션 | `MIGRATION_1_2`(photoUris 분리, `sequence`→`diaryId`), `MIGRATION_2_3`(`originSequence`→`originDiaryId`), `MIGRATION_3_4`(alarms 추가), `MIGRATION_4_5`(action_logs·d_days 추가), `MIGRATION_5_6`(두 테이블 `sequence`→`id`), `MIGRATION_6_7`(`diaries.currentTimeMillis` 인덱스), `MIGRATION_7_8`(tags·diary_tag_cross_ref 추가) |
+| 스키마 버전 | 9 (`AppDatabase.version`) |
+| 스키마 스냅샷 | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` ~ `9.json` |
+| 마이그레이션 | `MIGRATION_1_2`(photoUris 분리, `sequence`→`diaryId`), `MIGRATION_2_3`(`originSequence`→`originDiaryId`), `MIGRATION_3_4`(alarms 추가), `MIGRATION_4_5`(action_logs·d_days 추가), `MIGRATION_5_6`(두 테이블 `sequence`→`id`), `MIGRATION_6_7`(`diaries.currentTimeMillis` 인덱스), `MIGRATION_7_8`(tags·diary_tag_cross_ref 추가), `MIGRATION_8_9`(alarms에 예약 백업 컬럼 `backupFolderUri`·`backupFolderName`·`backupPassword`·`backupFileNameMode` 추가) |
 
 ## 백업·복구 경로
 
 ```
-Context.exportRoomData()
+Context.exportRoomData(password)
   → generateRoomDataMap(): PREFERENCE, META, ACTION_LOG, ALARM, D_DAY, DIARY, TAGS, DIARY_TAG_CROSS_REF
   → Gson pretty JSON
   → ZIP: easy_diary.db_<yyyyMMdd_HHmmss>.zip 안의 easy_diary_all.json
+     (password가 있으면 같은 엔트리를 AES-256 ZIP으로, ZipHelper.writeEncryptedEntry · zip4j)
 
-Context.importRoomData()
+Context.importRoomData(file, …, password)
+  → password가 있으면 zip4j 리더로 엔트리 해독, 없으면 표준 ZipInputStream
   → 섹션별 deleteAll → insertAll
   → 순서: ACTION_LOG · ALARM · D_DAY · DIARY → TAGS → DIARY_TAG_CROSS_REF → PREFERENCE
 ```
 
-* 복구 파일 판별은 `classifyUriByExtension()`이 `.zip` 확장자와 파일명의 `db_` 포함 여부로 합니다.
+* 대상 경로 네 가지가 같은 JSON과 같은 선택적 비밀번호를 공유합니다: 앱 내부 저장소(`exportRoomData`·`importRoomData`), SAF(`exportRoomDataWithSAF`·`importRoomDataWithSAF`), Google Drive(GMS 빌드), 외부 폴더 예약 전체 백업(`easy_diary.zip`, `BaseAlarmWorkExecutor`).
+* 예약 백업의 비밀번호는 `AlarmBackupPasswordCipher`의 `ks1:` 봉투로 Android Keystore에 봉인해 `alarms.backupPassword`에 저장합니다. 풀 수 없으면 암호화 없는 ZIP을 만드는 대신 스케줄을 끄고 사유를 알립니다(#323).
+* 복구 파일 판별은 `classifyUriByExtension()`이 `.zip` 확장자와 파일명의 `db_` 포함 여부로 합니다. 비밀번호를 줬는데 `easy_diary_all.json` 엔트리가 없으면 빈 성공이 아니라 실패로 처리합니다.
 * 태그 키가 없는(태그 도입 이전) 백업도 복구됩니다. 이때 태그 테이블은 비운 채로 남습니다.

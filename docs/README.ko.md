@@ -9,9 +9,12 @@
 | --- | --- |
 | [ADR-0001 — 디바이스 로컬 저장소로 Realm 채택](adr/0001-use-realm-for-local-storage.ko.md) | Realm 채택 결정 (대체됨) |
 | [ADR-0002 — 로컬 저장소를 Room + Repository 계층으로 전환](adr/0002-use-room-and-repository-pattern.ko.md) | 현행 저장소 구조, 계층, 태그 모델, JSON 백업 |
-| [모델 ERD](diagrams/models/erd.md) | Room 엔티티·컬럼·관계 (`app/schemas/.../8.json` 기준) |
+| [모델 ERD](diagrams/models/erd.md) | Room 엔티티·컬럼·관계 (`app/schemas/.../9.json` 기준) |
 | [데이터 계층](diagrams/helper/EasyDiaryDbHelper.ko.md) | `AppDatabase` · DAO · DataSource · Repository 흐름 |
 | [지문 잠금 화면](diagrams/activities/FingerprintLockActivity.ko.md) | `FingerprintLockActivity` 진입 경로와 인증 흐름 |
+| [아키텍처 및 저장소 (위키)](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%B0%8F-%EC%A0%80%EC%9E%A5%EC%86%8C) | ADR-0002와 모델 ERD를 읽기용으로 요약한 위키 문서 |
+
+이 문서들이 원본입니다. 위키 [아키텍처 및 저장소](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%B0%8F-%EC%A0%80%EC%9E%A5%EC%86%8C)는 위키를 먼저 보는 사람을 위해 ADR-0002와 ERD를 요약하므로, 스키마가 바뀌면 이곳의 ADR과 ERD를 먼저 고치고 위키가 이를 따라가게 합니다.
 
 ## 📋 ADR 가이드
 * 제목 / 파일명: 예시 docs/adr/0001-short-title.ko.md
