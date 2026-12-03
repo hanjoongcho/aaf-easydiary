@@ -36,9 +36,10 @@ import me.blog.korn123.easydiary.presentation.components.SimpleText
  * One card of the D-Day list of the dashboard.
  *
  * It is drawn the way `item_dday.xml` and `item_dday_add.xml` drew it inside the recycler: the same inner card of
- * the dashboard (the theme background a little darker, a 10dp corner, a 3dp shadow and a 3dp margin around it) and
- * the same font of the app. A tap opens the dialog of the fragment, which adds a D-Day for the `ADD` card and
- * changes or deletes one for a stored card.
+ * the dashboard (the theme background a little darker, a 10dp corner, a 3dp shadow and a margin around it that the
+ * recycler item set at 3dp and that is 5dp now, so two cards of a line sit 10dp apart) and the same font of the app.
+ * A tap opens the dialog of the fragment, which adds a D-Day for the `ADD` card and changes or deletes one for a
+ * stored card.
  *
  * A stored D-Day is one line of a title, the target date with its weekday under it and, at the right edge under the
  * date, one status badge: the remaining days in the color of their state — today orange, a day that has passed red, a
@@ -69,8 +70,8 @@ fun DdayCard(
     Box(
         modifier =
             modifier
-                // The margin the recycler item had around the compat padded card, and the room the shadow is
-                // drawn in, so the cards of a line stay apart without a spacing of their own.
+                // The margin around the compat padded card, a little wider than the recycler item had it, and the
+                // room the shadow is drawn in, so the cards of a line stay apart without a spacing of their own.
                 .padding(CARD_MARGIN)
                 .shadow(elevation = CARD_ELEVATION, shape = shape)
                 .clip(shape)
@@ -222,7 +223,9 @@ private val CARD_CORNER_RADIUS = 10.dp
 
 /** `android:cardElevation` and the `MarginLayoutParams` margin of the recycler item, as `updateCardViewPolicy` set them. */
 private val CARD_ELEVATION = 3.dp
-private val CARD_MARGIN = 3.dp
+
+/** Wider than the 3dp margin the recycler item set, so that two cards of a line sit 10dp apart instead of 6dp. */
+private val CARD_MARGIN = 6.dp
 
 /** The hairline that keeps the edge of the card, and how faint it is. */
 private val CARD_BORDER_WIDTH = 1.dp
