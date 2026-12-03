@@ -23,7 +23,6 @@ import me.blog.korn123.easydiary.presentation.dday.components.DDaySection
 import me.blog.korn123.easydiary.presentation.dday.showDDayDialog
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
-import java.text.SimpleDateFormat
 
 /**
  * The D-Day card of the dashboard.
@@ -157,12 +156,13 @@ class DDayFragment : Fragment() {
         )
 
     /**
-     * The card of a stored D-Day: the title, the target date as the list has always written it, and the remaining
-     * days on which the lit light depends - today, a day that has passed, or a day still to come.
+     * The card of a stored D-Day: the title, the target date with its weekday, and the remaining days on which the
+     * status badge depends - today, a day that has passed, or a day still to come.
      */
     private fun DDay.toCardItem(): DDayCardItem {
-        val targetDate = DateUtils.getDateStringFromTimeMillis(targetTimeStamp, SimpleDateFormat.MEDIUM)
-        val today = DateUtils.getDateStringFromTimeMillis(System.currentTimeMillis(), SimpleDateFormat.MEDIUM)
+        val targetDate = DateUtils.getDateStringWithWeekdayFromTimeMillis(targetTimeStamp)
+        // The same form as the date above, so the card still tells its own day apart from every other day.
+        val today = DateUtils.getDateStringWithWeekdayFromTimeMillis(System.currentTimeMillis())
         val remaining = getOnlyDayRemaining()
         return DDayCardItem(
             dDay = this,

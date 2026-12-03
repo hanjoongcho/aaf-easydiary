@@ -8,6 +8,7 @@ import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.storedDatetimeFormat
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import java.text.DateFormat as JavaDateFormat
+import java.text.DateFormatSymbols
 import java.text.MessageFormat
 import java.text.SimpleDateFormat
 import java.time.Instant
@@ -30,6 +31,24 @@ object DateUtils {
         val date = Date(timeMillis)
         val simpleDateFormat = SimpleDateFormat.getDateInstance(dateFormat, locale)
         return simpleDateFormat.format(date)
+    }
+
+    /**
+     * The day [timeMillis] names, written with its weekday beside it: the medium date of [locale] as
+     * [getDateStringFromTimeMillis] writes it, and the short weekday of the same locale in parentheses
+     * (`2026. 12. 3. (목)`, `Dec 3, 2026 (Thu)`).
+     *
+     * The weekday is taken from the locale's own [DateFormatSymbols], so it is written the way the language writes
+     * it instead of in a pattern of the app's own, and the date part is unchanged from the medium date the screens
+     * of the app already write.
+     */
+    fun getDateStringWithWeekdayFromTimeMillis(
+        timeMillis: Long,
+        locale: Locale = Locale.getDefault(),
+    ): String {
+        val dayOfWeek = Calendar.getInstance(locale).apply { timeInMillis = timeMillis }.get(Calendar.DAY_OF_WEEK)
+        val weekday = DateFormatSymbols.getInstance(locale).shortWeekdays[dayOfWeek]
+        return "${getDateStringFromTimeMillis(timeMillis, SimpleDateFormat.MEDIUM, locale)} ($weekday)"
     }
 
     fun getTimeStringFromTimeMillis(
