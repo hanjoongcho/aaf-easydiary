@@ -20,7 +20,7 @@ The objective of this policy document is to provide an open environment between 
 
 ### ☑️ Permissions requested and the reason for the request
 
-Easy Diary declares the permissions listed below in its Android manifest. Normal permissions are granted automatically when the application is installed. Dangerous permissions are granted only after the user approves them, and the application asks for each of them at the moment its function is used.
+Easy Diary declares the permissions listed below in its Android manifest. Normal permissions are granted automatically when the application is installed. Dangerous permissions are granted only after the user approves them, and the application asks for each of them at the moment its function is used. The Google Play build, which carries the Google Drive and Google Calendar integration, declares no permission the F-Droid build does not: the difference between the two builds is the Google features themselves, not the permissions.
 
 #### SET_ALARM (normal)
 * Allows an application to broadcast an Intent to set an alarm for the user.
