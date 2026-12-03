@@ -225,7 +225,7 @@ private val CARD_CORNER_RADIUS = 10.dp
 private val CARD_ELEVATION = 3.dp
 
 /** Wider than the 3dp margin the recycler item set, so that two cards of a line sit 10dp apart instead of 6dp. */
-private val CARD_MARGIN = 5.dp
+private val CARD_MARGIN = 6.dp
 
 /** The hairline that keeps the edge of the card, and how faint it is. */
 private val CARD_BORDER_WIDTH = 1.dp
