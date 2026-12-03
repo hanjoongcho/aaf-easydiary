@@ -806,6 +806,17 @@
         Se admite contraer y expandir el panel inferior principal y la sección D-Day del panel
     </string>
 
+    <string name="release_358">
+        v1.4.358.202612040 / 2026.12.04\n
+        Si no se puede descifrar la contraseña de una copia programada, no se crea una copia sin cifrar y la programación se desactiva con un aviso\n
+        Los ajustes de bloqueo con PIN y huella quedan excluidos de la copia automática del sistema y del traslado a otro dispositivo\n
+        Mejores avisos sobre los permisos de alarmas exactas y notificaciones; las programaciones ya no se detienen al caducar el inicio de sesión de Google\n
+        Se eliminó la solicitud del permiso de almacenamiento en Android 7.1–12L\n
+        Estadísticas por hora de escritura renovadas como gráfico de líneas de 24 horas con resumen por franjas horarias\n
+        Estadísticas de todos los símbolos renovadas como lista de clasificación completa y gráficos principales reorganizados\n
+        Símbolos repetidos del día agrupados como ×n y tarjeta D-Day con insignia de estado y día de la semana
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
