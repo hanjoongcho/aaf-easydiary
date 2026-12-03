@@ -887,7 +887,6 @@
     <string name="category_symbol">圖標</string>
     <string name="statistics_creation_time">依創作時間統計</string>
     <string name="statistics_symbol_all">全部圖標統計</string>
-    <string name="statistics_symbol_top_ten">前十名圖標統計</string>
     <string name="statistics_symbol_empty">還沒有使用過符號。為日記選擇符號後，這裡會按使用次數從多到少顯示。</string>
     <string name="statistics_symbol_more">另有 %d 個</string>
     <string name="statistics_tag_top_ten">依標籤的前十名統計</string>
@@ -1248,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">體重</string>
-    <string name="dashboard_chart_stock">股票</string>
     <string name="backup_full_password_title">備份密碼 (選填)</string>
     <string name="backup_full_password_description">輸入用於加密備份檔案的密碼。留空則不使用密碼進行備份。\n忘記密碼後將無法還原。</string>
     <string name="backup_full_password_hint">密碼</string>

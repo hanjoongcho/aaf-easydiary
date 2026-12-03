@@ -887,7 +887,6 @@
     <string name="category_symbol">심벌</string>
     <string name="statistics_creation_time">작성 시간별 통계</string>
     <string name="statistics_symbol_all">심벌별 통계 전체</string>
-    <string name="statistics_symbol_top_ten">심벌별 통계 TOP10</string>
     <string name="statistics_symbol_empty">아직 사용한 심벌이 없어요. 일기에 심벌을 고르면 많이 쓴 심벌부터 여기에 표시됩니다.</string>
     <string name="statistics_symbol_more">외 %d개</string>
     <string name="statistics_tag_top_ten">태그별 통계 TOP10</string>
@@ -1248,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">체중</string>
-    <string name="dashboard_chart_stock">주가</string>
     <string name="backup_full_password_title">백업 비밀번호 (선택)</string>
     <string name="backup_full_password_description">백업 파일을 암호화할 비밀번호를 입력하세요. 비워 두면 비밀번호 없이 백업합니다.\n비밀번호를 잊으면 복구할 수 없습니다.</string>
     <string name="backup_full_password_hint">비밀번호</string>

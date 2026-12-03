@@ -45,7 +45,7 @@ Choose one of 192 color themes, or use the color picker to change the text and b
 Three fonts come with Easy Diary, and fonts installed on the device can be used too. A TTF font you have can be added to the Easy Diary font directory.
 
 📊 Chart view
-Four charts: the top 10 symbols, the top 10 tags, the use of every symbol, and the hours of the day you write.
+Three charts: the hours of the day you write, the use of every symbol, and the top 10 tags.
 
 💾 Backup and recovery
 Back up and restore the database, tags, schedules and photos to the app's own storage, or to a file or folder you pick. With a password the archive is an AES-256 ZIP, unreadable without it. A backup written before tags existed still restores. (The Google Play build also backs up to Google Drive.)

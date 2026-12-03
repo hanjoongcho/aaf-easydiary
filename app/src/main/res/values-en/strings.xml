@@ -887,7 +887,6 @@
     <string name="category_symbol">Symbol</string>
     <string name="statistics_creation_time">Statistics by creation time</string>
     <string name="statistics_symbol_all">All statistics by symbol</string>
-    <string name="statistics_symbol_top_ten">Top 10 statistics by symbol</string>
     <string name="statistics_symbol_empty">No symbol has been used yet. Choose a symbol for your entries and the ones you use most are listed here.</string>
     <string name="statistics_symbol_more">and %d more</string>
     <string name="statistics_tag_top_ten">Top 10 statistics by tag</string>
@@ -1248,7 +1247,6 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Weight</string>
-    <string name="dashboard_chart_stock">Stock</string>
     <string name="backup_full_password_title">Backup password (optional)</string>
     <string name="backup_full_password_description">Enter a password to encrypt the backup file. Leave it empty to back up without a password.\nThe password cannot be recovered if you forget it.</string>
     <string name="backup_full_password_hint">Password</string>

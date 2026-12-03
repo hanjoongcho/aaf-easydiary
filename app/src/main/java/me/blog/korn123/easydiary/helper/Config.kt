@@ -83,19 +83,6 @@ class Config(
     // / ------------------------------------------------------------------
     // / Dev properties
     // / ------------------------------------------------------------------
-    var devStockChartOptionFromMillis: Long
-        get() = prefs.getLong(DEV_STOCK_CHART_OPTIONS_FROM_MILLIS, Calendar.getInstance(Locale.getDefault()).apply { add(Calendar.MONTH, -3) }.timeInMillis)
-        set(stockChartOptionFromMillis) = prefs.edit { putLong(DEV_STOCK_CHART_OPTIONS_FROM_MILLIS, stockChartOptionFromMillis) }
-
-    var devStockEnableEvaluatePrice: Boolean
-        get() = prefs.getBoolean(DEV_STOCK_ENABLE_EVALUATE_PRICE, true)
-        set(devStockEnableEvaluatePrice) = prefs.edit { putBoolean(DEV_STOCK_ENABLE_EVALUATE_PRICE, devStockEnableEvaluatePrice) }
-
-    var devStockEnablePrincipalHighlight: Boolean
-        get() = prefs.getBoolean(DEV_STOCK_ENABLE_PRINCIPAL_HIGHLIGHT, false)
-        set(devStockEnablePrincipalHighlight) = prefs.edit { putBoolean(DEV_STOCK_ENABLE_PRINCIPAL_HIGHLIGHT, devStockEnablePrincipalHighlight) }
-
-    // / ------------------------------------------------------------------
     // / Easy Diary properties
     // / ------------------------------------------------------------------
     var settingFontName: String
@@ -343,10 +330,6 @@ class Config(
     var enableDebugOptionVisibleChartWeight: Boolean
         get() = prefs.getBoolean(SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_WEIGHT, false)
         set(enableDebugOptionVisibleChartWeight) = prefs.edit { putBoolean(SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_WEIGHT, enableDebugOptionVisibleChartWeight) }
-
-    var enableDebugOptionVisibleChartStock: Boolean
-        get() = prefs.getBoolean(SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_STOCK, false)
-        set(enableDebugOptionVisibleChartStock) = prefs.edit { putBoolean(SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_STOCK, enableDebugOptionVisibleChartStock) }
 
     var enableDebugOptionVisibleFontPreviewEmoji: Boolean
         get() = prefs.getBoolean(SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_FONT_PREVIEW_EMOJI, false)

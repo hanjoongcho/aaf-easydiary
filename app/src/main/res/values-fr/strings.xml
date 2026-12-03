@@ -887,7 +887,6 @@
     <string name="category_symbol">Symbole</string>
     <string name="statistics_creation_time">Statistiques par date de création</string>
     <string name="statistics_symbol_all">Toutes les statistiques par symbole</string>
-    <string name="statistics_symbol_top_ten">Top 10 des statistiques par symbole</string>
     <string name="statistics_symbol_empty">Aucun symbole utilisé pour l\'instant. Choisissez un symbole pour vos entrées et ceux que vous utilisez le plus apparaîtront ici.</string>
     <string name="statistics_symbol_more">et %d de plus</string>
     <string name="statistics_tag_top_ten">Top 10 des statistiques par étiquette</string>
@@ -1248,7 +1247,6 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Poids</string>
-    <string name="dashboard_chart_stock">Actions</string>
     <string name="backup_full_password_title">Mot de passe de sauvegarde (facultatif)</string>
     <string name="backup_full_password_description">Saisissez un mot de passe pour chiffrer le fichier de sauvegarde. Laissez vide pour sauvegarder sans mot de passe.\nLe mot de passe ne peut pas être récupéré si vous l\'oubliez.</string>
     <string name="backup_full_password_hint">Mot de passe</string>

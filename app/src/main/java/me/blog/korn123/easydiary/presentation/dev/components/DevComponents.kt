@@ -394,15 +394,6 @@ fun DevModeSettings(
         }
 
         SwitchCard(
-            "Stock",
-            "Turning this option on activates the unofficial Stock Chart on the dashboard.",
-            modifier = modifier,
-            viewModel.enableDebugOptionVisibleChartStock,
-        ) {
-            viewModel.toggleDebugOptionVisibleChartStock()
-        }
-
-        SwitchCard(
             "Weight",
             "Turning this option on activates the unofficial Weight Chart on the dashboard.",
             modifier = modifier,

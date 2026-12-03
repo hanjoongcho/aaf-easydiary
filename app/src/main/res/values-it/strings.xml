@@ -887,7 +887,6 @@
     <string name="category_symbol">Simbolo</string>
     <string name="statistics_creation_time">Statistiche per orario di creazione</string>
     <string name="statistics_symbol_all">Statistiche per simbolo</string>
-    <string name="statistics_symbol_top_ten">Prime 10 statistiche per simbolo</string>
     <string name="statistics_symbol_empty">Nessun simbolo usato finora. Scegli un simbolo per le tue voci e qui vedrai quelli che usi di più.</string>
     <string name="statistics_symbol_more">e altri %d</string>
     <string name="statistics_tag_top_ten">Prime 10 statistiche per tag</string>
@@ -1248,7 +1247,6 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Peso</string>
-    <string name="dashboard_chart_stock">Azioni</string>
     <string name="backup_full_password_title">Password del backup (facoltativa)</string>
     <string name="backup_full_password_description">Inserisci una password per crittografare il file di backup. Lascia vuoto per eseguire il backup senza password.\nLa password non può essere recuperata se la dimentichi.</string>
     <string name="backup_full_password_hint">Password</string>

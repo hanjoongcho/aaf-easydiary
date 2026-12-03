@@ -191,36 +191,43 @@ class WeightLineChartFragment : Fragment() {
     }
 
     private fun drawChart() {
+        val primaryColor = context?.config?.primaryColor ?: return
+        coroutineJob?.cancel()
         coroutineJob =
-            lifecycleScope.launch(Dispatchers.IO) {
-                dataSets.clear()
+            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
                 if (chartMode == "A") {
-                    val barEntries = setData()
-                    if (barEntries.isNotEmpty()) {
-                        withContext(Dispatchers.Main) {
+                    val (barEntries, nextTimeMillisMap, averageWeight) = loadModeAData()
+                    withContext(Dispatchers.Main) {
+                        val activeContext = context ?: return@withContext
+                        if (!isAdded || view == null) return@withContext
+                        dataSets.clear()
+                        timeMillisMap.clear()
+                        timeMillisMap.putAll(nextTimeMillisMap)
+
+                        if (barEntries.isNotEmpty()) {
+                            averageWeight?.let { average ->
+                                lineChart.axisLeft.axisMinimum = average.minus(10)
+                                lineChart.axisLeft.axisMaximum = average.plus(10)
+                                lineChart.axisRight.axisMinimum = average.minus(10)
+                                lineChart.axisRight.axisMaximum = average.plus(10)
+                            }
                             val lineDataSet = LineDataSet(barEntries, "Weight")
-                            val iValueFormatter = WeightIValueFormatter(context)
+                            val iValueFormatter = WeightIValueFormatter(activeContext)
                             lineDataSet.valueFormatter = iValueFormatter
                             lineDataSet.setDrawIcons(false)
                             lineDataSet.setDrawValues(true)
                             lineDataSet.setDrawFilled(true)
+                            lineDataSet.circleColors = arrayListOf(primaryColor)
+                            lineDataSet.color = primaryColor
+                            lineDataSet.fillColor = primaryColor
                             dataSets.add(lineDataSet)
                             val lineData = LineData(dataSets)
                             lineData.setValueTextSize(10f)
-                            lineData.setValueTypeface(FontUtils.getCommonTypeface(requireContext()))
-                            requireContext().config.primaryColor.also { color ->
-                                lineDataSet.circleColors = arrayListOf(color)
-                                lineDataSet.color = color
-                                lineDataSet.fillColor = color
-                            }
+                            lineData.setValueTypeface(FontUtils.getCommonTypeface(activeContext))
                             lineChart.data = lineData
                             lineChart.animateY(600)
-                            binding.barChartProgressBar.visibility = View.GONE
                         }
-                    } else {
-                        withContext(Dispatchers.Main) {
-                            binding.barChartProgressBar.visibility = View.GONE
-                        }
+                        binding.barChartProgressBar.visibility = View.GONE
                     }
                 } else {
                     val listDiary =
@@ -235,31 +242,26 @@ class WeightLineChartFragment : Fragment() {
                     var sumWeight = 0F
                     val filteredItems = arrayListOf<DiaryDomain>()
                     listDiary.reversed().forEach { diary ->
-                        diary.title?.let {
-                            if (EasyDiaryUtils.isContainNumber(it)) {
-                                val weight = EasyDiaryUtils.findNumber(it)
-                                sumWeight += weight
-                                filteredItems.add(diary)
-                            }
+                        val dateString = diary.dateString
+                        val title = diary.title
+                        if (dateString != null && dateString.length >= 7 && title != null && EasyDiaryUtils.isContainNumber(title)) {
+                            sumWeight += EasyDiaryUtils.findNumber(title)
+                            filteredItems.add(diary)
                         }
                     }
 
                     val yearlyMap = filteredItems.groupBy { item -> item.dateString!!.substring(0, 4) }
-                    val iterator = yearlyMap.iterator()
+                    val newDataSets = ArrayList<ILineDataSet>()
                     var itemIndex = yearlyMap.count()
-                    while (iterator.hasNext()) {
-                        val element = iterator.next()
+                    for (element in yearlyMap) {
                         val barEntries = ArrayList<Entry>()
-
                         val monthMap = element.value.groupBy { it.dateString!!.substring(5, 7) }
 
                         fun monthlyWeight(key: String): Float =
                             monthMap[key]?.let { monthlyItems ->
-                                var average = 0F
                                 var sum = 0F
-                                monthlyItems.map { sum += EasyDiaryUtils.findNumber(it.title) }
-                                average = sum.div(monthlyItems.size)
-                                average
+                                monthlyItems.forEach { sum += EasyDiaryUtils.findNumber(it.title) }
+                                sum.div(monthlyItems.size)
                             } ?: 0F
 
                         val averageInfo =
@@ -271,45 +273,49 @@ class WeightLineChartFragment : Fragment() {
                         for (i in 1..12) {
                             if (averageInfo[i.minus(1)] > 0f) barEntries.add(Entry(i.toFloat(), averageInfo[i.minus(1)]))
                         }
-                        val lineDataSet = LineDataSet(barEntries, element.key)
-                        val iValueFormatter = WeightIValueFormatter(context)
-                        lineDataSet.valueFormatter = iValueFormatter
-                        lineDataSet.setDrawIcons(false)
-                        lineDataSet.setDrawValues(true)
-                        lineDataSet.setDrawFilled(true)
-                        Color
-                            .argb(
-                                50,
-                                Random.nextInt(0, 255),
-                                Random.nextInt(0, 255),
-                                Random.nextInt(0, 255),
-                            ).also {
-                                var color = it
+                        if (barEntries.isNotEmpty()) {
+                            val lineDataSet = LineDataSet(barEntries, element.key)
+                            lineDataSet.valueFormatter = WeightIValueFormatter(null)
+                            lineDataSet.setDrawIcons(false)
+                            lineDataSet.setDrawValues(true)
+                            lineDataSet.setDrawFilled(true)
+                            val color =
                                 if (itemIndex == 1) {
-                                    color = requireContext().config.primaryColor
-                                    lineDataSet.setCircleColorHole(color)
+                                    primaryColor.also { lineDataSet.setCircleColorHole(it) }
+                                } else {
+                                    Color.argb(
+                                        50,
+                                        Random.nextInt(0, 255),
+                                        Random.nextInt(0, 255),
+                                        Random.nextInt(0, 255),
+                                    )
                                 }
-                                lineDataSet.circleColors = arrayListOf(color)
-                                lineDataSet.color = color
-                                lineDataSet.fillColor = color
-                            }
-                        dataSets.add(lineDataSet)
+                            lineDataSet.circleColors = arrayListOf(color)
+                            lineDataSet.color = color
+                            lineDataSet.fillColor = color
+                            newDataSets.add(lineDataSet)
+                        }
                         itemIndex--
                     }
                     withContext(Dispatchers.Main) {
-                        if (sumWeight > 0) {
+                        val activeContext = context ?: return@withContext
+                        if (!isAdded || view == null) return@withContext
+                        dataSets.clear()
+                        dataSets.addAll(newDataSets)
+                        if (sumWeight > 0 && filteredItems.isNotEmpty()) {
                             val average = sumWeight.div(filteredItems.size)
                             lineChart.axisLeft.axisMinimum = average.minus(10)
                             lineChart.axisLeft.axisMaximum = average.plus(10)
                             lineChart.axisRight.axisMinimum = average.minus(10)
                             lineChart.axisRight.axisMaximum = average.plus(10)
                         }
-
-                        val lineData = LineData(dataSets)
-                        lineData.setValueTextSize(10f)
-                        lineData.setValueTypeface(FontUtils.getCommonTypeface(requireContext()))
-                        lineChart.data = lineData
-                        lineChart.animateY(600)
+                        if (dataSets.isNotEmpty()) {
+                            val lineData = LineData(dataSets)
+                            lineData.setValueTextSize(10f)
+                            lineData.setValueTypeface(FontUtils.getCommonTypeface(activeContext))
+                            lineChart.data = lineData
+                            lineChart.animateY(600)
+                        }
                         binding.barChartProgressBar.visibility = View.GONE
                     }
                 }
@@ -321,8 +327,9 @@ class WeightLineChartFragment : Fragment() {
         coroutineJob?.run { if (isActive) cancel() }
     }
 
-    private suspend fun setData(): ArrayList<Entry> {
+    private suspend fun loadModeAData(): Triple<ArrayList<Entry>, HashMap<Int, Long>, Float?> {
         val barEntries = ArrayList<Entry>()
+        val nextTimeMillisMap = hashMapOf<Int, Long>()
         val listDiary = diaryViewModel.findDiary(null, false, 0, 0, DAILY_SCALE)
         var index = 0
         var sumWeight = 0F
@@ -332,19 +339,13 @@ class WeightLineChartFragment : Fragment() {
                     val weight = EasyDiaryUtils.findNumber(it)
                     sumWeight += weight
                     barEntries.add(Entry(index.toFloat(), weight))
-                    timeMillisMap[index] = diaryDto.currentTimeMillis
+                    nextTimeMillisMap[index] = diaryDto.currentTimeMillis
                     index++
                 }
             }
         }
-        if (index > 0) {
-            val average = sumWeight.div(index)
-            lineChart.axisLeft.axisMinimum = average.minus(10)
-            lineChart.axisLeft.axisMaximum = average.plus(10)
-            lineChart.axisRight.axisMinimum = average.minus(10)
-            lineChart.axisRight.axisMaximum = average.plus(10)
-        }
-        return barEntries
+        val average = if (index > 0) sumWeight.div(index) else null
+        return Triple(barEntries, nextTimeMillisMap, average)
     }
 
     private fun xAxisTimeMillisToDate(timeMillis: Long): String = if (timeMillis > 0) DateUtils.getDateStringFromTimeMillis(timeMillis, SimpleDateFormat.MEDIUM) else "N/A"

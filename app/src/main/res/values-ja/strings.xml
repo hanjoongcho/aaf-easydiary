@@ -887,7 +887,6 @@
     <string name="category_symbol">シンボル</string>
     <string name="statistics_creation_time">作成時間別統計</string>
     <string name="statistics_symbol_all">シンボルごとの統計全体</string>
-    <string name="statistics_symbol_top_ten">シンボルごとの統計TOP10</string>
     <string name="statistics_symbol_empty">まだシンボルを使っていません。日記にシンボルを選ぶと、よく使うシンボルからここに表示されます。</string>
     <string name="statistics_symbol_more">他に%d個</string>
     <string name="statistics_tag_top_ten">タグごとの統計TOP10</string>
@@ -1248,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">体重</string>
-    <string name="dashboard_chart_stock">株価</string>
     <string name="backup_full_password_title">バックアップのパスワード (任意)</string>
     <string name="backup_full_password_description">バックアップファイルを暗号化するパスワードを入力してください。空欄のままにすると、パスワードなしでバックアップします。\nパスワードを忘れると復元できません。</string>
     <string name="backup_full_password_hint">パスワード</string>
