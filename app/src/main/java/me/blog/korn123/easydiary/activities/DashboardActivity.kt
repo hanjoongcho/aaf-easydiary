@@ -238,12 +238,13 @@ class DashboardActivity : EasyDiaryActivity() {
 
             // 15. Chart Weight
             if (config.enableDebugOptionVisibleChartWeight) {
+                val weightChartTitle = getString(R.string.dashboard_chart_weight)
                 binding.statistics4.visibility = View.VISIBLE
                 replace(
                     R.id.statistics4,
                     WeightLineChartFragment().apply {
                         val args = Bundle()
-                        args.putString(ChartConstants.CHART_TITLE, getString(R.string.dashboard_chart_weight))
+                        args.putString(ChartConstants.CHART_TITLE, weightChartTitle)
                         arguments = args
                     },
                 )
