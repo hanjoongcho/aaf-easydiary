@@ -161,21 +161,24 @@ The rest of the documentation, including backup and lock details, is at the **[W
 ## Translation
 Special thanks to everyone who helped translate this app. Currently supported languages include:   
 
-### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)     
+* Pickle (AI assistant)  
+* Gemini (AI assistant)  
+
+### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)  
 * hanjoongcho (https://github.com/hanjoongcho)  
 
 ### English [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml)  
-* Google Translation Robot  
+* hanjoongcho (https://github.com/hanjoongcho)  
 
-### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)   
+### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)  
 * ScratchBuild (https://github.com/ScratchBuild)  
 
 ### German [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml)  
 * fulmeek (https://github.com/fulmeek)  
 
 ### Italian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml)  
-* FrancescoFernicola (https://github.com/FrancescoFernicola)
-* margherita-martinelli (https://github.com/margherita-martinelli)
+* FrancescoFernicola (https://github.com/FrancescoFernicola)  
+* margherita-martinelli (https://github.com/margherita-martinelli)  
 * antcont (https://github.com/antcont)  
 
 ### French [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml)  
@@ -189,16 +192,18 @@ Special thanks to everyone who helped translate this app. Currently supported la
 
 ### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
 * stikice (https://github.com/stikice)  
+* Nikita Epifanov  
 
-### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)
-* liuteng-sy (https://github.com/liuteng-sy)  
+### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)  
 * WAining (https://github.com/WAining)  
+* liuteng-sy (https://github.com/liuteng-sy)  
+* Nriver (https://github.com/Nriver)  
 
 ### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
-* Google Translation Robot  
+* ei9 (https://github.com/ei9)  
 
 ### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
-* Google Translation Robot  
+* Khahory (https://github.com/Khahory)  
 
 ## Contributing
 * [Contributing](Contributing.md)

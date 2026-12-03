@@ -161,21 +161,24 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 ## 번역
 이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 지원되는 언어는 다음과 같습니다:   
 
-### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)     
+* 피클 (AI 비서)  
+* 제미나이 (AI 비서)  
+
+### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)  
 * hanjoongcho (https://github.com/hanjoongcho)  
 
 ### English [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml)  
-* Google Translation Robot  
+* hanjoongcho (https://github.com/hanjoongcho)  
 
-### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)   
+### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)  
 * ScratchBuild (https://github.com/ScratchBuild)  
 
 ### German [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml)  
 * fulmeek (https://github.com/fulmeek)  
 
 ### Italian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml)  
-* FrancescoFernicola (https://github.com/FrancescoFernicola)
-* margherita-martinelli (https://github.com/margherita-martinelli)
+* FrancescoFernicola (https://github.com/FrancescoFernicola)  
+* margherita-martinelli (https://github.com/margherita-martinelli)  
 * antcont (https://github.com/antcont)  
 
 ### French [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml)  
@@ -189,16 +192,18 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 
 ### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
 * stikice (https://github.com/stikice)  
+* Nikita Epifanov  
 
-### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)
-* liuteng-sy (https://github.com/liuteng-sy)  
+### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)  
 * WAining (https://github.com/WAining)  
+* liuteng-sy (https://github.com/liuteng-sy)  
+* Nriver (https://github.com/Nriver)  
 
 ### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
-* Google Translation Robot  
+* ei9 (https://github.com/ei9)  
 
 ### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
-* Google Translation Robot  
+* Khahory (https://github.com/Khahory)  
 
 ## 기여하기
 * [기여 가이드](Contributing.md)
