@@ -28,10 +28,11 @@ This document outlines the coding standards, architecture rules, and guidelines 
 * **Layer Responsibilities & Rules:**
   * **Presentation Layer (UI/ViewModel):**
     * Houses Compose UI and ViewModel components.
-    * Do NOT execute business logic directly in ViewModels; delegate to **UseCases** from the Domain Layer.
+    * Do NOT execute business or storage logic directly in ViewModels; inject the Domain **Repository** interface and call it.
+    * There is **no UseCase layer** in this project. `domain/` holds `model/` and `repository/` only, and every `@HiltViewModel` takes a repository through its constructor (e.g., `TreeViewModel(diaryRepository: DiaryRepository)`). Do not add a UseCase layer without a decision recorded in `docs/adr/`.
   * **Domain Layer (Business Logic):**
     * Must consist of **pure Kotlin code** without any Android Framework dependencies.
-    * Defines Domain Models, **UseCases**, and **Repository Interfaces**.
+    * Defines **Domain Models** and **Repository Interfaces**.
   * **Data Layer (Data Source/Repository):**
     * Handles communication with actual data sources like local databases (Room) or remote APIs (Retrofit).
     * Implements Repository Interfaces from the Domain Layer and provides **Mappers** to convert Data Entities into Domain Models.
@@ -46,10 +47,9 @@ This document outlines the coding standards, architecture rules, and guidelines 
   * **Application:** Apply `@HiltAndroidApp` annotation to the custom Application class.
   * **Activity / Fragment (Legacy XML):** Annotate with `@AndroidEntryPoint` for dependency injection.
   * **ViewModel:**
-    * Annotate with `@HiltViewModel` and inject required UseCases via `@Inject constructor(...)`.
+    * Annotate with `@HiltViewModel` and inject the repositories it needs via `@Inject constructor(...)`.
     * Inject ViewModels in Compose screens using `hiltViewModel()` (from `androidx.hilt:hilt-navigation-compose`).
-  * **UseCase / Repository:**
-    * UseCases inject Repository Interfaces via `@Inject constructor(...)`.
+  * **Repository:**
     * Repository implementations are bound using `@Binds` inside Hilt Modules installed in appropriate components (e.g., `SingletonComponent`).
 
 ## 4. Database (Room Database) Guidelines
@@ -68,7 +68,7 @@ This document outlines the coding standards, architecture rules, and guidelines 
 
 * **Naming Conventions:**
   * **Composables:** Composable functions that emit UI (return `Unit`) must be named using **PascalCase nouns** (e.g., `UserProfileScreen()`, `PrimaryButton()`).
-  * **Classes & Interfaces:** Use PascalCase with clear intent (e.g., `GetUserInfoUseCase`, `UserRepositoryImpl`).
+  * **Classes & Interfaces:** Use PascalCase with clear intent (e.g., `DiaryRepositoryImpl`, `TagPickerScreen`).
   * **Functions & Variables:** Use camelCase (e.g., `fetchUserData()`, `isUserLoggedIn`).
   * **StateFlow / LiveData Backing Properties:** Use a leading underscore (`_`) prefix for private mutable backing properties:
     ```kotlin
@@ -94,6 +94,7 @@ This document outlines the coding standards, architecture rules, and guidelines 
   * **DO NOT add external utility libraries (e.g., Apache Commons, Guava)** for operations that can be accomplished via Kotlin Stdlib or AndroidX KTX.
   * Utilize built-in Kotlin extension functions (`isNullOrEmpty()`, `use { }`, `readText()`, etc.) for string manipulation, I/O processing, and collection handling.
   * Refactor existing code that relies on legacy utility libraries (`StringUtils`, `IOUtils`, etc.) to equivalent Kotlin Stdlib methods.
+  * **Current state:** `org.apache.commons` is no longer used anywhere. `com.google.guava` is still declared in `app/build.gradle.kts` (`libs.google.guava`) but has no code use; it is a removal candidate. Do not start using it: write the Kotlin Stdlib or AndroidX equivalent instead.
 
 ## 7. Asynchronous & Data Stream Processing
 
@@ -107,7 +108,7 @@ This document outlines the coding standards, architecture rules, and guidelines 
 Before completing any task or code modification, Gemini Agent must verify the following items:
 
 1. **Clean Architecture layer boundaries are respected:**
-   * Does Presentation/UI code depend on UseCases/Domain Models instead of Data Repositories or Room Entities directly?
+   * Does Presentation/UI code depend on Domain repository interfaces and Domain models instead of Data Sources, DAOs or Room Entities directly?
 2. **Hilt Dependency Injection is properly configured:**
    * Are interfaces and implementations correctly bound in Hilt Modules?
 3. **Naming and visibility modifiers comply with Modern Android standards:**
@@ -117,3 +118,9 @@ Before completing any task or code modification, Gemini Agent must verify the fo
 6. **Legacy external dependencies (`org.apache.commons`, etc.) are replaced with Kotlin Stdlib functions?**
 7. **New UI components are implemented in Jetpack Compose instead of XML?**
 8. **Room DAO methods use appropriate `suspend` functions or `Flow` return types?**
+
+## 9. Repository Rules (branch, locales, build)
+
+* **Base branch is `develop`:** open pull requests against `develop`. `master` holds the released sources and is updated by the maintainer at release time. The version number (`appVersionCode`, `appVersionName` in `app/build.gradle.kts`) moves with a release, not with a feature PR.
+* **13 locales must stay in parity:** user-facing text lives in `app/src/main/res/values*/strings.xml` in `values` (default, English), `values-en`, `values-de`, `values-es`, `values-fr`, `values-hi`, `values-it`, `values-ja`, `values-ko`, `values-ru`, `values-sat`, `values-zh-rCN` and `values-zh-rTW`. A new or changed string is added to **all 13 files** in the same change; `app/src/test/.../utils/StringTranslationTest.kt` fails when a locale is missing a key.
+* **Build constraints:** `minSdk 26`, `compileSdk`/`targetSdk 37`, Java 18, four flavors (`gmsProd`, `gmsDev`, `foss`, `lab`). `./gradlew assembleFossDebug` builds from a clean clone; `gmsProd` and `gmsDev` need private resources excluded by `.gitignore` (`res/values/keys.xml`, `drawable/ic_*`), so do not treat their build failure in a public clone as a code error. Details: [Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide).

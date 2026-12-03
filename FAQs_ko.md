@@ -7,63 +7,72 @@
 #### ☑️ 이지 다이어리는 어떤 애플리케이션인가요?
 이지 다이어리는 일기장 애플리케이션입니다.
 말 그대로 사용자가 쉽게 일기를 쓸 수 있게 하기 위해서 사용자의 의견을 받아 지속적으로 기능을 개선하고 있습니다.  
-이지 다이어리를 이용하면 자신의 감정, 생각, 의견을 일기로 작성할 수도 있고 특별한 기록을 메모로 남길 수도 있습니다.
-
----
-
-#### ☑️ 이지 다이어리의 장점은 무엇인가요?
-이지 다이어리는 최고의 사용자 경험을 제공하도록 최적화된 다이어리 애플리케이션이며, 일반적인 다이어리 애플리케이션에서 제공하지 않는 유용한 기능을 많이 제공하고 있습니다.
+일기는 개발자가 운영하는 서버로 올라가지 않습니다. 일기는 사용자의 기기 안에 저장되고, 백업은 사용자가 보낸 곳에만 남습니다.
 
 🔊 __*이지 다이어리에서 제공하는 기능:*__
 
 ✍ __다이어리 작성&편집__  
-키패드 및 음성인식 기능을 이용하여 콘텐츠를 작성하거나 편집할 수 있습니다.
+키패드, 음성인식, 마크다운을 이용하여 콘텐츠를 작성하거나 편집할 수 있습니다.
+
+🖼 __사진 첨부__  
+갤러리, 카메라 촬영, 스케치패드로 사진을 붙일 수 있습니다. 안드로이드 13 이상에서는 한 번에 10장까지 고를 수 있습니다.
+
+🔣 __일기 심벌과 태그__  
+약 300종의 심벌(Google Play 빌드 기준)로 하루의 표정을 고르고, 여러 개의 태그를 붙여 일기를 묶을 수 있습니다.
 
 🔍 __다이어리 검색__  
-저장된 콘텐츠를 빠르게 검색할 수 있습니다. 검색된 키워드와 일치하는 단어는 하이라이트 하게 표현되어 한눈에 알아볼 수 있습니다. 
+저장된 콘텐츠를 빠르게 검색할 수 있습니다. 검색된 키워드와 일치하는 단어는 하이라이트 되어 한눈에 알아볼 수 있으며, 심벌 필터와 태그 필터를 함께 걸 수 있습니다.
 
-📅 __캘린더__  
-저장된 콘텐츠는 캘린더를 이용해서 일별로 확인할 수 있습니다.
+📅 __캘린더와 타임라인__  
+저장된 콘텐츠는 캘린더에서 일별로, 타임라인에서 작성된 시간 순서로, 트리 타임라인에서 한 해의 흐름으로 확인할 수 있습니다.
 
-🕒 __타임라인__  
-저장된 콘텐츠는 작성된 시간에 맞춰 타임라인 형태로 확인할 수 있습니다. 
+📊 __대시보드와 차트__  
+대시보드에서 연속 작성 기록과 잔디맵, D-Day 카드, 'On This Day'를 볼 수 있습니다. 차트는 심벌별 TOP 10, 태그별 TOP 10, 심벌별 전체, 작성시간별로 제공됩니다.
 
 🃏 __다이어리 포스트카드__  
-저장된 콘텐츠(첨부사진 포함)를 이용하여 다이어리 포스트카드를 만들고 친구에서 공유할 수 있습니다.
+저장된 콘텐츠(첨부사진 포함)를 이용하여 다이어리 포스트카드를 만들고 친구에게 공유할 수 있습니다.
 기념일이나 명절 인사를 포스트카드로 이쁘게 만들어서 공유해보세요.
+
+📄 __PDF·엑셀 내보내기__  
+일기를 PDF로 내보내거나 Excel 파일로 내보낼 수 있습니다.
 
 🔒 __일기장 잠금__  
 PIN(개인식별넘버)이나 지문인식 기능을 이용해서 애플리케이션을 잠그거나 해제할 수 있습니다.
+일기 한 건만 별도의 6자리 PIN으로 암호화할 수도 있습니다.
 
 🎨 __애플리케이션 테마 설정__  
-171가지 색상의 테마를 설정할 수 있고 컬러 피커를 이용해서 텍스트와 텍스트 배경 컬러를 사용자 취향에 맞춰 변경할 수 있습니다.
+여러 가지 기본 테마를 고를 수 있고 컬러 피커를 이용해서 텍스트와 텍스트 배경 컬러를 사용자 취향에 맞춰 변경할 수 있습니다.
 
 🔤 __폰트 설정__  
-이지 다이어리(Easy Diary)에서 기본으로 제공하는 폰트는 '나눔손글씨 펜', '나눔손글씨 붓', '동그라미재단L' 그리고 디바이스에서 설정된 폰트입니다.
-이외에도 사용자가 보유하고 있는 TTF 폰트가 있다면 이지 다이어리 폰트 디렉터리에 추가해서 사용하실 수 있습니다.
-
-📊 __차트보기__  
-시간대별 일기 작성 현황은 바형태의 차트로 한눈에 볼 수 있습니다.
-그리 유용한 기능은 아니지만 빼기도 그래서 그냥 제공하고 있습니다.
+이지 다이어리(Easy Diary)에서 기본으로 제공하는 폰트와, 디바이스에서 설정된 폰트를 사용할 수 있습니다.
+이외에도 사용자가 보유하고 있는 TTF 폰트를 추가해서 사용하실 수 있습니다.
 
 💾 __백업 및 복구__  
-첨부사진을 포함한 모든 콘텐츠는 사용자 개인 계정의 구글드라이브를 이용해서 백업하고 복구할 수 있습니다.
-백업 데이터는 사용자가 구글드라이브에서 별도로 공유설정을 진행하지 않는 한 외부로 공개되지 않습니다.
+일기를 기기 저장소의 ZIP 파일이나 사용자가 고른 파일·폴더로 백업하고 복구할 수 있으며, Google Play 빌드에서는 사용자 개인 계정의 Google 드라이브로도 백업할 수 있습니다.
+백업에 비밀번호를 정하면 AES-256으로 암호화된 ZIP으로 저장됩니다.
 
-📁 __엑셀파일로 내보내기__  
-작성된 일기는 Excel파일로 내보낼 수 있습니다.
+⏰ __스케줄__  
+일기 작성 알림, 백업, Google 캘린더 일정 읽기를 스케줄로 예약할 수 있습니다.
 
 ---
 
 #### ☑️ 이지 다이어리를 사용하기 전에 가입하거나 등록해야합니까?
 
 - 이지 다이어리는 가입이나 로그인 절차 없이 설치 후 바로 사용하실 수 있습니다. 아직 설치하지 않으셨다면 지금 바로 설치하시고 일상생활을 마음대로 기록해 보세요.
+- Google 로그인은 선택 사항이며, Google Play 빌드에서 Google 드라이브 백업과 Google 캘린더 스케줄을 사용할 때만 필요합니다.
+
+---
+
+#### ☑️ 어떤 안드로이드 버전과 언어를 지원하나요?
+
+- 안드로이드 8.0(API 26) 이상입니다.
+- 12개 언어를 지원합니다. 독일어, 영어, 스페인어, 프랑스어, 힌디어, 이탈리아어, 일본어, 한국어, 러시아어, 산탈어, 중국어 간체·번체입니다. 설정 → 기본설정에서 이지 다이어리의 언어만 따로 바꿀 수 있습니다.
 
 ---
 
 #### ☑️ 이지 다이어리에는 미리 작성된 샘플 다이어리가 저장되어 있습니다. 그 이유가 뭔가요?
 
-- 샘플 다이어리는 사용자가 다이어리를 작성했을 때 그 항목이 어떠한 형태로 보이는지 사용자에게 미리 보여주기 위해 제공됩니다.
+- 샘플 다이어리는 심벌·사진·위치·엽서가 붙은 일기가 어떠한 형태로 보이는지 사용자에게 미리 보여주기 위해 제공됩니다.
 
 ---
 
@@ -73,140 +82,215 @@ PIN(개인식별넘버)이나 지문인식 기능을 이용해서 애플리케�
 
 ---
 
-#### ☑️ 샘플 다이어리를 지우는 방법이 뭔가요??
+#### ☑️ 샘플 다이어리를 지우는 방법이 뭔가요?
 
 샘플 또는 작성된 다이어리 항목을 삭제하려면 아래 순서에 따라 진행하시면 됩니다.
 1. 대상 다이어리 항목 열기
-2. 앱의 오른쪽 상단에있는 3 개의 점 단추 클릭하기
+2. 오른쪽 상단의 메뉴 단추(⋮) 클릭하기
 3. 삭제 클릭하기
 
 ---
 
-#### ☑️ How can I edit an entry?
+#### ☑️ 일기를 편집하려면 어떻게 하나요?
 
-To edit an entry either preloaded or created by you;
-- Open the entry
-- Click on the edit button, and make the desired changes you want. 
+샘플이든 직접 작성한 일기든 편집하려면 아래 순서에 따라 진행하시면 됩니다.
+- 대상 다이어리 항목 열기
+- 편집 단추를 누르고 원하는 내용으로 고치기
 
-*The edit button is represented by the first icon from the left, at the top left area of the app*  
-
----
-
-#### ☑️ How do I create a new entry?
-
-This is the basic thing you can do on the app. To create a new entry, simply click the icon on the bottom corner of the app, to get started. 
-
-You can add extra information to your entries. Like weather and time. 
-
+*편집 단추는 화면 왼쪽 위의 첫 번째 아이콘입니다.*
 
 ---
 
-#### ☑️ Can my entries be written in markdown?
+#### ☑️ 새 일기는 어떻게 작성하나요?
 
-- No, this feature is not currently supported on the app. 
+화면 아래쪽의 작성 아이콘을 누르면 됩니다.
 
----
-
-#### ☑️ Is there a maximum length of word I can write on an entry?
-
-- No, there is no limit to how many words can be used in an entry. You can't write as long as you want. However, it is advisable to keep your entry short, for easy readability next time. 
-
-
-
-#### ☑️ How can I use the voice entry feature?
-
-- To enter the contents of your entry with your voice, simply click on the microphone icon. When you click it, you get the prompt to speak whatever you wish to input.
-- You can also use your keyboard if it supports speech input method. 
+심벌, 날씨, 시간, 위치 같은 정보를 일기에 함께 남길 수 있습니다.
 
 ---
 
+#### ☑️ 마크다운으로 일기를 쓸 수 있나요?
 
-#### ☑️ Can I attach photos to my entry?
-
-- Yes, you can attach photos to your entry. 
-- You can do this by clicking on the icon photo icon on the bottom of the entry page. 
+- 네. 설정 → 기본설정에서 `마크다운 문법`을 켜면 읽기 화면이 제목, 목록, 표, 인용, 코드, 취소선을 그려 줍니다. 본문의 주소와 전화번호도 눌러서 열 수 있습니다.
 
 ---
 
-#### ☑️ Can I add multiple photos at a time?
+#### ☑️ 일기에 글자 수 제한이 있나요?
 
-- Yes. you can add multiple photos at a time, but, you need to activate it.
-
-Access the settings page and enable the `multi picker setting`
+- 없습니다. 얼마든지 길게 쓸 수 있고, 편집 화면에 글자 수가 표시됩니다. 다만 다음에 읽기 쉽도록 짧게 쓰는 편이 좋습니다.
 
 ---
 
-#### ☑️ Why can't I add pictures using a camera, directly on the app?
+#### ☑️ 음성으로 일기를 쓸 수 있나요?
 
-- This feature is not currently available, but, it is on my to-do list and would be available soon. 
-
----
-
-#### ☑️ Can other media like audio and video be added to my entry?
-
-No, audio and video cannot be added to your entries at the moment. 
+- 편집 화면의 마이크 아이콘을 누르면 시스템 음성 인식이 말한 내용을 글자로 바꿔 줍니다.
+- 키보드에 음성 입력 기능이 있다면 키보드로도 입력할 수 있습니다.
 
 ---
 
-#### ☑️ What is a Diary postcard?
+#### ☑️ 일기에 사진을 붙일 수 있나요?
 
-- You can convert you diary entries into postcards and share to other people, if you desire it. 
-
----
-
-#### ☑️ How can I make a postcard out of my entry?
-
-- Open the entry you created and click on the third icon located at the top left. Which is to create a postcard.
-- You can customize the font size, font text and background colours to your desire. 
+- 네. 편집 화면 아래의 사진 아이콘을 누르면 갤러리(안드로이드 13 이상에서는 시스템 사진 선택기)가 열립니다.
+- 옆의 카메라 아이콘을 누르면 기기의 카메라 앱으로 사진을 찍어 붙일 수 있고, 스케치패드 아이콘을 누르면 직접 그린 그림을 붙일 수 있습니다.
 
 ---
 
-#### ☑️ Can I customize the user interface of the app?
+#### ☑️ 사진을 한 번에 여러 장 붙일 수 있나요?
 
-Yes, the user interface of the app is highly customizable. You can customize the colour schemes, font size, font spacing and font colour. You can also add your own fonts.
-
-[Read how to add your own custom fonts to the app](https://github.com/hanjoongcho/aaf-easydiary/blob/master/MANUAL.md)
-
-There are some other useful customizations you will find on the settings page. 
+- 네. 안드로이드 13 이상에서는 사진 단추가 시스템 사진 선택기를 열고, 한 번에 10장까지 고를 수 있습니다. 따로 켜야 하는 설정은 없습니다. 안드로이드 12 이하에서는 갤러리에서 한 장씩 고릅니다.
 
 ---
 
-#### ☑️ Can I set up a security measure on the app?
+#### ☑️ 카메라로 찍은 사진을 앱에서 바로 붙일 수 있나요?
 
-Yes, you can do that. You can protect access to the app by setting up a security measure. 
-You can secure the app with a pin code or with your fingerprint. 
-The fingerprint method is still in its beta stages, so you might experience some issues using it. 
+- 네. 편집 화면 아래의 카메라 아이콘을 누르면 기기의 카메라 앱이 열리고, 찍은 사진이 일기에 첨부됩니다.
 
 ---
 
-#### ☑️ Where can I download Easy Diary?
+#### ☑️ 오디오나 동영상도 붙일 수 있나요?
 
-- Easy Diary can be downloaded from [F-Droid](https://f-droid.org/en/packages/me.blog.korn123.easydiary) or [Google Play store](https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary).
-
----
-
-#### ☑️ Are there other OS versions of  Easy Diary?
-
-- For now, this app is only available to use by Android users. I am currently working on making the Android experience as amazing as possible. Only then will porting to other platforms be considered. 
+아니요. 지금은 사진, 촬영한 사진, 스케치만 붙일 수 있습니다.
 
 ---
 
-#### ☑️ Do I need to pay to use any feature on the app?
+#### ☑️ 가로 모드에서도 쓸 수 있나요?
 
-No, you don't need to pay any fee to use any feature available on the app. All the services of the app are provided for free.
-The app is also rid of unnecessary ads and pop-ups. 
+- 네. 편집 화면에는 가로 모드 전용 레이아웃이 있고, 메인 목록·갤러리·포스트카드 화면은 가로 모드에서 더 많은 열을 보여 줍니다. 읽기 화면은 가로 모드에서도 세로 모드와 같은 스크롤 레이아웃을 씁니다.
 
+---
 
-#### ☑️ Can I contribute to Easy Diary project?
+#### ☑️ 다이어리 포스트카드가 무엇인가요?
 
-Yes, please!
+- 일기 내용을 포스트카드로 만들어 다른 사람에게 공유할 수 있습니다.
 
-Feel free to share your ideas(feature requests), submit a bug or pull request for anything you feel should be added.
+---
 
-This project is opened to contributions of any kind. You can also fork the project and further develop it on your own so long as you work within the confines of the license. Pull requests of your contributions will be merged if they fulfil some certain requirements. Read the project's [Contributor's guide]() to get started on how to contribute.
+#### ☑️ 포스트카드는 어떻게 만드나요?
 
-#### ☑️ I have some questions not contained in this FAQs document, how can I contact the developer?
+- 일기를 열고 오른쪽 위의 메뉴 단추(⋮)를 눌러 **포스트카드 만들기**를 선택합니다.
+- 글꼴 크기, 글꼴, 배경색을 원하는 대로 고를 수 있습니다.
 
-For further inquiries, you can contact the developer via email. Send an email to hanjoongcho@gmail.com. The developer can also be contacted by opening an [issue](https://github.com/hanjoongcho/aaf-easydiary/issues/new) on the repository.
+---
 
-You can also check out the developer's profile [here](https://github.com/hanjoongcho).
+#### ☑️ 앱 화면을 내 마음대로 꾸밀 수 있나요?
+
+네. 색상 테마, 글자 크기, 줄 간격, 글자 색을 바꿀 수 있고 직접 폰트를 추가할 수도 있습니다.
+
+폰트를 추가하려면 **설정 → 폰트설정 → TTF 폰트추가**에서 TTF 파일을 고르면 기본 폰트와 함께 목록에 나타납니다.
+
+설정 화면에는 이 밖에도 유용한 항목이 있습니다.
+
+---
+
+#### ☑️ 앱에 잠금을 걸 수 있나요?
+
+네. PIN이나 지문으로 앱을 잠글 수 있습니다. 지문 잠금을 쓰려면 PIN을 먼저 설정해야 합니다.
+
+일기 한 건만 별도의 6자리 PIN으로 암호화할 수도 있습니다(⋮ → 다이어리 암호화). 암호화한 일기는 제목과 본문이 암호화된 상태로 저장됩니다.
+
+---
+
+#### ☑️ PIN을 잊어버렸습니다. 초기화할 수 있나요?
+
+- 초기화 기능은 없습니다. PIN은 기기 안에만 저장됩니다. 백업이 있으면 앱을 삭제(또는 데이터 삭제)한 뒤 백업을 복원하세요. 복원한 앱은 잠금 없이 시작합니다. 백업이 없으면 앱을 통해 일기를 되살릴 수 없습니다.
+
+---
+
+#### ☑️ 일기는 어디에 저장되나요?
+
+- 앱 전용 저장소의 데이터베이스에 저장되고, 첨부사진은 앱 전용 폴더에 있습니다. 직접 내보내지 않는 한 공용 저장소에는 아무것도 두지 않습니다.
+- 앱을 삭제하면 앱 전용 저장소가 지워지고, 그 안의 일기와 백업도 함께 사라집니다. 먼저 다른 위치로 백업을 내보내세요.
+
+---
+
+#### ☑️ 어떤 백업을 쓰면 되고, 무엇이 들어 있나요?
+
+- **다이어리 백업하기**(설정 → 백업 및 복구 → 디바이스 저장소)는 일기, 태그, 스케줄, D-Day, 설정을 ZIP 파일 하나로 저장합니다. 사진은 들어가지 않습니다.
+- **외부 저장소에 백업**은 같은 ZIP을 시스템 파일 선택기로 고른 파일에 저장합니다.
+- **[BETA] 전체 데이터 백업**은 데이터베이스 스냅샷, 첨부사진, 포스트카드, 폰트까지 하나의 ZIP으로 압축해 사용자가 고른 위치에 저장합니다. 새 폰으로 옮길 때는 이것을 사용하세요.
+- **Google 드라이브 백업**(Google Play 빌드 전용)은 데이터베이스와 첨부사진을 사용자 개인의 Google 드라이브 폴더에 올립니다.
+- 전체 데이터 백업을 복구하려면 먼저 **[BETA] 전체 데이터 복구**를 실행한 뒤 **다이어리 복구하기**에서 압축파일 안에 들어 있던 데이터베이스 파일을 고르세요.
+
+---
+
+#### ☑️ 백업에 비밀번호를 걸 수 있나요?
+
+- 네. 데이터베이스 백업이나 전체 데이터 백업을 저장하기 전에 비밀번호를 묻습니다. 비워 두면 일반 ZIP, 입력하면 열 때 비밀번호가 필요한 AES-256 암호화 ZIP으로 저장됩니다.
+- 스케줄에도 백업 비밀번호를 따로 둘 수 있습니다. 이 비밀번호는 Android Keystore의 키로 봉인해 보관하며 평문으로 저장하지 않습니다. 기기에서 더 이상 열 수 없으면 스케줄은 암호 없는 백업을 만들지 않고 실행을 건너뛴 뒤 스스로 꺼지고 알려 줍니다.
+- 잊어버린 백업 비밀번호는 사용자도 개발자도 복구할 수 없습니다.
+
+---
+
+#### ☑️ 다른 플랫폼에서도 이지 다이어리를 쓸 수 있나요?
+
+- 지금은 안드로이드에서만 사용할 수 있습니다. 안드로이드 경험을 최대한 좋게 만드는 일을 먼저 하고 있고, 그 다음에 다른 플랫폼으로의 이전을 고려할 예정입니다.
+
+---
+
+#### ☑️ Google Play 빌드와 F-Droid 빌드는 무엇이 다른가요?
+
+- Google Play 빌드에는 Google 연동이 들어 있습니다. Google 드라이브 백업, Google 캘린더 연동, Google 로그인, 약 300종의 심벌을 모두 쓸 수 있습니다.
+- F-Droid 빌드에는 Google 연동이 없습니다. 일기, 파일·폴더 백업, 스케줄, 태그, 차트, 내보내기는 그대로 남고 Google 드라이브 백업, 캘린더 연동, 대부분의 심벌이 빠집니다.
+- 두 빌드는 서명 키가 달라 서로 덮어씌울 수 없습니다. 백업 → 삭제 → 다른 빌드 설치 → 복원 순서로 옮기세요.
+
+---
+
+#### ☑️ 이지 다이어리는 어디서 내려받을 수 있나요?
+
+- [F-Droid](https://f-droid.org/en/packages/me.blog.korn123.easydiary) 또는 [Google Play 스토어](https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary)에서 내려받을 수 있습니다. 릴리스마다 APK가 [GitHub Releases](https://github.com/hanjoongcho/aaf-easydiary/releases)에도 첨부됩니다.
+
+---
+
+#### ☑️ 유료로 써야 하는 기능이 있나요?
+
+아니요. 이지 다이어리의 모든 기능은 무료로 제공됩니다.
+불필요한 광고와 팝업도 없습니다.
+
+---
+
+#### ☑️ 앱이 제 데이터를 수집하나요?
+
+- 아니요. 분석 도구도, 광고도, 개발자가 운영하는 서버의 계정도 없습니다. 폰 밖으로 나가는 것은 직접 보낸 것뿐입니다. Google 드라이브 백업, 공유한 포스트카드나 링크, 앱에서 연 페이지.
+
+---
+
+#### ☑️ 저장소 권한은 왜 요구하지 않나요?
+
+- 필요 없기 때문입니다. 앱 전용 폴더만 읽고 쓰고, 그 밖의 파일은 시스템 사진 선택기·파일 선택기·폴더 선택기를 통해 사용자가 고른 파일이나 폴더에만 접근합니다.
+- 카메라 권한도 요구하지 않습니다. 사진 촬영은 시스템 인텐트로 기기의 카메라 앱이 처리합니다.
+
+---
+
+#### ☑️ 알림 권한은 왜 요구하나요?
+
+- 알릴 수 없는 스케줄은 조용히 실패하는 스케줄이기 때문입니다. 알림 권한은 켜진 스케줄이 1개 이상일 때만 요청합니다. 스케줄이 켜져 있는데 알림이 꺼져 있으면 스케줄 화면이 그 이유를 설명하고 시스템 설정으로 가는 길을 안내합니다.
+
+---
+
+#### ☑️ 정확한 알람 권한은 왜 요구하나요?
+
+- 정한 분에 스케줄이 돌게 하기 위해서입니다. 안드로이드 14 이상은 사용자가 시스템 설정에서 허용해야 하고, 허용되지 않은 동안 앱이 스케줄 화면에 경고를 표시합니다.
+
+---
+
+#### ☑️ 스케줄이 실행되지 않았습니다. 무엇을 확인하나요?
+
+- 스위치가 켜져 있는지, 알림이 허용되는지, 정확한 알람이 허용되는지, 폰이 앱을 강하게 종료하고 있지 않은지 확인하세요. 외부 폴더로 백업하는 스케줄은 폴더 접근 권한도 필요합니다. 폴더가 사라졌거나 권한이 풀렸다면 앱이 폴더를 다시 고르라는 알림을 보냅니다.
+
+---
+
+#### ☑️ 이지 다이어리 프로젝트에 기여할 수 있나요?
+
+언제든 환영합니다.
+
+아이디어(기능 제안)를 나누거나, 버그를 알리거나, 추가하고 싶은 것이 있으면 풀 리퀘스트를 보내 주세요.
+
+이 프로젝트는 어떤 형태의 기여든 열려 있습니다. 라이선스 범위 안에서 포크해서 직접 발전시켜도 됩니다. 일정한 요건을 갖춘 풀 리퀘스트는 병합됩니다. 시작하려면 프로젝트의 [기여 안내](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Contributing.md)와 [위키](https://github.com/hanjoongcho/aaf-easydiary/wiki/Contributing-and-Release)를 읽어 보세요.
+
+---
+
+#### ☑️ 이 문서에 없는 질문이 있습니다. 개발자에게 어떻게 문의하나요?
+
+추가로 궁금한 점은 이메일(hanjoongcho@gmail.com)로 개발자에게 문의할 수 있습니다. GitHub 저장소에 [이슈](https://github.com/hanjoongcho/aaf-easydiary/issues/new)를 등록해도 됩니다. 버그를 알릴 때는 앱 버전(설정 → 애플리케이션 정보), 안드로이드 버전과 기기, 재현 절차를 함께 적어 주세요.
+
+개발자 프로필은 [여기](https://github.com/hanjoongcho)에서 볼 수 있습니다.

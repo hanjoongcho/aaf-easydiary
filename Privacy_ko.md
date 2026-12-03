@@ -1,11 +1,16 @@
 ## 이지 다이어리 개인정보 보호정책 [(English)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy.md)
 ![](https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/app/src/main/res/mipmap-xxhdpi/ic_launcher.png)   
 
-v2022.08.16-01   
-이지 다이어리를 개발하고 배포하는 Awesome Application Factory(이하"AAF")는 영리를 목적으로 하는 법인 또는 개인 사업자가 아닙니다.  
-오프소스 라이브러리를 매쉬업하여 사용자가 광고없이 무료로 편리한 애프리케이션을 사용 할 수 있도록 애플리케이션을 개발하고 배포하는 것을 목적으로 합니다.  
-따라서 AAF의 애플리케이션은 사용자의 데이터 및 개인정보를 저장하기 위해 별도의 서버를 운영하지 않으며, 불필요하게 사용자의 개인정보를 취급하지도 않습니다. 만약 사용중인 애플리케이션에 대한 백업 및 복구를 사용자가 원하는경우 사용자의 동의하에 Google의 OAuth인증을 통하여 사용자 개인의 Google Drive에 애플리케이션 데이터를 저장하고 이후 백업 요청 시 사용합니다.  
-백업 데이터는 사용자가 Google Drive에서 별도로 공유설정을 진행하지 않는한 외부로 공개되지 않습니다.   
+v2026.12.03-01   
+이 문서는 이지 다이어리 v1.4.358 이후 버전을 기준으로 작성되었습니다.
+
+이지 다이어리를 개발하고 배포하는 Awesome Application Factory(이하 "AAF")는 영리를 목적으로 하는 법인 또는 개인 사업자가 아닙니다.  
+오픈소스 라이브러리를 매쉬업하여 사용자가 광고없이 무료로 편리한 애플리케이션을 사용 할 수 있도록 애플리케이션을 개발하고 배포하는 것을 목적으로 합니다.  
+따라서 AAF의 애플리케이션은 사용자의 데이터 및 개인정보를 저장하기 위해 별도의 서버를 운영하지 않으며, 불필요하게 사용자의 개인정보를 취급하지도 않습니다.
+
+일기, 첨부사진, 포스트카드, 폰트, 설정은 사용자 기기 안의 앱 전용 저장소에 저장됩니다. 사용자가 백업을 원하는 경우 저장 위치는 사용자가 정합니다. 시스템 파일 선택기에서 고른 파일이나 폴더, 또는 Google Play 빌드에서 Google 계정으로 로그인하고 동의한 뒤의 사용자 개인 Google Drive입니다. 사용자가 비밀번호를 정한 백업은 AES-256으로 암호화된 ZIP으로 기록됩니다. 예약 백업의 비밀번호는 Android Keystore의 키로 봉인해 보관하며 평문으로 저장하지 않습니다.
+
+백업 데이터는 사용자가 저장된 위치(예: Google Drive)에서 별도로 공유설정을 진행하지 않는 한 외부로 공개되지 않습니다.
 
 ---
 
@@ -18,57 +23,57 @@ v2022.08.16-01
 
 ---
 
-### ☑️ 요청되는 기본권한과 요청 이유
-Normal Permissions은 사용자의 추가 승인없이 애플리케이션이 설치되면 자동으로 부여되는 Permission입니다.
+### ☑️ 요청되는 권한과 요청 이유
 
-#### SET_ALARM
-* Allows an application to broadcast an Intent to set an alarm for the user.   
+이지 다이어리는 아래 권한을 Android 매니페스트에 선언합니다. 기본 권한은 애플리케이션이 설치되면 자동으로 부여되는 권한입니다. 위험 권한은 사용자가 승인한 경우에만 부여되며, 애플리케이션은 해당 기능을 사용하는 시점에 권한을 요청합니다. Google Drive·Google 캘린더 연동이 들어 있는 Google Play 빌드는 F-Droid 빌드에 없는 권한을 추가로 선언하지 않습니다. 두 빌드의 차이는 권한이 아니라 Google 기능 자체입니다.
+
+#### SET_ALARM (기본)
+* 애플리케이션이 사용자를 위해 알람을 설정하는 인텐트를 브로드캐스트할 수 있습니다.
 * 이지 다이어리 스케줄러 기능을 사용하는 경우 사용자가 설정한 시간에 맞춰 Notification을 제공하고 예약된 작업을 진행하기 위해 필요한 권한입니다.
-#### INTERNET
-* Allows applications to open network sockets.
-* 사용자가 매뉴얼, 자주 묻는 질문, 개인정보 보호정책등을 열람하는 경우 필요한 권한입니다.
-#### FOREGROUND_SERVICE
-* Allows a regular application to use Service.startForeground.
-* 전체데이터를 백업하거나 복구할때 진행 상태를 알림창에서 제공하기 위해 필요한 권한입니다.
-#### RECEIVE_BOOT_COMPLETED
-* Allows an application to receive the Intent.ACTION_BOOT_COMPLETED that is broadcast after the system finishes booting. If you don't request this permission, you will not receive the broadcast at that time. Though holding this permission does not have any security implications, it can have a negative impact on the user experience by increasing the amount of time it takes the system to start and allowing applications to have themselves running without the user being aware of them. As such, you must explicitly declare your use of this facility to make that visible to the user.
+#### INTERNET (기본)
+* 애플리케이션이 네트워크 소켓을 열 수 있습니다.
+* 사용자가 매뉴얼, 자주 묻는 질문, 개인정보 보호정책등을 열람하는 경우, 스토어 페이지를 열거나 리뷰를 작성하는 경우, 그리고 Google Play 빌드에서 Google에 로그인하거나 Google Drive 백업, Google 캘린더 읽기를 사용하는 경우 필요한 권한입니다.
+#### FOREGROUND_SERVICE (기본)
+* 일반 애플리케이션이 Service.startForeground를 사용할 수 있습니다.
+* 전체데이터와 첨부사진을 백업하거나 복구할때 진행 상태를 알림창에서 제공하기 위해 필요한 권한입니다.
+#### FOREGROUND_SERVICE_DATA_SYNC (기본)
+* 백업·복구 작업이 사용하는 데이터 동기화 포그라운드 서비스 타입을 사용할 수 있습니다.
+* 백업·복구 작업이 사용하는 데이터 동기화 포그라운드 서비스 타입을 위해 FOREGROUND_SERVICE와 함께 필요한 권한입니다.
+#### RECEIVE_BOOT_COMPLETED (기본)
+* 애플리케이션이 시스템 부팅이 끝난 뒤 브로드캐스트되는 Intent.ACTION_BOOT_COMPLETED를 수신할 수 있습니다. 이 권한을 요청하지 않으면 그 시점의 브로드캐스트를 받지 못합니다. 이 권한 자체에는 보안상 문제가 없지만, 시스템 시작 시간이 늘어나고 사용자가 모르는 사이에 애플리케이션이 실행될 수 있어 사용자 경험에 부정적인 영향을 줄 수 있습니다. 따라서 이 기능의 사용을 명시적으로 선언하여 사용자에게 알려야 합니다.
 * 디바이스가 다시 시작되었을때 스케줄러에 설정된 작업을 재등록 하기위해 필요한 권한입니다.
-#### VIBRATE
-* Allows access to the vibrator.
+#### VIBRATE (기본)
+* 진동기에 액세스할 수 있습니다.
 * 스케줄러로 예약된 작업이 시작되거나 완료되었을때 사용자에게 진동알림을 주기위해 필요한 권한입니다.
-#### SCHEDULE_EXACT_ALARM
-* Allows applications to use exact alarm APIs.
-* 이지 다이어리 스케줄러 기능을 사용하는 경우 사용자가 설정한 시간에 맞춰 Notification을 제공하고 예약된 작업을 진행하기 위해 필요한 권한입니다.
-#### USE_BIOMETRIC
-* Allows an app to use device supported biometric modalities.
+#### USE_BIOMETRIC (기본)
+* 앱이 기기에서 지원하는 생체 인식 방식을 사용할 수 있습니다.
 * 사용자가 지문 잠금 기능을 사용할때 필요한 권한입니다.
-#### USE_FINGERPRINT
-* Allows an app to use fingerprint hardware.
-* 사용자가 지문 잠금 기능을 사용할때 필요한 권한입니다.
+#### HIGH_SAMPLING_RATE_SENSORS (기본)
+* 앱이 200Hz보다 높은 속도로 센서 데이터에 액세스할 수 있습니다.
+* 사용자가 기기를 흔들어 빠른 설정 화면을 여는 흔들기 제스처 옵션을 켰을때 필요한 권한입니다.
+#### SCHEDULE_EXACT_ALARM (특수 접근)
+* 애플리케이션이 정확한 알람 API를 사용할 수 있습니다.
+* 이지 다이어리 스케줄러 기능을 사용하는 경우 사용자가 설정한 시간에 맞춰 Notification을 제공하고 예약된 작업을 진행하기 위해 필요한 권한입니다. 권한 대화상자로 부여되는 권한이 아니라 시스템 설정에서 사용자가 허용해야 하며, Android 14 이상에서는 새로 설치한 앱에 이 권한이 없는 상태로 시작하고, 허용되지 않은 동안 앱이 스케줄 화면에 경고를 표시합니다.
+#### POST_NOTIFICATIONS (위험, Android 13 이상)
+* 앱이 알림을 게시할 수 있습니다.
+* 스케줄 실행 결과와 백업·복구 진행 상태를 알리기 위해 필요한 권한입니다. 일기만 쓰는 사용자에게는 이 권한 뒤에 할 일이 없으므로, 스케줄이 1개 이상 켜져 있을 때만 요청합니다.
+#### ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION (위험)
+* 앱이 정확한 위치 또는 대략적인 위치에 액세스할 수 있습니다.
+* 사용자가 "위치정보 표시" 옵션을 활성화 하는 경우 다이어리가 작성된 위치의 정확한 또는 근사치 주소정보를 취득하기 위해 필요한 권한입니다. 위치정보는 일기와 함께 저장되며 외부로 전송되지 않습니다.
 
----
-
-### ☑️ 요청되는 위험권한과 요청 이유
-Dangerous Permissions은 사용자의 추가 승인을 받은 경우에만 부여되는 Permission입니다.
-#### READ_EXTERNAL_STORAGE
-* Allows an application to read from external storage.
-* 사용자의 저장소에 있는 폰트파일이나, 사진등을 읽기 위해 필요한 권한입니다. 
-#### WRITE_EXTERNAL_STORAGE
-* Allows an application to write to external storage.
-* 사용자의 저장소에 포스트카드, 백업파일등을 저장하기 위해 필요한 권한입니다.
-#### ACCESS_FINE_LOCATION
-* Allows an app to access precise location. Alternatively, you might want ACCESS_COARSE_LOCATION.
-* 사용자가 다이어리 작성위치 저장 옵션을 활성화 하는 경우 다이어리가 작성된 위치의 정확한 주소정보를 취득하기 위해 필요한 권한입니다.
-#### ACCESS_COARSE_LOCATION
-* Allows an app to access approximate location. Alternatively, you might want ACCESS_FINE_LOCATION.
-* 사용자가 다이어리 작성위치 저장 옵션을 활성화 하는 경우 다이어리가 작성된 위치의 근사치 주소정보를 취득하기 위해 필요한 권한입니다.
+#### 요청하지 않는 권한
+* **저장소.** 앱은 자신의 전용 저장소만 읽고 쓰며, 그 밖의 파일은 시스템 사진 선택기·파일 선택기·폴더 선택기를 통해서만 접근합니다. 이 선택기는 사용자가 고른 파일이나 폴더에 대한 접근만 앱에 넘깁니다. Android 12 이하를 위해 이전 버전이 선언하던 `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` 요청은 v1.4.358에서 삭제되었으므로, 앱은 어느 Android 버전에서도 저장소 권한을 요청하지 않습니다.
+* **카메라.** 사진 촬영은 시스템 인텐트로 기기의 카메라 앱이 처리하므로 앱에 카메라 권한이 필요하지 않습니다.
+* **마이크.** 음성 입력은 시스템 음성 인식이나 키보드가 처리하므로 앱에 마이크 권한이 필요하지 않습니다.
+* **연락처, SMS, 통화 기록, 모든 파일 접근.** 이지 다이어리는 이 권한들을 사용하지 않습니다.
 
 ---
 
 ### ☑️ 정보의 수집 및 사용  
-이지 다이어리는 보다 향상된 기능 제공을 위해 소프트웨어가 정상적으로 동작이 가능하도록 권한을 요청하고 취득한 권한을 이용하여 디바이스의 저장소에 접근 하거나 위치정보를 취득 할 수 있습니다.   
+이지 다이어리는 보다 향상된 기능 제공을 위해 소프트웨어가 정상적으로 동작이 가능하도록 권한을 요청하고 취득한 권한을 이용하여 디바이스의 저장소에 접근 하거나 위치정보를 취득 할 수 있습니다.  
 이렇게 취득된 정보는 사용자가 작성한 콘텐츠와 함께 사용자의 디바이스 저장소에 저장될 수 있지만 개발자가 열람하거나 별도의 서버로 전송되지 않습니다.
 사용자가 Google의 OAuth인증을 통하여 사용자 개인의 Google Drive를 연결하여 다이어리 데이터를 개인의 Google Drive에 저장하더라도 개발자는 해당 정보를 열람 할 수 없습니다.
+이지 다이어리에는 분석·광고·오류 보고 라이브러리가 없으며, 개발자가 운영하는 어떤 서버에도 계정이 만들어지지 않습니다.
 
 ---
 
@@ -82,20 +87,37 @@ __위치정보__
 
 __네트워크 데이터의 사용__  
 * 이지 다이어리는 기본적으로 데이터를 사용하지 않지만 다음의 경우에는 데이터를 사용합니다.  
-  1. 사용자가 구글 드라이브를 이용하여 백업 또는 복구 기능을 실행하는 경우  
-  2. 사용자가 다이어리 포스트카드를 공유하는 경우  
-  3. 사용자가 매뉴얼, 자주 묻는 질문, 개인정보 보호정책등을 열람하는 경우  
+  1. 사용자가 Google Drive를 이용하여 백업 또는 복구 기능을 실행하는 경우 (Google Play 빌드)  
+  2. 사용자가 Google 캘린더를 읽는 스케줄을 사용하는 경우 (Google Play 빌드)  
+  3. 사용자가 Google Drive나 Google 캘린더를 사용하기 위해 Google 계정으로 로그인하는 경우  
+  4. 사용자가 다이어리 포스트카드나 일기 링크를 공유하는 경우  
+  5. 사용자가 매뉴얼, 자주 묻는 질문, 개인정보 보호정책등을 열람하는 경우  
+  6. 사용자가 스토어 페이지를 열거나 앱 안에서 리뷰를 작성하는 경우  
 
 __디바이스 데이터의 사용__  
-* 저장소 접근 권한이 활성화되면 개발자가 아닌 소프트웨어가 다음과 같은 권한을 갖게 됩니다.  
-  1. SD 카드의 내용 읽기  
-  2. SD 카드의 내용 수정 또는 삭제  
+* 일기 데이터베이스, 첨부사진, 스케치, 포스트카드, 폰트, 설정은 앱 전용 저장소에 저장됩니다. 이지 다이어리만 읽을 수 있고, 앱을 삭제하면 함께 삭제됩니다.
+* 사용자가 백업, 포스트카드, PDF, 엑셀 파일을 내보내면 시스템 파일 선택기에서 저장 위치를 사용자가 고르며, 앱은 사용자가 고른 대상에만 쓸 수 있습니다.
+
+---
+
+### ☑️ 백업과 저장
+
+이지 다이어리는 데이터의 사본을 남기는 여러 방법을 제공하며, 사본이 저장되는 위치가 각각 다릅니다.
+
+* **데이터베이스 백업.** 일기, 태그, 스케줄, D-Day, 설정을 JSON 파일 하나로 묶어 ZIP(`easy_diary.db_<yyyyMMdd_HHmmss>.zip`)으로 기록합니다. 기본적으로 앱 전용 저장소에 저장되며, 시스템 파일 선택기로 고른 파일에 저장할 수도 있습니다.
+* **전체 데이터 백업.** 앱의 작업 디렉터리 전체(데이터베이스 스냅샷, 첨부사진, 포스트카드, 추가한 폰트)를 하나의 ZIP으로 압축해 사용자가 고른 위치에 저장합니다.
+* **백업 비밀번호(선택).** 사용자가 비밀번호를 입력하면 AES-256으로 암호화된 ZIP으로 기록되며, 그 비밀번호 없이는 열 수 없습니다. 비밀번호는 개발자가 복구할 수 없습니다.
+* **Google Drive 백업(Google Play 빌드 전용).** 데이터베이스 백업과 첨부사진을 사용자 개인의 Google Drive 폴더에 업로드합니다. F-Droid 빌드에는 Google 연동이 없어 Google Drive 백업을 제공하지 않습니다.
+* **예약 백업.** 스케줄로 데이터베이스 백업, Google Drive 백업, 전체 백업 압축파일을 사용자가 고른 외부 폴더에 기록할 수 있습니다. 이 스케줄의 비밀번호는 Android Keystore의 키로 봉인해 보관합니다. 봉인된 비밀번호를 기기에서 더 이상 열 수 없으면, 스케줄은 암호 없는 압축파일을 대신 만들지 않고 실행을 건너뛴 뒤 스스로 꺼지고 알림을 보냅니다.
+* **Android 자체 백업.** 앱은 `res/xml/data_extraction_rules.xml`에 정의된 Android 플랫폼 백업을 허용합니다. Android 12 이상에서는 데이터베이스, 공유 환경설정(잠금 설정 파일 제외), 파일이 Google 클라우드 백업과 기기 간 전송에 포함되며 플랫폼의 앱당 용량 한도가 적용됩니다. Android 11 이하에서는 이 백업을 사용하지 않습니다. PIN·지문 잠금 설정은 어느 경우에도 제외되므로, 복원한 기기는 앱 잠금 없이 시작합니다.
 
 ---
 
 ### ☑️ 데이터 보안
 
 데이터의 보안은 중요하지만 인터넷을 통한 전송 방법이나 전자 저장 방법이 100% 안전하지 않으므로 개발자는 절대적인 보안을 보장하지 않습니다.
+
+사용자가 정한 비밀번호는 개발자가 저장하지 않습니다. 일기 암호화 PIN은 해당 일기의 제목과 본문을 보호하고, 백업 비밀번호는 압축파일을 보호하며, 잊어버린 경우 어느 쪽도 복구할 수 없습니다.
 
 ---
 
@@ -108,13 +130,38 @@ __디바이스 데이터의 사용__
 
 ### ☑️ 다른 사이트 링크
 
-이 소프트웨어는 사용자가 백업 및 복구 기능 사용을 위해 구글 드라이브 접근 기능을 부여하는 경우를 제외하고 독립적으로 동작하며 다른 서비스 제공 업체에 대한 링크는 없습니다.  
- 
+이지 다이어리는 독립적으로 동작하며, 열 수 있는 외부 위치는 아래에 적은 것뿐입니다. 각 링크는 사용자가 열 때 브라우저나 해당 앱에서 열리고, 각 서비스에는 자체 개인정보 보호정책이 있습니다.
+* Notion의 사용자 매뉴얼 — 설정 화면의 도움말 아이콘에서 엽니다.
+* GitHub의 자주 묻는 질문과 이 개인정보 보호정책 — 설정 → 앱 정보에서 엽니다.
+* Google Play 스토어 페이지 또는 F-Droid 페이지 — 앱을 평가하거나 친구에게 알릴 때 엽니다.
+* Google Drive와 Google 캘린더 — Google Play 빌드에서만, 사용자가 로그인하고 동의한 뒤 사용합니다.
+
 ---
 
 ### ☑️ 이 개인정보 보호정책의 변경  
 개발자는 사전 통보없이 언제든지 이 문서를 수정할 권리를 보유합니다.  
 이 개인정보 보호정책은 소프트웨어의 기능이 추가로 개발되고 개선 될 때 수시로 업데이트 될 수 있으며 현재 정책을 무효화 할 수있는 불균형을 포함 할 수 있습니다. 이러한 변경 사항이있을 때마다 이 문서를 확인하기 위해 노력하십시오.
+
+---
+
+### ☑️ Google API 연동 기능 상세 정보
+* 이지 다이어리는 사용자가 동의한 경우 Google OAuth API를 사용하여 사용자의 프로필, Google Drive, Google 캘린더 데이터에 접근할 수 있습니다.
+
+|API|요청 API 상세|사용자에게 표시되는 정보|설명|
+|---|---|---|---|
+| OAuth | openid | Google에서 내 개인 정보를 나와 연결 | 사용자가 선택한 Google 계정을 식별합니다 |
+| OAuth | /auth/userinfo.email | 내 기본 Google 계정 이메일 주소 보기 | 어느 계정으로 로그인했는지 보여주고 그 계정으로 백업합니다 |
+| OAuth | /auth/userinfo.profile | 공개적으로 사용 가능한 개인 정보를 포함하여 내 개인 정보 보기 | 사용자의 계정과 프로필 사진을 일기에 표시합니다 |
+| Google Drive API | /auth/drive.file | 이 앱에서 사용하는 특정 Google Drive 파일에 한해 확인, 수정, 생성, 삭제 | 일기 백업 파일과 첨부사진을 업로드하거나 다운로드합니다 |
+| Google Calendar API | /auth/calendar.readonly | Google Calendar를 사용하여 액세스할 수 있는 캘린더 보기 및 다운로드 | 캘린더 목록 조회 |
+| Google Calendar API | /auth/calendar.events.readonly | 모든 캘린더의 일정 보기 | 캘린더 일정을 이용한 자동 일기 생성 |
+
+* 이지 다이어리는 Google API를 사용함에 있어 [Google API 서비스 사용자 데이터 정책](https://developers.google.com/terms/api-services-user-data-policy)을 준수합니다.
+* Google API 연동 동의 화면 예시
+
+|Google Drive|Google Calendar|
+|---|---|
+|![image](https://github.com/AAFactory/aafactory.github.io/assets/7098851/2ae20a0a-218b-45cf-9562-8b4fe54ba900)|![image](https://github.com/AAFactory/aafactory.github.io/assets/7098851/39531151-13fc-4195-8160-0c87d83dedb1)|
 
 ---
       

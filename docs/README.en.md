@@ -9,9 +9,12 @@ Record architectural decisions and their rationale to make future review and tra
 | --- | --- |
 | [ADR-0001 — Adopt Realm for device local storage](adr/0001-use-realm-for-local-storage.en.md) | The Realm decision (superseded) |
 | [ADR-0002 — Move local storage to Room with a Repository layer](adr/0002-use-room-and-repository-pattern.en.md) | Current storage structure, layers, tag model, JSON backup |
-| [Model ERD](diagrams/models/erd.md) | Room entities, columns and relations (from `app/schemas/.../8.json`) |
+| [Model ERD](diagrams/models/erd.md) | Room entities, columns and relations (from `app/schemas/.../9.json`) |
 | [Data layer](diagrams/helper/EasyDiaryDbHelper.ko.md) | `AppDatabase` · DAO · DataSource · Repository flow (Korean) |
 | [Fingerprint lock screen](diagrams/activities/FingerprintLockActivity.ko.md) | `FingerprintLockActivity` entry points and authentication flow (Korean) |
+| [Architecture and Storage (Wiki)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Architecture-and-Storage) | Reader-facing summary of ADR-0002 and the model ERD |
+
+These documents are the source: the wiki page [Architecture and Storage](https://github.com/hanjoongcho/aaf-easydiary/wiki/Architecture-and-Storage) summarizes ADR-0002 and the ERD for people who are reading the wiki first, so when the schema changes, update the ADR and the ERD here and let the wiki follow.
 
 ## ADR Guide
 * Title / filename: e.g. `docs/adr/0001-short-title.ko.md`
