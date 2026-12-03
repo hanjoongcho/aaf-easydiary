@@ -2,7 +2,7 @@ package me.blog.korn123.easydiary.presentation.dday.components
 
 import me.blog.korn123.easydiary.domain.model.DDay
 
-/** Which of the three lights of a D-Day card is lit: today, a day that has passed, or a day still to come. */
+/** The state a D-Day card shows: today, a day that has passed, or a day still to come. */
 enum class DDayHighlight { TODAY, ELAPSED, UPCOMING }
 
 /**
