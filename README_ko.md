@@ -1,7 +1,10 @@
 # Easy Diary
+
+[English](README.md) · **한국어**
+
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
-[![License][licensesvg]][THIRDPARTY.md]
+[![License][licensesvg]][LICENSE]
 
 <img src="screenshots/ic_launcher.png" >
 
@@ -14,39 +17,54 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 <a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>     
 
 ## 개인정보 처리방침 
-* [Easy Diary 개인정보 처리방침](https://hanjoongcho.github.io/aaf-easydiary/Privacy)
+* [Easy Diary 개인정보 처리방침](https://hanjoongcho.github.io/aaf-easydiary/Privacy_ko)
   
 ## 사용자 매뉴얼  
 2023년 기준으로 사용자 매뉴얼은 Notion과 YouTube에서 제공됩니다.  
 * [Easy Diary 매뉴얼 v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
 
-## 개발자 문서
-* [가이드](./docs/README.md)
+## 문서
+* [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
+* [자주 묻는 질문](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EC%9E%90%EC%A3%BC-%EB%AC%BB%EB%8A%94-%EC%A7%88%EB%AC%B8)
+* [빌드 가이드](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B9%8C%EB%93%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [ADR 및 다이어그램 가이드](./docs/README.ko.md) — 아키텍처 결정과 다이어그램 기록 방식
 
 ## 스타 히스토리
 [![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## 주요 기능
 ### ✍ 다이어리 작성 및 편집
-* 키보드 또는 음성 인식을 사용하여 일기를 작성하거나 편집합니다.
+* 키보드 또는 음성 인식을 사용하여 일기를 작성하거나 편집합니다. Markdown 문법과 미리보기를 지원합니다.
 ### 🔍 다이어리 검색
 * 저장된 일기를 빠르게 검색합니다. 일치하는 키워드가 강조 표시되어 쉽게 확인할 수 있습니다.
 ### 📅 캘린더
 * 내장된 캘린더를 통해 날짜별로 정리된 일기를 확인합니다.
 ### 🕒 타임라인
 * 시간순 타임라인에서 일기 항목을 탐색합니다.
+### 🏷 태그
+* 일기 하나에 여러 개의 태그를 붙이고, 태그 목록을 관리하고, 태그별로 일기를 걸러 볼 수 있습니다.
+### 🎯 심벌
+* 날씨·기분·일상·할 일·음식·여가·풍경·기호·국기 9개 계열, 약 300종의 기본 심벌로 일기를 표시합니다(FOSS 빌드는 날씨·할 일 계열만 제공).
+### 📊 대시보드
+* 전체 기간·지난 30일·지난 7일 기준 심벌과 태그 순위, 히트맵이 딸린 연속 기록, 일기 트리, D-Day(BETA), ‘과거의 오늘’을 한 화면에서 봅니다.
+### ⏰ 스케줄 및 알림
+* 일기 작성 알림과 자동 백업(데이터베이스, Google Play 빌드는 Google Drive, 또는 선택한 폴더로 전체 아카이브)을 지정한 시각에 정확히 실행하도록 등록합니다.
+### 📷 사진 및 스케치
+* 일기에 사진이나 스케치를 첨부하고, 대시보드에서 사진을 하이라이트로 보여 주며, 전체 화면 뷰어로 엽니다.
 ### 🃏 다이어리 엽서
 * 일기와 사진을 사용하여 아름다운 엽서를 만들어 친구들과 공유하세요. 기념일이나 명절 인사말에 안성맞춤입니다.
 ### 🔒 잠금
 * PIN 번호 또는 지문 인식을 통해 일기를 안전하게 보호하세요.
 ### 🎨 앱 테마
-* 171가지 컬러 테마 중에서 선택하거나 색상 선택기를 사용하여 텍스트 및 배경색을 맞춤 설정하세요.
+* 192가지 컬러 테마 중에서 선택하거나 색상 선택기를 사용하여 텍스트 및 배경색을 맞춤 설정하세요.
 ### 🔤 폰트
 * 커스텀 TTF 폰트를 지원합니다. Easy Diary 폰트 디렉토리에 추가하기만 하면 앱에서 바로 사용할 수 있습니다.
 ### 📊 차트
-* 막대 차트를 통해 시간에 따른 일기 작성 습관을 시각화합니다.
+* 심벌별 TOP 10, 태그별 TOP 10, 심벌 전체 사용량, 하루 중 일기를 쓴 시간대까지 네 가지 차트를 제공합니다.
 ### 💾 백업 및 복구
-* Google Drive를 사용하여 첨부된 사진을 포함한 모든 콘텐츠를 안전하게 백업하고 복구하세요.
+* 데이터베이스·태그·스케줄·첨부 사진을 앱 내부 저장소나 선택한 폴더로 백업합니다. 원하면 비밀번호를 걸어(AES-256) ZIP으로 암호화할 수 있고, Google Play 빌드는 Google Drive 백업도 지원합니다.
+
+백업 및 복구, 잠금, 심벌·태그, 스케줄은 **[위키 홈](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에 자세히 정리되어 있습니다.
 
 ## 미리보기 (2018 ~ 현재)
 ### 개요
@@ -172,9 +190,15 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 ### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
 * stikice (https://github.com/stikice)  
 
-### Chinese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)
+### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)
 * liuteng-sy (https://github.com/liuteng-sy)  
 * WAining (https://github.com/WAining)  
+
+### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
+* Google Translation Robot  
+
+### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
+* Google Translation Robot  
 
 ## 기여하기
 * [기여 가이드](Contributing.md)
@@ -185,5 +209,4 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE
-[README.md]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/README.md
 [THIRDPARTY.md]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/THIRDPARTY.md
