@@ -190,15 +190,6 @@ class BaseDevViewModel
             enableDebugOptionVisibleTreeStatus = newValue
         }
 
-        var enableDebugOptionVisibleChartStock by mutableStateOf(config.enableDebugOptionVisibleChartStock)
-            private set
-
-        fun toggleDebugOptionVisibleChartStock() {
-            val newValue = enableDebugOptionVisibleChartStock.not()
-            config.enableDebugOptionVisibleChartStock = newValue
-            enableDebugOptionVisibleChartStock = newValue
-        }
-
         var enableDebugOptionVisibleChartWeight by mutableStateOf(config.enableDebugOptionVisibleChartWeight)
             private set
 

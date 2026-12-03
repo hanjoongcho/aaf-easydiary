@@ -1247,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Вес</string>
-    <string name="dashboard_chart_stock">Акции</string>
     <string name="backup_full_password_title">Пароль резервной копии (необязательно)</string>
     <string name="backup_full_password_description">Введите пароль для шифрования файла резервной копии. Оставьте поле пустым, чтобы создать копию без пароля.\nПароль невозможно восстановить, если вы его забудете.</string>
     <string name="backup_full_password_hint">Пароль</string>

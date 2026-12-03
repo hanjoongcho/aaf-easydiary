@@ -1247,7 +1247,6 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Peso</string>
-    <string name="dashboard_chart_stock">Acciones</string>
     <string name="backup_full_password_title">Contraseña de la copia de seguridad (opcional)</string>
     <string name="backup_full_password_description">Introduce una contraseña para cifrar el archivo de copia de seguridad. Déjalo vacío para hacer la copia sin contraseña.\nLa contraseña no se puede recuperar si la olvidas.</string>
     <string name="backup_full_password_hint">Contraseña</string>

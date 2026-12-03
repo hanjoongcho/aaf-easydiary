@@ -1247,7 +1247,6 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">Gewicht</string>
-    <string name="dashboard_chart_stock">Aktien</string>
     <string name="backup_full_password_title">Backup-Passwort (optional)</string>
     <string name="backup_full_password_description">Geben Sie ein Passwort ein, um die Sicherungsdatei zu verschlüsseln. Leer lassen, um ohne Passwort zu sichern.\nDas Passwort kann nicht wiederhergestellt werden, wenn Sie es vergessen.</string>
     <string name="backup_full_password_hint">Passwort</string>

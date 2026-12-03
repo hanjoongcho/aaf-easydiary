@@ -249,18 +249,6 @@ class DashboardActivity : EasyDiaryActivity() {
                 )
             }
 
-            // 16. Chart Stock
-            if (config.enableDebugOptionVisibleChartStock) {
-                binding.statistics5.visibility = View.VISIBLE
-                replace(
-                    R.id.statistics5,
-                    StockLineChartFragment().apply {
-                        val args = Bundle()
-                        args.putString(ChartConstants.CHART_TITLE, getString(R.string.dashboard_chart_stock))
-                        arguments = args
-                    },
-                )
-            }
             // Commit
             commit()
         }
@@ -276,14 +264,12 @@ class DashboardActivity : EasyDiaryActivity() {
                 statistics1.layoutParams.width = it
                 statistics2.layoutParams.width = it
                 statistics4.layoutParams.width = it
-                statistics5.layoutParams.width = it
                 statistics6.layoutParams.width = it
                 if (isLandScape()) {
                     val height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight()
                     statistics1.layoutParams.height = height
                     statistics2.layoutParams.height = height
                     statistics4.layoutParams.height = height
-                    statistics5.layoutParams.height = height
                     statistics6.layoutParams.height = height
                 }
             }

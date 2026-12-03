@@ -1247,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">体重</string>
-    <string name="dashboard_chart_stock">株価</string>
     <string name="backup_full_password_title">バックアップのパスワード (任意)</string>
     <string name="backup_full_password_description">バックアップファイルを暗号化するパスワードを入力してください。空欄のままにすると、パスワードなしでバックアップします。\nパスワードを忘れると復元できません。</string>
     <string name="backup_full_password_hint">パスワード</string>

@@ -1887,11 +1887,6 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
 //        preferenceMap[AAF_PIN_LOCK_PAUSE_MILLIS] = aafPinLockPauseMillis
 //        preferenceMap[AAF_THEME_CHANGE] = isThemeChanged
 
-        // Dev properties
-        preferenceMap[DEV_STOCK_CHART_OPTIONS_FROM_MILLIS] = devStockChartOptionFromMillis
-        preferenceMap[DEV_STOCK_ENABLE_EVALUATE_PRICE] = devStockEnableEvaluatePrice
-        preferenceMap[DEV_STOCK_ENABLE_PRINCIPAL_HIGHLIGHT] = devStockEnablePrincipalHighlight
-
         // Easy Diary properties
         preferenceMap[SETTING_FONT_NAME] = settingFontName
 //        preferenceMap[APP_LOCK_SAVED_PASSWORD] = aafPinLockSavedPassword
@@ -1950,7 +1945,6 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
         preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_ALARM_SEQUENCE] = enableDebugOptionVisibleAlarmSequence
         preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_TREE_STATUS] = enableDebugOptionVisibleTreeStatus
         preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_WEIGHT] = enableDebugOptionVisibleChartWeight
-        preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_STOCK] = enableDebugOptionVisibleChartStock
         preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_FONT_PREVIEW_EMOJI] = enableDebugOptionVisibleFontPreviewEmoji
         preferenceMap[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_TEMPORARY_DIARY] = enableDebugOptionVisibleTemporaryDiary
         preferenceMap[SETTING_ENABLE_JETPACK_ROOM_DATABASE] = enableJetpackRoomDatabase
@@ -1981,10 +1975,6 @@ fun Context.jsonStringToPreference(jsonString: String) {
 
 //        map[AAF_PIN_LOCK_PAUSE_MILLIS]?.let { aafPinLockPauseMillis = (it as? Double)?.toLong() ?: aafPinLockPauseMillis }
 //        map[AAF_THEME_CHANGE]?.let { isThemeChanged = it as? Boolean ?: isThemeChanged }
-
-        map[DEV_STOCK_CHART_OPTIONS_FROM_MILLIS]?.let { devStockChartOptionFromMillis = (it as? Double)?.toLong() ?: devStockChartOptionFromMillis }
-        map[DEV_STOCK_ENABLE_EVALUATE_PRICE]?.let { devStockEnableEvaluatePrice = it as? Boolean ?: devStockEnableEvaluatePrice }
-        map[DEV_STOCK_ENABLE_PRINCIPAL_HIGHLIGHT]?.let { devStockEnablePrincipalHighlight = it as? Boolean ?: devStockEnablePrincipalHighlight }
 
         map[SETTING_FONT_NAME]?.let { settingFontName = it as? String ?: settingFontName }
 //        map[APP_LOCK_SAVED_PASSWORD]?.let { aafPinLockSavedPassword = it as? String ?: aafPinLockSavedPassword }
@@ -2043,7 +2033,6 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_ALARM_SEQUENCE]?.let { enableDebugOptionVisibleAlarmSequence = it as? Boolean ?: enableDebugOptionVisibleAlarmSequence }
         map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_TREE_STATUS]?.let { enableDebugOptionVisibleTreeStatus = it as? Boolean ?: enableDebugOptionVisibleTreeStatus }
         map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_WEIGHT]?.let { enableDebugOptionVisibleChartWeight = it as? Boolean ?: enableDebugOptionVisibleChartWeight }
-        map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_STOCK]?.let { enableDebugOptionVisibleChartStock = it as? Boolean ?: enableDebugOptionVisibleChartStock }
         map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_FONT_PREVIEW_EMOJI]?.let { enableDebugOptionVisibleFontPreviewEmoji = it as? Boolean ?: enableDebugOptionVisibleFontPreviewEmoji }
         map[SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_TEMPORARY_DIARY]?.let { enableDebugOptionVisibleTemporaryDiary = it as? Boolean ?: enableDebugOptionVisibleTemporaryDiary }
         map[SETTING_ENABLE_JETPACK_ROOM_DATABASE]?.let { enableJetpackRoomDatabase = it as? Boolean ?: enableJetpackRoomDatabase }

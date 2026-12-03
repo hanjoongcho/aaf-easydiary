@@ -197,13 +197,6 @@
                         android:layout_height="500dp"
                         android:orientation="vertical"
                         android:visibility="gone" />
-
-                    <LinearLayout
-                        android:id="@+id/statistics5"
-                        android:layout_width="match_parent"
-                        android:layout_height="500dp"
-                        android:orientation="vertical"
-                        android:visibility="gone" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </HorizontalScrollView>
         </LinearLayout>

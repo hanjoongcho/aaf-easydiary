@@ -1247,7 +1247,6 @@
     <string name="dashboard_daily_symbol_count">×%d</string>
     <string name="dashboard_daily_symbol_overflow">+%d</string>
     <string name="dashboard_chart_weight">體重</string>
-    <string name="dashboard_chart_stock">股票</string>
     <string name="backup_full_password_title">備份密碼 (選填)</string>
     <string name="backup_full_password_description">輸入用於加密備份檔案的密碼。留空則不使用密碼進行備份。\n忘記密碼後將無法還原。</string>
     <string name="backup_full_password_hint">密碼</string>

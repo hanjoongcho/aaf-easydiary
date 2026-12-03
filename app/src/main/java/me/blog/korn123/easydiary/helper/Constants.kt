@@ -532,8 +532,6 @@ const val SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_ALARM_SEQUENCE =
     "setting_debug_option_visible_alarm_sequence"
 const val SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_WEIGHT =
     "setting_debug_option_visible_chart_weight"
-const val SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_CHART_STOCK =
-    "setting_debug_option_visible_chart_stock"
 const val SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_FONT_PREVIEW_EMOJI =
     "setting_debug_option_visible_font_preview_emoji"
 const val SETTING_DEBUG_OPTION_DISPLAY_VISIBLE_TEMPORARY_DIARY =
@@ -665,9 +663,6 @@ const val AAF_THEME_CHANGE = "aaf_theme_change"
  *   Dev
  *
  ***************************************************************************************************/
-const val DEV_STOCK_CHART_OPTIONS_FROM_MILLIS = "devStockChartOptionsFromMillis"
-const val DEV_STOCK_ENABLE_EVALUATE_PRICE = "devStockEnableEvaluatePrice"
-const val DEV_STOCK_ENABLE_PRINCIPAL_HIGHLIGHT = "devStockEnablePrincipalHighlight"
 const val DEV_SYNC_SYMBOL_USER_CUSTOM_SYNC_DOCS = 10025
 const val DEV_SYNC_SYMBOL_USER_CUSTOM_SYNC_FICS = 10030
 const val DEV_SYNC_SYMBOL_USER_CUSTOM_SYNC_KOSPI = 10031
@@ -826,7 +821,6 @@ object ChartConstants {
 object StatisticsConstants {
     const val CHART_MODE = "chart_mode"
     const val MODE_SINGLE_LINE_CHART_WEIGHT = "mode_single_line_chart_weight"
-    const val MODE_SINGLE_LINE_CHART_STOCK = "mode_single_line_chart_stock"
     const val MODE_SINGLE_BAR_CHART_SYMBOL = "mode_single_bar_chart_symbol"
     const val MODE_SINGLE_BAR_CHART_WRITING = "mode_single_bar_chart_writing"
     const val MODE_SINGLE_HORIZONTAL_BAR_CHART_TAG = "mode_single_horizontal_bar_chart_tag"
