@@ -132,7 +132,7 @@ No, audio and video cannot be added to your entries at the moment. Photos, camer
 
 ## Can I use the app in landscape?
 
-- Yes. Both the editor and the reading view have landscape layouts. The reading view shows the entry and its photos side by side.
+- Yes. The editor has its own landscape layout, and the main list, gallery and postcard screens show more columns in landscape. The reading screen keeps its scrolling layout in landscape.
 
 ---
 
