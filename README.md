@@ -60,7 +60,7 @@ As of 2023, user manuals are available on Notion and YouTube.
 ### 🔤 Fonts
 * Support for custom TTF fonts. Simply add them to the Easy Diary font directory to use them in the app.
 ### 📊 Charts
-* Four charts: top 10 by symbol, top 10 by tag, the use of every symbol, and the hours of the day you write.
+* Three charts: the hours of the day you write, the use of every symbol, and top 10 by tag.
 ### 💾 Backup & Restore
 * Back up the database, tags, schedules and attached photos to the app's own storage or a folder you pick, optionally as a password-protected (AES-256) ZIP; Google Drive backup is in the Google Play build.
 
