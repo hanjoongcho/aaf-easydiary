@@ -887,7 +887,6 @@
     <string name="category_symbol">符号</string>
     <string name="statistics_creation_time">按创作时间统计</string>
     <string name="statistics_symbol_all">按符号统计</string>
-    <string name="statistics_symbol_top_ten">排名前十的符号</string>
     <string name="statistics_symbol_empty">还没有使用过符号。为日记选择符号后，这里会按使用次数从多到少显示。</string>
     <string name="statistics_symbol_more">另有 %d 个</string>
     <string name="statistics_tag_top_ten">按标签的前十名统计</string>

@@ -19,7 +19,6 @@ import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.fragments.StockLineChartFragment
 import me.blog.korn123.easydiary.fragments.SymbolBarChartFragment
-import me.blog.korn123.easydiary.fragments.SymbolHorizontalBarChartFragment
 import me.blog.korn123.easydiary.fragments.TagHorizontalBarChartFragment
 import me.blog.korn123.easydiary.fragments.WeightLineChartFragment
 import me.blog.korn123.easydiary.fragments.WritingBarChartFragment
@@ -78,10 +77,6 @@ class StatisticsActivity : ChartBase() {
                         switchChart(SymbolBarChartFragment(), R.string.statistics_symbol_all)
                     }
 
-                    R.id.barChart3 -> {
-                        switchChart(SymbolHorizontalBarChartFragment(), R.string.statistics_symbol_top_ten)
-                    }
-
                     R.id.barChart4 -> {
                         switchChart(TagHorizontalBarChartFragment(), R.string.statistics_tag_top_ten)
                     }
@@ -95,14 +90,13 @@ class StatisticsActivity : ChartBase() {
             FontUtils.setFontsTypeface(this@StatisticsActivity, null, this.root, true)
             barChart.setOnClickListener(customItemClickListener)
             barChart2.setOnClickListener(customItemClickListener)
-            barChart3.setOnClickListener(customItemClickListener)
             barChart4.setOnClickListener(customItemClickListener)
         }
     }
 
     private fun openCustomOptionMenu() {
         FontUtils.setFontsTypeface(this@StatisticsActivity, null, popupMenuBinding.root, true)
-        // Bound the menu to the space left on screen, so the fourth chart of the menu scrolls into view in
+        // Bound the menu to the space left on screen, so the last chart of the menu scrolls into view in
         // landscape instead of being cut off below the screen.
         val popupMenuAnchor = findViewById<View>(R.id.toolbar)
         popupMenuBinding.menuScroll.maxContentHeight = EasyDiaryUtils.optionMenuMaxHeight(popupMenuAnchor)
@@ -115,7 +109,6 @@ class StatisticsActivity : ChartBase() {
         popupMenuBinding.run {
             updateDrawableColorInnerCardView(imgBarChart)
             updateDrawableColorInnerCardView(imgBarChart2)
-            updateDrawableColorInnerCardView(imgBarChart3)
             updateDrawableColorInnerCardView(imgBarChart4)
         }
     }
@@ -131,9 +124,8 @@ class StatisticsActivity : ChartBase() {
                     StatisticsConstants.MODE_SINGLE_LINE_CHART_STOCK -> "Stock"
                     StatisticsConstants.MODE_SINGLE_BAR_CHART_SYMBOL -> getString(R.string.statistics_symbol_all)
                     StatisticsConstants.MODE_SINGLE_BAR_CHART_WRITING -> getString(R.string.statistics_creation_time)
-                    StatisticsConstants.MODE_SINGLE_HORIZONTAL_BAR_CHART_SYMBOL -> getString(R.string.statistics_symbol_top_ten)
                     StatisticsConstants.MODE_SINGLE_HORIZONTAL_BAR_CHART_TAG -> getString(R.string.statistics_tag_top_ten)
-                    else -> getString(R.string.statistics_symbol_top_ten)
+                    else -> getString(R.string.statistics_creation_time)
                 }
         }
     }
@@ -145,9 +137,8 @@ class StatisticsActivity : ChartBase() {
                 StatisticsConstants.MODE_SINGLE_LINE_CHART_STOCK -> StockLineChartFragment()
                 StatisticsConstants.MODE_SINGLE_BAR_CHART_SYMBOL -> SymbolBarChartFragment()
                 StatisticsConstants.MODE_SINGLE_BAR_CHART_WRITING -> WritingBarChartFragment()
-                StatisticsConstants.MODE_SINGLE_HORIZONTAL_BAR_CHART_SYMBOL -> SymbolHorizontalBarChartFragment()
                 StatisticsConstants.MODE_SINGLE_HORIZONTAL_BAR_CHART_TAG -> TagHorizontalBarChartFragment()
-                else -> SymbolHorizontalBarChartFragment()
+                else -> WritingBarChartFragment()
             }
         supportFragmentManager.run {
             beginTransaction().run {

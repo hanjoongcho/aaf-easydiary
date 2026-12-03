@@ -887,7 +887,6 @@
     <string name="category_symbol">Symbol</string>
     <string name="statistics_creation_time">Statistik nach Erstellungszeit</string>
     <string name="statistics_symbol_all">Alle Statistiken nach Symbolen</string>
-    <string name="statistics_symbol_top_ten">Top-10-Statistik nach Symbolen</string>
     <string name="statistics_symbol_empty">Noch kein Symbol verwendet. Wählen Sie ein Symbol für Ihre Einträge, dann werden die meistgenutzten hier aufgelistet.</string>
     <string name="statistics_symbol_more">und %d weitere</string>
     <string name="statistics_tag_top_ten">Top-10-Statistik nach Tags</string>

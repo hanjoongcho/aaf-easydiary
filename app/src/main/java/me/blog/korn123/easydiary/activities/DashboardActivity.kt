@@ -225,18 +225,7 @@ class DashboardActivity : EasyDiaryActivity() {
                 },
             )
 
-            // 14. Statistics-Symbol TopTen
-            val symbolTopTenTitle = getString(R.string.statistics_symbol_top_ten)
-            replace(
-                R.id.statistics3,
-                SymbolHorizontalBarChartFragment().apply {
-                    val args = Bundle()
-                    args.putString(ChartConstants.CHART_TITLE, symbolTopTenTitle)
-                    arguments = args
-                },
-            )
-
-            // 14-1. Statistics-Tag TopTen
+            // 14. Statistics-Tag TopTen
             val tagTopTenTitle = getString(R.string.statistics_tag_top_ten)
             replace(
                 R.id.statistics6,
@@ -286,7 +275,6 @@ class DashboardActivity : EasyDiaryActivity() {
             getDashboardCardWidth(0.95F).also {
                 statistics1.layoutParams.width = it
                 statistics2.layoutParams.width = it
-                statistics3.layoutParams.width = it
                 statistics4.layoutParams.width = it
                 statistics5.layoutParams.width = it
                 statistics6.layoutParams.width = it
@@ -294,7 +282,6 @@ class DashboardActivity : EasyDiaryActivity() {
                     val height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight()
                     statistics1.layoutParams.height = height
                     statistics2.layoutParams.height = height
-                    statistics3.layoutParams.height = height
                     statistics4.layoutParams.height = height
                     statistics5.layoutParams.height = height
                     statistics6.layoutParams.height = height
