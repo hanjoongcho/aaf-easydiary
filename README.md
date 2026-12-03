@@ -1,7 +1,10 @@
 # Easy Diary
+
+**English** · [한국어](README_ko.md)
+
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
-[![License][licensesvg]][THIRDPARTY.md]
+[![License][licensesvg]][LICENSE]
 
 <img src="screenshots/ic_launcher.png" >
 
@@ -20,33 +23,48 @@ Download the latest APK from the [Releases](https://github.com/hanjoongcho/aaf-e
 As of 2023, user manuals are available on Notion and YouTube.  
 * [Easy Diary Manual v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
 
-## Developer Documentation
-* [Guide](./docs/README.en.md)
+## Documentation
+* [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
+* [FAQ](https://github.com/hanjoongcho/aaf-easydiary/wiki/FAQ)
+* [Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide)
+* [ADR and Diagram Guide](./docs/README.en.md) — how architecture decisions and diagrams are recorded
 
 ## Star History
 [![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## Features
 ### ✍ Diary Writing & Editing
-* Create or edit entries using the keyboard or voice recognition.
+* Create or edit entries using the keyboard or voice recognition, with Markdown syntax and a preview.
 ### 🔍 Diary Search
 * Quickly retrieve saved entries. Matching keywords are highlighted for easy identification.
 ### 📅 Calendar
 * View your entries organized by date using the built-in calendar.
 ### 🕒 Timeline
 * Browse your diary entries in a chronological timeline.
+### 🏷 Tags
+* Attach several tags to one entry, manage the tag list, and filter entries by tag.
+### 🎯 Symbols
+* Mark entries with one of about 300 built-in symbols in nine families: weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags (the FOSS build has the weather and task families).
+### 📊 Dashboard
+* See lifetime, last month and last week rankings of symbols and tags, a writing streak with a heatmap, a diary tree, a D-Day counter (BETA) and "On This Day" in one place.
+### ⏰ Schedules & Notifications
+* Register diary-writing reminders and automatic backups (database, Google Drive in the Google Play build, or a full archive to a folder you pick) that run at an exact time.
+### 📷 Photos & Sketches
+* Attach photos or a sketch to an entry, show photos as a highlight on the dashboard, and open them in a full-screen viewer.
 ### 🃏 Diary Postcards
 * Create beautiful postcards using your entries and photos to share with friends. Perfect for anniversaries or holiday greetings.
 ### 🔒 Lock
 * Secure your diary with a PIN (Personal Identification Number) or fingerprint recognition.
 ### 🎨 Application Themes
-* Choose from 171 color themes or use the color picker to customize text and background colors.
+* Choose from 192 color themes or use the color picker to customize text and background colors.
 ### 🔤 Fonts
 * Support for custom TTF fonts. Simply add them to the Easy Diary font directory to use them in the app.
 ### 📊 Charts
-* Visualize your diary writing habits over time with bar charts.
-###  💾 Backup & Restore
-* Securely back up and restore all content, including attached photos, using Google Drive.
+* Four charts: top 10 by symbol, top 10 by tag, the use of every symbol, and the hours of the day you write.
+### 💾 Backup & Restore
+* Back up the database, tags, schedules and attached photos to the app's own storage or a folder you pick, optionally as a password-protected (AES-256) ZIP; Google Drive backup is in the Google Play build.
+
+Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Previews (2018 ~ Present)
 ### Overview
@@ -132,83 +150,35 @@ As of 2023, user manuals are available on Notion and YouTube.
 </p>
 
 ## How to Build
-### GMS Flavor
-To build the GMS (Google Mobile Services) flavor, you must configure your Google project settings and manually import weather icons from Flaticon.
+The FOSS flavor builds out of the box, with nothing but Android Studio. The Google (GMS) flavors need an OAuth client ID and flavor-specific icon resources that are not in the repository.
 
-```
-Step 1. Fork or download the 'aaf-easydiary' project.
-Step 2. Import the project into Android Studio.
-Step 3. Configure 'storeFile' and 'storePassword' in your 'local.properties' file.
-       +++++++ local.properties +++++++++++++++++++++++++++++++++++
-       storeFile=your signing key location
-       storePassword=your password
-       ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-       +++++++ example ++++++++++++++++++++++++++++++++++++++++++++
-       storeFile=C:/dev/android/app-signing.jks
-       storePassword=sjdiSDAss3!@#
-       ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-       If you do not have a signing key, you can generate one here:
-       https://developer.android.com/studio/publish/app-signing#generate-key
-Step 4. Download SVG images from Flaticon using the link below.
-Step 5. Import the 10 SVG files into your project.
-       Right-click project > New > Vector Asset... (Set Res Directory to 'gms')
-       Resource mapping:
-       clouds-and-sun.svg -> ic_clouds_and_sun.xml
-       umbrella-1.svg     -> ic_umbrella_1.xml
-       sunny.svg          -> ic_sunny.xml
-       stars-2.svg        -> ic_stars_2.xml
-       snowing.svg        -> ic_snowing.xml
-       raindrops.svg      -> ic_raindrops.xml
-       rainbow.svg        -> ic_rainbow.xml
-       night-rain.svg     -> ic_night_rain.xml
-       moon-9.svg         -> ic_moon_9.xml
-       bolt.svg           -> ic_bolt.xml
-Step 6. Enable the Google Drive API:
-       https://console.developers.google.com/
-Step 7. Create an OAuth 2.0 Client ID:
-       https://console.developers.google.com/
-Step 8. Define your OAuth 2.0 Client ID in '/app/src/gms/res/values/keys.xml':
-       <resources>
-           <string name="oauth_request_id_token">YOUR_CLIENT_ID.apps.googleusercontent.com</string>
-       </resources>          
-Step 9. Build the project in Android Studio.
-       a. Build > Select Build Variant
-       b. Select 'gmsDevRelease' and run.
-```
-[Download 'weather-set-2' SVG images from Flaticon](https://www.flaticon.com/packs/weather-set-2)
+* FOSS (`foss`) — no extra setup: `./gradlew assembleFossRelease`
+* GMS (`gmsDev`, `gmsProd`, `lab`) — needs an OAuth client ID in `keys.xml` and the ten Flaticon weather icons; `gmsProd` also needs the symbol drawables that `.gitignore` keeps out of the repository
 
-### FOSS Flavor
-The FOSS (Free and Open Source Software) flavor requires no additional configuration. Note that Google Drive backup is unavailable in this version as it excludes Google Mobile Services. It also uses a simpler set of weather icons.  
-
-*Note: New features are prioritized for the GMS flavor and may be delayed in the FOSS version.*
-
-```
-Step 1. Fork or download the 'aaf-easydiary' project.
-Step 2. Import the project into Android Studio.
-Step 3. Configure 'storeFile' and 'storePassword' in your 'local.properties' file.
-Step 4. Build the project in Android Studio.
-       a. Build > Select Build Variant
-       b. Select 'fossRelease' and run.
-```
+Signing keys (`local.properties`), requirements, per-flavor icon lists and build commands are in the **[Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide)**.
+The rest of the documentation, including backup and lock details, is at the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Translation
 Special thanks to everyone who helped translate this app. Currently supported languages include:   
 
-### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)     
+* Pickle (AI assistant)  
+* Gemini (AI assistant)  
+
+### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)  
 * hanjoongcho (https://github.com/hanjoongcho)  
 
 ### English [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml)  
-* Google Translation Robot  
+* hanjoongcho (https://github.com/hanjoongcho)  
 
-### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)   
+### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)  
 * ScratchBuild (https://github.com/ScratchBuild)  
 
 ### German [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml)  
 * fulmeek (https://github.com/fulmeek)  
 
 ### Italian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml)  
-* FrancescoFernicola (https://github.com/FrancescoFernicola)
-* margherita-martinelli (https://github.com/margherita-martinelli)
+* FrancescoFernicola (https://github.com/FrancescoFernicola)  
+* margherita-martinelli (https://github.com/margherita-martinelli)  
 * antcont (https://github.com/antcont)  
 
 ### French [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml)  
@@ -222,10 +192,18 @@ Special thanks to everyone who helped translate this app. Currently supported la
 
 ### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
 * stikice (https://github.com/stikice)  
+* Nikita Epifanov  
 
-### Chinese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)
-* liuteng-sy (https://github.com/liuteng-sy)  
+### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)  
 * WAining (https://github.com/WAining)  
+* liuteng-sy (https://github.com/liuteng-sy)  
+* Nriver (https://github.com/Nriver)  
+
+### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
+* ei9 (https://github.com/ei9)  
+
+### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
+* Khahory (https://github.com/Khahory)  
 
 ## Contributing
 * [Contributing](Contributing.md)
@@ -236,5 +214,4 @@ Special thanks to everyone who helped translate this app. Currently supported la
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE
-[README_ko.md]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/README_ko.md
 [THIRDPARTY.md]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/THIRDPARTY.md
