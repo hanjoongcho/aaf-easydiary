@@ -806,6 +806,17 @@
         Prise en charge du repli et du dépli du panneau inférieur principal et de la section D-Day du tableau de bord
     </string>
 
+    <string name="release_358">
+        v1.4.358.202612040 / 2026.12.04\n
+        Si le mot de passe d\'une sauvegarde planifiée ne peut être déchiffré, aucune sauvegarde non chiffrée n\'est créée et la planification est désactivée avec un avis\n
+        Les réglages de verrouillage par PIN et empreinte sont exclus de la sauvegarde automatique du système et du transfert d\'appareil\n
+        Meilleures indications sur les autorisations d\'alarmes exactes et de notifications ; les planifications ne s\'arrêtent plus quand la connexion Google expire\n
+        Suppression de la demande d\'autorisation de stockage sur Android 7.1–12L\n
+        Statistiques par heure d\'écriture repensées en courbe sur 24 heures avec un résumé par moment de la journée\n
+        Statistiques de tous les symboles repensées en classement complet et graphiques principaux réorganisés\n
+        Symboles répétés du jour regroupés en ×n et carte D-Day avec badge d\'état et jour de la semaine
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

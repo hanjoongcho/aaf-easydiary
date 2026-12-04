@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.358.202612040 (date: 2026.12.04)
+  * Skip the backup and turn the schedule off with a notice when its password cannot be decrypted
+  * Exclude PIN and fingerprint lock settings from OS auto-backup and device transfer
+  * Improve exact alarm and notification permission guidance and keep schedules running after a Google sign-in expires
+  * Remove the storage permission request on Android 7.1–12L
+  * Rebuild writing time statistics as a 24-hour line chart with a time-of-day summary
+  * Rebuild all-symbol statistics as a full ranking list and tidy the main statistics charts
+  * Group repeated daily symbols as ×n and add a status badge and weekday to the D-Day card
+
 # Changes in 1.4.357.202611290 (date: 2026.11.29)
   * Add optional ZIP password encryption for full, Room DB, and scheduled backups
   * Add scheduled full backup to an external folder

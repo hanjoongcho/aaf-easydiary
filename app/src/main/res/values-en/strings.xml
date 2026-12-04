@@ -806,6 +806,17 @@
         Support collapsing and expanding the main bottom sheet and the dashboard D-Day section
     </string>
 
+    <string name="release_358">
+        v1.4.358.202612040 / 2026.12.04\n
+        Skip the backup and turn the schedule off with a notice when its password cannot be decrypted\n
+        Exclude PIN and fingerprint lock settings from OS auto-backup and device transfer\n
+        Improve exact alarm and notification permission guidance and keep schedules running after a Google sign-in expires\n
+        Remove the storage permission request on Android 7.1–12L\n
+        Rebuild writing time statistics as a 24-hour line chart with a time-of-day summary\n
+        Rebuild all-symbol statistics as a full ranking list and tidy the main statistics charts\n
+        Group repeated daily symbols as ×n and add a status badge and weekday to the D-Day card
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

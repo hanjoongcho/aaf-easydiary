@@ -806,6 +806,17 @@
         Ein- und Ausklappen des Haupt-Bottom-Sheets und des D-Day-Bereichs im Dashboard unterstützt
     </string>
 
+    <string name="release_358">
+        v1.4.358.202612040 / 2026.12.04\n
+        Ist das Passwort eines geplanten Backups nicht entschlüsselbar, wird kein unverschlüsseltes Backup erstellt und der Zeitplan mit Hinweis deaktiviert\n
+        PIN- und Fingerabdrucksperre werden vom automatischen OS-Backup und der Geräteübertragung ausgenommen\n
+        Hinweise zu Berechtigungen für exakte Alarme und Benachrichtigungen verbessert; Zeitpläne laufen nach Ablauf der Google-Anmeldung weiter\n
+        Speicherberechtigung unter Android 7.1–12L entfernt\n
+        Statistik nach Schreibzeit als 24-Stunden-Liniendiagramm mit Tageszeit-Zusammenfassung neu gestaltet\n
+        Statistik aller Symbole als vollständige Rangliste neu gestaltet und die wichtigsten Diagramme geordnet\n
+        Wiederholte Tagessymbole als ×n gruppiert, D-Day-Karte mit Status-Badge und Wochentag
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -806,6 +806,17 @@
         Supporto per comprimere ed espandere il pannello inferiore principale e la sezione D-Day della dashboard
     </string>
 
+    <string name="release_358">
+        v1.4.358.202612040 / 2026.12.04\n
+        Se la password di un backup pianificato non è decifrabile, il backup viene saltato e la pianificazione disattivata con un avviso\n
+        Le impostazioni di blocco PIN e impronta sono escluse dal backup automatico del sistema e dal trasferimento su un nuovo dispositivo\n
+        Migliorate le indicazioni sulle autorizzazioni per sveglie esatte e notifiche; le pianificazioni non si fermano più quando l\'accesso a Google scade\n
+        Rimossa la richiesta del permesso di archiviazione su Android 7.1–12L\n
+        Statistiche per ora di scrittura trasformate in un grafico a linee sulle 24 ore con riepilogo per fasce orarie\n
+        Statistiche di tutti i simboli trasformate in un elenco in classifica e grafici principali riordinati\n
+        Simboli ripetuti nel giorno raggruppati come ×n e scheda D-Day con badge di stato e giorno della settimana
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
