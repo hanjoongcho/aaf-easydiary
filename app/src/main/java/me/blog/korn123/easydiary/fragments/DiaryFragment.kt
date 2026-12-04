@@ -117,10 +117,13 @@ class DiaryFragment : Fragment() {
                 }
 
                 setOnPageClickListener { _, position ->
+                    // A page view can still be on screen for a moment after the list it belongs to has been
+                    // replaced, so hold the tap instead of reading the position without a bound check.
+                    val diary = diaryList.getOrNull(position) ?: return@setOnPageClickListener
                     TransitionHelper.startActivityWithTransition(
                         requireActivity(),
                         Intent(requireContext(), DiaryReadingActivity::class.java).apply {
-                            putExtra(DIARY_SEQUENCE, diaryList[position].diaryId)
+                            putExtra(DIARY_SEQUENCE, diary.diaryId)
                             putExtra(DiaryComponentConstants.MODE_FLAG, arguments?.getString(DiaryComponentConstants.MODE_FLAG, DiaryComponentConstants.MODE_PREVIOUS_100))
                         },
                     )
@@ -130,7 +133,7 @@ class DiaryFragment : Fragment() {
                         override fun onPageSelected(position: Int) {
                             super.onPageSelected(position)
                             Handler(Looper.getMainLooper()).postDelayed({
-                                bannerDiary.adapter.notifyDataSetChanged()
+                                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
                             }, 300)
                         }
                     },
@@ -140,9 +143,23 @@ class DiaryFragment : Fragment() {
     }
 
     private fun updateDiary() {
-        lifecycleScope.launch {
+        // The delayed call from onResume() can land after the view was destroyed, and viewLifecycleOwner is
+        // only readable while the view exists.
+        if (view == null) return
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            // applyFilter() reads the entries from the database, so it suspends. Read the result first and only
+            // then replace the list of the dashboard: the page views of the banner stay on screen while the
+            // query runs, and clearing diaryList up front left them tappable over an empty list, which threw
+            // IndexOutOfBoundsException in the page click listener of setupDiary().
+            val filteredDiaries =
+                diaryViewModel.applyFilter(
+                    arguments?.getString(DiaryComponentConstants.MODE_FLAG, DiaryComponentConstants.MODE_PREVIOUS_100),
+                )
+            if (!isAdded || view == null) return@launch
+
             diaryList.clear()
-            diaryList.addAll(diaryViewModel.applyFilter(arguments?.getString(DiaryComponentConstants.MODE_FLAG, DiaryComponentConstants.MODE_PREVIOUS_100)))
+            diaryList.addAll(filteredDiaries)
             binding.layoutDiaryContainer.visibility = if (diaryList.isNotEmpty()) View.VISIBLE else View.GONE
             bannerDiary.data.clear()
             bannerDiary.addData(diaryList)
