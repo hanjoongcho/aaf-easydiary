@@ -10,8 +10,8 @@ plugins {
 }
 
 val appCompileSdk = 37
-val appVersionCode = 358
-val appVersionName = "1.4.358.202612040"
+val appVersionCode = 359
+val appVersionName = "1.4.359.202612xx0"
 
 // AGP 9.0+ / 10.0+ 대응을 위한 ApplicationExtension 적용
 configure<ApplicationExtension> {
