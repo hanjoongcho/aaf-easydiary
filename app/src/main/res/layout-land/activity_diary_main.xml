@@ -17,7 +17,50 @@
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
                 android:background="?attr/colorPrimary"
-                app:popupTheme="@style/AppTheme.PopupOverlay" />
+                app:popupTheme="@style/AppTheme.PopupOverlay" >
+
+                <!--
+                    The unfinished task count. Only this chip opens the list of unfinished diaries, the
+                    toolbar around it takes no touch. The pill background, its stroke, the ripple and the
+                    colours are applied in DiaryMainActivity#updateTaskTodoChip so that they stay readable
+                    against every primary colour, and the chip drops the pill and the chevron when there
+                    is nothing to open.
+                -->
+                <LinearLayout
+                    android:id="@+id/layout_task_todo_chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="4dp"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <com.simplemobiletools.commons.views.MyTextView
+                        android:id="@+id/text_task_todo_chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp"
+                        tools:text="미완료 작업: 3건" />
+
+                    <ImageView
+                        android:id="@+id/image_task_todo_chip_arrow"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="2dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_chevron_right_small"
+                        app:tint="@android:color/white" />
+                </LinearLayout>
+            </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
 
         <LinearLayout
