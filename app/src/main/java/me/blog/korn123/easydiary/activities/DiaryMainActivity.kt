@@ -96,6 +96,7 @@ import me.blog.korn123.easydiary.fragments.PhotoHighlightFragment
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DIARY_MODE
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
+import me.blog.korn123.easydiary.helper.DiaryComponentConstants
 import me.blog.korn123.easydiary.helper.GridItemDecorationDiaryMain
 import me.blog.korn123.easydiary.helper.NOTIFICATION_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_INFO
@@ -173,6 +174,23 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
         }
     }
 
+    /**
+     * The subtitle of the toolbar reports the unfinished tasks, so tapping the toolbar opens them the
+     * same way the dashboard TODO card does: the reading screen lists only unfinished diaries and
+     * starts from the first one because no diary sequence is handed over.
+     */
+    private fun openTaskTodoDiaries() {
+        // A delete selection or a list without unfinished tasks has nothing to open.
+        if (diaryMode != DiaryMode.READ || lastTaskTodoCount <= 0) return
+
+        TransitionHelper.startActivityWithTransition(
+            this,
+            Intent(this, DiaryReadingActivity::class.java).apply {
+                putExtra(DiaryComponentConstants.MODE_FLAG, DiaryComponentConstants.MODE_TASK_TODO)
+            },
+        )
+    }
+
     /***************************************************************************************************
      *   override functions
      *
@@ -186,6 +204,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
         supportActionBar?.run {
             setDisplayShowTitleEnabled(true)
         }
+
+        binding.toolBar.setOnClickListener { openTaskTodoDiaries() }
 
         binding.root.viewTreeObserver.addOnPreDrawListener(
             object :
