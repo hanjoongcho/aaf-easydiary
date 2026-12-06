@@ -213,12 +213,12 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
                 }
         }
 
-        binding.textTaskTodoChip?.run {
+        binding.textTaskTodoChip.run {
             text = getString(R.string.task_todo_count_format, lastTaskTodoCount)
             setTextColor(ColorUtils.setAlphaComponent(contrastColor, if (canOpenTaskTodo) 255 else 200))
         }
 
-        binding.imageTaskTodoChipArrow?.run {
+        binding.imageTaskTodoChipArrow.run {
             visibility = if (canOpenTaskTodo) View.VISIBLE else View.GONE
             imageTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 200))
         }
@@ -257,7 +257,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
 
         // Only the chip opens the unfinished tasks: the rest of the toolbar takes no touch, so a tap
         // next to it does nothing and the menu items keep their own behaviour.
-        binding.layoutTaskTodoChip?.setOnClickListener { openTaskTodoDiaries() }
+        binding.layoutTaskTodoChip.setOnClickListener { openTaskTodoDiaries() }
 
         binding.root.viewTreeObserver.addOnPreDrawListener(
             object :
