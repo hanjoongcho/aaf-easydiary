@@ -4,6 +4,10 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -39,6 +43,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.core.app.ActivityCompat
+import androidx.core.graphics.ColorUtils
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -72,6 +77,7 @@ import me.blog.korn123.easydiary.extensions.confirmPermission
 import me.blog.korn123.easydiary.extensions.diaryMainSpanCount
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
+import me.blog.korn123.easydiary.extensions.getContrastColor
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
@@ -166,18 +172,59 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
         }
 
     private fun updateSubtitle() {
-        supportActionBar?.run {
-            subtitle = when (diaryMode) {
-                DiaryMode.READ -> getString(R.string.task_todo_count_format, lastTaskTodoCount)
-                DiaryMode.DELETE -> null
+        supportActionBar?.subtitle = null
+        updateTaskTodoChip()
+    }
+
+    /**
+     * The unfinished task count is a chip inside the toolbar rather than the action bar subtitle, so
+     * only the chip takes a touch and the toolbar around it keeps no click behaviour of its own.
+     * The colours are derived from the primary colour the toolbar is painted with, so the label stays
+     * readable on a dark, light or custom coloured toolbar. A list without unfinished tasks keeps the
+     * count as plain text, without the pill and the chevron, so that it does not read as a dead button.
+     */
+    private fun updateTaskTodoChip() {
+        val canOpenTaskTodo = diaryMode == DiaryMode.READ && lastTaskTodoCount > 0
+        val contrastColor = config.primaryColor.getContrastColor()
+        val cornerRadius = dpToPixel(12F).toFloat()
+
+        binding.layoutTaskTodoChip.run {
+            visibility = if (diaryMode == DiaryMode.DELETE) View.GONE else View.VISIBLE
+            isClickable = canOpenTaskTodo
+            isFocusable = canOpenTaskTodo
+            background = if (canOpenTaskTodo) {
+                val pill = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = cornerRadius
+                    setColor(ColorUtils.setAlphaComponent(contrastColor, 38))
+                    setStroke(dpToPixel(1F), ColorUtils.setAlphaComponent(contrastColor, 96))
+                }
+                val mask = GradientDrawable().apply {
+                    shape = GradientDrawable.RECTANGLE
+                    cornerRadius = cornerRadius
+                    setColor(Color.WHITE)
+                }
+                RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 64)), pill, mask)
+            } else {
+                null
             }
+        }
+
+        binding.textTaskTodoChip.run {
+            text = getString(R.string.task_todo_count_format, lastTaskTodoCount)
+            setTextColor(ColorUtils.setAlphaComponent(contrastColor, if (canOpenTaskTodo) 255 else 200))
+        }
+
+        binding.imageTaskTodoChipArrow.run {
+            visibility = if (canOpenTaskTodo) View.VISIBLE else View.GONE
+            imageTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 200))
         }
     }
 
     /**
-     * The subtitle of the toolbar reports the unfinished tasks, so tapping the toolbar opens them the
-     * same way the dashboard TODO card does: the reading screen lists only unfinished diaries and
-     * starts from the first one because no diary sequence is handed over.
+     * The chip of the toolbar reports the unfinished tasks, so tapping it opens them the same way the
+     * dashboard TODO card does: the reading screen lists only unfinished diaries and starts from the
+     * first one because no diary sequence is handed over.
      */
     private fun openTaskTodoDiaries() {
         // A delete selection or a list without unfinished tasks has nothing to open.
@@ -205,7 +252,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             setDisplayShowTitleEnabled(true)
         }
 
-        binding.toolBar.setOnClickListener { openTaskTodoDiaries() }
+        // Only the chip opens the unfinished tasks: the rest of the toolbar takes no touch, so a tap
+        // next to it does nothing and the menu items keep their own behaviour.
+        binding.layoutTaskTodoChip.setOnClickListener { openTaskTodoDiaries() }
 
         binding.root.viewTreeObserver.addOnPreDrawListener(
             object :
@@ -283,6 +332,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
 
     override fun onResume() {
         super.onResume()
+        // The toolbar is repainted with the primary colour of the current theme in onResume of the base
+        // activity, so the chip has to pick up that colour again here.
+        updateTaskTodoChip()
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         invalidateOptionsMenu()
         applyBannerContainerMargin()
