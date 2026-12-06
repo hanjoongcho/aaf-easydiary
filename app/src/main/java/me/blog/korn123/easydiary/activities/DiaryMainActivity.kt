@@ -112,8 +112,8 @@ import me.blog.korn123.easydiary.helper.REQUEST_CODE_NOTIFICATION
 import me.blog.korn123.easydiary.helper.SELECTED_SEARCH_QUERY
 import me.blog.korn123.easydiary.helper.SELECTED_SYMBOL_SEQUENCE
 import me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL
-import me.blog.korn123.easydiary.helper.TagPickerConstants
 import me.blog.korn123.easydiary.helper.ScrollDirection
+import me.blog.korn123.easydiary.helper.TagPickerConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
 import me.blog.korn123.easydiary.presentation.main.components.CollapsedBottomSheetButton
@@ -186,36 +186,39 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
     private fun updateTaskTodoChip() {
         val canOpenTaskTodo = diaryMode == DiaryMode.READ && lastTaskTodoCount > 0
         val contrastColor = config.primaryColor.getContrastColor()
-        val cornerRadius = dpToPixel(12F).toFloat()
+        val cornerRadiusPx = dpToPixel(12F).toFloat()
 
         binding.layoutTaskTodoChip.run {
             visibility = if (diaryMode == DiaryMode.DELETE) View.GONE else View.VISIBLE
             isClickable = canOpenTaskTodo
             isFocusable = canOpenTaskTodo
-            background = if (canOpenTaskTodo) {
-                val pill = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    cornerRadius = cornerRadius
-                    setColor(ColorUtils.setAlphaComponent(contrastColor, 38))
-                    setStroke(dpToPixel(1F), ColorUtils.setAlphaComponent(contrastColor, 96))
+            background =
+                if (canOpenTaskTodo) {
+                    val pill =
+                        GradientDrawable().apply {
+                            shape = GradientDrawable.RECTANGLE
+                            cornerRadius = cornerRadiusPx
+                            setColor(ColorUtils.setAlphaComponent(contrastColor, 38))
+                            setStroke(dpToPixel(1F), ColorUtils.setAlphaComponent(contrastColor, 96))
+                        }
+                    val mask =
+                        GradientDrawable().apply {
+                            shape = GradientDrawable.RECTANGLE
+                            cornerRadius = cornerRadiusPx
+                            setColor(Color.WHITE)
+                        }
+                    RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 64)), pill, mask)
+                } else {
+                    null
                 }
-                val mask = GradientDrawable().apply {
-                    shape = GradientDrawable.RECTANGLE
-                    cornerRadius = cornerRadius
-                    setColor(Color.WHITE)
-                }
-                RippleDrawable(ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 64)), pill, mask)
-            } else {
-                null
-            }
         }
 
-        binding.textTaskTodoChip.run {
+        binding.textTaskTodoChip?.run {
             text = getString(R.string.task_todo_count_format, lastTaskTodoCount)
             setTextColor(ColorUtils.setAlphaComponent(contrastColor, if (canOpenTaskTodo) 255 else 200))
         }
 
-        binding.imageTaskTodoChipArrow.run {
+        binding.imageTaskTodoChipArrow?.run {
             visibility = if (canOpenTaskTodo) View.VISIBLE else View.GONE
             imageTintList = ColorStateList.valueOf(ColorUtils.setAlphaComponent(contrastColor, 200))
         }
@@ -254,7 +257,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
 
         // Only the chip opens the unfinished tasks: the rest of the toolbar takes no touch, so a tap
         // next to it does nothing and the menu items keep their own behaviour.
-        binding.layoutTaskTodoChip.setOnClickListener { openTaskTodoDiaries() }
+        binding.layoutTaskTodoChip?.setOnClickListener { openTaskTodoDiaries() }
 
         binding.root.viewTreeObserver.addOnPreDrawListener(
             object :
