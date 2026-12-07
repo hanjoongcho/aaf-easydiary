@@ -1,272 +1,169 @@
-# Easy Diary FAQs
+# FAQ
 
-This is the list of Frequently asked questions for Easy Diary. It is intended to serve as a self-service utility document. This is to aid new users or already existing users of Easy Diary. This document may be updated from time to time to suit any new changes to the software as new developments or changes will be implemented.
+**English** · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/FAQs_ko.md)
+
+Short answers to the questions that come up most. Each answer links to the page that explains it in full.
+
+## Getting started
+
+**Do I need an account or a sign-up?**
+No. Download it and write. There is no registration, no profile, and no server that holds your diary. A Google sign-in is optional and only needed for Google Drive backup or the calendar schedule in the Google Play build.
+
+**Is it free?**
+Yes. Every feature is free, there are no ads, and there are no in-app purchases.
+
+**Where do I download it?**
+From [Google Play](https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary) or [F-Droid](https://f-droid.org/en/packages/me.blog.korn123.easydiary), or install the APK attached to each [GitHub release](https://github.com/hanjoongcho/aaf-easydiary/releases). The GitHub APK is the same build as Google Play.
+
+**Why does the app come with sample entries?**
+So you can see what entries look like with a symbol, photos, a location and a postcard. Open one and use **⋮ → Delete** to remove it; you can also edit it instead.
+
+**Which Android versions are supported?**
+Android 8.0 (API 26) and later.
+
+**Which languages does it speak?**
+Twelve: German, English, Spanish, French, Hindi, Italian, Japanese, Korean, Russian, Santali, and Chinese in both Simplified and Traditional. You can change the language for Easy Diary alone in Settings → Basic Settings.
+
+## Google Play build vs F-Droid build
+
+**Which one should I install?**
+If you use Google Drive or Google Calendar with the app, install the Google Play build (or the APK from GitHub Releases). If you avoid Google services, install the F-Droid build — you lose Google Drive backup, calendar sync and most of the symbol set, and keep the diary, backup-to-file, schedules, tags and charts.
+
+**Can I switch from one to the other in place?**
+No. The two builds are signed with different keys, so Android will not update one over the other. Back up, uninstall, install the other build, restore.
+
+**Why is the F-Droid version behind?**
+New features arrive on the Google Play build first. The F-Droid build has to have the Google parts removed and then pass F-Droid's build, which can take a release or two.
+
+**How do I get automatic updates without Google Play?**
+[Obtainium](https://github.com/ImranR98/Obtainium) can follow the GitHub Releases page: add `hanjoongcho/aaf-easydiary` to it and it will offer each new APK.
+
+## Writing
+
+**Is there a length limit for an entry?**
+No. Write as much as you like; the editor shows a character count while you type.
+
+**Does it support Markdown?**
+Yes, once you turn on **Settings → Basic Settings → Markdown Syntax**. The reading view then renders headings, lists, tables, quotes, code and strikethrough, and URLs and phone numbers in the body are tappable.
+
+**Can I write with my voice?**
+Yes — tap the microphone in the editor and the system speech recognizer turns your speech into text. If your keyboard has a voice input key, that works too.
+
+**Can I attach photos?**
+Yes. In the editor, the photo button opens the gallery; the camera button takes a photo; the sketchpad button lets you draw one. On Android 13 and later you can pick up to 10 photos at once.
+
+**Can I attach audio or video?**
+No. Photos, camera shots and sketches only.
+
+**Can I use it in landscape?**
+Yes. The editor has a landscape layout, and the main list, gallery and postcard screens show more columns in landscape. The reading screen keeps its scrolling layout.
+
+## Lock and encryption
+
+**I set a PIN lock and forgot it. Can I reset it?**
+There is no reset. The PIN is stored on the device only. If you have a backup, uninstall or clear the app's data, then restore the backup; the restored app starts without a lock. Without a backup, the entries cannot be recovered through the app.
+
+**Why is the app lock PIN 4 digits but the diary encryption PIN 6?**
+They do different jobs. The 4-digit PIN locks the app screen; the 6-digit PIN encrypts one entry's title and body. See [Security and Lock](https://github.com/hanjoongcho/aaf-easydiary/wiki/Security-and-Lock) for the reasoning.
+
+**Is there a limit on wrong PIN attempts?**
+No. A wrong app PIN closes the app.
+
+**What exactly does the 6-digit encryption protect?**
+The title and body of that entry, so a leaked backup does not hold them as plain text. Attached photos are not encrypted (they cannot be opened from the app while the entry is encrypted). See [Security and Lock](https://github.com/hanjoongcho/aaf-easydiary/wiki/Security-and-Lock).
+
+**I encrypted an entry and forgot its PIN. Can you help?**
+No. The PIN is not stored anywhere in recoverable form, by design.
+
+**Does an encrypted entry stay encrypted in a backup?**
+Yes. The backup holds the ciphertext and the hash of the PIN; the same PIN opens it on the new phone.
+
+## Backup and restore
+
+**Where is my diary stored?**
+In a database in the app's private storage (`easy_diary.db`), with attached photos in the app's own `AAFactory/EasyDiary/Photos/` folder. Nothing is in shared storage unless you export it there.
+
+**What happens if I uninstall the app?**
+The app's private storage is deleted, and with it the diary and the backups kept inside the app. Export a backup to another location first.
+
+**Does it sync between my phone and tablet?**
+Not automatically. Use a backup (Google Drive, or a file in a folder your other devices can reach) and restore it on the other device. Restoring replaces the data on that device.
+
+**Which backup should I use to move to a new phone?**
+A **full data backup** (it carries photos, fonts and postcards too), then **\[BETA] Recover full data** and finally **Recover diary** on the new phone. See [Backup and Restore](https://github.com/hanjoongcho/aaf-easydiary/wiki/Backup-and-Restore).
+
+**Does the backup include my photos?**
+A full data backup does. A database backup does not — it holds the entries, not the image files.
+
+**Does the backup include my lock settings?**
+No. Neither the app's backup nor (since v1.4.358) Android's own backup carries the PIN or fingerprint lock. A restored phone has no app lock.
+
+**I forgot my backup password. Can I open the file?**
+No. Use an unencrypted backup you made earlier, or accept the loss. Passwords are never stored in a recoverable form.
+
+**Why does Android's own backup not restore my diary properly?**
+Android's cloud backup has a 25 MB per-app quota and does not include your photo folder. For a diary of any size, use the app's own backup.
+
+**Can I open a backup file on my computer?**
+A backup is a ZIP. With no password, any unzip tool can open it; the database inside is a JSON file you can read. With a password, it is an AES-256 ZIP that needs the password (and a tool that supports AES ZIP, such as 7-Zip).
+
+## Schedules
+
+**Why does the app ask for notification permission now, and not before?**
+Because a schedule that cannot notify you is a schedule that fails silently. Since v1.4.358 the permission is asked only when at least one schedule is turned on.
+
+**Why does it ask for permission to set exact alarms?**
+So a schedule runs at the minute you chose. Android 14 and later require the user to grant this, and the app warns you on the schedule page when it is missing.
+
+**My schedule did not run. What do I check?**
+The switch is on, notifications are allowed, exact alarms are allowed, and the phone is not aggressively killing the app. See [Schedules and Permissions](https://github.com/hanjoongcho/aaf-easydiary/wiki/Schedules-and-Permissions).
+
+**Does a schedule survive a reboot or a restore?**
+Yes, both. The app registers enabled schedules again when the phone boots, and after a backup is restored.
+
+## Privacy and permissions
+
+**Why does the app not ask for storage permission?**
+Because it does not need one. It reads and writes its own private folder, and for anything else it uses the system file picker, the folder picker or the photo picker, which hand back access to just the file or folder you chose. On Android 12 and older a legacy request used to be declared and is gone since v1.4.358, so the app asks for nothing there either.
+
+**Does the app collect my data?**
+No. There is no analytics and no account. What leaves the phone is what you send: a Google Drive backup, a postcard you share, or a link you open in the manual.
+
+**Does it need internet?**
+Only for Google Drive backup, the calendar schedule, and opening the in-app manual or privacy policy. Everything else works offline.
+
+**Where is the privacy policy?**
+[Privacy.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy.md) · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy_ko.md)
+
+## Features and odds and ends
+
+**Can I export an entry as a PDF?**
+Yes — reading view → **⋮ → PDF export**. An encrypted entry asks for its PIN first; the PDF itself is not encrypted.
+
+**What is a diary postcard?**
+Reading view → **⋮ → Postcard** turns an entry into a picture you can save or share, with the font and background you choose.
+
+**Can I add my own font?**
+Yes. **Settings → Font setting → Add TTF font** registers a TTF file you pick; it then appears in the font list alongside the built-in fonts, and the app applies the chosen font across screens.
+
+**Can I customise the colours?**
+Yes. There are many built-in colour themes and a colour picker for text and background.
+
+**Is there a home-screen widget?**
+Yes, a diary widget you add like any other.
+
+**Can I search?**
+Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter.
+
+**Does it support D-Day countdowns?**
+Yes, as cards on the dashboard (BETA), with an elapsed-days badge on diary cards if you turn it on.
+
+**How do I report a bug or ask for a feature?**
+[Open an issue](https://github.com/hanjoongcho/aaf-easydiary/issues/new). Include the app version (Settings → Application Information), your Android version and device, and the steps to reproduce. Or email hanjoongcho@gmail.com.
+
+**Can I contribute?**
+Yes, please. See [Contributing and Release](https://github.com/hanjoongcho/aaf-easydiary/wiki/Contributing-and-Release).
 
 ---
 
-## What is a Diary?
-
-- A diary is a private place where you write down your feelings, thoughts and opinions, as well as record events and discuss experiences.
-
----
-
-## What is Easy Diary?
-
-- Easy Diary is a diary application that is optimized to give you the best user experience. The application is designed with many features that you won't find in a regular diary app. Nothing is uploaded to a server run by the developer: the diary lives on your phone, and a backup goes only where you send it.
-
-The features/functions of the app include;
-
-- Write and edit a diary (keypad, voice, Markdown)
-- Attach photos (gallery, camera, sketchpad — up to 10 photos at once on Android 13 and later)
-- Diary symbols (about 300 in the Google Play build) and tags
-- Search with highlighted matches, a symbol filter and a tag filter
-- Calendar, timeline and a tree timeline
-- Dashboard (writing streak and heatmap, D-Day, On This Day)
-- Charts (top 10 symbols, top 10 tags, all symbols, writing time)
-- Diary postcard, PDF export, Excel export
-- PIN lock, fingerprint lock and per-entry encryption
-- Themes, colours and fonts
-- Backup and recovery (device storage, a file you pick, a folder you pick, or Google Drive)
-- Schedules (writing reminder, backup, Google Calendar sync)
-- Home screen widget and a link to open an entry directly (`easydiary://diary/{sequence}`)
-
----
-
-## Do I have to sign up or register before using Easy Diary?
-
-- Easy Diary doesn't require any registrations or sign up processes before users can make use of it. Download, and start writing, or recording whatever you wish of your daily activities.
-- A Google sign-in is optional and is needed only for Google Drive backup and the Google Calendar schedule, in the Google Play build.
-
----
-
-## Which Android versions and languages are supported?
-
-- Android 8.0 (API 26) and later.
-- Twelve languages: German, English, Spanish, French, Hindi, Italian, Japanese, Korean, Russian, Santali, and Chinese in both Simplified and Traditional. You can change the language of Easy Diary alone in Settings → Basic Settings.
-
----
-
-## Easy Diary comes preloaded with diary entries, why?
-
-- Yes, the app comes with preloaded entries. This is so that you can get the feel of how your own entries would look like on the app, with a symbol, photos, a location and a postcard.
-
----
-
-## Can I delete these preloaded entries?
-
-- Yes, you are free to delete the preloaded entries. You can also edit the entries if you wish.
-
----
-
-## How can I delete them?
-
-To delete a preloaded entry or any other entry you created;
-- Open the entry
-- Click the menu button (⋮) at the top right of the app
-- Click Delete
-
----
-
-## How can I edit an entry?
-
-To edit an entry either preloaded or created by you;
-- Open the entry
-- Click on the edit button, and make the desired changes you want. 
-
-*The edit button is represented by the first icon from the left, at the top left area of the app*  
-
----
-
-## How do I create a new entry?
-
-This is the basic thing you can do on the app. To create a new entry, simply click the icon on the bottom corner of the app, to get started. 
-
-You can add extra information to your entries, like a symbol, weather, time and location.
-
----
-
-## Can my entries be written in markdown?
-
-- Yes. Turn on `Markdown Syntax` in Settings → Basic Settings and the reading view renders headings, lists, tables, quotes, code and strikethrough. URLs and phone numbers in the body can be tapped.
-
----
-
-## Is there a maximum length of word I can write on an entry?
-
-- No, there is no limit to how many words can be used in an entry. You can write as long as you want, and the editor shows a character count while you type. However, it is advisable to keep your entry short, for easy readability next time. 
-
----
-
-## How can I use the voice entry feature?
-
-- To enter the contents of your entry with your voice, simply click on the microphone icon. When you click it, you get the prompt to speak whatever you wish to input.
-- You can also use your keyboard if it supports speech input method. 
-
----
-
-## Can I attach photos to my entry?
-
-- Yes, you can attach photos to your entry. 
-- You can do this by clicking on the photo icon on the bottom of the entry page. It opens the gallery (or the system photo picker).
-- The camera icon next to it takes a photo with the device's camera app, and the sketchpad icon lets you draw a picture.
-
----
-
-## Can I add multiple photos at a time?
-
-- Yes. On Android 13 and later the photo button opens the system photo picker, and you can select up to 10 photos at once. There is no setting to turn on; on Android 12 and earlier the gallery hands back one photo each time.
-
----
-
-## Can I add pictures using a camera, directly on the app?
-
-- Yes. Tap the camera icon at the bottom of the editor to take a photo and attach it to the entry.
-
----
-
-## Can other media like audio and video be added to my entry?
-
-No, audio and video cannot be added to your entries at the moment. Photos, camera shots and sketches only.
-
----
-
-## Can I use the app in landscape?
-
-- Yes. The editor has its own landscape layout, and the main list, gallery and postcard screens show more columns in landscape. The reading screen keeps its scrolling layout in landscape.
-
----
-
-## What is a Diary postcard?
-
-- You can convert your diary entries into postcards and share them to other people, if you desire it. 
-
----
-
-## How can I make a postcard out of my entry?
-
-- Open the entry you created, tap the menu button (⋮) at the top right, and choose **Postcard Creation**.
-- You can customize the font size, font text and background colours to your desire. 
-
----
-
-## Can I customize the user interface of the app?
-
-Yes, the user interface of the app is highly customizable. You can customize the colour schemes, font size, font spacing and font colour. You can also add your own fonts.
-
-To add your own font, open **Settings → Font setting → Add TTF font**, pick a TTF file, and it appears in the font list next to the built-in fonts.
-
-There are some other useful customizations you will find on the settings page. 
-
----
-
-## Can I set up a security measure on the app?
-
-Yes, you can do that. You can protect access to the app by setting up a security measure. 
-You can secure the app with a pin code or with your fingerprint. A PIN must be set before the fingerprint lock can be turned on.
-
-A diary entry can also be encrypted on its own with a separate 6-digit PIN (`⋮ → Encrypt Diary`); the title and body of that entry are then stored encrypted.
-
----
-
-## I forgot my PIN. Can I reset it?
-
-- There is no reset. The PIN is stored only on the device. If you have a backup, uninstall the app or clear its data, then restore the backup; a restored app starts without a lock. Without a backup, the entries cannot be recovered through the app.
-
----
-
-## Where is my diary stored?
-
-- In a database in the app's private storage, with attached photos in the app's own folder. Nothing is in shared storage unless you export it there.
-- If you uninstall the app, the app's private storage is deleted, and with it the diary and the backups kept inside the app. Export a backup to another location first.
-
----
-
-## Which backup should I use, and what does it contain?
-
-- **Backup diary** (Settings → Backup and Restore → Device Storage) writes your entries, tags, schedules, D-Days and settings as one ZIP file. It does not contain the photos.
-- **Backup to external storage** writes the same ZIP to a file you pick with the system file picker.
-- **[BETA] Backup full data** writes everything (database snapshot, attached photos, postcards, fonts) into a single ZIP at a location you pick. Use this one to move to a new phone.
-- **Google Drive backup** (Google Play build only) uploads the database and the attached photos to a folder in your own Google Drive.
-- To restore a full data backup, first run **[BETA] Recover full data** and then **Recover diary** and pick the database file that arrived inside the archive.
-
----
-
-## Can I put a password on my backup?
-
-- Yes. Before saving a database backup or a full data backup, the app asks for a password. Leave it empty and the file is an ordinary ZIP; enter a password and the file is written as an AES-256 encrypted ZIP that needs a password to open.
-- A schedule can keep its own backup password. The password is stored sealed with a key in the Android Keystore, never in plain text. If it can no longer be opened on the device, the schedule skips the run, turns itself off and tells you, instead of writing a backup without a password.
-- A forgotten backup password cannot be recovered, by you or by the developer.
-
----
-
-## Are there other OS versions of Easy Diary?
-
-- For now, this app is only available to use by Android users. I am currently working on making the Android experience as amazing as possible. Only then will porting to other platforms be considered. 
-
----
-
-## What is the difference between the Google Play build and the F-Droid build?
-
-- The Google Play build has the Google integration: Google Drive backup, Google Calendar sync, Google sign-in and the full set of about 300 symbols.
-- The F-Droid build has no Google integration. You keep the diary, backup to a file or folder, schedules, tags, charts and export, and you lose Google Drive backup, calendar sync and most symbols.
-- The two builds are signed with different keys, so one cannot be installed over the other. Back up, uninstall, install the other build and restore.
-
----
-
-## Where can I download Easy Diary?
-
-- Easy Diary can be downloaded from [F-Droid](https://f-droid.org/en/packages/me.blog.korn123.easydiary) or [Google Play store](https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary). The APK of each release is also attached to [GitHub Releases](https://github.com/hanjoongcho/aaf-easydiary/releases).
-
----
-
-## Do I need to pay to use any feature on the app?
-
-No, you don't need to pay any fee to use any feature available on the app. All the services of the app are provided for free.
-The app is also rid of unnecessary ads and pop-ups. 
-
----
-
-## Does the app collect my data?
-
-- No. There is no analytics, no advertising and no account on a server run by the developer. What leaves the phone is what you send: a Google Drive backup, a postcard or link you share, or a page you open from the app.
-
----
-
-## Why does the app not ask for storage permission?
-
-- Because it does not need one. It reads and writes its own private folder, and for anything else it uses the system photo picker, file picker or folder picker, which hand back access to just the file or folder you chose.
-- It does not ask for the camera permission either: a photo is taken by the device's camera app through a system intent.
-
----
-
-## Why does the app ask for notification permission?
-
-- A schedule that cannot notify you is a schedule that fails silently. The app asks for the notification permission only when at least one schedule is turned on. If notifications are off while a schedule is on, the schedule screen explains it and offers a way into the system settings.
-
----
-
-## Why does it ask for permission to set exact alarms?
-
-- So that a schedule runs at the minute you chose. Android 14 and later require you to allow this in the system settings, and the app shows a warning on the schedule screen while the permission is missing.
-
----
-
-## My schedule did not run. What do I check?
-
-- The switch is on, notifications are allowed, exact alarms are allowed, and the phone is not aggressively killing the app. A schedule that writes a backup to an external folder also needs the folder permission, which the app keeps; if the folder was deleted or the permission was lost, the app posts a notification asking you to choose the folder again.
-
----
-
-## Can I contribute to Easy Diary project?
-
-Yes, please!
-
-Feel free to share your ideas(feature requests), submit a bug or pull request for anything you feel should be added.
-
-This project is opened to contributions of any kind. You can also fork the project and further develop it on your own so long as you work within the confines of the license. Pull requests of your contributions will be merged if they fulfil some certain requirements. Read the project's [Contributor's guide](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Contributing.md) and the [wiki](https://github.com/hanjoongcho/aaf-easydiary/wiki/Contributing-and-Release) to get started on how to contribute.
-
-## I have some questions not contained in this FAQs document, how can I contact the developer?
-
-For further inquiries, you can contact the developer via email. Send an email to hanjoongcho@gmail.com. The developer can also be contacted by opening an [issue](https://github.com/hanjoongcho/aaf-easydiary/issues/new) on the repository. When reporting a bug, include the app version (Settings → Application Information), your Android version and device, and the steps to reproduce.
-
-You can also check out the developer's profile [here](https://github.com/hanjoongcho).
+**[한국어로 보기 →](https://github.com/hanjoongcho/aaf-easydiary/blob/master/FAQs_ko.md)**
