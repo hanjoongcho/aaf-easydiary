@@ -138,10 +138,10 @@ Only for Google Drive backup, the calendar schedule, and opening the in-app manu
 ## Features and odds and ends
 
 **Can I export an entry as a PDF?**
-Yes — reading view → **⋮ → PDF export**. An encrypted entry asks for its PIN first; the PDF itself is not encrypted.
+Yes — reading view → **⋮ → Save as PDF**. An encrypted entry asks for its PIN first; the PDF itself is not encrypted.
 
 **What is a diary postcard?**
-Reading view → **⋮ → Postcard** turns an entry into a picture you can save or share, with the font and background you choose.
+Reading view → **⋮ → Postcard Creation** turns an entry into a picture you can save or share, with the font and background you choose.
 
 **Can I add my own font?**
 Yes. **Settings → Font setting → Add TTF font** registers a TTF file you pick; it then appears in the font list alongside the built-in fonts, and the app applies the chosen font across screens.
