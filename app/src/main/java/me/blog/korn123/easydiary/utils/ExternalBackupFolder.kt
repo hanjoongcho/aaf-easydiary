@@ -182,6 +182,76 @@ object ExternalBackupFolder {
         return if (isFallbackWritten) fileName else null
     }
 
+    /** Timestamp of a name that is one of the timestamped archives this folder holds, or null for any other name. */
+    fun timestampedArchiveTimestamp(
+        baseName: String,
+        displayName: String,
+    ): String? {
+        val prefix = "${baseName}_"
+        if (!displayName.startsWith(prefix) || !displayName.endsWith(ARCHIVE_EXTENSION)) return null
+        val timestamp = displayName.removePrefix(prefix).removeSuffix(ARCHIVE_EXTENSION)
+        return timestamp.takeIf { TIMESTAMP_SHAPE.matches(it) }
+    }
+
+    /**
+     * The archives of [displayNames] to delete so that at most [maxCount] timestamped ones remain, oldest first.
+     *
+     * The order comes from the timestamp in the name and not from the folder's own modification time, which a sync
+     * tool rewrites and some providers do not report at all. A name that is not one of the app's own timestamped
+     * archives - the fixed `easy_diary.zip`, the temporary document of a run in progress, any file the user keeps next
+     * to the backups - is not counted and never returned. A count of
+     * [AlarmConstants.BACKUP_RETENTION_UNLIMITED], or a folder that already fits, gives an empty plan.
+     *
+     * Pure over the names it is given, so what a run would delete can be tested without a folder.
+     */
+    fun retentionDeletionPlan(
+        baseName: String,
+        displayNames: List<String>,
+        maxCount: Int,
+    ): List<String> {
+        if (maxCount <= 0) return emptyList()
+        return displayNames
+            .mapNotNull { name -> timestampedArchiveTimestamp(baseName, name)?.let { timestamp -> timestamp to name } }
+            .sortedBy { it.first }
+            .dropLast(maxCount)
+            .map { it.second }
+    }
+
+    /**
+     * Deletes the oldest timestamped archives of the folder so that [maxCount] remain, and reports how many went.
+     *
+     * A run calls this only after its own archive is in the folder: one that could not be written leaves the backups
+     * already there untouched, because deleting them for a new one that never arrived would lose the only copies the
+     * user has. Each document is deleted on its own, so one the provider refuses to remove neither stops the others
+     * from going nor turns the backup that did finish into a failure.
+     */
+    fun deleteOldArchives(
+        context: Context,
+        folderUriString: String,
+        baseName: String,
+        maxCount: Int,
+    ): Int {
+        if (maxCount <= 0) return 0
+        val treeUri = parseTreeUri(folderUriString) ?: return 0
+        val resolver = context.contentResolver
+        val documents = listChildren(resolver, treeUri)
+        val targets = retentionDeletionPlan(baseName, documents.map { it.second }, maxCount)
+        if (targets.isEmpty()) return 0
+
+        var deletedCount = 0
+        documents.forEach { (documentId, displayName) ->
+            if (displayName !in targets) return@forEach
+            val documentUri = buildDocumentUri(treeUri, documentId)
+            if (documentUri != null && deleteDocument(resolver, documentUri)) {
+                deletedCount++
+            } else {
+                Log.w(TAG, "deleting the old archive failed: $displayName")
+            }
+        }
+        Log.i(TAG, "kept the newest $maxCount timestamped archives, deleted $deletedCount")
+        return deletedCount
+    }
+
     private fun parseTreeUri(folderUriString: String?): Uri? =
         folderUriString
             ?.takeIf { it.isNotBlank() }
@@ -221,9 +291,19 @@ object ExternalBackupFolder {
         treeUri: Uri,
         displayName: String,
     ): Uri? =
+        listChildren(resolver, treeUri)
+            .firstOrNull { (_, name) -> name == displayName }
+            ?.let { (documentId, _) -> buildDocumentUri(treeUri, documentId) }
+
+    /** Every document the folder holds, as its document id and the name the file manager shows. */
+    private fun listChildren(
+        resolver: ContentResolver,
+        treeUri: Uri,
+    ): List<Pair<String, String>> =
         runCatching {
             val childrenUri =
                 DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, DocumentsContract.getTreeDocumentId(treeUri))
+            val documents = mutableListOf<Pair<String, String>>()
             resolver.query(
                 childrenUri,
                 arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME),
@@ -232,14 +312,25 @@ object ExternalBackupFolder {
                 null,
             )?.use { cursor ->
                 while (cursor.moveToNext()) {
-                    if (displayName == cursor.getString(1)) {
-                        return@use DocumentsContract.buildDocumentUriUsingTree(treeUri, cursor.getString(0))
-                    }
+                    val documentId = cursor.getString(0) ?: continue
+                    val displayName = cursor.getString(1) ?: continue
+                    documents.add(documentId to displayName)
                 }
-                null
             }
+            documents
         }.onFailure {
             Log.w(TAG, "listing the folder failed", it)
+        }.getOrDefault(emptyList())
+
+    /** The document uri of [documentId] inside the folder, or null when the tree uri does not allow one. */
+    private fun buildDocumentUri(
+        treeUri: Uri,
+        documentId: String,
+    ): Uri? =
+        runCatching {
+            DocumentsContract.buildDocumentUriUsingTree(treeUri, documentId)
+        }.onFailure {
+            Log.w(TAG, "building the document uri of $documentId failed", it)
         }.getOrNull()
 
     /**
@@ -287,5 +378,14 @@ object ExternalBackupFolder {
         mode: Int,
         timestamp: String,
     ): String =
-        if (mode == AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED) "${baseName}_$timestamp.zip" else "$baseName.zip"
+        if (mode == AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED) "${baseName}_$timestamp$ARCHIVE_EXTENSION" else "$baseName$ARCHIVE_EXTENSION"
+
+    private const val ARCHIVE_EXTENSION = ".zip"
+
+    /**
+     * A timestamped archive's `yyyyMMdd_HHmmss`, as a real date and time. The value only orders the archives, so the
+     * shape is what matters here; requiring a plausible month, day and clock keeps a name the user happened to give a
+     * file (`easy_diary_00000000_000000.zip`) from being taken for one of the app's own and deleted.
+     */
+    private val TIMESTAMP_SHAPE = Regex("""\d{4}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])_([01]\d|2[0-3])[0-5]\d[0-5]\d""")
 }
