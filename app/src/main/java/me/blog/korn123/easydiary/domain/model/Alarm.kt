@@ -29,4 +29,15 @@ data class Alarm(
      */
     var backupPassword: String? = null,
     var backupFileNameMode: Int = AlarmConstants.BACKUP_FILE_MODE_OVERWRITE,
+
+    /**
+     * How many timestamped archives the folder keeps after a run has written its own,
+     * [AlarmConstants.BACKUP_RETENTION_UNLIMITED] to keep every one. Read only with
+     * [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED] and [AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL].
+     *
+     * It travels with the row in the `ALARM` section of every database export and in the platform backup, so a
+     * restored schedule keeps deleting its old archives on the same count. A row saved before the count existed
+     * arrives with the default and keeps its archives, which is what it did before.
+     */
+    var backupRetentionCount: Int = AlarmConstants.BACKUP_RETENTION_UNLIMITED,
 )

@@ -1293,6 +1293,10 @@
     <string name="schedule_backup_external_file_mode">ファイルの扱い</string>
     <string name="schedule_backup_external_file_mode_overwrite">固定のファイル名で上書き (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">実行のたびに新しいファイルを作成 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">保存するバックアップ数</string>
+    <string name="schedule_backup_external_retention_description">実行のたびに新しいファイルを作成する場合に適用されます。バックアップを書き込んだあと、選んだ数だけ残るように古いアーカイブをフォルダーから削除します。easy_diary_yyyyMMdd_HHmmss.zip のような名前のファイルだけを数え、フォルダー内の他のファイルには触れません。</string>
+    <string name="schedule_backup_external_retention_unlimited">すべてのバックアップを保存</string>
+    <string name="schedule_backup_external_retention_count">最新 %1$d 件のバックアップのみ保存</string>
     <string name="schedule_backup_external_folder_required">バックアップを書き込むフォルダを選択してください。</string>
     <string name="schedule_backup_external_folder_not_allowed">このフォルダはスケジュールバックアップに使用できません。別のフォルダを選択してください。</string>
     <string name="schedule_backup_external_invalid_title">バックアップフォルダを選択し直してください</string>

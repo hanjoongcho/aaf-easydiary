@@ -101,6 +101,7 @@ open class BaseAlarmWorkExecutor(
                 password = resolved.password,
                 folderUriString = folderUri,
                 fileNameMode = alarm.backupFileNameMode,
+                retentionCount = alarm.backupRetentionCount,
                 alarmId = alarm.alarmId,
                 alarmLabel = alarm.label,
             ).build()

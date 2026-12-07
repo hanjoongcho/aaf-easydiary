@@ -279,6 +279,14 @@ class SettingsScheduleFragment : Fragment() {
     private var refreshAlarmsCallback: (() -> Unit)? = null
 
     /**
+     * The numbers of timestamped archives the file handling section offers, in the order its radio buttons show them.
+     * [AlarmConstants.BACKUP_RETENTION_UNLIMITED] is the first: keeping every archive is what a schedule did before a
+     * count existed, so a schedule that never chose one keeps behaving as before.
+     */
+    private val retentionCountChoices =
+        listOf(AlarmConstants.BACKUP_RETENTION_UNLIMITED, 3, 5, 10)
+
+    /**
      * Explains that Android is not allowing exact alarms and offers the system screen that allows them.
      *
      * The permission is a special access rather than a dialog the app can put up, so the user leaves for the system
@@ -434,11 +442,15 @@ class SettingsScheduleFragment : Fragment() {
                     }
 
                     /**
-                     * A password is read by every backup type, while the folder and the file handling only mean something
-                     * to the full backup into a folder.
+                     * A password is read by every backup type, while the folder, the file handling and the number of
+                     * archives to keep only mean something to the full backup into a folder. A fixed file name replaces
+                     * itself on every run, so there is nothing to count and the retention row follows the timestamped
+                     * name only.
                      */
                     fun updateBackupOptionsVisibility() {
                         val isExternalFullBackup = targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL
+                        val isTimestampedExternalFullBackup =
+                            isExternalFullBackup && targetAlarm.backupFileNameMode == AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED
                         val isPasswordBackup =
                             isExternalFullBackup ||
                                 targetAlarm.workMode == AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL ||
@@ -446,6 +458,7 @@ class SettingsScheduleFragment : Fragment() {
                         linearBackupPasswordOptions.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFolderOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
                         linearBackupExternalFileModeOptions.visibility = if (isExternalFullBackup) View.VISIBLE else View.GONE
+                        linearBackupExternalRetentionOptions.visibility = if (isTimestampedExternalFullBackup) View.VISIBLE else View.GONE
                         viewBackupOptionsDivider.visibility = if (isPasswordBackup) View.VISIBLE else View.GONE
                     }
 
@@ -458,6 +471,30 @@ class SettingsScheduleFragment : Fragment() {
                             when (checkedId) {
                                 R.id.radio_backup_file_timestamped -> AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED
                                 else -> AlarmConstants.BACKUP_FILE_MODE_OVERWRITE
+                            }
+                        updateBackupOptionsVisibility()
+                    }
+                    // A count this build does not offer (a row from a later version) falls back to keeping every
+                    // archive, rather than pruning by a number the screen cannot show.
+                    if (targetAlarm.backupRetentionCount !in retentionCountChoices) {
+                        targetAlarm.backupRetentionCount = AlarmConstants.BACKUP_RETENTION_UNLIMITED
+                    }
+                    radioBackupRetention3.text = getString(R.string.schedule_backup_external_retention_count, 3)
+                    radioBackupRetention5.text = getString(R.string.schedule_backup_external_retention_count, 5)
+                    radioBackupRetention10.text = getString(R.string.schedule_backup_external_retention_count, 10)
+                    when (targetAlarm.backupRetentionCount) {
+                        3 -> radioBackupRetention3.isChecked = true
+                        5 -> radioBackupRetention5.isChecked = true
+                        10 -> radioBackupRetention10.isChecked = true
+                        else -> radioBackupRetentionUnlimited.isChecked = true
+                    }
+                    radioGroupBackupRetention.setOnCheckedChangeListener { _, checkedId ->
+                        targetAlarm.backupRetentionCount =
+                            when (checkedId) {
+                                R.id.radio_backup_retention_3 -> 3
+                                R.id.radio_backup_retention_5 -> 5
+                                R.id.radio_backup_retention_10 -> 10
+                                else -> AlarmConstants.BACKUP_RETENTION_UNLIMITED
                             }
                     }
                     // The row keeps the sealed value of the password, not the password itself, so the field is filled

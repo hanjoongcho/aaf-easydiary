@@ -1293,6 +1293,10 @@
     <string name="schedule_backup_external_file_mode">파일 처리 방식</string>
     <string name="schedule_backup_external_file_mode_overwrite">고정 파일명으로 덮어쓰기 (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">실행할 때마다 새 파일 만들기 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">보관할 백업 개수</string>
+    <string name="schedule_backup_external_retention_description">실행할 때마다 새 파일을 만들 때 적용됩니다. 백업을 다 쓴 뒤 선택한 개수만 남도록 오래된 파일을 폴더에서 지웁니다. easy_diary_yyyyMMdd_HHmmss.zip 형식의 이름을 가진 파일만 세고, 폴더의 다른 파일은 건드리지 않습니다.</string>
+    <string name="schedule_backup_external_retention_unlimited">모든 백업 보관</string>
+    <string name="schedule_backup_external_retention_count">최근 %1$d개만 보관</string>
     <string name="schedule_backup_external_folder_required">백업 파일을 저장할 폴더를 선택해 주세요.</string>
     <string name="schedule_backup_external_folder_not_allowed">이 폴더는 스케줄 백업에 사용할 수 없습니다. 다른 폴더를 선택해 주세요.</string>
     <string name="schedule_backup_external_invalid_title">백업 폴더를 다시 선택해 주세요</string>

@@ -768,6 +768,12 @@ object AlarmConstants {
 
     /** Write a new `easy_diary_<timestamp>.zip` on every run, like the database export already does. */
     const val BACKUP_FILE_MODE_TIMESTAMPED = 1
+
+    /**
+     * Keep every timestamped archive the folder has collected, which is what a schedule did before a count existed.
+     * Any other value is the number of archives to keep, the oldest deleted once a newer one has been written.
+     */
+    const val BACKUP_RETENTION_UNLIMITED = 0
 }
 
 object TransitionConstants {
@@ -793,6 +799,12 @@ object WorkerConstants {
 
     /** [AlarmConstants.BACKUP_FILE_MODE_OVERWRITE] or [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED]. */
     const val FILE_NAME_MODE = "file_name_mode"
+
+    /**
+     * Number of timestamped archives the folder keeps, [AlarmConstants.BACKUP_RETENTION_UNLIMITED] to keep every one.
+     * Read only with a timestamped file name mode.
+     */
+    const val BACKUP_RETENTION_COUNT = "backup_retention_count"
 
     /** Alarm id and label of the schedule that started the work, so a failure can report itself as that schedule. */
     const val ALARM_ID = "alarm_id"

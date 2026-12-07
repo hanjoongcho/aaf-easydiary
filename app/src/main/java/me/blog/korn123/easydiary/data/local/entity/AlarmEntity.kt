@@ -43,4 +43,14 @@ data class AlarmEntity(
     /** [AlarmConstants.BACKUP_FILE_MODE_OVERWRITE] or [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED]. */
     @ColumnInfo(defaultValue = "0")
     var backupFileNameMode: Int = AlarmConstants.BACKUP_FILE_MODE_OVERWRITE,
+
+    /**
+     * How many of the timestamped archives the folder keeps, [AlarmConstants.BACKUP_RETENTION_UNLIMITED] to keep every
+     * one it has collected. Read only with [AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED] and
+     * [AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL], and cleared on no other work mode, so a schedule switched
+     * away from a full backup and back keeps the count its user chose. The default of 0 keeps the archives of a
+     * schedule saved before the count existed exactly as they were.
+     */
+    @ColumnInfo(defaultValue = "0")
+    var backupRetentionCount: Int = AlarmConstants.BACKUP_RETENTION_UNLIMITED,
 )

@@ -23,6 +23,8 @@ internal class BackupOperations private constructor(
      * not used as the destination document and the worker names and replaces the file inside that folder itself.
      * @param fileNameMode [me.blog.korn123.easydiary.helper.AlarmConstants.BACKUP_FILE_MODE_OVERWRITE] or
      * [me.blog.korn123.easydiary.helper.AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED], read only with a folder.
+     * @param retentionCount number of timestamped archives to keep in the folder, read only with a folder and the
+     * timestamped mode. [me.blog.korn123.easydiary.helper.AlarmConstants.BACKUP_RETENTION_UNLIMITED] keeps every one.
      * @param alarmId and @param alarmLabel identify the schedule that started the run, so a failed run can report
      * itself as that schedule.
      */
@@ -33,6 +35,7 @@ internal class BackupOperations private constructor(
         private val password: String? = null,
         private val folderUriString: String? = null,
         private val fileNameMode: Int = 0,
+        private val retentionCount: Int = 0,
         private val alarmId: Int = 0,
         private val alarmLabel: String? = null,
     ) {
@@ -44,6 +47,7 @@ internal class BackupOperations private constructor(
             if (!folderUriString.isNullOrEmpty()) {
                 data.putString(WorkerConstants.FOLDER_URI_STRING, folderUriString)
                 data.putInt(WorkerConstants.FILE_NAME_MODE, fileNameMode)
+                data.putInt(WorkerConstants.BACKUP_RETENTION_COUNT, retentionCount)
                 data.putInt(WorkerConstants.ALARM_ID, alarmId)
                 if (!alarmLabel.isNullOrEmpty()) data.putString(WorkerConstants.ALARM_LABEL, alarmLabel)
             }

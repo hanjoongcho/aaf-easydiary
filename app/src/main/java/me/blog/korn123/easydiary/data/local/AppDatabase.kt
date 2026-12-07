@@ -26,7 +26,7 @@ import me.blog.korn123.easydiary.data.local.entity.TagEntity
         TagEntity::class,
         DiaryTagCrossRefEntity::class
     ],
-    version = 9,
+    version = 10,
     exportSchema = true
 )
 @TypeConverters(Converters::class)

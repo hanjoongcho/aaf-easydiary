@@ -273,6 +273,7 @@
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
                 android:visibility="gone"
                 >
                 <com.simplemobiletools.commons.views.MyTextView
@@ -290,17 +291,83 @@
                     >
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_file_overwrite"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:text="@string/schedule_backup_external_file_mode_overwrite"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         />
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_file_timestamped"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:text="@string/schedule_backup_external_file_mode_timestamped"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        />
+                </RadioGroup>
+            </LinearLayout>
+            <!--
+                How many of the timestamped archives the folder keeps. It refines the file handling above, which is the
+                only mode that leaves more than one archive behind, so it is shown only while a new file is created on
+                every run.
+            -->
+            <LinearLayout
+                android:id="@+id/linear_backup_external_retention_options"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:visibility="gone"
+                >
+                <com.simplemobiletools.commons.views.MyTextView
+                    android:text="@string/schedule_backup_external_retention"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    style="@style/SettingsTitle"
+                    />
+                <com.simplemobiletools.commons.views.MyTextView
+                    android:text="@string/schedule_backup_external_retention_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SettingsSummary"
+                    />
+                <RadioGroup
+                    android:id="@+id/radio_group_backup_retention"
+                    android:orientation="vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/SettingsSummary"
+                    >
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/radio_backup_retention_unlimited"
+                        android:gravity="center_vertical"
+                        android:text="@string/schedule_backup_external_retention_unlimited"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        />
+                    <!--
+                        The counts carry their number through one string, which is set here from the code so every
+                        locale decides where the number goes in the sentence.
+                    -->
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/radio_backup_retention_3"
+                        android:gravity="center_vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Keep the latest 3 backups"
+                        />
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/radio_backup_retention_5"
+                        android:gravity="center_vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Keep the latest 5 backups"
+                        />
+                    <androidx.appcompat.widget.AppCompatRadioButton
+                        android:id="@+id/radio_backup_retention_10"
+                        android:gravity="center_vertical"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Keep the latest 10 backups"
                         />
                 </RadioGroup>
             </LinearLayout>

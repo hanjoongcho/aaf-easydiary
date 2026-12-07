@@ -1293,6 +1293,10 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_external_file_mode">Gestione del file</string>
     <string name="schedule_backup_external_file_mode_overwrite">Sovrascrivi un nome file fisso (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Crea un nuovo file a ogni esecuzione (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Backup da conservare</string>
+    <string name="schedule_backup_external_retention_description">Si applica quando viene creato un nuovo file a ogni esecuzione. Dopo aver scritto un backup, gli archivi più vecchi vengono eliminati dalla cartella così che resti solo il numero scelto. Vengono contati solo i file con un nome come easy_diary_yyyyMMdd_HHmmss.zip; nessun altro file della cartella viene toccato.</string>
+    <string name="schedule_backup_external_retention_unlimited">Conserva tutti i backup</string>
+    <string name="schedule_backup_external_retention_count">Conserva solo gli ultimi %1$d backup</string>
     <string name="schedule_backup_external_folder_required">Seleziona la cartella in cui viene scritto il backup.</string>
     <string name="schedule_backup_external_folder_not_allowed">Questa cartella non può essere usata per un backup programmato. Scegli un\'altra cartella.</string>
     <string name="schedule_backup_external_invalid_title">La cartella di backup deve essere scelta di nuovo</string>

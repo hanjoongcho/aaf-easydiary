@@ -128,8 +128,34 @@ class FullBackupWorker(
                 inputData.getInt(WorkerConstants.ALARM_ID, 0),
                 inputData.getString(WorkerConstants.ALARM_LABEL),
             )
+            return false
         }
-        return isWritten
+        // The old archives go only now that the new one is in the folder: a run whose own archive was not written
+        // has nothing to replace them with, so keeping them is the only way the user does not lose their backups.
+        deleteArchivesBeyondRetention(folderUriString)
+        return true
+    }
+
+    /**
+     * Deletes the oldest timestamped archives of the folder beyond the count the schedule keeps.
+     *
+     * Only a timestamped run has more than one archive to count, and a schedule that keeps every one asks for
+     * nothing here. The deletion never decides whether the run succeeded: the backup it just wrote is complete either
+     * way, and a count that could not be applied only leaves more archives than chosen.
+     */
+    private fun deleteArchivesBeyondRetention(folderUriString: String) {
+        val fileNameMode =
+            inputData.getInt(WorkerConstants.FILE_NAME_MODE, AlarmConstants.BACKUP_FILE_MODE_OVERWRITE)
+        if (fileNameMode != AlarmConstants.BACKUP_FILE_MODE_TIMESTAMPED) return
+        val retentionCount =
+            inputData.getInt(WorkerConstants.BACKUP_RETENTION_COUNT, AlarmConstants.BACKUP_RETENTION_UNLIMITED)
+        if (retentionCount <= 0) return
+        ExternalBackupFolder.deleteOldArchives(
+            context,
+            folderUriString,
+            EXTERNAL_FULL_BACKUP_FILE_BASE_NAME,
+            retentionCount,
+        )
     }
 
     /** `easy_diary.zip` when the fixed name is chosen, `easy_diary_<timestamp>.zip` when a new file per run is. */

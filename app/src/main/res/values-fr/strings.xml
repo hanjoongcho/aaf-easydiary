@@ -1293,6 +1293,10 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="schedule_backup_external_file_mode">Gestion du fichier</string>
     <string name="schedule_backup_external_file_mode_overwrite">Écraser un nom de fichier fixe (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Créer un nouveau fichier à chaque exécution (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Sauvegardes à conserver</string>
+    <string name="schedule_backup_external_retention_description">S\'applique lorsqu\'un nouveau fichier est créé à chaque exécution. Une fois la sauvegarde écrite, les archives plus anciennes sont supprimées du dossier pour ne garder que le nombre choisi. Seuls les fichiers nommés comme easy_diary_yyyyMMdd_HHmmss.zip sont comptés ; les autres fichiers du dossier ne sont pas touchés.</string>
+    <string name="schedule_backup_external_retention_unlimited">Conserver toutes les sauvegardes</string>
+    <string name="schedule_backup_external_retention_count">Ne conserver que les %1$d dernières sauvegardes</string>
     <string name="schedule_backup_external_folder_required">Veuillez choisir le dossier dans lequel la sauvegarde est écrite.</string>
     <string name="schedule_backup_external_folder_not_allowed">Ce dossier ne peut pas servir à une sauvegarde programmée. Choisissez un autre dossier.</string>
     <string name="schedule_backup_external_invalid_title">Le dossier de sauvegarde doit être choisi à nouveau</string>

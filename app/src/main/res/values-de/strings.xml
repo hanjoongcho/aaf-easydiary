@@ -1293,6 +1293,10 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="schedule_backup_external_file_mode">Dateibehandlung</string>
     <string name="schedule_backup_external_file_mode_overwrite">Festen Dateinamen überschreiben (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Bei jedem Lauf eine neue Datei anlegen (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Aufzubewahrende Sicherungen</string>
+    <string name="schedule_backup_external_retention_description">Gilt, wenn bei jedem Lauf eine neue Datei angelegt wird. Nachdem eine Sicherung geschrieben wurde, werden die älteren Archive im Ordner gelöscht, sodass nur die gewählte Anzahl bleibt. Gezählt werden nur Dateien mit einem Namen wie easy_diary_yyyyMMdd_HHmmss.zip; andere Dateien im Ordner bleiben unberührt.</string>
+    <string name="schedule_backup_external_retention_unlimited">Alle Sicherungen aufbewahren</string>
+    <string name="schedule_backup_external_retention_count">Nur die letzten %1$d Sicherungen behalten</string>
     <string name="schedule_backup_external_folder_required">Bitte den Ordner auswählen, in den das Backup geschrieben wird.</string>
     <string name="schedule_backup_external_folder_not_allowed">Dieser Ordner kann nicht für ein geplantes Backup verwendet werden. Bitte einen anderen Ordner wählen.</string>
     <string name="schedule_backup_external_invalid_title">Backup-Ordner muss erneut ausgewählt werden</string>
