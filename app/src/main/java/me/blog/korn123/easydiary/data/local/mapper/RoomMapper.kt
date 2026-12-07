@@ -191,6 +191,7 @@ fun Alarm.toEntity(): AlarmEntity =
         backupFolderName = this.backupFolderName,
         backupPassword = this.backupPassword,
         backupFileNameMode = this.backupFileNameMode,
+        backupRetentionCount = this.backupRetentionCount,
     )
 
 fun AlarmEntity.toDomain(): Alarm =
@@ -209,6 +210,7 @@ fun AlarmEntity.toDomain(): Alarm =
         backupFolderName = this.backupFolderName,
         backupPassword = this.backupPassword,
         backupFileNameMode = this.backupFileNameMode,
+        backupRetentionCount = this.backupRetentionCount,
     )
 
 fun ActionLog.toEntity(): ActionLogEntity =

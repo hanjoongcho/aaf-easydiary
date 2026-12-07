@@ -272,3 +272,13 @@ val MIGRATION_8_9 =
             db.execSQL("ALTER TABLE `alarms` ADD COLUMN `backupFileNameMode` INTEGER NOT NULL DEFAULT 0")
         }
     }
+
+val MIGRATION_9_10 =
+    object : Migration(9, 10) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // A timestamped full backup may now keep only the newest archives of its folder. The default of 0 keeps
+            // every archive, so a schedule saved before the count existed goes on collecting them until its user
+            // chooses otherwise.
+            db.execSQL("ALTER TABLE `alarms` ADD COLUMN `backupRetentionCount` INTEGER NOT NULL DEFAULT 0")
+        }
+    }
