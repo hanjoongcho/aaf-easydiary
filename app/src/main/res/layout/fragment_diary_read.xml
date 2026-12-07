@@ -40,6 +40,30 @@
 
                     <LinearLayout style="@style/LinearLayoutVertical">
 
+                        <!-- The same D-Day badge a main screen card carries at its top-left -->
+                        <me.blog.korn123.easydiary.views.FixedCardView
+                            android:id="@+id/card_future_diary_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            app:cardBackgroundColor="?attr/colorPrimary"
+                            app:contentPadding="@dimen/card_tag_padding"
+                            app:fixedAppcompatPadding="true"
+                            tools:visibility="visible">
+
+                            <me.blog.korn123.easydiary.views.FixedTextView
+                                android:id="@+id/text_d_day_count"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:textColor="@color/white"
+                                android:textSize="@dimen/basic_text_extra_small"
+                                app:applyGlobalColor="false"
+                                app:applyGlobalSize="false"
+                                tools:text="D+11" />
+                        </me.blog.korn123.easydiary.views.FixedCardView>
+
                         <LinearLayout
                             style="@style/LinearLayoutVertical"
                             android:padding="@dimen/card_contents_padding">

@@ -1404,7 +1404,17 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             lifecycleScope.launch {
                 val diaryDto = diaryViewModel.findDiaryById(getSequence()) ?: return@launch
                 tagsState = diaryDto.tags
+                // The same rule the main screen card follows: a future entry, or the elapsed-days
+                // setting turned on, shows the D-Day badge at the top-left.
+                val showDDayBadge =
+                    context?.config?.enableElapsedDays == true ||
+                        diaryDto.dateAnchorTimeMillis() > System.currentTimeMillis()
                 binding.run {
+                    cardFutureDiaryBadge.visibility = if (showDDayBadge) View.VISIBLE else View.GONE
+                    if (showDDayBadge) {
+                        textDDayCount.text = DateUtils.getOnlyDayRemaining(diaryDto.dateAnchorTimeMillis())
+                    }
+
                     diaryTitle.visibility =
                         if (diaryDto.title.isEmpty()) View.GONE else View.VISIBLE
                     diaryTitle.text = diaryDto.title
