@@ -273,6 +273,7 @@
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
                 android:visibility="gone"
                 >
                 <com.simplemobiletools.commons.views.MyTextView
@@ -290,14 +291,14 @@
                     >
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_file_overwrite"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:text="@string/schedule_backup_external_file_mode_overwrite"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         />
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_file_timestamped"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:text="@string/schedule_backup_external_file_mode_timestamped"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -314,6 +315,7 @@
                 android:orientation="vertical"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
                 android:visibility="gone"
                 >
                 <com.simplemobiletools.commons.views.MyTextView
@@ -337,7 +339,7 @@
                     >
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_retention_unlimited"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:text="@string/schedule_backup_external_retention_unlimited"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -348,21 +350,21 @@
                     -->
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_retention_3"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         tools:text="Keep the latest 3 backups"
                         />
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_retention_5"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         tools:text="Keep the latest 5 backups"
                         />
                     <androidx.appcompat.widget.AppCompatRadioButton
                         android:id="@+id/radio_backup_retention_10"
-                        android:gravity="top"
+                        android:gravity="center_vertical"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         tools:text="Keep the latest 10 backups"
