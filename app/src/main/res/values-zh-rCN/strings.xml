@@ -1293,6 +1293,10 @@
     <string name="schedule_backup_external_file_mode">文件处理方式</string>
     <string name="schedule_backup_external_file_mode_overwrite">用固定文件名覆盖 (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">每次运行创建新文件 (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">保留的备份数量</string>
+    <string name="schedule_backup_external_retention_description">在每次运行创建新文件时生效。写入备份后，会从文件夹中删除较旧的压缩包，只留下所选数量。只统计以 easy_diary_yyyyMMdd_HHmmss.zip 命名的文件，文件夹中的其他文件不会被改动。</string>
+    <string name="schedule_backup_external_retention_unlimited">保留所有备份</string>
+    <string name="schedule_backup_external_retention_count">只保留最近 %1$d 份备份</string>
     <string name="schedule_backup_external_folder_required">请选择保存备份文件的文件夹。</string>
     <string name="schedule_backup_external_folder_not_allowed">此文件夹不能用于计划备份。请选择其他文件夹。</string>
     <string name="schedule_backup_external_invalid_title">请重新选择备份文件夹</string>

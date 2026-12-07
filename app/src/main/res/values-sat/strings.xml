@@ -1293,6 +1293,10 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_external_file_mode">File handling</string>
     <string name="schedule_backup_external_file_mode_overwrite">Overwrite a fixed file name (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Create a new file on every run (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Backups to keep</string>
+    <string name="schedule_backup_external_retention_description">Applies when a new file is created on every run. Once a backup is written, the older archives in the folder are deleted so only the chosen number remains. Only files named like easy_diary_yyyyMMdd_HHmmss.zip are counted; nothing else in the folder is touched.</string>
+    <string name="schedule_backup_external_retention_unlimited">Keep every backup</string>
+    <string name="schedule_backup_external_retention_count">Keep the latest %1$d backups</string>
     <string name="schedule_backup_external_folder_required">Please select the folder the backup is written to.</string>
     <string name="schedule_backup_external_folder_not_allowed">This folder cannot be used for a scheduled backup. Choose another folder.</string>
     <string name="schedule_backup_external_invalid_title">Backup folder needs to be selected again</string>

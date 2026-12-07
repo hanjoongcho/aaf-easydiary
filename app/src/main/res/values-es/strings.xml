@@ -1293,6 +1293,10 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_backup_external_file_mode">Tratamiento del archivo</string>
     <string name="schedule_backup_external_file_mode_overwrite">Sobrescribir un nombre de archivo fijo (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Crear un archivo nuevo en cada ejecución (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Copias que conservar</string>
+    <string name="schedule_backup_external_retention_description">Se aplica cuando se crea un archivo nuevo en cada ejecución. Una vez escrita una copia, se eliminan del directorio los archivos antiguos para que solo queden las elegidas. Solo se cuentan los archivos con un nombre como easy_diary_yyyyMMdd_HHmmss.zip; no se toca ningún otro archivo del directorio.</string>
+    <string name="schedule_backup_external_retention_unlimited">Conservar todas las copias</string>
+    <string name="schedule_backup_external_retention_count">Conservar las últimas %1$d copias</string>
     <string name="schedule_backup_external_folder_required">Selecciona la carpeta en la que se escribe la copia de seguridad.</string>
     <string name="schedule_backup_external_folder_not_allowed">Esta carpeta no se puede usar para una copia programada. Elige otra carpeta.</string>
     <string name="schedule_backup_external_invalid_title">Hay que volver a seleccionar la carpeta de copia</string>

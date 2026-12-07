@@ -1293,6 +1293,10 @@
     <string name="schedule_backup_external_file_mode">Обработка файла</string>
     <string name="schedule_backup_external_file_mode_overwrite">Перезаписывать файл с постоянным именем (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">Создавать новый файл при каждом запуске (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">Сколько копий хранить</string>
+    <string name="schedule_backup_external_retention_description">Действует, когда при каждом запуске создаётся новый файл. После записи копии старые архивы удаляются из папки, чтобы осталось только выбранное число. Учитываются только файлы с именем вида easy_diary_yyyyMMdd_HHmmss.zip; остальные файлы в папке не затрагиваются.</string>
+    <string name="schedule_backup_external_retention_unlimited">Хранить все копии</string>
+    <string name="schedule_backup_external_retention_count">Хранить только последние %1$d копий</string>
     <string name="schedule_backup_external_folder_required">Выберите папку, в которую будет записываться резервная копия.</string>
     <string name="schedule_backup_external_folder_not_allowed">Эту папку нельзя использовать для резервной копии по расписанию. Выберите другую папку.</string>
     <string name="schedule_backup_external_invalid_title">Нужно заново выбрать папку резервных копий</string>

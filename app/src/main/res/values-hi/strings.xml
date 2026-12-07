@@ -1293,6 +1293,10 @@
     <string name="schedule_backup_external_file_mode">फ़ाइल प्रबंधन</string>
     <string name="schedule_backup_external_file_mode_overwrite">स्थिर फ़ाइल नाम पर लिखें (easy_diary.zip)</string>
     <string name="schedule_backup_external_file_mode_timestamped">हर बार नई फ़ाइल बनाएँ (easy_diary_yyyyMMdd_HHmmss.zip)</string>
+    <string name="schedule_backup_external_retention">रखी जाने वाली बैकअप</string>
+    <string name="schedule_backup_external_retention_description">यह तब लागू होता है जब हर बार नई फ़ाइल बनाई जाती है। बैकअप लिखने के बाद, फ़ोल्डर से पुरानी फ़ाइलें हटा दी जाती हैं ताकि चुनी गई संख्या ही बचे। केवल easy_diary_yyyyMMdd_HHmmss.zip जैसे नाम वाली फ़ाइलें गिनी जाती हैं; फ़ोल्डर में कोई अन्य फ़ाइल नहीं छेड़ी जाती।</string>
+    <string name="schedule_backup_external_retention_unlimited">सभी बैकअप रखें</string>
+    <string name="schedule_backup_external_retention_count">केवल नवीनतम %1$d बैकअप रखें</string>
     <string name="schedule_backup_external_folder_required">कृपया वह फ़ोल्डर चुनें जिसमें बैकअप लिखा जाएगा।</string>
     <string name="schedule_backup_external_folder_not_allowed">यह फ़ोल्डर निर्धारित बैकअप के लिए उपयोग नहीं किया जा सकता। दूसरा फ़ोल्डर चुनें।</string>
     <string name="schedule_backup_external_invalid_title">बैकअप फ़ोल्डर फिर से चुनना होगा</string>
