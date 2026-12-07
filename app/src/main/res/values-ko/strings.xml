@@ -5,6 +5,7 @@
     <string name="guide_message">제목을 입력하거나 말하세요.</string>
     <string name="contents_text_hint">내용을 입력하거나 말하세요.</string>
     <string name="delete_photo_confirm_message">해당 사진을 삭제할까요?</string>
+    <string name="easter_egg_photo_replace_guide_message">이스터에그 일기에 첨부한 사진은 추가한 순서대로 커스텀 심볼이 됩니다. 이 사진을 삭제하면 순서가 밀려 다른 일기의 심볼까지 바뀌므로, 삭제 대신 다른 사진으로 교체할 수 있습니다.\n\n새 사진을 선택할까요?</string>
     <string name="gallery_intent_not_found_message">갤러리 앱이 설치되지 않았거나 비활성화 상태입니다.</string>
     <string name="guide_message_2">검색어를 입력하거나 말하세요.</string>
     <string name="recognizer_intent_not_found_message">음성인식 모듈이 설치되지 않았거나 비활성화 상태입니다.</string>

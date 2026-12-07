@@ -5,6 +5,7 @@
     <string name="guide_message">शीर्षक टाइप करें या बोलें।</string>
     <string name="contents_text_hint">सामग्री टाइप या बोलें।</string>
     <string name="delete_photo_confirm_message">क्या आप निश्चित हैं कि आप इस फ़ोटो को हटाना चाहते हैं?</string>
+    <string name="easter_egg_photo_replace_guide_message">ईस्टर एग डायरी में जोड़ी गई तस्वीरें जोड़े जाने के क्रम में कस्टम प्रतीक बन जाती हैं। इस तस्वीर को हटाने से क्रम खिसक जाएगा और दूसरी डायरी के प्रतीक भी बदल जाएंगे, इसलिए इसे हटाने के बजाय किसी दूसरी तस्वीर से बदला जा सकता है।\n\nक्या आप नई तस्वीर चुनना चाहते हैं?</string>
     <string name="gallery_intent_not_found_message">गैलरी एप्लिकेशन इंस्टॉल नहीं है या अक्षम है।</string>
     <string name="guide_message_2">विषय लिखें या बोलें।</string>
     <string name="recognizer_intent_not_found_message">वाक् पहचान मॉड्यूल स्थापित नहीं है या अक्षम है।</string>

@@ -5,6 +5,7 @@
     <string name="guide_message">Taper ou prononcer le titre.</string>
     <string name="contents_text_hint">Taper ou prononcer le contenu.</string>
     <string name="delete_photo_confirm_message">Êtes-vous sûr de vouloir supprimer cette photo ?</string>
+    <string name="easter_egg_photo_replace_guide_message">Les photos jointes à un journal Easter Egg deviennent des symboles personnalisés dans l\'ordre où elles ont été ajoutées. Supprimer cette photo décalerait cet ordre et modifierait les symboles des autres journaux ; elle peut donc être remplacée par une autre image.\n\nVoulez-vous sélectionner une nouvelle photo ?</string>
     <string name="gallery_intent_not_found_message">L\'application Galerie n\'est pas installée ou est désactivée.</string>
     <string name="guide_message_2">Taper ou dicter le sujet.</string>
     <string name="recognizer_intent_not_found_message">Le module de reconnaissance vocale n\'est pas installé ou est désactivé.</string>

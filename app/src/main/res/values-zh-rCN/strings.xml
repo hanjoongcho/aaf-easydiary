@@ -5,6 +5,7 @@
     <string name="guide_message">输入或说出标题</string>
     <string name="contents_text_hint">输入或说出内容</string>
     <string name="delete_photo_confirm_message">你确定要删除这张照片吗？</string>
+    <string name="easter_egg_photo_replace_guide_message">彩蛋日记中附加的照片会按添加顺序成为自定义符号。删除这张照片会使顺序前移，其他日记的符号也会随之改变，因此可以用另一张图片替换这张照片。\n\n要选择新照片吗？</string>
     <string name="gallery_intent_not_found_message">Gallery还没有下载或者安装</string>
     <string name="guide_message_2">输入或说出内容</string>
     <string name="recognizer_intent_not_found_message">语音识别模块没有下载或无法使用</string>
