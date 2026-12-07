@@ -5,6 +5,7 @@
     <string name="guide_message">Введите или произнесите заголовок.</string>
     <string name="contents_text_hint">Введите или произнесите содержание.</string>
     <string name="delete_photo_confirm_message">Вы уверены, что хотите удалить это фото?</string>
+    <string name="easter_egg_photo_replace_guide_message">Фотографии, прикреплённые к дневнику Easter Egg, становятся пользовательскими символами в порядке добавления. Если удалить это фото, порядок сместится и символы других дневников изменятся, поэтому его можно заменить другим изображением.\n\nВыбрать новое фото?</string>
     <string name="gallery_intent_not_found_message">Галерея не установлена или отключена.</string>
     <string name="guide_message_2">Введите или произнесите поисковой запрос.</string>
     <string name="recognizer_intent_not_found_message">Система распознавания речи не установлена или отключена.</string>

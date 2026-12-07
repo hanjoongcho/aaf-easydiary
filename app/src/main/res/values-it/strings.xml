@@ -5,6 +5,7 @@
     <string name="guide_message">Scrivi o pronuncia il titolo.</string>
     <string name="contents_text_hint">Scrivi o pronuncia i contenuti.</string>
     <string name="delete_photo_confirm_message">Eliminare questa foto?</string>
+    <string name="easter_egg_photo_replace_guide_message">Le foto allegate a un diario Easter Egg diventano simboli personalizzati nell\'ordine in cui sono state aggiunte. Eliminare questa foto sposterebbe l\'ordine e cambierebbe i simboli degli altri diari, quindi può essere sostituita con un\'altra immagine.\n\nVuoi selezionare una nuova foto?</string>
     <string name="gallery_intent_not_found_message">L\'app Galleria non è installata o è disabilitata.</string>
     <string name="guide_message_2">Scrivi o pronuncia l\'argomento.</string>
     <string name="recognizer_intent_not_found_message">Il modulo di riconoscimento vocale non è installato o è disabilitato.</string>

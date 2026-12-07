@@ -5,6 +5,7 @@
     <string name="guide_message">Tippe oder sprich den Titel.</string>
     <string name="contents_text_hint">Tippe oder sprich den Inhalt.</string>
     <string name="delete_photo_confirm_message">Bist du sicher, dass du dieses Foto löschen willst?</string>
+    <string name="easter_egg_photo_replace_guide_message">Die an ein Easter-Egg-Tagebuch angehängten Fotos werden in der Reihenfolge ihres Hinzufügens zu benutzerdefinierten Symbolen. Wird dieses Foto gelöscht, verschiebt sich die Reihenfolge und die Symbole anderer Tagebücher ändern sich. Deshalb kann es stattdessen durch ein anderes Bild ersetzt werden.\n\nNeues Foto auswählen?</string>
     <string name="gallery_intent_not_found_message">Die Galerie-App ist nicht installiert oder ist deaktiviert.</string>
     <string name="guide_message_2">Tippe oder sage den Suchbegriff.</string>
     <string name="recognizer_intent_not_found_message">Das Spracherkennungs-Modul ist nicht installiert oder ist deaktiviert.</string>

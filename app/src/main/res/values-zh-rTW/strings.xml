@@ -5,6 +5,7 @@
     <string name="guide_message">打字或說出標題</string>
     <string name="contents_text_hint">打字或說出內容</string>
     <string name="delete_photo_confirm_message">您確定要刪除這張照片嗎？</string>
+    <string name="easter_egg_photo_replace_guide_message">彩蛋日記中附加的照片會依加入順序成為自訂符號。刪除這張照片會使順序前移，其他日記的符號也會跟著改變，因此可以用另一張圖片替換這張照片。\n\n要選擇新照片嗎？</string>
     <string name="gallery_intent_not_found_message">相簿程式未安裝或已停用</string>
     <string name="guide_message_2">輸入或說出主題</string>
     <string name="recognizer_intent_not_found_message">語音輸入模組未安裝或已停用</string>
