@@ -5,23 +5,29 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * One hour of the day together with the number of saved entries written in it, as the writing time chart draws the
- * day.
+ * One half hour of the day together with the number of saved entries written in it, as the writing time chart draws
+ * the day.
  *
- * @property hour the hour of the day the entries were written in, `0`..[WritingTimeStatistics.HOURS_PER_DAY] - 1.
- * @property diaryCount the number of saved entries written in that hour.
+ * The day is cut in half hours instead of hours because the line of the chart is read for the shape of a day, and a
+ * day of two half hours that differ (a long entry started at `08:00` and a second one at `08:40`) reads differently
+ * at that resolution than a day of one busy hour.
+ *
+ * @property slot the half hour of the day the entries were written in, `0`..[WritingTimeStatistics.SLOTS_PER_DAY] -
+ * 1: `0` is `00:00–00:29`, `1` is `00:30–00:59`, and `47` is `23:30–23:59`.
+ * @property diaryCount the number of saved entries written in that half hour.
  */
-data class WritingHourCount(
-    val hour: Int,
+data class WritingSlotCount(
+    val slot: Int,
     val diaryCount: Int,
 )
 
 /**
  * A part of the day the writing time chart summarizes the day in: four ranges of six hours each.
  *
- * The ranges are the halves of a day a writer speaks of, and each holds six whole hours, so the four counts add up
- * to the entries of the day and no boundary falls in the middle of an hour. [startHour] and [endHour] are the first
- * and the last hour of the range, so dawn is `0..5` and reads as `00–06` through [endHourExclusive].
+ * The ranges are the halves of a day a writer speaks of, and each holds twelve whole half hours, so the four counts
+ * add up to the entries of the day. [startHour] and [endHour] are the first and the last hour of the range, so dawn is
+ * `0..5` and reads as `00–06` through [endHourExclusive]; [startSlot] and [endSlot] are the first and the last half
+ * hour of it, which is what [containsSlot] reads.
  */
 enum class WritingDaySegment(
     val startHour: Int,
@@ -43,15 +49,21 @@ enum class WritingDaySegment(
     /** The hour the range ends past, so the six hours read as `00–06` and not `00–05`. */
     val endHourExclusive: Int get() = endHour + 1
 
-    /** Whether [hour] of the day belongs to this segment. */
-    fun contains(hour: Int): Boolean = hour in startHour..endHour
+    /** The first half hour of the range: `0`, `12`, `24` and `36`. */
+    val startSlot: Int get() = startHour * WritingTimeStatistics.SLOTS_PER_HOUR
+
+    /** The last half hour of the range: `11`, `23`, `35` and `47`. */
+    val endSlot: Int get() = endHourExclusive * WritingTimeStatistics.SLOTS_PER_HOUR - 1
+
+    /** Whether half hour [slot] of the day belongs to this segment. */
+    fun containsSlot(slot: Int): Boolean = slot in startSlot..endSlot
 }
 
 /**
  * One segment of the day with how many entries it holds and the share of the day that is.
  *
  * @property segment the part of the day the row states.
- * @property diaryCount the saved entries written in the six hours of [segment].
+ * @property diaryCount the saved entries written in the twelve half hours of [segment].
  * @property percent the share of the day's entries as a whole percent: the four segments of a day add up to 100, so
  * the row reads as the part of the day it is instead of a number to weigh against the others.
  */
@@ -62,39 +74,40 @@ data class WritingSegmentShare(
 )
 
 /**
- * A day of writing, hour by hour, as the writing time chart reads it.
+ * A day of writing, half hour by half hour, as the writing time chart reads it.
  *
- * [hours] always holds [WritingTimeStatistics.HOURS_PER_DAY] rows in order, an hour nothing was written in included:
- * the chart draws a day, so an hour of zero is a point of the line like any other and not a row to leave out.
+ * [slots] always holds [WritingTimeStatistics.SLOTS_PER_DAY] rows in order, a half hour nothing was written in
+ * included: the chart draws a day, so a half hour of zero is a point of the line like any other and not a row to
+ * leave out.
  *
- * @property hours the entries of every hour of the day, `0`..`23` in order.
+ * @property slots the entries of every half hour of the day, `0`..`47` in order.
  * @property totalDiaryCount how many saved entries the day was counted from.
- * @property peakHour the hour the most entries were written in, `null` when no entry was counted. Hours of an equal
- * count keep the earlier one, so the peak of a day does not move between two openings of the screen.
- * @property peakDiaryCount how many entries [peakHour] holds.
+ * @property peakSlot the half hour the most entries were written in, `null` when no entry was counted. Half hours of
+ * an equal count keep the earlier one, so the peak of a day does not move between two openings of the screen.
+ * @property peakDiaryCount how many entries [peakSlot] holds.
  */
 data class WritingTimeSummary(
-    val hours: List<WritingHourCount>,
+    val slots: List<WritingSlotCount>,
     val totalDiaryCount: Int,
-    val peakHour: Int?,
+    val peakSlot: Int?,
     val peakDiaryCount: Int,
 ) {
-    /** How many entries were written in [hour], `0` for a number outside the day. */
-    fun countAt(hour: Int): Int = hours.getOrNull(hour)?.diaryCount ?: 0
+    /** How many entries were written in [slot], `0` for a number outside the day. */
+    fun countAt(slot: Int): Int = slots.getOrNull(slot)?.diaryCount ?: 0
 
     /**
      * The four segments of the day, dawn first, each with the entries it holds and its share of the day.
      *
-     * It is read off [hours] instead of being handed in beside them, so the two ways of stating a day can never
-     * disagree: a summary built from any hour rows still sums the same entries into its segments.
+     * It is read off [slots] instead of being handed in beside them, so the two ways of stating a day can never
+     * disagree: a summary built from any half hour rows still sums the same entries into its segments.
      */
     val segments: List<WritingSegmentShare> by lazy {
-        WritingTimeStatistics.summarizeSegments(hours, totalDiaryCount)
+        WritingTimeStatistics.summarizeSegments(slots, totalDiaryCount)
     }
 
     /**
      * The segment the most entries were written in, `null` when no entry was counted. Segments of an equal count
-     * keep the earlier one, the rule [peakHour] follows, so a tie does not move the busiest part of the day.
+     * keep the earlier one, the rule [peakSlot] follows, so a tie does not move the busiest part of the day.
      */
     val peakSegment: WritingDaySegment?
         get() = segments.maxByOrNull { share -> share.diaryCount }?.takeIf { share -> share.diaryCount > 0 }?.segment
@@ -102,56 +115,64 @@ data class WritingTimeSummary(
     /** Whether [segment] is the part of the day the most entries were written in. */
     fun isPeakSegment(segment: WritingDaySegment): Boolean = peakSegment == segment
 
-    /** How many entries were written in the six hours of [segment], `0` when the day holds none of them. */
+    /** How many entries were written in the twelve half hours of [segment], `0` when the day holds none of them. */
     fun countIn(segment: WritingDaySegment): Int =
-        hours.filter { row -> segment.contains(row.hour) }.sumOf { row -> row.diaryCount }
+        slots.filter { row -> segment.containsSlot(row.slot) }.sumOf { row -> row.diaryCount }
 
     /**
-     * The hour of [segment] the most entries were written in, `null` when the segment holds none of them.
+     * The half hour of [segment] the most entries were written in, `null` when the segment holds none of them.
      *
-     * This is the hour a tap on the segment hands the chart: the busiest hour inside the part of the day that was
-     * chosen, and the earlier hour of a tie so the same segment always opens on the same hour of the line.
+     * This is the half hour a tap on the segment hands the chart: the busiest half hour inside the part of the day
+     * that was chosen, and the earlier half hour of a tie so the same segment always opens on the same point of the
+     * line.
      */
-    fun peakHourIn(segment: WritingDaySegment): Int? =
-        hours
-            .filter { row -> segment.contains(row.hour) && row.diaryCount > 0 }
+    fun peakSlotIn(segment: WritingDaySegment): Int? =
+        slots
+            .filter { row -> segment.containsSlot(row.slot) && row.diaryCount > 0 }
             .maxByOrNull { row -> row.diaryCount }
-            ?.hour
+            ?.slot
 
     companion object {
         /** A day nothing was written in yet, which is what the chart shows until the entries are read. */
         val EMPTY =
             WritingTimeSummary(
-                hours = WritingHourCounts.EVERY_HOUR,
+                slots = WritingSlotCounts.EVERY_SLOT,
                 totalDiaryCount = 0,
-                peakHour = null,
+                peakSlot = null,
                 peakDiaryCount = 0,
             )
     }
 }
 
-/** Every hour of a day counted as zero, rebuilt once instead of per empty chart. */
-private object WritingHourCounts {
-    val EVERY_HOUR: List<WritingHourCount> =
-        (0 until WritingTimeStatistics.HOURS_PER_DAY).map { hour -> WritingHourCount(hour = hour, diaryCount = 0) }
+/** Every half hour of a day counted as zero, rebuilt once instead of per empty chart. */
+private object WritingSlotCounts {
+    val EVERY_SLOT: List<WritingSlotCount> =
+        (0 until WritingTimeStatistics.SLOTS_PER_DAY).map { slot -> WritingSlotCount(slot = slot, diaryCount = 0) }
 }
 
 /**
- * The distribution of a writer's entries over the hours of a day.
+ * The distribution of a writer's entries over the half hours of a day.
  *
- * An entry is counted in the hour its `currentTimeMillis` falls in, on the writer's own clock: the chart asks when
- * the writer wrote, not what the timestamp says in UTC. A draft row (a temporary entry) is not counted, the way the
- * symbol and tag statistics count saved entries only: the time a draft is written in is the time it is still being
- * written, and it only becomes part of the day when the writer saves it.
+ * An entry is counted in the half hour its `currentTimeMillis` falls in, on the writer's own clock: the chart asks
+ * when the writer wrote, not what the timestamp says in UTC. A draft row (a temporary entry) is not counted, the way
+ * the symbol and tag statistics count saved entries only: the time a draft is written in is the time it is still
+ * being written, and it only becomes part of the day when the writer saves it.
  *
  * Nothing here touches the database or the framework: the view model hands the entries over and the screen draws
  * what this returns, which keeps the counting and the peak rule testable on their own.
  */
 object WritingTimeStatistics {
-    const val HOURS_PER_DAY = 24
+    /** How many half hours a day is drawn in: `00:00–00:29` through `23:30–23:59`. */
+    const val SLOTS_PER_DAY = 48
+
+    /** How many half hours one hour holds, which turns an hour of the day into its first half hour. */
+    const val SLOTS_PER_HOUR = 2
+
+    /** How many hours of the day a segment of the day holds, `06:00` to `12:00` for the morning. */
+    const val HOURS_PER_SEGMENT = 6
 
     /**
-     * Sums [hours] into the four segments of the day, with each segment's share of [totalDiaryCount].
+     * Sums [slots] into the four segments of the day, with each segment's share of [totalDiaryCount].
      *
      * The share is a whole percent and the four of a day add up to 100: rounding every segment on its own leaves a
      * day whose parts state 99% or 101%, so the percent points are first cut down and the points left over go to
@@ -160,12 +181,12 @@ object WritingTimeStatistics {
      * segment states `0%`.
      */
     fun summarizeSegments(
-        hours: List<WritingHourCount>,
+        slots: List<WritingSlotCount>,
         totalDiaryCount: Int,
     ): List<WritingSegmentShare> {
         val counts =
             WritingDaySegment.entries.map { segment ->
-                hours.filter { row -> segment.contains(row.hour) }.sumOf { row -> row.diaryCount }
+                slots.filter { row -> segment.containsSlot(row.slot) }.sumOf { row -> row.diaryCount }
             }
         if (totalDiaryCount <= 0) {
             return WritingDaySegment.entries.mapIndexed { index, segment ->
@@ -186,9 +207,9 @@ object WritingTimeStatistics {
     }
 
     /**
-     * Counts [diaries] into the hours of a day.
+     * Counts [diaries] into the half hours of a day.
      *
-     * @param zoneId the clock the hour is read on, the device's own by default.
+     * @param zoneId the clock the half hour is read on, the device's own by default.
      */
     fun summarize(
         diaries: List<Diary>,
@@ -196,33 +217,38 @@ object WritingTimeStatistics {
     ): WritingTimeSummary {
         if (diaries.isEmpty()) return WritingTimeSummary.EMPTY
 
-        val counts = IntArray(HOURS_PER_DAY)
+        val counts = IntArray(SLOTS_PER_DAY)
         var total = 0
         diaries.forEach { diary ->
             if (diary.originDiaryId != DiaryEditingConstants.DIARY_ORIGIN_SEQUENCE_INIT) return@forEach
-            counts[hourOf(diary.currentTimeMillis, zoneId)]++
+            counts[slotOf(diary.currentTimeMillis, zoneId)]++
             total++
         }
         if (total == 0) return WritingTimeSummary.EMPTY
 
-        var peakHour = 0
-        for (hour in 1 until HOURS_PER_DAY) {
-            // Strictly greater, so an hour that ties with the peak keeps the earlier one.
-            if (counts[hour] > counts[peakHour]) peakHour = hour
+        var peakSlot = 0
+        for (slot in 1 until SLOTS_PER_DAY) {
+            // Strictly greater, so a half hour that ties with the peak keeps the earlier one.
+            if (counts[slot] > counts[peakSlot]) peakSlot = slot
         }
 
         return WritingTimeSummary(
-            hours = (0 until HOURS_PER_DAY).map { hour -> WritingHourCount(hour = hour, diaryCount = counts[hour]) },
+            slots = (0 until SLOTS_PER_DAY).map { slot -> WritingSlotCount(slot = slot, diaryCount = counts[slot]) },
             totalDiaryCount = total,
-            peakHour = peakHour,
-            peakDiaryCount = counts[peakHour],
+            peakSlot = peakSlot,
+            peakDiaryCount = counts[peakSlot],
         )
     }
 
-    private fun hourOf(
+    /** The half hour of the day [timeMillis] falls in, `0` for `00:00–00:29` and `47` for `23:30–23:59`. */
+    private fun slotOf(
         timeMillis: Long,
         zoneId: ZoneId,
-    ): Int = Instant.ofEpochMilli(timeMillis).atZone(zoneId).hour
+    ): Int {
+        val time = Instant.ofEpochMilli(timeMillis).atZone(zoneId)
+        return time.hour * SLOTS_PER_HOUR + time.minute / MINUTES_PER_SLOT
+    }
 
+    private const val MINUTES_PER_SLOT = 30
     private const val PERCENT = 100
 }

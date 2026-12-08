@@ -65,8 +65,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.WritingDaySegment
-import me.blog.korn123.easydiary.domain.model.WritingHourCount
 import me.blog.korn123.easydiary.domain.model.WritingSegmentShare
+import me.blog.korn123.easydiary.domain.model.WritingSlotCount
 import me.blog.korn123.easydiary.domain.model.WritingTimeStatistics
 import me.blog.korn123.easydiary.domain.model.WritingTimeSummary
 import me.blog.korn123.easydiary.extensions.config
@@ -80,18 +80,20 @@ import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 /**
- * The writing time chart of the statistics screen: the hours of a day, and how many entries each of them holds.
+ * The writing time chart of the statistics screen: the half hours of a day, and how many entries each of them holds.
  *
  * The chart used to be a bar chart of eight three-hour ranges with tilted labels, which read as eight separate
  * numbers instead of the rhythm of a day. Here the day is one continuous line: an area under it, filled from the
- * line down to the baseline, over an x-axis that marks `00:00`, `06:00`, `12:00`, `18:00` and `23:00`, so the hours
- * a writer works in are seen as the shape of the day rather than read off a label.
+ * line down to the baseline, over an x-axis that marks `00:00`, `06:00`, `12:00`, `18:00` and `23:30`, so the hours
+ * a writer works in are seen as the shape of the day rather than read off a label. The line runs through the
+ * forty-eight half hours of the day, so two entries an hour apart lean their own way instead of being run into one
+ * hour of reading.
  *
- * The hour the most entries were written in is stated above the chart and marked on the line. A tap or a sideways
- * drag on the chart holds one hour instead, with a guide down the day and the summary above following the finger;
- * tapping the same hour again, or the hour of the peak, goes back to the peak. The chart sits in the dashboard,
- * which scrolls up and down, so a drag is only taken by the chart once it has gone further sideways than up or
- * down: a vertical drag is left to the scroll and the card moves the way every other card does.
+ * The half hour the most entries were written in is stated above the chart and marked on the line. A tap or a
+ * sideways drag on the chart holds one half hour instead, with a guide down the day and the summary above following
+ * the finger; tapping the same half hour again, or the half hour of the peak, goes back to the peak. The chart sits
+ * in the dashboard, which scrolls up and down, so a drag is only taken by the chart once it has gone further
+ * sideways than up or down: a vertical drag is left to the scroll and the card moves the way every other card does.
  *
  * [isDashboardMode] draws the chart for the dashboard card, which is 500dp high and loses the title's room off that:
  * the chart keeps a slightly tighter margin there so the axis labels of the narrower card still have their room.
@@ -158,13 +160,13 @@ fun WritingTimeChart(
 }
 
 /**
- * The summary above the line and the line itself, with the hour the chart is reading: the two alone on a wide chart,
- * and under each other with the four segments of the day on a tall one.
+ * The summary above the line and the line itself, with the half hour the chart is reading: the two alone on a wide
+ * chart, and under each other with the four segments of the day on a tall one.
  *
  * The line the chart had took the whole height the card left it, which reads well over a landscape phone where that
- * height is a little over the width and the twenty-four hours spread out sideways. Stand the same chart up and the
- * same height is several times the width: the day stretches into a day of needles, thin and hard to read, which is
- * what the tall chart here fixes. There the line keeps the proportion the width gives it ([TALL_SERIES_ASPECT]) and
+ * height is a little over the width and the forty-eight half hours spread out sideways. Stand the same chart up and
+ * the same height is several times the width: the day stretches into a day of needles, thin and hard to read, which
+ * is what the tall chart here fixes. There the line keeps the proportion the width gives it ([TALL_SERIES_ASPECT]) and
  * the room under it states the day in its four segments, so neither the line nor the card is left stretched.
  */
 @Composable
@@ -175,17 +177,17 @@ private fun WritingTimeChartBody(
     labelFontSize: Float,
     isDashboardMode: Boolean,
 ) {
-    // The hour the writer holds instead of the peak, kept across a card that leaves the dashboard and comes back
-    // so the chart does not jump to the peak under the writer's hands.
-    var chosenHour by rememberSaveable { mutableStateOf(NO_HOUR) }
-    val onChoose: (Int) -> Unit = { hour -> chosenHour = hour }
+    // The half hour the writer holds instead of the peak, kept across a card that leaves the dashboard and comes
+    // back so the chart does not jump to the peak under the writer's hands.
+    var chosenSlot by rememberSaveable { mutableStateOf(NO_SLOT) }
+    val onChoose: (Int) -> Unit = { slot -> chosenSlot = slot }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         if (maxWidth > maxHeight) {
             Column(modifier = Modifier.fillMaxSize()) {
                 WritingTimeSummaryBar(
                     summary = summary,
-                    chosenHour = chosenHour,
+                    chosenSlot = chosenSlot,
                     primaryColor = primaryColor,
                     textColor = textColor,
                     labelFontSize = labelFontSize,
@@ -193,7 +195,7 @@ private fun WritingTimeChartBody(
                 Spacer(modifier = Modifier.height(SUMMARY_GAP))
                 WritingTimeSeries(
                     summary = summary,
-                    chosenHour = chosenHour,
+                    chosenSlot = chosenSlot,
                     primaryColor = primaryColor,
                     textColor = textColor,
                     labelFontSize = labelFontSize,
@@ -204,7 +206,7 @@ private fun WritingTimeChartBody(
         } else {
             WritingTimeTallChart(
                 summary = summary,
-                chosenHour = chosenHour,
+                chosenSlot = chosenSlot,
                 primaryColor = primaryColor,
                 textColor = textColor,
                 labelFontSize = labelFontSize,
@@ -231,7 +233,7 @@ private fun WritingTimeChartBody(
 @Composable
 private fun WritingTimeTallChart(
     summary: WritingTimeSummary,
-    chosenHour: Int,
+    chosenSlot: Int,
     primaryColor: Color,
     textColor: Color,
     labelFontSize: Float,
@@ -249,14 +251,14 @@ private fun WritingTimeTallChart(
             // The order the measure below reads: the line's summary, the line, the segments of the day.
             WritingTimeSummaryBar(
                 summary = summary,
-                chosenHour = chosenHour,
+                chosenSlot = chosenSlot,
                 primaryColor = primaryColor,
                 textColor = textColor,
                 labelFontSize = labelFontSize,
             )
             WritingTimeSeries(
                 summary = summary,
-                chosenHour = chosenHour,
+                chosenSlot = chosenSlot,
                 primaryColor = primaryColor,
                 textColor = textColor,
                 labelFontSize = labelFontSize,
@@ -265,7 +267,7 @@ private fun WritingTimeTallChart(
             )
             WritingSegmentSummary(
                 summary = summary,
-                chosenHour = chosenHour,
+                chosenSlot = chosenSlot,
                 primaryColor = primaryColor,
                 textColor = textColor,
                 labelFontSize = labelFontSize,
@@ -321,12 +323,12 @@ private fun WritingTimeTallChart(
 /**
  * The four parts of the day under the line: how many entries each of them holds, the share of the day it is, and a
  * bar that compares the four at a glance. The busiest part of the day is written in the primary color, the way the
- * summary above the line states the busiest hour.
+ * summary above the line states the busiest half hour.
  *
- * A tap on a segment takes the chart into that part of the day: the line holds the hour inside the segment the most
- * entries were written in (its first hour when the segment holds none), the summary above the line states that hour,
- * and the segment's cell takes a border in the primary color so the two are read as one. A tap on the same segment
- * again lets it go and the chart goes back to the peak of the day.
+ * A tap on a segment takes the chart into that part of the day: the line holds the half hour inside the segment the
+ * most entries were written in (its first half hour when the segment holds none), the summary above the line states
+ * that half hour, and the segment's cell takes a border in the primary color so the two are read as one. A tap on the
+ * same segment again lets it go and the chart goes back to the peak of the day.
  *
  * A cell is measured from the room the card leaves it. Two lines of the chart's font and the bar under them are what
  * it holds, so a card that is shorter than that — the 500dp dashboard card at the largest font setting, or a phone
@@ -336,7 +338,7 @@ private fun WritingTimeTallChart(
 @Composable
 private fun WritingSegmentSummary(
     summary: WritingTimeSummary,
-    chosenHour: Int,
+    chosenSlot: Int,
     primaryColor: Color,
     textColor: Color,
     labelFontSize: Float,
@@ -368,7 +370,7 @@ private fun WritingSegmentSummary(
                         val share =
                             segments.firstOrNull { row -> row.segment == segment }
                                 ?: WritingSegmentShare(segment = segment, diaryCount = 0, percent = 0)
-                        val isChosen = chosenHour != NO_HOUR && segment.contains(chosenHour)
+                        val isChosen = chosenSlot != NO_SLOT && segment.containsSlot(chosenSlot)
                         WritingSegmentCell(
                             share = share,
                             isBusiest = summary.isPeakSegment(segment),
@@ -386,9 +388,9 @@ private fun WritingSegmentSummary(
                             onClick = {
                                 onChoose(
                                     if (isChosen) {
-                                        NO_HOUR
+                                        NO_SLOT
                                     } else {
-                                        summary.peakHourIn(segment) ?: segment.startHour
+                                        summary.peakSlotIn(segment) ?: segment.startSlot
                                     },
                                 )
                             },
@@ -579,22 +581,22 @@ private fun segmentFontScale(
 }
 
 /**
- * The line above the chart: the hour being read as `22:00–22:59` with the number of its entries, and beside it how
- * many entries the whole day holds.
+ * The line above the chart: the half hour being read as `22:00–22:29` with the number of its entries, and beside it
+ * how many entries the whole day holds.
  *
- * The peak is written in the primary color and an hour the writer holds in the text color, so the chart tells at a
- * glance whether what it states is its own finding or the hour under the finger. The two are set apart at the two
- * ends of the line instead of running together, so neither the hour nor the total has to be picked out of one run
- * of numbers.
+ * The peak is written in the primary color and a half hour the writer holds in the text color, so the chart tells at
+ * a glance whether what it states is its own finding or the half hour under the finger. The two are set apart at the
+ * two ends of the line instead of running together, so neither the half hour nor the total has to be picked out of
+ * one run of numbers.
  *
  * A font setting large enough that the two do not fit side by side (a narrow card, or the largest text the app
- * offers) puts the total under the hour instead of cutting one of them off: the two are measured with the font of the
- * chart, so the line states both numbers at any setting.
+ * offers) puts the total under the half hour instead of cutting one of them off: the two are measured with the font
+ * of the chart, so the line states both numbers at any setting.
  */
 @Composable
 private fun WritingTimeSummaryBar(
     summary: WritingTimeSummary,
-    chosenHour: Int,
+    chosenSlot: Int,
     primaryColor: Color,
     textColor: Color,
     labelFontSize: Float,
@@ -603,11 +605,11 @@ private fun WritingTimeSummaryBar(
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
     val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
-    val shownHour = if (chosenHour == NO_HOUR) summary.peakHour ?: 0 else chosenHour
-    val isPeak = chosenHour == NO_HOUR
-    val hourText = hourRangeLabel(shownHour) + " · " + summary.countAt(shownHour)
+    val shownSlot = if (chosenSlot == NO_SLOT) summary.peakSlot ?: 0 else chosenSlot
+    val isPeak = chosenSlot == NO_SLOT
+    val slotText = slotRangeLabel(shownSlot) + " · " + summary.countAt(shownSlot)
     val totalText = stringResource(R.string.statistics_tag_total) + " " + summary.totalDiaryCount
-    val hourStyle =
+    val slotStyle =
         TextStyle(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
@@ -623,17 +625,17 @@ private fun WritingTimeSummaryBar(
         // No margin of its own: the summary starts on the inset the axis labels and the plot end on, so the
         // bar reads as the top of the same chart and not as an indented line of its own.
         val room = constraints.maxWidth.toFloat()
-        val hourWidth = textMeasurer.measure(AnnotatedString(hourText), hourStyle).size.width
+        val slotWidth = textMeasurer.measure(AnnotatedString(slotText), slotStyle).size.width
         val totalWidth = textMeasurer.measure(AnnotatedString(totalText), totalStyle).size.width
         val gap = with(density) { SUMMARY_HORIZONTAL_GAP.toPx() }
 
-        if (hourWidth + totalWidth + gap <= room) {
+        if (slotWidth + totalWidth + gap <= room) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 SimpleText(
-                    text = hourText,
+                    text = slotText,
                     modifier = Modifier.weight(1F),
                     fontSize = labelFontSize * SUMMARY_FONT_SCALE,
                     fontWeight = FontWeight.SemiBold,
@@ -652,8 +654,8 @@ private fun WritingTimeSummaryBar(
         } else {
             // Stacked, each line still has to fit the width the card leaves it: a line wider than the card is
             // measured against it and drawn a little smaller rather than cut off at its end.
-            val stackedHourFontSize =
-                labelFontSize * SUMMARY_FONT_SCALE * (room / hourWidth).coerceAtMost(1F)
+            val stackedSlotFontSize =
+                labelFontSize * SUMMARY_FONT_SCALE * (room / slotWidth).coerceAtMost(1F)
             val stackedTotalFontSize =
                 labelFontSize * TOTAL_FONT_SCALE * (room / totalWidth).coerceAtMost(1F)
             Column(
@@ -661,9 +663,9 @@ private fun WritingTimeSummaryBar(
                 horizontalAlignment = Alignment.End,
             ) {
                 SimpleText(
-                    text = hourText,
+                    text = slotText,
                     modifier = Modifier.fillMaxWidth(),
-                    fontSize = stackedHourFontSize,
+                    fontSize = stackedSlotFontSize,
                     fontWeight = FontWeight.SemiBold,
                     fontColor = if (isPeak) primaryColor else textColor,
                     maxLines = 1,
@@ -681,22 +683,22 @@ private fun WritingTimeSummaryBar(
 }
 
 /**
- * The day as one line over its hours.
+ * The day as one line over its half hours.
  *
- * The line runs through every hour of the day, `00:00` on the left end of the axis and `23:00` on its right end, and
- * is joined with a monotone cubic curve: the curve keeps the shape the counts give it and never dips
- * under the baseline or over the value between two hours, which a plain spline does on a day of quiet and busy
+ * The line runs through every half hour of the day, `00:00` on the left end of the axis and `23:30` on its right end,
+ * and is joined with a monotone cubic curve: the curve keeps the shape the counts give it and never dips under the
+ * baseline or over the value between two half hours, which a plain spline does on a day of quiet and busy half
  * hours. The area under it is filled from the primary color to nothing, so the line stays the strongest part of the
  * chart.
  *
- * A tap or a sideways drag holds an hour, and the tap of the hour already held lets it go again. The chart measures
- * its own axis labels, so the room for them follows the font setting instead of being a padding that clips a wide
- * number at a large font.
+ * A tap or a sideways drag holds a half hour, and the tap of the half hour already held lets it go again. The chart
+ * measures its own axis labels, so the room for them follows the font setting instead of being a padding that clips a
+ * wide number at a large font.
  */
 @Composable
 private fun WritingTimeSeries(
     summary: WritingTimeSummary,
-    chosenHour: Int,
+    chosenSlot: Int,
     primaryColor: Color,
     textColor: Color,
     labelFontSize: Float,
@@ -708,7 +710,7 @@ private fun WritingTimeSeries(
     val textMeasurer = rememberTextMeasurer()
     // The previews are drawn without the device font files the app loads, the way SimpleText guards its own font.
     val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
-    val (step, axisMax) = axisScale(summary.hours.maxOf { it.diaryCount })
+    val (step, axisMax) = axisScale(summary.slots.maxOf { it.diaryCount })
     val gridValues = remember(step, axisMax) { (0..axisMax / step).map { index -> index * step } }
 
     // A state animation starts at its target on the first composition, so the line is opened one frame after the
@@ -740,7 +742,8 @@ private fun WritingTimeSeries(
                 color = textColor.copy(alpha = AXIS_LABEL_ALPHA),
             )
         val yLabelLayouts = gridValues.map { value -> textMeasurer.measure(AnnotatedString(value.toString()), axisLabelStyle) }
-        val xLabelLayouts = X_AXIS_MARKS.map { hour -> textMeasurer.measure(AnnotatedString(hourMarkLabel(hour)), axisLabelStyle) }
+        val xLabelLayouts =
+            X_AXIS_MARKS.map { slot -> textMeasurer.measure(AnnotatedString(slotTimeLabel(slot)), axisLabelStyle) }
         val gutter = (yLabelLayouts.maxOfOrNull { layout -> layout.size.width } ?: 0).toFloat() + axisGapPx
         val xLabelHeight = (xLabelLayouts.firstOrNull()?.size?.height ?: 0).toFloat()
         val geometry =
@@ -751,10 +754,10 @@ private fun WritingTimeSeries(
                 bottom = heightPx - xLabelHeight - axisGapPx,
             )
 
-        // The gesture reads these through the state, so a changed hour or a re-measured axis does not restart the
-        // detector in the middle of a drag.
+        // The gesture reads these through the state, so a changed half hour or a re-measured axis does not restart
+        // the detector in the middle of a drag.
         val latestGeometry by rememberUpdatedState(geometry)
-        val latestChosenHour by rememberUpdatedState(chosenHour)
+        val latestChosenSlot by rememberUpdatedState(chosenSlot)
         val latestOnChoose by rememberUpdatedState(onChoose)
 
         Canvas(
@@ -777,18 +780,18 @@ private fun WritingTimeSeries(
                                     scrubbing = true
                                 }
                                 if (scrubbing) {
-                                    latestOnChoose(latestGeometry.hourAt(change.position.x))
+                                    latestOnChoose(latestGeometry.slotAt(change.position.x))
                                     change.consume()
                                 }
                                 if (!change.pressed) {
                                     // A finger that travelled further than the touch slop without being taken by
-                                    // the chart was scrolling the dashboard, not choosing an hour.
+                                    // the chart was scrolling the dashboard, not choosing a half hour.
                                     val wasTap = abs(movedX) <= touchSlop && abs(movedY) <= touchSlop
                                     if (!scrubbing && wasTap) {
                                         val geometry = latestGeometry
                                         if (geometry.isUsable && down.position.x in geometry.left..geometry.right) {
-                                            val hour = geometry.hourAt(down.position.x)
-                                            latestOnChoose(if (hour == latestChosenHour) NO_HOUR else hour)
+                                            val slot = geometry.slotAt(down.position.x)
+                                            latestOnChoose(if (slot == latestChosenSlot) NO_SLOT else slot)
                                         }
                                     }
                                     break
@@ -808,12 +811,12 @@ private fun WritingTimeSeries(
                 axisGapPx = axisGapPx,
             )
 
-            val values = summary.hours.map { it.diaryCount }
-            // One point per hour, and no point of its own at either end: `00:00` and `23:00` are the two ends of the
-            // axis, so the line and the fill under it close on the axis itself.
+            val values = summary.slots.map { it.diaryCount }
+            // One point per half hour, and no point of its own at either end: `00:00` and `23:30` are the two ends of
+            // the axis, so the line and the fill under it close on the axis itself.
             val points =
-                values.mapIndexed { hour, count ->
-                    Offset(geometry.xOfHour(hour), geometry.yOf(count * reveal, axisMax))
+                values.mapIndexed { slot, count ->
+                    Offset(geometry.xOfSlot(slot), geometry.yOf(count * reveal, axisMax))
                 }
             val line = monotoneCubicPath(points)
             val area =
@@ -845,18 +848,18 @@ private fun WritingTimeSeries(
                 canvasWidth = size.width.toFloat(),
             )
 
-            summary.peakHour?.let { peak ->
+            summary.peakSlot?.let { peak ->
                 val radius = PEAK_DOT_RADIUS.toPx()
                 drawCircle(
                     color = primaryColor.copy(alpha = PEAK_DOT_ALPHA),
                     radius = radius,
-                    center = markedPoint(geometry.xOfHour(peak), geometry.yOf(values[peak] * reveal, axisMax), radius),
+                    center = markedPoint(geometry.xOfSlot(peak), geometry.yOf(values[peak] * reveal, axisMax), radius),
                 )
             }
 
-            if (chosenHour != NO_HOUR) {
+            if (chosenSlot != NO_SLOT) {
                 val haloRadius = HALO_RADIUS.toPx()
-                val center = markedPoint(geometry.xOfHour(chosenHour), geometry.yOf(values[chosenHour] * reveal, axisMax), haloRadius)
+                val center = markedPoint(geometry.xOfSlot(chosenSlot), geometry.yOf(values[chosenSlot] * reveal, axisMax), haloRadius)
                 drawLine(
                     color = textColor.copy(alpha = GUIDE_ALPHA),
                     start = Offset(center.x, geometry.top),
@@ -899,8 +902,8 @@ private fun DrawScope.drawGrid(
 }
 
 /**
- * The marks of the day: `00:00`, `06:00`, `12:00`, `18:00` and `23:00` under the plot, each one over the hour of the
- * line it names.
+ * The marks of the day: `00:00`, `06:00`, `12:00`, `18:00` and `23:30` under the plot, each one over the half hour of
+ * the line it names.
  *
  * The first and the last mark are kept inside the chart instead of being centred on the ends of the axis, where half
  * a label would be cut off by the edge of the card.
@@ -912,7 +915,7 @@ private fun DrawScope.drawXAxis(
     canvasWidth: Float,
 ) {
     xLabelLayouts.forEachIndexed { index, layout ->
-        val center = geometry.xOfHour(X_AXIS_MARKS[index])
+        val center = geometry.xOfSlot(X_AXIS_MARKS[index])
         val x =
             when (index) {
                 0 -> center
@@ -933,8 +936,8 @@ private fun DrawScope.drawXAxis(
 /**
  * The room the plot has: the day runs across it from [left] to [right] and the counts rise from [bottom] to [top].
  *
- * The twenty-four hours are spread over the whole plot, `00:00` on [left] and `23:00` on [right], so a point of the
- * line, the guide of a chosen hour and the mark under it all sit on the same hour.
+ * The forty-eight half hours are spread over the whole plot, `00:00` on [left] and `23:30` on [right], so a point of
+ * the line, the guide of a chosen half hour and the mark under it all sit on the same half hour.
  */
 private class WritingTimeGeometry(
     val left: Float,
@@ -947,25 +950,26 @@ private class WritingTimeGeometry(
 
     val isUsable: Boolean get() = right > left && bottom > top
 
-    fun xOfHour(hour: Int): Float =
-        left + hour.toFloat() / (WritingTimeStatistics.HOURS_PER_DAY - 1).coerceAtLeast(1) * plotWidth
+    /** Where half hour [slot] of the day sits: slot `0` on [left] and slot `47` on [right]. */
+    fun xOfSlot(slot: Int): Float =
+        left + slot.toFloat() / (WritingTimeStatistics.SLOTS_PER_DAY - 1).coerceAtLeast(1) * plotWidth
 
     fun yOf(
         value: Float,
         axisMax: Int,
     ): Float = bottom - (value / axisMax.coerceAtLeast(1)).coerceAtLeast(0F) * plotHeight
 
-    /** The hour of the plot nearest to [x], so the hour a tap or a drag picks is the vertex it is closest to. */
-    fun hourAt(x: Float): Int =
-        (((x - left) / plotWidth) * (WritingTimeStatistics.HOURS_PER_DAY - 1)).roundToInt()
-            .coerceIn(0, WritingTimeStatistics.HOURS_PER_DAY - 1)
+    /** The half hour of the plot nearest to [x], so a tap or a drag picks the vertex it is closest to. */
+    fun slotAt(x: Float): Int =
+        (((x - left) / plotWidth) * (WritingTimeStatistics.SLOTS_PER_DAY - 1)).roundToInt()
+            .coerceIn(0, WritingTimeStatistics.SLOTS_PER_DAY - 1)
 }
 
 /**
  * The path through [points] as a monotone cubic curve (Fritsch–Carlson): every segment is a cubic that starts and
- * ends on its two hours with the slope the neighbours give it, and the slopes are pulled back where they would make
- * the curve overshoot. That is what keeps a day of one busy hour and nothing else from dipping under the baseline
- * between two quiet hours, which a plain spline does.
+ * ends on its two half hours with the slope the neighbours give it, and the slopes are pulled back where they would
+ * make the curve overshoot. That is what keeps a day of one busy half hour and nothing else from dipping under the
+ * baseline between two quiet half hours, which a plain spline does.
  */
 private fun monotoneCubicPath(points: List<Offset>): Path {
     val path = Path()
@@ -1017,7 +1021,8 @@ private fun monotoneCubicPath(points: List<Offset>): Path {
  *
  * A day of four entries or fewer is drawn on one guide per entry, so a chart of one entry is not a flat day under a
  * tall empty axis. Above that the axis keeps four guides with the step rounded up, so the top guide is a whole number
- * a reader can divide by and the busiest hour of the day sits a little under the top of the plot instead of on it.
+ * a reader can divide by and the busiest half hour of the day sits a little under the top of the plot instead of on
+ * it.
  */
 private fun axisScale(peakDiaryCount: Int): Pair<Int, Int> {
     val peak = peakDiaryCount.coerceAtLeast(1)
@@ -1027,8 +1032,8 @@ private fun axisScale(peakDiaryCount: Int): Pair<Int, Int> {
 }
 
 /**
- * The point a dot is drawn on, kept whole inside the plot: the hours at either end of the day sit on the edges of the
- * chart, where half of a dot would be painted outside the canvas.
+ * The point a dot is drawn on, kept whole inside the plot: the half hours at either end of the day sit on the edges
+ * of the chart, where half of a dot would be painted outside the canvas.
  */
 private fun DrawScope.markedPoint(
     x: Float,
@@ -1040,11 +1045,20 @@ private fun DrawScope.markedPoint(
     return Offset(x.coerceIn(minX, maxX), y)
 }
 
-private fun hourText(hour: Int): String = hour.toString().padStart(2, '0')
+private fun twoDigits(value: Int): String = value.toString().padStart(2, '0')
 
-private fun hourMarkLabel(hour: Int): String = hourText(hour) + ":00"
+/** A minute of the day as `00:00` through `23:59`. */
+private fun minuteOfDayLabel(minuteOfDay: Int): String =
+    twoDigits(minuteOfDay / MINUTES_PER_HOUR) + ":" + twoDigits(minuteOfDay % MINUTES_PER_HOUR)
 
-private fun hourRangeLabel(hour: Int): String = hourText(hour) + ":00–" + hourText(hour) + ":59"
+/** The half hour [slot] starts at: `00:00` for slot `0` through `23:30` for slot `47`. */
+private fun slotTimeLabel(slot: Int): String = minuteOfDayLabel(slot * MINUTES_PER_SLOT)
+
+/** The half hour [slot] as it was written in: `00:00–00:29` through `23:30–23:59`. */
+private fun slotRangeLabel(slot: Int): String {
+    val startMinute = slot * MINUTES_PER_SLOT
+    return minuteOfDayLabel(startMinute) + "–" + minuteOfDayLabel(startMinute + MINUTES_PER_SLOT - 1)
+}
 
 /** The name of a segment of the day in the language the app is read in. */
 @Composable
@@ -1060,7 +1074,7 @@ private fun segmentLabel(segment: WritingDaySegment): String =
 
 /** The six hours of a segment as `00–06`, built from numbers so no locale needs a string for it. */
 private fun segmentRangeLabel(segment: WritingDaySegment): String =
-    hourText(segment.startHour) + "–" + hourText(segment.endHourExclusive)
+    twoDigits(segment.startHour) + "–" + twoDigits(segment.endHourExclusive)
 
 @Preview(showBackground = true, backgroundColor = 0xFFFFFFFF, widthDp = 392, heightDp = 500)
 @Composable
@@ -1093,20 +1107,27 @@ private fun WritingTimeChartLandscapePreview() {
 
 /** A day that falls off the way a writer's day does, for the previews only. */
 private fun previewSummary(): WritingTimeSummary {
+    // A quiet night, a morning that starts at `07:00` and peaks at `08:00`, a dip over lunch and an evening that
+    // climbs to `21:00`: the shape the half hour line is there to show.
     val counts =
-        listOf(1, 0, 0, 0, 0, 1, 2, 5, 12, 9, 6, 4, 3, 5, 7, 6, 4, 3, 5, 8, 11, 16, 9, 3)
-    val hours = counts.mapIndexed { hour, count -> WritingHourCount(hour = hour, diaryCount = count) }
-    val peak = hours.maxByOrNull { it.diaryCount }
+        listOf(
+            1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 3, 6, 6, 8, 4, 5, 4, 3, 3, 2, 2,
+            1, 2, 2, 3, 4, 3, 3, 3, 2, 2, 1, 2, 3, 2, 3, 5, 5, 6, 8, 8, 4, 5, 2, 1,
+        )
+    val slots = counts.mapIndexed { slot, count -> WritingSlotCount(slot = slot, diaryCount = count) }
+    val peak = slots.maxByOrNull { it.diaryCount }
     return WritingTimeSummary(
-        hours = hours,
+        slots = slots,
         totalDiaryCount = counts.sum(),
-        peakHour = peak?.hour,
+        peakSlot = peak?.slot,
         peakDiaryCount = peak?.diaryCount ?: 0,
     )
 }
 
-private const val NO_HOUR = -1
-private val X_AXIS_MARKS = listOf(0, 6, 12, 18, 23)
+private const val NO_SLOT = -1
+private val X_AXIS_MARKS = listOf(0, 12, 24, 36, 47)
+private const val MINUTES_PER_SLOT = 30
+private const val MINUTES_PER_HOUR = 60
 private const val AXIS_GRID_COUNT = 4
 private const val AXIS_LABEL_WIDTH_DIVISOR = 12F
 private const val MONOTONE_TENSION_LIMIT = 9F
