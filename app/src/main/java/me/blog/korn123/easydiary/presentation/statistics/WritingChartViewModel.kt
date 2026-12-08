@@ -15,11 +15,11 @@ import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import javax.inject.Inject
 
 /**
- * What the writing time chart draws: the entries of a day counted into its hours and whether the counts are read
+ * What the writing time chart draws: the entries of a day counted into its half hours and whether the counts are read
  * yet.
  *
- * [summary] counts every hour of the day, so a total of zero is what tells the chart that the writer has not saved
- * an entry yet and that it should say that instead of drawing a flat line.
+ * [summary] counts every half hour of the day, so a total of zero is what tells the chart that the writer has not
+ * saved an entry yet and that it should say that instead of drawing a flat line.
  */
 data class WritingChartUiState(
     val summary: WritingTimeSummary = WritingTimeSummary.EMPTY,
