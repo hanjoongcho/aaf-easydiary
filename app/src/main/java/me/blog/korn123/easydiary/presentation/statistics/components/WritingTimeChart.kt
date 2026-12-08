@@ -84,7 +84,7 @@ import kotlin.math.sqrt
  *
  * The chart used to be a bar chart of eight three-hour ranges with tilted labels, which read as eight separate
  * numbers instead of the rhythm of a day. Here the day is one continuous line: an area under it, filled from the
- * line down to the baseline, over an x-axis that marks `00:00`, `06:00`, `12:00`, `18:00` and `24:00`, so the hours
+ * line down to the baseline, over an x-axis that marks `00:00`, `06:00`, `12:00`, `18:00` and `23:00`, so the hours
  * a writer works in are seen as the shape of the day rather than read off a label.
  *
  * The hour the most entries were written in is stated above the chart and marked on the line. A tap or a sideways
@@ -683,8 +683,8 @@ private fun WritingTimeSummaryBar(
 /**
  * The day as one line over its hours.
  *
- * The line runs through the middle of every hour, the day from `00:00` to `24:00` spread over the width the axis
- * leaves, and is joined with a monotone cubic curve: the curve keeps the shape the counts give it and never dips
+ * The line runs through every hour of the day, `00:00` on the left end of the axis and `23:00` on its right end, and
+ * is joined with a monotone cubic curve: the curve keeps the shape the counts give it and never dips
  * under the baseline or over the value between two hours, which a plain spline does on a day of quiet and busy
  * hours. The area under it is filled from the primary color to nothing, so the line stays the strongest part of the
  * chart.
@@ -809,15 +809,11 @@ private fun WritingTimeSeries(
             )
 
             val values = summary.hours.map { it.diaryCount }
+            // One point per hour, and no point of its own at either end: `00:00` and `23:00` are the two ends of the
+            // axis, so the line and the fill under it close on the axis itself.
             val points =
-                buildList {
-                    // The day is drawn from its edges, so the fill reaches the ends of the axis instead of
-                    // stopping half an hour in: the hour at each end holds for its own half hour.
-                    add(Offset(geometry.xOfDayEdge(0F), geometry.yOf(values.first() * reveal, axisMax)))
-                    values.forEachIndexed { hour, count ->
-                        add(Offset(geometry.xOfHour(hour), geometry.yOf(count * reveal, axisMax)))
-                    }
-                    add(Offset(geometry.xOfDayEdge(1F), geometry.yOf(values.last() * reveal, axisMax)))
+                values.mapIndexed { hour, count ->
+                    Offset(geometry.xOfHour(hour), geometry.yOf(count * reveal, axisMax))
                 }
             val line = monotoneCubicPath(points)
             val area =
@@ -850,24 +846,25 @@ private fun WritingTimeSeries(
             )
 
             summary.peakHour?.let { peak ->
+                val radius = PEAK_DOT_RADIUS.toPx()
                 drawCircle(
                     color = primaryColor.copy(alpha = PEAK_DOT_ALPHA),
-                    radius = PEAK_DOT_RADIUS.toPx(),
-                    center = Offset(geometry.xOfHour(peak), geometry.yOf(values[peak] * reveal, axisMax)),
+                    radius = radius,
+                    center = markedPoint(geometry.xOfHour(peak), geometry.yOf(values[peak] * reveal, axisMax), radius),
                 )
             }
 
             if (chosenHour != NO_HOUR) {
-                val x = geometry.xOfHour(chosenHour)
+                val haloRadius = HALO_RADIUS.toPx()
+                val center = markedPoint(geometry.xOfHour(chosenHour), geometry.yOf(values[chosenHour] * reveal, axisMax), haloRadius)
                 drawLine(
                     color = textColor.copy(alpha = GUIDE_ALPHA),
-                    start = Offset(x, geometry.top),
-                    end = Offset(x, geometry.bottom),
+                    start = Offset(center.x, geometry.top),
+                    end = Offset(center.x, geometry.bottom),
                     strokeWidth = GUIDE_WIDTH.toPx(),
                     pathEffect = PathEffect.dashPathEffect(floatArrayOf(GUIDE_DASH.toPx(), GUIDE_DASH.toPx())),
                 )
-                val center = Offset(x, geometry.yOf(values[chosenHour] * reveal, axisMax))
-                drawCircle(color = primaryColor.copy(alpha = HALO_ALPHA), radius = HALO_RADIUS.toPx(), center = center)
+                drawCircle(color = primaryColor.copy(alpha = HALO_ALPHA), radius = haloRadius, center = center)
                 drawCircle(color = primaryColor, radius = SELECTED_DOT_RADIUS.toPx(), center = center)
             }
         }
@@ -902,8 +899,8 @@ private fun DrawScope.drawGrid(
 }
 
 /**
- * The marks of the day: `00:00`, `06:00`, `12:00`, `18:00` and `24:00` under the plot, at the hour boundaries the
- * line is drawn between.
+ * The marks of the day: `00:00`, `06:00`, `12:00`, `18:00` and `23:00` under the plot, each one over the hour of the
+ * line it names.
  *
  * The first and the last mark are kept inside the chart instead of being centred on the ends of the axis, where half
  * a label would be cut off by the edge of the card.
@@ -915,8 +912,7 @@ private fun DrawScope.drawXAxis(
     canvasWidth: Float,
 ) {
     xLabelLayouts.forEachIndexed { index, layout ->
-        val fraction = index.toFloat() / (xLabelLayouts.lastIndex.coerceAtLeast(1))
-        val center = geometry.xOfDayEdge(fraction)
+        val center = geometry.xOfHour(X_AXIS_MARKS[index])
         val x =
             when (index) {
                 0 -> center
@@ -937,8 +933,8 @@ private fun DrawScope.drawXAxis(
 /**
  * The room the plot has: the day runs across it from [left] to [right] and the counts rise from [bottom] to [top].
  *
- * An hour sits in the middle of its own stretch of the axis, so the line of `00:00` is drawn half an hour in and the
- * mark at `00:00` stays where the hour starts, the way the day is read.
+ * The twenty-four hours are spread over the whole plot, `00:00` on [left] and `23:00` on [right], so a point of the
+ * line, the guide of a chosen hour and the mark under it all sit on the same hour.
  */
 private class WritingTimeGeometry(
     val left: Float,
@@ -951,18 +947,17 @@ private class WritingTimeGeometry(
 
     val isUsable: Boolean get() = right > left && bottom > top
 
-    fun xOfHour(hour: Int): Float = left + (hour + 0.5F) / WritingTimeStatistics.HOURS_PER_DAY * plotWidth
-
-    fun xOfDayEdge(fractionOfDay: Float): Float = left + fractionOfDay * plotWidth
+    fun xOfHour(hour: Int): Float =
+        left + hour.toFloat() / (WritingTimeStatistics.HOURS_PER_DAY - 1).coerceAtLeast(1) * plotWidth
 
     fun yOf(
         value: Float,
         axisMax: Int,
     ): Float = bottom - (value / axisMax.coerceAtLeast(1)).coerceAtLeast(0F) * plotHeight
 
-    /** The hour a point of the plot belongs to, the hour of the tap that lands past the last mark included. */
+    /** The hour of the plot nearest to [x], so the hour a tap or a drag picks is the vertex it is closest to. */
     fun hourAt(x: Float): Int =
-        (((x - left) / plotWidth) * WritingTimeStatistics.HOURS_PER_DAY).toInt()
+        (((x - left) / plotWidth) * (WritingTimeStatistics.HOURS_PER_DAY - 1)).roundToInt()
             .coerceIn(0, WritingTimeStatistics.HOURS_PER_DAY - 1)
 }
 
@@ -1031,6 +1026,20 @@ private fun axisScale(peakDiaryCount: Int): Pair<Int, Int> {
     return step to step * AXIS_GRID_COUNT
 }
 
+/**
+ * The point a dot is drawn on, kept whole inside the plot: the hours at either end of the day sit on the edges of the
+ * chart, where half of a dot would be painted outside the canvas.
+ */
+private fun DrawScope.markedPoint(
+    x: Float,
+    y: Float,
+    radiusPx: Float,
+): Offset {
+    val minX = radiusPx
+    val maxX = (size.width - radiusPx).coerceAtLeast(minX)
+    return Offset(x.coerceIn(minX, maxX), y)
+}
+
 private fun hourText(hour: Int): String = hour.toString().padStart(2, '0')
 
 private fun hourMarkLabel(hour: Int): String = hourText(hour) + ":00"
@@ -1097,7 +1106,7 @@ private fun previewSummary(): WritingTimeSummary {
 }
 
 private const val NO_HOUR = -1
-private val X_AXIS_MARKS = listOf(0, 6, 12, 18, 24)
+private val X_AXIS_MARKS = listOf(0, 6, 12, 18, 23)
 private const val AXIS_GRID_COUNT = 4
 private const val AXIS_LABEL_WIDTH_DIVISOR = 12F
 private const val MONOTONE_TENSION_LIMIT = 9F
