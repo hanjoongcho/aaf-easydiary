@@ -12,9 +12,11 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbol
  * found there.
  *
  * The key is younger than the export itself. A file written before database version 11 has no `custom_symbols` table,
- * so it carries neither the key nor any symbol, and [CustomSymbolRestore.Unchanged] leaves the symbols of this device
- * as they are - they are the pictures the diaries of such a backup still point at, and the one-time migration of the
- * easter egg photos has already answered them. A key that is present always decides the table, empty or not: the user
+ * so it carries neither the key nor any symbol, and [plan] reports [CustomSymbolRestore.Unchanged]. That answer is
+ * about the file, not about the table of this device: the diaries of such a file were written with the numbers the
+ * one-time migration of the easter egg photos hands out, so the restore clears the table and runs that migration again
+ * against the diaries of the file (see `Context.importRoomData`). Keeping the symbols that are here would show a
+ * picture and a name the backup never held. A key that is present always decides the table, empty or not: the user
  * of the backup may have deleted every symbol, and a restore that kept the newer ones would not be the state that was
  * saved.
  *
@@ -48,7 +50,11 @@ object CustomSymbolBackup {
 
 /** What a restore of a database export does with `custom_symbols` (issue #352). */
 sealed interface CustomSymbolRestore {
-    /** The export says nothing about the table, so the symbols of this device stay as they are. */
+    /**
+     * The export says nothing about the table: a file written before the table existed, or a key this version cannot
+     * read. What the `custom_symbols` of this device become is the caller's decision - the restore of a database export
+     * clears them and rebuilds them from the easter egg diary of the file rather than keeping the ones that are here.
+     */
     data object Unchanged : CustomSymbolRestore
 
     /** The export holds the table; [symbols] is exactly what it held, and empty when it held no symbol. */

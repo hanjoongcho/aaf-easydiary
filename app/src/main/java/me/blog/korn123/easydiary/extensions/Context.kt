@@ -2987,8 +2987,14 @@ suspend fun Context.importRoomData(
 
     // Save the custom symbols (issue #352). Restored last, after the preferences, because the flag set below is one of
     // them: a backup must not put back the switch of a migration that would then add symbols to the table it just
-    // restored. A file written before the table existed carries no key, and the symbols of this device stay: they are
-    // what the diaries of such a backup point at.
+    // restored.
+    //
+    // A file written before the table existed (database version 10 or earlier) carries no key, and neither does a file
+    // whose key this version cannot read. The symbols of this device are not the answer to such a file: they are the
+    // ones added since it was written, with names and pictures the file never held, and a number that means one picture
+    // here means the photo at that position of the easter egg diary in the backup. So the table is cleared, the one-time
+    // migration is put back to "not run", and it runs right away against the diaries that were just restored - the
+    // table is then exactly the pictures the diaries of the file point at, without a restart or a data clear.
     when (val customSymbolRestore = CustomSymbolBackup.plan(gson, dataMap)) {
         is CustomSymbolRestore.Replace -> {
             customSymbolRepository.restoreCustomSymbols(customSymbolRestore.symbols)
@@ -2999,7 +3005,17 @@ suspend fun Context.importRoomData(
             config.customSymbolMigrationDone = true
         }
 
-        CustomSymbolRestore.Unchanged -> Unit
+        CustomSymbolRestore.Unchanged -> {
+            // Empty, because a table of a restore is what the file holds: the rows here would name a picture this file
+            // never had. The files stay on disk, as they do for a restored table - the migration below answers the
+            // photos of the restored diary and copies them under their own names.
+            customSymbolRepository.restoreCustomSymbols(emptyList())
+            config.customSymbolMigrationDone = false
+            // The photo of an easter egg diary is numbered by its position in that diary, so the migration of the
+            // restored file reads the restored diary (and, for a diary row that is gone, the restored preference) and
+            // not the state this device was in before the import.
+            customSymbolRepository.migrateLegacyCustomSymbolsIfNeeded()
+        }
     }
 }
 

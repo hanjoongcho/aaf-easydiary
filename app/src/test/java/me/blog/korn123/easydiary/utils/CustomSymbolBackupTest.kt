@@ -13,7 +13,9 @@ import org.junit.Test
  *
  * `generateRoomDataMap()` lists every table by hand, so the symbols only travel when they are written under a key of
  * their own, and the restore of that key has to tell three cases apart: a file that holds the table, a file that holds
- * an empty one (the user deleted every symbol), and a file written before the table existed.
+ * an empty one (the user deleted every symbol), and a file written before the table existed. The last one is
+ * [CustomSymbolRestore.Unchanged], which is only about the file: `Context.importRoomData` clears the table of this
+ * device for it and rebuilds the symbols from the easter egg diary of that file.
  */
 class CustomSymbolBackupTest {
     private val gson = Gson()
