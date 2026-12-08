@@ -25,7 +25,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -116,7 +115,7 @@ fun SymbolFilterPickerScreen(
 
             // Bottom Symbol Picker ViewPager (using SymbolPagerAdapter like openFeelingSymbolDialog)
             if (activity != null && uiState.categories.isNotEmpty()) {
-                val pages = remember(uiState.categories) { uiState.categories }
+                val pages = uiState.categories
 
                 AndroidView(
                     modifier =

@@ -36,10 +36,12 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
@@ -49,6 +51,8 @@ import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottom
 import me.blog.korn123.easydiary.presentation.symbol.CustomSymbolDeleteConfirm
 import me.blog.korn123.easydiary.presentation.symbol.CustomSymbolEditorMode
 import me.blog.korn123.easydiary.presentation.symbol.CustomSymbolEditorUiState
+import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryOption
+import me.blog.korn123.easydiary.presentation.theme.AppTheme
 
 /**
  * The screen that adds or edits a custom symbol (issue #352).
@@ -257,6 +261,34 @@ private fun DeleteConfirmDialog(
                     0 -> stringResource(R.string.custom_symbol_delete_unused_message, confirm.name)
                     else -> stringResource(R.string.custom_symbol_delete_used_message, confirm.name, confirm.diaryCount)
                 },
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun CustomSymbolEditorScreenPreview() {
+    AppTheme {
+        CustomSymbolEditorScreen(
+            uiState =
+                CustomSymbolEditorUiState(
+                    mode = CustomSymbolEditorMode.EDIT,
+                    sequence = 10001,
+                    name = "Puppy",
+                    category = CustomSymbolCategory.CUSTOM,
+                    categories =
+                        listOf(
+                            SymbolCategoryOption(CustomSymbolCategory.WEATHER, "Weather"),
+                            SymbolCategoryOption(CustomSymbolCategory.CUSTOM, "Custom"),
+                        ),
+                ),
+            onNameChanged = {},
+            onCategorySelected = {},
+            onSaveClick = {},
+            onDeleteClick = {},
+            onCancelDelete = {},
+            onConfirmDelete = {},
+            onCloseClick = {},
         )
     }
 }
