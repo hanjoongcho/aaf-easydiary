@@ -10,7 +10,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.data.local.dao.CustomSymbolDao
 import me.blog.korn123.easydiary.data.local.mapper.toDomain
 import me.blog.korn123.easydiary.data.local.mapper.toEntity
@@ -173,7 +172,6 @@ class CustomSymbolRepositoryImpl
                         },
                     storedSequences = storedSequences,
                     createdAt = System.currentTimeMillis(),
-                    fallbackName = { index -> context.getString(R.string.custom_symbol_default_name, index + 1) },
                 )
 
             val stored = items.mapNotNull { item -> copyIntoSymbolDirectory(item)?.toEntity() }

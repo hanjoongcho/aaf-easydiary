@@ -253,8 +253,12 @@ private fun DeleteConfirmDialog(
     ) {
         SimpleText(
             text =
-                when (confirm.diaryCount) {
-                    0 -> stringResource(R.string.custom_symbol_delete_unused_message, confirm.name)
+                when {
+                    // A symbol the user saved without a name (issue #353) is asked about as the symbol it is: the
+                    // name is optional, so an empty one is an ordinary case and not a missing label.
+                    confirm.name.isBlank() && confirm.diaryCount == 0 -> stringResource(R.string.custom_symbol_delete_unused_unnamed_message)
+                    confirm.name.isBlank() -> stringResource(R.string.custom_symbol_delete_used_unnamed_message, confirm.diaryCount)
+                    confirm.diaryCount == 0 -> stringResource(R.string.custom_symbol_delete_unused_message, confirm.name)
                     else -> stringResource(R.string.custom_symbol_delete_used_message, confirm.name, confirm.diaryCount)
                 },
         )

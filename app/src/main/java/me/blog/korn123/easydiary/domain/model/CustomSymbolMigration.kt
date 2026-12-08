@@ -27,7 +27,12 @@ data class CustomSymbolMigrationItem(
  * carry it must show the same picture afterwards — so a photo that cannot be copied leaves its number unused
  * instead of shifting the symbols after it.
  *
- * Pure Kotlin, so the numbering, the skipping and the names can be checked on the JVM.
+ * Every migrated symbol is written without a name (issue #353). The easter egg symbols never had one: what the app
+ * kept beside each photo was the name of the file it saved, a UUID the diary photo of this app is stored under, and
+ * that is not a name the user chose. A symbol the user did not name is listed with an empty name, so the tiles of the
+ * migration carry no line under them until the user gives one a name.
+ *
+ * Pure Kotlin, so the numbering, the skipping and the empty names can be checked on the JVM.
  */
 object CustomSymbolMigration {
     private const val DEFAULT_EXTENSION = "jpg"
@@ -40,14 +45,11 @@ object CustomSymbolMigration {
      * @param storedSequences the numbers the table already holds. Those rows are left alone, which is what makes a
      * second run of the migration (after an interrupted one) add only what is missing.
      * @param createdAt the moment the migration runs, stored with every row it writes.
-     * @param fallbackName the name a symbol takes when nothing usable is left of its file name. It is passed in
-     * because the name is text the user reads, which means the caller has the resources of their language.
      */
     fun plan(
         sourceImagePaths: List<String?>,
         storedSequences: Set<Int>,
         createdAt: Long,
-        fallbackName: (index: Int) -> String = { index -> "Custom symbol ${index + 1}" },
     ): List<CustomSymbolMigrationItem> =
         sourceImagePaths.mapIndexedNotNull { index, sourceImagePath ->
             if (sourceImagePath == null) return@mapIndexedNotNull null
@@ -57,20 +59,12 @@ object CustomSymbolMigration {
             CustomSymbolMigrationItem(
                 sequence = sequence,
                 category = CustomSymbolCategory.CUSTOM,
-                description = descriptionOf(fileName) ?: fallbackName(index),
+                description = "",
                 sourceImagePath = sourceImagePath,
                 imagePath = USER_CUSTOM_SYMBOL_DIRECTORY + "legacy_$sequence.${extensionOf(fileName)}",
                 createdAt = createdAt,
             )
         }
-
-    /**
-     * The name a migrated symbol is shown under: the base name of the photo it came from.
-     *
-     * A generated file name is what the app gave the photo, not a name the user chose, but it is all the easter egg
-     * diary kept: the symbol had no name of its own before this table existed.
-     */
-    private fun descriptionOf(fileName: String): String? = fileName.substringBeforeLast('.').trim().ifEmpty { null }
 
     private fun extensionOf(fileName: String): String =
         fileName

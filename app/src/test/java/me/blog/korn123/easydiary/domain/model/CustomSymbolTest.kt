@@ -111,38 +111,27 @@ class CustomSymbolTest {
     }
 
     @Test
-    fun migrate_namesTheSymbolAfterItsFile() {
+    fun migrate_writesEverySymbolWithoutAName() {
+        // The easter egg symbols never had a name of their own. What the app kept beside each photo was the file name
+        // it saved it under, which is a UUID for a photo of this app, and the name the migration used to invent was
+        // the app's name on the user's symbol; a symbol the user did not name has none (issue #353).
         val items =
             CustomSymbolMigration.plan(
                 sourceImagePaths =
                     listOf(
                         "AAFactory/EasyDiary/Photos/my dog.jpg",
-                        // A photo the app saved without an extension, which is what the camera path writes.
                         "AAFactory/EasyDiary/Photos/2b1b0a5e",
+                        "AAFactory/EasyDiary/Photos/8f14e45f-ceea-4c8b-9d0e-6c2b6c5e0d1f.jpg",
                         "AAFactory/EasyDiary/Photos/",
                     ),
                 storedSequences = emptySet(),
                 createdAt = CREATED_AT,
             )
 
-        assertEquals("my dog", items[0].description)
-        assertEquals("2b1b0a5e", items[1].description)
-        // Nothing usable is left of the name, so the symbol takes the name the caller supplies, which is the one the
-        // user's language words it in.
-        assertEquals("Custom symbol 3", items[2].description)
-    }
-
-    @Test
-    fun migrate_namesAFileWithoutANameWithTheCallersFallback() {
-        val items =
-            CustomSymbolMigration.plan(
-                sourceImagePaths = listOf(PHOTO_1, "AAFactory/EasyDiary/Photos/"),
-                storedSequences = emptySet(),
-                createdAt = CREATED_AT,
-                fallbackName = { index -> "사용자 심벌 ${index + 1}" },
-            )
-
-        assertEquals("사용자 심벌 2", items.last().description)
+        assertEquals(listOf("", "", "", ""), items.map { it.description })
+        // The number, the tab and the picture are still what a diary that carries the symbol needs.
+        assertEquals(listOf(10001, 10002, 10003, 10004), items.map { it.sequence })
+        assertEquals(CustomSymbolCategory.CUSTOM, items.first().category)
     }
 
     @Test

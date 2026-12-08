@@ -9,10 +9,12 @@ import android.widget.ArrayAdapter
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.view.ViewCompat
 import androidx.core.widget.ImageViewCompat
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
+import me.blog.korn123.easydiary.extensions.adjustAlpha
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
@@ -95,6 +97,14 @@ class DiaryWeatherItemAdapter(
             // moving and deleting a symbol do not depend on the user finding a long press.
             val editSymbol = onEditSymbol
             if (symbol.sequence >= SYMBOL_USER_CUSTOM_START && editSymbol != null) {
+                // The mark is drawn in the colors of the theme, like the name under the tile: the pencil in
+                // `textColor`, and the disk behind it in `backgroundColor` so a dark pencil of a light theme stays
+                // readable on the picture of the symbol, and a light one of a dark theme does too.
+                ImageViewCompat.setImageTintList(customSymbolEdit, ColorStateList.valueOf(context.config.textColor))
+                ViewCompat.setBackgroundTintList(
+                    customSymbolEdit,
+                    ColorStateList.valueOf(context.config.backgroundColor.adjustAlpha(EDIT_BADGE_SCRIM_ALPHA)),
+                )
                 customSymbolEdit.visibility = View.VISIBLE
                 customSymbolEdit.setOnClickListener { editSymbol.invoke(symbol.sequence) }
             } else {
@@ -112,4 +122,14 @@ class DiaryWeatherItemAdapter(
         val item_holder: LinearLayout,
         val customSymbolEdit: ImageView,
     )
+
+    companion object {
+        /**
+         * How much of the background color the disk behind the edit mark takes.
+         *
+         * The pictures of the symbols are any color, so the mark sits on a scrim of its own; the theme background
+         * behind it is what the pencil of the theme is drawn to stand on.
+         */
+        private const val EDIT_BADGE_SCRIM_ALPHA = 0.85F
+    }
 }

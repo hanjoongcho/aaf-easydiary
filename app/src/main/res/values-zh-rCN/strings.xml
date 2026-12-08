@@ -915,13 +915,13 @@
     <string name="custom_symbol_edit_title">编辑符号</string>
     <string name="custom_symbol_name_label">名称</string>
     <string name="custom_symbol_name_hint">请输入此符号的名称</string>
-    <string name="custom_symbol_unnamed">未命名符号</string>
     <string name="custom_symbol_tab_label">标签页</string>
     <string name="custom_symbol_delete">删除符号</string>
     <string name="custom_symbol_delete_used_message">%1$s 已被 %2$d 篇日记使用。日记会保留，只显示为没有符号。</string>
     <string name="custom_symbol_delete_unused_message">没有日记使用 %1$s。要删除吗?</string>
+    <string name="custom_symbol_delete_used_unnamed_message">此符号已被 %1$d 篇日记使用。日记会保留，只显示为没有符号。</string>
+    <string name="custom_symbol_delete_unused_unnamed_message">没有日记使用此符号。要删除吗?</string>
     <string name="custom_symbol_image_failed">无法打开图片。请选择其他图片。</string>
-    <string name="custom_symbol_default_name">自定义符号 %1$d</string>
     <string name="preferences_category_backup_restore_device">应用备份及还原</string>
     <string name="preferences_category_backup_restore_device_sub">设备储存</string>
     <string name="export_realm_title">备份日记</string>

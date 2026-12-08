@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import android.provider.OpenableColumns
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -34,7 +33,12 @@ data class SymbolCategoryOption(
 /** What the editor is doing: adding a picture as a new symbol, or changing a stored one. */
 enum class CustomSymbolEditorMode { ADD, EDIT }
 
-/** The question the editor puts before a symbol is deleted, with the number of entries that would lose it. */
+/**
+ * The question the editor puts before a symbol is deleted, with the number of entries that would lose it.
+ *
+ * [name] is the name of the symbol, empty when the user saved it without one: the dialog then speaks of the symbol
+ * itself, so the sentence reads the same whether the user named it or not (issue #353).
+ */
 data class CustomSymbolDeleteConfirm(
     val name: String,
     val diaryCount: Int,
@@ -48,7 +52,8 @@ data class CustomSymbolDeleteConfirm(
  * carries the tab the change belongs to, so the symbol picker opens that tab when the editor returns.
  *
  * The name is optional: a symbol the user cannot name yet (a picture they just want on an entry) is stored with an
- * empty description, and the screens that must put a name in a sentence say `custom_symbol_unnamed` instead.
+ * empty description and listed without a name, and the tiles, the charts and the export carry that empty name as it
+ * is (issue #353).
  */
 data class CustomSymbolEditorUiState(
     val mode: CustomSymbolEditorMode = CustomSymbolEditorMode.ADD,
@@ -150,7 +155,10 @@ class CustomSymbolEditorViewModel
         }
 
         /**
-         * Copies the picked picture into the cache and shows it, naming the symbol after the file it came from.
+         * Copies the picked picture into the cache and shows it.
+         *
+         * The name field is left as it is, empty for a new symbol: a name is what the user types, and the name of the
+         * file the picture came from is not one (issue #353).
          *
          * @param uri the picture the picker returned, or `null` when the user picked nothing.
          */
@@ -170,7 +178,6 @@ class CustomSymbolEditorViewModel
                     it.copy(
                         preview = preview,
                         pickedImagePath = copied.absolutePath,
-                        name = it.name.ifBlank { displayNameOf(uri) },
                     )
                 }
             }
@@ -180,8 +187,8 @@ class CustomSymbolEditorViewModel
          * Stores the symbol with the name and tab the screen shows.
          *
          * A name is optional (issue #353): a symbol the user adds from a picture without naming it is stored with an
-         * empty description, which the picker draws under the icon as `custom_symbol_unnamed`. The name is trimmed so
-         * a line of spaces is the same as no name at all.
+         * empty description and the picker draws under the icon whatever the user typed, which is nothing. The name is
+         * trimmed so a line of spaces is the same as no name at all.
          */
         fun save() {
             val state = _uiState.value
@@ -224,15 +231,15 @@ class CustomSymbolEditorViewModel
          * Asks whether the symbol should be deleted, counting the entries that carry it.
          *
          * The count is what tells the user what deleting costs: those entries stay, and are drawn with the empty
-         * symbol once the picture is gone. A symbol without a name is asked about under the name the picker lists it
-         * with, so the sentence reads the same for every symbol.
+         * symbol once the picture is gone. The name travels as the user typed it, empty when they saved the symbol
+         * without one, and the dialog words that case on its own (issue #353).
          */
         fun requestDelete() {
             val sequence = _uiState.value.sequence ?: return
             viewModelScope.launch {
                 val diaryCount = runCatching { diaryRepository.countDiariesBySymbol(sequence) }.getOrDefault(0)
                 _uiState.update {
-                    it.copy(deleteConfirm = CustomSymbolDeleteConfirm(name = it.name.trimForDisplay(), diaryCount = diaryCount))
+                    it.copy(deleteConfirm = CustomSymbolDeleteConfirm(name = it.name.trim(), diaryCount = diaryCount))
                 }
             }
         }
@@ -320,19 +327,6 @@ class CustomSymbolEditorViewModel
             }
             return sampleSize
         }
-
-        /** The name of the picked file without its extension, the name the symbol starts with. */
-        private fun displayNameOf(uri: Uri): String =
-            try {
-                context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { cursor ->
-                    if (cursor.moveToFirst()) cursor.getString(0) else null
-                }?.substringBeforeLast('.')?.trim().orEmpty()
-            } catch (e: Exception) {
-                ""
-            }
-
-        /** The name of the symbol in a sentence, which is the unnamed label when the user saved it without one. */
-        private fun String.trimForDisplay(): String = trim().ifBlank { context.getString(R.string.custom_symbol_unnamed) }
 
         companion object {
             /** The length of the longest side of the preview, in pixels. */

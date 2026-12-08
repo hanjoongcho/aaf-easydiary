@@ -915,13 +915,13 @@
     <string name="custom_symbol_edit_title">シンボルを編集</string>
     <string name="custom_symbol_name_label">名前</string>
     <string name="custom_symbol_name_hint">このシンボルの名前を入力してください</string>
-    <string name="custom_symbol_unnamed">名前のないシンボル</string>
     <string name="custom_symbol_tab_label">タブ</string>
     <string name="custom_symbol_delete">シンボルを削除</string>
     <string name="custom_symbol_delete_used_message">%1$s は %2$d 件の日記で使われています。日記は残り、シンボルだけが表示されなくなります。</string>
     <string name="custom_symbol_delete_unused_message">%1$s を使っている日記はありません。削除しますか?</string>
+    <string name="custom_symbol_delete_used_unnamed_message">このシンボルは %1$d 件の日記で使われています。日記は残り、シンボルだけが表示されなくなります。</string>
+    <string name="custom_symbol_delete_unused_unnamed_message">このシンボルを使っている日記はありません。削除しますか?</string>
     <string name="custom_symbol_image_failed">画像を開けませんでした。別の画像を選んでください。</string>
-    <string name="custom_symbol_default_name">カスタムシンボル %1$d</string>
     <string name="preferences_category_backup_restore_device">バックアップとリストア</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>
     <string name="export_realm_title">日記をバックアップする</string>

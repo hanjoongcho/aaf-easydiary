@@ -915,13 +915,13 @@
     <string name="custom_symbol_edit_title">Modifica simbolo</string>
     <string name="custom_symbol_name_label">Nome</string>
     <string name="custom_symbol_name_hint">Inserisci un nome per questo simbolo</string>
-    <string name="custom_symbol_unnamed">Simbolo senza titolo</string>
     <string name="custom_symbol_tab_label">Scheda</string>
     <string name="custom_symbol_delete">Elimina simbolo</string>
     <string name="custom_symbol_delete_used_message">%1$s è usato da %2$d voci. Le voci restano e vengono mostrate senza simbolo.</string>
     <string name="custom_symbol_delete_unused_message">Nessuna voce usa %1$s. Vuoi eliminarlo?</string>
+    <string name="custom_symbol_delete_used_unnamed_message">Questo simbolo è usato da %1$d voci. Le voci restano e vengono mostrate senza simbolo.</string>
+    <string name="custom_symbol_delete_unused_unnamed_message">Nessuna voce usa questo simbolo. Vuoi eliminarlo?</string>
     <string name="custom_symbol_image_failed">Impossibile aprire l\'immagine. Scegli un\'altra immagine.</string>
-    <string name="custom_symbol_default_name">Simbolo personalizzato %1$d</string>
     <string name="preferences_category_backup_restore_device">Backup e ripristino applicazione</string>
     <string name="preferences_category_backup_restore_device_sub">Memoria del dispositivo</string>
     <string name="export_realm_title">Backup del diario</string>

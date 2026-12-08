@@ -915,13 +915,13 @@
     <string name="custom_symbol_edit_title">Modifier le symbole</string>
     <string name="custom_symbol_name_label">Nom</string>
     <string name="custom_symbol_name_hint">Saisissez un nom pour ce symbole</string>
-    <string name="custom_symbol_unnamed">Symbole sans titre</string>
     <string name="custom_symbol_tab_label">Onglet</string>
     <string name="custom_symbol_delete">Supprimer le symbole</string>
     <string name="custom_symbol_delete_used_message">%1$s est utilisé par %2$d entrées. Les entrées sont conservées et s\'affichent sans symbole.</string>
     <string name="custom_symbol_delete_unused_message">Aucune entrée n\'utilise %1$s. Voulez-vous le supprimer ?</string>
+    <string name="custom_symbol_delete_used_unnamed_message">Ce symbole est utilisé par %1$d entrées. Les entrées sont conservées et s\'affichent sans symbole.</string>
+    <string name="custom_symbol_delete_unused_unnamed_message">Aucune entrée n\'utilise ce symbole. Voulez-vous le supprimer ?</string>
     <string name="custom_symbol_image_failed">Impossible d\'ouvrir l\'image. Choisissez une autre image.</string>
-    <string name="custom_symbol_default_name">Symbole personnalisé %1$d</string>
     <string name="preferences_category_backup_restore_device">Sauvegarde et restauration de l\'application</string>
     <string name="preferences_category_backup_restore_device_sub">Espace de stockage de l\'appareil</string>
     <string name="export_realm_title">Sauvegarder le journal</string>

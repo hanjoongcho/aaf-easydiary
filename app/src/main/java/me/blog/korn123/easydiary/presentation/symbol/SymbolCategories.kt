@@ -75,13 +75,12 @@ object SymbolCategories {
         includeAddTile: Boolean,
     ): List<SymbolCategoryPage> {
         val pages = arrayListOf<SymbolCategoryPage>()
-        val unnamed = context.getString(R.string.custom_symbol_unnamed)
-        recentlyUsedPage(context, usedSymbolCountMap, customSymbols, unnamed)?.let { pages.add(it) }
+        recentlyUsedPage(context, usedSymbolCountMap, customSymbols)?.let { pages.add(it) }
 
         CATEGORY_TABS.forEach { tab ->
             val builtInSymbols = tab.arrayResourceName?.let { arrayOfStringSymbols(context, it) } ?: listOf()
             val emptySymbol = if (tab.category == CustomSymbolCategory.WEATHER) listOf() else listOf(DiarySymbol(context.getUncheckedSymbolItem()))
-            val customItems = customSymbols.filter { it.category == tab.category }.map { DiarySymbol(itemOf(it, unnamed)) }
+            val customItems = customSymbols.filter { it.category == tab.category }.map { DiarySymbol(itemOf(it)) }
             val addTile = if (includeAddTile) listOf(DiarySymbol(ADD_SYMBOL_INFO)) else listOf()
 
             pages.add(
@@ -98,13 +97,10 @@ object SymbolCategories {
     /**
      * The `sequence|description` item of a stored custom symbol, the form the grid adapter reads.
      *
-     * A symbol the user saved without a name is listed under [unnamed], so the tile says what it is instead of
-     * carrying an empty line (issue #353).
+     * The description is the name the user gave, and nothing else: a symbol saved without a name (the name is
+     * optional, issue #353) carries an empty line under its tile, the way the `+` tile carries none.
      */
-    fun itemOf(
-        symbol: CustomSymbol,
-        unnamed: String = "",
-    ): String = "${symbol.sequence}|${symbol.description.ifBlank { unnamed }}"
+    fun itemOf(symbol: CustomSymbol): String = "${symbol.sequence}|${symbol.description}"
 
     /**
      * The `Recently used` page: the symbols the entries already carry, by how often they are used.
@@ -117,7 +113,6 @@ object SymbolCategories {
         context: Context,
         usedSymbolCountMap: Map<Int, Int>,
         customSymbols: List<CustomSymbol>,
-        unnamed: String,
     ): SymbolCategoryPage? {
         if (usedSymbolCountMap.isEmpty()) return null
         val storedSequences = customSymbols.map { it.sequence }.toSet()
@@ -129,14 +124,29 @@ object SymbolCategories {
         val symbols =
             listOf(DiarySymbol(context.getUncheckedSymbolItem())) +
                 usedSymbols.entries.map { entry ->
-                    val description = symbolMap[entry.key].orEmpty().ifBlank { FALLBACK_SYMBOL_NAME }
-                    DiarySymbol("${entry.key}|$description")
+                    DiarySymbol("${entry.key}|${descriptionOf(entry.key, symbolMap)}")
                 }
         return SymbolCategoryPage(
             category = null,
             title = context.getString(R.string.recently_used_symbol),
             symbols = symbols,
         )
+    }
+
+    /**
+     * The name a used symbol is listed under, which is the name the map holds.
+     *
+     * A built-in symbol whose array this flavor does not read has no name, and is listed under
+     * [FALLBACK_SYMBOL_NAME] as the picker always did. A custom symbol has a name the user typed or none at all, and
+     * none stays an empty line: filling it with something the user did not write would be a name of our own on their
+     * symbol (issue #353).
+     */
+    private fun descriptionOf(
+        sequence: Int,
+        symbolMap: Map<Int, String>,
+    ): String {
+        val description = symbolMap[sequence].orEmpty()
+        return if (sequence >= SYMBOL_USER_CUSTOM_START) description else description.ifBlank { FALLBACK_SYMBOL_NAME }
     }
 
     private fun arrayOfStringSymbols(
