@@ -51,6 +51,28 @@ object CustomSymbolCategory {
 
     /** The tab a stored key belongs to, or [CUSTOM] for a key this version does not know. */
     fun of(key: String?): String = ALL.firstOrNull { it == key } ?: CUSTOM
+
+    /**
+     * The tab the built-in symbol [sequence] is shown in, which is the tab the picker opens for a diary.
+     *
+     * The numbers are handed out in blocks by [me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START] and the
+     * constants above it: `1`–`39` weather, `40`–`99` daily life with `80`–`83` kept for tasks, `100`–`199` emotion,
+     * `200`–`249` landscape, `250`–`299` food, `300`–`349` leisure, `350`–`449` symbols and `450`–`749` flags. Every
+     * other number (the easter egg and the custom symbols) is a stored picture, so it belongs to [CUSTOM].
+     */
+    fun ofSequence(sequence: Int): String =
+        when (sequence) {
+            in 1..39 -> WEATHER
+            in 80..83 -> TASKS
+            in 40..99 -> DAILY
+            in 100..199 -> EMOTION
+            in 200..249 -> LANDSCAPE
+            in 250..299 -> FOOD
+            in 300..349 -> LEISURE
+            in 350..449 -> SYMBOL
+            in 450..749 -> FLAG
+            else -> CUSTOM
+        }
 }
 
 /**

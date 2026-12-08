@@ -1016,8 +1016,8 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
     /**
      * Replaces the photo the user tapped in an Easter Egg diary with the image they picked, leaving every
-     * other photo untouched. Custom symbols are mapped onto the photos of the Easter Egg diary by position
-     * (syncCustomSymbolPaths), so removing a photo would shift the symbol of every photo after it; keeping
+     * other photo untouched. The symbols of that diary are named after the position of their photo (`10001` and up,
+     * fixed by `CustomSymbolMigration`), so removing a photo would shift the symbol of every photo after it; keeping
      * the position replaces only the picture the tapped photo stands for.
      */
     private fun replacePhoto(uriString: String) {

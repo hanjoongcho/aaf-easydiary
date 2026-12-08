@@ -1,10 +1,12 @@
 package me.blog.korn123.easydiary.activities
 
+import android.app.Activity
 import android.app.ActivityManager
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.graphics.drawable.toDrawable
@@ -16,6 +18,7 @@ import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.updateStatusBarColor
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
+import me.blog.korn123.easydiary.presentation.symbol.CustomSymbolEditorActivity
 
 /**
  * Created by CHO HANJOONG on 2017-11-25.
@@ -32,6 +35,26 @@ open class BaseSimpleActivity : AppCompatActivity() {
     var actionOnPermission: ((granted: Boolean) -> Unit)? = null
     var isAskingPermissions = false
     var useDynamicTheme = true
+
+    /**
+     * Called with the tab of the custom symbol the symbol editor finished with (issue #352).
+     *
+     * The symbol picker is a dialog on top of the screen that opened it, and the editor is an activity in front of
+     * both, so the picker cannot read the result itself: it leaves this callback here while it is open and builds its
+     * tabs again when a symbol was added, renamed, moved or deleted. `null` keeps a screen that never opened the
+     * picker from holding anything.
+     */
+    var onCustomSymbolChanged: ((category: String?) -> Unit)? = null
+
+    /** The symbol the editor in front of this screen was opened for, read back when it returns. */
+    private var editedCustomSymbolCategory: String? = null
+
+    private val customSymbolEditor =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val category = result.data?.getStringExtra(CustomSymbolEditorActivity.EXTRA_RESULT_CATEGORY) ?: editedCustomSymbolCategory
+            editedCustomSymbolCategory = null
+            if (result.resultCode == Activity.RESULT_OK) onCustomSymbolChanged?.invoke(category)
+        }
 
     /***************************************************************************************************
      *   override functions
@@ -131,5 +154,19 @@ open class BaseSimpleActivity : AppCompatActivity() {
     protected fun finishActivityWithPauseLock() {
         pauseLock()
         TransitionHelper.finishActivityWithTransition(this@BaseSimpleActivity)
+    }
+
+    /**
+     * Opens the editor that adds a picture as a symbol of [category], the tab whose `+` tile was tapped (issue #352).
+     */
+    fun addCustomSymbol(category: String) {
+        editedCustomSymbolCategory = category
+        customSymbolEditor.launch(CustomSymbolEditorActivity.newIntent(this, category))
+    }
+
+    /** Opens the editor of the stored symbol [sequence], where its name, tab and deletion are changed (issue #352). */
+    fun editCustomSymbol(sequence: Int) {
+        editedCustomSymbolCategory = null
+        customSymbolEditor.launch(CustomSymbolEditorActivity.editIntent(this, sequence))
     }
 }

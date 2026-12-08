@@ -7,11 +7,9 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
-import androidx.lifecycle.lifecycleScope
 import com.simplemobiletools.commons.models.Release
 import com.squareup.seismic.ShakeDetector
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.applyHorizontalInsets
@@ -24,7 +22,6 @@ import me.blog.korn123.easydiary.extensions.isNightMode
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.resumeLock
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
-import me.blog.korn123.easydiary.extensions.syncCustomSymbolPaths
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
@@ -111,9 +108,6 @@ open class EasyDiaryActivity :
         }
         updateNavigationBarAppearance()
         applyPolicyForRecentApps()
-        lifecycleScope.launch {
-            syncCustomSymbolPaths()
-        }
     }
 
     override fun onPause() {

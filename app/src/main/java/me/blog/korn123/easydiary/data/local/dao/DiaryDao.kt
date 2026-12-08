@@ -244,6 +244,9 @@ interface DiaryDao {
         endDate: String,
     ): List<DiaryEntity>
 
+    @Query("SELECT COUNT(*) FROM diaries WHERE symbolSequence = :symbolSequence AND originDiaryId = 0")
+    suspend fun countDiariesBySymbol(symbolSequence: Int): Int
+
     @Query("UPDATE diaries SET isSelected = 0")
     suspend fun clearSelectedStatus()
 

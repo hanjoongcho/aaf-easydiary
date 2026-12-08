@@ -116,14 +116,7 @@ fun SymbolFilterPickerScreen(
 
             // Bottom Symbol Picker ViewPager (using SymbolPagerAdapter like openFeelingSymbolDialog)
             if (activity != null && uiState.categories.isNotEmpty()) {
-                val itemList =
-                    remember(uiState.categories) {
-                        ArrayList(uiState.categories.map { cat -> cat.symbols.map { it.info }.toTypedArray() })
-                    }
-                val categoryList =
-                    remember(uiState.categories) {
-                        uiState.categories.map { cat -> cat.categoryName }
-                    }
+                val pages = remember(uiState.categories) { uiState.categories }
 
                 AndroidView(
                     modifier =
@@ -150,10 +143,9 @@ fun SymbolFilterPickerScreen(
                         val adapter =
                             SymbolPagerAdapter(
                                 activity = activity,
-                                items = itemList,
-                                categories = categoryList,
+                                pages = pages,
                                 selectedSymbolSequence = 0,
-                                callback = { symbolSequence ->
+                                onSymbolSelected = { symbolSequence ->
                                     onAddSymbol(symbolSequence)
                                 },
                             )

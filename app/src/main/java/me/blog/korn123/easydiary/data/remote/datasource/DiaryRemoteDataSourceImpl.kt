@@ -51,6 +51,8 @@ class DiaryRemoteDataSourceImpl
 
         override suspend fun getDiaryById(seq: Long): DiaryEntity? = null
 
+        override suspend fun countDiariesBySymbol(symbolSequence: Int): Int = 0
+
         override suspend fun insertDiary(diary: DiaryEntity) {
             // Mock implementation
         }

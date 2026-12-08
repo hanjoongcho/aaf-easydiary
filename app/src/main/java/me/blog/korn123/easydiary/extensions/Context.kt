@@ -154,6 +154,7 @@ import me.blog.korn123.easydiary.domain.model.NotificationInfo
 import me.blog.korn123.easydiary.domain.repository.ActionLogRepository
 import me.blog.korn123.easydiary.domain.repository.AlarmRepository
 import me.blog.korn123.easydiary.domain.repository.DDayRepository
+import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.domain.repository.TagRepository
 import me.blog.korn123.easydiary.enums.ActionLogKey
@@ -272,6 +273,12 @@ interface TagRepositoryEntryPoint {
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
+interface CustomSymbolRepositoryEntryPoint {
+    fun customSymbolRepository(): CustomSymbolRepository
+}
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
 interface ApplicationScopeEntryPoint {
     @ApplicationScope
     fun applicationScope(): CoroutineScope
@@ -316,6 +323,14 @@ val Context.tagRepository: TagRepository
                 applicationContext,
                 TagRepositoryEntryPoint::class.java,
             ).tagRepository()
+
+val Context.customSymbolRepository: CustomSymbolRepository
+    get() =
+        EntryPointAccessors
+            .fromApplication(
+                applicationContext,
+                CustomSymbolRepositoryEntryPoint::class.java,
+            ).customSymbolRepository()
 
 val Context.applicationScope: CoroutineScope
     get() =

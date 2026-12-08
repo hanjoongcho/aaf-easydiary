@@ -4,7 +4,9 @@ import android.content.Context
 import android.view.View
 import android.widget.ImageView
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCache
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
+import me.blog.korn123.easydiary.extensions.customSymbolDrawable
 import me.blog.korn123.easydiary.helper.*
 
 /**
@@ -41,7 +43,15 @@ object FlavorUtils {
     ) {
         imageView?.run {
             visibility = if (!isShowEmptyWeatherView && weatherFlag < 1) View.GONE else View.VISIBLE
-            setImageResource(sequenceToSymbolResourceId(weatherFlag))
+            if (weatherFlag < SYMBOL_USER_CUSTOM_START) {
+                setImageResource(sequenceToSymbolResourceId(weatherFlag))
+            } else {
+                // A custom symbol the user added (issue #352), decoded from the copy of the table the repository keeps.
+                // This flavor draws its symbols as drawables rather than through Glide, so the picture is decoded the
+                // same way `Context.customSymbolDrawable` does it, at the size of the icon the picker lays out.
+                val size = resources.getDimensionPixelSize(R.dimen.diary_symbol_width)
+                setImageDrawable(context.customSymbolDrawable(weatherFlag, size, size))
+            }
         }
     }
 
@@ -57,6 +67,8 @@ object FlavorUtils {
             val symbolItem = DiarySymbol(item)
             symbolMap.put(symbolItem.sequence, symbolItem.description)
         }
+        // The names of the custom symbols, so the screens that list them show what the user called them (issue #352).
+        symbolMap.putAll(CustomSymbolCache.descriptions())
         return symbolMap
     }
 }

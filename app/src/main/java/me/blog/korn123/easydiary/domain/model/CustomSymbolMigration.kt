@@ -22,9 +22,8 @@ data class CustomSymbolMigrationItem(
 /**
  * Decides which rows the migration of the easter egg symbols writes (issue #352).
  *
- * The existing symbols are addressed by their position in the list of the easter egg diary's photos
- * (`config.customSymbolPaths`), which is what a diary's sequence already means today: the symbol of
- * [SYMBOL_USER_CUSTOM_START] + index. Keeping that number is the whole point of the migration — the diaries that
+ * The existing symbols are addressed by their position in the list of the easter egg diary's photos, which is what a
+ * diary's sequence already means today: the symbol of [SYMBOL_USER_CUSTOM_START] + index. Keeping that number is the whole point of the migration — the diaries that
  * carry it must show the same picture afterwards — so a photo that cannot be copied leaves its number unused
  * instead of shifting the symbols after it.
  *
@@ -41,11 +40,14 @@ object CustomSymbolMigration {
      * @param storedSequences the numbers the table already holds. Those rows are left alone, which is what makes a
      * second run of the migration (after an interrupted one) add only what is missing.
      * @param createdAt the moment the migration runs, stored with every row it writes.
+     * @param fallbackName the name a symbol takes when nothing usable is left of its file name. It is passed in
+     * because the name is text the user reads, which means the caller has the resources of their language.
      */
     fun plan(
         sourceImagePaths: List<String?>,
         storedSequences: Set<Int>,
         createdAt: Long,
+        fallbackName: (index: Int) -> String = { index -> "Custom symbol ${index + 1}" },
     ): List<CustomSymbolMigrationItem> =
         sourceImagePaths.mapIndexedNotNull { index, sourceImagePath ->
             if (sourceImagePath == null) return@mapIndexedNotNull null
@@ -55,7 +57,7 @@ object CustomSymbolMigration {
             CustomSymbolMigrationItem(
                 sequence = sequence,
                 category = CustomSymbolCategory.CUSTOM,
-                description = descriptionOf(fileName) ?: fallbackDescription(index),
+                description = descriptionOf(fileName) ?: fallbackName(index),
                 sourceImagePath = sourceImagePath,
                 imagePath = USER_CUSTOM_SYMBOL_DIRECTORY + "legacy_$sequence.${extensionOf(fileName)}",
                 createdAt = createdAt,
@@ -69,8 +71,6 @@ object CustomSymbolMigration {
      * diary kept: the symbol had no name of its own before this table existed.
      */
     private fun descriptionOf(fileName: String): String? = fileName.substringBeforeLast('.').trim().ifEmpty { null }
-
-    private fun fallbackDescription(index: Int): String = "Custom symbol ${index + 1}"
 
     private fun extensionOf(fileName: String): String =
         fileName

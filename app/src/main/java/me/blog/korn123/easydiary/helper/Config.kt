@@ -377,6 +377,13 @@ class Config(
         get() = prefs.getString(SETTING_APP_LANGUAGE, LANGUAGE_SYSTEM_DEFAULT)!!
         set(settingAppLanguage) = prefs.edit { putString(SETTING_APP_LANGUAGE, settingAppLanguage) }
 
+    /**
+     * The photos of the easter egg diary, as the easter egg feature used to collect them (issue #352).
+     *
+     * Nothing new writes this setting: the custom symbols live in the `custom_symbols` table since Step 1, and the
+     * pickers, the renderers and the statistics read that table. It stays readable for the one-time migration of the
+     * symbols of earlier versions, which falls back to it when the easter egg diary itself cannot be found.
+     */
     var customSymbolPaths: List<PhotoUriDomain>
         get() {
             val jsonString = prefs.getString(SETTING_CUSTOM_SYMBOL_PATHS, null)

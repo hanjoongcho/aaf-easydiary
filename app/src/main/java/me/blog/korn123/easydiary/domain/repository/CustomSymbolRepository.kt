@@ -14,10 +14,21 @@ import java.io.File
  *
  * [migrateLegacyCustomSymbolsIfNeeded] is the one-time step that turns the symbols of the easter egg diary into rows
  * of this repository.
+ *
+ * Every write also refreshes [me.blog.korn123.easydiary.domain.model.CustomSymbolCache], the copy the screens draw a
+ * symbol from without a query, so a reader never has to ask the database for the picture of a diary.
  */
 interface CustomSymbolRepository {
     /** Every custom symbol, in sequence order, for the pickers. */
     fun observeAll(): Flow<List<CustomSymbol>>
+
+    /**
+     * Reads every symbol into [me.blog.korn123.easydiary.domain.model.CustomSymbolCache] and returns it.
+     *
+     * It is called at startup, before the diary list or a widget draws a symbol, so the icons of the diaries written
+     * with a custom symbol resolve from the first frame.
+     */
+    suspend fun warmUpCache(): List<CustomSymbol>
 
     /** Every custom symbol, in sequence order, for the places that read them once (statistics, backup, widgets). */
     suspend fun getAllCustomSymbols(): List<CustomSymbol>

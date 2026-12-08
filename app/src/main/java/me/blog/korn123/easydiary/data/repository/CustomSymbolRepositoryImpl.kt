@@ -10,18 +10,21 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.data.local.dao.CustomSymbolDao
-import me.blog.korn123.easydiary.data.local.entity.CustomSymbolEntity
 import me.blog.korn123.easydiary.data.local.mapper.toDomain
 import me.blog.korn123.easydiary.data.local.mapper.toEntity
 import me.blog.korn123.easydiary.domain.model.CustomSymbol
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCache
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.model.CustomSymbolMigration
 import me.blog.korn123.easydiary.domain.model.CustomSymbolMigrationItem
 import me.blog.korn123.easydiary.domain.model.CustomSymbolRules
 import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
+import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.cropCenter
+import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
@@ -44,6 +47,7 @@ class CustomSymbolRepositoryImpl
     constructor(
         @ApplicationContext private val context: Context,
         private val customSymbolDao: CustomSymbolDao,
+        private val diaryRepository: DiaryRepository,
     ) : CustomSymbolRepository {
         private val applicationDataDirectory: String
             get() = EasyDiaryUtils.getApplicationDataDirectory(context)
@@ -55,9 +59,14 @@ class CustomSymbolRepositoryImpl
         override fun observeAll(): Flow<List<CustomSymbol>> =
             customSymbolDao.observeAll().map { entities -> entities.map { it.toDomain() } }
 
+        override suspend fun warmUpCache(): List<CustomSymbol> =
+            withContext(Dispatchers.IO) {
+                refreshCache()
+            }
+
         override suspend fun getAllCustomSymbols(): List<CustomSymbol> =
             withContext(Dispatchers.IO) {
-                customSymbolDao.selectAll().map { it.toDomain() }
+                refreshCache()
             }
 
         override suspend fun getCustomSymbols(category: String): List<CustomSymbol> =
@@ -88,6 +97,7 @@ class CustomSymbolRepositoryImpl
                     )
                 try {
                     customSymbolDao.insert(symbol.toEntity())
+                    refreshCache()
                     symbol
                 } catch (e: CancellationException) {
                     deleteSymbolFile(imagePath)
@@ -105,6 +115,7 @@ class CustomSymbolRepositoryImpl
                 customSymbolDao.update(
                     symbol.copy(category = CustomSymbolCategory.of(symbol.category)).toEntity(),
                 )
+                refreshCache()
             }
         }
 
@@ -112,6 +123,7 @@ class CustomSymbolRepositoryImpl
             withContext(Dispatchers.IO) {
                 val stored = customSymbolDao.selectBySequence(sequence) ?: return@withContext
                 customSymbolDao.deleteBySequence(sequence)
+                refreshCache()
                 deleteSymbolFile(stored.imagePath)
             }
         }
@@ -132,25 +144,25 @@ class CustomSymbolRepositoryImpl
         }
 
         private suspend fun migrateLegacyCustomSymbols() {
-            val legacySymbols = context.config.customSymbolPaths
-            if (legacySymbols.isEmpty()) {
+            val legacyImagePaths = legacyCustomSymbolImagePaths()
+            if (legacyImagePaths.isEmpty()) {
                 // Nothing was ever added through the easter egg diary, so there is nothing to copy and no reason to
                 // look again on the next launch.
                 context.config.customSymbolMigrationDone = true
                 return
             }
-
             val storedSequences = customSymbolDao.selectSequences().toSet()
             val items =
                 CustomSymbolMigration.plan(
                     sourceImagePaths =
-                        legacySymbols.map { photoUri ->
+                        legacyImagePaths.map { imagePath ->
                             // A photo the user removed from the diary is skipped, and the symbols after it keep their
                             // own number instead of moving up into the one it left behind.
-                            photoUri.getFilePath().takeIf { File(applicationDataDirectory + it).isFile }
+                            imagePath.takeIf { File(applicationDataDirectory + it).isFile }
                         },
                     storedSequences = storedSequences,
                     createdAt = System.currentTimeMillis(),
+                    fallbackName = { index -> context.getString(R.string.custom_symbol_default_name, index + 1) },
                 )
 
             val stored = items.mapNotNull { item -> copyIntoSymbolDirectory(item)?.toEntity() }
@@ -160,7 +172,37 @@ class CustomSymbolRepositoryImpl
             // the user does not lose a picture because the storage was busy once. A row that is already stored is
             // skipped by the plan, so a repeated run only copies what is missing.
             context.config.customSymbolMigrationDone = stored.size == items.size
+            refreshCache()
             Log.i(TAG, "Migrated ${stored.size} of ${items.size} easter egg custom symbols")
+        }
+
+        /**
+         * The photos of the easter egg diary, in the order a diary that used them numbered its symbols.
+         *
+         * The diary itself is read, because it is where the symbols came from: the setting of earlier versions held the
+         * same list, written on every screen the user opened, and is only a fallback for a device whose diary row is
+         * gone but whose photos are still listed.
+         */
+        private suspend fun legacyCustomSymbolImagePaths(): List<String> {
+            val diaryImagePaths =
+                diaryRepository
+                    .getDiariesWithPhotos(symbolSequence = SYMBOL_EASTER_EGG)
+                    .firstOrNull()
+                    ?.photoUris
+                    ?.map { it.getFilePath() }
+                    .orEmpty()
+            return diaryImagePaths.ifEmpty { context.config.customSymbolPaths.map { it.getFilePath() } }
+        }
+
+        /**
+         * Reads the whole table into [CustomSymbolCache], the copy the renderers resolve a sequence from.
+         *
+         * @return the symbols that were read, in sequence order.
+         */
+        private suspend fun refreshCache(): List<CustomSymbol> {
+            val symbols = customSymbolDao.selectAll().map { it.toDomain() }
+            CustomSymbolCache.replaceAll(symbols)
+            return symbols
         }
 
         /**
