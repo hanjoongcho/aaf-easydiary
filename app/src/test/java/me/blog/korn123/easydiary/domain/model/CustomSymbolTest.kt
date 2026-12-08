@@ -1,7 +1,16 @@
 package me.blog.korn123.easydiary.domain.model
 
+import me.blog.korn123.easydiary.helper.DAILY_WORKING
+import me.blog.korn123.easydiary.helper.EMOTION_HAPPY
+import me.blog.korn123.easydiary.helper.FLAG_MAURITIUS
+import me.blog.korn123.easydiary.helper.FOOD_BURGER
+import me.blog.korn123.easydiary.helper.LANDSCAPE_BEACH
+import me.blog.korn123.easydiary.helper.LEISURE_PICNIC
 import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
+import me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
+import me.blog.korn123.easydiary.helper.SYMBOL_YOUTUBE
+import me.blog.korn123.easydiary.helper.WEATHER_SUNNY
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -117,8 +126,22 @@ class CustomSymbolTest {
 
         assertEquals("my dog", items[0].description)
         assertEquals("2b1b0a5e", items[1].description)
-        // Nothing usable is left of the name, so the symbol is still given one.
+        // Nothing usable is left of the name, so the symbol takes the name the caller supplies, which is the one the
+        // user's language words it in.
         assertEquals("Custom symbol 3", items[2].description)
+    }
+
+    @Test
+    fun migrate_namesAFileWithoutANameWithTheCallersFallback() {
+        val items =
+            CustomSymbolMigration.plan(
+                sourceImagePaths = listOf(PHOTO_1, "AAFactory/EasyDiary/Photos/"),
+                storedSequences = emptySet(),
+                createdAt = CREATED_AT,
+                fallbackName = { index -> "사용자 심벌 ${index + 1}" },
+            )
+
+        assertEquals("사용자 심벌 2", items.last().description)
     }
 
     @Test
@@ -151,6 +174,34 @@ class CustomSymbolTest {
         assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.of(null))
         assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.of("unknown"))
         assertEquals(CustomSymbolCategory.FOOD, CustomSymbolCategory.of(CustomSymbolCategory.FOOD))
+    }
+
+    @Test
+    fun ofSequence_findsTheTabOfEveryBuiltInSymbol() {
+        // The blocks the constants are numbered in, at both ends of each one.
+        assertEquals(CustomSymbolCategory.WEATHER, CustomSymbolCategory.ofSequence(WEATHER_SUNNY))
+        assertEquals(CustomSymbolCategory.WEATHER, CustomSymbolCategory.ofSequence(39))
+        assertEquals(CustomSymbolCategory.DAILY, CustomSymbolCategory.ofSequence(DAILY_WORKING))
+        assertEquals(CustomSymbolCategory.DAILY, CustomSymbolCategory.ofSequence(99))
+        assertEquals(CustomSymbolCategory.TASKS, CustomSymbolCategory.ofSequence(80))
+        assertEquals(CustomSymbolCategory.TASKS, CustomSymbolCategory.ofSequence(83))
+        assertEquals(CustomSymbolCategory.EMOTION, CustomSymbolCategory.ofSequence(EMOTION_HAPPY))
+        assertEquals(CustomSymbolCategory.LANDSCAPE, CustomSymbolCategory.ofSequence(LANDSCAPE_BEACH))
+        assertEquals(CustomSymbolCategory.FOOD, CustomSymbolCategory.ofSequence(FOOD_BURGER))
+        assertEquals(CustomSymbolCategory.LEISURE, CustomSymbolCategory.ofSequence(LEISURE_PICNIC))
+        assertEquals(CustomSymbolCategory.SYMBOL, CustomSymbolCategory.ofSequence(SYMBOL_YOUTUBE))
+        assertEquals(CustomSymbolCategory.FLAG, CustomSymbolCategory.ofSequence(FLAG_MAURITIUS))
+        assertEquals(CustomSymbolCategory.FLAG, CustomSymbolCategory.ofSequence(749))
+    }
+
+    @Test
+    fun ofSequence_sendsEverythingElseToTheCustomTab() {
+        // The empty symbol, "every symbol", the easter egg and a stored picture all belong to the last tab, which is
+        // the only one that holds pictures the user added.
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(0))
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_SELECT_ALL))
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_EASTER_EGG))
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_USER_CUSTOM_START))
     }
 
     companion object {
