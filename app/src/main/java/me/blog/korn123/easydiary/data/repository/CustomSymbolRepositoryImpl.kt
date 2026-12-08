@@ -219,6 +219,11 @@ class CustomSymbolRepositoryImpl
         /**
          * Writes the picture of [sourceFile] as the image of [sequence].
          *
+         * The file is a PNG because the picture is an icon the user picked for what it is: a logo, a drawing, an emoji
+         * sticker, most often with a transparent background. JPEG has no alpha channel and paints that background
+         * black on the way in, which is what a symbol added from a transparent PNG looked like on a device (issue
+         * #353). PNG keeps the transparency, and at the 256 pixel size of a symbol it stays a small file.
+         *
          * @return the path of the written file, relative to the application data directory, or `null` when the
          * picture cannot be read or written.
          */
@@ -227,10 +232,10 @@ class CustomSymbolRepositoryImpl
             sequence: Int,
         ): String? {
             val bitmap = decodeSymbolBitmap(sourceFile) ?: return null
-            val target = File(symbolDirectory.apply { mkdirs() }, "${sequence}-${UUID.randomUUID()}.jpg")
+            val target = File(symbolDirectory.apply { mkdirs() }, "${sequence}-${UUID.randomUUID()}.png")
             return try {
                 FileOutputStream(target).use { output ->
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, SYMBOL_IMAGE_QUALITY, output)
+                    bitmap.compress(Bitmap.CompressFormat.PNG, SYMBOL_IMAGE_QUALITY, output)
                 }
                 USER_CUSTOM_SYMBOL_DIRECTORY + target.name
             } catch (e: Exception) {
@@ -333,7 +338,10 @@ class CustomSymbolRepositoryImpl
             /** The longest side of a stored symbol picture, in pixels. */
             const val SYMBOL_IMAGE_MAX_SIZE = 256
 
-            /** A symbol is drawn small, so a high quality JPEG is both accurate and far smaller than the photo. */
-            const val SYMBOL_IMAGE_QUALITY = 90
+            /**
+             * The quality handed to the encoder. PNG is lossless and ignores it, so it is the highest value: the
+             * transparency of the picture is kept whatever the size of the icon.
+             */
+            const val SYMBOL_IMAGE_QUALITY = 100
         }
     }
