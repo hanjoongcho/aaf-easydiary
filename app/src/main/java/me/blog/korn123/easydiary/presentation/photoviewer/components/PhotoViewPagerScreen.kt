@@ -37,6 +37,9 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
 
+// PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
+private const val ZOOMED_SCALE_THRESHOLD = 1.01f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PhotoViewPagerScreen(
@@ -59,6 +62,7 @@ fun PhotoViewPagerScreen(
 
     val rotations = remember { mutableStateMapOf<Int, Float>() }
     val currentRotation = rotations[pagerState.currentPage] ?: 0f
+    val zoomedPages = remember { mutableStateMapOf<Int, Boolean>() }
 
     val currentTitle =
         if (totalCount > 0) {
@@ -124,6 +128,9 @@ fun PhotoViewPagerScreen(
             } else if (photoUris.isNotEmpty()) {
                 HorizontalPager(
                     state = pagerState,
+                    // A zoomed-in photo pans in every direction, so paging must not
+                    // steal the drag gestures while the current page is zoomed.
+                    userScrollEnabled = zoomedPages[pagerState.currentPage] != true,
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
                     val photoUri = photoUris[page]
@@ -144,6 +151,12 @@ fun PhotoViewPagerScreen(
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
                                     rotation = currentRotation
+                                    setOnMatrixChangeListener {
+                                        val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
+                                        if (zoomedPages[page] != isZoomed) {
+                                            zoomedPages[page] = isZoomed
+                                        }
+                                    }
                                 }
                             },
                             update = { photoView ->
@@ -151,6 +164,8 @@ fun PhotoViewPagerScreen(
                                 photoView.rotation = rotations[page] ?: 0f
                             },
                             onRelease = { photoView ->
+                                photoView.setOnMatrixChangeListener(null)
+                                zoomedPages.remove(page)
                                 photoView.setImageDrawable(null)
                                 photoView.clearAnimation()
                                 photoView.animate().cancel()

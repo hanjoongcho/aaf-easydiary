@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +35,9 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.FontUtils
 import java.io.File
 
+// PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
+private const val ZOOMED_SCALE_THRESHOLD = 1.01f
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PostcardViewPagerScreen(
@@ -52,6 +56,8 @@ fun PostcardViewPagerScreen(
             initialPage = safeInitialPage,
             pageCount = { postcardFiles.size },
         )
+
+    val zoomedPages = remember { mutableStateMapOf<Int, Boolean>() }
 
     val currentTitle =
         if (totalCount > 0) {
@@ -104,6 +110,9 @@ fun PostcardViewPagerScreen(
             } else if (postcardFiles.isNotEmpty()) {
                 HorizontalPager(
                     state = pagerState,
+                    // A zoomed-in photo pans in every direction, so paging must not
+                    // steal the drag gestures while the current page is zoomed.
+                    userScrollEnabled = zoomedPages[pagerState.currentPage] != true,
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
                     val postcardFile = postcardFiles[page]
@@ -118,12 +127,20 @@ fun PostcardViewPagerScreen(
                             factory = { viewContext ->
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
+                                    setOnMatrixChangeListener {
+                                        val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
+                                        if (zoomedPages[page] != isZoomed) {
+                                            zoomedPages[page] = isZoomed
+                                        }
+                                    }
                                 }
                             },
                             update = { photoView ->
                                 photoView.setImageBitmap(bitmap)
                             },
                             onRelease = { photoView ->
+                                photoView.setOnMatrixChangeListener(null)
+                                zoomedPages.remove(page)
                                 photoView.setImageDrawable(null)
                                 photoView.clearAnimation()
                                 photoView.animate().cancel()
