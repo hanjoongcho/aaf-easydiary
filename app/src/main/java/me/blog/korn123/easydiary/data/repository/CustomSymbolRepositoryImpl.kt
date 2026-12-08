@@ -295,16 +295,18 @@ class CustomSymbolRepositoryImpl
         /**
          * Copies the photo of [item] into the symbol folder, keeping the sequence in the file name.
          *
-         * A target that is already there is kept: the copy of a run that was interrupted before its rows were written
-         * is the same picture, and overwriting it would only repeat the work.
+         * A target that is already there is written again instead of kept: the name carries the sequence, so a file of
+         * that name can be the copy of a picture this device migrated before, and a restore of an older backup replaces
+         * the symbols with the photos of that file - the photo is what belongs under the name afterwards, and keeping
+         * the old file would show a picture the restored diary never held. Only a run that was interrupted before its
+         * rows were written repeats the copy, once per photo.
          */
         private fun copyIntoSymbolDirectory(item: CustomSymbolMigrationItem): CustomSymbolMigrationItem? {
             val source = File(applicationDataDirectory + item.sourceImagePath)
             val target = File(applicationDataDirectory + item.imagePath)
-            if (target.isFile) return item
             return try {
                 symbolDirectory.mkdirs()
-                source.copyTo(target, overwrite = false)
+                source.copyTo(target, overwrite = true)
                 item
             } catch (e: Exception) {
                 Log.w(TAG, "Failed to copy ${item.sourceImagePath} for the custom symbol ${item.sequence}", e)
