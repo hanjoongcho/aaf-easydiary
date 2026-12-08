@@ -61,7 +61,6 @@ fun PhotoViewPagerScreen(
         )
 
     val rotations = remember { mutableStateMapOf<Int, Float>() }
-    val currentRotation = rotations[pagerState.currentPage] ?: 0f
     val zoomedPages = remember { mutableStateMapOf<Int, Boolean>() }
 
     val currentTitle =
@@ -150,7 +149,8 @@ fun PhotoViewPagerScreen(
                             factory = { viewContext ->
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
-                                    rotation = currentRotation
+                                    tag = imageFilePath
+                                    rotation = rotations[page] ?: 0f
                                     setOnMatrixChangeListener {
                                         val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
                                         if (zoomedPages[page] != isZoomed) {
@@ -160,11 +160,17 @@ fun PhotoViewPagerScreen(
                                 }
                             },
                             update = { photoView ->
-                                photoView.setImageBitmap(bitmap)
+                                // setImageBitmap() resets PhotoView's zoom/pan matrix, so it must
+                                // only run when the bitmap for this page actually changed.
+                                if (photoView.tag != imageFilePath) {
+                                    photoView.setImageBitmap(bitmap)
+                                    photoView.tag = imageFilePath
+                                }
                                 photoView.rotation = rotations[page] ?: 0f
                             },
                             onRelease = { photoView ->
                                 photoView.setOnMatrixChangeListener(null)
+                                photoView.tag = null
                                 zoomedPages.remove(page)
                                 photoView.setImageDrawable(null)
                                 photoView.clearAnimation()

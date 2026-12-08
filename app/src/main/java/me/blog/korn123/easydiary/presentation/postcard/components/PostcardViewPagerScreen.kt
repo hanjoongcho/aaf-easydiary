@@ -127,6 +127,7 @@ fun PostcardViewPagerScreen(
                             factory = { viewContext ->
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
+                                    tag = postcardFile.path
                                     setOnMatrixChangeListener {
                                         val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
                                         if (zoomedPages[page] != isZoomed) {
@@ -136,10 +137,16 @@ fun PostcardViewPagerScreen(
                                 }
                             },
                             update = { photoView ->
-                                photoView.setImageBitmap(bitmap)
+                                // setImageBitmap() resets PhotoView's zoom/pan matrix, so it must
+                                // only run when the bitmap for this page actually changed.
+                                if (photoView.tag != postcardFile.path) {
+                                    photoView.setImageBitmap(bitmap)
+                                    photoView.tag = postcardFile.path
+                                }
                             },
                             onRelease = { photoView ->
                                 photoView.setOnMatrixChangeListener(null)
+                                photoView.tag = null
                                 zoomedPages.remove(page)
                                 photoView.setImageDrawable(null)
                                 photoView.clearAnimation()
