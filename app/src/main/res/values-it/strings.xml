@@ -915,7 +915,7 @@
     <string name="custom_symbol_edit_title">Modifica simbolo</string>
     <string name="custom_symbol_name_label">Nome</string>
     <string name="custom_symbol_name_hint">Inserisci un nome per questo simbolo</string>
-    <string name="custom_symbol_name_required">Inserisci un nome.</string>
+    <string name="custom_symbol_unnamed">Simbolo senza titolo</string>
     <string name="custom_symbol_tab_label">Scheda</string>
     <string name="custom_symbol_delete">Elimina simbolo</string>
     <string name="custom_symbol_delete_used_message">%1$s è usato da %2$d voci. Le voci restano e vengono mostrate senza simbolo.</string>

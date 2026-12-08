@@ -915,7 +915,7 @@
     <string name="custom_symbol_edit_title">编辑符号</string>
     <string name="custom_symbol_name_label">名称</string>
     <string name="custom_symbol_name_hint">请输入此符号的名称</string>
-    <string name="custom_symbol_name_required">请输入名称。</string>
+    <string name="custom_symbol_unnamed">未命名符号</string>
     <string name="custom_symbol_tab_label">标签页</string>
     <string name="custom_symbol_delete">删除符号</string>
     <string name="custom_symbol_delete_used_message">%1$s 已被 %2$d 篇日记使用。日记会保留，只显示为没有符号。</string>

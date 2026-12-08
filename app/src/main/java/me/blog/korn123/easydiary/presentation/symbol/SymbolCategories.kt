@@ -7,6 +7,7 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbol
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
 import me.blog.korn123.easydiary.extensions.getUncheckedSymbolItem
+import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 
 /**
  * One tab of the symbol picker: its title and the symbols shown in its grid (issue #352).
@@ -74,12 +75,13 @@ object SymbolCategories {
         includeAddTile: Boolean,
     ): List<SymbolCategoryPage> {
         val pages = arrayListOf<SymbolCategoryPage>()
-        recentlyUsedPage(context, usedSymbolCountMap)?.let { pages.add(it) }
+        val unnamed = context.getString(R.string.custom_symbol_unnamed)
+        recentlyUsedPage(context, usedSymbolCountMap, customSymbols, unnamed)?.let { pages.add(it) }
 
         CATEGORY_TABS.forEach { tab ->
             val builtInSymbols = tab.arrayResourceName?.let { arrayOfStringSymbols(context, it) } ?: listOf()
             val emptySymbol = if (tab.category == CustomSymbolCategory.WEATHER) listOf() else listOf(DiarySymbol(context.getUncheckedSymbolItem()))
-            val customItems = customSymbols.filter { it.category == tab.category }.map { DiarySymbol(itemOf(it)) }
+            val customItems = customSymbols.filter { it.category == tab.category }.map { DiarySymbol(itemOf(it, unnamed)) }
             val addTile = if (includeAddTile) listOf(DiarySymbol(ADD_SYMBOL_INFO)) else listOf()
 
             pages.add(
@@ -93,18 +95,43 @@ object SymbolCategories {
         return pages
     }
 
-    /** The `sequence|description` item of a stored custom symbol, the form the grid adapter reads. */
-    fun itemOf(symbol: CustomSymbol): String = "${symbol.sequence}|${symbol.description}"
+    /**
+     * The `sequence|description` item of a stored custom symbol, the form the grid adapter reads.
+     *
+     * A symbol the user saved without a name is listed under [unnamed], so the tile says what it is instead of
+     * carrying an empty line (issue #353).
+     */
+    fun itemOf(
+        symbol: CustomSymbol,
+        unnamed: String = "",
+    ): String = "${symbol.sequence}|${symbol.description.ifBlank { unnamed }}"
 
+    /**
+     * The `Recently used` page: the symbols the entries already carry, by how often they are used.
+     *
+     * A custom symbol that is no longer stored is left out (issue #353). The entries that carried it keep its
+     * sequence, so it is still in the used map for as long as they exist, but there is no picture left to draw and
+     * no editor to open: a tile of it would only look like a symbol that cannot be deleted.
+     */
     private fun recentlyUsedPage(
         context: Context,
         usedSymbolCountMap: Map<Int, Int>,
+        customSymbols: List<CustomSymbol>,
+        unnamed: String,
     ): SymbolCategoryPage? {
         if (usedSymbolCountMap.isEmpty()) return null
+        val storedSequences = customSymbols.map { it.sequence }.toSet()
+        val usedSymbols =
+            usedSymbolCountMap.filterKeys { sequence -> sequence < SYMBOL_USER_CUSTOM_START || sequence in storedSequences }
+        if (usedSymbols.isEmpty()) return null
+
         val symbolMap = getDiarySymbolMap(context)
         val symbols =
             listOf(DiarySymbol(context.getUncheckedSymbolItem())) +
-                usedSymbolCountMap.entries.map { entry -> DiarySymbol("${entry.key}|${symbolMap[entry.key] ?: FALLBACK_SYMBOL_NAME}") }
+                usedSymbols.entries.map { entry ->
+                    val description = symbolMap[entry.key].orEmpty().ifBlank { FALLBACK_SYMBOL_NAME }
+                    DiarySymbol("${entry.key}|$description")
+                }
         return SymbolCategoryPage(
             category = null,
             title = context.getString(R.string.recently_used_symbol),

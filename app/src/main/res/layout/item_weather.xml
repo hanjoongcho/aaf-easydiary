@@ -6,14 +6,35 @@
     android:padding="0dp"
     android:layout_width="match_parent"
     android:layout_height="80dp">
+
+    <!-- The icon of the symbol, with the edit mark of a custom one in its corner (issue #353). The mark is a child of
+         its own so a tap on it opens the editor while a tap anywhere else still picks the symbol. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
         <ImageView
             android:id="@+id/imageView1"
+            android:layout_gravity="center"
             android:layout_width="@dimen/diary_symbol_width"
             android:layout_height="@dimen/diary_symbol_height" />
-        <TextView
-            android:id="@+id/text1"
-            android:textSize="12dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center" />
+
+        <ImageView
+            android:id="@+id/customSymbolEdit"
+            android:layout_gravity="top|end"
+            android:padding="3dp"
+            android:background="@drawable/bg_symbol_edit_badge"
+            android:contentDescription="@string/custom_symbol_edit_title"
+            android:src="@drawable/ic_outline_edit_square"
+            android:visibility="gone"
+            android:layout_width="20dp"
+            android:layout_height="20dp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text1"
+        android:textSize="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center" />
 </LinearLayout>

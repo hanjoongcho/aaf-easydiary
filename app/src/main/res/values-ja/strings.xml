@@ -915,7 +915,7 @@
     <string name="custom_symbol_edit_title">シンボルを編集</string>
     <string name="custom_symbol_name_label">名前</string>
     <string name="custom_symbol_name_hint">このシンボルの名前を入力してください</string>
-    <string name="custom_symbol_name_required">名前を入力してください。</string>
+    <string name="custom_symbol_unnamed">名前のないシンボル</string>
     <string name="custom_symbol_tab_label">タブ</string>
     <string name="custom_symbol_delete">シンボルを削除</string>
     <string name="custom_symbol_delete_used_message">%1$s は %2$d 件の日記で使われています。日記は残り、シンボルだけが表示されなくなります。</string>

@@ -20,8 +20,10 @@ import me.blog.korn123.easydiary.views.SlidingTabLayout
  *
  * The pages come from [SymbolCategories], so the picker of the editor and the symbol filter picker show the same tabs
  * built from the same list. A page owns what can be done from it: tapping a symbol reports its sequence, tapping the
- * `+` tile reports the tab it should be added to, and a long press on a custom symbol asks to edit it. The filter
- * picker passes the two last callbacks as null, because it reads the symbols without changing them.
+ * `+` tile reports the tab it should be added to, and a long press on a custom symbol asks to edit it. The last one is
+ * the second way into the editor, next to the edit mark every custom tile carries (issue #353), so the picker stays
+ * usable when a long press is not found or not delivered by the grid. The filter picker passes the two last
+ * callbacks as null, because it reads the symbols without changing them.
  */
 class SymbolPagerAdapter(
     val activity: Activity,
@@ -71,7 +73,7 @@ class SymbolPagerAdapter(
             if (item.sequence == selectedSymbolSequence) selectedItemPosition = symbolList.size.minus(1)
         }
 
-        val arrayAdapter = DiaryWeatherItemAdapter(activity, R.layout.item_weather, symbolList)
+        val arrayAdapter = DiaryWeatherItemAdapter(activity, R.layout.item_weather, symbolList, onEditSymbol)
         val gridView = view.findViewById<GridView>(R.id.feelingSymbols)
         Handler(Looper.getMainLooper()).post { gridView.adapter = arrayAdapter }
         if (selectedItemPosition > 0) {
@@ -94,6 +96,9 @@ class SymbolPagerAdapter(
                 false
             }
         }
+        // The grid scrolls, so a long press is what a tap cannot be: the mark of a custom tile is the sound way in,
+        // and the long press on the whole tile is kept for the user who knows the picker from earlier versions.
+        gridView.isLongClickable = true
         return view
     }
 

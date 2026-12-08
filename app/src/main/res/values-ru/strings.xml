@@ -915,7 +915,7 @@
     <string name="custom_symbol_edit_title">Изменить символ</string>
     <string name="custom_symbol_name_label">Название</string>
     <string name="custom_symbol_name_hint">Введите название символа</string>
-    <string name="custom_symbol_name_required">Введите название.</string>
+    <string name="custom_symbol_unnamed">Символ без названия</string>
     <string name="custom_symbol_tab_label">Вкладка</string>
     <string name="custom_symbol_delete">Удалить символ</string>
     <string name="custom_symbol_delete_used_message">Символ %1$s используется в %2$d записях. Записи останутся и будут показаны без символа.</string>

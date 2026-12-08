@@ -46,6 +46,9 @@ data class CustomSymbolDeleteConfirm(
  * [preview] is the picture as the screen shows it: the picked one while a symbol is added, and the stored one while
  * a symbol is edited. [closed] is how the screen knows the work is done and it can hand the result back; [saved]
  * carries the tab the change belongs to, so the symbol picker opens that tab when the editor returns.
+ *
+ * The name is optional: a symbol the user cannot name yet (a picture they just want on an entry) is stored with an
+ * empty description, and the screens that must put a name in a sentence say `custom_symbol_unnamed` instead.
  */
 data class CustomSymbolEditorUiState(
     val mode: CustomSymbolEditorMode = CustomSymbolEditorMode.ADD,
@@ -55,7 +58,6 @@ data class CustomSymbolEditorUiState(
     val categories: List<SymbolCategoryOption> = emptyList(),
     val preview: Bitmap? = null,
     val pickedImagePath: String? = null,
-    val nameRequired: Boolean = false,
     val imageFailed: Boolean = false,
     val saving: Boolean = false,
     val deleteConfirm: CustomSymbolDeleteConfirm? = null,
@@ -140,7 +142,7 @@ class CustomSymbolEditorViewModel
         }
 
         fun updateName(name: String) {
-            _uiState.update { it.copy(name = name, nameRequired = false) }
+            _uiState.update { it.copy(name = name) }
         }
 
         fun selectCategory(category: String) {
@@ -174,14 +176,16 @@ class CustomSymbolEditorViewModel
             }
         }
 
-        /** Stores the symbol with the name and tab the screen shows, refusing an empty name. */
+        /**
+         * Stores the symbol with the name and tab the screen shows.
+         *
+         * A name is optional (issue #353): a symbol the user adds from a picture without naming it is stored with an
+         * empty description, which the picker draws under the icon as `custom_symbol_unnamed`. The name is trimmed so
+         * a line of spaces is the same as no name at all.
+         */
         fun save() {
             val state = _uiState.value
             val name = state.name.trim()
-            if (name.isEmpty()) {
-                _uiState.update { it.copy(nameRequired = true) }
-                return
-            }
             viewModelScope.launch {
                 _uiState.update { it.copy(saving = true) }
                 when (state.mode) {
@@ -220,14 +224,15 @@ class CustomSymbolEditorViewModel
          * Asks whether the symbol should be deleted, counting the entries that carry it.
          *
          * The count is what tells the user what deleting costs: those entries stay, and are drawn with the empty
-         * symbol once the picture is gone.
+         * symbol once the picture is gone. A symbol without a name is asked about under the name the picker lists it
+         * with, so the sentence reads the same for every symbol.
          */
         fun requestDelete() {
             val sequence = _uiState.value.sequence ?: return
             viewModelScope.launch {
-                val diaryCount = diaryRepository.countDiariesBySymbol(sequence)
+                val diaryCount = runCatching { diaryRepository.countDiariesBySymbol(sequence) }.getOrDefault(0)
                 _uiState.update {
-                    it.copy(deleteConfirm = CustomSymbolDeleteConfirm(name = it.name.trim(), diaryCount = diaryCount))
+                    it.copy(deleteConfirm = CustomSymbolDeleteConfirm(name = it.name.trimForDisplay(), diaryCount = diaryCount))
                 }
             }
         }
@@ -240,7 +245,13 @@ class CustomSymbolEditorViewModel
             val state = _uiState.value
             val sequence = state.sequence ?: return
             viewModelScope.launch {
-                customSymbolRepository.deleteCustomSymbol(sequence)
+                // The row is what makes the symbol exist, so the screen only closes when it is really gone: a failed
+                // delete leaves the editor as it was, where the user can ask again.
+                val deleted = runCatching { customSymbolRepository.deleteCustomSymbol(sequence) }.isSuccess
+                if (!deleted) {
+                    _uiState.update { it.copy(deleteConfirm = null) }
+                    return@launch
+                }
                 _uiState.update {
                     it.copy(deleteConfirm = null, saved = SavedCustomSymbol(state.category, true), closed = true)
                 }
@@ -319,6 +330,9 @@ class CustomSymbolEditorViewModel
             } catch (e: Exception) {
                 ""
             }
+
+        /** The name of the symbol in a sentence, which is the unnamed label when the user saved it without one. */
+        private fun String.trimForDisplay(): String = trim().ifBlank { context.getString(R.string.custom_symbol_unnamed) }
 
         companion object {
             /** The length of the longest side of the preview, in pixels. */

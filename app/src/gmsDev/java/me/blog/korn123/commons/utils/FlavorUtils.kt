@@ -67,8 +67,14 @@ object FlavorUtils {
             val symbolItem = DiarySymbol(item)
             symbolMap.put(symbolItem.sequence, symbolItem.description)
         }
-        // The names of the custom symbols, so the screens that list them show what the user called them (issue #352).
-        symbolMap.putAll(CustomSymbolCache.descriptions())
+        // The names of the custom symbols, so statistics, the PDF export and the recently used tab of the picker show
+        // what the user called them instead of a number (issue #352). A symbol saved without a name is listed under
+        // the unnamed label, so a chart or a list never carries an empty line (issue #353).
+        symbolMap.putAll(
+            CustomSymbolCache.descriptions().mapValues { (_, description) ->
+                description.ifBlank { context.getString(R.string.custom_symbol_unnamed) }
+            },
+        )
         return symbolMap
     }
 }

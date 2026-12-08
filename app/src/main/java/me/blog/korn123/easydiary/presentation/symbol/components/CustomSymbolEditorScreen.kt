@@ -60,6 +60,9 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  * It shows the picture the symbol is drawn from, the name it is listed under, and the tab of the symbol picker it
  * belongs to, which is the tab whose `+` tile opened the screen and can be changed to move the symbol. Deleting is
  * offered only for a stored symbol, and it asks first with the number of entries that carry it.
+ *
+ * The name is optional (issue #353): the field is a hint of what the picker will list the symbol as, not a condition
+ * of saving, so a picture the user wants on an entry can be stored without naming it.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -144,7 +147,6 @@ fun CustomSymbolEditorScreen(
                 onValueChange = onNameChanged,
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
-                isError = uiState.nameRequired,
                 label = { SimpleText(text = stringResource(R.string.custom_symbol_name_label), fontColor = textColor) },
                 placeholder = {
                     SimpleText(
@@ -153,12 +155,6 @@ fun CustomSymbolEditorScreen(
                         fontColor = textColor,
                     )
                 },
-                supportingText =
-                    if (uiState.nameRequired) {
-                        { SimpleText(text = stringResource(R.string.custom_symbol_name_required), fontColor = textColor) }
-                    } else {
-                        null
-                    },
                 colors =
                     OutlinedTextFieldDefaults.colors(
                         focusedTextColor = textColor,

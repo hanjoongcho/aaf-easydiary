@@ -915,7 +915,7 @@
     <string name="custom_symbol_edit_title">Symbol bearbeiten</string>
     <string name="custom_symbol_name_label">Name</string>
     <string name="custom_symbol_name_hint">Gib einen Namen für dieses Symbol ein</string>
-    <string name="custom_symbol_name_required">Bitte gib einen Namen ein.</string>
+    <string name="custom_symbol_unnamed">Unbenanntes Symbol</string>
     <string name="custom_symbol_tab_label">Tab</string>
     <string name="custom_symbol_delete">Symbol löschen</string>
     <string name="custom_symbol_delete_used_message">%1$s wird von %2$d Einträgen verwendet. Die Einträge bleiben erhalten und werden ohne Symbol angezeigt.</string>
