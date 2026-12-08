@@ -36,6 +36,12 @@ import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
+import me.blog.korn123.easydiary.utils.applyDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.disableDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.enableDynamicScaleLevels
+
+// PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
+private const val ZOOMED_SCALE_THRESHOLD = 1.01f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,7 +64,7 @@ fun PhotoViewPagerScreen(
         )
 
     val rotations = remember { mutableStateMapOf<Int, Float>() }
-    val currentRotation = rotations[pagerState.currentPage] ?: 0f
+    val zoomedPages = remember { mutableStateMapOf<Int, Boolean>() }
 
     val currentTitle =
         if (totalCount > 0) {
@@ -124,6 +130,9 @@ fun PhotoViewPagerScreen(
             } else if (photoUris.isNotEmpty()) {
                 HorizontalPager(
                     state = pagerState,
+                    // A zoomed-in photo pans in every direction, so paging must not
+                    // steal the drag gestures while the current page is zoomed.
+                    userScrollEnabled = zoomedPages[pagerState.currentPage] != true,
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
                     val photoUri = photoUris[page]
@@ -143,14 +152,33 @@ fun PhotoViewPagerScreen(
                             factory = { viewContext ->
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
-                                    rotation = currentRotation
+                                    tag = imageFilePath
+                                    rotation = rotations[page] ?: 0f
+                                    enableDynamicScaleLevels()
+                                    setOnMatrixChangeListener {
+                                        val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
+                                        if (zoomedPages[page] != isZoomed) {
+                                            zoomedPages[page] = isZoomed
+                                        }
+                                    }
                                 }
                             },
                             update = { photoView ->
-                                photoView.setImageBitmap(bitmap)
+                                // setImageBitmap() resets PhotoView's zoom/pan matrix, so it must
+                                // only run when the bitmap for this page actually changed.
+                                if (photoView.tag != imageFilePath) {
+                                    photoView.setImageBitmap(bitmap)
+                                    photoView.tag = imageFilePath
+                                }
+                                // A new photo can need a different zoom range than the one before it.
+                                photoView.applyDynamicScaleLevels()
                                 photoView.rotation = rotations[page] ?: 0f
                             },
                             onRelease = { photoView ->
+                                photoView.disableDynamicScaleLevels()
+                                photoView.setOnMatrixChangeListener(null)
+                                photoView.tag = null
+                                zoomedPages.remove(page)
                                 photoView.setImageDrawable(null)
                                 photoView.clearAnimation()
                                 photoView.animate().cancel()
