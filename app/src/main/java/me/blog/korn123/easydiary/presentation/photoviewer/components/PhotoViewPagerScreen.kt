@@ -36,6 +36,9 @@ import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
+import me.blog.korn123.easydiary.utils.applyDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.disableDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.enableDynamicScaleLevels
 
 // PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
 private const val ZOOMED_SCALE_THRESHOLD = 1.01f
@@ -151,6 +154,7 @@ fun PhotoViewPagerScreen(
                                     setImageBitmap(bitmap)
                                     tag = imageFilePath
                                     rotation = rotations[page] ?: 0f
+                                    enableDynamicScaleLevels()
                                     setOnMatrixChangeListener {
                                         val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
                                         if (zoomedPages[page] != isZoomed) {
@@ -166,9 +170,12 @@ fun PhotoViewPagerScreen(
                                     photoView.setImageBitmap(bitmap)
                                     photoView.tag = imageFilePath
                                 }
+                                // A new photo can need a different zoom range than the one before it.
+                                photoView.applyDynamicScaleLevels()
                                 photoView.rotation = rotations[page] ?: 0f
                             },
                             onRelease = { photoView ->
+                                photoView.disableDynamicScaleLevels()
                                 photoView.setOnMatrixChangeListener(null)
                                 photoView.tag = null
                                 zoomedPages.remove(page)

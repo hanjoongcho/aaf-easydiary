@@ -33,6 +33,9 @@ import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.FontUtils
+import me.blog.korn123.easydiary.utils.applyDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.disableDynamicScaleLevels
+import me.blog.korn123.easydiary.utils.enableDynamicScaleLevels
 import java.io.File
 
 // PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
@@ -128,6 +131,7 @@ fun PostcardViewPagerScreen(
                                 PhotoView(viewContext).apply {
                                     setImageBitmap(bitmap)
                                     tag = postcardFile.path
+                                    enableDynamicScaleLevels()
                                     setOnMatrixChangeListener {
                                         val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
                                         if (zoomedPages[page] != isZoomed) {
@@ -143,8 +147,11 @@ fun PostcardViewPagerScreen(
                                     photoView.setImageBitmap(bitmap)
                                     photoView.tag = postcardFile.path
                                 }
+                                // A new photo can need a different zoom range than the one before it.
+                                photoView.applyDynamicScaleLevels()
                             },
                             onRelease = { photoView ->
+                                photoView.disableDynamicScaleLevels()
                                 photoView.setOnMatrixChangeListener(null)
                                 photoView.tag = null
                                 zoomedPages.remove(page)
