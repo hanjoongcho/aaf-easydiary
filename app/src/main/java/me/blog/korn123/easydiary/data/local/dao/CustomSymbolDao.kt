@@ -14,7 +14,8 @@ import me.blog.korn123.easydiary.data.local.entity.CustomSymbolEntity
  * A row is read by its [CustomSymbolEntity.sequence], the value a diary stores in `diary.symbolSequence`, so
  * [selectBySequence] is the lookup the renderers use. [insert] does not replace a row of the same sequence: a number
  * is handed out once, and a second row on it would change the picture of diaries the user never edited.
- * [insertAll] is the migration/restore path, where an existing row wins and the copy is dropped.
+ * [insertAll] is the migration path, where an existing row wins and the copy is dropped. A restore empties the table
+ * with [deleteAll] first, so the symbols of the backup are exactly what is left.
  */
 @Dao
 interface CustomSymbolDao {
@@ -47,4 +48,8 @@ interface CustomSymbolDao {
 
     @Query("DELETE FROM custom_symbols WHERE sequence = :sequence")
     suspend fun deleteBySequence(sequence: Int)
+
+    /** Empties the table, which is what a restore does before it writes the symbols of a backup. */
+    @Query("DELETE FROM custom_symbols")
+    suspend fun deleteAll()
 }

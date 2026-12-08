@@ -128,6 +128,17 @@ class CustomSymbolRepositoryImpl
             }
         }
 
+        override suspend fun restoreCustomSymbols(symbols: List<CustomSymbol>) {
+            withContext(Dispatchers.IO) {
+                // Row by row the backup replaces what is here, the way it replaces the diaries: a symbol added after
+                // the backup was written is not part of the state the user asked to restore. The files stay, because
+                // a database-only backup names the pictures of this device and a full backup restores its own folder.
+                customSymbolDao.deleteAll()
+                customSymbolDao.insertAll(symbols.map { it.toEntity() })
+                refreshCache()
+            }
+        }
+
         override suspend fun migrateLegacyCustomSymbolsIfNeeded() {
             withContext(Dispatchers.IO) {
                 if (context.config.customSymbolMigrationDone) return@withContext

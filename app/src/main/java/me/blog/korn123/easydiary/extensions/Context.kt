@@ -203,6 +203,8 @@ import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.receivers.AlarmReceiver
 import me.blog.korn123.easydiary.services.NotificationService
 import me.blog.korn123.easydiary.utils.ClickableLinkUtils
+import me.blog.korn123.easydiary.utils.CustomSymbolBackup
+import me.blog.korn123.easydiary.utils.CustomSymbolRestore
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.DiaryLinkRange
 import me.blog.korn123.easydiary.utils.DiaryLinkTarget
@@ -2803,6 +2805,9 @@ suspend fun Context.generateRoomDataMap(): Map<String, Any> =
         "DIARY" to diaryRepository.getDiariesWithPhotos(),
         "TAGS" to tagRepository.getAllTags(),
         "DIARY_TAG_CROSS_REF" to tagRepository.getTagLinks(),
+        // The symbols the user added (issue #352). Their pictures are files of `CustomSymbols/`, which the archive of
+        // a full backup packs with the rest of the working directory; this key carries the rows that name them.
+        CustomSymbolBackup.KEY to customSymbolRepository.getAllCustomSymbols(),
     )
 
 /**
@@ -2978,6 +2983,23 @@ suspend fun Context.importRoomData(
     dataMap["PREFERENCE"]?.let {
         val json = gson.toJson(it)
         jsonStringToPreference(json)
+    }
+
+    // Save the custom symbols (issue #352). Restored last, after the preferences, because the flag set below is one of
+    // them: a backup must not put back the switch of a migration that would then add symbols to the table it just
+    // restored. A file written before the table existed carries no key, and the symbols of this device stay: they are
+    // what the diaries of such a backup point at.
+    when (val customSymbolRestore = CustomSymbolBackup.plan(gson, dataMap)) {
+        is CustomSymbolRestore.Replace -> {
+            customSymbolRepository.restoreCustomSymbols(customSymbolRestore.symbols)
+            // The restored table is the whole truth for the symbols, so the one-time migration of the easter egg photos
+            // must not add a row on the next launch: a symbol the user deleted before the backup was written would
+            // otherwise come back from the photo that is still attached to the easter egg diary, and keeping the flag
+            // also keeps the migrated sequences of the backup as they are.
+            config.customSymbolMigrationDone = true
+        }
+
+        CustomSymbolRestore.Unchanged -> Unit
     }
 }
 

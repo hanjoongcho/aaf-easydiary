@@ -60,6 +60,19 @@ interface CustomSymbolRepository {
     suspend fun deleteCustomSymbol(sequence: Int)
 
     /**
+     * Replaces the whole table with [symbols], the symbols a restored backup holds (issue #352).
+     *
+     * A restore replaces the data it restores, so the rows of this device go first: the table afterwards is exactly
+     * what the backup carried, including a backup that held no symbol at all. The pictures are left on disk - the
+     * archive of a full backup restores the folder alongside the rows, and a database-only backup points at the
+     * pictures of this device, which deleting would take away from symbols that are still shown.
+     *
+     * [me.blog.korn123.easydiary.domain.model.CustomSymbolCache] is refreshed, so the restored symbols are drawn from
+     * the next frame the diary list is built.
+     */
+    suspend fun restoreCustomSymbols(symbols: List<CustomSymbol>)
+
+    /**
      * Copies the symbols of the easter egg diary into this repository, once per installation (issue #352).
      *
      * Each photo keeps the sequence it already answers (`10001 + index`), so the diaries that carry it show the same
