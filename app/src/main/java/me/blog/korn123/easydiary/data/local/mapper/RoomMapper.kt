@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.data.local.mapper
 
 import me.blog.korn123.easydiary.data.local.entity.ActionLogEntity
 import me.blog.korn123.easydiary.data.local.entity.AlarmEntity
+import me.blog.korn123.easydiary.data.local.entity.CustomSymbolEntity
 import me.blog.korn123.easydiary.data.local.entity.DDayEntity
 import me.blog.korn123.easydiary.data.local.entity.DiaryEntity
 import me.blog.korn123.easydiary.data.local.entity.DiaryTagCrossRefEntity
@@ -12,6 +13,8 @@ import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 import me.blog.korn123.easydiary.data.local.relations.TagWithCountRow
 import me.blog.korn123.easydiary.domain.model.ActionLog
 import me.blog.korn123.easydiary.domain.model.Alarm
+import me.blog.korn123.easydiary.domain.model.CustomSymbol
+import me.blog.korn123.easydiary.domain.model.CustomSymbolMigrationItem
 import me.blog.korn123.easydiary.domain.model.DDay
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.model.DiaryTagLink
@@ -243,4 +246,31 @@ fun DDayEntity.toDomain(): DDay =
         id = this.id,
         targetTimeStamp = this.targetTimeStamp,
         title = this.title ?: String.EMPTY,
+    )
+
+fun CustomSymbol.toEntity(): CustomSymbolEntity =
+    CustomSymbolEntity(
+        sequence = this.sequence,
+        category = this.category,
+        description = this.description,
+        imagePath = this.imagePath,
+        createdAt = this.createdAt,
+    )
+
+fun CustomSymbolEntity.toDomain(): CustomSymbol =
+    CustomSymbol(
+        sequence = this.sequence,
+        category = this.category,
+        description = this.description,
+        imagePath = this.imagePath,
+        createdAt = this.createdAt,
+    )
+
+fun CustomSymbolMigrationItem.toEntity(): CustomSymbolEntity =
+    CustomSymbolEntity(
+        sequence = this.sequence,
+        category = this.category,
+        description = this.description,
+        imagePath = this.imagePath,
+        createdAt = this.createdAt,
     )

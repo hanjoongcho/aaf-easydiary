@@ -1,0 +1,286 @@
+package me.blog.korn123.easydiary.data.repository
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Log
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
+import me.blog.korn123.easydiary.data.local.dao.CustomSymbolDao
+import me.blog.korn123.easydiary.data.local.entity.CustomSymbolEntity
+import me.blog.korn123.easydiary.data.local.mapper.toDomain
+import me.blog.korn123.easydiary.data.local.mapper.toEntity
+import me.blog.korn123.easydiary.domain.model.CustomSymbol
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
+import me.blog.korn123.easydiary.domain.model.CustomSymbolMigration
+import me.blog.korn123.easydiary.domain.model.CustomSymbolMigrationItem
+import me.blog.korn123.easydiary.domain.model.CustomSymbolRules
+import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
+import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.cropCenter
+import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
+import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+import java.io.File
+import java.io.FileOutputStream
+import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * The custom symbols of issue #352, kept in `custom_symbols` and in the `CustomSymbols/` folder.
+ *
+ * The folder is under `WORKING_DIRECTORY` so a full backup archives the pictures with the rest of the diary data, and
+ * the relative `imagePath` of a row is what the renderers resolve against the application data directory - the same
+ * way a diary photo is resolved. Every file this class removes is checked to be inside that folder first: an
+ * `imagePath` that points at a diary photo must never let a symbol delete the photo.
+ */
+@Singleton
+class CustomSymbolRepositoryImpl
+    @Inject
+    constructor(
+        @ApplicationContext private val context: Context,
+        private val customSymbolDao: CustomSymbolDao,
+    ) : CustomSymbolRepository {
+        private val applicationDataDirectory: String
+            get() = EasyDiaryUtils.getApplicationDataDirectory(context)
+
+        /** The folder the pictures of the symbols are kept in, with the separators of the platform. */
+        private val symbolDirectory: File
+            get() = File(applicationDataDirectory + USER_CUSTOM_SYMBOL_DIRECTORY)
+
+        override fun observeAll(): Flow<List<CustomSymbol>> =
+            customSymbolDao.observeAll().map { entities -> entities.map { it.toDomain() } }
+
+        override suspend fun getAllCustomSymbols(): List<CustomSymbol> =
+            withContext(Dispatchers.IO) {
+                customSymbolDao.selectAll().map { it.toDomain() }
+            }
+
+        override suspend fun getCustomSymbols(category: String): List<CustomSymbol> =
+            withContext(Dispatchers.IO) {
+                customSymbolDao.selectByCategory(CustomSymbolCategory.of(category)).map { it.toDomain() }
+            }
+
+        override suspend fun getCustomSymbol(sequence: Int): CustomSymbol? =
+            withContext(Dispatchers.IO) {
+                customSymbolDao.selectBySequence(sequence)?.toDomain()
+            }
+
+        override suspend fun addCustomSymbol(
+            category: String,
+            description: String,
+            sourceFile: File,
+        ): CustomSymbol? =
+            withContext(Dispatchers.IO) {
+                val sequence = CustomSymbolRules.nextSequence(customSymbolDao.getMaxSequence())
+                val imagePath = writeSymbolImage(sourceFile, sequence) ?: return@withContext null
+                val symbol =
+                    CustomSymbol(
+                        sequence = sequence,
+                        category = CustomSymbolCategory.of(category),
+                        description = description.trim(),
+                        imagePath = imagePath,
+                        createdAt = System.currentTimeMillis(),
+                    )
+                try {
+                    customSymbolDao.insert(symbol.toEntity())
+                    symbol
+                } catch (e: CancellationException) {
+                    deleteSymbolFile(imagePath)
+                    throw e
+                } catch (e: Exception) {
+                    // The row is what a diary points at, so a picture without one would only take up space.
+                    Log.w(TAG, "Failed to store the symbol of sequence $sequence", e)
+                    deleteSymbolFile(imagePath)
+                    null
+                }
+            }
+
+        override suspend fun updateCustomSymbol(symbol: CustomSymbol) {
+            withContext(Dispatchers.IO) {
+                customSymbolDao.update(
+                    symbol.copy(category = CustomSymbolCategory.of(symbol.category)).toEntity(),
+                )
+            }
+        }
+
+        override suspend fun deleteCustomSymbol(sequence: Int) {
+            withContext(Dispatchers.IO) {
+                val stored = customSymbolDao.selectBySequence(sequence) ?: return@withContext
+                customSymbolDao.deleteBySequence(sequence)
+                deleteSymbolFile(stored.imagePath)
+            }
+        }
+
+        override suspend fun migrateLegacyCustomSymbolsIfNeeded() {
+            withContext(Dispatchers.IO) {
+                if (context.config.customSymbolMigrationDone) return@withContext
+                try {
+                    migrateLegacyCustomSymbols()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // The old behaviour is intact when this fails: the easter egg photos are still where they were and
+                    // the renderers still read them, so the launch goes on and the next one tries again.
+                    Log.w(TAG, "Failed to migrate the easter egg custom symbols", e)
+                }
+            }
+        }
+
+        private suspend fun migrateLegacyCustomSymbols() {
+            val legacySymbols = context.config.customSymbolPaths
+            if (legacySymbols.isEmpty()) {
+                // Nothing was ever added through the easter egg diary, so there is nothing to copy and no reason to
+                // look again on the next launch.
+                context.config.customSymbolMigrationDone = true
+                return
+            }
+
+            val storedSequences = customSymbolDao.selectSequences().toSet()
+            val items =
+                CustomSymbolMigration.plan(
+                    sourceImagePaths =
+                        legacySymbols.map { photoUri ->
+                            // A photo the user removed from the diary is skipped, and the symbols after it keep their
+                            // own number instead of moving up into the one it left behind.
+                            photoUri.getFilePath().takeIf { File(applicationDataDirectory + it).isFile }
+                        },
+                    storedSequences = storedSequences,
+                    createdAt = System.currentTimeMillis(),
+                )
+
+            val stored = items.mapNotNull { item -> copyIntoSymbolDirectory(item)?.toEntity() }
+            customSymbolDao.insertAll(stored)
+
+            // A photo that could not be copied leaves its symbol out, and the run is repeated on the next launch so
+            // the user does not lose a picture because the storage was busy once. A row that is already stored is
+            // skipped by the plan, so a repeated run only copies what is missing.
+            context.config.customSymbolMigrationDone = stored.size == items.size
+            Log.i(TAG, "Migrated ${stored.size} of ${items.size} easter egg custom symbols")
+        }
+
+        /**
+         * Writes the picture of [sourceFile] as the image of [sequence].
+         *
+         * @return the path of the written file, relative to the application data directory, or `null` when the
+         * picture cannot be read or written.
+         */
+        private fun writeSymbolImage(
+            sourceFile: File,
+            sequence: Int,
+        ): String? {
+            val bitmap = decodeSymbolBitmap(sourceFile) ?: return null
+            val target = File(symbolDirectory.apply { mkdirs() }, "${sequence}-${UUID.randomUUID()}.jpg")
+            return try {
+                FileOutputStream(target).use { output ->
+                    bitmap.compress(Bitmap.CompressFormat.JPEG, SYMBOL_IMAGE_QUALITY, output)
+                }
+                USER_CUSTOM_SYMBOL_DIRECTORY + target.name
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to write the symbol image of sequence $sequence", e)
+                target.delete()
+                null
+            } finally {
+                bitmap.recycle()
+            }
+        }
+
+        /**
+         * Decodes [sourceFile] as a square of at most [SYMBOL_IMAGE_MAX_SIZE] pixels, the icon of a symbol.
+         *
+         * The picture is read at a smaller sample first and only then cropped and scaled, so a camera photo does not
+         * have to fit in memory at its full size.
+         */
+        private fun decodeSymbolBitmap(sourceFile: File): Bitmap? {
+            if (!sourceFile.isFile) return null
+            return try {
+                val bounds =
+                    BitmapFactory.Options().apply {
+                        inJustDecodeBounds = true
+                        BitmapFactory.decodeFile(sourceFile.absolutePath, this)
+                    }
+                if (bounds.outWidth < 1 || bounds.outHeight < 1) return null
+
+                val options =
+                    BitmapFactory.Options().apply {
+                        inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight)
+                    }
+                val decoded = BitmapFactory.decodeFile(sourceFile.absolutePath, options) ?: return null
+                val cropped = decoded.cropCenter()
+                val side = minOf(cropped.width, cropped.height, SYMBOL_IMAGE_MAX_SIZE)
+                val scaled = Bitmap.createScaledBitmap(cropped, side, side, true)
+                if (decoded !== cropped) decoded.recycle()
+                if (cropped !== scaled) cropped.recycle()
+                scaled
+            } catch (e: OutOfMemoryError) {
+                Log.w(TAG, "Failed to decode the symbol image ${sourceFile.name}: out of memory")
+                null
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to decode the symbol image ${sourceFile.name}", e)
+                null
+            }
+        }
+
+        private fun sampleSizeFor(
+            width: Int,
+            height: Int,
+        ): Int {
+            var sampleSize = 1
+            while (width / (sampleSize * 2) >= SYMBOL_IMAGE_MAX_SIZE && height / (sampleSize * 2) >= SYMBOL_IMAGE_MAX_SIZE) {
+                sampleSize *= 2
+            }
+            return sampleSize
+        }
+
+        /**
+         * Copies the photo of [item] into the symbol folder, keeping the sequence in the file name.
+         *
+         * A target that is already there is kept: the copy of a run that was interrupted before its rows were written
+         * is the same picture, and overwriting it would only repeat the work.
+         */
+        private fun copyIntoSymbolDirectory(item: CustomSymbolMigrationItem): CustomSymbolMigrationItem? {
+            val source = File(applicationDataDirectory + item.sourceImagePath)
+            val target = File(applicationDataDirectory + item.imagePath)
+            if (target.isFile) return item
+            return try {
+                symbolDirectory.mkdirs()
+                source.copyTo(target, overwrite = false)
+                item
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to copy ${item.sourceImagePath} for the custom symbol ${item.sequence}", e)
+                null
+            }
+        }
+
+        /**
+         * Removes a file of this folder, and nothing else.
+         *
+         * The check is on the canonical path, so a stored path that points outside `CustomSymbols/` (a diary photo, a
+         * font, anything a damaged row names) is never deleted.
+         */
+        private fun deleteSymbolFile(imagePath: String) {
+            try {
+                val file = File(applicationDataDirectory + imagePath).canonicalFile
+                val directory = symbolDirectory.canonicalFile
+                if (file.parentFile == directory && file.isFile) {
+                    if (!file.delete()) Log.w(TAG, "Failed to delete the symbol image ${file.name}")
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to delete the symbol image $imagePath", e)
+            }
+        }
+
+        companion object {
+            private const val TAG = "CustomSymbolRepository"
+
+            /** The longest side of a stored symbol picture, in pixels. */
+            const val SYMBOL_IMAGE_MAX_SIZE = 256
+
+            /** A symbol is drawn small, so a high quality JPEG is both accurate and far smaller than the photo. */
+            const val SYMBOL_IMAGE_QUALITY = 90
+        }
+    }

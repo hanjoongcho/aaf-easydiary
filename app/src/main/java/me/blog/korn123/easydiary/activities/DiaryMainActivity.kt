@@ -127,6 +127,8 @@ import me.blog.korn123.easydiary.views.FastScrollObservableRecyclerView
 import java.util.Calendar
 import java.util.Locale
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
+import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
+import javax.inject.Inject
 
 /**
  * Created by CHO HANJOONG on 2017-03-16.
@@ -146,6 +148,10 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
     private var bottomSheetHeightPx = 0
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
+
+    @Inject
+    lateinit var customSymbolRepository: CustomSymbolRepository
+
     private val requestSpeechInputLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
@@ -281,6 +287,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             initDiaryGrid()
             confirmPrePermissions()
             EasyDiaryUtils.initWorkingDirectory(this@DiaryMainActivity)
+            customSymbolRepository.migrateLegacyCustomSymbolsIfNeeded()
             setupPopupMenu()
             checkBundle(savedInstanceState)
             applyTagFilterFromIntent(intent)
