@@ -77,6 +77,7 @@ import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL
 import me.blog.korn123.easydiary.helper.THUMBNAIL_BACKGROUND_ALPHA
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
+import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import me.blog.korn123.easydiary.views.FixedCardView
 import java.io.File
 import java.io.FileOutputStream
@@ -374,6 +375,7 @@ object EasyDiaryUtils {
     fun initWorkingDirectory(context: Context) {
         makeDirectory(getApplicationDataDirectory(context) + DIARY_PHOTO_DIRECTORY)
         makeDirectory(getApplicationDataDirectory(context) + DIARY_POSTCARD_DIRECTORY)
+        makeDirectory(getApplicationDataDirectory(context) + USER_CUSTOM_SYMBOL_DIRECTORY)
         makeDirectory(getApplicationDataDirectory(context) + USER_CUSTOM_FONTS_DIRECTORY)
         makeDirectory(getApplicationDataDirectory(context) + MARKDOWN_DIRECTORY)
         makeDirectory(getApplicationDataDirectory(context) + BACKUP_EXCEL_DIRECTORY)

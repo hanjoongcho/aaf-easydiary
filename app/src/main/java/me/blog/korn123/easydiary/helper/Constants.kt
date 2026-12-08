@@ -429,6 +429,14 @@ const val NOTIFICATION_INFO = "notification_info"
 const val WORKING_DIRECTORY = "/AAFactory/EasyDiary/"
 const val DIARY_PHOTO_DIRECTORY = "${WORKING_DIRECTORY}Photos/"
 const val DIARY_POSTCARD_DIRECTORY = "${WORKING_DIRECTORY}Postcards/"
+
+/**
+ * Where the pictures a user added as custom symbols are kept (issue #352).
+ *
+ * The folder sits under [WORKING_DIRECTORY] on purpose: a full backup archives that whole folder, so the symbols
+ * travel with the diary without the backup code knowing about them.
+ */
+const val USER_CUSTOM_SYMBOL_DIRECTORY = "${WORKING_DIRECTORY}CustomSymbols/"
 const val USER_CUSTOM_FONTS_DIRECTORY = "${WORKING_DIRECTORY}Fonts/"
 const val MARKDOWN_DIRECTORY = "${WORKING_DIRECTORY}Markdown/"
 const val BACKUP_EXCEL_DIRECTORY = "${WORKING_DIRECTORY}Backup/Excel/"
@@ -637,6 +645,9 @@ const val UPDATE_SHARED_PREFERENCE = "update_shared_preference"
 const val APP_EXECUTION_COUNT = "count_app_execution"
 const val APP_EXECUTION_COUNT_DEFAULT = 0
 const val SETTING_CUSTOM_SYMBOL_PATHS = "setting_custom_symbol_paths"
+
+/** Set once the symbols of the easter egg diary have been copied into the `custom_symbols` table (issue #352). */
+const val SETTING_CUSTOM_SYMBOL_MIGRATION_DONE = "setting_custom_symbol_migration_done"
 
 const val PREVIOUS_ACTIVITY = "previous_activity"
 const val PREVIOUS_ACTIVITY_CREATE = 1

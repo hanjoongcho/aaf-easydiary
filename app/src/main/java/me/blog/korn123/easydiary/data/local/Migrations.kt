@@ -282,3 +282,29 @@ val MIGRATION_9_10 =
             db.execSQL("ALTER TABLE `alarms` ADD COLUMN `backupRetentionCount` INTEGER NOT NULL DEFAULT 0")
         }
     }
+
+val MIGRATION_10_11 =
+    object : Migration(10, 11) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            // Issue #352 step 1: a user custom symbol becomes a row of its own instead of an index into the photo
+            // list of the easter egg diary. Nothing is dropped: the diaries keep the numbers they store, and the
+            // existing symbols are copied into `CustomSymbols/` and inserted here on the first launch after the
+            // upgrade (`CustomSymbolRepository.migrateLegacyCustomSymbolsIfNeeded`). The numbers start at 10001 as
+            // they did in the photo list, and 10000 stays reserved for the easter egg symbol.
+            db.execSQL(
+                """
+                CREATE TABLE IF NOT EXISTS `custom_symbols` (
+                    `sequence` INTEGER NOT NULL, 
+                    `category` TEXT NOT NULL, 
+                    `description` TEXT NOT NULL, 
+                    `imagePath` TEXT NOT NULL, 
+                    `createdAt` INTEGER NOT NULL, 
+                    PRIMARY KEY(`sequence`)
+                )
+                """.trimIndent(),
+            )
+            db.execSQL(
+                "CREATE INDEX IF NOT EXISTS `index_custom_symbols_category` ON `custom_symbols` (`category`)",
+            )
+        }
+    }

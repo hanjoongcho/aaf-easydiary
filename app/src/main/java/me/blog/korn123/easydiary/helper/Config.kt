@@ -390,6 +390,17 @@ class Config(
         set(value) = prefs.edit { putString(SETTING_CUSTOM_SYMBOL_PATHS, Gson().toJson(value)) }
 
     /**
+     * Whether the custom symbols of the easter egg diary have been copied into the `custom_symbols` table
+     * (issue #352).
+     *
+     * The migration runs once. Without the flag it would run again after the user deleted every custom symbol,
+     * and bring the easter egg photos back as symbols the user already removed.
+     */
+    var customSymbolMigrationDone: Boolean
+        get() = prefs.getBoolean(SETTING_CUSTOM_SYMBOL_MIGRATION_DONE, false)
+        set(customSymbolMigrationDone) = prefs.edit { putBoolean(SETTING_CUSTOM_SYMBOL_MIGRATION_DONE, customSymbolMigrationDone) }
+
+    /**
      * Moves the seven lock keys out of [legacyPrefs] and [prefs] into [lockPrefs], once per install.
      *
      * The platform backup copies every file of `shared_prefs/`, and `<exclude domain="sharedpref">` takes a whole
