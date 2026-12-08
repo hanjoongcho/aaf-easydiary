@@ -150,6 +150,11 @@ fun SymbolFilterPickerScreen(
                             )
                         viewPager.adapter = adapter
                         slidingTabLayout.setViewPager(viewPager)
+                        // The filter opens on the first tab of the picker, which is the tab the symbols start in: the
+                        // screen chooses no symbol, so it must not land on the last tab of a picker that came back
+                        // from a state save either (issue #353).
+                        viewPager.setCurrentItem(0, false)
+                        slidingTabLayout.post { slidingTabLayout.scrollTo(0, 0) }
                         view
                     },
                 )

@@ -406,7 +406,8 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  *
  * @param guideMessage the line above the tabs, which says what the picker is choosing for.
  * @param selectedSymbolSequence the symbol of the diary being edited: its tab is opened and its tile scrolled into
- * view.
+ * view. A number that names no symbol - the empty symbol, or `SYMBOL_SELECT_ALL` of a screen that is not filtered -
+ * opens the first tab, `Recently used` (issue #353).
  * @param symbolUsedCountMap how often each symbol is used, which builds the `Recently used` tab.
  * @param callback receives the sequence the user tapped.
  */
@@ -480,7 +481,7 @@ suspend fun Activity.openFeelingSymbolDialog(
             usedSymbolCountMap = symbolUsedCountMap,
             includeAddTile = true,
         )
-    val targetCategory = if (selectedSymbolSequence <= 0) null else CustomSymbolCategory.ofSequence(selectedSymbolSequence)
+    val targetCategory = CustomSymbolCategory.ofSequenceOrNull(selectedSymbolSequence)
     bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0)
 
     symbolDialog.findViewById<TextView>(R.id.diarySymbolGuide)?.let {

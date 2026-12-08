@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.domain.model
 
+import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 
 /**
@@ -70,9 +71,30 @@ object CustomSymbolCategory {
             in 250..299 -> FOOD
             in 300..349 -> LEISURE
             in 350..449 -> SYMBOL
-            in 450..749 -> FLAG
+            in 450..LAST_BUILT_IN_SEQUENCE -> FLAG
             else -> CUSTOM
         }
+
+    /**
+     * The tab a picker opens on for [sequence], or `null` for a number that names no symbol and so chooses no tab.
+     *
+     * [ofSequence] answers "which tab holds this picture", and everything it does not know is [CUSTOM], because a
+     * stored picture is the only other thing a sequence can be. That is the wrong answer for the two numbers that
+     * mean "nothing is chosen": the empty symbol `0` and [me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL]
+     * `9999`, which the main screen and the timeline carry while they are not filtered. Both used to open the picker
+     * on the last `Custom` tab instead of `Recently used` (issue #353).
+     */
+    fun ofSequenceOrNull(sequence: Int): String? =
+        when (sequence) {
+            in 1..LAST_BUILT_IN_SEQUENCE -> ofSequence(sequence)
+            in SYMBOL_USER_CUSTOM_START..Int.MAX_VALUE -> CUSTOM
+            // The easter egg symbol is the photo of that diary, so it is a picture of the `Custom` tab as well.
+            SYMBOL_EASTER_EGG -> CUSTOM
+            else -> null
+        }
+
+    /** The number of the last built-in symbol, the end of the `Flag` block. */
+    private const val LAST_BUILT_IN_SEQUENCE = 749
 }
 
 /**

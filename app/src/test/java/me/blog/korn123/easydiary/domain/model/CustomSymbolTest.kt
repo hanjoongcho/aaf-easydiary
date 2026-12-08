@@ -13,6 +13,7 @@ import me.blog.korn123.easydiary.helper.SYMBOL_YOUTUBE
 import me.blog.korn123.easydiary.helper.WEATHER_SUNNY
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -202,6 +203,21 @@ class CustomSymbolTest {
         assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_SELECT_ALL))
         assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_EASTER_EGG))
         assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequence(SYMBOL_USER_CUSTOM_START))
+    }
+
+    @Test
+    fun ofSequenceOrNull_namesTheTabOfASymbolAndNothingForTheNumbersThatChooseNone() {
+        assertEquals(CustomSymbolCategory.WEATHER, CustomSymbolCategory.ofSequenceOrNull(WEATHER_SUNNY))
+        assertEquals(CustomSymbolCategory.TASKS, CustomSymbolCategory.ofSequenceOrNull(80))
+        assertEquals(CustomSymbolCategory.FLAG, CustomSymbolCategory.ofSequenceOrNull(749))
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequenceOrNull(SYMBOL_EASTER_EGG))
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSequenceOrNull(SYMBOL_USER_CUSTOM_START))
+
+        // The empty symbol and "every symbol" name no symbol, so they open the first tab of the picker (the
+        // `Recently used` page) instead of the last `Custom` tab they were sent to before (issue #353).
+        assertNull(CustomSymbolCategory.ofSequenceOrNull(0))
+        assertNull(CustomSymbolCategory.ofSequenceOrNull(SYMBOL_SELECT_ALL))
+        assertNull(CustomSymbolCategory.ofSequenceOrNull(1000))
     }
 
     companion object {
