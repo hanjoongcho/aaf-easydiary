@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ The ripple of a symbol tile (issue #353).
+  ~
+  ~ The grid used to ripple the whole cell a symbol sits in, because the ripple was the selector of the GridView under
+  ~ it. The tile carries its own ripple instead, in the shape of a circle and inside the view it is set on: the circle
+  ~ around the symbol, and the disk of the edit mark. The mask below is what keeps the ripple round; without it a
+  ~ bounded ripple would fill the square bounds of the view.
+  ~
+  ~ DiaryWeatherItemAdapter tints the circle with the text color of the theme, since the background of the tile is any
+  ~ color the user chose; the color below is only what a view that was never bound draws.
+  -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?android:attr/colorControlHighlight">
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <solid android:color="#FF000000" />
+        </shape>
+    </item>
+</ripple>

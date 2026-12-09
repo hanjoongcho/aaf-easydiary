@@ -38,6 +38,7 @@ import com.tbuonomo.viewpagerdotsindicator.dpToPx
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.customSymbolImagePath
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 
@@ -195,17 +196,16 @@ fun SymbolIcon(
             modifier = Modifier.size(symbolSize),
         )
     } else {
-        val targetIndex = symbolSequence - SYMBOL_USER_CUSTOM_START
-        val filePath =
-            if (context.config.customSymbolPaths.size > targetIndex) {
-                context.config.customSymbolPaths[targetIndex].getFilePath()
-            } else {
-                ""
+        // The picture of a stored custom symbol, resolved from the copy of the table the repository keeps (issue #352):
+        // a sequence whose symbol was deleted has no path and falls back to the empty symbol below.
+        val fullPath =
+            remember(symbolSequence) {
+                val imagePath = context.customSymbolImagePath(symbolSequence)
+                if (imagePath.isEmpty()) "" else EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath
             }
-        val fullPath = EasyDiaryUtils.getApplicationDataDirectory(context) + filePath
         val bitmap =
-            remember(symbolSequence, fullPath) {
-                BitmapFactory.decodeFile(fullPath)
+            remember(fullPath) {
+                if (fullPath.isEmpty()) null else BitmapFactory.decodeFile(fullPath)
             }
         if (bitmap != null) {
             Image(

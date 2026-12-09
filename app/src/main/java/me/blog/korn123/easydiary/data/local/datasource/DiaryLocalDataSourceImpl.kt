@@ -70,6 +70,8 @@ class DiaryLocalDataSourceImpl
 
         override suspend fun getDiaryById(seq: Long): DiaryEntity? = diaryDao.getDiaryById(seq)
 
+        override suspend fun countDiariesBySymbol(symbolSequence: Int): Int = diaryDao.countDiariesBySymbol(symbolSequence)
+
         override suspend fun insertDiary(diary: DiaryEntity) {
             diaryDao.insertDiary(diary)
         }

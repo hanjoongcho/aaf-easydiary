@@ -47,6 +47,8 @@ interface DiaryDataSource {
 
     suspend fun getDiaryById(seq: Long): DiaryEntity?
 
+    suspend fun countDiariesBySymbol(symbolSequence: Int): Int
+
     suspend fun insertDiary(diary: DiaryEntity)
 
     suspend fun insertDiaryWithPhotos(

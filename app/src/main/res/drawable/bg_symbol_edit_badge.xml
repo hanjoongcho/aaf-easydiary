@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ The disk behind the edit mark of a custom symbol tile (issue #353).
+  ~
+  ~ The tile draws the picture of the symbol, which can be any color, so the mark sits on its own scrim: the pencil
+  ~ stays visible on a white icon and on a dark photo alike, and the scrim reads as a button of the tile rather than
+  ~ as part of the user's picture. DiaryWeatherItemAdapter tints the disk with the background color of the theme and
+  ~ the pencil with its text color, so the mark follows the theme the way the name under the tile does; the color
+  ~ below is only the disk of a view that was never bound.
+  -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#B3000000" />
+</shape>

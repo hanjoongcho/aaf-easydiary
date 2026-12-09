@@ -377,6 +377,13 @@ class Config(
         get() = prefs.getString(SETTING_APP_LANGUAGE, LANGUAGE_SYSTEM_DEFAULT)!!
         set(settingAppLanguage) = prefs.edit { putString(SETTING_APP_LANGUAGE, settingAppLanguage) }
 
+    /**
+     * The photos of the easter egg diary, as the easter egg feature used to collect them (issue #352).
+     *
+     * Nothing new writes this setting: the custom symbols live in the `custom_symbols` table since Step 1, and the
+     * pickers, the renderers and the statistics read that table. It stays readable for the one-time migration of the
+     * symbols of earlier versions, which falls back to it when the easter egg diary itself cannot be found.
+     */
     var customSymbolPaths: List<PhotoUriDomain>
         get() {
             val jsonString = prefs.getString(SETTING_CUSTOM_SYMBOL_PATHS, null)
@@ -388,6 +395,17 @@ class Config(
             }
         }
         set(value) = prefs.edit { putString(SETTING_CUSTOM_SYMBOL_PATHS, Gson().toJson(value)) }
+
+    /**
+     * Whether the custom symbols of the easter egg diary have been copied into the `custom_symbols` table
+     * (issue #352).
+     *
+     * The migration runs once. Without the flag it would run again after the user deleted every custom symbol,
+     * and bring the easter egg photos back as symbols the user already removed.
+     */
+    var customSymbolMigrationDone: Boolean
+        get() = prefs.getBoolean(SETTING_CUSTOM_SYMBOL_MIGRATION_DONE, false)
+        set(customSymbolMigrationDone) = prefs.edit { putBoolean(SETTING_CUSTOM_SYMBOL_MIGRATION_DONE, customSymbolMigrationDone) }
 
     /**
      * Moves the seven lock keys out of [legacyPrefs] and [prefs] into [lockPrefs], once per install.

@@ -25,7 +25,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -116,14 +115,7 @@ fun SymbolFilterPickerScreen(
 
             // Bottom Symbol Picker ViewPager (using SymbolPagerAdapter like openFeelingSymbolDialog)
             if (activity != null && uiState.categories.isNotEmpty()) {
-                val itemList =
-                    remember(uiState.categories) {
-                        ArrayList(uiState.categories.map { cat -> cat.symbols.map { it.info }.toTypedArray() })
-                    }
-                val categoryList =
-                    remember(uiState.categories) {
-                        uiState.categories.map { cat -> cat.categoryName }
-                    }
+                val pages = uiState.categories
 
                 AndroidView(
                     modifier =
@@ -150,15 +142,19 @@ fun SymbolFilterPickerScreen(
                         val adapter =
                             SymbolPagerAdapter(
                                 activity = activity,
-                                items = itemList,
-                                categories = categoryList,
+                                pages = pages,
                                 selectedSymbolSequence = 0,
-                                callback = { symbolSequence ->
+                                onSymbolSelected = { symbolSequence ->
                                     onAddSymbol(symbolSequence)
                                 },
                             )
                         viewPager.adapter = adapter
                         slidingTabLayout.setViewPager(viewPager)
+                        // The filter opens on the first tab of the picker, which is the tab the symbols start in: the
+                        // screen chooses no symbol, so it must not land on the last tab of a picker that came back
+                        // from a state save either (issue #353).
+                        viewPager.setCurrentItem(0, false)
+                        slidingTabLayout.post { slidingTabLayout.scrollTo(0, 0) }
                         view
                     },
                 )

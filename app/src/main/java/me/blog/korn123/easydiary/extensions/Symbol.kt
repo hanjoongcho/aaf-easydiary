@@ -5,19 +5,20 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCache
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 
 /**
- * Creates the icon of a user custom symbol by decoding the photo that backs the symbol.
+ * Creates the icon of a user custom symbol by decoding the picture that backs the symbol (issue #352).
  *
- * A custom symbol stores its image as an attached photo of the easter egg diary, so the file path is
- * resolved the same way as `FlavorUtils.initWeatherView` resolves it.
- * Call this from a worker thread: it reads the photo from disk and decodes a bitmap.
+ * The picture is resolved from [CustomSymbolCache], the copy of `custom_symbols` the repository keeps up to date, so
+ * a caller does not query the database and works the same on the main thread. The path of a row is relative to the
+ * application data directory, the way a diary photo is.
+ * Call this from a worker thread: it reads the picture from disk and decodes a bitmap.
  *
- * @return the icon sized [width] x [height], or null when the sequence is not a custom symbol,
- * the custom symbol feature is turned off, the sequence has no matching photo,
- * or the photo cannot be decoded.
+ * @return the icon sized [width] x [height], or null when the sequence is not a stored custom symbol, its picture is
+ * gone, or the picture cannot be decoded.
  */
 fun Context.customSymbolDrawable(
     sequence: Int,
@@ -25,13 +26,9 @@ fun Context.customSymbolDrawable(
     height: Int,
 ): Drawable? {
     if (sequence < SYMBOL_USER_CUSTOM_START || width < 1 || height < 1) return null
-    if (!config.enableDebugMode) return null
 
-    val targetIndex = sequence - SYMBOL_USER_CUSTOM_START
-    val photoUris = config.customSymbolPaths
-    if (photoUris.size <= targetIndex) return null
-
-    val filePath = EasyDiaryUtils.getApplicationDataDirectory(this) + photoUris[targetIndex].getFilePath()
+    val imagePath = CustomSymbolCache.imagePathOf(sequence) ?: return null
+    val filePath = EasyDiaryUtils.getApplicationDataDirectory(this) + imagePath
     return try {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(filePath, bounds)
@@ -51,6 +48,16 @@ fun Context.customSymbolDrawable(
         null
     }
 }
+
+/**
+ * The path of the picture of a custom symbol, relative to the application data directory, or an empty string when
+ * the sequence is not a stored symbol.
+ *
+ * A renderer that loads the picture itself (Glide, the remote views of the widget) resolves the path here instead of
+ * reading `config.customSymbolPaths`, which held the photos of the easter egg diary before the symbols had a table.
+ */
+fun Context.customSymbolImagePath(sequence: Int): String =
+    if (sequence < SYMBOL_USER_CUSTOM_START) "" else CustomSymbolCache.imagePathOf(sequence).orEmpty()
 
 private fun BitmapFactory.Options.sampleSizeFor(
     width: Int,

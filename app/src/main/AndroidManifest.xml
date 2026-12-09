@@ -171,6 +171,10 @@
             android:name=".presentation.tagmanagement.TagManagementActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
+            android:name=".presentation.symbol.CustomSymbolEditorActivity"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".presentation.sketchpad.SketchpadActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity

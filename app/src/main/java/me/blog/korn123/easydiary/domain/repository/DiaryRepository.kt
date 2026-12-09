@@ -81,6 +81,14 @@ interface DiaryRepository {
 
     suspend fun getDiaryById(seq: Long): Diary?
 
+    /**
+     * How many entries carry the symbol [symbolSequence], the number a symbol being deleted is judged by (#352).
+     *
+     * The drafts an editor stores while a diary is being written are left out, the way the diary lists leave them
+     * out: a draft is not an entry yet, and counting it would tell the user about an entry they cannot see.
+     */
+    suspend fun countDiariesBySymbol(symbolSequence: Int): Int
+
     suspend fun insertDiary(diary: Diary)
 
     suspend fun insertTemporaryDiary(diary: Diary)

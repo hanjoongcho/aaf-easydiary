@@ -25,7 +25,9 @@ import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import kotlinx.coroutines.runBlocking
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.CustomSymbolRepositoryEntryPoint
 import me.blog.korn123.easydiary.extensions.DiaryRepositoryEntryPoint
+import me.blog.korn123.easydiary.extensions.customSymbolImagePath
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -111,23 +113,19 @@ class DiaryMainWidgetFactory(
                 if (diaryDto.symbolSequence < SYMBOL_USER_CUSTOM_START) {
                     setImageViewResource(R.id.diarySymbol, FlavorUtils.sequenceToSymbolResourceId(diaryDto.symbolSequence))
                 } else {
-                    // FIXME: WIP START
-                    if (context.config.enableDebugMode) {
-                        val targetIndex = diaryDto.symbolSequence.minus(SYMBOL_USER_CUSTOM_START)
-                        val photoUris = context.config.customSymbolPaths
-                        val filePath =
-                            if (photoUris.size > targetIndex) photoUris[targetIndex].getFilePath() else ""
-//                        setImageViewBitmap(R.id.diarySymbol, BitmapUtils.decodeFileCropCenter(EasyDiaryUtils.getApplicationDataDirectory(context) + filePath, 300))
+                    // The picture of a stored custom symbol (issue #352). The table is read into the cache before the
+                    // widget draws, so a sequence whose symbol was deleted has no path and the symbol stays empty.
+                    val imagePath = context.customSymbolImagePath(diaryDto.symbolSequence)
+                    if (imagePath.isNotEmpty()) {
                         val futureBitmap =
                             Glide
                                 .with(context)
                                 .asBitmap()
-                                .load(EasyDiaryUtils.getApplicationDataDirectory(context) + filePath)
+                                .load(EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath)
                                 .transform(CenterCrop(), RoundedCorners(context.dpToPixel(5F)))
                                 .submit(300, 300)
                         setImageViewBitmap(R.id.diarySymbol, futureBitmap.get())
                     }
-                    // FIXME: WIP END
                 }
             } else {
                 val drawable = AppCompatResources.getDrawable(context, FlavorUtils.sequenceToSymbolResourceId(diaryDto.symbolSequence))
@@ -164,6 +162,14 @@ class DiaryMainWidgetFactory(
     private suspend fun setData() {
         diaryItems.clear()
         if (!context.config.aafPinLockEnable && !context.config.fingerprintLockEnable) {
+            // The widget is drawn by a process that may not have been started through the main screen, so the copy of
+            // the custom symbols the renderers read is filled here, before any icon is resolved (issue #352).
+            EntryPointAccessors
+                .fromApplication(
+                    context,
+                    CustomSymbolRepositoryEntryPoint::class.java,
+                ).customSymbolRepository()
+                .warmUpCache()
             val realmList =
                 EntryPointAccessors
                     .fromApplication(

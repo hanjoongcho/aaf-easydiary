@@ -107,6 +107,8 @@ class DiaryRepositoryImpl
 
         override suspend fun getDiaryById(seq: Long): Diary? = dataSource.getDiaryById(seq)?.toDomain()
 
+        override suspend fun countDiariesBySymbol(symbolSequence: Int): Int = dataSource.countDiariesBySymbol(symbolSequence)
+
         override suspend fun insertDiary(diary: Diary) {
             // The entry, its photos and its tags are one write: a half saved entry would show a diary without
             // the tags the writer picked (issue #270).

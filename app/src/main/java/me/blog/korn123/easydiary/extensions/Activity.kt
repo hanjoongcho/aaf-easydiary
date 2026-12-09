@@ -37,18 +37,22 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.viewpager.widget.ViewPager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.simplemobiletools.commons.extensions.baseConfig
 import com.simplemobiletools.commons.models.Release
-import me.blog.korn123.commons.utils.FlavorUtils.getDiarySymbolMap
+import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.activities.BaseSimpleActivity
 import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.EasyDiaryActivity
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
 import me.blog.korn123.easydiary.adapters.SymbolPagerAdapter
 import me.blog.korn123.easydiary.dialogs.WhatsNewDialog
+import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
@@ -57,11 +61,11 @@ import me.blog.korn123.easydiary.helper.FingerprintLockConstants
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
 import me.blog.korn123.easydiary.helper.PinLockConstants
-import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
-import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockActivity
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
+import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
+import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryPage
 import me.blog.korn123.easydiary.views.SlidingTabLayout
 
 /***************************************************************************************************
@@ -390,98 +394,103 @@ fun Activity.startMainActivityWithClearTask() {
 
 fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUTION_MODE) == EXECUTION_MODE_ACCESS_FROM_OUTSIDE
 
-// FIXME: WIP START
-suspend fun Activity.syncCustomSymbolPaths() {
-    val items =
-        this.diaryRepository
-            .getDiariesWithPhotos(
-                query = null,
-                symbolSequence = SYMBOL_EASTER_EGG,
-            )
-
-    val diary = items.firstOrNull()
-    val result = diary?.photoUris?.map { it } ?: listOf()
-    config.customSymbolPaths = result
-}
-
-fun Activity.openFeelingSymbolDialog(
+/**
+ * Opens the symbol picker: the ten category tabs, each ending with the `+` tile that adds a picture as a symbol of
+ * that tab, and a long press on a custom symbol that opens its editor (issue #352).
+ *
+ * The tabs are built by [SymbolCategories], the same builder the symbol filter picker reads, so a symbol added here
+ * is in the filter picker as well. Adding, renaming, moving and deleting happen in `CustomSymbolEditorActivity`,
+ * which the host activity starts and reports back to through [BaseSimpleActivity]; when it returns, the tabs are
+ * built again from the database and the tab the change belongs to is shown, so the new symbol is on screen without
+ * reopening the picker.
+ *
+ * @param guideMessage the line above the tabs, which says what the picker is choosing for.
+ * @param selectedSymbolSequence the symbol of the diary being edited: its tab is opened and its tile scrolled into
+ * view. A number that names no symbol - the empty symbol, or `SYMBOL_SELECT_ALL` of a screen that is not filtered -
+ * opens the first tab, `Recently used` (issue #353).
+ * @param symbolUsedCountMap how often each symbol is used, which builds the `Recently used` tab.
+ * @param callback receives the sequence the user tapped.
+ */
+suspend fun Activity.openFeelingSymbolDialog(
     guideMessage: String,
     selectedSymbolSequence: Int = 0,
     symbolUsedCountMap: Map<Int, Int>,
     callback: (Int) -> Unit,
 ) {
+    val host = this as? BaseSimpleActivity
     var dialog: Dialog? = null
-    val inflater = getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-    val symbolDialog = inflater.inflate(R.layout.dialog_feeling_pager, null)
+    var currentTab = 0
 
-    val itemList = arrayListOf<Array<String>>()
-    val categoryList = arrayListOf<String>()
-    var tabIndex = 0
-
-    // Append recently used symbols
-    if (symbolUsedCountMap.isNotEmpty()) {
-        val symbolMap = getDiarySymbolMap(this)
-        categoryList.add(getString(R.string.recently_used_symbol))
-        itemList.add(
-            arrayOf(
-                getUncheckedSymbolItem(),
-                *symbolUsedCountMap.entries
-                    .map { entry ->
-                        "${entry.key}|${symbolMap[entry.key] ?: "🎃"}"
-                    }.toTypedArray(),
-            ),
-        )
-        tabIndex++
-    }
-
-    addCategory(itemList, categoryList, "weather_item_array", getString(R.string.category_weather))
-    addCategory(itemList, categoryList, "emotion_item_array", getString(R.string.category_emotion))
-    addCategory(itemList, categoryList, "daily_item_array", getString(R.string.category_daily))
-    addCategory(itemList, categoryList, "tasks_item_array", getString(R.string.category_tasks))
-    addCategory(itemList, categoryList, "food_item_array", getString(R.string.category_food))
-    addCategory(itemList, categoryList, "leisure_item_array", getString(R.string.category_leisure))
-    addCategory(itemList, categoryList, "landscape_item_array", getString(R.string.category_landscape))
-    addCategory(itemList, categoryList, "symbol_item_array", getString(R.string.category_symbol))
-    addCategory(itemList, categoryList, "flag_item_array", getString(R.string.category_flag))
-
-    // Append user customization symbols
-    addUserCustomSymbols(categoryList, itemList)
-
-    val currentItem =
-        when (selectedSymbolSequence) {
-            in 1..39 -> tabIndex
-            in 100..199 -> tabIndex.plus(1)
-            in 80..83 -> tabIndex.plus(3)
-            in 40..99 -> tabIndex.plus(2)
-            in 250..299 -> tabIndex.plus(4)
-            in 300..349 -> tabIndex.plus(5)
-            in 200..249 -> tabIndex.plus(6)
-            in 350..449 -> tabIndex.plus(7)
-            in 450..749 -> tabIndex.plus(8)
-            else -> 0
-        }
-
+    val symbolDialog = layoutInflater.inflate(R.layout.dialog_feeling_pager, null)
     val viewPager =
-        symbolDialog.findViewById<androidx.viewpager.widget.ViewPager>(R.id.viewpager).apply {
+        symbolDialog.findViewById<ViewPager>(R.id.viewpager).apply {
             setBackgroundColor(config.backgroundColor)
         }
+    val slidingTabLayout =
+        symbolDialog
+            .findViewById<SlidingTabLayout>(R.id.sliding_tabs)
+            .apply { setBackgroundColor(config.backgroundColor) }
+
+    fun bindPages(
+        pages: List<SymbolCategoryPage>,
+        tabIndex: Int,
+    ) {
+        currentTab = tabIndex.coerceIn(0, (pages.size - 1).coerceAtLeast(0))
+        viewPager.adapter =
+            SymbolPagerAdapter(
+                activity = this,
+                pages = pages,
+                selectedSymbolSequence = selectedSymbolSequence,
+                onSymbolSelected = { symbolSequence ->
+                    callback.invoke(symbolSequence)
+                    dialog?.dismiss()
+                },
+                onAddSymbol = { category -> host?.addCustomSymbol(category) },
+                onEditSymbol = { sequence -> host?.editCustomSymbol(sequence) },
+                // The tap on a symbol closes this sheet, so the symbol is reported once its ripple has been seen
+                // (issue #353); the `+` tile and the edit mark are answered at once, because the editor they open
+                // covers the picker and its own ripple plays underneath.
+                selectionDelayMs = SymbolPagerAdapter.SYMBOL_PICK_RIPPLE_DELAY_MS,
+            )
+        // The tab strip is filled from the adapter of the pager, so it is set again with every new adapter: that is
+        // what makes the strip follow the tabs of a picker that was rebuilt after a symbol was added or removed.
+        slidingTabLayout.setViewPager(viewPager)
+        viewPager.setCurrentItem(currentTab, true)
+    }
+
+    fun reloadPages(openCategory: String?) {
+        // The screen the picker stands on owns the reload: it is still alive when the symbol editor in front of it
+        // returns, and the picker is gone when it is not.
+        host?.lifecycleScope?.launch {
+            val pages =
+                SymbolCategories.build(
+                    context = this@openFeelingSymbolDialog,
+                    customSymbols = customSymbolRepository.getAllCustomSymbols(),
+                    usedSymbolCountMap = symbolUsedCountMap,
+                    includeAddTile = true,
+                )
+            val targetTab =
+                openCategory
+                    ?.let { category -> pages.indexOfFirst { it.category == category } }
+                    ?.takeIf { it >= 0 }
+                    ?: currentTab
+            bindPages(pages, targetTab)
+        }
+    }
+
+    val pages =
+        SymbolCategories.build(
+            context = this,
+            customSymbols = customSymbolRepository.getAllCustomSymbols(),
+            usedSymbolCountMap = symbolUsedCountMap,
+            includeAddTile = true,
+        )
+    val targetCategory = CustomSymbolCategory.ofSequenceOrNull(selectedSymbolSequence)
+    bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0)
+
     symbolDialog.findViewById<TextView>(R.id.diarySymbolGuide)?.let {
         it.text = guideMessage
     }
-    val symbolPagerAdapter =
-        SymbolPagerAdapter(this, itemList, categoryList, selectedSymbolSequence) { symbolSequence ->
-            callback.invoke(symbolSequence)
-            dialog?.dismiss()
-        }
-    viewPager.adapter = symbolPagerAdapter
-
-    val slidingTabLayout =
-        symbolDialog
-            .findViewById<SlidingTabLayout>(
-                R.id.sliding_tabs,
-            ).apply { setBackgroundColor(config.backgroundColor) }
-    slidingTabLayout.setViewPager(viewPager)
-    viewPager.setCurrentItem(currentItem, true)
 
     val dismissButton = symbolDialog.findViewById(R.id.closeBottomSheet) as ImageView
     dismissButton.setOnClickListener { dialog?.dismiss() }
@@ -498,43 +507,13 @@ fun Activity.openFeelingSymbolDialog(
             setCanceledOnTouchOutside(true)
         }
     }
+    dialog.setOnDismissListener {
+        // The picker is gone, so the screen behind it has nothing to refresh.
+        host?.onCustomSymbolChanged = null
+    }
+    host?.onCustomSymbolChanged = { category -> reloadPages(category) }
 
     dialog.show()
-}
-
-fun Activity.addUserCustomSymbols(
-    categoryList: ArrayList<String>,
-    itemList: ArrayList<Array<String>>,
-) {
-    // FIXME: WIP START
-    var customSymbolSequence = SYMBOL_USER_CUSTOM_START
-    if (config.enableDebugMode) {
-        val customSymbols = arrayListOf<String>()
-        categoryList.add("Custom")
-        config.customSymbolPaths.forEach { _ ->
-//            item.getFilePath()
-            customSymbols.add("$customSymbolSequence|${customSymbolSequence++}")
-        }
-        itemList.add(arrayOf(getUncheckedSymbolItem(), "$SYMBOL_EASTER_EGG|Easter Egg", *customSymbols.toTypedArray()))
-    }
-    // FIXME: WIP END
-}
-
-fun Activity.addCategory(
-    itemList: ArrayList<Array<String>>,
-    categoryList: ArrayList<String>,
-    resourceName: String,
-    categoryName: String,
-) {
-    val resourceId = resources.getIdentifier(resourceName, "array", packageName)
-    if (resourceId != 0) {
-        if (resourceName == "weather_item_array") {
-            itemList.add(resources.getStringArray(resourceId))
-        } else {
-            itemList.add(arrayOf(getUncheckedSymbolItem(), *resources.getStringArray(resourceId)))
-        }
-        categoryList.add(categoryName)
-    }
 }
 
 fun Context.getUncheckedSymbolItem(): String {

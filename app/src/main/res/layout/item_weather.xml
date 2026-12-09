@@ -6,14 +6,57 @@
     android:padding="0dp"
     android:layout_width="match_parent"
     android:layout_height="80dp">
-        <ImageView
-            android:id="@+id/imageView1"
-            android:layout_width="@dimen/diary_symbol_width"
-            android:layout_height="@dimen/diary_symbol_height" />
-        <TextView
-            android:id="@+id/text1"
-            android:textSize="12dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center" />
+
+    <!-- The symbol of the tile, with the edit mark of a custom one in the corner of the tile (issue #353).
+         Both are the whole touch target of the tile: a tap on the circle around the symbol picks the symbol, a tap on
+         the mark opens the editor, and a tap on the padding of the cell between and around them does nothing, because
+         the tile of the grid answers no tap of its own.
+         The touch areas are sized for a finger: the circle (`diary_symbol_ripple_size`) reaches 12dp outside the 32dp
+         symbol, and the mark keeps its 20dp disk on a 30dp target (`diary_symbol_edit_touch_size`), 5dp of it
+         transparent so the disk stays off the symbol and its circle. The ripple of a tap is a circle inside each of
+         them, so the two read as two buttons of the tile. -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <FrameLayout
+            android:id="@+id/symbolRipple"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_symbol_ripple_circle"
+            android:layout_width="@dimen/diary_symbol_ripple_size"
+            android:layout_height="@dimen/diary_symbol_ripple_size">
+
+            <ImageView
+                android:id="@+id/imageView1"
+                android:layout_gravity="center"
+                android:layout_width="@dimen/diary_symbol_width"
+                android:layout_height="@dimen/diary_symbol_height" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/customSymbolEdit"
+            android:layout_gravity="top|end"
+            android:padding="@dimen/diary_symbol_edit_padding"
+            android:foreground="@drawable/bg_symbol_ripple_circle"
+            android:contentDescription="@string/custom_symbol_edit_title"
+            android:visibility="gone"
+            android:layout_width="@dimen/diary_symbol_edit_touch_size"
+            android:layout_height="@dimen/diary_symbol_edit_touch_size">
+
+            <ImageView
+                android:id="@+id/customSymbolEditIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="3dp"
+                android:background="@drawable/bg_symbol_edit_badge"
+                android:src="@drawable/ic_outline_edit_square" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/text1"
+        android:textSize="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center" />
 </LinearLayout>

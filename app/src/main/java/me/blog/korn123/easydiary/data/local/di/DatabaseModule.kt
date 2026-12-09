@@ -14,6 +14,7 @@ import me.blog.korn123.easydiary.data.datasource.DDayDataSource
 import me.blog.korn123.easydiary.data.datasource.DiaryDataSource
 import me.blog.korn123.easydiary.data.datasource.LocalDataSource
 import me.blog.korn123.easydiary.data.local.AppDatabase
+import me.blog.korn123.easydiary.data.local.MIGRATION_10_11
 import me.blog.korn123.easydiary.data.local.MIGRATION_1_2
 import me.blog.korn123.easydiary.data.local.MIGRATION_2_3
 import me.blog.korn123.easydiary.data.local.MIGRATION_3_4
@@ -25,6 +26,7 @@ import me.blog.korn123.easydiary.data.local.MIGRATION_8_9
 import me.blog.korn123.easydiary.data.local.MIGRATION_9_10
 import me.blog.korn123.easydiary.data.local.dao.ActionLogDao
 import me.blog.korn123.easydiary.data.local.dao.AlarmDao
+import me.blog.korn123.easydiary.data.local.dao.CustomSymbolDao
 import me.blog.korn123.easydiary.data.local.dao.DDayDao
 import me.blog.korn123.easydiary.data.local.dao.DiaryDao
 import me.blog.korn123.easydiary.data.local.dao.TagDao
@@ -77,7 +79,7 @@ abstract class DatabaseModule {
                     context,
                     AppDatabase::class.java,
                     RoomConstants.DIARY_DB_NAME,
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9, MIGRATION_9_10, MIGRATION_10_11)
                 .build()
 
         @Provides
@@ -94,5 +96,8 @@ abstract class DatabaseModule {
 
         @Provides
         fun provideTagDao(database: AppDatabase): TagDao = database.tagDao()
+
+        @Provides
+        fun provideCustomSymbolDao(database: AppDatabase): CustomSymbolDao = database.customSymbolDao()
     }
 }

@@ -59,11 +59,14 @@
                                     android:layout_height="wrap_content"
                                     android:orientation="horizontal">
 
+                                    <!-- The row that opens the symbol picker. Its ripple is bounded to the row (issue
+                                         #353): the borderless one spread a circle outside the view and looked
+                                         out of place next to the title field. -->
                                     <LinearLayout
                                         android:id="@+id/feelingSymbolButton"
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:background="?attr/selectableItemBackgroundBorderless"
+                                        android:background="?attr/selectableItemBackground"
                                         android:gravity="center"
                                         android:minHeight="32dp"
                                         android:orientation="horizontal">

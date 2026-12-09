@@ -154,6 +154,7 @@ import me.blog.korn123.easydiary.domain.model.NotificationInfo
 import me.blog.korn123.easydiary.domain.repository.ActionLogRepository
 import me.blog.korn123.easydiary.domain.repository.AlarmRepository
 import me.blog.korn123.easydiary.domain.repository.DDayRepository
+import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.domain.repository.TagRepository
 import me.blog.korn123.easydiary.enums.ActionLogKey
@@ -202,6 +203,8 @@ import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.receivers.AlarmReceiver
 import me.blog.korn123.easydiary.services.NotificationService
 import me.blog.korn123.easydiary.utils.ClickableLinkUtils
+import me.blog.korn123.easydiary.utils.CustomSymbolBackup
+import me.blog.korn123.easydiary.utils.CustomSymbolRestore
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.DiaryLinkRange
 import me.blog.korn123.easydiary.utils.DiaryLinkTarget
@@ -272,6 +275,12 @@ interface TagRepositoryEntryPoint {
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
+interface CustomSymbolRepositoryEntryPoint {
+    fun customSymbolRepository(): CustomSymbolRepository
+}
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
 interface ApplicationScopeEntryPoint {
     @ApplicationScope
     fun applicationScope(): CoroutineScope
@@ -316,6 +325,14 @@ val Context.tagRepository: TagRepository
                 applicationContext,
                 TagRepositoryEntryPoint::class.java,
             ).tagRepository()
+
+val Context.customSymbolRepository: CustomSymbolRepository
+    get() =
+        EntryPointAccessors
+            .fromApplication(
+                applicationContext,
+                CustomSymbolRepositoryEntryPoint::class.java,
+            ).customSymbolRepository()
 
 val Context.applicationScope: CoroutineScope
     get() =
@@ -2788,6 +2805,9 @@ suspend fun Context.generateRoomDataMap(): Map<String, Any> =
         "DIARY" to diaryRepository.getDiariesWithPhotos(),
         "TAGS" to tagRepository.getAllTags(),
         "DIARY_TAG_CROSS_REF" to tagRepository.getTagLinks(),
+        // The symbols the user added (issue #352). Their pictures are files of `CustomSymbols/`, which the archive of
+        // a full backup packs with the rest of the working directory; this key carries the rows that name them.
+        CustomSymbolBackup.KEY to customSymbolRepository.getAllCustomSymbols(),
     )
 
 /**
@@ -2963,6 +2983,39 @@ suspend fun Context.importRoomData(
     dataMap["PREFERENCE"]?.let {
         val json = gson.toJson(it)
         jsonStringToPreference(json)
+    }
+
+    // Save the custom symbols (issue #352). Restored last, after the preferences, because the flag set below is one of
+    // them: a backup must not put back the switch of a migration that would then add symbols to the table it just
+    // restored.
+    //
+    // A file written before the table existed (database version 10 or earlier) carries no key, and neither does a file
+    // whose key this version cannot read. The symbols of this device are not the answer to such a file: they are the
+    // ones added since it was written, with names and pictures the file never held, and a number that means one picture
+    // here means the photo at that position of the easter egg diary in the backup. So the table is cleared, the one-time
+    // migration is put back to "not run", and it runs right away against the diaries that were just restored - the
+    // table is then exactly the pictures the diaries of the file point at, without a restart or a data clear.
+    when (val customSymbolRestore = CustomSymbolBackup.plan(gson, dataMap)) {
+        is CustomSymbolRestore.Replace -> {
+            customSymbolRepository.restoreCustomSymbols(customSymbolRestore.symbols)
+            // The restored table is the whole truth for the symbols, so the one-time migration of the easter egg photos
+            // must not add a row on the next launch: a symbol the user deleted before the backup was written would
+            // otherwise come back from the photo that is still attached to the easter egg diary, and keeping the flag
+            // also keeps the migrated sequences of the backup as they are.
+            config.customSymbolMigrationDone = true
+        }
+
+        CustomSymbolRestore.Unchanged -> {
+            // Empty, because a table of a restore is what the file holds: the rows here would name a picture this file
+            // never had. The files stay on disk, as they do for a restored table - the migration below answers the
+            // photos of the restored diary and copies them under their own names.
+            customSymbolRepository.restoreCustomSymbols(emptyList())
+            config.customSymbolMigrationDone = false
+            // The photo of an easter egg diary is numbered by its position in that diary, so the migration of the
+            // restored file reads the restored diary (and, for a diary row that is gone, the restored preference) and
+            // not the state this device was in before the import.
+            customSymbolRepository.migrateLegacyCustomSymbolsIfNeeded()
+        }
     }
 }
 

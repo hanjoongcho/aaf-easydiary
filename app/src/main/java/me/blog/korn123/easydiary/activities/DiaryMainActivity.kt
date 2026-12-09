@@ -127,6 +127,8 @@ import me.blog.korn123.easydiary.views.FastScrollObservableRecyclerView
 import java.util.Calendar
 import java.util.Locale
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
+import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
+import javax.inject.Inject
 
 /**
  * Created by CHO HANJOONG on 2017-03-16.
@@ -146,6 +148,10 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
     private var bottomSheetHeightPx = 0
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
+
+    @Inject
+    lateinit var customSymbolRepository: CustomSymbolRepository
+
     private val requestSpeechInputLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK) {
@@ -278,9 +284,14 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
             FontUtils.checkFontSetting(this@DiaryMainActivity)
+            EasyDiaryUtils.initWorkingDirectory(this@DiaryMainActivity)
+            // The symbols of the easter egg diary become rows of `custom_symbols` once, and the table is then read into
+            // the copy the icons of the list, the picker and the widget resolve a sequence from (issue #352). Both run
+            // before the grid is drawn, so a diary written with a custom symbol shows it from the first frame.
+            customSymbolRepository.migrateLegacyCustomSymbolsIfNeeded()
+            customSymbolRepository.warmUpCache()
             initDiaryGrid()
             confirmPrePermissions()
-            EasyDiaryUtils.initWorkingDirectory(this@DiaryMainActivity)
             setupPopupMenu()
             checkBundle(savedInstanceState)
             applyTagFilterFromIntent(intent)
