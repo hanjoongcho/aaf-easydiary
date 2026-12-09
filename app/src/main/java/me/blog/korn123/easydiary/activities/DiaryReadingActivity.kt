@@ -47,7 +47,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isNotEmpty
-import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -1161,10 +1160,11 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?,
         ): View {
-            binding =
-                DataBindingUtil.inflate(inflater, R.layout.fragment_diary_read, container, false)
-            binding.lifecycleOwner = this
-            binding.viewModel = viewModel
+            binding = FragmentDiaryReadBinding.inflate(inflater, container, false)
+            // The contents-counting card used to be toggled by a data-binding expression on the
+            // view model; only view binding is generated now, so it is set here (2.4 of #359).
+            binding.cardContentsCounting.visibility =
+                if (viewModel.isShowContentsCounting.value) View.VISIBLE else View.GONE
             rootView = binding.mainHolder
             return rootView
         }
