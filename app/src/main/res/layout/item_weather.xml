@@ -7,11 +7,14 @@
     android:layout_width="match_parent"
     android:layout_height="80dp">
 
-    <!-- The symbol of the tile, with the edit mark of a custom one in the corner of the tile (issue #353). The mark is
-         a child of its own so a tap on it opens the editor while a tap anywhere else still picks the symbol.
-         The ripple of a tap is a circle around the symbol, `diary_symbol_ripple_size` wide, so it reaches 10dp outside
-         the icon and separates from the mark instead of covering the whole cell the grid used to ripple; the mark
-         ripples in a circle of its own, as the foreground of the 20dp disk it is drawn on. -->
+    <!-- The symbol of the tile, with the edit mark of a custom one in the corner of the tile (issue #353).
+         Both are the whole touch target of the tile: a tap on the circle around the symbol picks the symbol, a tap on
+         the mark opens the editor, and a tap on the padding of the cell between and around them does nothing, because
+         the tile of the grid answers no tap of its own.
+         The touch areas are sized for a finger: the circle (`diary_symbol_ripple_size`) reaches 12dp outside the 32dp
+         symbol, and the mark keeps its 20dp disk on a 30dp target (`diary_symbol_edit_touch_size`), 5dp of it
+         transparent so the disk stays off the symbol and its circle. The ripple of a tap is a circle inside each of
+         them, so the two read as two buttons of the tile. -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -30,17 +33,24 @@
                 android:layout_height="@dimen/diary_symbol_height" />
         </FrameLayout>
 
-        <ImageView
+        <FrameLayout
             android:id="@+id/customSymbolEdit"
             android:layout_gravity="top|end"
-            android:padding="3dp"
-            android:background="@drawable/bg_symbol_edit_badge"
+            android:padding="@dimen/diary_symbol_edit_padding"
             android:foreground="@drawable/bg_symbol_ripple_circle"
             android:contentDescription="@string/custom_symbol_edit_title"
-            android:src="@drawable/ic_outline_edit_square"
             android:visibility="gone"
-            android:layout_width="20dp"
-            android:layout_height="20dp" />
+            android:layout_width="@dimen/diary_symbol_edit_touch_size"
+            android:layout_height="@dimen/diary_symbol_edit_touch_size">
+
+            <ImageView
+                android:id="@+id/customSymbolEditIcon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="3dp"
+                android:background="@drawable/bg_symbol_edit_badge"
+                android:src="@drawable/ic_outline_edit_square" />
+        </FrameLayout>
     </FrameLayout>
 
     <TextView

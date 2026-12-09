@@ -9,7 +9,6 @@ import android.widget.GridView
 import androidx.viewpager.widget.ViewPager
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
-import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryPage
 import me.blog.korn123.easydiary.views.SlidingTabLayout
@@ -19,11 +18,14 @@ import me.blog.korn123.easydiary.views.SlidingTabLayout
  * symbols under the tab that names it.
  *
  * The pages come from [SymbolCategories], so the picker of the editor and the symbol filter picker show the same tabs
- * built from the same list. A page owns what can be done from it: tapping a symbol reports its sequence, tapping the
- * `+` tile reports the tab it should be added to, and a long press on a custom symbol asks to edit it. The last one is
- * the second way into the editor, next to the edit mark every custom tile carries (issue #353), so the picker stays
- * usable when a long press is not found or not delivered by the grid. The filter picker passes the two last
- * callbacks as null, because it reads the symbols without changing them.
+ * built from the same list. A page owns what can be done from it: tapping the circle of a symbol reports its
+ * sequence, tapping the `+` tile reports the tab it should be added to, and a long press on a custom symbol asks to
+ * edit it. The last one is the second way into the editor, next to the edit mark every custom tile carries (issue
+ * #353), so the picker stays usable when a long press is not found or not delivered by the grid. The filter picker
+ * passes the two last callbacks as null, because it reads the symbols without changing them.
+ *
+ * The tile answers the tap, not the grid (issue #353): the empty padding of a cell and the name under a tile pick
+ * nothing, so a tap there neither changes the symbol nor shows the color of the grid over the cell.
  */
 class SymbolPagerAdapter(
     val activity: Activity,
@@ -73,32 +75,24 @@ class SymbolPagerAdapter(
             if (item.sequence == selectedSymbolSequence) selectedItemPosition = symbolList.size.minus(1)
         }
 
-        val arrayAdapter = DiaryWeatherItemAdapter(activity, R.layout.item_weather, symbolList, onEditSymbol)
+        val arrayAdapter =
+            DiaryWeatherItemAdapter(
+                context = activity,
+                layoutResourceId = R.layout.item_weather,
+                mList = symbolList,
+                onSymbolClick = { diarySymbol ->
+                    when (diarySymbol.sequence) {
+                        SymbolCategories.ADD_SYMBOL_SEQUENCE -> page.category?.let { category -> onAddSymbol?.invoke(category) }
+                        else -> onSymbolSelected(diarySymbol.sequence)
+                    }
+                },
+                onEditSymbol = onEditSymbol,
+            )
         val gridView = view.findViewById<GridView>(R.id.feelingSymbols)
         Handler(Looper.getMainLooper()).post { gridView.adapter = arrayAdapter }
         if (selectedItemPosition > 0) {
             gridView.post { gridView.setSelection(selectedItemPosition) }
         }
-        gridView.setOnItemClickListener { parent, _, clickedPosition, _ ->
-            val diarySymbol = parent.adapter.getItem(clickedPosition) as DiarySymbol
-            when (diarySymbol.sequence) {
-                SymbolCategories.ADD_SYMBOL_SEQUENCE -> page.category?.let { category -> onAddSymbol?.invoke(category) }
-                else -> onSymbolSelected(diarySymbol.sequence)
-            }
-        }
-        gridView.setOnItemLongClickListener { parent, _, longClickedPosition, _ ->
-            val diarySymbol = parent.adapter.getItem(longClickedPosition) as DiarySymbol
-            // Only a stored symbol can be edited: the built-in ones belong to the app and the + tile is not a symbol.
-            if (diarySymbol.sequence >= SYMBOL_USER_CUSTOM_START && onEditSymbol != null) {
-                onEditSymbol.invoke(diarySymbol.sequence)
-                true
-            } else {
-                false
-            }
-        }
-        // The grid scrolls, so a long press is what a tap cannot be: the mark of a custom tile is the sound way in,
-        // and the long press on the whole tile is kept for the user who knows the picker from earlier versions.
-        gridView.isLongClickable = true
         return view
     }
 

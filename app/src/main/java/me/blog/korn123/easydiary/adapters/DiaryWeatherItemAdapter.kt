@@ -28,18 +28,20 @@ import me.blog.korn123.easydiary.utils.FontUtils
  *
  * The grid of one tab of the symbol picker (issue #352).
  *
- * A stored custom symbol carries an edit mark in the corner of its tile (issue #353): tapping it opens the editor,
- * where the symbol is renamed, moved or deleted. The mark is how the picker says out loud what a long press does, and
- * it is offered only where [onEditSymbol] is given, so the read-only symbol filter picker has no mark.
+ * Only the parts of a tile that a tap does something on answer it (issue #353): the circle around the symbol picks the
+ * symbol, and the edit mark of a stored custom symbol opens the editor, where the symbol is renamed, moved or deleted.
+ * The padding of the cell in between and around them, and the name under the tile, answer nothing, so the color of the
+ * grid never covers a whole cell for a tap. The mark is how the picker says out loud what a long press does, and it is
+ * offered only where [onEditSymbol] is given, so the read-only symbol filter picker has no mark.
  *
- * A tap ripples in a circle on the symbol and on the mark, not over the whole cell the grid used to ripple: both
- * circles are tinted here with the text color of the theme, which stays visible whatever background color the user
- * chose.
+ * A tap ripples in a circle on the symbol and on the mark, not over the whole cell: both circles are tinted here with
+ * the text color of the theme, which stays visible whatever background color the user chose.
  */
 class DiaryWeatherItemAdapter(
     context: Context,
     private val layoutResourceId: Int,
     private val mList: List<DiarySymbol>,
+    private val onSymbolClick: (symbol: DiarySymbol) -> Unit,
     private val onEditSymbol: ((sequence: Int) -> Unit)? = null,
 ) : ArrayAdapter<DiarySymbol>(context, layoutResourceId, mList) {
     override fun getView(
@@ -74,6 +76,7 @@ class DiaryWeatherItemAdapter(
                         itemView.findViewById(R.id.item_holder),
                         itemView.findViewById(R.id.symbolRipple),
                         itemView.findViewById(R.id.customSymbolEdit),
+                        itemView.findViewById(R.id.customSymbolEditIcon),
                     )
                 itemView.tag = viewHolder
                 viewHolder
@@ -103,6 +106,18 @@ class DiaryWeatherItemAdapter(
                 imageView1.visibility = if (symbol.sequence == 0) View.GONE else View.VISIBLE
             }
 
+            // The circle of the symbol is the whole target of picking it (issue #353): the grid under the tile no
+            // longer answers a tap, so the empty padding of a cell does nothing and a tap that lands on it neither
+            // picks a symbol nor ripples. The circle names itself for a screen reader, since the name under the tile
+            // is outside it.
+            symbolRipple.contentDescription =
+                if (symbol.sequence == SymbolCategories.ADD_SYMBOL_SEQUENCE) {
+                    context.getString(R.string.custom_symbol_add_title)
+                } else {
+                    symbol.description
+                }
+            symbolRipple.setOnClickListener { onSymbolClick.invoke(symbol) }
+
             // The edit mark of a stored custom symbol (issue #353): it opens the editor on a tap, so renaming,
             // moving and deleting a symbol do not depend on the user finding a long press.
             val editSymbol = onEditSymbol
@@ -110,18 +125,25 @@ class DiaryWeatherItemAdapter(
                 // The mark is drawn in the colors of the theme, like the name under the tile: the pencil in
                 // `textColor`, and the disk behind it in `backgroundColor` so a dark pencil of a light theme stays
                 // readable on the picture of the symbol, and a light one of a dark theme does too.
-                ImageViewCompat.setImageTintList(customSymbolEdit, ColorStateList.valueOf(context.config.textColor))
+                ImageViewCompat.setImageTintList(customSymbolEditIcon, ColorStateList.valueOf(context.config.textColor))
                 ViewCompat.setBackgroundTintList(
-                    customSymbolEdit,
+                    customSymbolEditIcon,
                     ColorStateList.valueOf(context.config.backgroundColor.adjustAlpha(EDIT_BADGE_SCRIM_ALPHA)),
                 )
                 customSymbolEdit.visibility = View.VISIBLE
                 customSymbolEdit.setOnClickListener { editSymbol.invoke(symbol.sequence) }
                 // The ripple of the mark is a circle of its own, in the same color as the ripple of the tile.
                 applySymbolRipple(customSymbolEdit.foreground)
+                // A long press on the circle of a custom symbol opens the editor as well, for the user who knows the
+                // picker from earlier versions; the grid itself no longer listens for it.
+                symbolRipple.setOnLongClickListener {
+                    editSymbol.invoke(symbol.sequence)
+                    true
+                }
             } else {
                 customSymbolEdit.visibility = View.GONE
                 customSymbolEdit.setOnClickListener(null)
+                symbolRipple.setOnLongClickListener(null)
             }
         }
 
@@ -140,7 +162,8 @@ class DiaryWeatherItemAdapter(
         val imageView1: ImageView,
         val item_holder: LinearLayout,
         val symbolRipple: View,
-        val customSymbolEdit: ImageView,
+        val customSymbolEdit: View,
+        val customSymbolEditIcon: ImageView,
     )
 
     companion object {

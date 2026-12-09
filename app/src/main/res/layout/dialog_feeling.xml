@@ -2,15 +2,18 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="wrap_content">
-    <!-- The selector of a grid is drawn over the whole cell a tap lands on, which rippled the whole tile; the ripple
-         of a symbol is the circle inside `item_weather` instead (issue #353). -->
+    <!-- The grid itself answers no tap: a symbol is picked on the circle inside `item_weather` and a custom one is
+         edited on the mark of its tile (issue #353). The selector is drawn over the whole cell a tap lands on, and a
+         null one falls back to the highlight of the theme, so it is set to a transparent color: no color is drawn
+         over a cell, and the circle of the symbol is the only ripple of a tap. -->
     <GridView
         android:id="@+id/feelingSymbols"
         android:numColumns="4"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:divider="@null"
-        android:listSelector="@null"
+        android:listSelector="@android:color/transparent"
+        android:drawSelectorOnTop="false"
         android:layout_width="match_parent"
         android:overScrollMode="never"
         android:layout_height="250dp">

@@ -30,8 +30,13 @@
     <dimen name="diary_symbol_height">32dp</dimen>
     <dimen name="diary_symbol_width_s">20dp</dimen>
     <dimen name="diary_symbol_height_s">20dp</dimen>
-    <!-- The circle a symbol tile ripples in (issue #353): the symbol plus 10dp outside it on every side. -->
-    <dimen name="diary_symbol_ripple_size">52dp</dimen>
+    <!-- The circle a symbol tile ripples in (issue #353): the symbol plus 12dp outside it on every side, which is the
+         whole touch target of the symbol. -->
+    <dimen name="diary_symbol_ripple_size">56dp</dimen>
+    <!-- The touch target of the edit mark of a custom symbol (issue #353): its 20dp disk and 5dp of transparent
+         padding around it, so the pencil is comfortable to hit without growing the disk into the symbol. -->
+    <dimen name="diary_symbol_edit_touch_size">30dp</dimen>
+    <dimen name="diary_symbol_edit_padding">5dp</dimen>
 
     <!-- Image Size -->
 
