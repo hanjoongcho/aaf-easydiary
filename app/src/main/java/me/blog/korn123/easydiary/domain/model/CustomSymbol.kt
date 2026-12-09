@@ -83,6 +83,9 @@ object CustomSymbolCategory {
      * mean "nothing is chosen": the empty symbol `0` and [me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL]
      * `9999`, which the main screen and the timeline carry while they are not filtered. Both used to open the picker
      * on the last `Custom` tab instead of `Recently used` (issue #353).
+     *
+     * The answer comes from the number alone, so a stored picture is `Custom` here whatever tab the user added it to:
+     * the picker of a diary reads [ofSymbolOrNull], which asks the table.
      */
     fun ofSequenceOrNull(sequence: Int): String? =
         when (sequence) {
@@ -92,6 +95,31 @@ object CustomSymbolCategory {
             SYMBOL_EASTER_EGG -> CUSTOM
             else -> null
         }
+
+    /**
+     * The tab the picker opens for [sequence] when it is the symbol a diary already carries, or `null` for a number
+     * that names no symbol.
+     *
+     * A built-in symbol is answered by the number, because every block of numbers belongs to one tab ([ofSequenceOrNull]).
+     * A stored picture is not: it is numbered above [SYMBOL_USER_CUSTOM_START] whichever tab the user added it to, so
+     * [customSymbols] is asked for the entry of that sequence and its own `category` is the answer. Reading the number
+     * instead opened the last `Custom` tab for a picture of `Weather` or `Emotion` as well, where its tile is not drawn
+     * at all (issue #352).
+     *
+     * Two numbers keep the answer they had: the easter egg symbol, which is the photo of its diary and not a picture of
+     * any tab, is `Custom`, and a number that names nothing (the empty symbol, [me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL])
+     * is `null`. A picture the table no longer holds is `null` for the same reason: its diary was left without a symbol
+     * when it was deleted, so the picker has no tab to open for it and shows its first page.
+     */
+    fun ofSymbolOrNull(
+        sequence: Int,
+        customSymbols: List<CustomSymbol>,
+    ): String? {
+        // The table is the only place that knows the tab of a stored picture.
+        customSymbols.firstOrNull { it.sequence == sequence }?.let { return it.category }
+        // A picture the table no longer holds names no tab, like the numbers that name nothing at all.
+        return if (sequence >= SYMBOL_USER_CUSTOM_START) null else ofSequenceOrNull(sequence)
+    }
 
     /** The number of the last built-in symbol, the end of the `Flag` block. */
     private const val LAST_BUILT_IN_SEQUENCE = 749

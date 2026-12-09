@@ -209,6 +209,41 @@ class CustomSymbolTest {
         assertNull(CustomSymbolCategory.ofSequenceOrNull(1000))
     }
 
+    @Test
+    fun ofSymbolOrNull_opensTheTabTheStoredPictureWasAddedTo() {
+        // Every stored picture is numbered above the built-in blocks, so its number says nothing about its tab: the
+        // entry of the table does. Opening the picker for a diary that carries one of these used to open `Custom`.
+        val symbols =
+            listOf(
+                CustomSymbol(sequence = 10001, category = CustomSymbolCategory.EMOTION),
+                CustomSymbol(sequence = 10002, category = CustomSymbolCategory.WEATHER),
+            )
+
+        assertEquals(CustomSymbolCategory.EMOTION, CustomSymbolCategory.ofSymbolOrNull(10001, symbols))
+        assertEquals(CustomSymbolCategory.WEATHER, CustomSymbolCategory.ofSymbolOrNull(10002, symbols))
+    }
+
+    @Test
+    fun ofSymbolOrNull_answersABuiltInSymbolFromItsNumber() {
+        val symbols = listOf(CustomSymbol(sequence = 10001, category = CustomSymbolCategory.EMOTION))
+
+        assertEquals(CustomSymbolCategory.FLAG, CustomSymbolCategory.ofSymbolOrNull(749, symbols))
+        assertEquals(CustomSymbolCategory.TASKS, CustomSymbolCategory.ofSymbolOrNull(80, symbols))
+        // The easter egg symbol is the photo of its diary, not a picture of any tab.
+        assertEquals(CustomSymbolCategory.CUSTOM, CustomSymbolCategory.ofSymbolOrNull(SYMBOL_EASTER_EGG, symbols))
+    }
+
+    @Test
+    fun ofSymbolOrNull_namesNoTabForANumberThatNamesNoSymbol() {
+        // A deleted symbol, the empty symbol and "every symbol" all leave the picker on its first page.
+        val symbols = listOf(CustomSymbol(sequence = 10001, category = CustomSymbolCategory.EMOTION))
+
+        assertNull(CustomSymbolCategory.ofSymbolOrNull(10002, symbols))
+        assertNull(CustomSymbolCategory.ofSymbolOrNull(SYMBOL_USER_CUSTOM_START + 50, emptyList()))
+        assertNull(CustomSymbolCategory.ofSymbolOrNull(0, symbols))
+        assertNull(CustomSymbolCategory.ofSymbolOrNull(SYMBOL_SELECT_ALL, symbols))
+    }
+
     companion object {
         private const val CREATED_AT = 1_766_000_000_000L
         private const val PHOTO_1 = "AAFactory/EasyDiary/Photos/1d1e2f3a.jpg"

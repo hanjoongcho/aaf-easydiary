@@ -406,8 +406,11 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  *
  * @param guideMessage the line above the tabs, which says what the picker is choosing for.
  * @param selectedSymbolSequence the symbol of the diary being edited: its tab is opened and its tile scrolled into
- * view. A number that names no symbol - the empty symbol, or `SYMBOL_SELECT_ALL` of a screen that is not filtered -
- * opens the first tab, `Recently used` (issue #353).
+ * view. The tab is the one the symbol is filed under - the block of a built-in number, or the tab a custom symbol was
+ * added to - so a diary carrying a picture of the `Weather` tab opens that tab and not the last `Custom` one
+ * (`CustomSymbolCategory.ofSymbolOrNull`, issue #352). A number that names no symbol - the empty symbol,
+ * `SYMBOL_SELECT_ALL` of a screen that is not filtered, or a custom symbol that was deleted - opens the first tab,
+ * `Recently used` (issue #353).
  * @param symbolUsedCountMap how often each symbol is used, which builds the `Recently used` tab.
  * @param callback receives the sequence the user tapped.
  */
@@ -478,14 +481,17 @@ suspend fun Activity.openFeelingSymbolDialog(
         }
     }
 
+    val customSymbols = customSymbolRepository.getAllCustomSymbols()
     val pages =
         SymbolCategories.build(
             context = this,
-            customSymbols = customSymbolRepository.getAllCustomSymbols(),
+            customSymbols = customSymbols,
             usedSymbolCountMap = symbolUsedCountMap,
             includeAddTile = true,
         )
-    val targetCategory = CustomSymbolCategory.ofSequenceOrNull(selectedSymbolSequence)
+    // The custom symbols are read once and handed to the resolver as well: a stored picture is numbered above the
+    // built-in blocks whatever tab it was added to, so only the table says which tab the picker opens for it.
+    val targetCategory = CustomSymbolCategory.ofSymbolOrNull(selectedSymbolSequence, customSymbols)
     bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0)
 
     symbolDialog.findViewById<TextView>(R.id.diarySymbolGuide)?.let {
