@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import com.simplemobiletools.commons.models.Release
-import com.squareup.seismic.ShakeDetector
 import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
@@ -26,6 +25,7 @@ import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
 import me.blog.korn123.easydiary.extensions.updateTextColors
+import me.blog.korn123.easydiary.helper.ShakeDetector
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.presentation.settings.QuickSettingsActivity
@@ -85,7 +85,7 @@ open class EasyDiaryActivity :
         useDynamicTheme = !isNightMode()
         super.onResume()
 
-        if (config.enableShakeDetector) mShakeDetector?.start(mSensorManager)
+        if (config.enableShakeDetector) mSensorManager?.let { mShakeDetector?.start(it) }
 
         if (config.updatePreference) {
             config.updatePreference = false
@@ -315,6 +315,6 @@ open class EasyDiaryActivity :
     private fun setupMotionSensor() {
         mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         mShakeDetector =
-            ShakeDetector(this).apply { setSensitivity(ShakeDetector.SENSITIVITY_LIGHT) }
+            ShakeDetector(this).apply { sensitivity = ShakeDetector.Sensitivity.LIGHT }
     }
 }
