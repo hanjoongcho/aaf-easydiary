@@ -36,6 +36,10 @@ import me.blog.korn123.easydiary.utils.FontUtils
  *
  * A tap ripples in a circle on the symbol and on the mark, not over the whole cell: both circles are tinted here with
  * the text color of the theme, which stays visible whatever background color the user chose.
+ *
+ * Where picking a symbol closes the picker, the tap is reported after [selectionDelayMs] so the circle is seen to
+ * grow before the picker goes away: the callback is also what dismisses the sheet, and a sheet that closes at once
+ * takes the ripple with it.
  */
 class DiaryWeatherItemAdapter(
     context: Context,
@@ -43,7 +47,11 @@ class DiaryWeatherItemAdapter(
     private val mList: List<DiarySymbol>,
     private val onSymbolClick: (symbol: DiarySymbol) -> Unit,
     private val onEditSymbol: ((sequence: Int) -> Unit)? = null,
+    private val selectionDelayMs: Long = 0L,
 ) : ArrayAdapter<DiarySymbol>(context, layoutResourceId, mList) {
+    /** True while a tap of a symbol waits out [selectionDelayMs] before it is reported. */
+    private var isSelectionPending = false
+
     override fun getView(
         position: Int,
         convertView: View?,
@@ -116,7 +124,7 @@ class DiaryWeatherItemAdapter(
                 } else {
                     symbol.description
                 }
-            symbolRipple.setOnClickListener { onSymbolClick.invoke(symbol) }
+            symbolRipple.setOnClickListener { view -> pickSymbol(view, symbol) }
 
             // The edit mark of a stored custom symbol (issue #353): it opens the editor on a tap, so renaming,
             // moving and deleting a symbol do not depend on the user finding a long press.
@@ -148,6 +156,37 @@ class DiaryWeatherItemAdapter(
         }
 
         return itemView
+    }
+
+    /**
+     * Picks a symbol on a tap of the circle around it.
+     *
+     * Where the tap closes the picker, it is answered after [selectionDelayMs]: the callback is what dismisses the
+     * bottom sheet, and a sheet that closes at once takes the ripple of the tile with it, so the circle never gets
+     * the time to be seen to grow. The `+` tile is answered at once, because the editor it opens covers the picker
+     * rather than removing it, and so is every tile of a picker that asks for no delay.
+     *
+     * One pick is enough to wait for: a second tap inside the wait is dropped, so a burst of taps picks one symbol
+     * and closes the picker once. A tile that is no longer in the window when the wait is over reports nothing, so a
+     * picker the user closed by other means in the meantime does not change the symbol after all.
+     */
+    private fun pickSymbol(
+        view: View,
+        symbol: DiarySymbol,
+    ) {
+        if (symbol.sequence == SymbolCategories.ADD_SYMBOL_SEQUENCE || selectionDelayMs <= 0L) {
+            onSymbolClick.invoke(symbol)
+            return
+        }
+        if (isSelectionPending) return
+        isSelectionPending = true
+        view.postDelayed(
+            {
+                isSelectionPending = false
+                if (view.isAttachedToWindow) onSymbolClick.invoke(symbol)
+            },
+            selectionDelayMs,
+        )
     }
 
     /** Colors the ripple of a view with the text color of the theme, keeping its shape and bounds. */

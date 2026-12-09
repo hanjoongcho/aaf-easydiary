@@ -26,6 +26,10 @@ import me.blog.korn123.easydiary.views.SlidingTabLayout
  *
  * The tile answers the tap, not the grid (issue #353): the empty padding of a cell and the name under a tile pick
  * nothing, so a tap there neither changes the symbol nor shows the color of the grid over the cell.
+ *
+ * A page hands a tapped symbol over without a wait unless [selectionDelayMs] says otherwise: the picker of the editor
+ * sets it, because its callback closes the bottom sheet and the ripple of the tile would go with it (issue #353),
+ * while the symbol filter picker stays on screen and shows the ripple without a wait.
  */
 class SymbolPagerAdapter(
     val activity: Activity,
@@ -34,6 +38,7 @@ class SymbolPagerAdapter(
     private val onSymbolSelected: (Int) -> Unit,
     private val onAddSymbol: ((category: String) -> Unit)? = null,
     private val onEditSymbol: ((sequence: Int) -> Unit)? = null,
+    private val selectionDelayMs: Long = 0L,
 ) : androidx.viewpager.widget.PagerAdapter() {
     /**
      * @return the number of pages to display
@@ -87,6 +92,7 @@ class SymbolPagerAdapter(
                     }
                 },
                 onEditSymbol = onEditSymbol,
+                selectionDelayMs = selectionDelayMs,
             )
         val gridView = view.findViewById<GridView>(R.id.feelingSymbols)
         Handler(Looper.getMainLooper()).post { gridView.adapter = arrayAdapter }
@@ -106,5 +112,16 @@ class SymbolPagerAdapter(
         `object`: Any,
     ) {
         container.removeView(`object` as View)
+    }
+
+    companion object {
+        /**
+         * How long the picker of the editor waits after a tap on a symbol before it hands the symbol over and closes
+         * (issue #353).
+         *
+         * The ripple of a tile is a circle that grows from the point of the tap and fades out after the finger is
+         * lifted, so a bottom sheet that closes at once takes the circle away before it is seen.
+         */
+        const val SYMBOL_PICK_RIPPLE_DELAY_MS = 120L
     }
 }

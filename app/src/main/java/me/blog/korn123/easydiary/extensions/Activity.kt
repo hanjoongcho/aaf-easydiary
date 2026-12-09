@@ -447,6 +447,10 @@ suspend fun Activity.openFeelingSymbolDialog(
                 },
                 onAddSymbol = { category -> host?.addCustomSymbol(category) },
                 onEditSymbol = { sequence -> host?.editCustomSymbol(sequence) },
+                // The tap on a symbol closes this sheet, so the symbol is reported once its ripple has been seen
+                // (issue #353); the `+` tile and the edit mark are answered at once, because the editor they open
+                // covers the picker and its own ripple plays underneath.
+                selectionDelayMs = SymbolPagerAdapter.SYMBOL_PICK_RIPPLE_DELAY_MS,
             )
         // The tab strip is filled from the adapter of the pager, so it is set again with every new adapter: that is
         // what makes the strip follow the tabs of a picker that was rebuilt after a symbol was added or removed.
