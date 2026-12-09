@@ -136,7 +136,7 @@ configure<ApplicationExtension> {
         resources {
             excludes +=
                 setOf(
-                    "META-INF/commons_release.kotlin_module",
+                    // compressor 2.1.1 still depends on RxJava 2.1.0 (replacement is P3 of #359).
                     "META-INF/rxjava.properties",
                     "META-INF/DEPENDENCIES",
                 )
@@ -175,23 +175,16 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
+// PhotoView 2.1.3 still declares com.android.support:support-core-utils (its replacement is
+// P3 of #359), so this pre-AndroidX guard has to stay until that library goes.
 configurations.all {
     exclude(group = "com.android.support")
 }
 
-afterEvaluate {
-    configurations.configureEach {
-        exclude(group = "org.jetbrains", module = "annotations-java5")
-    }
-}
-
 dependencies {
-    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-
     // androidx
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.cardview)
-    implementation(libs.androidx.vectordrawable)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.lifecycle.livedata.ktx)
@@ -231,11 +224,9 @@ dependencies {
 
     // gms (for gmsProd, gmsDev, lab)
     listOf(
-        libs.google.android.gms.play.services.auth,
         libs.google.android.play.review,
         libs.google.android.play.review.ktx,
         libs.google.api.client.android,
-        libs.google.android.gms.play.services.drive,
         libs.google.apis.google.api.services.drive,
         libs.google.apis.google.api.services.calendar,
         libs.google.http.client.gson,
@@ -251,15 +242,12 @@ dependencies {
     implementation(libs.google.android.flexbox)
     implementation(libs.google.android.material)
     implementation(libs.google.code.gson)
-    //noinspection NewerVersionAvailable
-    implementation(libs.google.guava)
 
     // etc.
     implementation(libs.com.kizitonwose.calendar.compose)
     implementation(libs.com.tbuonomo.dotsindicator)
     //noinspection NewerVersionAvailable
     implementation(libs.id.zelory.compressor) // Version Change Prohibited
-    implementation(libs.org.jetbrains.kotlin.kotlin.stdlib.jdk7)
     implementation(libs.com.github.philjay.mpandroidchart)
     implementation(libs.com.github.chrisbanes.photoview)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
@@ -273,20 +261,22 @@ dependencies {
     implementation(libs.org.jasypt.jasypt)
     implementation(libs.net.lingala.zip4j)
 
-    // io.noties (Markwon & Prism4j)
+    // io.noties (Markwon)
     implementation(libs.io.noties.markwon.core)
-    implementation(libs.io.noties.markwon.syntax.highlight)
     implementation(libs.io.noties.markwon.ext.tables)
     implementation(libs.io.noties.markwon.image)
     implementation(libs.io.noties.markwon.html)
     implementation(libs.io.noties.markwon.ext.strikethrough)
     implementation(libs.io.noties.markwon.linkify)
-    implementation(libs.io.noties.prism4j)
 
     implementation(libs.com.squareup.seismic)
-    implementation(libs.com.squareup.retrofit2.retrofit)
-    implementation(libs.com.squareup.retrofit2.converter.gson)
-    implementation(libs.com.squareup.retrofit2.converter.scalars)
+
+    // Retrofit is used only by the `lab` flavor's remote API scaffolding.
+    listOf(
+        libs.com.squareup.retrofit2.retrofit,
+        libs.com.squareup.retrofit2.converter.gson,
+        libs.com.squareup.retrofit2.converter.scalars,
+    ).forEach { lib -> add("labImplementation", lib) }
 
     // test
     androidTestImplementation(libs.androidx.test.core)

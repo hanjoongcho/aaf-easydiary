@@ -5,23 +5,13 @@
 -keep class com.simplemobiletools.** { *; }
 -dontwarn com.simplemobiletools.**
 
--keep class com.werb.** { *; }
--dontwarn com.werb.**
-
--keep class androidx.renderscript.** { *; }
--dontwarn androidx.renderscript.**
-
+# Guava is not declared directly any more; it still arrives through google-http-client,
+# which the Drive/Calendar REST clients use.
 -keep class com.google.common.** { *; }
 -dontwarn com.google.common.**
 
 -keep class com.google.api.** { *; }
 -dontwarn com.google.api.**
-
--keep class org.apache.commons.** { *; }
--dontwarn org.apache.commons.**
-
--keep class org.apache.http.** { *; }
--dontwarn org.apache.http.**
 
 -keep class com.github.mikephil.charting.** { *; }
 -dontwarn com.github.mikephil.charting.**
@@ -32,6 +22,8 @@
 
 -keepattributes Signature
 -keepattributes Annotation
+
+# OkHttp/Okio come with Retrofit, which only the `lab` flavor uses.
 -keep class okhttp3.** { *; }
 -keep interface okhttp3.** { *; }
 -dontwarn okhttp3.**
@@ -41,21 +33,37 @@
 
 -keep class jp.wasabeef.glide.** { *; }
 
--keep class org.apache.poi.** { *; }
--dontwarn org.apache.poi.**
-
 -dontwarn java.awt.**
 -dontwarn javax.swing.**
 -dontwarn javax.imageio.**
 
 -dontwarn kotlinx.coroutines.flow.**inlined**
 
--dontwarn com.ibm.icu.**
--dontwarn org.jasypt.web.**
-
+# Markwon's image module ships optional SVG/GIF decoders that reference libraries we do not bundle.
 -dontwarn com.caverock.androidsvg.SVG
 -dontwarn com.caverock.androidsvg.SVGParseException
 -dontwarn pl.droidsonroids.gif.GifDrawable
+
+# jasypt normalizes through ICU4J when it is on the classpath.
+-dontwarn com.ibm.icu.**
+
+# jasypt stays a dependency and ships web helper classes that need servlet/spring.
+-dontwarn org.jasypt.web.**
+
+# google-http-client (gmsProd/gmsDev/lab only - the foss flavor does not include it) pulls
+# org.apache.httpcomponents:httpclient:4.5.14. Its SSL and auth helpers reference JDK-only
+# packages that Android does not ship, so a minified gms/lab build stops with
+# "Missing classes detected while running R8":
+#   javax.naming.*        (LDAP name parsing in org.apache.http.conn.ssl.DefaultHostnameVerifier)
+#   org.ietf.jgss.*        (Kerberos/SPNEGO in org.apache.http.impl.auth.GGSSchemeBase)
+#   org.apache.commons.logging.* (httpclient's logging facade; google-http-client excludes
+#                          commons-logging from the POM, so the classes are not on the classpath)
+# Only the class names are missing - httpclient's own classes are present, so these stay
+# dontwarn-only rather than keep rules.
+-dontwarn org.apache.http.**
+-dontwarn javax.naming.**
+-dontwarn org.ietf.jgss.**
+-dontwarn org.apache.commons.logging.**
 
 -keep class retrofit2.** { *; }
 -dontwarn retrofit2.**
@@ -67,6 +75,5 @@
 -keep class com.google.gson.reflect.TypeToken { *; }
 -keep class * extends com.google.gson.reflect.TypeToken
 
-# Keep your data classes used with Gson (replace with your actual package)
+# Keep your data classes used with Gson
 -keep class me.blog.korn123.easydiary.models.** { *; }
--keep class your.package.name.data.** { *; }
