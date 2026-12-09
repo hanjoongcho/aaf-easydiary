@@ -1,17 +1,7 @@
-<layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
-
-    <data>
-
-        <import type="android.view.View" />
-
-        <variable
-            name="view_model"
-            type="me.blog.korn123.easydiary.presentation.diary.DiaryReadViewModel" />
-    </data>
-
     <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/main_holder"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -155,7 +145,6 @@
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentEnd="true"
                                     android:layout_marginStart="5dp"
-                                    android:visibility="@{ view_model.isShowContentsCounting ? View.VISIBLE : View.GONE }"
                                     app:fixedAppcompatPadding="true">
 
                                     <TextView
@@ -204,4 +193,3 @@
             </androidx.appcompat.widget.LinearLayoutCompat>
         </me.blog.korn123.easydiary.views.FixedCardView>
     </LinearLayout>
-</layout>

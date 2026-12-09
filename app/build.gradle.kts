@@ -50,7 +50,6 @@ configure<ApplicationExtension> {
         versionCode = appVersionCode
         versionName = appVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        vectorDrawables.useSupportLibrary = true
     }
 
     flavorDimensions += "mode"
@@ -106,7 +105,6 @@ configure<ApplicationExtension> {
     }
 
     buildFeatures {
-        dataBinding = true
         viewBinding = true
         compose = true
         buildConfig = true
@@ -144,8 +142,8 @@ configure<ApplicationExtension> {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_18
-        targetCompatibility = JavaVersion.VERSION_18
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     namespace = "me.blog.korn123.easydiary"
@@ -167,7 +165,7 @@ androidComponents {
 
 kotlin {
     compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_18)
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
     }
 }
 
