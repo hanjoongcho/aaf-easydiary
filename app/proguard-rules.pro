@@ -50,6 +50,21 @@
 # jasypt stays a dependency and ships web helper classes that need servlet/spring.
 -dontwarn org.jasypt.web.**
 
+# google-http-client (gmsProd/gmsDev/lab only - the foss flavor does not include it) pulls
+# org.apache.httpcomponents:httpclient:4.5.14. Its SSL and auth helpers reference JDK-only
+# packages that Android does not ship, so a minified gms/lab build stops with
+# "Missing classes detected while running R8":
+#   javax.naming.*        (LDAP name parsing in org.apache.http.conn.ssl.DefaultHostnameVerifier)
+#   org.ietf.jgss.*        (Kerberos/SPNEGO in org.apache.http.impl.auth.GGSSchemeBase)
+#   org.apache.commons.logging.* (httpclient's logging facade; google-http-client excludes
+#                          commons-logging from the POM, so the classes are not on the classpath)
+# Only the class names are missing - httpclient's own classes are present, so these stay
+# dontwarn-only rather than keep rules.
+-dontwarn org.apache.http.**
+-dontwarn javax.naming.**
+-dontwarn org.ietf.jgss.**
+-dontwarn org.apache.commons.logging.**
+
 -keep class retrofit2.** { *; }
 -dontwarn retrofit2.**
 
