@@ -2,12 +2,15 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="wrap_content">
+    <!-- The selector of a grid is drawn over the whole cell a tap lands on, which rippled the whole tile; the ripple
+         of a symbol is the circle inside `item_weather` instead (issue #353). -->
     <GridView
         android:id="@+id/feelingSymbols"
         android:numColumns="4"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:divider="@null"
+        android:listSelector="@null"
         android:layout_width="match_parent"
         android:overScrollMode="never"
         android:layout_height="250dp">

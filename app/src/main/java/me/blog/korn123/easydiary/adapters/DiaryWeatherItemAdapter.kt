@@ -2,6 +2,8 @@ package me.blog.korn123.easydiary.adapters
 
 import android.content.res.ColorStateList
 import android.content.Context
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.RippleDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +31,10 @@ import me.blog.korn123.easydiary.utils.FontUtils
  * A stored custom symbol carries an edit mark in the corner of its tile (issue #353): tapping it opens the editor,
  * where the symbol is renamed, moved or deleted. The mark is how the picker says out loud what a long press does, and
  * it is offered only where [onEditSymbol] is given, so the read-only symbol filter picker has no mark.
+ *
+ * A tap ripples in a circle on the symbol and on the mark, not over the whole cell the grid used to ripple: both
+ * circles are tinted here with the text color of the theme, which stays visible whatever background color the user
+ * chose.
  */
 class DiaryWeatherItemAdapter(
     context: Context,
@@ -66,6 +72,7 @@ class DiaryWeatherItemAdapter(
                         itemView.findViewById(R.id.text1),
                         itemView.findViewById(R.id.imageView1),
                         itemView.findViewById(R.id.item_holder),
+                        itemView.findViewById(R.id.symbolRipple),
                         itemView.findViewById(R.id.customSymbolEdit),
                     )
                 itemView.tag = viewHolder
@@ -74,6 +81,9 @@ class DiaryWeatherItemAdapter(
         }.run {
             textView1.setTextColor(context.config.textColor)
             FontUtils.setFontsTypeface(context, null, item_holder)
+            // The ripple of the tile follows the theme like the name under it, so it is visible on the background
+            // color the user chose: the text color at a fifth of its alpha, in the circle `item_weather` bounds it to.
+            applySymbolRipple(symbolRipple.background)
             val symbol = mList[position]
             if (symbol.sequence == SymbolCategories.ADD_SYMBOL_SEQUENCE) {
                 // The + tile the category tab ends with (issue #352): the add icon in the text color and no name,
@@ -107,6 +117,8 @@ class DiaryWeatherItemAdapter(
                 )
                 customSymbolEdit.visibility = View.VISIBLE
                 customSymbolEdit.setOnClickListener { editSymbol.invoke(symbol.sequence) }
+                // The ripple of the mark is a circle of its own, in the same color as the ripple of the tile.
+                applySymbolRipple(customSymbolEdit.foreground)
             } else {
                 customSymbolEdit.visibility = View.GONE
                 customSymbolEdit.setOnClickListener(null)
@@ -116,10 +128,18 @@ class DiaryWeatherItemAdapter(
         return itemView
     }
 
+    /** Colors the ripple of a view with the text color of the theme, keeping its shape and bounds. */
+    private fun applySymbolRipple(ripple: Drawable?) {
+        (ripple as? RippleDrawable)?.setColor(
+            ColorStateList.valueOf(context.config.textColor.adjustAlpha(SYMBOL_RIPPLE_ALPHA)),
+        )
+    }
+
     private class ViewHolder(
         val textView1: TextView,
         val imageView1: ImageView,
         val item_holder: LinearLayout,
+        val symbolRipple: View,
         val customSymbolEdit: ImageView,
     )
 
@@ -131,5 +151,13 @@ class DiaryWeatherItemAdapter(
          * behind it is what the pencil of the theme is drawn to stand on.
          */
         private const val EDIT_BADGE_SCRIM_ALPHA = 0.85F
+
+        /**
+         * How much of the text color the ripple of a tile takes.
+         *
+         * The background of the picker is any color the user chose, so the ripple is tinted from the theme rather
+         * than from the color of a stock Material theme, which would disappear on a dark background.
+         */
+        private const val SYMBOL_RIPPLE_ALPHA = 0.2F
     }
 }

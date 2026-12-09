@@ -30,6 +30,8 @@
     <dimen name="diary_symbol_height">32dp</dimen>
     <dimen name="diary_symbol_width_s">20dp</dimen>
     <dimen name="diary_symbol_height_s">20dp</dimen>
+    <!-- The circle a symbol tile ripples in (issue #353): the symbol plus 10dp outside it on every side. -->
+    <dimen name="diary_symbol_ripple_size">52dp</dimen>
 
     <!-- Image Size -->
 

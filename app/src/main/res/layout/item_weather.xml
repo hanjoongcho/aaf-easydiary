@@ -7,23 +7,35 @@
     android:layout_width="match_parent"
     android:layout_height="80dp">
 
-    <!-- The icon of the symbol, with the edit mark of a custom one in its corner (issue #353). The mark is a child of
-         its own so a tap on it opens the editor while a tap anywhere else still picks the symbol. -->
+    <!-- The symbol of the tile, with the edit mark of a custom one in the corner of the tile (issue #353). The mark is
+         a child of its own so a tap on it opens the editor while a tap anywhere else still picks the symbol.
+         The ripple of a tap is a circle around the symbol, `diary_symbol_ripple_size` wide, so it reaches 10dp outside
+         the icon and separates from the mark instead of covering the whole cell the grid used to ripple; the mark
+         ripples in a circle of its own, as the foreground of the 20dp disk it is drawn on. -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <ImageView
-            android:id="@+id/imageView1"
-            android:layout_gravity="center"
-            android:layout_width="@dimen/diary_symbol_width"
-            android:layout_height="@dimen/diary_symbol_height" />
+        <FrameLayout
+            android:id="@+id/symbolRipple"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_symbol_ripple_circle"
+            android:layout_width="@dimen/diary_symbol_ripple_size"
+            android:layout_height="@dimen/diary_symbol_ripple_size">
+
+            <ImageView
+                android:id="@+id/imageView1"
+                android:layout_gravity="center"
+                android:layout_width="@dimen/diary_symbol_width"
+                android:layout_height="@dimen/diary_symbol_height" />
+        </FrameLayout>
 
         <ImageView
             android:id="@+id/customSymbolEdit"
             android:layout_gravity="top|end"
             android:padding="3dp"
             android:background="@drawable/bg_symbol_edit_badge"
+            android:foreground="@drawable/bg_symbol_ripple_circle"
             android:contentDescription="@string/custom_symbol_edit_title"
             android:src="@drawable/ic_outline_edit_square"
             android:visibility="gone"
