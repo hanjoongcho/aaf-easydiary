@@ -208,25 +208,35 @@ fun SimpleCardWithImage(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     imageResourceId?.let {
-                        val model =
-                            imageUrl
-                                ?: "android.resource://${LocalContext.current.packageName}/$imageResourceId"
-                        GlideImage(
-                            imageModel = { model },
-                            imageOptions =
-                                ImageOptions(
-                                    contentScale = ContentScale.Fit,
-                                ),
-                            modifier =
-                                Modifier
-                                    .size(32.dp),
-                            failure = {
-                                Image(
-                                    painter = painterResource(imageResourceId),
-                                    contentDescription = "Load failed",
-                                )
-                            },
-                        )
+                        if (imageUrl != null) {
+                            GlideImage(
+                                imageModel = { imageUrl },
+                                imageOptions =
+                                    ImageOptions(
+                                        contentScale = ContentScale.Fit,
+                                    ),
+                                modifier =
+                                    Modifier
+                                        .size(32.dp),
+                                failure = {
+                                    Image(
+                                        painter = painterResource(imageResourceId),
+                                        contentDescription = "Load failed",
+                                    )
+                                },
+                            )
+                        } else {
+                            // Local drawables are drawn directly instead of through Glide's
+                            // android.resource:// loader. Resource ids shift between builds,
+                            // so Glide's disk cache could serve a stale icon of a previous
+                            // build (e.g. the DEBUG launcher icon for the DARK launcher).
+                            Image(
+                                painter = painterResource(imageResourceId),
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(32.dp),
+                            )
+                        }
 
                         Spacer(modifier = Modifier.width(10.dp))
                     }
