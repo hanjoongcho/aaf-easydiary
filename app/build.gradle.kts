@@ -266,8 +266,6 @@ dependencies {
     implementation(libs.io.noties.markwon.ext.strikethrough)
     implementation(libs.io.noties.markwon.linkify)
 
-    implementation(libs.com.squareup.seismic)
-
     // Retrofit is used only by the `lab` flavor's remote API scaffolding.
     listOf(
         libs.com.squareup.retrofit2.retrofit,
