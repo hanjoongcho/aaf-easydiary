@@ -36,12 +36,24 @@ import me.blog.korn123.easydiary.helper.NOTIFICATION_CHANNEL_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_GMS_BACKUP_COMPLETE_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_INFO
+import me.blog.korn123.easydiary.helper.NOTIFICATION_SECTION_ATTACHED_PHOTOS
+import me.blog.korn123.easydiary.helper.NOTIFICATION_SECTION_CUSTOM_SYMBOLS
 import me.blog.korn123.easydiary.helper.NotificationConstants
+import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
 import java.util.Collections
 import me.blog.korn123.easydiary.domain.model.ActionLog as ActionLogDomain
 
+/**
+ * Uploads the folders of the working directory that Google Drive keeps a copy of: the attached photos of `Photos/` and,
+ * since issue #357, the pictures of the custom symbols in `CustomSymbols/`.
+ *
+ * The two folders are two sections of one run: the photos are copied first and the symbols after them, each into its own
+ * Drive folder and with its own four counters, and the progress bar and its `n/N` title count every target of both. A
+ * run where only the symbols are new therefore still uploads them, and only a run where neither folder has anything left
+ * to copy reports that the target files already exist.
+ */
 class BackupPhotoService : Service() {
     private lateinit var notificationBuilder: NotificationCompat.Builder
     private lateinit var notificationManager: NotificationManager
@@ -54,8 +66,21 @@ class BackupPhotoService : Service() {
     private var mInProcessJob = true
     private val remoteDriveFileNames = mutableListOf<String>()
     private val targetFilenames = mutableListOf<String>()
+
+    // The custom symbol section of the run (issue #357): its own counts, its own targets and its own Drive folder.
+    private var customSymbolLocalFileCount = 0
+    private var customSymbolDuplicateFileCount = 0
+    private var customSymbolSuccessCount = 0
+    private var customSymbolFailCount = 0
+    private var customSymbolTargetFilenamesCursor = 0
+    private val remoteCustomSymbolIds = mutableMapOf<String, String>()
+    private val remoteCustomSymbolChecksums = mutableMapOf<String, String>()
+    private val customSymbolTargetFilenames = mutableListOf<String>()
+
     private lateinit var mPhotoPath: String
+    private lateinit var mCustomSymbolPath: String
     private lateinit var mWorkingFolderId: String
+    private var mCustomSymbolFolderId: String = String.EMPTY
     private val authManager by lazy { GoogleAuthManager(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -82,6 +107,8 @@ class BackupPhotoService : Service() {
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_upload")
         mPhotoPath =
             "${EasyDiaryUtils.getApplicationDataDirectory(this@BackupPhotoService)}$DIARY_PHOTO_DIRECTORY"
+        mCustomSymbolPath =
+            "${EasyDiaryUtils.getApplicationDataDirectory(this@BackupPhotoService)}$USER_CUSTOM_SYMBOL_DIRECTORY"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             // Create the NotificationChannel
@@ -172,7 +199,7 @@ class BackupPhotoService : Service() {
 
                 when (photoFileList.nextPageToken == null) {
                     true -> {
-                        val localPhotos = File(mPhotoPath).listFiles()
+                        val localPhotos = File(mPhotoPath).listFiles().orEmpty()
                         localPhotos.map { photo ->
                             if (!remoteDriveFileNames.contains(photo.name)) {
                                 targetFilenames.add(photo.name)
@@ -180,11 +207,9 @@ class BackupPhotoService : Service() {
                         }
                         localDeviceFileCount = localPhotos.size
                         duplicateFileCount = localDeviceFileCount - targetFilenames.size
-                        if (targetFilenames.size == 0) {
-                            updateNotification()
-                        } else {
-                            uploadDiaryPhoto()
-                        }
+                        // The symbol section is counted before anything is uploaded, so the progress bar and its `n/N`
+                        // title can count the targets of both folders for the whole run (issue #357).
+                        determineRemoteDriveCustomSymbols(null)
                     }
 
                     false -> {
@@ -201,6 +226,104 @@ class BackupPhotoService : Service() {
                     ),
                 )
             }
+        }
+    }
+
+    /**
+     * Reads the custom symbol folder of Drive and works out which local pictures the run has to copy (issue #357).
+     *
+     * A device without a custom symbol has nothing to sync, so the folder is neither read nor created for it: a user who
+     * never added a symbol keeps exactly the photo-only backup and the notification it posted before.
+     */
+    private fun determineRemoteDriveCustomSymbols(nextPageToken: String?) {
+        if (nextPageToken == null && File(mCustomSymbolPath).listFiles().orEmpty().isEmpty()) {
+            customSymbolLocalFileCount = 0
+            uploadNext()
+            return
+        }
+
+        applicationScope.launch {
+            runCatching {
+                if (mCustomSymbolFolderId.isEmpty()) {
+                    mCustomSymbolFolderId =
+                        mDriveServiceHelper
+                            .initDriveWorkingDirectory(GDriveConstants.AAF_EASY_DIARY_CUSTOM_SYMBOL_FOLDER_NAME)
+                }
+                mDriveServiceHelper
+                    .queryFiles(
+                        "'$mCustomSymbolFolderId' in parents and trashed = false",
+                        1000,
+                        nextPageToken,
+                    )
+            }.onSuccess { symbolFileList ->
+                symbolFileList.files.map { symbolFile ->
+                    remoteCustomSymbolIds[symbolFile.name] = symbolFile.id
+                    symbolFile.md5Checksum?.let { checksum ->
+                        remoteCustomSymbolChecksums[symbolFile.name] = checksum
+                    }
+                }
+
+                when (symbolFileList.nextPageToken == null) {
+                    true -> {
+                        val localSymbols = File(mCustomSymbolPath).listFiles().orEmpty()
+                        localSymbols.map { symbol ->
+                            if (isUploadTarget(symbol)) {
+                                customSymbolTargetFilenames.add(symbol.name)
+                            }
+                        }
+                        customSymbolLocalFileCount = localSymbols.size
+                        customSymbolDuplicateFileCount =
+                            customSymbolLocalFileCount - customSymbolTargetFilenames.size
+                        uploadNext()
+                    }
+
+                    false -> {
+                        determineRemoteDriveCustomSymbols(symbolFileList.nextPageToken)
+                    }
+                }
+            }.onFailure { e ->
+                actionLogRepository.insertActionLog(
+                    ActionLogDomain(
+                        className = this::class.java.name,
+                        signature = "determineRemoteDriveCustomSymbols",
+                        key = ActionLogKey.ERROR,
+                        value = e.message,
+                    ),
+                )
+                // A symbol folder that cannot be read must not hold up the photos: the run goes on with the photo
+                // section, and the next run tries the symbols again.
+                uploadNext()
+            }
+        }
+    }
+
+    /**
+     * Whether the local picture [symbol] has to be copied.
+     *
+     * A name that Drive does not have is a target, and so is a name whose copy holds other bytes - the picture of a
+     * migrated easter egg photo is written again under its `legacy_<n>` name when a restore brings other photos. A copy
+     * whose checksum is missing is taken as the same picture, and a local file that cannot be read (`null`) counts as a
+     * target only when Drive has no copy of its name.
+     */
+    private fun isUploadTarget(symbol: File): Boolean {
+        val remoteChecksum = remoteCustomSymbolChecksums[symbol.name]
+        if (remoteChecksum == null) return !remoteCustomSymbolIds.containsKey(symbol.name)
+        val localChecksum = mDriveServiceHelper.md5ChecksumOf(symbol) ?: return false
+        return remoteChecksum != localChecksum
+    }
+
+    /** Starts the upload of the run, or reports that both folders were already up to date. */
+    private fun uploadNext() {
+        if (!mInProcessJob) {
+            notificationManager.cancel(NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID)
+            return
+        }
+        if (targetFilenames.isEmpty() && customSymbolTargetFilenames.isEmpty()) {
+            updateNotification()
+        } else if (successCount + failCount < targetFilenames.size) {
+            uploadDiaryPhoto()
+        } else if (customSymbolSuccessCount + customSymbolFailCount < customSymbolTargetFilenames.size) {
+            uploadCustomSymbol()
         }
     }
 
@@ -227,64 +350,129 @@ class BackupPhotoService : Service() {
         }
     }
 
-    private fun updateNotification() {
-        if (targetFilenames.isEmpty()) {
-            launchCompleteNotification(getString(R.string.notification_msg_upload_invalid))
-        } else {
-            val stringBuilder =
-                createBackupContentText(
-                    localDeviceFileCount,
-                    duplicateFileCount,
-                    successCount,
-                    failCount,
-                )
-            notificationBuilder
-                .setStyle(
-                    NotificationCompat
-                        .BigTextStyle()
-                        .bigText(
-                            HtmlCompat.fromHtml(
-                                stringBuilder.toString(),
-                                HtmlCompat.FROM_HTML_MODE_LEGACY,
-                            ),
-                        ),
-                ).setContentTitle(
-                    if (config.enableDebugOptionVisibleAlarmSequence) {
-                        "[$NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID] ${
-                            getString(
-                                R.string.notification_msg_upload_progress,
+    /**
+     * Copies the picture of [customSymbolTargetFilenames] at the cursor into the custom symbol folder of Drive.
+     *
+     * A picture whose name is already there is written over the copy instead of being created again, so a replaced
+     * picture of the same name lands in `Upload Success` and never leaves a second file behind.
+     */
+    private fun uploadCustomSymbol() {
+        val fileName = customSymbolTargetFilenames[customSymbolTargetFilenamesCursor]
+        applicationScope.launch {
+            val filePath = mCustomSymbolPath + fileName
+            runCatching {
+                when (val remoteFileId = remoteCustomSymbolIds[fileName]) {
+                    null -> {
+                        mDriveServiceHelper
+                            .createFile(
+                                mCustomSymbolFolderId,
+                                filePath,
+                                fileName,
+                                GDriveConstants.MIME_TYPE_AAF_EASY_DIARY_CUSTOM_SYMBOL,
                             )
-                        }  ${successCount + failCount}/${targetFilenames.size}"
-                    } else {
-                        "${getString(R.string.notification_msg_upload_progress)}  ${successCount + failCount}/${targetFilenames.size}"
-                    },
-                ).setProgress(targetFilenames.size, successCount + failCount, false)
-            notificationManager.notify(
-                NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID,
-                notificationBuilder.build(),
-            )
+                    }
 
-            if (successCount + failCount < targetFilenames.size) {
-                when (mInProcessJob) {
-                    true -> uploadDiaryPhoto()
-                    false -> notificationManager.cancel(NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID)
+                    else -> {
+                        mDriveServiceHelper
+                            .updateFile(
+                                remoteFileId,
+                                filePath,
+                                GDriveConstants.MIME_TYPE_AAF_EASY_DIARY_CUSTOM_SYMBOL,
+                            )
+                    }
                 }
-            } else {
-                config.photoBackupGoogle = System.currentTimeMillis()
-                launchCompleteNotification(getString(R.string.notification_msg_upload_complete))
+            }.onSuccess {
+                customSymbolTargetFilenamesCursor++
+                customSymbolSuccessCount++
+                updateNotification()
+            }.onFailure {
+                customSymbolTargetFilenamesCursor++
+                customSymbolFailCount++
+                updateNotification()
             }
         }
-//        if (currentCount == targetFilenames.size) stopSelf()
     }
 
-    private fun launchCompleteNotification(contentText: String) {
-        val stringBuilder =
+    private fun updateNotification() {
+        val totalTargetCount = targetFilenames.size + customSymbolTargetFilenames.size
+        val finishedCount = successCount + failCount + customSymbolSuccessCount + customSymbolFailCount
+
+        if (totalTargetCount == 0) {
+            // Both folders are up to date, which is the only case that says so (issue #357).
+            launchCompleteNotification(getString(R.string.notification_msg_upload_invalid))
+            return
+        }
+
+        val stringBuilder = createUploadContentText()
+        notificationBuilder
+            .setStyle(
+                NotificationCompat
+                    .BigTextStyle()
+                    .bigText(
+                        HtmlCompat.fromHtml(
+                            stringBuilder.toString(),
+                            HtmlCompat.FROM_HTML_MODE_LEGACY,
+                        ),
+                    ),
+            ).setContentTitle(
+                if (config.enableDebugOptionVisibleAlarmSequence) {
+                    "[$NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID] ${
+                        getString(
+                            R.string.notification_msg_upload_progress,
+                        )
+                    }  $finishedCount/$totalTargetCount"
+                } else {
+                    "${getString(R.string.notification_msg_upload_progress)}  $finishedCount/$totalTargetCount"
+                },
+            ).setProgress(totalTargetCount, finishedCount, false)
+        notificationManager.notify(
+            NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID,
+            notificationBuilder.build(),
+        )
+
+        if (finishedCount < totalTargetCount) {
+            when (mInProcessJob) {
+                true -> uploadNext()
+                false -> notificationManager.cancel(NOTIFICATION_FOREGROUND_PHOTO_BACKUP_GMS_ID)
+            }
+        } else {
+            config.photoBackupGoogle = System.currentTimeMillis()
+            launchCompleteNotification(getString(R.string.notification_msg_upload_complete))
+        }
+    }
+
+    /**
+     * The body of the notification: the photo section, and the symbol section under it when the device has custom
+     * symbols.
+     *
+     * The symbol section is left out for a device without custom symbols, so its body is exactly the one of a photo-only
+     * backup (issue #357).
+     */
+    private fun createUploadContentText(): StringBuilder {
+        val contentText =
             createBackupContentText(
                 localDeviceFileCount,
                 duplicateFileCount,
                 successCount,
                 failCount,
-            ).insert(0, "$contentText<br>")
+                NOTIFICATION_SECTION_ATTACHED_PHOTOS,
+            )
+        if (customSymbolLocalFileCount > 0) {
+            contentText.append(
+                createBackupContentText(
+                    customSymbolLocalFileCount,
+                    customSymbolDuplicateFileCount,
+                    customSymbolSuccessCount,
+                    customSymbolFailCount,
+                    NOTIFICATION_SECTION_CUSTOM_SYMBOLS,
+                ),
+            )
+        }
+        return contentText
+    }
+
+    private fun launchCompleteNotification(contentText: String) {
+        val stringBuilder = createUploadContentText().insert(0, "$contentText<br>")
 
         val resultNotificationBuilder =
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_upload")
@@ -345,6 +533,11 @@ class BackupPhotoService : Service() {
         successCount = 0
         failCount = 0
         targetFilenames.clear()
+        customSymbolLocalFileCount = 0
+        customSymbolDuplicateFileCount = 0
+        customSymbolSuccessCount = 0
+        customSymbolFailCount = 0
+        customSymbolTargetFilenames.clear()
 //        stopForeground(true)
         stopSelf()
     }

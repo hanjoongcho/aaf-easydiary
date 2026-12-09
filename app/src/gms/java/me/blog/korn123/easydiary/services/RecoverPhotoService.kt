@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.enums.ActionLogKey
+import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.actionLogRepository
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.config
@@ -37,12 +38,30 @@ import me.blog.korn123.easydiary.helper.NOTIFICATION_CHANNEL_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_GMS_RECOVERY_COMPLETE_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_INFO
+import me.blog.korn123.easydiary.helper.NOTIFICATION_SECTION_ATTACHED_PHOTOS
+import me.blog.korn123.easydiary.helper.NOTIFICATION_SECTION_CUSTOM_SYMBOLS
 import me.blog.korn123.easydiary.helper.NotificationConstants
+import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
 import java.util.Collections
 import me.blog.korn123.easydiary.domain.model.ActionLog as ActionLogDomain
 
+/**
+ * Downloads the folders of the working directory that Google Drive keeps a copy of: the attached photos of `Photos/` and,
+ * since issue #357, the pictures of the custom symbols in `CustomSymbols/`.
+ *
+ * The two folders are two sections of one run: the photos are copied first and the symbols after them, each from its own
+ * Drive folder and with its own four counters, and the progress bar and its `n/N` title count every target of both. A
+ * run where only the symbols are missing therefore still downloads them, and only a run where neither folder has anything
+ * left to copy reports that the target files already exist.
+ *
+ * The rows of the symbols are not part of this service: they come from the database archive of a restore, whose import
+ * ([me.blog.korn123.easydiary.extensions.importRoomData]) replaces
+ * [me.blog.korn123.easydiary.domain.model.CustomSymbolCache] through
+ * [me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository.restoreCustomSymbols]. This service only puts the
+ * pictures on the device, under the paths those rows name.
+ */
 class RecoverPhotoService : Service() {
     private lateinit var notificationBuilder: NotificationCompat.Builder
     private lateinit var notificationManager: NotificationManager
@@ -53,8 +72,19 @@ class RecoverPhotoService : Service() {
     private var mInProcessJob = true
     private var targetIndexesCursor = 0
     private val targetItems = arrayListOf<HashMap<String, String>>()
+
+    // The custom symbol section of the run (issue #357): its own counts, its own targets and its own Drive folder.
+    private var remoteCustomSymbolCount = 0
+    private var customSymbolDuplicateFileCount = 0
+    private var customSymbolSuccessCount = 0
+    private var customSymbolFailCount = 0
+    private var customSymbolTargetIndexesCursor = 0
+    private val customSymbolTargetItems = arrayListOf<HashMap<String, String>>()
+
     private lateinit var mPhotoPath: String
+    private lateinit var mCustomSymbolPath: String
     private lateinit var mDriveServiceHelper: DriveServiceHelper
+    private var mCustomSymbolFolderId: String = String.EMPTY
     private val authManager by lazy { GoogleAuthManager(this) }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -75,6 +105,8 @@ class RecoverPhotoService : Service() {
         notificationBuilder =
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_download")
         mPhotoPath = "${EasyDiaryUtils.getApplicationDataDirectory(this)}$DIARY_PHOTO_DIRECTORY"
+        mCustomSymbolPath = "${EasyDiaryUtils.getApplicationDataDirectory(this)}$USER_CUSTOM_SYMBOL_DIRECTORY"
+        File(mCustomSymbolPath).mkdirs()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && notificationManager.getNotificationChannel(
                 "${NOTIFICATION_CHANNEL_ID}_download",
@@ -144,31 +176,70 @@ class RecoverPhotoService : Service() {
         mInProcessJob = false
     }
 
+    /** Starts the download of the run, or reports that both folders were already up to date. */
+    private fun startDownload() {
+        if (!mInProcessJob) {
+            notificationManager.cancel(NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID)
+            return
+        }
+        if (targetItems.isEmpty() && customSymbolTargetItems.isEmpty()) {
+            updateNotification()
+        } else if (targetIndexesCursor < targetItems.size) {
+            downloadAttachPhoto()
+        } else if (customSymbolTargetIndexesCursor < customSymbolTargetItems.size) {
+            downloadCustomSymbol()
+        }
+    }
+
     private fun downloadAttachPhoto() {
-        if (targetIndexesCursor < targetItems.size) {
-            if (mInProcessJob) {
-                val item = targetItems[targetIndexesCursor++]
-                applicationScope.launch {
-                    runCatching {
-                        mDriveServiceHelper.downloadFile(
-                            item["id"] ?: "Undefined",
-                            "$mPhotoPath${item["name"]}",
-                        )
-                    }.onSuccess {
-                        successCount++
-                        updateNotification()
-                        downloadAttachPhoto()
-                    }.onFailure {
-                        failCount++
-                        updateNotification()
-                        downloadAttachPhoto()
-                    }
-                }
+        if (targetIndexesCursor >= targetItems.size) return
+        val item = targetItems[targetIndexesCursor++]
+        applicationScope.launch {
+            runCatching {
+                mDriveServiceHelper.downloadFile(
+                    item["id"] ?: "Undefined",
+                    "$mPhotoPath${item["name"]}",
+                )
+            }.onSuccess {
+                successCount++
+                updateNotification()
+            }.onFailure {
+                failCount++
+                updateNotification()
             }
         }
     }
 
-    private suspend fun determineAttachPhoto(nextPageToken: String?) {
+    /**
+     * Copies the picture of [customSymbolTargetItems] at the cursor into `CustomSymbols/`.
+     *
+     * The picture is downloaded only when the folder does not have a file of that name, which is the rule the photos
+     * use: a symbol picture is written once under `<sequence>-<uuid>.png`, so a file of the same name is the same
+     * picture.
+     */
+    private fun downloadCustomSymbol() {
+        if (customSymbolTargetIndexesCursor >= customSymbolTargetItems.size) return
+        val item = customSymbolTargetItems[customSymbolTargetIndexesCursor++]
+        applicationScope.launch {
+            runCatching {
+                mDriveServiceHelper.downloadFile(
+                    item["id"] ?: "Undefined",
+                    "$mCustomSymbolPath${item["name"]}",
+                )
+            }.onSuccess {
+                customSymbolSuccessCount++
+                updateNotification()
+            }.onFailure {
+                customSymbolFailCount++
+                updateNotification()
+            }
+        }
+    }
+
+    private suspend fun determineAttachPhoto(
+        nextPageToken: String?,
+        appFolderId: String,
+    ) {
         runCatching {
             mDriveServiceHelper.queryFiles(
                 "mimeType = '${GDriveConstants.MIME_TYPE_AAF_EASY_DIARY_PHOTO}' and trashed = false",
@@ -191,15 +262,13 @@ class RecoverPhotoService : Service() {
             when (photoFileList.nextPageToken == null) {
                 true -> {
                     duplicateFileCount = remoteDriveFileCount - targetItems.size
-                    if (targetItems.size == 0) {
-                        updateNotification()
-                    } else {
-                        downloadAttachPhoto()
-                    }
+                    // Both sections are counted before anything is downloaded, so the progress bar and its `n/N` title
+                    // run over the targets of the photos and of the symbols together (issue #357).
+                    determineCustomSymbols(null, appFolderId)
                 }
 
                 false -> {
-                    determineAttachPhoto(photoFileList.nextPageToken)
+                    determineAttachPhoto(photoFileList.nextPageToken, appFolderId)
                 }
             }
         }.onFailure { e ->
@@ -211,6 +280,87 @@ class RecoverPhotoService : Service() {
                     value = e.message,
                 ),
             )
+        }
+    }
+
+    /**
+     * The Drive folder of the custom symbol copies, or `null` when this Drive has none.
+     *
+     * A restore never creates it: a Drive that was written before issue #357 has no symbol folder, and that is not an
+     * error, it only means the run has no symbol to download.
+     */
+    private suspend fun findCustomSymbolFolderId(appFolderId: String): String? =
+        mDriveServiceHelper
+            .queryFiles(
+                "'$appFolderId' in parents and name = '${GDriveConstants.AAF_EASY_DIARY_CUSTOM_SYMBOL_FOLDER_NAME}' and trashed = false",
+                1,
+                null,
+            ).files
+            .firstOrNull { file -> file.mimeType == GDriveConstants.MIME_TYPE_GOOGLE_APPS_FOLDER }
+            ?.id
+
+    /** Reads the custom symbol folder of Drive and works out which pictures the device is missing (issue #357). */
+    private suspend fun determineCustomSymbols(
+        nextPageToken: String?,
+        appFolderId: String,
+    ) {
+        runCatching {
+            if (mCustomSymbolFolderId.isEmpty()) {
+                mCustomSymbolFolderId = findCustomSymbolFolderId(appFolderId) ?: String.EMPTY
+            }
+            when (mCustomSymbolFolderId.isEmpty()) {
+                true -> null
+
+                false -> {
+                    mDriveServiceHelper.queryFiles(
+                        "'$mCustomSymbolFolderId' in parents and trashed = false",
+                        1000,
+                        nextPageToken,
+                    )
+                }
+            }
+        }.onSuccess { symbolFileList ->
+            if (symbolFileList == null) {
+                // No symbol folder in this Drive, so there is no symbol to restore and the run restores the photos
+                // alone, the way it did before issue #357.
+                startDownload()
+                return@onSuccess
+            }
+
+            symbolFileList.files.map { symbolFile ->
+                remoteCustomSymbolCount++
+                if (!File("$mCustomSymbolPath${symbolFile.name}").exists()) {
+                    val item =
+                        hashMapOf<String, String>(
+                            Pair("id", symbolFile.id),
+                            Pair("name", symbolFile.name),
+                        )
+                    customSymbolTargetItems.add(item)
+                }
+            }
+
+            when (symbolFileList.nextPageToken == null) {
+                true -> {
+                    customSymbolDuplicateFileCount = remoteCustomSymbolCount - customSymbolTargetItems.size
+                    startDownload()
+                }
+
+                false -> {
+                    determineCustomSymbols(symbolFileList.nextPageToken, appFolderId)
+                }
+            }
+        }.onFailure { e ->
+            actionLogRepository.insertActionLog(
+                ActionLogDomain(
+                    className = this::class.java.name,
+                    signature = "determineCustomSymbols",
+                    key = ActionLogKey.ERROR,
+                    value = e.message,
+                ),
+            )
+            // A symbol folder that cannot be read must not hold up the photos: the run restores the photo section, and
+            // the next run tries the symbols again.
+            startDownload()
         }
     }
 
@@ -248,7 +398,7 @@ class RecoverPhotoService : Service() {
 //                        }
 
                     // step05. determine upload photo sample and download it
-                    determineAttachPhoto(null)
+                    determineAttachPhoto(null, appFolder.id)
                 }
 
                 else -> {}
@@ -275,67 +425,89 @@ class RecoverPhotoService : Service() {
     }
 
     private fun updateNotification() {
-        if (targetItems.isEmpty()) {
+        val totalTargetCount = targetItems.size + customSymbolTargetItems.size
+        val finishedCount = successCount + failCount + customSymbolSuccessCount + customSymbolFailCount
+
+        if (totalTargetCount == 0) {
+            // Both folders are up to date, which is the only case that says so (issue #357).
             launchCompleteNotification(getString(R.string.notification_msg_download_invalid))
-        } else {
-            val stringBuilder =
-                createRecoveryContentText(
-                    remoteDriveFileCount,
-                    duplicateFileCount,
-                    successCount,
-                    failCount,
-                )
-            notificationBuilder
-                .setStyle(
-                    NotificationCompat
-                        .BigTextStyle()
-                        .bigText(
-                            HtmlCompat.fromHtml(
-                                stringBuilder.toString(),
-                                HtmlCompat.FROM_HTML_MODE_LEGACY,
-                            ),
-                        ),
-                ).setContentTitle(
-                    if (config.enableDebugOptionVisibleAlarmSequence) {
-                        "[$NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID] ${
-                            getString(
-                                R.string.notification_msg_download_progress,
-                            )
-                        } ${successCount + failCount}/${targetItems.size}"
-                    } else {
-                        "${getString(R.string.notification_msg_download_progress)} ${successCount + failCount}/${targetItems.size}"
-                    },
-                ).setProgress(targetItems.size, successCount + failCount, false)
-            notificationManager.notify(
-                NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID,
-                notificationBuilder.build(),
-            )
-
-            if (successCount + failCount < targetItems.size) {
-                when (mInProcessJob) {
-                    true -> {}
-
-                    false -> {
-                        notificationManager.cancel(
-                            NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID,
-                        )
-                    }
-                }
-            } else {
-                launchCompleteNotification(getString(R.string.notification_msg_download_complete))
-            }
+            return
         }
-//        if (currentCount == targetIndexes.size) finish()
+
+        val stringBuilder = createDownloadContentText()
+        notificationBuilder
+            .setStyle(
+                NotificationCompat
+                    .BigTextStyle()
+                    .bigText(
+                        HtmlCompat.fromHtml(
+                            stringBuilder.toString(),
+                            HtmlCompat.FROM_HTML_MODE_LEGACY,
+                        ),
+                    ),
+            ).setContentTitle(
+                if (config.enableDebugOptionVisibleAlarmSequence) {
+                    "[$NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID] ${
+                        getString(
+                            R.string.notification_msg_download_progress,
+                        )
+                    } $finishedCount/$totalTargetCount"
+                } else {
+                    "${getString(R.string.notification_msg_download_progress)} $finishedCount/$totalTargetCount"
+                },
+            ).setProgress(totalTargetCount, finishedCount, false)
+        notificationManager.notify(
+            NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID,
+            notificationBuilder.build(),
+        )
+
+        if (finishedCount < totalTargetCount) {
+            when (mInProcessJob) {
+                true -> startDownload()
+
+                false -> {
+                    notificationManager.cancel(
+                        NOTIFICATION_FOREGROUND_PHOTO_RECOVERY_GMS_ID,
+                    )
+                }
+            }
+        } else {
+            launchCompleteNotification(getString(R.string.notification_msg_download_complete))
+        }
     }
 
-    private fun launchCompleteNotification(contentText: String) {
-        val stringBuilder =
+    /**
+     * The body of the notification: the photo section, and the symbol section under it when the Drive has custom symbol
+     * pictures.
+     *
+     * The symbol section is left out for a Drive without them, so its body is exactly the one of a photo-only restore
+     * (issue #357).
+     */
+    private fun createDownloadContentText(): StringBuilder {
+        val contentText =
             createRecoveryContentText(
                 remoteDriveFileCount,
                 duplicateFileCount,
                 successCount,
                 failCount,
-            ).insert(0, "$contentText<br>")
+                NOTIFICATION_SECTION_ATTACHED_PHOTOS,
+            )
+        if (remoteCustomSymbolCount > 0) {
+            contentText.append(
+                createRecoveryContentText(
+                    remoteCustomSymbolCount,
+                    customSymbolDuplicateFileCount,
+                    customSymbolSuccessCount,
+                    customSymbolFailCount,
+                    NOTIFICATION_SECTION_CUSTOM_SYMBOLS,
+                ),
+            )
+        }
+        return contentText
+    }
+
+    private fun launchCompleteNotification(contentText: String) {
+        val stringBuilder = createDownloadContentText().insert(0, "$contentText<br>")
 
         val resultNotificationBuilder =
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_download")
@@ -402,6 +574,11 @@ class RecoverPhotoService : Service() {
         successCount = 0
         failCount = 0
         targetItems.clear()
+        remoteCustomSymbolCount = 0
+        customSymbolDuplicateFileCount = 0
+        customSymbolSuccessCount = 0
+        customSymbolFailCount = 0
+        customSymbolTargetItems.clear()
         stopSelf()
     }
 }

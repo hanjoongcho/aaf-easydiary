@@ -30,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import java.io.*
+import java.security.MessageDigest
 import java.util.Collections
 
 /**
@@ -133,6 +134,51 @@ class DriveServiceHelper(
                 ?: throw IOException("Null result when requesting file creation.")
     }
 
+    /**
+     * Replaces the content of the file [fileId] with [filePath], keeping its name and parent.
+     *
+     * A copy whose name is already in Drive is written this way when the bytes of the local file differ, so a picture
+     * this device replaced under an existing name is updated in place instead of being uploaded a second time as a
+     * duplicate (issue #357, see [md5ChecksumOf]).
+     */
+    suspend fun updateFile(
+        fileId: String,
+        filePath: String,
+        mimeType: String,
+    ) = withContext(Dispatchers.IO) {
+        val contentStream =
+            ByteArrayContent(mimeType, File(filePath).readBytes())
+
+        mDriveService.files().update(fileId, null, contentStream).execute()
+            ?: throw IOException("Null result when requesting file update.")
+    }
+
+    /**
+     * The MD5 of [file] in the form Google Drive reports a file's `md5Checksum`, or `null` when it cannot be read.
+     *
+     * The checksum tells a Drive copy apart from the local file of the same name: the custom symbol pictures are written
+     * once under a name that carries a UUID, but the migration of the easter egg photos writes `legacy_<n>` and writes
+     * that name again when a restore brings other photos, so a name comparison alone can miss a replaced picture. A file
+     * that cannot be read returns `null`, and the caller keeps the copy that is in Drive. The type is spelled out because
+     * [File] in this file is the Drive model, not the local one.
+     */
+    fun md5ChecksumOf(file: java.io.File): String? =
+        try {
+            val digest = MessageDigest.getInstance("MD5")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            digest.digest().joinToString("") { byte -> "%02x".format(byte.toInt() and 0xFF) }
+        } catch (e: Exception) {
+            Log.w("DriveServiceHelper", "Failed to read the checksum of ${file.name}", e)
+            null
+        }
+
     suspend fun downloadFile(
         fileId: String,
         destFilePath: String,
@@ -161,7 +207,7 @@ class DriveServiceHelper(
     ): FileList {
         Log.i("GSuite H", nextPageToken ?: "없어~")
         Log.i("GSuite H", q)
-        val fields = "nextPageToken, files(id, name, mimeType, createdTime)"
+        val fields = "nextPageToken, files(id, name, mimeType, createdTime, md5Checksum)"
         return withContext(Dispatchers.IO) {
             when (nextPageToken == null) {
                 true -> {

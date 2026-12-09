@@ -423,6 +423,22 @@ const val NOTIFICATION_ID = "notification_id"
 const val NOTIFICATION_INFO = "notification_info"
 
 /***************************************************************************************************
+ *   Google Drive backup notification sections (issue #357)
+ *
+ ***************************************************************************************************/
+
+/**
+ * The header of the attached photo counts of a Google Drive backup or restore notification.
+ *
+ * The section headers of a body are hardcoded like the ones before issue #357: they are markup around the same seven
+ * `notification_msg_*` strings, not prose of their own, so they are not translated.
+ */
+const val NOTIFICATION_SECTION_ATTACHED_PHOTOS = "<b>\uD83D\uDCF7 Attached Photos</b><br>"
+
+/** The header of the custom symbol counts, drawn after the photos and before the database. */
+const val NOTIFICATION_SECTION_CUSTOM_SYMBOLS = "<b>\u2728 Custom Symbols</b><br>"
+
+/***************************************************************************************************
  *   Path constants
  *
  ***************************************************************************************************/
@@ -744,9 +760,24 @@ object GDriveConstants {
     const val MIME_TYPE_GOOGLE_APPS_FOLDER = "application/vnd.google-apps.folder"
     const val MIME_TYPE_AAF_EASY_DIARY_PHOTO = "aaf/easy.diary.photo"
 
+    /**
+     * The type of the copy of a custom symbol picture the app keeps in Drive (issue #357).
+     *
+     * The file is a PNG, and this type marks it as the app's own copy the way [MIME_TYPE_AAF_EASY_DIARY_PHOTO] marks a
+     * diary photo: the folder of [AAF_EASY_DIARY_CUSTOM_SYMBOL_FOLDER_NAME] and this type together name the symbols, so a
+     * photo query that asks for [MIME_TYPE_AAF_EASY_DIARY_PHOTO] can never pick one up.
+     */
+    const val MIME_TYPE_AAF_EASY_DIARY_CUSTOM_SYMBOL = "aaf/easy.diary.custom.symbol"
+
     const val AAF_ROOT_FOLDER_NAME = "AAFactoty"
     const val AAF_EASY_DIARY_PHOTO_FOLDER_NAME = "aaf-easydiary_photos"
     const val AAF_EASY_DIARY_REALM_FOLDER_NAME = "aaf-easydiary_realm"
+
+    /**
+     * The folder under `AAFactoty/` the custom symbol pictures are synced with (issue #357), beside the photos and the
+     * database archive. It follows the naming of [AAF_EASY_DIARY_PHOTO_FOLDER_NAME] and [AAF_EASY_DIARY_REALM_FOLDER_NAME].
+     */
+    const val AAF_EASY_DIARY_CUSTOM_SYMBOL_FOLDER_NAME = "aaf-easydiary_custom_symbols"
 
     const val WORKING_FOLDER_ID = "working-folder-id"
 }
