@@ -149,6 +149,9 @@ Yes. **Settings → Font setting → Add TTF font** registers a TTF file you pic
 **Can I customise the colours?**
 Yes. There are many built-in colour themes and a colour picker for text and background.
 
+**Can I add my own symbol?**
+Yes, since v1.4.359. Open the symbol picker in the editor, choose a tab, tap the `+` tile at its end, pick a picture and give it a name if you like; the pencil mark on a stored symbol (or a long press on it) lets you rename it, move it to another tab or delete it. Before v1.4.359 this needed a hidden debug mode. See [Diary Symbols and Tags](https://github.com/hanjoongcho/aaf-easydiary/wiki/Diary-Tags-and-Symbols).
+
 **Is there a home-screen widget?**
 Yes, a diary widget you add like any other.
 
