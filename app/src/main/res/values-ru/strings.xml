@@ -1108,6 +1108,7 @@
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d записей</string>
     <string name="task_todo_count_format">(Незавершенные задачи: %d)</string>
+    <string name="task_todo_none">Нет незавершенных задач</string>
     <string name="no_written_diary">Нет написанных дневников.</string>
     <string name="dismiss">Скрыть</string>
     <string name="sd_card_otg_same">Пути SD-карты и OTG-устройства не могут совпадать</string>

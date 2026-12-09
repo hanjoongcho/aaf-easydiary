@@ -1108,6 +1108,7 @@
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d 条记录</string>
     <string name="task_todo_count_format">(未完成任务: %d)</string>
+    <string name="task_todo_none">没有未完成的任务</string>
     <string name="no_written_diary">没有已撰写的日记。</string>
     <string name="dismiss">忽略</string>
     <string name="sd_card_otg_same">SD 卡和 OTG 设备路径不能相同</string>

@@ -14,6 +14,9 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.RecognizerIntent
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
@@ -68,6 +71,7 @@ import me.blog.korn123.easydiary.domain.model.DiaryPdfSnapshot
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
+import me.blog.korn123.easydiary.extensions.CustomTypefaceSpan
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.alarmRepository
 import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
@@ -177,25 +181,56 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
             updateSubtitle()
         }
 
+    /**
+     * The toolbar reports the unfinished tasks either as the chip below or, when there is no task left
+     * to open, as its own subtitle: a count without a task behind it keeps the plain text of a chip
+     * that no longer opens anything, while the subtitle reads as the state of the list.
+     */
     private fun updateSubtitle() {
-        supportActionBar?.subtitle = null
+        supportActionBar?.subtitle =
+            if (diaryMode != DiaryMode.DELETE && lastTaskTodoCount == 0) noOpenTaskSubtitle() else null
         updateTaskTodoChip()
     }
+
+    /**
+     * The subtitle is built here instead of being left to the theme: the toolbar is painted with the
+     * primary colour the user chose, and the theme's own subtitle colour would fade out on a light one.
+     * The common typeface is applied as well, because the toolbar creates its subtitle view the first
+     * time a subtitle is set and the font pass of the app never reaches that late view.
+     */
+    private fun noOpenTaskSubtitle(): CharSequence =
+        SpannableString(getString(R.string.task_todo_none)).apply {
+            setSpan(
+                CustomTypefaceSpan("", FontUtils.getCommonTypeface(this@DiaryMainActivity)),
+                0,
+                length,
+                Spanned.SPAN_INCLUSIVE_INCLUSIVE,
+            )
+            setSpan(
+                ForegroundColorSpan(ColorUtils.setAlphaComponent(config.primaryColor.getContrastColor(), 200)),
+                0,
+                length,
+                Spanned.SPAN_INCLUSIVE_INCLUSIVE,
+            )
+        }
 
     /**
      * The unfinished task count is a chip inside the toolbar rather than the action bar subtitle, so
      * only the chip takes a touch and the toolbar around it keeps no click behaviour of its own.
      * The colours are derived from the primary colour the toolbar is painted with, so the label stays
-     * readable on a dark, light or custom coloured toolbar. A list without unfinished tasks keeps the
-     * count as plain text, without the pill and the chevron, so that it does not read as a dead button.
+     * readable on a dark, light or custom coloured toolbar. A list without unfinished tasks leaves the
+     * toolbar to the subtitle, and a delete selection hides the count altogether.
      */
     private fun updateTaskTodoChip() {
+        // Whether the count is reported and whether it can be opened are two decisions: a selection mode
+        // still reports the count, but only the reading screen makes the chip a touch target.
+        val hasOpenTasks = diaryMode != DiaryMode.DELETE && lastTaskTodoCount > 0
         val canOpenTaskTodo = diaryMode == DiaryMode.READ && lastTaskTodoCount > 0
         val contrastColor = config.primaryColor.getContrastColor()
         val cornerRadiusPx = dpToPixel(12F).toFloat()
 
         binding.layoutTaskTodoChip.run {
-            visibility = if (diaryMode == DiaryMode.DELETE) View.GONE else View.VISIBLE
+            visibility = if (hasOpenTasks) View.VISIBLE else View.GONE
             isClickable = canOpenTaskTodo
             isFocusable = canOpenTaskTodo
             background =
@@ -347,8 +382,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
     override fun onResume() {
         super.onResume()
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
-        // activity, so the chip has to pick up that colour again here.
-        updateTaskTodoChip()
+        // activity, so the chip and the subtitle have to pick up that colour again here.
+        updateSubtitle()
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         invalidateOptionsMenu()
         applyBannerContainerMargin()

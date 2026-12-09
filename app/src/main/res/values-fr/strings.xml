@@ -1108,6 +1108,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d entrées</string>
     <string name="task_todo_count_format">(Tâches non terminées: %d)</string>
+    <string name="task_todo_none">Aucune tâche en cours</string>
     <string name="no_written_diary">Il n\'y a pas de journal écrit.</string>
     <string name="dismiss">Ignorer</string>
     <string name="sd_card_otg_same">Les chemins de la carte SD et du périphérique OTG ne peuvent pas être identiques</string>
