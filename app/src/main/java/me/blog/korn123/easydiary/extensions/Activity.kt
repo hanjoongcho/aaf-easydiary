@@ -263,11 +263,14 @@ fun Activity.applyFullScreenStatusBarTheme(checkColor: Int = config.screenBackgr
         // false: Dark background -> White text
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = isColorLight(checkColor)
     } else {
+        // The bar colors are deprecated from API 35: from Android 15 the system draws both bars edge to edge and
+        // ignores the color, so this branch is the only place where setting them still has an effect.
         @Suppress("DEPRECATION")
         window.statusBarColor = ColorUtils.setAlphaComponent(config.primaryColor, 150)
 
         val color =
             if (isColorLight(config.primaryColor)) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black
+        // Same API 35 guard as the status bar color above.
         @Suppress("DEPRECATION")
         window.navigationBarColor = ColorUtils.setAlphaComponent(color.toArgb(), 150)
     }

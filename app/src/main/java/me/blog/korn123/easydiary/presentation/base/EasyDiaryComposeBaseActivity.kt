@@ -31,6 +31,8 @@ open class EasyDiaryComposeBaseActivity :
         if (config.enableShakeDetector) setupMotionSensor()
 
         if (isBelowVanillaIceCream()) {
+            // The status bar color is deprecated from API 35, where the system draws the bar edge to edge and ignores
+            // the color, so it is only set below that version.
             @Suppress("DEPRECATION")
             window.statusBarColor = getStatusBarColor(config.primaryColor)
         }
