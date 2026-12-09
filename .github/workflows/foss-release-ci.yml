@@ -35,7 +35,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Assemble fossRelease with CI applicationId
-        run: ./gradlew assembleFossRelease -PciBuild=true --no-daemon
+        run: ./gradlew assembleFossRelease -PciBuild=true --no-daemon --info
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
