@@ -172,13 +172,11 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 }
             }
         }
-    private val requestImagePicker =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+    private val pickSingleMedia =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             pauseLock()
-            if (result.resultCode == RESULT_OK && result.data?.data != null) {
-                result.data?.data?.toString()?.let { uriString ->
-                    attachPhotos(arrayListOf(uriString), isUriString = true)
-                }
+            if (uri != null) {
+                attachPhotos(arrayListOf(uri.toString()), isUriString = true)
             }
         }
     private val pickMultipleMedia =
@@ -192,20 +190,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
 
     /**
-     * Single image picker of the Easter Egg photo replacement, used below Android 13.
-     */
-    private val requestReplacementImagePicker =
-        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            pauseLock()
-            if (result.resultCode == RESULT_OK && result.data?.data != null) {
-                result.data?.data?.toString()?.let { uriString -> replacePhoto(uriString) }
-            } else {
-                replacingPhotoIndex = -1
-            }
-        }
-
-    /**
-     * Single image picker of the Easter Egg photo replacement, used on Android 13 and later.
+     * Single image picker of the Easter Egg photo replacement.
      */
     private val pickReplacementMedia =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -498,12 +483,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
     private fun callImagePicker() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            val pickImageIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-            try {
-                requestImagePicker.launch(pickImageIntent)
-            } catch (_: ActivityNotFoundException) {
-                showAlertDialog(getString(R.string.gallery_intent_not_found_message))
-            }
+            pickSingleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         } else {
             pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
@@ -514,17 +494,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
      * so a separate launcher keeps the result away from [attachPhotos], which appends.
      */
     private fun callReplacementImagePicker() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-            val pickImageIntent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-            try {
-                requestReplacementImagePicker.launch(pickImageIntent)
-            } catch (_: ActivityNotFoundException) {
-                replacingPhotoIndex = -1
-                showAlertDialog(getString(R.string.gallery_intent_not_found_message))
-            }
-        } else {
-            pickReplacementMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-        }
+        pickReplacementMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
     private fun confirmFinish() {

@@ -62,6 +62,7 @@ import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
 import me.blog.korn123.easydiary.helper.PinLockConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
+import me.blog.korn123.easydiary.helper.startActivityWithAnimation
 import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockActivity
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
@@ -262,11 +263,14 @@ fun Activity.applyFullScreenStatusBarTheme(checkColor: Int = config.screenBackgr
         // false: Dark background -> White text
         WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars = isColorLight(checkColor)
     } else {
+        // The bar colors are deprecated from API 35: from Android 15 the system draws both bars edge to edge and
+        // ignores the color, so this branch is the only place where setting them still has an effect.
         @Suppress("DEPRECATION")
         window.statusBarColor = ColorUtils.setAlphaComponent(config.primaryColor, 150)
 
         val color =
             if (isColorLight(config.primaryColor)) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black
+        // Same API 35 guard as the status bar color above.
         @Suppress("DEPRECATION")
         window.navigationBarColor = ColorUtils.setAlphaComponent(color.toArgb(), 150)
     }
@@ -372,8 +376,7 @@ fun Activity.checkWhatsNew(
 }
 
 fun Activity.startActivityWithTransition(intent: Intent) {
-    startActivity(intent)
-    overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
+    startActivityWithAnimation(intent, R.anim.fade_in, R.anim.fade_out)
 }
 
 fun Activity.refreshApp() {
@@ -385,11 +388,11 @@ fun Activity.refreshApp() {
 }
 
 fun Activity.startMainActivityWithClearTask() {
-    Intent(this, DiaryMainActivity::class.java).apply {
-        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(this)
-    }
-    this.overridePendingTransition(0, 0)
+    val intent =
+        Intent(this, DiaryMainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    startActivityWithAnimation(intent, 0, 0)
 }
 
 fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUTION_MODE) == EXECUTION_MODE_ACCESS_FROM_OUTSIDE

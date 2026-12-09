@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.ActivityOptionsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -33,7 +34,6 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DateUtilConstants
-import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.calendar.CalendarContent
 import me.blog.korn123.easydiary.presentation.calendar.CalendarViewModel
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
@@ -84,9 +84,13 @@ class DailySymbolFragment : Fragment() {
             binding.run {
                 editSymbolFilter.setOnClickListener {
                     Intent(requireContext(), SymbolFilterPickerActivity::class.java).apply {
-                        requestUpdateDailySymbol.launch(this)
+                        // The picker fades in on every Android version: below 14 through the pending transition, and
+                        // from 14 through the launch options, the only place Android 14 still reads it from.
+                        requestUpdateDailySymbol.launch(
+                            this,
+                            ActivityOptionsCompat.makeCustomAnimation(requireContext(), android.R.anim.fade_in, android.R.anim.fade_out),
+                        )
                     }
-                    TransitionHelper.applyTransition(requireActivity())
                 }
                 switchCalendar.setOnCheckedChangeListener { _, isChecked ->
                     config.enableDashboardCalendar = isChecked

@@ -257,6 +257,8 @@ class StoragePermissionRemovalTest {
 
     private fun appDataDirectory(): String = EasyDiaryUtils.getApplicationDataDirectory(context)
 
+    // `getPackageInfo(String, int flag)` is deprecated from API 33, which takes PackageInfoFlags instead; the test
+    // module still runs on API levels below 33, where only this signature exists.
     @Suppress("DEPRECATION")
     private fun requestedPermissions(): List<String> {
         val packageInfo =

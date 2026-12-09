@@ -665,7 +665,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
                     // API 33 이상: Class를 직접 넘겨서 타입 안전하게 꺼냄
                     savedInstanceState.getSerializable(DIARY_MODE, DiaryMode::class.java)
                 } else {
-                    // API 32 이하: 예전 방식대로 꺼내되, 'as?'를 써서 null이어도 안 죽게 방어
+                    // `Bundle.getSerializable(String)` is deprecated from API 33, which has the typed overload the
+                    // branch above uses; this one is the signature Android 12L and below need.
                     @Suppress("DEPRECATION")
                     savedInstanceState.getSerializable(DIARY_MODE) as? DiaryMode
                 } ?: DiaryMode.READ

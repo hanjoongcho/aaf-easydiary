@@ -357,7 +357,8 @@ class FastScrollObservableRecyclerView :
                     // API 33 이상: 뒤에 Parcelable::class.java 를 덧붙여서 "이 타입으로 꺼낼게!" 라고 명시합니다.
                     `in`.readParcelable(RecyclerView::class.java.classLoader, Parcelable::class.java)
                 } else {
-                    // API 32 이하: 예전 방식대로 꺼냅니다. (노란줄 억제)
+                    // `readParcelable(ClassLoader)` is deprecated from API 33, which has the typed overload the
+                    // branch above uses; this one is the signature Android 12L and below need.
                     @Suppress("DEPRECATION")
                     `in`.readParcelable(RecyclerView::class.java.classLoader)
                 }
