@@ -2,7 +2,6 @@ package me.blog.korn123.easydiary.presentation.fingerprintlock
 
 import android.app.KeyguardManager
 import android.content.Intent
-import android.os.Build
 import android.os.Bundle
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -215,9 +214,7 @@ class FingerprintLockActivity : BaseSimpleActivity() {
                     .setUserAuthenticationRequired(true)
                     .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_PKCS7)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                builder.setInvalidatedByBiometricEnrollment(invalidatedByBiometricEnrollment)
-            }
+            builder.setInvalidatedByBiometricEnrollment(invalidatedByBiometricEnrollment)
             keyGenerator.init(builder.build())
             keyGenerator.generateKey()
         } catch (e: Exception) {

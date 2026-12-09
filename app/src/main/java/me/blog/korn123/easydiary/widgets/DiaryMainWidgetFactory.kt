@@ -2,15 +2,11 @@ package me.blog.korn123.easydiary.widgets
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Typeface
-import android.os.Build
 import android.text.style.BulletSpan
 import android.text.style.StyleSpan
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
-import androidx.appcompat.content.res.AppCompatResources
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
@@ -109,36 +105,22 @@ class DiaryMainWidgetFactory(
                 },
             )
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                if (diaryDto.symbolSequence < SYMBOL_USER_CUSTOM_START) {
-                    setImageViewResource(R.id.diarySymbol, FlavorUtils.sequenceToSymbolResourceId(diaryDto.symbolSequence))
-                } else {
-                    // The picture of a stored custom symbol (issue #352). The table is read into the cache before the
-                    // widget draws, so a sequence whose symbol was deleted has no path and the symbol stays empty.
-                    val imagePath = context.customSymbolImagePath(diaryDto.symbolSequence)
-                    if (imagePath.isNotEmpty()) {
-                        val futureBitmap =
-                            Glide
-                                .with(context)
-                                .asBitmap()
-                                .load(EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath)
-                                .transform(CenterCrop(), RoundedCorners(context.dpToPixel(5F)))
-                                .submit(300, 300)
-                        setImageViewBitmap(R.id.diarySymbol, futureBitmap.get())
-                    }
-                }
+            if (diaryDto.symbolSequence < SYMBOL_USER_CUSTOM_START) {
+                setImageViewResource(R.id.diarySymbol, FlavorUtils.sequenceToSymbolResourceId(diaryDto.symbolSequence))
             } else {
-                val drawable = AppCompatResources.getDrawable(context, FlavorUtils.sequenceToSymbolResourceId(diaryDto.symbolSequence))
-                val b =
-                    Bitmap.createBitmap(
-                        drawable!!.intrinsicWidth,
-                        drawable.intrinsicHeight,
-                        Bitmap.Config.ARGB_8888,
-                    )
-                val c = Canvas(b)
-                drawable.setBounds(0, 0, c.width, c.height)
-                drawable.draw(c)
-                setImageViewBitmap(R.id.diarySymbol, b)
+                // The picture of a stored custom symbol (issue #352). The table is read into the cache before the
+                // widget draws, so a sequence whose symbol was deleted has no path and the symbol stays empty.
+                val imagePath = context.customSymbolImagePath(diaryDto.symbolSequence)
+                if (imagePath.isNotEmpty()) {
+                    val futureBitmap =
+                        Glide
+                            .with(context)
+                            .asBitmap()
+                            .load(EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath)
+                            .transform(CenterCrop(), RoundedCorners(context.dpToPixel(5F)))
+                            .submit(300, 300)
+                    setImageViewBitmap(R.id.diarySymbol, futureBitmap.get())
+                }
             }
 
             setVisibleIf(R.id.text1, diaryDto.title.isNullOrEmpty().not())

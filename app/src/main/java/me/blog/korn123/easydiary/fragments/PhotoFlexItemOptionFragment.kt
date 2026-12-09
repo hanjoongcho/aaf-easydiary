@@ -1,6 +1,5 @@
 package me.blog.korn123.easydiary.fragments
 
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -25,11 +24,7 @@ class PhotoFlexItemOptionFragment : DialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            setStyle(STYLE_NORMAL, android.R.style.Theme_Material_Light_Dialog)
-        } else {
-            setStyle(STYLE_NORMAL, android.R.style.Theme_Dialog)
-        }
+        setStyle(STYLE_NORMAL, android.R.style.Theme_Material_Light_Dialog)
         arguments?.let {
             itemIndex = it.getInt(PhotoFlexItemOptionConstants.ITEM_INDEX)
             viewMode = it.getInt(PhotoFlexItemOptionConstants.VIEW_MODE)

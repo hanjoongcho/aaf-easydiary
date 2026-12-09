@@ -857,7 +857,6 @@ fun Context.canPostNotifications(): Boolean =
  * list of every app that posts notifications.
  */
 fun Context.openAppNotificationSettings() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
     startActivity(
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
@@ -1044,8 +1043,6 @@ fun Context.getSelectedDaysString(bitMask: Int): String {
  ***************************************************************************************************/
 
 fun Context.openOverDueNotification(diaryList: List<DiaryDomain>) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-
     val notificationStartId = 9000
 
     fun createNotification(
@@ -1424,23 +1421,9 @@ fun isQPlus() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
 
 fun isRedVelvetCakePlus() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
-fun Context.pendingIntentFlag() =
-    if (Build.VERSION.SDK_INT >=
-        Build.VERSION_CODES.M
-    ) {
-        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-    } else {
-        PendingIntent.FLAG_UPDATE_CURRENT
-    }
+fun Context.pendingIntentFlag() = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 
-fun Context.pendingIntentFlagMutable() =
-    if (Build.VERSION.SDK_INT >=
-        Build.VERSION_CODES.M
-    ) {
-        PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-    } else {
-        PendingIntent.FLAG_UPDATE_CURRENT
-    }
+fun Context.pendingIntentFlagMutable() = PendingIntent.FLAG_MUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 
 fun Context.isNightMode() =
     when (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
@@ -1607,38 +1590,34 @@ fun Context.updateAppViews(
                 is RadioButton -> {
                     it.run {
                         setTextColor(config.textColor)
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                            buttonTintList =
-                                ColorStateList(
-                                    arrayOf(intArrayOf(-android.R.attr.state_checked), intArrayOf(android.R.attr.state_checked)),
-                                    intArrayOf(
-                                        config.textColor,
-                                        config.textColor,
-                                    ),
-                                )
-                        }
+                        buttonTintList =
+                            ColorStateList(
+                                arrayOf(intArrayOf(-android.R.attr.state_checked), intArrayOf(android.R.attr.state_checked)),
+                                intArrayOf(
+                                    config.textColor,
+                                    config.textColor,
+                                ),
+                            )
                     }
                 }
 
                 is CheckBox -> {
                     it.run {
                         setTextColor(config.textColor)
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                            buttonTintList =
-                                ColorStateList(
-                                    arrayOf(intArrayOf(-android.R.attr.state_checked), intArrayOf(android.R.attr.state_checked)),
-                                    intArrayOf(
-                                        config.textColor,
-                                        config.textColor,
-                                    ),
-                                )
-                        }
+                        buttonTintList =
+                            ColorStateList(
+                                arrayOf(intArrayOf(-android.R.attr.state_checked), intArrayOf(android.R.attr.state_checked)),
+                                intArrayOf(
+                                    config.textColor,
+                                    config.textColor,
+                                ),
+                            )
                     }
                 }
 
                 is SwitchCompat -> {
                     it.run {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP && config.primaryColor == config.backgroundColor) {
+                        if (config.primaryColor == config.backgroundColor) {
                             trackTintList =
                                 ColorStateList(
                                     arrayOf(intArrayOf(-android.R.attr.state_checked), intArrayOf(android.R.attr.state_checked)),
@@ -1660,11 +1639,7 @@ fun Context.updateAppViews(
                 }
 
                 is ProgressBar -> {
-                    if (Build.VERSION.SDK_INT >=
-                        Build.VERSION_CODES.LOLLIPOP
-                    ) {
-                        it.indeterminateTintList = ColorStateList.valueOf(config.primaryColor)
-                    }
+                    it.indeterminateTintList = ColorStateList.valueOf(config.primaryColor)
                 }
             }
         }
@@ -1855,13 +1830,7 @@ fun Context.applyFontToMenuItem(mi: MenuItem) {
 
 fun Context.getUriForFile(targetFile: File): Uri {
     val authority = "${this.packageName}.provider"
-    return if (Build.VERSION.SDK_INT >
-        Build.VERSION_CODES.M
-    ) {
-        FileProvider.getUriForFile(this, authority, targetFile)
-    } else {
-        Uri.fromFile(targetFile)
-    }
+    return FileProvider.getUriForFile(this, authority, targetFile)
 }
 
 fun Context.createTemporaryPhotoFile(
