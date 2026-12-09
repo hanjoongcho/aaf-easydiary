@@ -16,6 +16,7 @@
 
 package me.blog.korn123.easydiary.activities
 
+import android.animation.ValueAnimator
 import android.os.Bundle
 import android.util.Log
 import android.view.View
@@ -24,8 +25,6 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import com.github.ksoichiro.android.observablescrollview.ObservableScrollViewCallbacks
 import com.github.ksoichiro.android.observablescrollview.ScrollState
 import com.github.ksoichiro.android.observablescrollview.Scrollable
-import com.nineoldandroids.animation.ValueAnimator
-import com.nineoldandroids.view.ViewHelper
 import me.blog.korn123.easydiary.databinding.ActivityDiaryMainBinding
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
@@ -87,9 +86,9 @@ abstract class ToolbarControlBaseActivity<S : Scrollable> :
         }
     }
 
-    private fun toolbarIsShown(): Boolean = ViewHelper.getTranslationY(binding.appBar) >= 0f
+    private fun toolbarIsShown(): Boolean = binding.appBar.translationY >= 0f
 
-    private fun toolbarIsHidden(): Boolean = ViewHelper.getTranslationY(binding.appBar) < 0f
+    private fun toolbarIsHidden(): Boolean = binding.appBar.translationY < 0f
 
     protected fun showBottomToolbar() {
         binding.run {
@@ -131,22 +130,22 @@ abstract class ToolbarControlBaseActivity<S : Scrollable> :
     }
 
     private fun moveToolbar(toTranslationY: Float) {
-        if (abs(ViewHelper.getTranslationY(binding.appBar) - toTranslationY) < 0.1f) {
+        if (abs(binding.appBar.translationY - toTranslationY) < 0.1f) {
             return
         }
 
         valueAnimator?.cancel()
 
         valueAnimator =
-            ValueAnimator.ofFloat(ViewHelper.getTranslationY(binding.appBar), toTranslationY).apply {
+            ValueAnimator.ofFloat(binding.appBar.translationY, toTranslationY).apply {
                 duration = 500
                 addUpdateListener { animation ->
                     val translationY = animation.animatedValue as Float
-                    ViewHelper.setTranslationY(binding.appBar, translationY)
-                    ViewHelper.setTranslationY(binding.mainHolder, translationY)
-                    val lp = (binding.mainHolder as View).layoutParams as CoordinatorLayout.LayoutParams
+                    binding.appBar.translationY = translationY
+                    binding.mainHolder.translationY = translationY
+                    val lp = binding.mainHolder.layoutParams as CoordinatorLayout.LayoutParams
                     lp.height = (-translationY).toInt() + getScreenHeight() - lp.topMargin - binding.appBar.height
-                    (binding.mainHolder as View).requestLayout()
+                    binding.mainHolder.requestLayout()
                 }
                 start()
             }
