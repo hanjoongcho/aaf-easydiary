@@ -2191,27 +2191,43 @@ fun Context.changeBitmapColor(
     return bitmap
 }
 
+/**
+ * The four counts of one folder of a Google Drive backup, under [sectionHeader].
+ *
+ * One call builds one section. Since issue #357 the same counts and the same `notification_msg_*` strings describe the
+ * attached photos of `Photos/` and the pictures of `CustomSymbols/` as well, and the header is the only thing that tells
+ * the two sections apart: the photo section is built with the default header, and a body that carries both joins the
+ * two sections, photos first.
+ */
 fun Context.createBackupContentText(
     localDeviceFileCount: Int,
     duplicateFileCount: Int,
     successCount: Int,
     failCount: Int,
+    sectionHeader: String = NOTIFICATION_SECTION_ATTACHED_PHOTOS,
 ): StringBuilder =
     StringBuilder()
-        .append("<b>\uD83D\uDCF7 Attached Photos</b><br>")
+        .append(sectionHeader)
         .append(getString(R.string.notification_msg_device_file_count, "*", localDeviceFileCount, "<br>"))
         .append(getString(R.string.notification_msg_duplicate_file_count, "*", duplicateFileCount, "<br>"))
         .append(getString(R.string.notification_msg_upload_success, "*", successCount, "<br>"))
         .append(getString(R.string.notification_msg_upload_fail, "*", failCount, "<br>"))
 
+/**
+ * The four counts of one folder of a Google Drive restore, under [sectionHeader].
+ *
+ * The counterpart of [createBackupContentText] for the download side; the default header is the photo section, and the
+ * custom symbols of issue #357 reuse the same counts and strings under their own header.
+ */
 fun Context.createRecoveryContentText(
     remoteDriveFileCount: Int,
     duplicateFileCount: Int,
     successCount: Int,
     failCount: Int,
+    sectionHeader: String = NOTIFICATION_SECTION_ATTACHED_PHOTOS,
 ): StringBuilder =
     StringBuilder()
-        .append("<b>\uD83D\uDCF7 Attached Photos</b><br>")
+        .append(sectionHeader)
         .append(getString(R.string.notification_msg_google_drive_file_count, "*", remoteDriveFileCount, "<br>"))
         .append(getString(R.string.notification_msg_duplicate_file_count, "*", duplicateFileCount, "<br>"))
         .append(getString(R.string.notification_msg_download_success, "*", successCount, "<br>"))
