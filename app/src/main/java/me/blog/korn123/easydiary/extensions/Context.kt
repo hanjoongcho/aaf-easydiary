@@ -36,7 +36,6 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
-import android.preference.PreferenceManager
 import android.provider.Settings
 import android.text.Spannable
 import android.text.SpannableString
@@ -79,6 +78,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.location.LocationManagerCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.updateLayoutParams
+import androidx.preference.PreferenceManager
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder

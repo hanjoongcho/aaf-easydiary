@@ -62,6 +62,7 @@ import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
 import me.blog.korn123.easydiary.helper.PinLockConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
+import me.blog.korn123.easydiary.helper.startActivityWithAnimation
 import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockActivity
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
@@ -372,8 +373,7 @@ fun Activity.checkWhatsNew(
 }
 
 fun Activity.startActivityWithTransition(intent: Intent) {
-    startActivity(intent)
-    overridePendingTransition(R.anim.fade_in, R.anim.fade_out)
+    startActivityWithAnimation(intent, R.anim.fade_in, R.anim.fade_out)
 }
 
 fun Activity.refreshApp() {
@@ -385,11 +385,11 @@ fun Activity.refreshApp() {
 }
 
 fun Activity.startMainActivityWithClearTask() {
-    Intent(this, DiaryMainActivity::class.java).apply {
-        addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(this)
-    }
-    this.overridePendingTransition(0, 0)
+    val intent =
+        Intent(this, DiaryMainActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    startActivityWithAnimation(intent, 0, 0)
 }
 
 fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUTION_MODE) == EXECUTION_MODE_ACCESS_FROM_OUTSIDE
