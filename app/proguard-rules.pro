@@ -5,23 +5,13 @@
 -keep class com.simplemobiletools.** { *; }
 -dontwarn com.simplemobiletools.**
 
--keep class com.werb.** { *; }
--dontwarn com.werb.**
-
--keep class androidx.renderscript.** { *; }
--dontwarn androidx.renderscript.**
-
+# Guava is not declared directly any more; it still arrives through google-http-client,
+# which the Drive/Calendar REST clients use.
 -keep class com.google.common.** { *; }
 -dontwarn com.google.common.**
 
 -keep class com.google.api.** { *; }
 -dontwarn com.google.api.**
-
--keep class org.apache.commons.** { *; }
--dontwarn org.apache.commons.**
-
--keep class org.apache.http.** { *; }
--dontwarn org.apache.http.**
 
 -keep class com.github.mikephil.charting.** { *; }
 -dontwarn com.github.mikephil.charting.**
@@ -32,6 +22,8 @@
 
 -keepattributes Signature
 -keepattributes Annotation
+
+# OkHttp/Okio come with Retrofit, which only the `lab` flavor uses.
 -keep class okhttp3.** { *; }
 -keep interface okhttp3.** { *; }
 -dontwarn okhttp3.**
@@ -41,21 +33,14 @@
 
 -keep class jp.wasabeef.glide.** { *; }
 
--keep class org.apache.poi.** { *; }
--dontwarn org.apache.poi.**
-
 -dontwarn java.awt.**
 -dontwarn javax.swing.**
 -dontwarn javax.imageio.**
 
 -dontwarn kotlinx.coroutines.flow.**inlined**
 
--dontwarn com.ibm.icu.**
+# jasypt stays a dependency and ships web helper classes that need servlet/spring.
 -dontwarn org.jasypt.web.**
-
--dontwarn com.caverock.androidsvg.SVG
--dontwarn com.caverock.androidsvg.SVGParseException
--dontwarn pl.droidsonroids.gif.GifDrawable
 
 -keep class retrofit2.** { *; }
 -dontwarn retrofit2.**
@@ -67,6 +52,5 @@
 -keep class com.google.gson.reflect.TypeToken { *; }
 -keep class * extends com.google.gson.reflect.TypeToken
 
-# Keep your data classes used with Gson (replace with your actual package)
+# Keep your data classes used with Gson
 -keep class me.blog.korn123.easydiary.models.** { *; }
--keep class your.package.name.data.** { *; }

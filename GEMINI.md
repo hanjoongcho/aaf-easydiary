@@ -94,7 +94,7 @@ This document outlines the coding standards, architecture rules, and guidelines 
   * **DO NOT add external utility libraries (e.g., Apache Commons, Guava)** for operations that can be accomplished via Kotlin Stdlib or AndroidX KTX.
   * Utilize built-in Kotlin extension functions (`isNullOrEmpty()`, `use { }`, `readText()`, etc.) for string manipulation, I/O processing, and collection handling.
   * Refactor existing code that relies on legacy utility libraries (`StringUtils`, `IOUtils`, etc.) to equivalent Kotlin Stdlib methods.
-  * **Current state:** `org.apache.commons` is no longer used anywhere. `com.google.guava` is still declared in `app/build.gradle.kts` (`libs.google.guava`) but has no code use; it is a removal candidate. Do not start using it: write the Kotlin Stdlib or AndroidX equivalent instead.
+  * **Current state:** `org.apache.commons` is no longer used anywhere. `com.google.guava` is no longer declared in `app/build.gradle.kts`; it only arrives transitively through the Google API client stack. Do not start using it: write the Kotlin Stdlib or AndroidX equivalent instead.
 
 ## 7. Asynchronous & Data Stream Processing
 
