@@ -1,0 +1,46 @@
+name: FOSS Release CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foss-release-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assemble-foss-release:
+    name: assembleFossRelease (no secrets)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Assemble fossRelease with CI applicationId
+        run: ./gradlew assembleFossRelease -PciBuild=true --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: easy-diary-foss-release-ci
+          path: app/build/outputs/apk/foss/release/*.apk
+          retention-days: 14
+          if-no-files-found: error
