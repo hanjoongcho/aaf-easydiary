@@ -13,6 +13,10 @@ val appCompileSdk = 37
 val appVersionCode = 359
 val appVersionName = "1.4.359.202612xx0"
 
+// CI(GitHub Actions 등)에서 서명 키 없이 fossRelease APK를 만들기 위한 스위치.
+// -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, gmsProdRelease)는 기존과 동일하다.
+val isCiBuild = providers.gradleProperty("ciBuild").orNull?.toBoolean() ?: false
+
 // AGP 9.0+ / 10.0+ 대응을 위한 ApplicationExtension 적용
 configure<ApplicationExtension> {
     compileSdk = appCompileSdk
@@ -33,6 +37,11 @@ configure<ApplicationExtension> {
             storePassword = properties.getProperty("storePassword", "")
         }
     }
+
+    // 서명 키(local.properties 의 storeFile, 없으면 dummy.jks)가 없는 CI 환경에서는
+    // AGP 기본 debug 서명으로 폴백한다. -PciBuild=true 가 아니면 기존과 같이 config 를 쓴다.
+    val releaseKeyStoreFile = file(properties.getProperty("storeFile", "dummy.jks"))
+    val buildSigningConfig = if (isCiBuild && !releaseKeyStoreFile.exists()) "debug" else "config"
 
     defaultConfig {
         applicationId = "me.blog.korn123.easydiary"
@@ -60,6 +69,11 @@ configure<ApplicationExtension> {
             dimension = "mode"
             buildConfigField("Boolean", "IS_FOSS", "true")
             buildConfigField("Boolean", "IS_LAB", "false")
+            if (isCiBuild) {
+                // 기존 labRelease(me.blog.korn123.easydiary)와 나란히 설치할 수 있도록 패키지를 분리한다.
+                applicationIdSuffix = ".ci.foss"
+                versionNameSuffix = "-ci.foss"
+            }
         }
         create("lab") {
             dimension = "mode"
@@ -106,7 +120,7 @@ configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("config")
+            signingConfig = signingConfigs.getByName(buildSigningConfig)
         }
         getByName("debug") {
             isMinifyEnabled = false
@@ -114,7 +128,7 @@ configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("config")
+            signingConfig = signingConfigs.getByName(buildSigningConfig)
         }
     }
 
@@ -145,7 +159,8 @@ configure<ApplicationExtension> {
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
-            output.outputFileName.set("app-${variant.name}-$appVersionName.apk")
+            val fileNameSuffix = if (isCiBuild) "-ci.foss" else ""
+            output.outputFileName.set("app-${variant.name}-$appVersionName$fileNameSuffix.apk")
         }
     }
 }
