@@ -39,6 +39,14 @@
 
 -dontwarn kotlinx.coroutines.flow.**inlined**
 
+# Markwon's image module ships optional SVG/GIF decoders that reference libraries we do not bundle.
+-dontwarn com.caverock.androidsvg.SVG
+-dontwarn com.caverock.androidsvg.SVGParseException
+-dontwarn pl.droidsonroids.gif.GifDrawable
+
+# jasypt normalizes through ICU4J when it is on the classpath.
+-dontwarn com.ibm.icu.**
+
 # jasypt stays a dependency and ships web helper classes that need servlet/spring.
 -dontwarn org.jasypt.web.**
 
