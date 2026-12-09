@@ -1096,6 +1096,7 @@
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d件</string>
     <string name="task_todo_count_format">(未完了タスク: %d件)</string>
+    <string name="task_todo_none">未完了のタスクはありません</string>
     <string name="no_written_diary">書かれた日記はありません。</string>
     <string name="dismiss">閉じる</string>
     <string name="sd_card_otg_same">SDカードとOTGデバイスのパスを同じにすることはできません</string>

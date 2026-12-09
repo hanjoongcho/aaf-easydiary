@@ -1096,6 +1096,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d entries</string>
     <string name="task_todo_count_format">(Incomplete Tasks: %d)</string>
+    <string name="task_todo_none">No tasks in progress</string>
     <string name="no_written_diary">There is no written diary.</string>
     <string name="dismiss">Dismiss</string>
     <string name="sd_card_otg_same">SD card and OTG device paths cannot be the same</string>

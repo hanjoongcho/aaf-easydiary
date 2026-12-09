@@ -1096,6 +1096,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d entradas</string>
     <string name="task_todo_count_format">(Tareas pendientes: %d)</string>
+    <string name="task_todo_none">No hay tareas pendientes</string>
     <string name="no_written_diary">No hay diario escrito.</string>
     <string name="dismiss">Descartar</string>
     <string name="sd_card_otg_same">Las rutas de la tarjeta SD y del dispositivo OTG no pueden ser iguales</string>

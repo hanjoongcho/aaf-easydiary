@@ -23,8 +23,8 @@
                     The unfinished task count. Only this chip opens the list of unfinished diaries, the
                     toolbar around it takes no touch. The pill background, its stroke, the ripple and the
                     colours are applied in DiaryMainActivity#updateTaskTodoChip so that they stay readable
-                    against every primary colour, and the chip drops the pill and the chevron when there
-                    is nothing to open.
+                    against every primary colour. The chip is hidden when there is no unfinished task to
+                    open, and the toolbar subtitle of DiaryMainActivity#updateSubtitle reports that state.
                 -->
                 <LinearLayout
                     android:id="@+id/layout_task_todo_chip"

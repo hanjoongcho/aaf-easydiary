@@ -1096,6 +1096,7 @@
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d प्रविष्टियाँ</string>
     <string name="task_todo_count_format">(अपूर्ण कार्य: %d)</string>
+    <string name="task_todo_none">कोई अपूर्ण कार्य नहीं</string>
     <string name="no_written_diary">कोई लिखी हुई डायरी नहीं है।</string>
     <string name="dismiss">खारिज करें</string>
     <string name="sd_card_otg_same">SD कार्ड और OTG डिवाइस पथ समान नहीं हो सकते</string>

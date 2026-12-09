@@ -1096,6 +1096,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="search_index_format">%1$d / %2$d</string>
     <string name="diary_count_format">%d Einträge</string>
     <string name="task_todo_count_format">(Offene Aufgaben: %d)</string>
+    <string name="task_todo_none">Keine offenen Aufgaben</string>
     <string name="no_written_diary">Es gibt kein geschriebenes Tagebuch.</string>
     <string name="dismiss">Verwerfen</string>
     <string name="sd_card_otg_same">SD-Karten- und OTG-Gerätepfade können nicht identisch sein</string>
