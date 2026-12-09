@@ -62,6 +62,9 @@ object GoogleCalendarUtils {
                 "ऋतु",
                 // Russian (ru.#holiday)
                 "памятная дата",
+                // Indonesian (id.#holiday)
+                "peringatan",
+                "musim",
             )
         return nonPublicKeywords.none { keyword -> description.contains(keyword, ignoreCase = true) }
     }
