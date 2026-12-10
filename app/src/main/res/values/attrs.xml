@@ -11,6 +11,32 @@
     <declare-styleable name="ItemCardView">
         <attr name="applyAdditionHorizontalMargin" format="boolean" />
     </declare-styleable>
+    <!--
+        Attributes of views.FastScrollRecyclerView, the in-app fast scroller. The names and formats
+        are the ones the recycler_fast_scroll style and the layouts already use, so the style keeps
+        working unchanged now that the third-party scroller is gone.
+    -->
+    <declare-styleable name="FastScrollRecyclerView">
+        <attr name="fastScrollThumbColor" format="reference|color" />
+        <attr name="fastScrollThumbInactiveColor" format="reference|color" />
+        <attr name="fastScrollTrackColor" format="reference|color" />
+        <attr name="fastScrollPopupBgColor" format="reference|color" />
+        <attr name="fastScrollPopupTextColor" format="reference|color" />
+        <attr name="fastScrollPopupTextSize" format="reference|dimension" />
+        <attr name="fastScrollPopupBackgroundSize" format="reference|dimension" />
+        <attr name="fastScrollPopupTextVerticalAlignmentMode" format="enum">
+            <enum name="text_bounds" value="0" />
+            <enum name="font_metrics" value="1" />
+        </attr>
+        <attr name="fastScrollPopupPosition" format="enum">
+            <enum name="adjacent" value="0" />
+            <enum name="center" value="1" />
+        </attr>
+        <attr name="fastScrollAutoHide" format="reference|boolean" />
+        <attr name="fastScrollAutoHideDelay" format="reference|integer" />
+        <attr name="fastScrollEnableThumbInactiveColor" format="reference|boolean" />
+        <attr name="fastScrollThumbEnabled" format="reference|boolean" />
+    </declare-styleable>
     <declare-styleable name="FixedTextView">
         <attr name="applyGlobalSize" format="boolean" />
         <attr name="applyGlobalColor" format="boolean" />
