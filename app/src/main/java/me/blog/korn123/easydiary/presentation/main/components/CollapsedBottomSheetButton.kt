@@ -42,12 +42,11 @@ fun CollapsedBottomSheetButton(
         modifier =
             modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(0.dp, 10.dp, 16.dp, 10.dp)
                 .onGloballyPositioned { coordinates ->
                     onHeightChanged(with(density) { coordinates.size.height.toDp() })
-                },
+                }.navigationBarsPadding()
+                .imePadding()
+                .padding(0.dp, 10.dp, 16.dp, 10.dp),
         contentAlignment = Alignment.BottomEnd,
     ) {
         CustomElevatedButton(
