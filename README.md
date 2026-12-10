@@ -1,6 +1,6 @@
-# Easy Diary
+**English** | [한국어](README_ko.md) | [Wiki](https://github.com/hanjoongcho/aaf-easydiary/wiki)
 
-**English** · [한국어](README_ko.md)
+# Easy Diary
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
@@ -68,7 +68,20 @@ As of 2023, user manuals are available on Notion and YouTube.
 Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Previews (v1.4.359.202612xx0 ~ Present)
-Coming soon.
+### Custom Themes
+https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
+
+### Custom Symbols
+https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b
+
+### Attach Photos
+https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
+
+### Post Card
+https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
+
+### Dashboard
+https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## Previews (2018 ~ 2026)
 ### Overview
@@ -215,6 +228,13 @@ Special thanks to everyone who helped translate this app. Currently supported la
 ## License
 * [Easy Diary License][LICENSE]  
 * [Third-Party License][THIRDPARTY.md]
+
+## Other Apps by the Developer (Ad-Free & No In-App Purchases)
+
+These apps by the same developer have no ads and no in-app purchases. They need neither an account nor a network connection: everything is stored on the device.
+
+* [vocabook](https://github.com/hanjoongcho/vocabook) — [Web](https://hanjoongcho.github.io/vocabook/): an English vocabulary app built with Jetpack Compose. Add words by hand or import them as CSV, then learn them with flashcards, pronunciation, multiple-choice and spelling quizzes, a wrong-answer notebook and spaced repetition.
+* [gugudan](https://github.com/hanjoongcho/gugudan) — [Web](https://hanjoongcho.github.io/gugudan/): a multiplication-table game built with Jetpack Compose. Practise one table at a time, take random quizzes or a 60-second time attack, and compete in the on-device hall of fame.
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE

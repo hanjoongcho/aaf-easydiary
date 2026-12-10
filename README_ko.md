@@ -1,6 +1,6 @@
-# Easy Diary
+**한국어** | [English](README.md) | [위키](https://github.com/hanjoongcho/aaf-easydiary/wiki)
 
-[English](README.md) · **한국어**
+# Easy Diary
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
@@ -68,7 +68,20 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 백업 및 복구, 잠금, 심벌·태그, 스케줄은 **[위키 홈](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에 자세히 정리되어 있습니다.
 
 ## 미리보기 (v1.4.359.202612xx0 ~ 현재)
-Coming soon.
+### 커스텀 테마
+https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
+
+### 커스텀 심벌
+https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b
+
+### 사진 첨부
+https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
+
+### 포스트 카드
+https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
+
+### 대시보드
+https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## 미리보기 (2018 ~ 2026)
 ### 개요
@@ -215,6 +228,13 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 ## 라이선스
 * [Easy Diary 라이선스][LICENSE]  
 * [서드파티 라이선스][THIRDPARTY.md]
+
+## 광고, 인앱 결제가 완벽하게 없는 개발자의 다른 앱 소개
+
+같은 개발자가 만든 다른 앱입니다. 광고와 인앱 결제가 없고, 계정 로그인도 네트워크 연결도 필요 없이 모든 데이터를 기기 안에만 저장합니다.
+
+* [vocabook](https://github.com/hanjoongcho/vocabook) — [웹 소개](https://hanjoongcho.github.io/vocabook/): Jetpack Compose로 만든 영어 단어장 앱. 단어를 직접 입력하거나 CSV로 한꺼번에 가져와 플래시카드, 발음 듣기, 4지선다·스펠링 퀴즈, 오답 노트, 복습 주기(SRS)로 외웁니다.
+* [gugudan](https://github.com/hanjoongcho/gugudan) — [웹 소개](https://hanjoongcho.github.io/gugudan/): Jetpack Compose로 만든 구구단 게임 앱. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드와 기기 안 명예의 전당을 제공합니다.
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE
