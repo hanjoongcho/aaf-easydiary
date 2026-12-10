@@ -173,12 +173,6 @@ ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-// PhotoView 2.1.3 still declares com.android.support:support-core-utils (its replacement is
-// P3 of #359), so this pre-AndroidX guard has to stay until that library goes.
-configurations.all {
-    exclude(group = "com.android.support")
-}
-
 dependencies {
     // androidx
     implementation(libs.androidx.appcompat)
@@ -247,7 +241,6 @@ dependencies {
     //noinspection NewerVersionAvailable
     implementation(libs.id.zelory.compressor) // Version Change Prohibited
     implementation(libs.com.github.philjay.mpandroidchart)
-    implementation(libs.com.github.chrisbanes.photoview)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
     implementation(libs.com.github.skydoves.landscapist.glide)
     implementation(libs.jp.wasabeef.glide.transformations) {
@@ -278,6 +271,9 @@ dependencies {
     androidTestImplementation(libs.androidx.test.ext.junit.ktx)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.espresso.core) {
+        // Leftover of the support-library era: Espresso 3.7.0 declares no com.android.support
+        // artifact, but the androidTest classpath is not resolved by the FOSS Release CI, so
+        // dropping this guard waits for a pass that can check that classpath.
         exclude(group = "com.android.support", module = "support-annotations")
     }
 

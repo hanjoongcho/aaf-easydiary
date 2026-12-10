@@ -26,20 +26,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.github.chrisbanes.photoview.PhotoView
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
+import me.blog.korn123.easydiary.presentation.components.ZoomableImage
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.FontUtils
-import me.blog.korn123.easydiary.utils.applyDynamicScaleLevels
-import me.blog.korn123.easydiary.utils.disableDynamicScaleLevels
-import me.blog.korn123.easydiary.utils.enableDynamicScaleLevels
 import java.io.File
-
-// PhotoView reports its supplementary scale, so anything above this means the photo is zoomed.
-private const val ZOOMED_SCALE_THRESHOLD = 1.01f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -125,40 +119,10 @@ fun PostcardViewPagerScreen(
                         }
 
                     if (bitmap != null) {
-                        AndroidView(
+                        ZoomableImage(
+                            bitmap = bitmap,
                             modifier = Modifier.fillMaxSize(),
-                            factory = { viewContext ->
-                                PhotoView(viewContext).apply {
-                                    setImageBitmap(bitmap)
-                                    tag = postcardFile.path
-                                    enableDynamicScaleLevels()
-                                    setOnMatrixChangeListener {
-                                        val isZoomed = scale > ZOOMED_SCALE_THRESHOLD
-                                        if (zoomedPages[page] != isZoomed) {
-                                            zoomedPages[page] = isZoomed
-                                        }
-                                    }
-                                }
-                            },
-                            update = { photoView ->
-                                // setImageBitmap() resets PhotoView's zoom/pan matrix, so it must
-                                // only run when the bitmap for this page actually changed.
-                                if (photoView.tag != postcardFile.path) {
-                                    photoView.setImageBitmap(bitmap)
-                                    photoView.tag = postcardFile.path
-                                }
-                                // A new photo can need a different zoom range than the one before it.
-                                photoView.applyDynamicScaleLevels()
-                            },
-                            onRelease = { photoView ->
-                                photoView.disableDynamicScaleLevels()
-                                photoView.setOnMatrixChangeListener(null)
-                                photoView.tag = null
-                                zoomedPages.remove(page)
-                                photoView.setImageDrawable(null)
-                                photoView.clearAnimation()
-                                photoView.animate().cancel()
-                            },
+                            onZoomChanged = { isZoomed -> zoomedPages[page] = isZoomed },
                         )
                     } else {
                         val errorMessage = stringResource(id = R.string.photo_view_error_info)
