@@ -18,6 +18,13 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
 
 /**
+ * Room the diary list keeps above the button on top of the button's own bounds, so that the last card of the list
+ * comes to rest above the button instead of sitting glued to it. The button reports the bounds it draws in, the
+ * 10dp of air it already holds above itself included, and this is the space the list adds to those bounds.
+ */
+val COLLAPSED_BUTTON_CLEARANCE = 12.dp
+
+/**
  * The bottom sheet in its collapsed state: the sheet is put away and only this floating button stays at the
  * bottom end of the screen, above the navigation bar. Tapping it brings the sheet back.
  *
@@ -35,12 +42,11 @@ fun CollapsedBottomSheetButton(
         modifier =
             modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .padding(0.dp, 10.dp, 16.dp, 10.dp)
                 .onGloballyPositioned { coordinates ->
                     onHeightChanged(with(density) { coordinates.size.height.toDp() })
-                },
+                }.navigationBarsPadding()
+                .imePadding()
+                .padding(0.dp, 10.dp, 16.dp, 10.dp),
         contentAlignment = Alignment.BottomEnd,
     ) {
         CustomElevatedButton(
