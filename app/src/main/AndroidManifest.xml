@@ -227,8 +227,11 @@
             android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true">
+            <!-- android.support.FILE_PROVIDER_PATHS is correct even with androidx.core.content.FileProvider:
+                 that class still reads META_DATA_FILE_PROVIDER_PATHS = "android.support.FILE_PROVIDER_PATHS"
+                 and throws "Missing android.support.FILE_PROVIDER_PATHS meta-data" for any other key. -->
             <meta-data
-                android:name="androidx.core.FILE_PROVIDER_PATHS"
+                android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_paths" />
         </provider>
 
