@@ -15,6 +15,7 @@ import me.blog.korn123.easydiary.adapters.GalleryAdapter
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
+import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
 import javax.inject.Inject
@@ -59,16 +60,19 @@ class GalleryViewPagerViewModel @Inject constructor(
             val files = photoDirectory.listFiles() ?: return@withContext emptyList()
 
             val diaryMap = mutableMapOf<String, Diary>()
-            diaryRepository.getDiariesWithPhotos().forEach { diary ->
-                diary.photoUris.forEach { photo ->
-                    photo.photoUri?.let { uri ->
-                        val fileName = uri.substringAfterLast('/')
-                        if (!diaryMap.containsKey(fileName)) {
-                            diaryMap[fileName] = diary
+            diaryRepository
+                .getDiariesWithPhotos()
+                .filter { it.originDiaryId == DiaryEditingConstants.DIARY_ORIGIN_SEQUENCE_INIT }
+                .forEach { diary ->
+                    diary.photoUris.forEach { photo ->
+                        photo.photoUri?.let { uri ->
+                            val fileName = uri.substringAfterLast('/')
+                            if (!diaryMap.containsKey(fileName)) {
+                                diaryMap[fileName] = diary
+                            }
                         }
                     }
                 }
-            }
 
             files
                 .map { file ->
