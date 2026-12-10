@@ -121,6 +121,7 @@ class DevActivity : BaseDevActivity() {
                                             .weight(1f)
 
                                     RefactoringBacklog(settingCardModifier, maxItemsInEachRow)
+                                    SampleDiaryData(settingCardModifier, maxItemsInEachRow, viewModel)
                                     ExportRealmToJson(
                                         settingCardModifier,
                                         maxItemsInEachRow,

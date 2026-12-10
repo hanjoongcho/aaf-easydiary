@@ -91,6 +91,15 @@ interface DiaryRepository {
 
     suspend fun insertDiary(diary: Diary)
 
+    /**
+     * Writes [diary] and returns the sequence the database gave that entry.
+     *
+     * A caller that has to name the entry it just wrote needs the sequence: the dev console's sample diary seeder
+     * keeps the sequences of what it wrote, so the `Delete sample diaries` button can remove exactly those entries
+     * and leave the diaries the user wrote alone.
+     */
+    suspend fun addDiary(diary: Diary): Long
+
     suspend fun insertTemporaryDiary(diary: Diary)
 
     suspend fun duplicateDiary(diary: Diary)
