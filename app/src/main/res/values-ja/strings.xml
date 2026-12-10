@@ -1007,7 +1007,7 @@
     <string name="schedule_diary_writing_description">日記を書く\n日記作成スケジュールを登録します。\nスケジュールが登録されると、設定された日時に応じて通知メッセージが表示されます。</string>
     <string name="schedule_backup_local_description">日記のバックアップ (アプリの内部ストレージ、データベースのみ — 写真なし)
 スケジュールを登録すると、設定された日時に従って添付写真を除くデータベースファイルをアプリの内部ストレージにバックアップし、操作の結果を通知メッセージとして提供します。Easy Diary 以外のアプリやフォルダ同期ツールからは参照できません。</string>
-    <string name="schedule_empty_message">設定されているスケジュール情報はありません。\n右上のプラスボタンをクリックして、新しいスケジュールを追加します。</string>
+    <string name="schedule_empty_message">設定されているスケジュール情報はありません。\n右下のプラスボタンをクリックして、新しいスケジュールを追加します。</string>
     <string name="schedule_new">新しいスケジュール</string>
     <string name="permission_confirmation_dialog_title">承認をリクエスト</string>
     <string name="permission_confirmation_dialog_message">Easy Diaryを使用するには認証が必要です。</string>
