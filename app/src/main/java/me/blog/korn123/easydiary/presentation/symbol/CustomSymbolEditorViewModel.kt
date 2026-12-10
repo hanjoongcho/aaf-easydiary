@@ -19,6 +19,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
+import me.blog.korn123.easydiary.extensions.applyExifOrientation
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
 import java.util.UUID
@@ -309,7 +310,13 @@ class CustomSymbolEditorViewModel
                 BitmapFactory.decodeFile(file.absolutePath, bounds)
                 if (bounds.outWidth < 1 || bounds.outHeight < 1) return null
                 val options = BitmapFactory.Options().apply { inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight) }
-                BitmapFactory.decodeFile(file.absolutePath, options)
+                val decoded = BitmapFactory.decodeFile(file.absolutePath, options) ?: return null
+                // The preview is turned the way the stored icon is: the repository applies the EXIF orientation before it
+                // crops, so a photo of a symbol taken with the phone on its side previews upright instead of sideways
+                // and showing a different crop than the one that is saved (#359 P3.6).
+                val upright = decoded.applyExifOrientation(file.absolutePath)
+                if (upright !== decoded) decoded.recycle()
+                upright
             } catch (e: OutOfMemoryError) {
                 null
             } catch (e: Exception) {
