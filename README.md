@@ -69,7 +69,19 @@ Backup and restore, the app lock, symbols and tags, and schedules are described 
 
 ## Previews (v1.4.359.202612xx0 ~ Present)
 ### Custom Themes
-https://github.com/user-attachments/assets/ffbaa71a-4bd4-4028-8537-2e8c401d6c70
+https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
+
+### Custom Symbols
+https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b
+
+### Attach Photos
+https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
+
+### Post Card
+https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
+
+### Dashboard
+https://github.com/user-attachments/assets/a693609f-634a-4686-ba56-1e401282864e
 
 ## Previews (2018 ~ 2026)
 ### Overview
