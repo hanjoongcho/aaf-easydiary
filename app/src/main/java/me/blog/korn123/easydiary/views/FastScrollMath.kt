@@ -12,6 +12,12 @@ import kotlin.math.roundToInt
  * (the diary list and the gallery/postcard grids) already implements.
  */
 internal object FastScrollMath {
+    /** Adapter position and offset that show the row a dragged thumb points at. */
+    data class DragTarget(
+        val position: Int,
+        val offset: Int,
+    )
+
     /**
      * How far the list is scrolled, from `0f` (top) to `1f` (bottom).
      *
@@ -74,5 +80,44 @@ internal object FastScrollMath {
     ): Int {
         if (itemCount <= 1) return 0
         return ((itemCount - 1) * progress.coerceIn(0f, 1f)).roundToInt().coerceIn(0, itemCount - 1)
+    }
+
+    /**
+     * Rows a list of [itemCount] items makes up when the layout shows [spanCount] items side by side.
+     */
+    fun rowCount(
+        itemCount: Int,
+        spanCount: Int,
+    ): Int {
+        if (itemCount <= 0) return 0
+        val span = spanCount.coerceAtLeast(1)
+        return (itemCount + span - 1) / span
+    }
+
+    /**
+     * Row to show when the thumb is dragged to [progress], as the pair
+     * `LinearLayoutManager.scrollToPositionWithOffset()` takes: the first item of the row and how
+     * far that row is scrolled above the top of the viewport (a negative offset, at most one
+     * [rowHeight]).
+     *
+     * The rows are spread evenly over the whole list instead of following the real (and possibly
+     * uneven) item heights, which is what lets one jump reach any position: dragging then lands
+     * close to the finger and never walks the list through every item in between.
+     */
+    fun dragTarget(
+        progress: Float,
+        itemCount: Int,
+        spanCount: Int,
+        rowHeight: Float,
+    ): DragTarget? {
+        if (itemCount <= 0) return null
+        val span = spanCount.coerceAtLeast(1)
+        val rows = rowCount(itemCount, span)
+        val row = progress.coerceIn(0f, 1f) * rows
+        val rowIndex = row.toInt().coerceIn(0, rows - 1)
+        val rowFraction = (row - rowIndex).coerceIn(0f, 1f)
+        val position = (rowIndex * span).coerceIn(0, itemCount - 1)
+        val offset = if (rowHeight > 0f) -(rowFraction * rowHeight) else 0f
+        return DragTarget(position = position, offset = offset.roundToInt())
     }
 }

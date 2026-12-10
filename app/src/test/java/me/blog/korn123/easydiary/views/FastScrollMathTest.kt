@@ -1,6 +1,8 @@
 package me.blog.korn123.easydiary.views
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FastScrollMathTest {
@@ -106,5 +108,63 @@ class FastScrollMathTest {
     fun sectionPositionIsClampedForOutOfRangeProgress() {
         assertEquals(0, FastScrollMath.sectionPosition(progress = -0.5f, itemCount = 10))
         assertEquals(9, FastScrollMath.sectionPosition(progress = 1.5f, itemCount = 10))
+    }
+
+    @Test
+    fun rowsFollowTheSpanCount() {
+        assertEquals(0, FastScrollMath.rowCount(itemCount = 0, spanCount = 2))
+        assertEquals(100, FastScrollMath.rowCount(itemCount = 100, spanCount = 1))
+        assertEquals(50, FastScrollMath.rowCount(itemCount = 100, spanCount = 2))
+        assertEquals(51, FastScrollMath.rowCount(itemCount = 101, spanCount = 2))
+        assertEquals(100, FastScrollMath.rowCount(itemCount = 100, spanCount = 0))
+    }
+
+    @Test
+    fun dragStartsOnTheFirstItemAndEndsOnTheLastRow() {
+        assertEquals(FastScrollMath.DragTarget(0, 0), FastScrollMath.dragTarget(0f, 100, 1, 50f))
+        // Progress 1 is one row past the last one, which the end of the content brings back into view.
+        assertEquals(FastScrollMath.DragTarget(99, -50), FastScrollMath.dragTarget(1f, 100, 1, 50f))
+    }
+
+    @Test
+    fun dragLandsOnTheRowUnderTheFinger() {
+        assertEquals(FastScrollMath.DragTarget(50, 0), FastScrollMath.dragTarget(0.5f, 100, 1, 50f))
+        // Half a row past the middle: the row is scrolled 25 px above the top of the viewport.
+        assertEquals(FastScrollMath.DragTarget(25, -25), FastScrollMath.dragTarget(0.255f, 100, 1, 50f))
+    }
+
+    @Test
+    fun dragTargetOfAGridStartsAtTheFirstItemOfTheRow() {
+        // 101 items in two columns: 51 rows, row 25 starts at item 50.
+        assertEquals(FastScrollMath.DragTarget(50, -25), FastScrollMath.dragTarget(0.5f, 101, 2, 50f))
+        // The last row of an odd list starts on the item before the last one.
+        assertEquals(FastScrollMath.DragTarget(2, -50), FastScrollMath.dragTarget(1f, 3, 2, 50f))
+    }
+
+    @Test
+    fun dragTargetIsClampedForOutOfRangeProgressAndUnknownRowHeight() {
+        assertEquals(FastScrollMath.DragTarget(0, 0), FastScrollMath.dragTarget(-0.4f, 100, 1, 50f))
+        assertEquals(FastScrollMath.DragTarget(99, -50), FastScrollMath.dragTarget(1.6f, 100, 1, 50f))
+        assertEquals(FastScrollMath.DragTarget(50, 0), FastScrollMath.dragTarget(0.505f, 100, 1, 0f))
+    }
+
+    @Test
+    fun dragTargetOfAnEmptyListIsNothing() {
+        assertNull(FastScrollMath.dragTarget(0f, 0, 1, 50f))
+        assertNull(FastScrollMath.dragTarget(0.5f, 0, 2, 50f))
+    }
+
+    @Test
+    fun draggingToAnyProgressStaysInsideTheList() {
+        listOf(1, 2, 3, 7, 100, 4_321).forEach { itemCount ->
+            listOf(1, 2, 3).forEach { spanCount ->
+                (0..20).forEach { step ->
+                    val target = FastScrollMath.dragTarget(step / 20f, itemCount, spanCount, 120f)!!
+                    assertTrue(target.position in 0 until itemCount)
+                    assertTrue(target.position % (if (spanCount <= itemCount) spanCount else 1) == 0)
+                    assertTrue(target.offset in -120..0)
+                }
+            }
+        }
     }
 }
