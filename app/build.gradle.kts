@@ -243,9 +243,6 @@ dependencies {
     implementation(libs.com.github.philjay.mpandroidchart)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
     implementation(libs.com.github.skydoves.landscapist.glide)
-    implementation(libs.jp.wasabeef.glide.transformations) {
-        exclude(group = "com.github.bumptech.glide", module = "glide")
-    }
     implementation(libs.org.jasypt.jasypt)
     implementation(libs.net.lingala.zip4j)
 

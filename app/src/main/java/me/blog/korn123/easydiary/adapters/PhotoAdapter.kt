@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.adapters
 
 import android.app.Activity
 import android.content.Context
+import android.graphics.Bitmap
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,18 +11,24 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.MultiTransformation
+import com.bumptech.glide.load.Transformation
+import com.bumptech.glide.load.resource.bitmap.BitmapTransformation
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.bumptech.glide.request.RequestOptions
-import jp.wasabeef.glide.transformations.BitmapTransformation
-import jp.wasabeef.glide.transformations.CropTransformation
-import jp.wasabeef.glide.transformations.GrayscaleTransformation
-import jp.wasabeef.glide.transformations.gpu.*
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.PostcardActivity
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.fragments.PhotoFlexItemOptionFragment
+import me.blog.korn123.easydiary.helper.BrightnessTransformation
+import me.blog.korn123.easydiary.helper.ContrastTransformation
+import me.blog.korn123.easydiary.helper.GrayscaleTransformation
+import me.blog.korn123.easydiary.helper.InvertTransformation
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL
+import me.blog.korn123.easydiary.helper.PhotoCropTransformation
+import me.blog.korn123.easydiary.helper.PixelationTransformation
+import me.blog.korn123.easydiary.helper.SepiaTransformation
+import me.blog.korn123.easydiary.helper.VignetteTransformation
 import kotlin.math.ceil
 import kotlin.math.sqrt
 
@@ -146,28 +153,36 @@ class PhotoAdapter(
         }
 
         companion object {
-            fun getCropType(viewMode: Int): CropTransformation.CropType? =
+            fun getCropType(viewMode: Int): PhotoCropTransformation.CropType? =
                 when (viewMode) {
-                    1 -> CropTransformation.CropType.TOP
-                    2 -> CropTransformation.CropType.CENTER
-                    3 -> CropTransformation.CropType.BOTTOM
+                    1 -> PhotoCropTransformation.CropType.TOP
+                    2 -> PhotoCropTransformation.CropType.CENTER
+                    3 -> PhotoCropTransformation.CropType.BOTTOM
                     else -> null
                 }
 
-            private fun createBitmapTransformation(filterMode: Int): BitmapTransformation =
+            /**
+             * The index of `options_spinner_filter_mode`: 0 is `No Filter`, then Sepia, Contrast, Invert,
+             * Pixelation, Brightness, Vignette and Gray Scale at 1..7. The array is in the same order in
+             * every locale, so the index alone decides the filter.
+             */
+            private fun createBitmapTransformation(filterMode: Int): BitmapTransformation? =
                 when (filterMode) {
-                    1 -> ToonFilterTransformation()
-                    2 -> SepiaFilterTransformation()
-                    3 -> ContrastFilterTransformation()
-                    4 -> InvertFilterTransformation()
-                    5 -> PixelationFilterTransformation()
-                    6 -> SketchFilterTransformation()
-                    7 -> SwirlFilterTransformation()
-                    8 -> BrightnessFilterTransformation()
-                    9 -> KuwaharaFilterTransformation()
-                    10 -> VignetteFilterTransformation()
-                    else -> GrayscaleTransformation()
+                    1 -> SepiaTransformation()
+                    2 -> ContrastTransformation()
+                    3 -> InvertTransformation()
+                    4 -> PixelationTransformation()
+                    5 -> BrightnessTransformation()
+                    6 -> VignetteTransformation()
+                    7 -> GrayscaleTransformation()
+                    else -> null
                 }
+
+            private fun createCropTransformation(
+                viewMode: Int,
+                width: Int,
+                height: Int,
+            ): PhotoCropTransformation? = getCropType(viewMode)?.let { PhotoCropTransformation(width, height, it) }
 
             fun applyOption(
                 context: Context,
@@ -186,57 +201,19 @@ class PhotoAdapter(
                 }
                 imageView.scaleType = ImageView.ScaleType.FIT_CENTER
 
-                val glide = Glide.with(context).load(photoUri)
-                val radius = (imageView.layoutParams.width * PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL).toInt()
-                when (viewMode) {
-                    0 -> {
-                        if (filterMode == 0) {
-                            glide
-                                .apply(RequestOptions().transform(MultiTransformation(RoundedCorners(radius))))
-                                .into(imageView)
-                        } else {
-                            glide
-                                .apply(
-                                    RequestOptions().transform(
-                                        MultiTransformation(createBitmapTransformation(filterMode), RoundedCorners(radius)),
-                                    ),
-                                ).into(imageView)
-                        }
-                    }
+                // The filter runs first and the crop cuts the result, the order the transformations were
+                // drawn in before: a vignette is measured from the middle of the whole photo, not of the crop.
+                val width = imageView.layoutParams.width
+                val height = imageView.layoutParams.height
+                val transformations = mutableListOf<Transformation<Bitmap>>()
+                createBitmapTransformation(filterMode)?.let { transformations.add(it) }
+                createCropTransformation(viewMode, width, height)?.let { transformations.add(it) }
+                transformations.add(RoundedCorners((width * PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL).toInt()))
 
-                    else -> {
-                        if (filterMode == 0) {
-                            glide
-                                .apply(
-                                    RequestOptions().transform(
-                                        MultiTransformation(
-                                            CropTransformation(
-                                                imageView.layoutParams.width,
-                                                imageView.layoutParams.height,
-                                                getCropType(viewMode),
-                                            ),
-                                            RoundedCorners(radius),
-                                        ),
-                                    ),
-                                ).into(imageView)
-                        } else {
-                            glide
-                                .apply(
-                                    RequestOptions().transform(
-                                        MultiTransformation(
-                                            createBitmapTransformation(filterMode),
-                                            CropTransformation(
-                                                imageView.layoutParams.width,
-                                                imageView.layoutParams.height,
-                                                getCropType(viewMode),
-                                            ),
-                                            RoundedCorners(radius),
-                                        ),
-                                    ),
-                                ).into(imageView)
-                        }
-                    }
-                }
+                Glide.with(context)
+                    .load(photoUri)
+                    .apply(RequestOptions().transform(MultiTransformation(transformations)))
+                    .into(imageView)
             }
         }
     }
