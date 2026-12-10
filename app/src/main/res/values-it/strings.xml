@@ -1007,7 +1007,7 @@
     <string name="schedule_diary_writing_description">Scrivi nel diario\nPianifica il momento in cui scrivere nel diario.\nQuando l\'attività pianificata viene salvata si genera un messaggio di notifica per data e orario selezionati.</string>
     <string name="schedule_backup_local_description">Backup del diario (Archivio interno dell\'app, solo database — senza foto)
 Salva il file del database, senza le foto allegate, nell\'archivio interno dell\'app secondo il giorno e l\'ora programmati e mostra il risultato come notifica. Solo Easy Diary può leggerlo, non uno strumento di sincronizzazione delle cartelle.</string>
-    <string name="schedule_empty_message">Nessuna attività pianificata.\nTocca il pulsante \+ in alto a destra per aggiungere una nuova attività.</string>
+    <string name="schedule_empty_message">Nessuna attività pianificata.\nTocca il pulsante \+ in basso a destra per aggiungere una nuova attività.</string>
     <string name="schedule_new">Nuovo programma</string>
     <string name="permission_confirmation_dialog_title">Richiedi autorizzazione</string>
     <string name="permission_confirmation_dialog_message">È richiesta l\'autorizzazione per utilizzare Easy Diary.</string>

@@ -1007,7 +1007,7 @@
     <string name="schedule_diary_writing_description">Tagebuch schreiben\nRegistrieren Sie den Zeitplan für das Tagebuchschreiben.\nWenn der Zeitplan registriert wird, wird eine Benachrichtigung entsprechend dem festgelegten Tag und der Uhrzeit bereitgestellt.</string>
     <string name="schedule_backup_local_description">Tagebuch-Backup (App-interner Speicher, nur Datenbank — keine Fotos)
 Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur geplanten Zeit im internen Speicher der App und meldet das Ergebnis als Benachrichtigung. Nur Easy Diary kann darauf zugreifen, ein Ordner-Synchronisierungswerkzeug nicht.</string>
-    <string name="schedule_empty_message">Es gibt keine festen Zeitplaninformationen.\nKlicken Sie auf die Plus-Schaltfläche oben rechts, um einen neuen Zeitplan hinzuzufügen.</string>
+    <string name="schedule_empty_message">Es gibt keine festen Zeitplaninformationen.\nKlicken Sie auf die Plus-Schaltfläche unten rechts, um einen neuen Zeitplan hinzuzufügen.</string>
     <string name="schedule_new">Neuer Zeitplan</string>
     <string name="permission_confirmation_dialog_title">Genehmigung beantragen</string>
     <string name="permission_confirmation_dialog_message">Für die Verwendung von Easy Diary ist eine Autorisierung erforderlich.</string>

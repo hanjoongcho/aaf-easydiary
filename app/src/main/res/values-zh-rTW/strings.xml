@@ -1007,7 +1007,7 @@
     <string name="schedule_diary_writing_description">Diary writing\nRegister the diary writing schedule.\nWhen the schedule is registered, a notification message is provided according to the set day and time.</string>
     <string name="schedule_backup_local_description">日記備份 (應用程式內部儲存空間，僅資料庫 — 不含照片)
 註冊排程後，會依設定的日期與時間將不含附加照片的資料庫檔案備份到應用程式內部儲存空間，並以通知訊息提供結果。Easy Diary 以外的應用程式與資料夾同步工具無法讀取。</string>
-    <string name="schedule_empty_message">There is no set schedule information.\nClick the plus button on the top right to add a new schedule.</string>
+    <string name="schedule_empty_message">There is no set schedule information.\nClick the plus button on the bottom right to add a new schedule.</string>
     <string name="schedule_new">New schedule</string>
     <string name="permission_confirmation_dialog_title">請求權限</string>
     <string name="permission_confirmation_dialog_message">Authorization is required to use Easy Diary.</string>
