@@ -31,8 +31,6 @@
 -dontwarn java.lang.management.**
 -dontwarn junit.**
 
--keep class jp.wasabeef.glide.** { *; }
-
 -dontwarn java.awt.**
 -dontwarn javax.swing.**
 -dontwarn javax.imageio.**
