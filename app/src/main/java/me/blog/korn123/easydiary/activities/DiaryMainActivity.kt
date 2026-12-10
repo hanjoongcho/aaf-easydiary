@@ -127,7 +127,7 @@ import me.blog.korn123.easydiary.utils.DiaryPdfExporter
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.utils.PdfExportUtils
-import me.blog.korn123.easydiary.views.FastScrollObservableRecyclerView
+import me.blog.korn123.easydiary.views.FastScrollRecyclerView
 import java.util.Calendar
 import java.util.Locale
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
@@ -138,7 +138,7 @@ import javax.inject.Inject
  * Created by CHO HANJOONG on 2017-03-16.
  */
 @AndroidEntryPoint
-class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecyclerView>() {
+class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
     /***************************************************************************************************
      *   global properties
      *
@@ -286,7 +286,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollObservableRecycle
      *   override functions
      *
      ***************************************************************************************************/
-    override fun createScrollable(): FastScrollObservableRecyclerView = binding.diaryListView
+    override fun createScrollable(): FastScrollRecyclerView = binding.diaryListView
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()

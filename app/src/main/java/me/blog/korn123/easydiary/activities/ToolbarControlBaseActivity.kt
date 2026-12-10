@@ -1,19 +1,3 @@
-/*
- * Copyright 2014 Soichiro Kashima
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package me.blog.korn123.easydiary.activities
 
 import android.animation.ValueAnimator
@@ -22,9 +6,7 @@ import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.coordinatorlayout.widget.CoordinatorLayout
-import com.github.ksoichiro.android.observablescrollview.ObservableScrollViewCallbacks
-import com.github.ksoichiro.android.observablescrollview.ScrollState
-import com.github.ksoichiro.android.observablescrollview.Scrollable
+import androidx.recyclerview.widget.RecyclerView
 import me.blog.korn123.easydiary.databinding.ActivityDiaryMainBinding
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
@@ -32,15 +14,49 @@ import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.presentation.main.DiaryMainViewModel
 import kotlin.math.abs
 
-abstract class ToolbarControlBaseActivity<S : Scrollable> :
-    EasyDiaryActivity(),
-    ObservableScrollViewCallbacks {
+/**
+ * Base activity for the diary list screen that hides the app bar while the list is scrolled up and
+ * brings it back when the list is scrolled down.
+ *
+ * The direction is read from a standard [RecyclerView.OnScrollListener]: the scroll distance of the
+ * current gesture is summed in `onScrolled()` and used once the list comes to rest in
+ * `onScrollStateChanged()`, which covers both a drag released in place and a fling that keeps going
+ * after the finger is lifted.
+ */
+abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity() {
     protected lateinit var binding: ActivityDiaryMainBinding
     protected val viewModel: DiaryMainViewModel by viewModels()
 
     protected var navigationBarHeight = 0
-    private var scrollable: S? = null
+    private var scrollableView: S? = null
     private var valueAnimator: ValueAnimator? = null
+
+    /** Pixels the list moved during the current gesture; positive means the content moved up. */
+    private var scrolledDistance = 0
+
+    private val toolbarScrollListener =
+        object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(
+                recyclerView: RecyclerView,
+                dx: Int,
+                dy: Int,
+            ) {
+                scrolledDistance += dy
+            }
+
+            override fun onScrollStateChanged(
+                recyclerView: RecyclerView,
+                newState: Int,
+            ) {
+                when (newState) {
+                    RecyclerView.SCROLL_STATE_DRAGGING -> scrolledDistance = 0
+                    RecyclerView.SCROLL_STATE_IDLE -> {
+                        updateToolbarVisibility(scrolledDistance)
+                        scrolledDistance = 0
+                    }
+                }
+            }
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,40 +65,23 @@ abstract class ToolbarControlBaseActivity<S : Scrollable> :
                 setContentView(root)
                 setSupportActionBar(toolBar)
             }
-        scrollable = createScrollable()
-        scrollable?.setScrollViewCallbacks(this)
+        scrollableView = createScrollable()
+        scrollableView?.addOnScrollListener(toolbarScrollListener)
     }
 
     protected abstract fun createScrollable(): S
 
-    override fun onScrollChanged(
-        scrollY: Int,
-        firstScroll: Boolean,
-        dragging: Boolean,
-    ) {
-        Log.d(AAF_TEST, "onScrollChanged scrollY: $scrollY, firstScroll: $firstScroll, dragging: $dragging")
-    }
-
-    override fun onDownMotionEvent() {}
-
-    override fun onUpOrCancelMotionEvent(scrollState: ScrollState?) {
-        scrollState?.let {
-            Log.d(AAF_TEST, "onUpOrCancelMotionEvent: $scrollState ${toolbarIsHidden()}")
-            if (!keypadIsShown()) {
-                if (scrollState == ScrollState.UP) {
-                    if (toolbarIsShown()) {
-                        hideToolbar()
-                    }
-                } else if (scrollState == ScrollState.DOWN) {
-                    if (toolbarIsHidden()) {
-                        showToolbar()
-                    }
-                } else if (scrollState == ScrollState.STOP) {
-                    if (toolbarIsHidden()) {
-                        showToolbar()
-                    }
-                }
-            }
+    /**
+     * Hides the toolbar after a gesture that moved the list up, and shows it again after a gesture
+     * that moved the list down or did not move it at all. Scrolling with the keyboard open does not
+     * change the toolbar, which would look like a jump while the list is resized.
+     */
+    private fun updateToolbarVisibility(scrolledDistance: Int) {
+        Log.d(AAF_TEST, "updateToolbarVisibility scrolledDistance: $scrolledDistance")
+        if (keypadIsShown()) return
+        when {
+            scrolledDistance > 0 -> if (toolbarIsShown()) hideToolbar()
+            else -> if (toolbarIsHidden()) showToolbar()
         }
     }
 
