@@ -43,8 +43,6 @@ photoView = "2.1.3"
 bannerViewPager = "3.5.5"
 landscapistGlide = "2.5.1"
 glideTransformations = "4.3.0"
-androidObservablescrollview = "1.6.0"
-recyclerviewFastscroll = "2.0.1"
 jasypt = "1.9.3"
 zip4j = "2.11.6"
 
@@ -115,8 +113,6 @@ com-github-chrisbanes-photoview = { group = "com.github.chrisbanes", name = "Pho
 com-github-zhpanvip-bannerviewpager = { group = "com.github.zhpanvip", name = "bannerviewpager", version.ref = "bannerViewPager" }
 com-github-skydoves-landscapist-glide = { group = "com.github.skydoves", name = "landscapist-glide", version.ref = "landscapistGlide" }
 jp-wasabeef-glide-transformations = { group = "jp.wasabeef", name = "glide-transformations", version.ref = "glideTransformations" }
-com-github-ksoichiro-android-observablescrollview = { group = "com.github.ksoichiro", name = "android-observablescrollview", version.ref = "androidObservablescrollview" }
-com-simplecityapps-recyclerview-fastscroll = { group = "com.simplecityapps", name = "recyclerview-fastscroll", version.ref = "recyclerviewFastscroll" }
 org-jasypt-jasypt = { group = "org.jasypt", name = "jasypt", version.ref = "jasypt" }
 net-lingala-zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref = "zip4j" }
 
