@@ -120,6 +120,7 @@ import me.blog.korn123.easydiary.helper.ScrollDirection
 import me.blog.korn123.easydiary.helper.TagPickerConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
+import me.blog.korn123.easydiary.presentation.main.components.COLLAPSED_BUTTON_CLEARANCE
 import me.blog.korn123.easydiary.presentation.main.components.CollapsedBottomSheetButton
 import me.blog.korn123.easydiary.presentation.main.components.MainBottomSheet
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -1020,8 +1021,10 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
             val selectedTagId by diaryViewModel.selectedTagId.collectAsStateWithLifecycle()
             val density = LocalDensity.current
             var isBottomSheetCollapsed by remember { mutableStateOf(false) }
-            val onBottomSheetHeightChanged: (Dp) -> Unit = { height ->
-                bottomSheetHeightPx = with(density) { height.roundToPx() }
+            // How much room the list keeps at its bottom for whatever stands over it there, in px: the sheet while
+            // it is open, the button of its collapsed state while it is put away.
+            val setListBottomInset: (Dp) -> Unit = { inset ->
+                bottomSheetHeightPx = with(density) { inset.roundToPx() }
                 binding.diaryListView.invalidateItemDecorations()
             }
 
@@ -1092,7 +1095,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                             onHeightChanged = { height ->
                                 // The sheet keeps reporting its bounds while it slides out, and those are stale
                                 // for a list that is already making room for the collapsed button only.
-                                if (!isBottomSheetCollapsed) onBottomSheetHeightChanged(height)
+                                if (!isBottomSheetCollapsed) setListBottomInset(height)
                             },
                         )
                     }
@@ -1106,7 +1109,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                             onExpandClick = { isBottomSheetCollapsed = false },
                             onHeightChanged = { height ->
                                 // Likewise, the button keeps its bounds while it fades out to the sheet's return.
-                                if (isBottomSheetCollapsed) onBottomSheetHeightChanged(height)
+                                // Its bounds stop at the button itself, so the last card of the list would come to
+                                // rest right against it; the list adds a little air above the button for that.
+                                if (isBottomSheetCollapsed) setListBottomInset(height + COLLAPSED_BUTTON_CLEARANCE)
                             },
                         )
                     }
