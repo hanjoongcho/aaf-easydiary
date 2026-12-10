@@ -1,6 +1,6 @@
-# Easy Diary
+**한국어** | [English](README.md) | [위키](https://github.com/hanjoongcho/aaf-easydiary/wiki)
 
-[English](README.md) · **한국어**
+# Easy Diary
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
@@ -215,6 +215,13 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 ## 라이선스
 * [Easy Diary 라이선스][LICENSE]  
 * [서드파티 라이선스][THIRDPARTY.md]
+
+## 광고, 인앱 결제가 완벽하게 없는 개발자의 다른 앱 소개
+
+같은 개발자가 만든 다른 앱입니다. 광고와 인앱 결제가 없고, 계정 로그인도 네트워크 연결도 필요 없이 모든 데이터를 기기 안에만 저장합니다.
+
+* [vocabook](https://github.com/hanjoongcho/vocabook) — [웹 소개](https://hanjoongcho.github.io/vocabook/): Jetpack Compose로 만든 영어 단어장 앱. 단어를 직접 입력하거나 CSV로 한꺼번에 가져와 플래시카드, 발음 듣기, 4지선다·스펠링 퀴즈, 오답 노트, 복습 주기(SRS)로 외웁니다.
+* [gugudan](https://github.com/hanjoongcho/gugudan) — [웹 소개](https://hanjoongcho.github.io/gugudan/): Jetpack Compose로 만든 구구단 게임 앱. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드와 기기 안 명예의 전당을 제공합니다.
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE
