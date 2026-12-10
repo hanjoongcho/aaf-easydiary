@@ -5,8 +5,6 @@ import android.graphics.Matrix
 import android.media.ExifInterface
 import java.io.File
 import java.io.FileOutputStream
-import kotlin.math.min
-import kotlin.math.roundToInt
 
 fun Bitmap.cropCenter(): Bitmap =
     when (width >= height) {
@@ -75,26 +73,6 @@ fun Bitmap.applyExifOrientation(exifPath: String): Bitmap {
     }
 
     return Bitmap.createBitmap(this, 0, 0, width, height, matrix, true)
-}
-
-/**
- * Returns [this] scaled down to fit a [maxWidth] x [maxHeight] box, keeping its aspect ratio.
- *
- * A picture that already fits is returned as it is, and so is one whose box has no size: a picture is never enlarged
- * here, because enlarging it only makes the file bigger. When a new bitmap is returned the caller still owns [this]
- * and has to recycle it.
- */
-fun Bitmap.scaleToFit(
-    maxWidth: Int,
-    maxHeight: Int,
-): Bitmap {
-    if (maxWidth < 1 || maxHeight < 1) return this
-    if (width <= maxWidth && height <= maxHeight) return this
-
-    val ratio = min(maxWidth.toFloat() / width, maxHeight.toFloat() / height)
-    val scaledWidth = (width * ratio).roundToInt().coerceAtLeast(1)
-    val scaledHeight = (height * ratio).roundToInt().coerceAtLeast(1)
-    return Bitmap.createScaledBitmap(this, scaledWidth, scaledHeight, true)
 }
 
 fun Bitmap.saveBitmapToFileCache(strFilePath: String) {

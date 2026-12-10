@@ -63,7 +63,6 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.isLandScape
-import me.blog.korn123.easydiary.extensions.scaleToFit
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CARD_CONTENT_PADDING_DP
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CONTAINER_CARD_PADDING_DP
@@ -107,10 +106,14 @@ object EasyDiaryUtils {
     /** Distance from the top of the window at which [openCustomOptionMenu] places its popup. */
     const val POPUP_MENU_TOP_OFFSET_DP = 24F
 
-    /** The widest a stored diary photo is kept, in pixels: the bounds the Compressor library used until #359 P3.6. */
+    /**
+     * The width a stored diary photo is decoded at or above, in pixels: the box the Compressor library sampled down to
+     * until #359 P3.6, and still only a sampling target, because neither the library nor [downSamplingImage] scales the
+     * decode into it.
+     */
     private const val PHOTO_MAX_WIDTH = 612
 
-    /** The tallest a stored diary photo is kept, in pixels. */
+    /** The height a stored diary photo is decoded at or above, in pixels. */
     private const val PHOTO_MAX_HEIGHT = 816
 
     /** The JPEG quality a stored diary photo is written with, the value the Compressor library was given. */
@@ -362,14 +365,16 @@ object EasyDiaryUtils {
     ): String = writeDownSampledImage(srcFile, destFile)
 
     /**
-     * Writes the picture of [sourceFile] into [destFile], downsampled to fit [PHOTO_MAX_WIDTH] x [PHOTO_MAX_HEIGHT]
-     * and turned the way the camera held it.
+     * Writes the picture of [sourceFile] into [destFile] at the size [PdfExportUtils.calculateInSampleSize] decodes it
+     * to, turned the way the camera held it.
      *
-     * The picture is decoded with [BitmapFactory] instead of the Compressor library this replaced (#359 P3.6): the short
-     * side is sampled down first so a full size camera photo never has to fit in memory, the EXIF orientation is
-     * applied, and the result is written as PNG when it has a transparent pixel and as JPEG at [PHOTO_QUALITY]
-     * otherwise. A diary photo is a drawing or a sticker as often as it is a camera shot, and JPEG has no alpha channel:
-     * it paints the transparent background of a PNG black.
+     * The picture is decoded with [BitmapFactory] instead of the Compressor library this replaced (#359 P3.6), and it is
+     * written at the same resolution the library wrote: the decode is sampled down by a power of two that keeps both
+     * sides at or above [PHOTO_MAX_WIDTH] x [PHOTO_MAX_HEIGHT], and nothing scales it afterwards, so a 4000x3000 photo
+     * is stored at 2000x1500 the way it was before. The pixels are only turned to the EXIF orientation and written as
+     * PNG when they include a transparent pixel and as JPEG at [PHOTO_QUALITY] otherwise. A diary photo is a drawing or a
+     * sticker as often as it is a camera shot, and JPEG has no alpha channel: it paints the transparent background of a
+     * PNG black.
      *
      * @return the MIME type of the file that was written.
      */
@@ -382,20 +387,18 @@ object EasyDiaryUtils {
         if (bounds.outWidth < 1 || bounds.outHeight < 1) throw IOException("Not a picture: ${sourceFile.name}")
 
         val decoded = decodeDownSampled(sourceFile, bounds.outWidth, bounds.outHeight)
-        // Whether the transparency is checked on what was decoded rather than on the scaled copy: the copies keep the
-        // pixels either way, and the alpha flag of a bitmap a decode produced is the one that says whether the source
-        // could be transparent at all.
+        // Whether the transparency is worth scanning for at all: the alpha flag of a bitmap a decode produced is the one
+        // that says whether the source could be transparent, and a JPEG decode is opaque.
         val mayBeTransparent = decoded.hasAlpha()
         val upright = decoded.applyExifOrientation(sourceFile.absolutePath)
-        val scaled = upright.scaleToFit(PHOTO_MAX_WIDTH, PHOTO_MAX_HEIGHT)
         val format =
             when {
-                mayBeTransparent && scaled.hasTransparentPixel() -> Bitmap.CompressFormat.PNG
+                mayBeTransparent && upright.hasTransparentPixel() -> Bitmap.CompressFormat.PNG
                 else -> Bitmap.CompressFormat.JPEG
             }
         try {
             destFile.parentFile?.mkdirs()
-            val written = FileOutputStream(destFile).use { output -> scaled.compress(format, PHOTO_QUALITY, output) }
+            val written = FileOutputStream(destFile).use { output -> upright.compress(format, PHOTO_QUALITY, output) }
             if (!written) throw IOException("Cannot encode ${sourceFile.name}")
         } catch (e: Throwable) {
             // A half written picture would be a file without the photo entry that names it, left in the diary folder.
@@ -404,13 +407,14 @@ object EasyDiaryUtils {
         } finally {
             // Every copy of the decode is released here, so attaching a batch of photos does not keep the bitmaps of the
             // pictures before it. A failed write is released the same way.
-            listOf(decoded, upright, scaled).distinct().forEach { it.recycle() }
+            listOf(decoded, upright).distinct().forEach { it.recycle() }
         }
         return if (format == Bitmap.CompressFormat.PNG) MIME_TYPE_PNG else MIME_TYPE_JPEG
     }
 
     /**
-     * Decodes [sourceFile] at the smallest power of two sample size that keeps it at or above the target box.
+     * Decodes [sourceFile] with the largest power of two sample size that keeps both sides at or above the target box,
+     * which is the size the Compressor library decoded it at, so the stored picture keeps that resolution.
      *
      * A decode that runs out of memory is tried again at half the resolution, and a picture that still does not fit is
      * reported as an [IOException] rather than taking the app down with it.
