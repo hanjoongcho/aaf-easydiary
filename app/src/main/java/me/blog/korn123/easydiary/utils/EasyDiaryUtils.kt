@@ -8,6 +8,8 @@ import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.database.Cursor
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.Rect
 import android.graphics.Typeface
@@ -51,16 +53,17 @@ import com.bumptech.glide.request.RequestOptions
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
 import com.google.gson.stream.JsonReader
-import id.zelory.compressor.Compressor
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.SecondItemAdapter
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.enums.Calculation
+import me.blog.korn123.easydiary.extensions.applyExifOrientation
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.isLandScape
+import me.blog.korn123.easydiary.extensions.scaleToFit
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CARD_CONTENT_PADDING_DP
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CONTAINER_CARD_PADDING_DP
@@ -72,7 +75,9 @@ import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
 import me.blog.korn123.easydiary.helper.DIARY_POSTCARD_DIRECTORY
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.helper.MARKDOWN_DIRECTORY
+import me.blog.korn123.easydiary.helper.MIME_TYPE_GIF
 import me.blog.korn123.easydiary.helper.MIME_TYPE_JPEG
+import me.blog.korn123.easydiary.helper.MIME_TYPE_PNG
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL
 import me.blog.korn123.easydiary.helper.THUMBNAIL_BACKGROUND_ALPHA
@@ -82,6 +87,7 @@ import me.blog.korn123.easydiary.views.FixedCardView
 import java.io.File
 import java.io.FileOutputStream
 import java.io.FileReader
+import java.io.IOException
 import java.util.Calendar
 import java.util.Locale
 import java.util.UUID
@@ -100,6 +106,18 @@ object EasyDiaryUtils {
 
     /** Distance from the top of the window at which [openCustomOptionMenu] places its popup. */
     const val POPUP_MENU_TOP_OFFSET_DP = 24F
+
+    /** The widest a stored diary photo is kept, in pixels: the bounds the Compressor library used until #359 P3.6. */
+    private const val PHOTO_MAX_WIDTH = 612
+
+    /** The tallest a stored diary photo is kept, in pixels. */
+    private const val PHOTO_MAX_HEIGHT = 816
+
+    /** The JPEG quality a stored diary photo is written with, the value the Compressor library was given. */
+    private const val PHOTO_QUALITY = 70
+
+    /** How often a decode that ran out of memory is retried, each time at half the resolution. */
+    private const val PHOTO_DECODE_ATTEMPTS = 3
 
     /***************************************************************************************************
      *   String Utils
@@ -313,38 +331,139 @@ object EasyDiaryUtils {
         destFile: File,
     ): String {
         val mimeType = context.contentResolver.getType(uri) ?: MIME_TYPE_JPEG
-        when (mimeType) {
-            "image/gif" -> {
-//                Handler(Looper.getMainLooper()).post { context.toast(mimeType, Toast.LENGTH_SHORT) }
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    FileOutputStream(destFile).use { fos ->
-                        input.copyTo(fos)
-                    }
-                }
-            }
-
-            else -> {
-                val tempFile = File.createTempFile(UUID.randomUUID().toString(), "tmp")
-                context.contentResolver.openInputStream(uri)?.use { input ->
-                    FileOutputStream(tempFile).use { fos ->
-                        input.copyTo(fos)
-                    }
-                }
-                val compressedFile = Compressor(context).setQuality(70).compressToFile(tempFile)
-                compressedFile.copyTo(destFile, true)
-                tempFile.delete()
-            }
+        if (mimeType == MIME_TYPE_GIF) {
+            // An animated GIF is copied as it is: decoding it would leave its first frame behind.
+            copyInto(context, uri, destFile)
+            return mimeType
         }
-        return mimeType
+        // The picture is copied to a temporary file first, because a content uri may only be readable while the screen
+        // that returned it is alive and because the EXIF orientation is read from the file after the pixels came from
+        // it. The file is removed whatever the downsampling does.
+        val sourceFile = File.createTempFile(UUID.randomUUID().toString(), "tmp")
+        return try {
+            copyInto(context, uri, sourceFile)
+            writeDownSampledImage(sourceFile, destFile)
+        } finally {
+            sourceFile.delete()
+        }
     }
 
+    /**
+     * Writes [srcFile] into [destFile] with the downsampling and the orientation of the [uri] overload.
+     *
+     * @return the MIME type of the file that was written, which is [MIME_TYPE_PNG] when the picture has a pixel that is
+     * not fully opaque.
+     * @throws IOException when the picture cannot be read or written, so the caller does not keep a photo entry for a
+     * file that is not there.
+     */
     fun downSamplingImage(
-        context: Context,
         srcFile: File,
         destFile: File,
+    ): String = writeDownSampledImage(srcFile, destFile)
+
+    /**
+     * Writes the picture of [sourceFile] into [destFile], downsampled to fit [PHOTO_MAX_WIDTH] x [PHOTO_MAX_HEIGHT]
+     * and turned the way the camera held it.
+     *
+     * The picture is decoded with [BitmapFactory] instead of the Compressor library this replaced (#359 P3.6): the short
+     * side is sampled down first so a full size camera photo never has to fit in memory, the EXIF orientation is
+     * applied, and the result is written as PNG when it has a transparent pixel and as JPEG at [PHOTO_QUALITY]
+     * otherwise. A diary photo is a drawing or a sticker as often as it is a camera shot, and JPEG has no alpha channel:
+     * it paints the transparent background of a PNG black.
+     *
+     * @return the MIME type of the file that was written.
+     */
+    private fun writeDownSampledImage(
+        sourceFile: File,
+        destFile: File,
+    ): String {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(sourceFile.absolutePath, bounds)
+        if (bounds.outWidth < 1 || bounds.outHeight < 1) throw IOException("Not a picture: ${sourceFile.name}")
+
+        val decoded = decodeDownSampled(sourceFile, bounds.outWidth, bounds.outHeight)
+        // Whether the transparency is checked on what was decoded rather than on the scaled copy: the copies keep the
+        // pixels either way, and the alpha flag of a bitmap a decode produced is the one that says whether the source
+        // could be transparent at all.
+        val mayBeTransparent = decoded.hasAlpha()
+        val upright = decoded.applyExifOrientation(sourceFile.absolutePath)
+        val scaled = upright.scaleToFit(PHOTO_MAX_WIDTH, PHOTO_MAX_HEIGHT)
+        val format =
+            when {
+                mayBeTransparent && scaled.hasTransparentPixel() -> Bitmap.CompressFormat.PNG
+                else -> Bitmap.CompressFormat.JPEG
+            }
+        try {
+            destFile.parentFile?.mkdirs()
+            val written = FileOutputStream(destFile).use { output -> scaled.compress(format, PHOTO_QUALITY, output) }
+            if (!written) throw IOException("Cannot encode ${sourceFile.name}")
+        } catch (e: Throwable) {
+            // A half written picture would be a file without the photo entry that names it, left in the diary folder.
+            destFile.delete()
+            throw e
+        } finally {
+            // Every copy of the decode is released here, so attaching a batch of photos does not keep the bitmaps of the
+            // pictures before it. A failed write is released the same way.
+            listOf(decoded, upright, scaled).distinct().forEach { it.recycle() }
+        }
+        return if (format == Bitmap.CompressFormat.PNG) MIME_TYPE_PNG else MIME_TYPE_JPEG
+    }
+
+    /**
+     * Decodes [sourceFile] at the smallest power of two sample size that keeps it at or above the target box.
+     *
+     * A decode that runs out of memory is tried again at half the resolution, and a picture that still does not fit is
+     * reported as an [IOException] rather than taking the app down with it.
+     */
+    private fun decodeDownSampled(
+        sourceFile: File,
+        width: Int,
+        height: Int,
+    ): Bitmap {
+        var sampleSize = PdfExportUtils.calculateInSampleSize(width, height, PHOTO_MAX_WIDTH, PHOTO_MAX_HEIGHT)
+        var attempt = 0
+        var lastOutOfMemory: OutOfMemoryError? = null
+        while (attempt < PHOTO_DECODE_ATTEMPTS) {
+            attempt++
+            try {
+                val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+                return BitmapFactory.decodeFile(sourceFile.absolutePath, options)
+                    ?: throw IOException("Cannot decode ${sourceFile.name}")
+            } catch (e: OutOfMemoryError) {
+                lastOutOfMemory = e
+                sampleSize *= 2
+            }
+        }
+        throw IOException("Out of memory decoding ${sourceFile.name}", lastOutOfMemory)
+    }
+
+    /**
+     * Whether [this] has a pixel that is not fully opaque, read row by row so the check costs one row of pixels.
+     *
+     * Only a bitmap that [Bitmap.hasAlpha] calls transparent is worth the scan: a JPEG is decoded into an opaque bitmap
+     * and a PNG without an alpha channel comes out opaque as well, but both are stored in an ARGB config where every
+     * pixel says 255 anyway.
+     */
+    private fun Bitmap.hasTransparentPixel(): Boolean {
+        val row = IntArray(width)
+        for (y in 0 until height) {
+            getPixels(row, 0, width, 0, y, width, 1)
+            if (row.any { pixel -> pixel ushr 24 != 0xFF }) return true
+        }
+        return false
+    }
+
+    /** Copies what [uri] names into [destFile], failing when the resolver cannot open it. */
+    private fun copyInto(
+        context: Context,
+        uri: Uri,
+        destFile: File,
     ) {
-        val compressedFile = Compressor(context).setQuality(70).compressToFile(srcFile)
-        compressedFile.copyTo(destFile, true)
+        val input = context.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open the picture $uri")
+        input.use { source ->
+            destFile.parentFile?.mkdirs()
+            FileOutputStream(destFile).use { output -> source.copyTo(output) }
+        }
     }
 
     fun createThumbnailGlideOptions(

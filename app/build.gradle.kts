@@ -132,12 +132,7 @@ configure<ApplicationExtension> {
 
     packaging {
         resources {
-            excludes +=
-                setOf(
-                    // compressor 2.1.1 still depends on RxJava 2.1.0 (replacement is P3 of #359).
-                    "META-INF/rxjava.properties",
-                    "META-INF/DEPENDENCIES",
-                )
+            excludes += "META-INF/DEPENDENCIES"
         }
     }
 
@@ -238,8 +233,6 @@ dependencies {
     // etc.
     implementation(libs.com.kizitonwose.calendar.compose)
     implementation(libs.com.tbuonomo.dotsindicator)
-    //noinspection NewerVersionAvailable
-    implementation(libs.id.zelory.compressor) // Version Change Prohibited
     implementation(libs.com.github.philjay.mpandroidchart)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
     implementation(libs.com.github.skydoves.landscapist.glide)

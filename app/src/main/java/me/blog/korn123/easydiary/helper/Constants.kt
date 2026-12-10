@@ -519,6 +519,8 @@ const val MIME_TYPE_BINARY = "application/octet-stream"
 const val MIME_TYPE_ZIP = "application/zip"
 const val MIME_TYPE_XLS = "application/vnd.ms-excel"
 const val MIME_TYPE_JPEG = "image/jpeg"
+const val MIME_TYPE_PNG = "image/png"
+const val MIME_TYPE_GIF = "image/gif"
 const val MIME_TYPE_PDF = "application/pdf"
 
 /***************************************************************************************************
