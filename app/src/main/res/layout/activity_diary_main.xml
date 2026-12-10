@@ -79,7 +79,7 @@
                 android:visibility="visible"
                 tools:visibility="visible" />
 
-            <me.blog.korn123.easydiary.views.FastScrollObservableRecyclerView
+            <me.blog.korn123.easydiary.views.FastScrollRecyclerView
                 android:id="@+id/diaryListView"
                 style="@style/recycler_fast_scroll"
                 android:layout_width="match_parent"

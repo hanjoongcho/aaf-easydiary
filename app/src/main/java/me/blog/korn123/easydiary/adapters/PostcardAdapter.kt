@@ -10,7 +10,6 @@ import android.widget.CompoundButton
 import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.simplecityapps.recyclerview_fastscroll.views.FastScrollRecyclerView.SectionedAdapter
 import me.blog.korn123.easydiary.databinding.ItemPostCardBinding
 import me.blog.korn123.easydiary.extensions.*
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_SMALL
@@ -18,6 +17,7 @@ import me.blog.korn123.easydiary.helper.PostcardConstants
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils.createThumbnailGlideOptions
 import me.blog.korn123.easydiary.utils.FontUtils
+import me.blog.korn123.easydiary.views.FastScrollRecyclerView.SectionedAdapter
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
