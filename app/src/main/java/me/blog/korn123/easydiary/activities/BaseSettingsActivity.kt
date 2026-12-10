@@ -12,6 +12,7 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.fragments.SettingsScheduleFragment
 import me.blog.korn123.easydiary.presentation.alarm.AlarmViewModel
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
@@ -32,6 +33,11 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
             setTitle(R.string.preferences_category_settings)
             setDisplayHomeAsUpEnabled(true)
         }
+
+        // The dots that tell how many pages this screen has sit at the bottom of the window, and from Android 15
+        // the window is drawn edge to edge, so without the navigation bar height they end up behind the gesture
+        // handle or the button bar. Both flavors share this screen, so the inset is handled here, once.
+        applyBottomNavigationInsets(binding.dotsIndicator)
 
         binding.run {
             buttonAddSchedule.setContent {

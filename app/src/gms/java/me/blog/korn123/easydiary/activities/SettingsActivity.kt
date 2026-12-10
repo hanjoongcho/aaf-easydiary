@@ -6,7 +6,6 @@ import android.view.View
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.extensions.EMPTY
-import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.fragments.*
 import me.blog.korn123.easydiary.helper.SettingConstants
@@ -98,7 +97,6 @@ class SettingsActivity : BaseSettingsActivity() {
             dotsIndicator.setViewPager(viewPager)
             getProgressContainer().setOnTouchListener { _, _ -> true }
 
-            applyBottomNavigationInsets(dotsIndicator)
             showSchedulePageIfRequested(intent)
             showGooglePageIfRequested(intent)
         }
