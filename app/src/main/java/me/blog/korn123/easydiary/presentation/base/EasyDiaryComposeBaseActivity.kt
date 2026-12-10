@@ -50,7 +50,7 @@ open class EasyDiaryComposeBaseActivity :
     override fun onResume() {
         super.onResume()
 
-        if (config.enableShakeDetector) mSensorManager?.let { mShakeDetector?.start(it) }
+        updateShakeDetectorState()
 
         resumeLock()
         applyPolicyForRecentApps()
@@ -90,5 +90,15 @@ open class EasyDiaryComposeBaseActivity :
         mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         mShakeDetector =
             ShakeDetector(this).apply { sensitivity = ShakeDetector.Sensitivity.LIGHT }
+    }
+
+    /** Starts or stops the shake detector to match the current setting. Safe to call on every resume. */
+    private fun updateShakeDetectorState() {
+        if (config.enableShakeDetector) {
+            if (mShakeDetector == null) setupMotionSensor()
+            mSensorManager?.let { mShakeDetector?.start(it) }
+        } else {
+            mShakeDetector?.stop()
+        }
     }
 }

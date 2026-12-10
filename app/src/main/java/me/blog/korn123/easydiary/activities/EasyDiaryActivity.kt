@@ -85,7 +85,7 @@ open class EasyDiaryActivity :
         useDynamicTheme = !isNightMode()
         super.onResume()
 
-        if (config.enableShakeDetector) mSensorManager?.let { mShakeDetector?.start(it) }
+        updateShakeDetectorState()
 
         if (config.updatePreference) {
             config.updatePreference = false
@@ -316,5 +316,19 @@ open class EasyDiaryActivity :
         mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         mShakeDetector =
             ShakeDetector(this).apply { sensitivity = ShakeDetector.Sensitivity.LIGHT }
+    }
+
+    /**
+     * Applies the current value of the shake setting right away, so the basic settings screen does not have to be
+     * left and entered again for the switch to take effect. [ShakeDetector.start] and [ShakeDetector.stop] are safe to
+     * call repeatedly, so this runs on every resume as well as on the switch itself.
+     */
+    fun updateShakeDetectorState() {
+        if (config.enableShakeDetector) {
+            if (mShakeDetector == null) setupMotionSensor()
+            mSensorManager?.let { mShakeDetector?.start(it) }
+        } else {
+            mShakeDetector?.stop()
+        }
     }
 }

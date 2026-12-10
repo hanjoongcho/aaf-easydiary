@@ -194,6 +194,9 @@ class SettingsBasicFragment : Fragment() {
                         requireActivity().run {
                             config.enableShakeDetector = enableShakeDetector.not()
                             settingsViewModel.setEnableShakeDetector(config.enableShakeDetector)
+                            // The host activity listens for shakes itself, so start or stop it here instead of waiting
+                            // for its next resume.
+                            (this as? EasyDiaryActivity)?.updateShakeDetectorState()
                         }
                     }
 
