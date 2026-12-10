@@ -161,14 +161,6 @@ Licensed under the Apache License, Version 2.0.
 http://www.apache.org/licenses/LICENSE-2.0
 ```
 
-### Seismic
-https://github.com/square/seismic
-```
-Copyright (C) Square, Inc.
-Licensed under the Apache License, Version 2.0.
-http://www.apache.org/licenses/LICENSE-2.0
-```
-
 ### Retrofit
 https://github.com/square/retrofit
 ```

@@ -5,7 +5,6 @@ import android.hardware.SensorManager
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
-import com.squareup.seismic.ShakeDetector
 import me.blog.korn123.easydiary.activities.BaseSimpleActivity
 import me.blog.korn123.easydiary.extensions.applyPolicyForRecentApps
 import me.blog.korn123.easydiary.extensions.config
@@ -13,6 +12,7 @@ import me.blog.korn123.easydiary.extensions.getStatusBarColor
 import me.blog.korn123.easydiary.extensions.isBelowVanillaIceCream
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.resumeLock
+import me.blog.korn123.easydiary.helper.ShakeDetector
 import me.blog.korn123.easydiary.helper.TransitionConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.settings.QuickSettingsActivity
@@ -50,7 +50,7 @@ open class EasyDiaryComposeBaseActivity :
     override fun onResume() {
         super.onResume()
 
-        if (config.enableShakeDetector) mShakeDetector?.start(mSensorManager)
+        updateShakeDetectorState()
 
         resumeLock()
         applyPolicyForRecentApps()
@@ -89,6 +89,16 @@ open class EasyDiaryComposeBaseActivity :
     private fun setupMotionSensor() {
         mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         mShakeDetector =
-            ShakeDetector(this).apply { setSensitivity(ShakeDetector.SENSITIVITY_LIGHT) }
+            ShakeDetector(this).apply { sensitivity = ShakeDetector.Sensitivity.LIGHT }
+    }
+
+    /** Starts or stops the shake detector to match the current setting. Safe to call on every resume. */
+    private fun updateShakeDetectorState() {
+        if (config.enableShakeDetector) {
+            if (mShakeDetector == null) setupMotionSensor()
+            mSensorManager?.let { mShakeDetector?.start(it) }
+        } else {
+            mShakeDetector?.stop()
+        }
     }
 }

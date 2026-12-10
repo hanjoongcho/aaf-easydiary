@@ -50,7 +50,6 @@ zip4j = "2.11.6"
 
 markwon = "4.6.2"
 
-seismic = "1.0.3"
 retrofit = "3.0.0"
 
 androidxTest = "1.7.0"
@@ -128,7 +127,6 @@ io-noties-markwon-html = { group = "io.noties.markwon", name = "html", version.r
 io-noties-markwon-ext-strikethrough = { group = "io.noties.markwon", name = "ext-strikethrough", version.ref = "markwon" }
 io-noties-markwon-linkify = { group = "io.noties.markwon", name = "linkify", version.ref = "markwon" }
 
-com-squareup-seismic = { group = "com.squareup", name = "seismic", version.ref = "seismic" }
 com-squareup-retrofit2-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
 com-squareup-retrofit2-converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
 com-squareup-retrofit2-converter-scalars = { group = "com.squareup.retrofit2", name = "converter-scalars", version.ref = "retrofit" }

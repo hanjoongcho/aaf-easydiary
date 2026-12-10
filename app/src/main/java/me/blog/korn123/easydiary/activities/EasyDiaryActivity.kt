@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import com.simplemobiletools.commons.models.Release
-import com.squareup.seismic.ShakeDetector
 import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
@@ -26,6 +25,7 @@ import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
 import me.blog.korn123.easydiary.extensions.updateTextColors
+import me.blog.korn123.easydiary.helper.ShakeDetector
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.presentation.settings.QuickSettingsActivity
@@ -85,7 +85,7 @@ open class EasyDiaryActivity :
         useDynamicTheme = !isNightMode()
         super.onResume()
 
-        if (config.enableShakeDetector) mShakeDetector?.start(mSensorManager)
+        updateShakeDetectorState()
 
         if (config.updatePreference) {
             config.updatePreference = false
@@ -315,6 +315,20 @@ open class EasyDiaryActivity :
     private fun setupMotionSensor() {
         mSensorManager = getSystemService(SENSOR_SERVICE) as SensorManager
         mShakeDetector =
-            ShakeDetector(this).apply { setSensitivity(ShakeDetector.SENSITIVITY_LIGHT) }
+            ShakeDetector(this).apply { sensitivity = ShakeDetector.Sensitivity.LIGHT }
+    }
+
+    /**
+     * Applies the current value of the shake setting right away, so the basic settings screen does not have to be
+     * left and entered again for the switch to take effect. [ShakeDetector.start] and [ShakeDetector.stop] are safe to
+     * call repeatedly, so this runs on every resume as well as on the switch itself.
+     */
+    fun updateShakeDetectorState() {
+        if (config.enableShakeDetector) {
+            if (mShakeDetector == null) setupMotionSensor()
+            mSensorManager?.let { mShakeDetector?.start(it) }
+        } else {
+            mShakeDetector?.stop()
+        }
     }
 }
