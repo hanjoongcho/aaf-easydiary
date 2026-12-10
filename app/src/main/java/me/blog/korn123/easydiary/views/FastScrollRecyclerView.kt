@@ -14,11 +14,10 @@ import android.os.Looper
 import android.util.AttributeSet
 import android.util.TypedValue
 import android.view.MotionEvent
-import android.view.ViewConfiguration
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import me.blog.korn123.easydiary.R
-import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -35,9 +34,9 @@ import kotlin.math.roundToInt
  * - while dragging, a rounded popup with the section name sits next to the thumb; the name comes
  *   from the adapter when it implements [SectionedAdapter].
  *
- * Drawing happens after `super.draw()`, so the scroller sits on top of the list content, and touch
- * handling only starts once a drag that began on the thumb passes the touch slop, so taps and list
- * scrolling keep working.
+ * Drawing happens after `super.draw()`, so the scroller sits on top of the list content. A touch that
+ * lands on the thumb belongs to the scroller from that moment on, so the list neither scrolls nor
+ * opens the item under the finger; every other touch goes to the list unchanged.
  */
 open class FastScrollRecyclerView @JvmOverloads constructor(
     context: Context,
@@ -62,8 +61,6 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
 
     /** How far the touch area around the thumb reaches, 24 dp, so the thumb is easy to grab. */
     private val touchInset = dpToPixel(DEFAULT_TOUCH_INSET_DP)
-
-    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     /** Thumb is not shown at all when false. */
     var isThumbEnabled: Boolean = true
@@ -109,9 +106,10 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
     private var drawnThumbTop = 0
 
     private var dragging = false
-    private var downOnThumb = false
-    private var downY = 0f
+    private var dragThumbTop: Int? = null
+    private var dragSectionPosition: Int? = null
     private var thumbGrabOffset = 0f
+    private var fadeTarget = HIDDEN
 
     init {
         val typedArray =
@@ -221,6 +219,9 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
 
     private fun animateVisibility(target: Float) {
         if (scrollerAlpha == target) return
+        // A scroll reports every frame; restarting the fade each time would keep it from finishing.
+        if (fadeAnimator?.isRunning == true && fadeTarget == target) return
+        fadeTarget = target
         fadeAnimator?.cancel()
         fadeAnimator =
             ValueAnimator.ofFloat(scrollerAlpha, target).apply {
@@ -339,13 +340,15 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
         val itemCount = currentAdapter.itemCount
         if (itemCount <= 0) return null
 
-        // The list has already been scrolled to the thumb position, so the first visible item is the
-        // section under the thumb; the proportional position is the fallback before the first layout.
-        val firstVisiblePosition =
-            (layoutManager as? LinearLayoutManager)
-                ?.findFirstVisibleItemPosition()
-                ?.takeIf { it in 0 until itemCount }
-        val position = firstVisiblePosition ?: FastScrollMath.sectionPosition(currentProgress(), itemCount)
+        // While the thumb is dragged the row it points at has already been asked for, but the layout
+        // for it happens on the next frame, so the popup names that row instead of the one on screen.
+        val position =
+            (if (dragging) dragSectionPosition else null)
+                ?: (layoutManager as? LinearLayoutManager)
+                    ?.findFirstVisibleItemPosition()
+                    ?.takeIf { it in 0 until itemCount }
+                ?: FastScrollMath.sectionPosition(currentProgress(), itemCount)
+        if (position !in 0 until itemCount) return null
         return sectionedAdapter.getSectionName(position).takeIf { it.isNotEmpty() }
     }
 
@@ -378,22 +381,32 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
                 extent = computeVerticalScrollExtent(),
                 minThumbHeight = thumbHeightSize,
             )
+        val travel = max(trackHeight - drawnThumbHeight, 0)
+        val draggedTop = dragThumbTop
         drawnThumbTop =
-            FastScrollMath.thumbTop(
-                trackTop = paddingTop,
-                trackHeight = trackHeight,
-                thumbHeight = drawnThumbHeight,
-                progress = currentProgress(),
-            )
+            if (dragging && draggedTop != null) {
+                // The dragged thumb stays under the finger even where the list itself cannot move.
+                draggedTop.coerceIn(paddingTop, paddingTop + travel)
+            } else {
+                FastScrollMath.thumbTop(
+                    trackTop = paddingTop,
+                    trackHeight = trackHeight,
+                    thumbHeight = drawnThumbHeight,
+                    progress = currentProgress(),
+                )
+            }
     }
 
     private fun inactiveThumbColor(): Int = if (useThumbInactiveColor) thumbInactiveColor else thumbActiveColor
 
+    /**
+     * Whether [x],[y] falls on the thumb. The thumb keeps its place while the scroller is faded out,
+     * so it can still be taken hold of then.
+     */
     private fun isNearThumb(
         x: Float,
         y: Float,
     ): Boolean {
-        if (scrollerAlpha <= 0f) return false
         updateGeometry()
         val right = width - paddingRight
         thumbTouchBounds.set(
@@ -405,27 +418,31 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
         return thumbTouchBounds.contains(x.roundToInt(), y.roundToInt())
     }
 
+    /**
+     * Takes hold of the thumb for a touch that lands on it. The touch is consumed right away instead
+     * of after the touch slop: waiting let the list start scrolling or the item under the finger take
+     * the gesture, so the drag never began.
+     */
+    private fun grabThumb(
+        x: Float,
+        y: Float,
+    ): Boolean {
+        if (!isNearThumb(x, y)) return false
+        stopScroll()
+        dragging = true
+        thumbGrabOffset = y - drawnThumbTop
+        dragThumbTop = drawnThumbTop
+        dragSectionPosition = null
+        mainHandler.removeCallbacks(hideRunnable)
+        parent?.requestDisallowInterceptTouchEvent(true)
+        animateVisibility(VISIBLE)
+        invalidate()
+        return true
+    }
+
     override fun onInterceptTouchEvent(e: MotionEvent): Boolean {
-        if (isFastScrollerDrawable()) {
-            when (e.actionMasked) {
-                MotionEvent.ACTION_DOWN -> {
-                    downOnThumb = isNearThumb(e.x, e.y)
-                    downY = e.y
-                }
-
-                MotionEvent.ACTION_MOVE -> {
-                    if (downOnThumb && abs(e.y - downY) > touchSlop) {
-                        dragging = true
-                        thumbGrabOffset = downY - drawnThumbTop
-                        mainHandler.removeCallbacks(hideRunnable)
-                        parent?.requestDisallowInterceptTouchEvent(true)
-                        invalidate()
-                        return true
-                    }
-                }
-
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> downOnThumb = false
-            }
+        if (isFastScrollerDrawable() && e.actionMasked == MotionEvent.ACTION_DOWN) {
+            if (grabThumb(e.x, e.y)) return true
         }
         return super.onInterceptTouchEvent(e)
     }
@@ -433,39 +450,84 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
     override fun onTouchEvent(e: MotionEvent): Boolean {
         if (dragging) {
             when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> return true
+
                 MotionEvent.ACTION_MOVE -> {
                     scrollToThumb(e.y - thumbGrabOffset)
                     return true
                 }
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    dragging = false
-                    downOnThumb = false
-                    scheduleHide()
-                    invalidate()
+                    releaseThumb()
                     return true
                 }
             }
+            return true
         }
         return super.onTouchEvent(e)
     }
 
-    /** Moves the list so the thumb sits at [thumbTop]. */
+    private fun releaseThumb() {
+        dragging = false
+        dragThumbTop = null
+        dragSectionPosition = null
+        parent?.requestDisallowInterceptTouchEvent(false)
+        scheduleHide()
+        invalidate()
+    }
+
+    /** Moves the list to the row the thumb was dragged to. */
     private fun scrollToThumb(thumbTop: Float) {
         val trackHeight = height - paddingTop - paddingBottom
         if (trackHeight <= 0) return
         val travel = max(trackHeight - drawnThumbHeight, 1)
         val progress = ((thumbTop - paddingTop) / travel).coerceIn(0f, 1f)
-        val range = computeVerticalScrollRange()
-        val extent = computeVerticalScrollExtent()
-        val delta = FastScrollMath.scrollTarget(progress, range, extent) - computeVerticalScrollOffset()
-        if (delta != 0) {
-            scrollBy(0, delta)
+        dragThumbTop = paddingTop + (progress * travel).roundToInt()
+
+        val manager = layoutManager
+        val itemCount = adapter?.itemCount ?: 0
+        val spanCount = (manager as? GridLayoutManager)?.spanCount ?: 1
+        val rowCount = FastScrollMath.rowCount(itemCount, spanCount)
+        val target = FastScrollMath.dragTarget(progress, itemCount, spanCount, estimateRowHeight(rowCount))
+        when {
+            target == null -> Unit
+            // One layout at the target row: scrolling there through every row in between bound
+            // thousands of views per frame and left the screen frozen on a long drag.
+            manager is LinearLayoutManager -> {
+                dragSectionPosition = target.position
+                manager.scrollToPositionWithOffset(target.position, target.offset)
+            }
+            else -> {
+                dragSectionPosition = null
+                val delta =
+                    FastScrollMath.scrollTarget(
+                        progress = progress,
+                        range = computeVerticalScrollRange(),
+                        extent = computeVerticalScrollExtent(),
+                    ) - computeVerticalScrollOffset()
+                if (delta != 0) scrollBy(0, delta)
+            }
         }
         invalidate()
     }
 
+    /** Height of one row, from the first laid out child, or the average of the whole list. */
+    private fun estimateRowHeight(rowCount: Int): Float {
+        val manager = layoutManager
+        val child = getChildAt(0)
+        if (manager != null && child != null) {
+            val height =
+                child.height + manager.getTopDecorationHeight(child) + manager.getBottomDecorationHeight(child)
+            if (height > 0) return height.toFloat()
+        }
+        if (rowCount <= 0) return 0f
+        return computeVerticalScrollRange().toFloat() / rowCount
+    }
+
     override fun onDetachedFromWindow() {
+        dragging = false
+        dragThumbTop = null
+        dragSectionPosition = null
         mainHandler.removeCallbacks(hideRunnable)
         fadeAnimator?.cancel()
         fadeAnimator = null
