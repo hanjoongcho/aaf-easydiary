@@ -36,26 +36,19 @@ class FastScrollMathTest {
     }
 
     @Test
-    fun thumbTakesTheVisibleShareOfTheTrack() {
-        assertEquals(100, FastScrollMath.thumbHeight(trackHeight = 1_000, range = 10_000, extent = 1_000, minThumbHeight = 52))
+    fun thumbKeepsOneFixedSizeWhateverTheContent() {
+        // A handful of items or a thousand of them: the handle is the same 52 px, so it reads as a
+        // handle instead of covering most of the track for a short list.
+        assertEquals(52, FastScrollMath.thumbHeight(trackHeight = 1_000, fixedThumbHeight = 52))
+        assertEquals(52, FastScrollMath.thumbHeight(trackHeight = 9_999, fixedThumbHeight = 52))
     }
 
     @Test
-    fun thumbIsNeverShorterThanTheMinimum() {
-        // A 1 % share of a 1000 px track would be 10 px; the thumb stays grabbable at 52 px.
-        assertEquals(52, FastScrollMath.thumbHeight(trackHeight = 1_000, range = 100_000, extent = 1_000, minThumbHeight = 52))
-    }
-
-    @Test
-    fun thumbIsNeverTallerThanTheTrack() {
-        assertEquals(40, FastScrollMath.thumbHeight(trackHeight = 40, range = 10_000, extent = 1_000, minThumbHeight = 52))
-        assertEquals(0, FastScrollMath.thumbHeight(trackHeight = 0, range = 10_000, extent = 1_000, minThumbHeight = 52))
-    }
-
-    @Test
-    fun thumbFillsTheTrackWhenTheContentFits() {
-        // Nothing to scroll means the scroller is not drawn; the thumb would cover the whole track.
-        assertEquals(1_000, FastScrollMath.thumbHeight(trackHeight = 1_000, range = 800, extent = 800, minThumbHeight = 52))
+    fun thumbIsClampedToTheTrack() {
+        // A track shorter than the thumb (a resized list, a small screen) keeps the thumb inside it.
+        assertEquals(40, FastScrollMath.thumbHeight(trackHeight = 40, fixedThumbHeight = 52))
+        assertEquals(0, FastScrollMath.thumbHeight(trackHeight = 0, fixedThumbHeight = 52))
+        assertEquals(0, FastScrollMath.thumbHeight(trackHeight = 1_000, fixedThumbHeight = 0))
     }
 
     @Test
