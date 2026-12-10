@@ -39,7 +39,6 @@ calendarCompose = "2.10.1"
 dotsindicator = "5.1.2"
 compressor = "2.1.1"
 mpAndroidChart = "v3.0.3"
-photoView = "2.1.3"
 bannerViewPager = "3.5.5"
 landscapistGlide = "2.5.1"
 glideTransformations = "4.3.0"
@@ -109,7 +108,6 @@ com-kizitonwose-calendar-compose = { group = "com.kizitonwose.calendar", name = 
 com-tbuonomo-dotsindicator = { group = "com.tbuonomo", name = "dotsindicator", version.ref = "dotsindicator" }
 id-zelory-compressor = { group = "id.zelory", name = "compressor", version.ref = "compressor" }
 com-github-philjay-mpandroidchart = { group = "com.github.PhilJay", name = "MPAndroidChart", version.ref = "mpAndroidChart" }
-com-github-chrisbanes-photoview = { group = "com.github.chrisbanes", name = "PhotoView", version.ref = "photoView" }
 com-github-zhpanvip-bannerviewpager = { group = "com.github.zhpanvip", name = "bannerviewpager", version.ref = "bannerViewPager" }
 com-github-skydoves-landscapist-glide = { group = "com.github.skydoves", name = "landscapist-glide", version.ref = "landscapistGlide" }
 jp-wasabeef-glide-transformations = { group = "jp.wasabeef", name = "glide-transformations", version.ref = "glideTransformations" }
