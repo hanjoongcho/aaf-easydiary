@@ -35,21 +35,21 @@ internal object FastScrollMath {
     }
 
     /**
-     * Height of the thumb inside [trackHeight]: the visible share of the content, but never shorter
-     * than [minThumbHeight] (so a long list still leaves a grabbable thumb) and never taller than
-     * the track itself.
+     * Height of the thumb inside [trackHeight]: always the same [fixedThumbHeight] (52 dp), so the
+     * thumb reads as a handle of one size instead of growing with the visible share of the content.
+     *
+     * Growing it with the content made a list of a few items show a thumb that covered most of the
+     * track and looked like a second scrollbar; the size the finger grabs is not a measure of how
+     * much there is to scroll. A track shorter than the thumb clamps it, and a track without height
+     * gets no thumb at all. Whether there is anything to scroll is the view's business: with nothing
+     * to scroll it keeps the whole scroller hidden instead of asking for a size here.
      */
     fun thumbHeight(
         trackHeight: Int,
-        range: Int,
-        extent: Int,
-        minThumbHeight: Int,
+        fixedThumbHeight: Int,
     ): Int {
         if (trackHeight <= 0) return 0
-        val shortest = minThumbHeight.coerceIn(0, trackHeight)
-        if (range <= 0 || extent <= 0) return shortest
-        val proportional = (trackHeight * (extent.toFloat() / range)).roundToInt()
-        return proportional.coerceIn(shortest, trackHeight)
+        return fixedThumbHeight.coerceIn(0, trackHeight)
     }
 
     /** Offset of the thumb from the top of the track for [progress]. */

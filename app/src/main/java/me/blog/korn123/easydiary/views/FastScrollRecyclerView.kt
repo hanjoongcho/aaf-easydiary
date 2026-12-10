@@ -50,7 +50,10 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
 
     private val densityScale = resources.displayMetrics.density
 
-    /** Size of the thumb along the track, 52 dp as in the view this replaces. */
+    /**
+     * Size of the thumb along the track, 52 dp, the same for every list: a handle the finger can
+     * grab rather than a visible share of the content.
+     */
     private val thumbHeightSize = dpToPixel(DEFAULT_THUMB_HEIGHT_DP)
 
     /** Thickness of the thumb, 8 dp; the track is thinner so the thumb reads as the handle. */
@@ -374,12 +377,16 @@ open class FastScrollRecyclerView @JvmOverloads constructor(
             drawnThumbTop = paddingTop
             return
         }
+        // The content fits into the viewport, so there is nothing to scroll and no thumb to show.
+        if (computeVerticalScrollRange() - computeVerticalScrollExtent() <= 0) {
+            drawnThumbHeight = 0
+            drawnThumbTop = paddingTop
+            return
+        }
         drawnThumbHeight =
             FastScrollMath.thumbHeight(
                 trackHeight = trackHeight,
-                range = computeVerticalScrollRange(),
-                extent = computeVerticalScrollExtent(),
-                minThumbHeight = thumbHeightSize,
+                fixedThumbHeight = thumbHeightSize,
             )
         val travel = max(trackHeight - drawnThumbHeight, 0)
         val draggedTop = dragThumbTop
