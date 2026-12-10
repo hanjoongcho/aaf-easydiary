@@ -151,6 +151,14 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
     private var popupWindow: PopupWindow? = null
     private var lastHistoryCheckMillis = System.currentTimeMillis()
     private var bottomSheetHeightPx = 0
+
+    /**
+     * The bounds the bottom sheet or its collapsed button last reported, in px. Both pad themselves by the navigation
+     * bar, so this height reaches down to the edge of the screen while the list is padded for that bar as well: the
+     * room the list adds on top of its own padding is this height minus that padding (see
+     * [updateListBottomClearance]).
+     */
+    private var lastBottomOverlayHeightPx = 0
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
 
@@ -301,6 +309,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
         // next to it does nothing and the menu items keep their own behaviour.
         binding.layoutTaskTodoChip.setOnClickListener { openTaskTodoDiaries() }
 
+        setupDiaryListBottomInset()
+
         binding.root.viewTreeObserver.addOnPreDrawListener(
             object :
                 ViewTreeObserver.OnPreDrawListener {
@@ -352,6 +362,35 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
             diaryViewModel.isLoading = false
         }
         observeDataStreams()
+    }
+
+    /**
+     * Keeps the bottom of the list above the system navigation bar the app draws into on Android 15 and up. The list
+     * is padded rather than shortened, so the cards still scroll under the sheet that covers the bar; what the
+     * padding moves is the end of the track of the fast scroller, its thumb and the bubble that names the section
+     * while dragging ([FastScrollRecyclerView] takes `paddingBottom` as the bottom of its track).
+     */
+    private fun setupDiaryListBottomInset() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.diaryListView) { v, insets ->
+            val navigationBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+            // Only the bottom is taken from the insets: the left, top and right padding of the list stay as they are.
+            v.updatePadding(bottom = navigationBars)
+            updateListBottomClearance()
+            insets
+        }
+        ViewCompat.requestApplyInsets(binding.diaryListView)
+    }
+
+    /**
+     * Keeps the last row of the list clear of the bottom sheet and of the button of its collapsed state without
+     * leaving the navigation bar's worth of room twice: the sheet and the button report the bounds they draw in with
+     * their own navigation bar padding, so the room the list adds on top of the padding it holds for that bar is the
+     * reported height minus the padding. The last card then comes to rest where it rested before the list was padded,
+     * and only the fast scroller moves up.
+     */
+    private fun updateListBottomClearance() {
+        bottomSheetHeightPx = (lastBottomOverlayHeightPx - binding.diaryListView.paddingBottom).coerceAtLeast(0)
+        binding.diaryListView.invalidateItemDecorations()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -1002,6 +1041,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
         binding.diaryListView.run {
             adapter = diaryMainItemAdapter
             layoutManager = gridLayoutManager
+            // The room of the last row changes while the sheet is put away and brought back, so the decoration reads it
+            // from the field the inset callbacks keep up to date.
             addItemDecoration(
                 GridItemDecorationDiaryMain(
                     resources.getDimensionPixelSize(R.dimen.component_margin_small),
@@ -1022,10 +1063,12 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
             val density = LocalDensity.current
             var isBottomSheetCollapsed by remember { mutableStateOf(false) }
             // How much room the list keeps at its bottom for whatever stands over it there, in px: the sheet while
-            // it is open, the button of its collapsed state while it is put away.
+            // it is open, the button of its collapsed state while it is put away. Both report the bounds they draw in
+            // down to the edge of the screen, navigation bar included, so the room is settled against the padding of
+            // the list rather than taken as it is.
             val setListBottomInset: (Dp) -> Unit = { inset ->
-                bottomSheetHeightPx = with(density) { inset.roundToPx() }
-                binding.diaryListView.invalidateItemDecorations()
+                lastBottomOverlayHeightPx = with(density) { inset.roundToPx() }
+                updateListBottomClearance()
             }
 
             AppTheme {
