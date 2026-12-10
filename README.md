@@ -45,6 +45,7 @@ As of 2023, user manuals are available on Notion and YouTube.
 * Attach several tags to one entry, manage the tag list, and filter entries by tag.
 ### 🎯 Symbols
 * Mark entries with one of about 300 built-in symbols in nine families: weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags (the FOSS build has the weather and task families).
+* You can also register pictures of your own as custom symbols in the symbol picker: add them to a category, then rename, move or delete them there. They join the standard symbol list from the next release onward.
 ### 📊 Dashboard
 * See lifetime, last month and last week rankings of symbols and tags, a writing streak with a heatmap, a diary tree, a D-Day counter (BETA) and "On This Day" in one place.
 ### ⏰ Schedules & Notifications
@@ -62,11 +63,14 @@ As of 2023, user manuals are available on Notion and YouTube.
 ### 📊 Charts
 * Three charts: the hours of the day you write, the use of every symbol, and top 10 by tag.
 ### 💾 Backup & Restore
-* Back up the database, tags, schedules and attached photos to the app's own storage or a folder you pick, optionally as a password-protected (AES-256) ZIP; Google Drive backup is in the Google Play build.
+* Back up the database, tags, custom symbols, schedules and attached photos to the app's own storage or a folder you pick, optionally as a password-protected (AES-256) ZIP, and restore them from there; the Google Play build also backs these up to Google Drive.
 
 Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
-## Previews (2018 ~ Present)
+## Previews (v1.4.359.202612xx0 ~ Present)
+Coming soon.
+
+## Previews (2018 ~ 2026)
 ### Overview
 [![Video Label](https://user-images.githubusercontent.com/7098851/236051294-2977764f-8878-4b3f-a1b2-e66e22daa99a.png)](https://youtu.be/7Lg8o-RHFhY)
 ### Custom Themes
