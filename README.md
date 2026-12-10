@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
 https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 
 ### Dashboard
-https://github.com/user-attachments/assets/a693609f-634a-4686-ba56-1e401282864e
+https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## Previews (2018 ~ 2026)
 ### Overview
