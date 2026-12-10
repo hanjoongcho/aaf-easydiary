@@ -454,16 +454,19 @@ class DiaryViewModel
                 val files = photoDirectory.listFiles() ?: return@withContext null
 
                 val diaryMap = mutableMapOf<String, Diary>()
-                diaryRepository.getDiariesWithPhotos().forEach { diary ->
-                    diary.photoUris.forEach { photo ->
-                        photo.photoUri?.let { uri ->
-                            val fileName = uri.substringAfterLast('/')
-                            if (!diaryMap.containsKey(fileName)) {
-                                diaryMap[fileName] = diary
+                diaryRepository
+                    .getDiariesWithPhotos()
+                    .filter { it.originDiaryId == DiaryEditingConstants.DIARY_ORIGIN_SEQUENCE_INIT }
+                    .forEach { diary ->
+                        diary.photoUris.forEach { photo ->
+                            photo.photoUri?.let { uri ->
+                                val fileName = uri.substringAfterLast('/')
+                                if (!diaryMap.containsKey(fileName)) {
+                                    diaryMap[fileName] = diary
+                                }
                             }
                         }
                     }
-                }
 
                 files
                     .map { file ->
