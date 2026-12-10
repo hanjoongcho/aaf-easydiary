@@ -1,0 +1,64 @@
+name: Deploy GitHub Pages
+
+# The repository READMEs link the latest preview videos as standalone
+# https://github.com/user-attachments/assets/... lines, which GitHub renders as a
+# playable video. GitHub Pages (Jekyll) shows such a line as plain text instead,
+# so this workflow rewrites those lines into <video> tags in the working copy
+# only and publishes the converted site.
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Render standalone preview video URLs as video tags
+        run: |
+          set -euo pipefail
+          url_pattern='^https://github\.com/user-attachments/assets/[0-9a-fA-F-]+$'
+          total=0
+          for file in README.md README_ko.md; do
+            converted=$(grep -cE "$url_pattern" "$file" || true)
+            sed -i -E "s|^(https://github\.com/user-attachments/assets/[0-9a-fA-F-]+)$|<video src=\"\1\" controls playsinline width=\"320\"></video>|" "$file"
+            echo "$file: converted $converted standalone video URL line(s)"
+            total=$((total + converted))
+          done
+          echo "Total converted lines: $total"
+          if [ "$total" -eq 0 ]; then
+            echo "::warning::No standalone user-attachments URL line was found in README.md or README_ko.md"
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
