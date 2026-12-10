@@ -69,19 +69,19 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 
 ## 미리보기 (v1.4.359.202612xx0 ~ 현재)
 ### 커스텀 테마
-<video src="https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
 
 ### 커스텀 심벌
-<video src="https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b
 
 ### 사진 첨부
-<video src="https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
 
 ### 포스트 카드
-<video src="https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 
 ### 대시보드
-<video src="https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## 미리보기 (2018 ~ 2026)
 ### 개요
