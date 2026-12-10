@@ -110,6 +110,10 @@ class DiaryRepositoryImpl
         override suspend fun countDiariesBySymbol(symbolSequence: Int): Int = dataSource.countDiariesBySymbol(symbolSequence)
 
         override suspend fun insertDiary(diary: Diary) {
+            addDiary(diary)
+        }
+
+        override suspend fun addDiary(diary: Diary): Long =
             // The entry, its photos and its tags are one write: a half saved entry would show a diary without
             // the tags the writer picked (issue #270).
             database.withTransaction {
@@ -118,7 +122,6 @@ class DiaryRepositoryImpl
                 val photoEntities = diary.photoUris.map { it.toEntity(diaryEntity.diaryId) }
                 dataSource.insertDiaryWithPhotos(diaryEntity, photoEntities, tagIds)
             }
-        }
 
         override suspend fun insertTemporaryDiary(diary: Diary) {
             database.withTransaction {

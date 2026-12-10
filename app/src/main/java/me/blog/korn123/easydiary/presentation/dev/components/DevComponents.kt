@@ -60,6 +60,8 @@ import me.blog.korn123.easydiary.helper.UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP
 import me.blog.korn123.easydiary.presentation.dev.BaseDevViewModel
 import me.blog.korn123.easydiary.presentation.dev.Demo1Activity
 import me.blog.korn123.easydiary.presentation.dev.SelfDevelopmentRepoActivity
+import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiaryLocale
+import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiarySeeder
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
 import me.blog.korn123.easydiary.presentation.settings.components.CategoryTitleCard
 import me.blog.korn123.easydiary.presentation.settings.components.ScrollableCard
@@ -107,6 +109,151 @@ fun RefactoringBacklog(
                 currentActivity,
                 Intent(currentContext, PresentationDiaryMainActivity::class.java),
             )
+        }
+    }
+}
+
+/**
+ * The `Sample Diary Data` card: writes the sample diaries the screenshots and screen recordings are taken with, and
+ * removes the ones an earlier run wrote.
+ *
+ * The samples are ordinary entries of the database, so the list, the calendar, the dashboard cards and the charts
+ * all show them the way they show a diary the user wrote. The seeder keeps the sequences of what it wrote, so the
+ * `Delete` card removes exactly those entries and never a diary of the user: the confirm dialog says how many of
+ * them are still saved before anything is touched, and an earlier run that is still saved is offered as `Append` or
+ * `Replace` instead of quietly writing a second set.
+ */
+@Composable
+fun SampleDiaryData(
+    modifier: Modifier,
+    maxItemsInEachRow: Int,
+    viewModel: BaseDevViewModel,
+) {
+    val currentContext = LocalContext.current
+    val currentActivity = LocalActivity.current
+    val coroutineScope = rememberCoroutineScope()
+    val seeder = remember { SampleDiarySeeder(currentContext.applicationContext) }
+
+    fun generate(
+        locale: SampleDiaryLocale,
+        replaceExisting: Boolean,
+    ) {
+        viewModel.loadingMessage = "Writing ${locale.assetName}..."
+        viewModel.isLoading = true
+        coroutineScope.launch {
+            val result =
+                runCatching {
+                    withContext(Dispatchers.IO) { seeder.generate(locale, replaceExisting) }
+                }
+            viewModel.isLoading = false
+            viewModel.loadingMessage = null
+            result.fold(
+                onSuccess = { seeded ->
+                    currentActivity?.makeToast(
+                        buildString {
+                            append("${seeded.inserted} sample diaries written from ${locale.assetName}")
+                            append(", ${seeded.tagsCreated} tags created")
+                            if (seeded.removedBeforeGenerate > 0) append(", ${seeded.removedBeforeGenerate} replaced")
+                            append(".")
+                        },
+                    )
+                },
+                onFailure = { error -> currentActivity?.makeToast("Sample diaries failed: ${error.message}") },
+            )
+        }
+    }
+
+    fun requestGeneration(locale: SampleDiaryLocale) {
+        coroutineScope.launch {
+            val existing = runCatching { withContext(Dispatchers.IO) { seeder.recordedSampleCount() } }.getOrDefault(0)
+            if (existing == 0) {
+                generate(locale, replaceExisting = false)
+                return@launch
+            }
+            currentContext.showAlertDialog(
+                message = "$existing sample diaries written by an earlier run are still saved. Appending writes ${locale.assetName} beside them, replacing removes the earlier run first.",
+                positiveListener = { _, _ -> generate(locale, replaceExisting = false) },
+                negativeListener = { _, _ -> },
+                neutralListener = { _, _ -> generate(locale, replaceExisting = true) },
+                dialogMode = DialogMode.WARNING,
+                cancelable = true,
+                paramTitle = "Sample Diary Data",
+                positiveButtonLabel = "Append",
+                negativeButtonLabel = "Cancel",
+                neutralButtonLabel = "Replace",
+            )
+        }
+    }
+
+    fun requestDeletion() {
+        coroutineScope.launch {
+            val existing = runCatching { withContext(Dispatchers.IO) { seeder.recordedSampleCount() } }.getOrDefault(0)
+            if (existing == 0) {
+                currentActivity?.makeToast("There are no sample diaries saved by the dev console.")
+                return@launch
+            }
+            currentContext.showAlertDialog(
+                message = "$existing sample diaries written by the dev console will be removed with the tags only they use. Diaries you wrote are not touched.",
+                positiveListener = { _, _ ->
+                    viewModel.loadingMessage = "Removing sample diaries..."
+                    viewModel.isLoading = true
+                    coroutineScope.launch {
+                        val result =
+                            runCatching {
+                                withContext(Dispatchers.IO) { seeder.deleteSamples() }
+                            }
+                        viewModel.isLoading = false
+                        viewModel.loadingMessage = null
+                        result.fold(
+                            onSuccess = { deleted ->
+                                currentActivity?.makeToast(
+                                    buildString {
+                                        append("${deleted.deletedDiaries} sample diaries removed")
+                                        append(", ${deleted.removedTags} unused tags removed")
+                                        if (deleted.keptTags > 0) append(", ${deleted.keptTags} tags kept because a diary still carries them")
+                                        append(".")
+                                    },
+                                )
+                            },
+                            onFailure = { error -> currentActivity?.makeToast("Removing sample diaries failed: ${error.message}") },
+                        )
+                    }
+                },
+                negativeListener = { _, _ -> },
+                dialogMode = DialogMode.WARNING,
+                cancelable = true,
+                paramTitle = "Sample Diary Data",
+                positiveButtonLabel = "Delete",
+                negativeButtonLabel = "Cancel",
+            )
+        }
+    }
+
+    CategoryTitleCard(title = "Sample Diary Data")
+    FlowRow(
+        modifier = Modifier,
+        maxItemsInEachRow = maxItemsInEachRow,
+    ) {
+        SimpleCard(
+            "Sample Diary (KO)",
+            "Write 30 Korean sample diaries (assets/sample_diaries_ko.json) for screenshots.",
+            modifier = modifier,
+        ) {
+            requestGeneration(SampleDiaryLocale.KOREAN)
+        }
+        SimpleCard(
+            "Sample Diary (EN)",
+            "Write 30 English sample diaries (assets/sample_diaries_en.json) for screenshots.",
+            modifier = modifier,
+        ) {
+            requestGeneration(SampleDiaryLocale.ENGLISH)
+        }
+        SimpleCard(
+            "Delete Sample Diary",
+            "Remove only the diaries a sample run wrote, recorded when they were written.",
+            modifier = modifier,
+        ) {
+            requestDeletion()
         }
     }
 }
