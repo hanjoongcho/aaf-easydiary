@@ -69,19 +69,19 @@ Backup and restore, the app lock, symbols and tags, and schedules are described 
 
 ## Previews (v1.4.359.202612xx0 ~ Present)
 ### Custom Themes
-<video src="https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
 
 ### Custom Symbols
-<video src="https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/6b74526e-2242-4b28-9183-2773e1484c1b
 
 ### Attach Photos
-<video src="https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/ac3e3510-4378-4dc4-9bb7-f3731edd689f
 
 ### Post Card
-<video src="https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 
 ### Dashboard
-<video src="https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781" controls playsinline width="320"></video>
+https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## Previews (2018 ~ 2026)
 ### Overview
