@@ -253,8 +253,6 @@ dependencies {
     implementation(libs.jp.wasabeef.glide.transformations) {
         exclude(group = "com.github.bumptech.glide", module = "glide")
     }
-    implementation(libs.com.github.ksoichiro.android.observablescrollview)
-    implementation(libs.com.simplecityapps.recyclerview.fastscroll)
     implementation(libs.org.jasypt.jasypt)
     implementation(libs.net.lingala.zip4j)
 
