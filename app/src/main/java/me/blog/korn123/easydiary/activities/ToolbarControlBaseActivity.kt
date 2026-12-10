@@ -1,5 +1,7 @@
 package me.blog.korn123.easydiary.activities
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.os.Bundle
 import android.view.View
@@ -40,6 +42,15 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
             ) {
                 updateToolbarVisibility(dy)
             }
+
+            override fun onScrollStateChanged(
+                recyclerView: RecyclerView,
+                newState: Int,
+            ) {
+                // A gesture can end on a screen where the bar can no longer come back on its own
+                // (see ensureToolbarVisibleIfAtTop()), so the end of every gesture checks for it.
+                if (newState == RecyclerView.SCROLL_STATE_IDLE) ensureToolbarVisibleIfAtTop()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -50,7 +61,15 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
                 setSupportActionBar(toolBar)
             }
         scrollableView = createScrollable()
-        scrollableView?.addOnScrollListener(toolbarScrollListener)
+        scrollableView?.run {
+            addOnScrollListener(toolbarScrollListener)
+            // Searching, filtering and deleting shrink the list while the bar may be hidden. The
+            // post puts the check after the layout pass that changed the content, so the bar is not
+            // moved from inside the layout of the list.
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                post { ensureToolbarVisibleIfAtTop() }
+            }
+        }
     }
 
     protected abstract fun createScrollable(): S
@@ -69,6 +88,22 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
             dy > 0 -> if (toolbarIsShown()) hideToolbar()
             dy < 0 -> if (toolbarIsHidden()) showToolbar()
         }
+    }
+
+    /**
+     * Brings the bar back when it can no longer come back on its own.
+     *
+     * Hiding the bar hands its height to [ActivityDiaryMainBinding.mainHolder], so a list that was
+     * just long enough to scroll can fit on the screen completely. Nothing scrolls any more, no
+     * `dy < 0` ever arrives, and the bar stays hidden above a list that is cut off at the bottom.
+     * Fewer items after a search, a filter or a delete leave the same state. Both come down to one
+     * test: the bar is hidden and the list cannot move towards its top, either because it already is
+     * at the top or because it cannot scroll at all. Scrolling with the keyboard open stays out of
+     * it, as it does for the bar's direction.
+     */
+    private fun ensureToolbarVisibleIfAtTop() {
+        if (keypadIsShown() || !toolbarIsHidden()) return
+        if (scrollableView?.canScrollVertically(-1) == false) showToolbar()
     }
 
     private fun toolbarIsShown(): Boolean = (targetTranslationY ?: binding.appBar.translationY) >= 0f
@@ -139,6 +174,22 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
                     lp.height = (-translationY).toInt() + getScreenHeight() - lp.topMargin - binding.appBar.height
                     binding.mainHolder.requestLayout()
                 }
+                addListener(
+                    object : AnimatorListenerAdapter() {
+                        /** `cancel()` ends the animation too; only a run that reaches its end may recover the bar. */
+                        private var canceled = false
+
+                        override fun onAnimationCancel(animation: Animator) {
+                            canceled = true
+                        }
+
+                        override fun onAnimationEnd(animation: Animator) {
+                            // A bar that has just slid away over a list too short to scroll is the state
+                            // ensureToolbarVisibleIfAtTop() exists for.
+                            if (!canceled) ensureToolbarVisibleIfAtTop()
+                        }
+                    },
+                )
                 start()
             }
     }
