@@ -196,17 +196,24 @@ fun Activity.applyHorizontalInsets() {
  * Adds bottom margin equal to the navigation bar height to the given view
  * when the application screen extends into the bottom navigation area.
  * Version check is omitted since Edge-to-Edge mode is not forced below SDK 35.
+ *
+ * The margin the layout itself asks for is kept: the inset is added to it, and the value read before the first
+ * dispatch is remembered in a keyed tag, so an inset dispatched again (resize, rotation, bar visibility change)
+ * does not stack the system bar a second time.
  */
 fun Activity.applyBottomNavigationInsets(view: View) {
     ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
         val systemBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
         val layoutParams = v.layoutParams
         if (layoutParams is ViewGroup.MarginLayoutParams) {
-            layoutParams.bottomMargin = systemBars.bottom
+            val baseBottomMargin = (v.getTag(R.id.base_bottom_margin) as? Int) ?: layoutParams.bottomMargin
+            v.setTag(R.id.base_bottom_margin, baseBottomMargin)
+            layoutParams.bottomMargin = baseBottomMargin + systemBars.bottom
             v.layoutParams = layoutParams
         }
         insets
     }
+    ViewCompat.requestApplyInsets(view)
 }
 
 /**

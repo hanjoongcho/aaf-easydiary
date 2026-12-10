@@ -1,3 +1,5 @@
 <resources>
     <item type="id" name="diary_dashboard_item" />
+    <!-- Key for the keyed tag that remembers a view's own bottom margin before the system bar is added to it -->
+    <item type="id" name="base_bottom_margin" />
 </resources>
