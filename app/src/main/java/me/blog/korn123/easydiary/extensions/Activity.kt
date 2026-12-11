@@ -39,6 +39,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager
+import com.google.android.material.appbar.AppBarLayout
+import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import com.simplemobiletools.commons.extensions.baseConfig
@@ -653,6 +655,29 @@ fun Activity.updateStatusBarColor(color: Int) {
 
     // Since status bar control cannot be done directly on SDK 35+, a dummy view is used.
     if (isVanillaIceCreamPlus()) findViewById<View>(R.id.dummyStatusBar)?.setBackgroundColor(getStatusBarColor(color))
+}
+
+/**
+ * Colors the header of a screen built from a collapsible app bar, which `activity_gallery.xml` and
+ * `activity_postcard_viewer.xml` are.
+ *
+ * Material fills the strip above the tool bar with the theme's `colorPrimaryDark`, a `md_*_dark` literal per
+ * primary color that matches neither the primary color the app bar and the collapsed tool bar are filled with
+ * nor what the rest of the app shows in that strip, so these two screens alone looked darker above the tool
+ * bar. Filling the app bar, the content scrim and the status bar scrim with the primary color keeps the header
+ * continuous up to the top of the screen, and the status bar icons follow the brightness of that color so they
+ * stay readable. Call it from `onCreate` and again from `onResume`, because the primary and screen colors can
+ * change while the screen waits in the back stack.
+ */
+fun Activity.applyCollapsibleHeaderColors(
+    appBar: AppBarLayout,
+    toolbarLayout: CollapsingToolbarLayout,
+) {
+    val primaryColor = config.primaryColor
+    appBar.setBackgroundColor(primaryColor)
+    toolbarLayout.setContentScrimColor(primaryColor)
+    toolbarLayout.setStatusBarScrimColor(primaryColor)
+    updateStatusBarAppearance(primaryColor)
 }
 
 fun EasyDiaryActivity.acquireGPSPermissions(

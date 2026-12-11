@@ -16,6 +16,7 @@ import me.blog.korn123.easydiary.adapters.PostcardAdapter
 import me.blog.korn123.easydiary.databinding.ActivityPostcardViewerBinding
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.adjustAlpha
+import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
@@ -69,12 +70,22 @@ class PostcardViewerActivity : EasyDiaryActivity() {
 
         initPostCard()
         setupComposeView()
-        binding.toolbarImage.setColorFilter(config.primaryColor.adjustAlpha(0.5F))
+        applyHeaderColors()
     }
 
     override fun onResume() {
         super.onResume()
         supportActionBar?.setBackgroundDrawable(null)
+        applyHeaderColors()
+    }
+
+    /**
+     * Tints the header image and the app bar with the current theme colors. The screen is kept in the back stack
+     * while the theme changes in the settings, so this runs again on every resume.
+     */
+    private fun applyHeaderColors() {
+        binding.toolbarImage.setColorFilter(config.primaryColor.adjustAlpha(0.5F))
+        applyCollapsibleHeaderColors(binding.appBar, binding.toolbarLayout)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

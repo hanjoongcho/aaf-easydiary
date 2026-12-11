@@ -20,6 +20,7 @@
             android:layout_height="200dp"
             app:expandedTitleMarginBottom="25dp"
             app:contentScrim="?attr/colorPrimary"
+            app:statusBarScrim="?attr/colorPrimary"
             app:expandedTitleTextAppearance="@style/CollapsingTextAppearance.Inverse"
             app:layout_scrollFlags="scroll|exitUntilCollapsed">
             <ImageView
