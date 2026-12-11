@@ -275,7 +275,9 @@ class DashboardActivity : EasyDiaryActivity() {
                     View.MeasureSpec.makeMeasureSpec(pageWidth, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
                 )
-                card.measuredHeight
+                val margins =
+                    (card.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.topMargin + it.bottomMargin } ?: 0
+                card.measuredHeight + margins
             }
         if (tallest > 0 && tallest != pager.layoutParams.height) {
             pager.updateLayoutParams { height = tallest }

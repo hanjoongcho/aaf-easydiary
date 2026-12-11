@@ -19,6 +19,9 @@ import me.blog.korn123.easydiary.views.FixedCardView
  * keeps the same background, shadow, margin and text color whatever moment it was bound in.
  */
 fun ViewGroup.applyDashboardCardStyle(context: Context = this.context) {
+    setOnClickListener(null)
+    isClickable = false
+    foreground = null
     if (!context.isNightMode()) {
         when (this) {
             is FixedCardView -> {
