@@ -48,6 +48,7 @@ import me.blog.korn123.easydiary.extensions.isLocationEnabled
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.pauseLock
+import me.blog.korn123.easydiary.extensions.photoHighlightManager
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
@@ -212,6 +213,10 @@ class SettingsBasicFragment : Fragment() {
                         requireActivity().run {
                             enablePhotoHighlightInDiaryMain = enablePhotoHighlightInDiaryMain.not()
                             config.enablePhotoHighlightInDiaryMain = enablePhotoHighlightInDiaryMain
+                            // The banner draws from a cached scan, so switching it on has to drop that scan: a result
+                            // cached while it was off, or before this entry existed, would otherwise stand until the
+                            // next process (issue #399).
+                            photoHighlightManager.invalidateCache()
                         }
                     }
 
@@ -227,6 +232,7 @@ class SettingsBasicFragment : Fragment() {
                         requireActivity().run {
                             enablePhotoHighlightInDashboard = enablePhotoHighlightInDashboard.not()
                             config.enablePhotoHighlightInDashboard = enablePhotoHighlightInDashboard
+                            photoHighlightManager.invalidateCache()
                         }
                     }
 

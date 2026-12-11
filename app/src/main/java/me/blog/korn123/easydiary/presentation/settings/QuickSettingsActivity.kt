@@ -48,6 +48,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isGmsOrLabFlavor
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
+import me.blog.korn123.easydiary.extensions.photoHighlightManager
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.AlarmConstants
 import me.blog.korn123.easydiary.helper.AlarmWorkExecutor
@@ -176,6 +177,8 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     enablePhotoHighlightInDiaryMain = enablePhotoHighlightInDiaryMain.not()
                     context.config.enablePhotoHighlightInDiaryMain = enablePhotoHighlightInDiaryMain
+                    // A scan cached before the banner was switched on would otherwise stand until the next process.
+                    context.photoHighlightManager.invalidateCache()
                 }
             }
             item {
@@ -189,6 +192,7 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     enablePhotoHighlightInDashboard = enablePhotoHighlightInDashboard.not()
                     context.config.enablePhotoHighlightInDashboard = enablePhotoHighlightInDashboard
+                    context.photoHighlightManager.invalidateCache()
                 }
             }
             item {

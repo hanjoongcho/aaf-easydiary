@@ -286,6 +286,24 @@ interface ApplicationScopeEntryPoint {
     fun applicationScope(): CoroutineScope
 }
 
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface PhotoHighlightManagerEntryPoint {
+    fun photoHighlightManager(): PhotoHighlightManager
+}
+
+/**
+ * The photo highlight cache shared by the main screen and the dashboard (issue #399). A screen that changes what the
+ * banner draws — a setting toggle, a saved entry — drops it here so the next request scans again.
+ */
+val Context.photoHighlightManager: PhotoHighlightManager
+    get() =
+        EntryPointAccessors
+            .fromApplication(
+                applicationContext,
+                PhotoHighlightManagerEntryPoint::class.java,
+            ).photoHighlightManager()
+
 val Context.alarmRepository: AlarmRepository
     get() =
         EntryPointAccessors
