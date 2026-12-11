@@ -4,15 +4,27 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.doOnLayout
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
+import com.zhpan.bannerview.BannerViewPager
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.adapters.DashboardBackupCard
+import me.blog.korn123.easydiary.adapters.DashboardBackupPagerAdapter
 import me.blog.korn123.easydiary.databinding.FragmentDashboardSummaryBinding
+import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
+import me.blog.korn123.easydiary.extensions.applyDashboardRowStyle
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.getDashboardCardWidth
-import me.blog.korn123.easydiary.extensions.storedTimeFormat
-import me.blog.korn123.easydiary.utils.DateUtils
-import java.text.SimpleDateFormat
+import me.blog.korn123.easydiary.extensions.isGmsOrLabFlavor
 
+/**
+ * The backup history row of the dashboard: the Google Drive backup history and the local device backup history as the
+ * pages of one `BannerViewPager` (`DashboardBackupPagerAdapter`), the way the diary cards, the ranking and the
+ * statistics rows of the page are paged.
+ *
+ * A build without Google Drive (`BuildConfig.IS_FOSS`) has no Google Drive backup, so its row is the local card alone:
+ * the page is given no reveal and the row states no position, because there is only the one card to show.
+ */
 class DashBoardSummaryFragment : Fragment() {
     private lateinit var binding: FragmentDashboardSummaryBinding
 
@@ -25,7 +37,7 @@ class DashBoardSummaryFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentDashboardSummaryBinding.inflate(layoutInflater)
+        binding = FragmentDashboardSummaryBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -34,34 +46,62 @@ class DashBoardSummaryFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
-        context?.let { ctx ->
-            binding.run {
-                requireActivity().getDashboardCardWidth(0.8F).also {
-                    cardDriveBackup.layoutParams.width = it
-                    cardLocalBackup.layoutParams.width = it
+        val context = requireContext()
+        val cards =
+            mutableListOf<DashboardBackupCard>().apply {
+                if (requireActivity().isGmsOrLabFlavor()) {
+                    add(DashboardBackupCard.GoogleDrive(context.config.diaryBackupGoogle, context.config.photoBackupGoogle))
                 }
-
-                val diaryBackupUsingGMSMillis = ctx.config.diaryBackupGoogle
-                diaryBackupUsingGMS.text =
-                    when {
-                        diaryBackupUsingGMSMillis > 0L -> DateUtils.getDateTimeStringFromTimeMillis(diaryBackupUsingGMSMillis, SimpleDateFormat.FULL, SimpleDateFormat.FULL, timeFormatMode = ctx.storedTimeFormat())
-                        else -> getString(R.string.dashboard_backup_guide_message)
-                    }
-
-                val photoBackupUsingGMSMillis = ctx.config.photoBackupGoogle
-                attachedPhotoBackupUsingGMS.text =
-                    when {
-                        photoBackupUsingGMSMillis > 0L -> DateUtils.getDateTimeStringFromTimeMillis(photoBackupUsingGMSMillis, SimpleDateFormat.FULL, SimpleDateFormat.FULL, timeFormatMode = ctx.storedTimeFormat())
-                        else -> getString(R.string.dashboard_backup_guide_message)
-                    }
-
-                val diaryBackupUsingLocal = ctx.config.diaryBackupLocal
-                diaryBackupLocal.text =
-                    when {
-                        diaryBackupUsingLocal > 0L -> DateUtils.getDateTimeStringFromTimeMillis(diaryBackupUsingLocal, SimpleDateFormat.FULL, SimpleDateFormat.FULL, timeFormatMode = ctx.storedTimeFormat())
-                        else -> getString(R.string.dashboard_backup_guide_message)
-                    }
+                add(DashboardBackupCard.Local(context.config.diaryBackupLocal))
             }
+        // A row of a single card shows nothing at its edge and states no position.
+        val isPaged = cards.size > 1
+        val revealWidth = if (isPaged) resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width) else 0
+
+        @Suppress("UNCHECKED_CAST")
+        (binding.backupPager as BannerViewPager<DashboardBackupCard>).apply {
+            applyDashboardRowStyle(lifecycle, revealWidth = revealWidth, showIndicator = isPaged)
+            adapter = DashboardBackupPagerAdapter(cards)
+            create(cards)
+            // A page fills the row, so the row keeps the room of the tallest card once it knows the width a page gets.
+            doOnLayout { keepTallestBackupPageHeight(cards, revealWidth) }
+        }
+    }
+
+    /**
+     * Keeps the backup history row as tall as its tallest card.
+     *
+     * A card is a page that fills the row, so the height the row is given is the height of every card in it. The
+     * Google Drive card states two backups and the local card one, so the row keeps the room of the taller card
+     * instead of cutting the bottom of it or growing and shrinking as it is paged and moving the ranking and
+     * statistics rows under it. The room is measured from the card layout at the width the row gives a page, because
+     * its height follows the font setting the writer chose.
+     */
+    private fun keepTallestBackupPageHeight(
+        cards: List<DashboardBackupCard>,
+        revealWidth: Int,
+    ) {
+        val pager = binding.backupPager
+        val pageWidth = pager.width - pager.paddingStart - pager.paddingEnd - revealWidth
+        if (pageWidth <= 0) return
+
+        val inflater = LayoutInflater.from(requireContext())
+        val tallest =
+            cards.maxOf { card ->
+                val page = inflater.inflate(card.layoutId, pager, false) as ViewGroup
+                // A page is styled by its adapter when it is bound; the measured copy takes the same styling so it is
+                // asked for the room the card takes on screen.
+                page.applyDashboardCardStyle()
+                page.measure(
+                    View.MeasureSpec.makeMeasureSpec(pageWidth, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                )
+                val margins =
+                    (page.layoutParams as? ViewGroup.MarginLayoutParams)?.let { it.topMargin + it.bottomMargin } ?: 0
+                page.measuredHeight + margins
+            }
+        if (tallest > 0 && tallest != pager.layoutParams.height) {
+            pager.updateLayoutParams { height = tallest }
         }
     }
 }

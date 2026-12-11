@@ -153,11 +153,6 @@ fun Activity.getDefaultDisplay(): Point {
     return size
 }
 
-fun Activity.getDashboardCardWidth(ratio: Float): Int {
-    val scaleFactor = if (isLandScape()) 0.5F else 1F
-    return (getDefaultDisplay().x * ratio * scaleFactor).toInt()
-}
-
 /**
  * Handles horizontal system window insets.
  * For Material ActionBars using XML layouts, the ActionBar UI might be obscured by system bars in landscape mode,

@@ -18,7 +18,6 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BannerViewPager
-import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -41,7 +40,6 @@ import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WeightChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartViewModel
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
-import me.blog.korn123.easydiary.views.FigureIndicatorView
 import me.blog.korn123.easydiary.views.FixedCardView
 
 /**
@@ -237,7 +235,7 @@ class DashboardActivity : EasyDiaryActivity() {
         val adapter = DashboardRankPagerAdapter(this, diaryViewModel, modes)
         @Suppress("UNCHECKED_CAST")
         (binding.rankingPager as BannerViewPager<String>).apply {
-            applyDashboardRowStyle()
+            applyDashboardRowStyle(lifecycle)
             this.adapter = adapter
             create(modes)
             // A page fills the row, so the row keeps the room of the tallest card once it knows the width a page gets.
@@ -311,34 +309,10 @@ class DashboardActivity : EasyDiaryActivity() {
             )
         @Suppress("UNCHECKED_CAST")
         (binding.statisticsPager as BannerViewPager<DashboardChartCard>).apply {
-            applyDashboardRowStyle()
+            applyDashboardRowStyle(lifecycle)
             this.adapter = adapter
             create(cards)
         }
-    }
-
-    /**
-     * Sets a row up the way the diary cards at the top of the dashboard page: the card on screen fills the row, the
-     * card after it shows at the edge, nothing plays or loops back on its own, and the same figure indicator in the
-     * primary color states which card of the row is on screen.
-     */
-    private fun <T> BannerViewPager<T>.applyDashboardRowStyle() {
-        setLifecycleRegistry(lifecycle)
-        setAutoPlay(false)
-        setCanLoop(false)
-        setInterval(3000)
-        setScrollDuration(300)
-        setPageMargin(0)
-        setPageStyle(PageStyle.MULTI_PAGE_SCALE)
-        setRevealWidth(0, resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width))
-        removeDefaultPageTransformer()
-        setIndicatorView(
-            FigureIndicatorView(context).apply {
-                setTextSize(context.spToPixelFloatValue(12F).toInt())
-                setBackgroundColor(context.config.primaryColor)
-                setIndicatorGravity(IndicatorGravity.END)
-            },
-        )
     }
 
     /** Reads back the options the weight card was drawn with when the screen was rotated. */
