@@ -45,7 +45,7 @@ For code contributions that will lead to huge operational changes, please first 
 ## Branches and releases
 
 * Open pull requests against the **`develop`** branch. `develop` is where the next release is prepared; `master` holds the released sources and is updated by the maintainer at release time.
-* The version number lives in `app/build.gradle.kts` (`appVersionCode`, `appVersionName`). Do not raise it in a pull request unless the maintainer asks; it is set with the release.
+* The version number lives in `app/build.gradle.kts` (`versionCode` and `versionName` in `defaultConfig`). They are written as literals there so F-Droid's `checkupdates` can read them. Do not raise them in a pull request unless the maintainer asks; they are set with the release.
 * The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt` and `EasyDiaryActivity.checkWhatsNewDialog()`, and are written together with the release.
 
 ## UI strings and the 13 locales

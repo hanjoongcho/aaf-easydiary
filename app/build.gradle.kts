@@ -10,8 +10,6 @@ plugins {
 }
 
 val appCompileSdk = 37
-val appVersionCode = 359
-val appVersionName = "1.4.359.202612110"
 
 // CI(GitHub Actions 등)에서 서명 키 없이 fossRelease APK를 만들기 위한 스위치.
 // -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, gmsProdRelease)는 기존과 동일하다.
@@ -47,8 +45,10 @@ configure<ApplicationExtension> {
         applicationId = "me.blog.korn123.easydiary"
         minSdk = 26
         targetSdk = appCompileSdk
-        versionCode = appVersionCode
-        versionName = appVersionName
+        // F-Droid 의 checkupdates 봇은 이 파일에 적힌 versionCode/versionName 리터럴을 읽는다.
+        // 변수로 빼면 버전을 파싱하지 못해 MR 이 생성되지 않으므로 이 두 줄은 리터럴로 유지한다.
+        versionCode = 359
+        versionName = "1.4.359.202612110"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -152,8 +152,9 @@ configure<ApplicationExtension> {
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
-            val fileNameSuffix = if (isCiBuild) "-ci.foss" else ""
-            output.outputFileName.set("app-${variant.name}-$appVersionName$fileNameSuffix.apk")
+            // versionName 은 defaultConfig 값에 빌드 타입/플레이버의 versionNameSuffix(-ci.foss)까지
+            // 반영된 최종 값이라, CI 빌드에서도 파일명이 app-<variant>-<versionName>.apk 로 유지된다.
+            output.outputFileName.set("app-${variant.name}-${output.versionName.get()}.apk")
         }
     }
 }
