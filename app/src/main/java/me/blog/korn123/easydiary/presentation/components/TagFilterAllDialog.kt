@@ -112,9 +112,12 @@ fun TagFilterAllDialog(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(max = TAG_GRID_MAX_HEIGHT_DP.dp)
-                    // The 2dp of the chip shadow is kept inside the scrolling area, so it is not cut off at the edge.
-                    .padding(CHIP_SHADOW_ROOM_DP.dp)
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    // The room for the chip shadow has to be inside the scrolling viewport, not around it: the
+                    // scroll clips its content at its own bounds, so a padding placed before it is cut off with
+                    // the shadow. Inside, the first and last line of chips keep [CHIP_SHADOW_ROOM_DP] on every
+                    // side and the shadow around them is drawn whole, whether the list is one line or many.
+                    .padding(CHIP_SHADOW_ROOM_DP.dp),
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -138,7 +141,9 @@ fun TagFilterAllDialog(
 
             if (matchingTags.isEmpty()) {
                 SimpleText(
-                    modifier = Modifier.padding(start = CHIP_SHADOW_ROOM_DP.dp, top = EMPTY_MESSAGE_TOP_MARGIN_DP.dp),
+                    // The padding of the scrolling column already holds the text off the edge, level with the
+                    // first chip.
+                    modifier = Modifier.padding(top = EMPTY_MESSAGE_TOP_MARGIN_DP.dp),
                     text = stringResource(R.string.tag_filter_all_empty),
                     alpha = 0.7f,
                     fontColor = textColor,
@@ -154,8 +159,12 @@ private const val TAG_GRID_MAX_HEIGHT_DP = 240
 
 private const val CHIP_SPACING_DP = 6
 
-/** The 2dp shadow of a chip is drawn outside its box and would be clipped at the edge of the scroll area. */
-private const val CHIP_SHADOW_ROOM_DP = 2
+/**
+ * The 2dp shadow of a chip is drawn outside its box and would be clipped at the edge of the scroll area, so the
+ * grid keeps twice that on every side inside the viewport: one line of chips shows its shadow whole as well as a
+ * list that fills the grid.
+ */
+private const val CHIP_SHADOW_ROOM_DP = 4
 
 private const val SEARCH_FIELD_BOTTOM_MARGIN_DP = 8
 
@@ -164,9 +173,10 @@ private const val EMPTY_MESSAGE_TOP_MARGIN_DP = 12
 /**
  * The room under the Close button inside the window, where every other dialog keeps the 4dp of its button panel.
  * This body ends in a grid of chips that leaves open space under it rather than in a line of text, so its one
- * button gets an extra 8dp and stands away from the bottom edge instead of reading as cut off by it.
+ * button gets an extra 12dp and stands away from the bottom edge instead of reading as cut off by it, close to
+ * the 15dp the dialog body keeps on its sides.
  */
-private const val TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP = 12
+private const val TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP = 16
 
 @Preview(showBackground = true)
 @Composable
