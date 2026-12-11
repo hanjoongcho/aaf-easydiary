@@ -140,7 +140,12 @@ object WeightStatistics {
     /** How many months a year of [WeightChartMode.MONTHLY] is drawn in. */
     const val MONTHS_PER_YEAR = 12
 
-    /** The label of the single line of [WeightChartMode.ENTRY], which the screen states in its own language. */
+    /**
+     * The label of the single line of [WeightChartMode.ENTRY].
+     *
+     * The chart states the unit on its axis and leaves the legend of a one-line chart out, so the line needs no name
+     * of its own; the empty label is what keeps [WeightSeries] stating the same thing for both readings.
+     */
     const val ENTRY_SERIES_LABEL = ""
 
     private const val YEAR_LENGTH = 4
@@ -190,12 +195,6 @@ object WeightStatistics {
             WeightChartMode.MONTHLY -> summarizeMonths(entries)
         }
     }
-
-    /** What the chart draws from [diaries] read [mode]'s way. */
-    fun summarizeDiaries(
-        diaries: List<Diary>,
-        mode: WeightChartMode,
-    ): WeightChartSummary = summarize(entriesOf(diaries), mode)
 
     /**
      * A weight as the chart writes it: `70kg` and `70.5kg`.
