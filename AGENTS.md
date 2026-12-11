@@ -12,6 +12,7 @@ The Markdown documents committed in this repository are the **single source of t
 | `Contributing.md` | Contribution rules: `develop` as the pull-request target, the 13 locales, the version literals in `defaultConfig`, tests, bug reports |
 | `GEMINI.md` | Coding rules: Compose first, Clean Architecture (Presentation/Domain/Data, no UseCase layer), Hilt, Room, naming, the pre-commit checklist |
 | `.agents/skills/*/SKILL.md` | Per-task checklists: `android-code-refactor`, `clean-architecture-scaffold`, `compose-performance-reviewer`, `coroutines-flow-safety`, `flavor-build-verification`, `warning-code-refactor` |
+| `docs/build-guide.en.md`, `docs/build-guide.ko.md` | Build guide in English and Korean: requirements, the four flavors and their symbol/icon scope, signing, the FOSS and GMS build commands, tests, CI, the Room schema workflow, troubleshooting |
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/README.en.md` and `docs/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
 | `FAQs.md`, `FAQs_ko.md` | FAQ text, which the released app also reads from `master` through its `faq_url` strings |

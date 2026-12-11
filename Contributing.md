@@ -29,7 +29,7 @@ Do you have ideas of some new cool functionalities, a bug fix or other code you 
 
 ### Before you build
 
-The `foss` flavor builds from a clean clone: `./gradlew assembleFossDebug`. Its `keys.xml`, its weather and task symbol sets and its icons are committed. The `gmsProd` and `gmsDev` flavors cannot be built from the public sources alone: `.gitignore` excludes their `res/values/keys.xml` and their `res/drawable/ic_*` icon sets (`gmsProd` also excludes its PNG assets), which the maintainer keeps private. The required JDK, Android SDK and Gradle versions and the full flavor table are in the [Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide).
+The `foss` flavor builds from a clean clone: `./gradlew assembleFossDebug`. Its `keys.xml`, its weather and task symbol sets and its icons are committed. The `gmsProd` and `gmsDev` flavors cannot be built from the public sources alone: `.gitignore` excludes their `res/values/keys.xml` and their `res/drawable/ic_*` icon sets (`gmsProd` also excludes its PNG assets), which the maintainer keeps private. The required JDK, Android SDK and Gradle versions and the full flavor table are in the [Build Guide](docs/build-guide.en.md).
 
 ### Code Quality
 
