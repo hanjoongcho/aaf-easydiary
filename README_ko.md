@@ -84,6 +84,10 @@ https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## 미리보기 (2018 ~ 2026)
+
+<details markdown="1">
+<summary>미리보기 보기</summary>
+
 ### 개요
 [![Video Label](https://user-images.githubusercontent.com/7098851/236051294-2977764f-8878-4b3f-a1b2-e66e22daa99a.png)](https://youtu.be/7Lg8o-RHFhY)
 ### 커스텀 테마
@@ -107,7 +111,13 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ### 이스터 에그 (커스텀 심벌)
 [![Video Label](https://user-images.githubusercontent.com/7098851/236055835-87247600-9b85-4a7e-9765-e3741b8c7c0e.png)](https://youtu.be/2vLxdrQTAio)
 
+</details>
+
 ## 클래식 미리보기 (2018년 이전)
+
+<details markdown="1">
+<summary>클래식 미리보기 보기</summary>
+
 ### 일기 쓰기 (음성 또는 키패드)
 <p align="left">
 <img src="screenshots/01_1.jpg">
@@ -166,6 +176,8 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 <img src="screenshots/app_easydiary06_en.png" width="288" height="512">
 </p>
 
+</details>
+
 ## 빌드 방법
 FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없이 바로 빌드됩니다. Google(GMS) 플레이버는 저장소에 없는 OAuth 클라이언트 ID와 플레이버별 아이콘 리소스가 필요합니다.
 
@@ -176,58 +188,32 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 백업·잠금 등 나머지 문서는 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있습니다.
 
 ## 번역
-이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 지원되는 언어는 다음과 같습니다:   
+이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 지원되는 언어는 아래 12개이며, 각 언어의 AI 보조 번역은 피클 (AI 비서)과 제미나이 (AI 비서)가 함께 반영했습니다:
 
-* 피클 (AI 비서)  
-* 제미나이 (AI 비서)  
-
-### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)  
-* hanjoongcho (https://github.com/hanjoongcho)  
-
-### English [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml)  
-* hanjoongcho (https://github.com/hanjoongcho)  
-
-### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)  
-* ScratchBuild (https://github.com/ScratchBuild)  
-
-### German [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml)  
-* fulmeek (https://github.com/fulmeek)  
-
-### Italian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml)  
-* FrancescoFernicola (https://github.com/FrancescoFernicola)  
-* margherita-martinelli (https://github.com/margherita-martinelli)  
-* antcont (https://github.com/antcont)  
-
-### French [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml)  
-* Larnicone (https://github.com/Larnicone)  
-
-### Hindi [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-hi/strings.xml)  
-* Prasanta-Hembram (https://github.com/Prasanta-Hembram)  
-
-### Santali [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-sat/strings.xml)  
-* Prasanta-Hembram (https://github.com/Prasanta-Hembram)  
-
-### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
-* stikice (https://github.com/stikice)  
-* Nikita Epifanov  
-
-### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)  
-* WAining (https://github.com/WAining)  
-* liuteng-sy (https://github.com/liuteng-sy)  
-* Nriver (https://github.com/Nriver)  
-
-### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
-* ei9 (https://github.com/ei9)  
-
-### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
-* Khahory (https://github.com/Khahory)  
+| 언어 | 리소스 | 기여자 |
+| --- | --- | --- |
+| 한국어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml) | [hanjoongcho](https://github.com/hanjoongcho) |
+| 영어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml) | [hanjoongcho](https://github.com/hanjoongcho) |
+| 일본어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml) | [ScratchBuild](https://github.com/ScratchBuild) |
+| 독일어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml) | [fulmeek](https://github.com/fulmeek) |
+| 이탈리아어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml) | [FrancescoFernicola](https://github.com/FrancescoFernicola)<br>[margherita-martinelli](https://github.com/margherita-martinelli)<br>[antcont](https://github.com/antcont) |
+| 프랑스어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml) | [Larnicone](https://github.com/Larnicone) |
+| 힌디어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-hi/strings.xml) | [Prasanta-Hembram](https://github.com/Prasanta-Hembram) |
+| 산탈리어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-sat/strings.xml) | [Prasanta-Hembram](https://github.com/Prasanta-Hembram) |
+| 러시아어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml) | [stikice](https://github.com/stikice)<br>Nikita Epifanov |
+| 중국어(간체) | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml) | [WAining](https://github.com/WAining)<br>[liuteng-sy](https://github.com/liuteng-sy)<br>[Nriver](https://github.com/Nriver) |
+| 중국어(번체) | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml) | [ei9](https://github.com/ei9) |
+| 스페인어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## 기여하기
 * [기여 가이드](Contributing.md)
 
 ## 라이선스
-* [Easy Diary 라이선스][LICENSE]  
-* [서드파티 라이선스][THIRDPARTY.md]
+
+| 구성 요소 | 라이선스 |
+| --- | --- |
+| Easy Diary | [GNU General Public License v3.0][LICENSE] |
+| 서드파티 라이브러리 | [서드파티 라이선스][THIRDPARTY.md] |
 
 ## 광고, 인앱 결제가 완벽하게 없는 개발자의 다른 앱 소개
 
