@@ -9,7 +9,6 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
-import android.os.Build
 import android.os.IBinder
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
@@ -110,22 +109,20 @@ class BackupPhotoService : Service() {
         mCustomSymbolPath =
             "${EasyDiaryUtils.getApplicationDataDirectory(this@BackupPhotoService)}$USER_CUSTOM_SYMBOL_DIRECTORY"
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // Create the NotificationChannel
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val mChannel =
-                NotificationChannel(
-                    "${NOTIFICATION_CHANNEL_ID}_upload",
-                    getString(R.string.notification_channel_name_upload),
-                    importance,
-                )
-            mChannel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-            // Register the channel with the system; you can't change the importance
-            // or other notification behaviors after this
-            val notificationManager =
-                getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(mChannel)
-        }
+        // Create the NotificationChannel
+        val importance = NotificationManager.IMPORTANCE_DEFAULT
+        val mChannel =
+            NotificationChannel(
+                "${NOTIFICATION_CHANNEL_ID}_upload",
+                getString(R.string.notification_channel_name_upload),
+                importance,
+            )
+        mChannel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        // Register the channel with the system; you can't change the importance
+        // or other notification behaviors after this
+        val notificationManager =
+            getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(mChannel)
     }
 
     override fun onStartCommand(

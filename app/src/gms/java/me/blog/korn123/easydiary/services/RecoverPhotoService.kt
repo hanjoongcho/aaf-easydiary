@@ -9,7 +9,6 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
-import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
@@ -108,7 +107,7 @@ class RecoverPhotoService : Service() {
         mCustomSymbolPath = "${EasyDiaryUtils.getApplicationDataDirectory(this)}$USER_CUSTOM_SYMBOL_DIRECTORY"
         File(mCustomSymbolPath).mkdirs()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && notificationManager.getNotificationChannel(
+        if (notificationManager.getNotificationChannel(
                 "${NOTIFICATION_CHANNEL_ID}_download",
             ) == null
         ) {
