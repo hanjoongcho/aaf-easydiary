@@ -24,6 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -69,6 +70,9 @@ import me.blog.korn123.easydiary.extensions.config
  * @param buttons The row at the bottom end of the dialog. The buttons are given in the order they read from
  * the left, so a caller with all three writes the neutral one first and the positive one last; null leaves the
  * row out for a dialog that only tells something.
+ * @param buttonsBottomPadding The room under the button row inside the window: the 4dp of the button panel, the
+ * room the XML dialog leaves, unless a dialog whose body already ends in open space asks for more so its button
+ * stands away from the bottom edge; every other dialog keeps the panel and looks unchanged.
  * @param content The body of the dialog, laid out in a column with the padding of the XML message view.
  */
 @Composable
@@ -79,6 +83,7 @@ fun EasyDiaryAlertDialog(
     titleIconResId: Int? = null,
     dismissible: Boolean = true,
     buttons: (@Composable RowScope.() -> Unit)? = null,
+    buttonsBottomPadding: Dp = BUTTON_PANEL_VERTICAL_PADDING_DP.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -140,7 +145,12 @@ fun EasyDiaryAlertDialog(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = BUTTON_PANEL_HORIZONTAL_PADDING_DP.dp, vertical = BUTTON_PANEL_VERTICAL_PADDING_DP.dp),
+                                .padding(
+                                    start = BUTTON_PANEL_HORIZONTAL_PADDING_DP.dp,
+                                    top = BUTTON_PANEL_VERTICAL_PADDING_DP.dp,
+                                    end = BUTTON_PANEL_HORIZONTAL_PADDING_DP.dp,
+                                    bottom = buttonsBottomPadding,
+                                ),
                         horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically,
                         content = buttons,

@@ -74,6 +74,9 @@ fun TagFilterAllDialog(
                 onClick = onDismissRequest,
             )
         },
+        // The grid of chips ends in open space rather than in a line of text, so the one button of this dialog keeps
+        // more room under it than the other dialogs' buttons do, instead of sitting on the window edge.
+        buttonsBottomPadding = TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP.dp,
     ) {
         OutlinedTextField(
             value = query,
@@ -157,6 +160,13 @@ private const val CHIP_SHADOW_ROOM_DP = 2
 private const val SEARCH_FIELD_BOTTOM_MARGIN_DP = 8
 
 private const val EMPTY_MESSAGE_TOP_MARGIN_DP = 12
+
+/**
+ * The room under the Close button inside the window, where every other dialog keeps the 4dp of its button panel.
+ * This body ends in a grid of chips that leaves open space under it rather than in a line of text, so its one
+ * button gets an extra 8dp and stands away from the bottom edge instead of reading as cut off by it.
+ */
+private const val TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP = 12
 
 @Preview(showBackground = true)
 @Composable
