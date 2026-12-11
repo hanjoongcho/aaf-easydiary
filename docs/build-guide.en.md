@@ -122,7 +122,7 @@ These drawables are git-ignored too (`app/src/gmsDev/res/drawable/ic_*` and `app
 
 * Three temperature icons (`ic_temperature`, `ic_temperature_1`, `ic_temperature_2`) and two dust icons (`ic_dust`, `ic_dust_storm`) — the five entries that only `gmsProd`'s weather array has.
 * 277 emoji, symbol and flag files such as `ic_001_happy` and `ic_243_canada`, named after the symbol's entry in `arrays_symbol.xml`. Their artwork comes from the Flaticon packs credited in `THIRDPARTY.md` (emoji-17, linear-color-emoticons, food-and-drink-9, landscapes-collection, daily-routine-objects-actions-3, international-flags).
-* `ic_drive` and `ic_server`, which the dashboard layout (`app/src/gmsProd/res/layout/fragment_dashboard_summary.xml`) uses.
+* `ic_drive` and `ic_server`, which the dashboard's backup cards (`app/src/gmsProd/res/layout/page_dashboard_backup_drive.xml` and `page_dashboard_backup_local.xml`) use. Only `gmsProd` and `lab` draw them; `gmsDev` and `foss` state the same backups without an icon.
 
 Every file name is listed in `sequenceToSymbolResourceId()` of `app/src/gmsProd/java/me/blog/korn123/commons/utils/FlavorUtils.kt`, and the array names and order in `app/src/gmsProd/res/values/arrays_symbol.xml` say which symbol each file belongs to.
 
