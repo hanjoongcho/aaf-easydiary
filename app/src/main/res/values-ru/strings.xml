@@ -1249,6 +1249,10 @@
     <string name="tag_management_delete_title">Удалить тег</string>
     <string name="tag_management_delete_message">Удалить «%1$s»? Тег будет снят с %2$d записей, сами записи сохранятся.</string>
     <string name="tag_management_delete_unused_message">Удалить «%1$s»? Ни одна запись не использует этот тег.</string>
+    <string name="tag_filter_show_all">Показать все теги</string>
+    <string name="tag_filter_all_title">Все теги</string>
+    <string name="tag_filter_all_search_hint">Поиск тегов</string>
+    <string name="tag_filter_all_empty">Подходящих тегов нет</string>
     <string name="writing_streak_title">Серия записей</string>
     <string name="writing_streak_rule_daily">Каждый день</string>
     <string name="writing_streak_rule_two_day">Правило 2 дней</string>

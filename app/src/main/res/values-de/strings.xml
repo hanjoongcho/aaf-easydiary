@@ -1249,6 +1249,10 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="tag_management_delete_title">Tag löschen</string>
     <string name="tag_management_delete_message">\'%1$s\' löschen? Der Tag wird aus %2$d Einträgen entfernt, die Einträge selbst bleiben erhalten.</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' löschen? Kein Eintrag verwendet diesen Tag.</string>
+    <string name="tag_filter_show_all">Alle Tags anzeigen</string>
+    <string name="tag_filter_all_title">Alle Tags</string>
+    <string name="tag_filter_all_search_hint">Tags durchsuchen</string>
+    <string name="tag_filter_all_empty">Kein Tag passt zur Suche</string>
     <string name="writing_streak_title">Schreibserie</string>
     <string name="writing_streak_rule_daily">Täglich</string>
     <string name="writing_streak_rule_two_day">2-Tage-Regel</string>

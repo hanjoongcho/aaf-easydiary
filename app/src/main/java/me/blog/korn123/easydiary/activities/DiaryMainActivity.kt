@@ -1101,6 +1101,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                                     },
                                 )
                             },
+                            // The dialog that lists every tag closes on the pick, so its chip applies the filter it
+                            // stands for even when that tag already filters the list.
+                            onTagFilterSelect = { tag -> diaryViewModel.setTagFilter(tag?.tagId) },
                             onMicrophoneClick = { showSpeechDialog() },
                             onMoveToday = { moveToday() },
                             onFeelingSymbolClick = {

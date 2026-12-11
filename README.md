@@ -33,37 +33,53 @@ As of 2023, user manuals are available on Notion and YouTube.
 [![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## Features
-### ✍ Diary Writing & Editing
-* Create or edit entries using the keyboard or voice recognition, with Markdown syntax and a preview.
-### 🔍 Diary Search
-* Quickly retrieve saved entries. Matching keywords are highlighted for easy identification.
-### 📅 Calendar
-* View your entries organized by date using the built-in calendar.
-### 🕒 Timeline
-* Browse your diary entries in a chronological timeline.
-### 🏷 Tags
-* Attach several tags to one entry, manage the tag list, and filter entries by tag.
-### 🎯 Symbols
-* Mark entries with one of about 300 built-in symbols in nine families: weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags (the FOSS build has the weather and task families).
-* You can also register pictures of your own as custom symbols in the symbol picker: add them to a category, then rename, move or delete them there. They join the standard symbol list from the next release onward.
-### 📊 Dashboard
-* See lifetime, last month and last week rankings of symbols and tags, a writing streak with a heatmap, a diary tree, a D-Day counter (BETA) and "On This Day" in one place.
-### ⏰ Schedules & Notifications
-* Register diary-writing reminders and automatic backups (database, Google Drive in the Google Play build, or a full archive to a folder you pick) that run at an exact time.
-### 📷 Photos & Sketches
-* Attach photos or a sketch to an entry, show photos as a highlight on the dashboard, and open them in a full-screen viewer.
-### 🃏 Diary Postcards
-* Create beautiful postcards using your entries and photos to share with friends. Perfect for anniversaries or holiday greetings.
-### 🔒 Lock
-* Secure your diary with a PIN (Personal Identification Number) or fingerprint recognition.
-### 🎨 Application Themes
-* Choose from 192 color themes or use the color picker to customize text and background colors.
-### 🔤 Fonts
-* Support for custom TTF fonts. Simply add them to the Easy Diary font directory to use them in the app.
-### 📊 Charts
-* Three charts: the hours of the day you write, the use of every symbol, and top 10 by tag.
-### 💾 Backup & Restore
-* Back up the database, tags, custom symbols, schedules and attached photos to the app's own storage or a folder you pick, optionally as a password-protected (AES-256) ZIP, and restore them from there; the Google Play build also backs these up to Google Drive.
+
+### ✍ Say it out loud or type it out, then see it before you save
+Write or edit an entry with the keyboard or with voice recognition, in Markdown syntax, and check the preview to see how the finished page will look.
+
+### 🔍 Find the line you only half remember
+Search brings up saved entries at once and highlights the matching words, so you land on the right sentence instead of scrolling past it.
+
+### 📅 Every day keeps its own place
+Entries are organized by date in the built-in calendar. Tap a date and read what that day was like.
+
+### 🕒 Read it back in order
+The timeline lays your entries out from the earliest to today, for the days when you simply want to keep reading.
+
+### 🏷 One entry, as many tags as it deserves
+Attach several tags to a single entry, keep the tag list tidy, and filter the whole diary down to one tag.
+
+### 🎯 A face for every kind of day
+Nine families — weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags — and about 300 built-in symbols among them. One look at the list tells you what kind of day it was. (The FOSS build carries the weather and task families.)
+
+Your own pictures can join them: register a photo or an icon as a custom symbol, add it to a category in the symbol picker, then rename, move or delete it there. Custom symbols appear alongside the standard list from the next release onward.
+
+### 📊 The dashboard keeps the score
+Lifetime, last 30 days and last 7 days rankings of symbols and tags, a writing streak with a heatmap, a diary tree, a D-Day counter (BETA) and "On This Day" — all on one screen.
+
+### ⏰ Reminders and backups that turn up on time
+Set a diary-writing reminder for an exact time, and let automatic backups run the same way: the database, Google Drive in the Google Play build, or a full archive to a folder you pick.
+
+### 📷 Photos and sketches, right next to the words
+Attach a photo to an entry or draw a sketch in it, let the dashboard pull your photos into a highlight, and open any of them in a full-screen viewer.
+
+### 🃏 Send a day as a postcard
+Build a postcard out of an entry and its photos and share it with someone. Anniversaries and holiday greetings land a little better that way.
+
+### 🔒 Yours alone
+A PIN or your fingerprint stands between the diary and anyone else holding the phone.
+
+### 🎨 192 themes, and a color picker on top
+Choose one of 192 color themes, or mix your own text and background colors with the color picker when none of them fits.
+
+### 🔤 Bring your own font
+Custom TTF fonts are supported: drop the file into the Easy Diary font directory and use it in the app.
+
+### 📊 Three charts, straight to the point
+When in the day you write, how much each symbol is used, and the top 10 tags. That is the whole set.
+
+### 💾 Back it up, lock it up, bring it back
+Back up the database, tags, custom symbols, schedules and attached photos to the app's own storage or a folder you pick — optionally as a password-protected (AES-256) ZIP — and restore them from there. The Google Play build also backs these up to Google Drive.
 
 Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
