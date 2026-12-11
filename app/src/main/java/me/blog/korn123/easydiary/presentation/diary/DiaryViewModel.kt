@@ -13,6 +13,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,6 +40,7 @@ import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
 import me.blog.korn123.easydiary.helper.DiaryComponentConstants
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.helper.PhotoHighlightManager
+import me.blog.korn123.easydiary.helper.PhotoHighlightState
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.OnThisDayUtils
@@ -63,17 +65,36 @@ class DiaryViewModel
         var isLoading by mutableStateOf(false)
         var loadingMessage by mutableStateOf<String?>(null)
 
-        val photoHighlightList: StateFlow<List<History>> = photoHighlightManager.historyList
+        /** What the photo highlight banner draws, or why it has nothing to draw yet (issue #399). */
+        val photoHighlightState: StateFlow<PhotoHighlightState> = photoHighlightManager.state
 
+        /**
+         * Asks for the photo days when the cached answer is missing or stale. The scan is single-flight and
+         * outlives this ViewModel, so the screens can call it freely from `onResume`.
+         */
         fun updatePhotoHighlightIfNeeded() {
-            if (photoHighlightManager.isCalculated()) return
+            photoHighlightManager.updateIfNeeded {
+                try {
+                    calculatePhotoHighlight()
+                } catch (e: Exception) {
+                    Log.w(AAF_TEST, "photo highlight scan failed", e)
+                    throw e
+                }
+            }
+        }
 
+        /**
+         * Every entry is scanned once for the photo days the banner lines up, oldest first. An entry-less database
+         * and a database without photos both end as an empty list: the manager turns that into a finished answer so
+         * the screens stop waiting instead of showing an empty banner area until the app restarts.
+         */
+        private suspend fun calculatePhotoHighlight(): List<History> {
             val startTime = System.currentTimeMillis()
             var totalHistoryCount = 0
             Log.i(AAF_TEST, "updateHistory start from ViewModel")
 
-            viewModelScope.launch(Dispatchers.IO) {
-                val oldestDiary = findOldestDiary() ?: return@launch
+            return coroutineScope {
+                val oldestDiary = findOldestDiary() ?: return@coroutineScope emptyList()
                 val historyItems = mutableListOf<History>()
                 val oneDayMillis: Long = 1000 * 60 * 60 * 24
                 val oneYearDays = 365
@@ -176,7 +197,7 @@ class DiaryViewModel
                     "[totalHistoryCount: $totalHistoryCount] updateHistory step-02 finished time in ViewModel: ${System.currentTimeMillis() - startTime}",
                 )
 
-                photoHighlightManager.updateHistory(historyItems)
+                return@coroutineScope historyItems
             }
         }
 

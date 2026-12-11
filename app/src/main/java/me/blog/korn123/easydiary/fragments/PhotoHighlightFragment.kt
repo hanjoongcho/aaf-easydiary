@@ -26,6 +26,7 @@ import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
+import me.blog.korn123.easydiary.helper.PhotoHighlightState
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.views.FigureIndicatorView
@@ -39,6 +40,12 @@ class PhotoHighlightFragment : Fragment() {
     private lateinit var binding: FragmentPhotoHighlightBinding
     private lateinit var bannerHistory: BannerViewPager<History>
     var togglePhotoHighlightCallback: ((isVisible: Boolean) -> Unit)? = null
+
+    /** The items on screen, read by the page listeners so a list that was replaced cannot be indexed out of range. */
+    private var historyItems: List<History> = emptyList()
+
+    /** The page listeners are registered once for the lifetime of this view, not once per emission. */
+    private var pageCallbacksRegistered = false
 
     // Use viewModels() to scoping ViewModel for diary operations
     private val diaryViewModel: DiaryViewModel by viewModels()
@@ -85,6 +92,8 @@ class PhotoHighlightFragment : Fragment() {
      *
      ***************************************************************************************************/
     private fun setupHistory() {
+        // A new banner view starts without listeners, whatever an earlier view of this fragment registered.
+        pageCallbacksRegistered = false
         bannerHistory =
             (binding.bannerHistory as BannerViewPager<History>).apply {
                 setLifecycleRegistry(lifecycle)
@@ -108,42 +117,61 @@ class PhotoHighlightFragment : Fragment() {
     private fun observePhotoHighlight() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                diaryViewModel.photoHighlightList.collect { historyItems ->
+                diaryViewModel.photoHighlightState.collect { state ->
                     if (!isEnabledPhotoHighlight) {
                         initDefaultSettings()
                         return@collect
                     }
 
-                    if (historyItems.isNotEmpty()) {
-                        togglePhotoHighlightCallback?.invoke(true)
-                        binding.layoutBannerContainer.visibility = View.VISIBLE
-                        bannerHistory.run {
-                            setOnPageClickListener { _, position ->
-                                TransitionHelper.startActivityWithTransition(
-                                    requireActivity(),
-                                    Intent(requireContext(), DiaryReadingActivity::class.java).apply {
-                                        putExtra(DIARY_SEQUENCE, historyItems[position].sequence)
-                                    },
-                                )
-                            }
-                            registerOnPageChangeCallback(
-                                object : ViewPager2.OnPageChangeCallback() {
-                                    override fun onPageSelected(position: Int) {
-                                        super.onPageSelected(position)
-                                        binding.textDescription.text = historyItems[position].historyTag
-                                    }
-                                },
-                            )
-                            create(historyItems)
-                        }
-                        binding.textDescription.text = historyItems[0].historyTag
+                    // Only a finished scan speaks for the banner: a running one leaves what is on screen alone, and an
+                    // empty result is a result — it closes the banner instead of leaving the dashboard's loading
+                    // screen and the main screen's banner band waiting for a scan that already ended (issue #399).
+                    val items = (state as? PhotoHighlightState.Ready)?.items ?: return@collect
+                    if (items.isEmpty()) {
+                        initDefaultSettings()
+                    } else {
+                        showHistory(items)
                     }
                 }
             }
         }
     }
 
+    private fun showHistory(items: List<History>) {
+        historyItems = items
+        togglePhotoHighlightCallback?.invoke(true)
+        binding.layoutBannerContainer.visibility = View.VISIBLE
+        bannerHistory.run {
+            if (!pageCallbacksRegistered) {
+                // A page that is no longer in the list — the banner was refreshed while it was showing — opens
+                // nothing rather than throwing on a list it does not belong to.
+                setOnPageClickListener { _, position ->
+                    historyItems.getOrNull(position)?.let { historyItem ->
+                        TransitionHelper.startActivityWithTransition(
+                            requireActivity(),
+                            Intent(requireContext(), DiaryReadingActivity::class.java).apply {
+                                putExtra(DIARY_SEQUENCE, historyItem.sequence)
+                            },
+                        )
+                    }
+                }
+                registerOnPageChangeCallback(
+                    object : ViewPager2.OnPageChangeCallback() {
+                        override fun onPageSelected(position: Int) {
+                            super.onPageSelected(position)
+                            historyItems.getOrNull(position)?.let { binding.textDescription.text = it.historyTag }
+                        }
+                    },
+                )
+                pageCallbacksRegistered = true
+            }
+            create(items)
+        }
+        binding.textDescription.text = items.first().historyTag
+    }
+
     private fun initDefaultSettings() {
+        historyItems = emptyList()
         togglePhotoHighlightCallback?.invoke(false)
         binding.run {
             layoutBannerContainer.visibility = View.GONE
