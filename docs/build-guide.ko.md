@@ -122,7 +122,7 @@ GMS 빌드는 Flaticon의 ["weather-set-2"](https://www.flaticon.com/packs/weath
 
 * 온도 3개(`ic_temperature`, `ic_temperature_1`, `ic_temperature_2`)와 미세먼지 2개(`ic_dust`, `ic_dust_storm`) — `gmsProd`의 날씨 배열에만 있는 다섯 항목입니다.
 * 이모지·기호·국기 277개 — `ic_001_happy`, `ic_243_canada`처럼 `arrays_symbol.xml`의 해당 항목 이름을 붙인 파일입니다. 원본은 `THIRDPARTY.md`에 적힌 Flaticon 팩(emoji-17, linear-color-emoticons, food-and-drink-9, landscapes-collection, daily-routine-objects-actions-3, international-flags)에서 왔습니다.
-* 대시보드 레이아웃(`app/src/gmsProd/res/layout/fragment_dashboard_summary.xml`)이 쓰는 `ic_drive`와 `ic_server`.
+* 대시보드 백업 카드(`app/src/gmsProd/res/layout/page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`)가 쓰는 `ic_drive`와 `ic_server`. 이 두 아이콘을 그리는 것은 `gmsProd`와 `lab`뿐이고, `gmsDev`·`foss`는 같은 백업 정보를 아이콘 없이 표시합니다.
 
 필요한 파일 이름은 모두 `app/src/gmsProd/java/me/blog/korn123/commons/utils/FlavorUtils.kt`의 `sequenceToSymbolResourceId()`에 있고, 어느 심벌이 어느 파일인지는 `app/src/gmsProd/res/values/arrays_symbol.xml`의 배열 이름과 순서로 맞춥니다.
 

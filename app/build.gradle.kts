@@ -184,6 +184,9 @@ dependencies {
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.browser)
     implementation(libs.androidx.core.splashscreen)
+    // The dashboard pages its ranking and chart cards one at a time. It used to reach ViewPager2 only through
+    // bannerviewpager, so the dashboard's own pager was a dependency nobody had declared.
+    implementation(libs.androidx.viewpager2)
 
     // compose
     implementation(libs.androidx.lifecycle.viewmodel.compose)

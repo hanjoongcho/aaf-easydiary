@@ -48,6 +48,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
@@ -92,8 +93,9 @@ import kotlin.math.sqrt
  * The half hour the most entries were written in is stated above the chart and marked on the line. A tap or a
  * sideways drag on the chart holds one half hour instead, with a guide down the day and the summary above following
  * the finger; tapping the same half hour again, or the half hour of the peak, goes back to the peak. The chart sits
- * in the dashboard, which scrolls up and down, so a drag is only taken by the chart once it has gone further
- * sideways than up or down: a vertical drag is left to the scroll and the card moves the way every other card does.
+ * in the dashboard, which scrolls up and down and pages its cards one at a time sideways, so a drag is only taken by
+ * the chart once it has gone further sideways than up or down: a vertical drag is left to the scroll and the card
+ * moves the way every other card does, and a sideways one reads the day instead of turning the page.
  *
  * [isDashboardMode] draws the chart for the dashboard card, which is 500dp high and loses the title's room off that:
  * the chart keeps a slightly tighter margin there so the axis labels of the narrower card still have their room.
@@ -706,6 +708,8 @@ private fun WritingTimeSeries(
     onChoose: (Int) -> Unit,
 ) {
     val context = LocalContext.current
+    // The view the plot is drawn in, which is how a drag is kept from the dashboard's pager while the finger is here.
+    val hostView = LocalView.current
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
     // The previews are drawn without the device font files the app loads, the way SimpleText guards its own font.
@@ -768,12 +772,22 @@ private fun WritingTimeSeries(
                         val touchSlop = viewConfiguration.touchSlop
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
+                            // The card is a page of the dashboard's pager, which would take a sideways drag for the
+                            // next card before the plot could read it. The plot holds the gesture from the pager
+                            // while the finger is on it and gives it back as soon as the drag turns vertical, which
+                            // is the dashboard's own scroll.
+                            var handedBack = false
+                            hostView.parent?.requestDisallowInterceptTouchEvent(true)
                             var scrubbing = false
                             while (true) {
                                 val event = awaitPointerEvent()
                                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
                                 val movedX = change.position.x - down.position.x
                                 val movedY = change.position.y - down.position.y
+                                if (!handedBack && abs(movedY) > touchSlop && abs(movedY) > abs(movedX)) {
+                                    hostView.parent?.requestDisallowInterceptTouchEvent(false)
+                                    handedBack = true
+                                }
                                 // The card sits in the dashboard's own scroll: a drag belongs to the chart only once
                                 // it has gone further sideways than up or down, and a vertical drag is left alone.
                                 if (!scrubbing && abs(movedX) > touchSlop && abs(movedX) > abs(movedY)) {

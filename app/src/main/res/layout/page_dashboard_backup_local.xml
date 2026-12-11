@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<me.blog.korn123.easydiary.views.FixedCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/card_dashboard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <me.blog.korn123.easydiary.views.FixedTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/dashboard_title_padding"
+            android:text="@string/dashboard_title_backup_local"
+            android:textSize="@dimen/basic_text_large"
+            app:applyGlobalColor="true"
+            app:applyGlobalSize="false"
+            app:applyHighLight="false" />
+
+        <me.blog.korn123.easydiary.views.FixedCardView
+            style="@style/card_dashboard_inner"
+            android:layout_width="match_parent"
+            app:contentPadding="@dimen/dashboard_card_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <me.blog.korn123.easydiary.views.FixedTextView
+                    style="@style/text_dashboard_summary_sub_title"
+                    android:text="@string/last_diary_backup_time" />
+
+                <me.blog.korn123.easydiary.views.FixedTextView
+                    android:id="@+id/diaryBackupLocal"
+                    style="@style/text_dashboard_summary_sub_title"
+                    android:textSize="@dimen/basic_text_extra_small"
+                    tools:text="2020 11 27" />
+            </LinearLayout>
+        </me.blog.korn123.easydiary.views.FixedCardView>
+    </LinearLayout>
+</me.blog.korn123.easydiary.views.FixedCardView>
