@@ -1249,6 +1249,10 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="tag_management_delete_title">Eliminar etiqueta</string>
     <string name="tag_management_delete_message">¿Eliminar \'%1$s\'? Se quitará de %2$d entradas y las entradas se mantendrán.</string>
     <string name="tag_management_delete_unused_message">¿Eliminar \'%1$s\'? Ninguna entrada usa esta etiqueta.</string>
+    <string name="tag_filter_show_all">Mostrar todas las etiquetas</string>
+    <string name="tag_filter_all_title">Todas las etiquetas</string>
+    <string name="tag_filter_all_search_hint">Buscar etiquetas</string>
+    <string name="tag_filter_all_empty">Ninguna etiqueta coincide con la búsqueda</string>
     <string name="writing_streak_title">Racha de escritura</string>
     <string name="writing_streak_rule_daily">Cada día</string>
     <string name="writing_streak_rule_two_day">Regla de 2 días</string>

@@ -46,6 +46,7 @@ import me.blog.korn123.easydiary.presentation.components.BottomToolBarContainer
 import me.blog.korn123.easydiary.presentation.components.CustomCircleIconButton
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedSquareButton
 import me.blog.korn123.easydiary.presentation.components.SymbolIconButton
+import me.blog.korn123.easydiary.presentation.components.TagFilterAllDialog
 import me.blog.korn123.easydiary.presentation.components.TagFilterBar
 import me.blog.korn123.easydiary.presentation.dev.DevActivity
 import me.blog.korn123.easydiary.presentation.settings.QuickSettingsActivity
@@ -62,6 +63,12 @@ fun MainBottomSheet(
     tags: List<Tag> = emptyList(),
     selectedTagId: Long? = null,
     onTagFilterClick: (Tag?) -> Unit = {},
+    /**
+     * The tag picked in the dialog that lists every tag, or null for its 'All' chip. Unlike [onTagFilterClick] this
+     * keeps the filter a chip of the dialog stands for, because the dialog is closed right after the pick: a tap on
+     * the chip of the tag that is already filtering the list should leave the filter on rather than clear it.
+     */
+    onTagFilterSelect: (Tag?) -> Unit = onTagFilterClick,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
     fontSize: Float = LocalContext.current.config.settingFontSize,
     fontColor: Color = Color(LocalContext.current.config.textColor),
@@ -92,6 +99,7 @@ fun MainBottomSheet(
     val activity = LocalActivity.current
     val density = LocalDensity.current
     var showMenuDialog by remember { mutableStateOf(false) }
+    var showTagFilterDialog by remember { mutableStateOf(false) }
 
     MainOptionDialog(
         showDialog = showMenuDialog,
@@ -157,6 +165,20 @@ fun MainBottomSheet(
                                 .fillMaxWidth()
                                 .padding(0.dp, 0.dp, 0.dp, 5.dp),
                         onTagSelected = onTagFilterClick,
+                        onShowAllTagsClick = { showTagFilterDialog = true },
+                    )
+                }
+
+                // Every tag at once, for a tag that is hard to find by swiping the one-line row (issue #270).
+                if (showTagFilterDialog && tags.isNotEmpty()) {
+                    TagFilterAllDialog(
+                        tags = tags,
+                        selectedTagId = selectedTagId,
+                        onTagSelected = { tag ->
+                            showTagFilterDialog = false
+                            onTagFilterSelect(tag)
+                        },
+                        onDismissRequest = { showTagFilterDialog = false },
                     )
                 }
 

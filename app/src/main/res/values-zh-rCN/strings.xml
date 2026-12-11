@@ -1249,6 +1249,10 @@
     <string name="tag_management_delete_title">删除标签</string>
     <string name="tag_management_delete_message">删除“%1$s”？它会从 %2$d 篇日记中移除，日记本身会保留。</string>
     <string name="tag_management_delete_unused_message">删除“%1$s”？没有日记使用这个标签。</string>
+    <string name="tag_filter_show_all">显示全部标签</string>
+    <string name="tag_filter_all_title">全部标签</string>
+    <string name="tag_filter_all_search_hint">搜索标签</string>
+    <string name="tag_filter_all_empty">没有匹配的标签</string>
     <string name="writing_streak_title">连续记录</string>
     <string name="writing_streak_rule_daily">每天</string>
     <string name="writing_streak_rule_two_day">2 天规则</string>
