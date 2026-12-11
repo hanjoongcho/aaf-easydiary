@@ -46,6 +46,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
@@ -252,7 +253,8 @@ private fun WeightSeriesLegend(
  * The chart measures its own labels, so the room the axis takes follows the font setting instead of being a padding
  * that cuts a value off at a large font, and a plot too narrow for every date states fewer of them instead of drawing
  * them over each other. A tap holds the nearest point — again on the same point lets it go — and a sideways drag moves
- * the held point along the line, while a vertical drag is left to the dashboard's own scroll.
+ * the held point along the line, while a vertical drag is left to the dashboard's own scroll: the card is a page of
+ * the dashboard's pager, so the plot holds the gesture from it and hands it back once the drag turns vertical.
  */
 @Composable
 @Suppress("LongMethod")
@@ -268,6 +270,8 @@ private fun WeightPlot(
     onChoose: (Int, Int) -> Unit,
 ) {
     val context = LocalContext.current
+    // The view the plot is drawn in, which is how a drag is kept from the dashboard's pager while the finger is here.
+    val hostView = LocalView.current
     val density = LocalDensity.current
     val textMeasurer = rememberTextMeasurer()
     // The previews are drawn without the device font files the app loads, the way SimpleText guards its own font.
@@ -377,12 +381,22 @@ private fun WeightPlot(
                         val touchSlop = viewConfiguration.touchSlop
                         awaitEachGesture {
                             val down = awaitFirstDown(requireUnconsumed = false)
+                            // The card is a page of the dashboard's pager, which would take a sideways drag for the
+                            // next card before the plot could read it. The plot holds the gesture from the pager
+                            // while the finger is on it and gives it back as soon as the drag turns vertical, which
+                            // is the dashboard's own scroll.
+                            var handedBack = false
+                            hostView.parent?.requestDisallowInterceptTouchEvent(true)
                             var scrubbing = false
                             while (true) {
                                 val event = awaitPointerEvent()
                                 val change = event.changes.firstOrNull { it.id == down.id } ?: break
                                 val movedX = change.position.x - down.position.x
                                 val movedY = change.position.y - down.position.y
+                                if (!handedBack && abs(movedY) > touchSlop && abs(movedY) > abs(movedX)) {
+                                    hostView.parent?.requestDisallowInterceptTouchEvent(false)
+                                    handedBack = true
+                                }
                                 // The card sits in the dashboard's own scroll: a drag belongs to the chart only once
                                 // it has gone further sideways than up or down.
                                 if (!scrubbing && abs(movedX) > touchSlop && abs(movedX) > abs(movedY)) {
