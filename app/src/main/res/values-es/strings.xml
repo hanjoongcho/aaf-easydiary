@@ -818,6 +818,17 @@
         Símbolos repetidos del día agrupados como ×n y tarjeta D-Day con insignia de estado y día de la semana
     </string>
 
+    <string name="release_359">
+        v1.4.359.202612110 / 2026.12.11\n
+        Símbolos propios en cualquier pestaña: añadir, renombrar, borrar y copiar\n
+        Las fotos del diario Easter Egg se sustituyen y guardan transparencia y rotación\n
+        El chip abre los diarios con tareas pendientes\n
+        Una foto ampliada se desplaza libremente\n
+        Filtros de postal: ocho, y Contraste y Brillo ya funcionan\n
+        Estadística de escritura por medias horas hasta 23:30\n
+        Una copia completa puede guardar solo las últimas 3, 5 o 10
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

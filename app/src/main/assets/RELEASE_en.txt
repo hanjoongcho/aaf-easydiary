@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.359.202612110 (date: 2026.12.11)
+  * Custom symbols in any tab: add, name, move, delete, back up
+  * Easter Egg photos are replaced, keeping transparency and rotation
+  * The toolbar chip opens unfinished diaries
+  * A zoomed photo pans freely and zooms as far as needed
+  * Postcard filters: eight left, Contrast and Brightness work
+  * Writing time statistics count half hours to 23:30
+  * Backup schedules can keep the latest 3, 5 or 10
+
 # Changes in 1.4.358.202612040 (date: 2026.12.04)
   * Skip the backup and turn the schedule off with a notice when its password cannot be decrypted
   * Exclude PIN and fingerprint lock settings from OS auto-backup and device transfer

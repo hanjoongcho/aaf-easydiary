@@ -11,7 +11,7 @@ plugins {
 
 val appCompileSdk = 37
 val appVersionCode = 359
-val appVersionName = "1.4.359.202612xx0"
+val appVersionName = "1.4.359.202612110"
 
 // CI(GitHub Actions 등)에서 서명 키 없이 fossRelease APK를 만들기 위한 스위치.
 // -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, gmsProdRelease)는 기존과 동일하다.

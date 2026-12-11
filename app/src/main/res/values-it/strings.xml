@@ -818,6 +818,17 @@
         Simboli ripetuti nel giorno raggruppati come ×n e scheda D-Day con badge di stato e giorno della settimana
     </string>
 
+    <string name="release_359">
+        v1.4.359.202612110 / 2026.12.11\n
+        Simboli personalizzati in ogni scheda: aggiungi, rinomina, elimina, backup\n
+        Le foto del diario Easter Egg si sostituiscono; trasparenza e rotazione\n
+        Il chip apre i diari con attività incomplete\n
+        Una foto ingrandita si sposta liberamente\n
+        Filtri cartolina: otto, Contrasto e Luminosità ora funzionano\n
+        Statistica di scrittura per mezze ore fino alle 23:30\n
+        Un backup completo può conservare solo gli ultimi 3, 5 o 10
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
