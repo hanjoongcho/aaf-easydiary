@@ -84,6 +84,12 @@ Back up the database, tags, custom symbols, schedules and attached photos to the
 Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Previews (v1.4.359.202612110 ~ Present)
+### Overview
+https://github.com/user-attachments/assets/ce00f5bf-701d-4a02-ade7-0db7234e8a10
+
+### Markdown & Tag-Chips
+https://github.com/user-attachments/assets/a0e2bb39-2674-40ee-9a95-46743e69534b
+
 ### Custom Themes
 https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
 
