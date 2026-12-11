@@ -67,7 +67,7 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 
 백업 및 복구, 잠금, 심벌·태그, 스케줄은 **[위키 홈](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에 자세히 정리되어 있습니다.
 
-## 미리보기 (v1.4.359.202612xx0 ~ 현재)
+## 미리보기 (v1.4.359.202612110 ~ 현재)
 ### 커스텀 테마
 https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
 

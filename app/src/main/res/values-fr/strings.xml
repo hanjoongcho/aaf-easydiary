@@ -818,6 +818,17 @@
         Symboles répétés du jour regroupés en ×n et carte D-Day avec badge d\'état et jour de la semaine
     </string>
 
+    <string name="release_359">
+        v1.4.359.202612110 / 2026.12.11\n
+        Symboles personnalisés par onglet : ajouter, renommer, supprimer, sauvegarder\n
+        Photos du journal Easter Egg remplacées ; transparence et rotation gardées\n
+        La puce ouvre les tâches non terminées\n
+        Une photo zoomée se déplace librement\n
+        Filtres de carte postale : huit, Contraste et Luminosité actifs\n
+        Statistiques d\'écriture par demi-heures jusqu\'à 23:30\n
+        Sauvegarde complète : ne garder que les 3, 5 ou 10 dernières
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -818,6 +818,17 @@
         Group repeated daily symbols as ×n and add a status badge and weekday to the D-Day card
     </string>
 
+    <string name="release_359">
+        v1.4.359.202612110 / 2026.12.11\n
+        Custom symbols in any tab: add, name, move, delete, back up\n
+        Easter Egg photos are replaced, keeping transparency and rotation\n
+        The toolbar chip opens unfinished diaries\n
+        A zoomed photo pans freely and zooms as far as needed\n
+        Postcard filters: eight left, Contrast and Brightness work\n
+        Writing time statistics count half hours to 23:30\n
+        Backup schedules can keep the latest 3, 5 or 10
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
