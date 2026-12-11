@@ -71,12 +71,14 @@
             android:paddingTop="0dp"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
+            <!-- The banner takes its room only when the fragment has something to draw: it starts gone and is shown by
+                 DiaryMainActivity#togglePhotoHighlight once the scan ends with photo days (issue #399). -->
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/layout_banner_container"
                 android:layout_width="match_parent"
                 android:layout_height="150dp"
                 android:orientation="vertical"
-                android:visibility="visible"
+                android:visibility="gone"
                 tools:visibility="visible" />
 
             <me.blog.korn123.easydiary.views.FastScrollRecyclerView

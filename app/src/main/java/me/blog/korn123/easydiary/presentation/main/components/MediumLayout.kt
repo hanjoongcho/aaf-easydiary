@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -108,7 +109,10 @@ fun MediumLayout(
         }
     }
     var bottomSheetHeight by remember { mutableStateOf(0.dp) }
+    // The preference says the banner belongs on this screen, the banner itself says whether it has anything to draw:
+    // the left column keeps its width only while there is a banner to put in it (issue #399).
     var enablePhotoHighlight by remember { mutableStateOf(context.config.enablePhotoHighlightInDiaryMain) }
+    var photoHighlightVisible by remember { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
     }
@@ -122,14 +126,14 @@ fun MediumLayout(
             Column(
                 modifier =
                     modifier
-                        .weight(0.4f)
+                        .then(if (photoHighlightVisible) Modifier.weight(0.4f) else Modifier.width(0.dp))
                         .padding(innerPadding)
                         .fillMaxSize(),
             ) {
                 PhotoHighlightCard(
-                    isVisible = enablePhotoHighlight,
+                    isVisible = photoHighlightVisible,
                     onVisibilityChanged = { isVisible ->
-                        enablePhotoHighlight = isVisible
+                        photoHighlightVisible = isVisible
                     },
                 )
             }

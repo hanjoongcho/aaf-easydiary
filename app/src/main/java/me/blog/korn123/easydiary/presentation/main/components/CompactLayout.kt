@@ -111,7 +111,11 @@ fun CompactLayout(
             activity?.makeSnackBar(activity.getString(R.string.recognizer_intent_not_found_message))
         }
     }
+    // Two separate answers: the preference says the banner belongs on this screen, the banner itself says whether it
+    // has anything to draw. Reserving the room on the preference alone left a blank band above the list while the scan
+    // ran or after it found no photo day (issue #399).
     var enablePhotoHighlight by remember { mutableStateOf(context.config.enablePhotoHighlightInDiaryMain) }
+    var photoHighlightVisible by remember { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
     }
@@ -134,7 +138,7 @@ fun CompactLayout(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(photoHighlightScrollBehavior.currentHeight)
+                        .height(if (photoHighlightVisible) photoHighlightScrollBehavior.currentHeight else 0.dp)
                         .graphicsLayer {
                             alpha = photoHighlightScrollBehavior.alpha
                         },
@@ -151,9 +155,9 @@ fun CompactLayout(
                             .fillMaxSize()
                             .padding(top = currentTopPadding),
                     height = 160.dp,
-                    isVisible = enablePhotoHighlight,
+                    isVisible = photoHighlightVisible,
                     onVisibilityChanged = { isVisible ->
-                        enablePhotoHighlight = isVisible
+                        photoHighlightVisible = isVisible
                     },
                 )
             }
@@ -170,7 +174,7 @@ fun CompactLayout(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        top = if (enablePhotoHighlight) 0.dp else statusBarTop,
+                        top = if (photoHighlightVisible) 0.dp else statusBarTop,
                         bottom = bottomSheetHeight,
                     ),
             ) {
@@ -213,7 +217,7 @@ fun CompactLayout(
                     Modifier
                         .align(Alignment.TopEnd)
                         .padding(
-                            top = if (enablePhotoHighlight) 0.dp else statusBarTop,
+                            top = if (photoHighlightVisible) 0.dp else statusBarTop,
                             bottom = bottomBarPadding,
                         ),
                 showDebugCard = false,
@@ -343,6 +347,7 @@ fun CompactLayout2(
         }
     }
     var enablePhotoHighlight by remember { mutableStateOf(context.config.enablePhotoHighlightInDiaryMain) }
+    var photoHighlightVisible by remember { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
     }
@@ -371,7 +376,7 @@ fun CompactLayout2(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        top = if (enablePhotoHighlight) 0.dp else statusBarTop,
+                        top = if (photoHighlightVisible) 0.dp else statusBarTop,
                         bottom = bottomSheetHeight,
                     ),
             ) {
@@ -394,9 +399,9 @@ fun CompactLayout2(
                                         .fillMaxSize()
                                         .padding(top = currentTopPadding),
                                 height = 160.dp,
-                                isVisible = enablePhotoHighlight,
+                                isVisible = photoHighlightVisible,
                                 onVisibilityChanged = { isVisible ->
-                                    enablePhotoHighlight = isVisible
+                                    photoHighlightVisible = isVisible
                                 },
                             )
                         }
@@ -440,7 +445,7 @@ fun CompactLayout2(
                     Modifier
                         .align(Alignment.TopEnd)
                         .padding(
-                            top = if (enablePhotoHighlight) 0.dp else statusBarTop,
+                            top = if (photoHighlightVisible) 0.dp else statusBarTop,
                             bottom = bottomBarPadding,
                         ),
                 showDebugCard = false,

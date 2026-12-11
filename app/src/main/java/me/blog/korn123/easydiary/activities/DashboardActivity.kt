@@ -20,6 +20,8 @@ import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BannerViewPager
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DashboardChartCard
@@ -59,6 +61,7 @@ class DashboardActivity : EasyDiaryActivity() {
     private val tagTopTenChartViewModel: TagTopTenChartViewModel by viewModels()
     private val weightChartViewModel: WeightChartViewModel by viewModels()
     private var isHighLightCallbackDone = false
+    private var photoHighlightLoadingTimeout: Job? = null
 
     /***************************************************************************************************
      *   override functions
@@ -332,6 +335,7 @@ class DashboardActivity : EasyDiaryActivity() {
         binding.run {
         }
 
+        photoHighlightLoadingTimeout?.cancel()
         lifecycleScope.launch {
             showProgressContainer()
             binding.run {
@@ -339,6 +343,16 @@ class DashboardActivity : EasyDiaryActivity() {
 
                 if (isHighLightCallbackDone) hideProgressContainer()
             }
+
+            // The banner reports through `togglePhotoHighlightCallback` when its scan ends, and a finished scan with
+            // no photo day reports too (issue #399). The loading screen does not wait on it beyond this, though: a
+            // scan that is slow, fails or never starts must not hold the whole dashboard, and the banner can still
+            // come up after the loading screen is gone.
+            photoHighlightLoadingTimeout =
+                launch {
+                    delay(PHOTO_HIGHLIGHT_LOADING_TIMEOUT_MILLIS)
+                    hideProgressContainer()
+                }
         }
 
         if (!isLandScape()) applyFullScreenStatusBarTheme()
@@ -401,6 +415,11 @@ class DashboardActivity : EasyDiaryActivity() {
     }
 
     private companion object {
+        /**
+         * How long the dashboard keeps its loading screen while the photo highlight banner scans every entry. A scan
+         * over a long diary takes a while, but the screen shows everything else it has long before that.
+         */
+        private const val PHOTO_HIGHLIGHT_LOADING_TIMEOUT_MILLIS = 3_000L
         private const val KEY_WEIGHT_CHART_MODE = "weight_chart_mode"
         private const val KEY_WEIGHT_DRAW_FILL = "weight_draw_fill"
     }

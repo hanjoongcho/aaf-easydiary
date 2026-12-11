@@ -17,6 +17,7 @@ import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
+import me.blog.korn123.easydiary.helper.PhotoHighlightManager
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -29,6 +30,7 @@ class DiaryRepositoryImpl
         private val tagDao: TagDao,
         @LocalDataSource private val localDataSource: DiaryDataSource,
         @RemoteDataSource private val remoteDataSource: DiaryDataSource,
+        private val photoHighlightManager: PhotoHighlightManager,
     ) : DiaryRepository {
         private val dataSource: DiaryDataSource
             //            get() = if (context.config.enableJetpackRoomDatabase) localDataSource else remoteDataSource
@@ -121,7 +123,7 @@ class DiaryRepositoryImpl
                 val diaryEntity = diary.toEntity()
                 val photoEntities = diary.photoUris.map { it.toEntity(diaryEntity.diaryId) }
                 dataSource.insertDiaryWithPhotos(diaryEntity, photoEntities, tagIds)
-            }
+            }.also { onPhotoDaysChanged() }
 
         override suspend fun insertTemporaryDiary(diary: Diary) {
             database.withTransaction {
@@ -158,6 +160,7 @@ class DiaryRepositoryImpl
                     Pair(diaryEntity, photoEntities)
                 }
             dataSource.insertDiariesWithPhotos(diariesWithPhotos)
+            onPhotoDaysChanged()
         }
 
         override suspend fun updateDiaries(diaries: List<Diary>) {
@@ -174,6 +177,7 @@ class DiaryRepositoryImpl
                 val photoEntities = diary.photoUris.map { it.toEntity(diaryEntity.diaryId) }
                 dataSource.updateDiaryWithPhotos(diaryEntity, photoEntities, tagIds)
             }
+            onPhotoDaysChanged()
         }
 
         /**
@@ -201,14 +205,17 @@ class DiaryRepositoryImpl
         override suspend fun deleteDiary(diary: Diary) {
             val entity = diary.toEntity()
             dataSource.deleteDiary(entity)
+            onPhotoDaysChanged()
         }
 
         override suspend fun deleteDiaryById(seq: Long) {
             dataSource.deleteDiaryById(seq)
+            onPhotoDaysChanged()
         }
 
         override suspend fun deleteAllDiaries() {
             dataSource.deleteAllDiaries()
+            onPhotoDaysChanged()
         }
 
         override suspend fun clearSelectedStatus() {
@@ -216,4 +223,13 @@ class DiaryRepositoryImpl
         }
 
         override suspend fun findOldestDiary(): Diary? = dataSource.findOldestDiary()
+
+        /**
+         * The photo days the banner lines up are a cached scan of every entry, so a write that can add, move or
+         * remove one drops that scan. A temporary entry is left out on purpose: it is written while the writer is
+         * still typing and never carries a photo day the banner shows.
+         */
+        private fun onPhotoDaysChanged() {
+            photoHighlightManager.invalidateCache()
+        }
     }
