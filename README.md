@@ -26,7 +26,7 @@ As of 2023, user manuals are available on Notion and YouTube.
 ## Documentation
 * [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
 * [FAQ](https://github.com/hanjoongcho/aaf-easydiary/wiki/FAQ)
-* [Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide)
+* [Build Guide](./docs/build-guide.en.md) — requirements, the four flavors, signing, and the build, test and Room schema steps
 * [ADR and Diagram Guide](./docs/README.en.md) — how architecture decisions and diagrams are recorded
 
 ## Star History
@@ -184,7 +184,7 @@ The FOSS flavor builds out of the box, with nothing but Android Studio. The Goog
 * FOSS (`foss`) — no extra setup: `./gradlew assembleFossRelease`
 * GMS (`gmsDev`, `gmsProd`, `lab`) — needs an OAuth client ID in `keys.xml` and the ten Flaticon weather icons; `gmsProd` also needs the symbol drawables that `.gitignore` keeps out of the repository
 
-Signing keys (`local.properties`), requirements, per-flavor icon lists and build commands are in the **[Build Guide](https://github.com/hanjoongcho/aaf-easydiary/wiki/Build-Guide)**.
+Signing keys (`local.properties`), requirements, per-flavor icon lists and build commands are in the **[Build Guide](./docs/build-guide.en.md)**.
 The rest of the documentation, including backup and lock details, is at the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Translation
