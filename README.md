@@ -84,6 +84,10 @@ https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 ## Previews (2018 ~ 2026)
+
+<details markdown="1">
+<summary>Show previews</summary>
+
 ### Overview
 [![Video Label](https://user-images.githubusercontent.com/7098851/236051294-2977764f-8878-4b3f-a1b2-e66e22daa99a.png)](https://youtu.be/7Lg8o-RHFhY)
 ### Custom Themes
@@ -107,7 +111,13 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ### Easter Egg (Custom Symbols)
 [![Video Label](https://user-images.githubusercontent.com/7098851/236055835-87247600-9b85-4a7e-9765-e3741b8c7c0e.png)](https://youtu.be/2vLxdrQTAio)
 
+</details>
+
 ## Classic Previews (Prior to 2018)
+
+<details markdown="1">
+<summary>Show classic previews</summary>
+
 ### Write Diary (Voice or Keypad)
 <p align="left">
 <img src="screenshots/01_1.jpg">
@@ -166,6 +176,8 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 <img src="screenshots/app_easydiary06_en.png" width="288" height="512">
 </p>
 
+</details>
+
 ## How to Build
 The FOSS flavor builds out of the box, with nothing but Android Studio. The Google (GMS) flavors need an OAuth client ID and flavor-specific icon resources that are not in the repository.
 
@@ -176,58 +188,32 @@ Signing keys (`local.properties`), requirements, per-flavor icon lists and build
 The rest of the documentation, including backup and lock details, is at the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Translation
-Special thanks to everyone who helped translate this app. Currently supported languages include:   
+Special thanks to everyone who helped translate this app. Currently supported languages include the 12 locales below, and the AI-assisted text in each of them is maintained with Pickle (AI assistant) and Gemini (AI assistant):
 
-* Pickle (AI assistant)  
-* Gemini (AI assistant)  
-
-### Korean [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml)  
-* hanjoongcho (https://github.com/hanjoongcho)  
-
-### English [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml)  
-* hanjoongcho (https://github.com/hanjoongcho)  
-
-### Japanese [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml)  
-* ScratchBuild (https://github.com/ScratchBuild)  
-
-### German [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml)  
-* fulmeek (https://github.com/fulmeek)  
-
-### Italian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml)  
-* FrancescoFernicola (https://github.com/FrancescoFernicola)  
-* margherita-martinelli (https://github.com/margherita-martinelli)  
-* antcont (https://github.com/antcont)  
-
-### French [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml)  
-* Larnicone (https://github.com/Larnicone)  
-
-### Hindi [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-hi/strings.xml)  
-* Prasanta-Hembram (https://github.com/Prasanta-Hembram)  
-
-### Santali [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-sat/strings.xml)  
-* Prasanta-Hembram (https://github.com/Prasanta-Hembram)  
-
-### Russian [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml)  
-* stikice (https://github.com/stikice)  
-* Nikita Epifanov  
-
-### Chinese (Simplified) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml)  
-* WAining (https://github.com/WAining)  
-* liuteng-sy (https://github.com/liuteng-sy)  
-* Nriver (https://github.com/Nriver)  
-
-### Chinese (Traditional) [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml)  
-* ei9 (https://github.com/ei9)  
-
-### Spanish [(strings.xml)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml)  
-* Khahory (https://github.com/Khahory)  
+| Language | Resource | Contributors |
+| --- | --- | --- |
+| Korean | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ko/strings.xml) | [hanjoongcho](https://github.com/hanjoongcho) |
+| English | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-en/strings.xml) | [hanjoongcho](https://github.com/hanjoongcho) |
+| Japanese | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ja/strings.xml) | [ScratchBuild](https://github.com/ScratchBuild) |
+| German | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-de/strings.xml) | [fulmeek](https://github.com/fulmeek) |
+| Italian | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-it/strings.xml) | [FrancescoFernicola](https://github.com/FrancescoFernicola)<br>[margherita-martinelli](https://github.com/margherita-martinelli)<br>[antcont](https://github.com/antcont) |
+| French | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-fr/strings.xml) | [Larnicone](https://github.com/Larnicone) |
+| Hindi | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-hi/strings.xml) | [Prasanta-Hembram](https://github.com/Prasanta-Hembram) |
+| Santali | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-sat/strings.xml) | [Prasanta-Hembram](https://github.com/Prasanta-Hembram) |
+| Russian | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-ru/strings.xml) | [stikice](https://github.com/stikice)<br>Nikita Epifanov |
+| Chinese (Simplified) | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rCN/strings.xml) | [WAining](https://github.com/WAining)<br>[liuteng-sy](https://github.com/liuteng-sy)<br>[Nriver](https://github.com/Nriver) |
+| Chinese (Traditional) | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-zh-rTW/strings.xml) | [ei9](https://github.com/ei9) |
+| Spanish | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## Contributing
 * [Contributing](Contributing.md)
 
 ## License
-* [Easy Diary License][LICENSE]  
-* [Third-Party License][THIRDPARTY.md]
+
+| Component | License |
+| --- | --- |
+| Easy Diary | [GNU General Public License v3.0][LICENSE] |
+| Third-party libraries | [Third-Party License][THIRDPARTY.md] |
 
 ## Other Apps by the Developer (Ad-Free & No In-App Purchases)
 
