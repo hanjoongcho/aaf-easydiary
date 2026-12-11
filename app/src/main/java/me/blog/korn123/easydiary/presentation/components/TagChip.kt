@@ -94,10 +94,12 @@ fun TagChip(
  * The tag filter of the main screen (issue #270): every tag at least one entry carries, with an 'All' chip
  * that clears the filter. Hidden while no entry is tagged, so the screen keeps its usual height.
  *
- * The row keeps the height of one line of chips: the chips scroll sideways and [onShowAllTagsClick], when given,
- * draws a search chip at the end of the row that holds its own place, so a chip is cut off at the edge of the
- * scrolling row a chip spacing before it instead of passing under it. That chip opens the dialog that lists every
- * tag at once, which is how a tag is found among many without swiping the row.
+ * The row keeps the height of one line of chips, and only the tags scroll between its two fixed ends: the 'All'
+ * chip stands at the start and [onShowAllTagsClick], when given, draws a search chip at the end, both inset by
+ * [TAG_FILTER_BAR_HORIZONTAL_PADDING] so they line up with the sheet's other rows and with each other. The tags
+ * are cut off at the edge of the scrolling row, a chip spacing before either chip, instead of passing under it, so
+ * the sheet never shows half a chip against its border. The search chip opens the dialog that lists every tag at
+ * once, which is how a tag is found among many without swiping the row.
  *
  * A filter that comes from somewhere else than this row (the dialog, the chips of an entry) is brought into view:
  * whenever the selected tag is not on screen the row scrolls to it, so the sheet shows which filter is on.
@@ -113,23 +115,22 @@ fun TagFilterBar(
     if (tags.isEmpty()) return
 
     val listState = rememberLazyListState()
+    // Only the tags scroll, so the index of a selected one is its place in [tags].
     val selectedIndex = tags.indexOfFirst { tag -> tag.tagId == selectedTagId }
     LaunchedEffect(selectedIndex, tags.size) {
         if (selectedIndex < 0) return@LaunchedEffect
-        // The 'All' chip stands before the tags, so it is item 0.
-        val itemIndex = selectedIndex + 1
         val layoutInfo = listState.layoutInfo
-        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { item -> item.index == itemIndex }
-        // Offsets are measured from the start of the row, so an item is on screen when both of its edges are inside
-        // the viewport the row reports.
+        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { item -> item.index == selectedIndex }
+        // Offsets are measured from the start of the scrolling area, so an item is on screen when both of its edges
+        // are inside the viewport the row reports.
         val fullyVisible =
             visibleItem != null &&
-                visibleItem.offset >= 0 &&
-                visibleItem.offset + visibleItem.size <= layoutInfo.viewportSize.width
+                visibleItem.offset >= layoutInfo.viewportStartOffset &&
+                visibleItem.offset + visibleItem.size <= layoutInfo.viewportEndOffset
         if (!fullyVisible) {
             // One chip before the selected one is kept on screen as well, so the row still shows where the tag
             // sits in the list after scrolling.
-            listState.animateScrollToItem((itemIndex - 1).coerceAtLeast(0))
+            listState.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0))
         }
     }
 
@@ -143,32 +144,35 @@ fun TagFilterBar(
         horizontalArrangement = Arrangement.spacedBy(TAG_FILTER_BAR_CHIP_SPACING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // The 'All' chip stands outside the scrolling row, so it keeps the start of the bar whatever the tags are
+        // scrolled to and reads as the mirror image of the search chip at the other end.
+        TagChip(
+            name = stringResource(R.string.tag_filter_all),
+            selected = selectedTagId == null,
+            showMarker = false,
+            modifier =
+                Modifier
+                    .padding(start = TAG_FILTER_BAR_HORIZONTAL_PADDING)
+                    .onGloballyPositioned { coordinates ->
+                        if (chipHeight != coordinates.size.height) chipHeight = coordinates.size.height
+                    },
+            onClick = { onTagSelected(null) },
+        )
+
         LazyRow(
             modifier = Modifier.weight(1f),
             state = listState,
             horizontalArrangement = Arrangement.spacedBy(TAG_FILTER_BAR_CHIP_SPACING),
+            // The tags carry no padding of their own at the start: the spacing of the row above holds them 6dp
+            // from the 'All' chip, and a chip that runs past this row is cut off at its edge, 6dp before the
+            // search chip. Without a search chip the row keeps the sheet's 20dp at the end itself.
             contentPadding =
                 PaddingValues(
-                    start = TAG_FILTER_BAR_HORIZONTAL_PADDING,
                     top = TAG_FILTER_BAR_VERTICAL_PADDING,
-                    // The row stops at the spacing the two children above keep, so a chip that runs past the edge
-                    // is cut off there and the search chip keeps its own 6dp of room on the left.
                     end = if (onShowAllTagsClick != null) 0.dp else TAG_FILTER_BAR_HORIZONTAL_PADDING,
                     bottom = TAG_FILTER_BAR_VERTICAL_PADDING,
                 ),
         ) {
-            item(key = FILTER_ALL_KEY) {
-                TagChip(
-                    name = stringResource(R.string.tag_filter_all),
-                    selected = selectedTagId == null,
-                    showMarker = false,
-                    modifier =
-                        Modifier.onGloballyPositioned { coordinates ->
-                            if (chipHeight != coordinates.size.height) chipHeight = coordinates.size.height
-                        },
-                    onClick = { onTagSelected(null) },
-                )
-            }
             items(tags, key = { it.tagId }) { tag ->
                 TagChip(
                     name = tag.name,
@@ -226,15 +230,14 @@ private fun TagFilterAllChip(
     }
 }
 
-private const val FILTER_ALL_KEY = "tag_filter_all"
-
 /** The soft shadow of a card under every chip, so the chip row reads as the cards the app already draws. */
 private val TAG_CHIP_ELEVATION = 2.dp
 
 /** The room between two chips, and between the last chip and the search chip. */
 private val TAG_FILTER_BAR_CHIP_SPACING = 6.dp
 
-/** The row lines up with the 20dp padding the sheet gives its other rows. */
+/** The row lines up with the 20dp padding the sheet gives its other rows: the 'All' chip and the search chip keep
+ * it at the two ends, and the tags scroll between them. */
 private val TAG_FILTER_BAR_HORIZONTAL_PADDING = 20.dp
 
 /**
