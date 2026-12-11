@@ -26,7 +26,7 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 ## 문서
 * [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
 * [자주 묻는 질문](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EC%9E%90%EC%A3%BC-%EB%AC%BB%EB%8A%94-%EC%A7%88%EB%AC%B8)
-* [빌드 가이드](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B9%8C%EB%93%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* [빌드 가이드](./docs/build-guide.ko.md) — 준비물, 네 가지 플레이버, 서명, 빌드·테스트·Room 스키마 절차
 * [ADR 및 다이어그램 가이드](./docs/README.ko.md) — 아키텍처 결정과 다이어그램 기록 방식
 
 ## 스타 히스토리
@@ -184,7 +184,7 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 * FOSS(`foss`) — 추가 설정 없이 `./gradlew assembleFossRelease`
 * GMS(`gmsDev`, `gmsProd`, `lab`) — `keys.xml`의 OAuth 클라이언트 ID와 Flaticon 날씨 아이콘 10개가 필요하고, `gmsProd`는 `.gitignore`로 빠져 있는 심벌 드로어블까지 채워야 합니다
 
-서명 키(`local.properties`), 준비물, 플레이버별 아이콘 목록과 빌드 명령은 **[빌드 가이드](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B9%8C%EB%93%9C-%EA%B0%80%EC%9D%B4%EB%93%9C)** 에 정리되어 있습니다.
+서명 키(`local.properties`), 준비물, 플레이버별 아이콘 목록과 빌드 명령은 **[빌드 가이드](./docs/build-guide.ko.md)** 에 정리되어 있습니다.
 백업·잠금 등 나머지 문서는 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있습니다.
 
 ## 번역
