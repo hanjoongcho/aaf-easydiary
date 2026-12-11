@@ -1,0 +1,172 @@
+package me.blog.korn123.easydiary.presentation.components
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.Tag
+import me.blog.korn123.easydiary.domain.model.TagRules
+import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.presentation.theme.AppTheme
+
+/**
+ * Every tag of the filter row at once (issue #270).
+ *
+ * The tag row of the bottom sheet is one line high and scrolls sideways, so a tag among many is found there only by
+ * swiping through it. This dialog lays the same tags out in wrapping lines with a search field above them: the field
+ * narrows the list as the writer types, and one tap on a chip applies its filter and closes the dialog.
+ *
+ * The chips are the [TagChip] of every other screen, so the 'All' option and the highlight of the tag that is
+ * filtering the list right now read exactly as they do in the row. The dialog itself is the app's
+ * [EasyDiaryAlertDialog], the window every other screen opens, and its grid stops growing at
+ * [TAG_GRID_MAX_HEIGHT_DP] so a long list of tags does not run past the screen: the dialog keeps its title and its
+ * close button, and the grid scrolls inside them.
+ *
+ * @param tags The tags to offer, in the order the filter row shows them.
+ * @param selectedTagId The tag the list is filtered by, drawn as selected, or null for no filter.
+ * @param onTagSelected The tag whose chip was tapped, or null for the 'All' chip. The dialog closes itself after
+ * this call, so a caller applies the filter rather than toggling it.
+ * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the close button.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TagFilterAllDialog(
+    tags: List<Tag>,
+    selectedTagId: Long?,
+    onTagSelected: (Tag?) -> Unit,
+    onDismissRequest: () -> Unit,
+) {
+    val context = LocalContext.current
+    val textColor = Color(context.config.textColor)
+    val primaryColor = Color(context.config.primaryColor)
+    var query by rememberSaveable { mutableStateOf("") }
+    val matchingTags = remember(tags, query) { tags.filter { tag -> TagRules.containsQuery(tag.name, query) } }
+
+    EasyDiaryAlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = stringResource(R.string.tag_filter_all_title),
+        buttons = {
+            EasyDiaryDialogButton(
+                text = stringResource(R.string.filter_close),
+                onClick = onDismissRequest,
+            )
+        },
+    ) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = { typed -> query = typed },
+            modifier = Modifier.fillMaxWidth().padding(bottom = SEARCH_FIELD_BOTTOM_MARGIN_DP.dp),
+            singleLine = true,
+            placeholder = {
+                SimpleText(
+                    text = stringResource(R.string.tag_filter_all_search_hint),
+                    alpha = 0.6f,
+                    fontColor = textColor,
+                )
+            },
+            leadingIcon = {
+                Icon(
+                    imageVector = Icons.Outlined.Search,
+                    contentDescription = null,
+                    tint = primaryColor,
+                )
+            },
+            colors =
+                OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = textColor,
+                    unfocusedTextColor = textColor,
+                    cursorColor = primaryColor,
+                    focusedBorderColor = primaryColor,
+                    unfocusedBorderColor = textColor.copy(alpha = 0.4f),
+                ),
+        )
+
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = TAG_GRID_MAX_HEIGHT_DP.dp)
+                    // The 2dp of the chip shadow is kept inside the scrolling area, so it is not cut off at the edge.
+                    .padding(CHIP_SHADOW_ROOM_DP.dp)
+                    .verticalScroll(rememberScrollState()),
+        ) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(CHIP_SPACING_DP.dp),
+                verticalArrangement = Arrangement.spacedBy(CHIP_SPACING_DP.dp),
+            ) {
+                TagChip(
+                    name = stringResource(R.string.tag_filter_all),
+                    selected = selectedTagId == null,
+                    showMarker = false,
+                    onClick = { onTagSelected(null) },
+                )
+                matchingTags.forEach { tag ->
+                    TagChip(
+                        name = tag.name,
+                        selected = selectedTagId == tag.tagId,
+                        onClick = { onTagSelected(tag) },
+                    )
+                }
+            }
+
+            if (matchingTags.isEmpty()) {
+                SimpleText(
+                    modifier = Modifier.padding(start = CHIP_SHADOW_ROOM_DP.dp, top = EMPTY_MESSAGE_TOP_MARGIN_DP.dp),
+                    text = stringResource(R.string.tag_filter_all_empty),
+                    alpha = 0.7f,
+                    fontColor = textColor,
+                )
+            }
+        }
+    }
+}
+
+/** Room for several lines of chips; a longer list of tags scrolls inside the dialog, which keeps the title and
+ * the close button of the dialog on screen. */
+private const val TAG_GRID_MAX_HEIGHT_DP = 240
+
+private const val CHIP_SPACING_DP = 6
+
+/** The 2dp shadow of a chip is drawn outside its box and would be clipped at the edge of the scroll area. */
+private const val CHIP_SHADOW_ROOM_DP = 2
+
+private const val SEARCH_FIELD_BOTTOM_MARGIN_DP = 8
+
+private const val EMPTY_MESSAGE_TOP_MARGIN_DP = 12
+
+@Preview(showBackground = true)
+@Composable
+private fun TagFilterAllDialogPreview() {
+    AppTheme {
+        TagFilterAllDialog(
+            tags = listOf(Tag(1L, "travel"), Tag(2L, "work"), Tag(3L, "family")),
+            selectedTagId = 2L,
+            onTagSelected = {},
+            onDismissRequest = {},
+        )
+    }
+}

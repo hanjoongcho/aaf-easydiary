@@ -5,12 +5,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
@@ -77,6 +85,13 @@ fun TagChip(
 /**
  * The tag filter of the main screen (issue #270): every tag at least one entry carries, with an 'All' chip
  * that clears the filter. Hidden while no entry is tagged, so the screen keeps its usual height.
+ *
+ * The row keeps the height of one line of chips: the chips scroll sideways and [onShowAllTagsClick], when given,
+ * draws a search chip at the end of the row that stays where it is while the chips pass under it. That chip opens
+ * the dialog that lists every tag at once, which is how a tag is found among many without swiping the row.
+ *
+ * A filter that comes from somewhere else than this row (the dialog, the chips of an entry) is brought into view:
+ * whenever the selected tag is not on screen the row scrolls to it, so the sheet shows which filter is on.
  */
 @Composable
 fun TagFilterBar(
@@ -84,35 +99,104 @@ fun TagFilterBar(
     selectedTagId: Long?,
     modifier: Modifier = Modifier,
     onTagSelected: (Tag?) -> Unit = {},
+    onShowAllTagsClick: (() -> Unit)? = null,
 ) {
     if (tags.isEmpty()) return
 
-    LazyRow(
+    val listState = rememberLazyListState()
+    val selectedIndex = tags.indexOfFirst { tag -> tag.tagId == selectedTagId }
+    LaunchedEffect(selectedIndex, tags.size) {
+        if (selectedIndex < 0) return@LaunchedEffect
+        // The 'All' chip stands before the tags, so it is item 0.
+        val itemIndex = selectedIndex + 1
+        val layoutInfo = listState.layoutInfo
+        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { item -> item.index == itemIndex }
+        // Offsets are measured from the start of the row, so an item is on screen when both of its edges are inside
+        // the viewport the row reports.
+        val fullyVisible =
+            visibleItem != null &&
+                visibleItem.offset >= 0 &&
+                visibleItem.offset + visibleItem.size <= layoutInfo.viewportSize.width
+        if (!fullyVisible) {
+            // One chip before the selected one is kept on screen as well, so the row still shows where the tag
+            // sits in the list after scrolling.
+            listState.animateScrollToItem((itemIndex - 1).coerceAtLeast(0))
+        }
+    }
+
+    Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        contentPadding =
-            PaddingValues(
-                start = 20.dp,
-                top = TAG_FILTER_BAR_VERTICAL_PADDING,
-                end = 20.dp,
-                bottom = TAG_FILTER_BAR_VERTICAL_PADDING,
-            ),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        item(key = FILTER_ALL_KEY) {
-            TagChip(
-                name = stringResource(R.string.tag_filter_all),
-                selected = selectedTagId == null,
-                showMarker = false,
-                onClick = { onTagSelected(null) },
+        LazyRow(
+            modifier = Modifier.weight(1f),
+            state = listState,
+            horizontalArrangement = Arrangement.spacedBy(TAG_FILTER_BAR_CHIP_SPACING),
+            contentPadding =
+                PaddingValues(
+                    start = TAG_FILTER_BAR_HORIZONTAL_PADDING,
+                    top = TAG_FILTER_BAR_VERTICAL_PADDING,
+                    end = if (onShowAllTagsClick != null) TAG_FILTER_BAR_CHIP_SPACING else TAG_FILTER_BAR_HORIZONTAL_PADDING,
+                    bottom = TAG_FILTER_BAR_VERTICAL_PADDING,
+                ),
+        ) {
+            item(key = FILTER_ALL_KEY) {
+                TagChip(
+                    name = stringResource(R.string.tag_filter_all),
+                    selected = selectedTagId == null,
+                    showMarker = false,
+                    onClick = { onTagSelected(null) },
+                )
+            }
+            items(tags, key = { it.tagId }) { tag ->
+                TagChip(
+                    name = tag.name,
+                    selected = selectedTagId == tag.tagId,
+                    onClick = { onTagSelected(tag) },
+                )
+            }
+        }
+
+        if (onShowAllTagsClick != null) {
+            TagFilterAllChip(
+                onClick = onShowAllTagsClick,
+                modifier = Modifier.padding(end = TAG_FILTER_BAR_HORIZONTAL_PADDING),
             )
         }
-        items(tags, key = { it.tagId }) { tag ->
-            TagChip(
-                name = tag.name,
-                selected = selectedTagId == tag.tagId,
-                onClick = { onTagSelected(tag) },
-            )
-        }
+    }
+}
+
+/**
+ * The chip at the end of the tag filter row that opens the dialog listing every tag.
+ *
+ * It is a sibling of the chips rather than one of them: same corner, same shadow and the same inner card tone, so
+ * it reads as part of the row, but it is a control and takes the primary color for its icon. The row is one line
+ * high, so the chip is sized to the height of a tag chip instead of the 48dp a standalone button would take.
+ */
+@Composable
+private fun TagFilterAllChip(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
+    Box(
+        modifier =
+            modifier
+                .shadow(elevation = TAG_CHIP_ELEVATION, shape = shape, clip = true)
+                .background(
+                    Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor())),
+                    shape,
+                ).clickable { onClick() }
+                .padding(horizontal = TAG_FILTER_ALL_CHIP_HORIZONTAL_PADDING, vertical = TAG_FILTER_ALL_CHIP_VERTICAL_PADDING),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Search,
+            contentDescription = stringResource(R.string.tag_filter_show_all),
+            tint = Color(context.config.primaryColor),
+            modifier = Modifier.size(TAG_FILTER_ALL_CHIP_ICON_SIZE),
+        )
     }
 }
 
@@ -121,12 +205,26 @@ private const val FILTER_ALL_KEY = "tag_filter_all"
 /** The soft shadow of a card under every chip, so the chip row reads as the cards the app already draws. */
 private val TAG_CHIP_ELEVATION = 2.dp
 
+/** The room between two chips, and between the last chip and the search chip. */
+private val TAG_FILTER_BAR_CHIP_SPACING = 6.dp
+
+/** The row lines up with the 20dp padding the sheet gives its other rows. */
+private val TAG_FILTER_BAR_HORIZONTAL_PADDING = 20.dp
+
 /**
  * The blank band above and below the chip row. It keeps the 2dp shadow of the chips from being cut off at the
  * edge of the row and gives the row the same breathing space on both sides. The padding inside a chip
  * ([TagChip]) is unaffected.
  */
 private val TAG_FILTER_BAR_VERTICAL_PADDING = 6.dp
+
+/**
+ * The search chip takes a 16dp icon and 3dp above and below it, the padding of a tag chip around its 12sp label,
+ * so both chips stand the same height in the one-line row.
+ */
+private val TAG_FILTER_ALL_CHIP_ICON_SIZE = 16.dp
+private val TAG_FILTER_ALL_CHIP_VERTICAL_PADDING = 3.dp
+private val TAG_FILTER_ALL_CHIP_HORIZONTAL_PADDING = 6.dp
 
 @Preview(showBackground = true)
 @Composable

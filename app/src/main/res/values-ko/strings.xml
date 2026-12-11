@@ -1249,6 +1249,10 @@
     <string name="tag_management_delete_title">태그 삭제</string>
     <string name="tag_management_delete_message">\'%1$s\' 태그를 삭제할까요? %2$d개 일기에서 이 태그가 빠지고, 일기 내용은 그대로 남습니다.</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' 태그를 삭제할까요? 이 태그를 쓰는 일기가 없습니다.</string>
+    <string name="tag_filter_show_all">태그 전체 보기</string>
+    <string name="tag_filter_all_title">태그 전체</string>
+    <string name="tag_filter_all_search_hint">태그 검색</string>
+    <string name="tag_filter_all_empty">검색한 태그가 없어요</string>
     <string name="writing_streak_title">연속 기록</string>
     <string name="writing_streak_rule_daily">매일</string>
     <string name="writing_streak_rule_two_day">2일 규칙</string>

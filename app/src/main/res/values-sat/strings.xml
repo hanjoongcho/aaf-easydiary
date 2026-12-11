@@ -1249,6 +1249,10 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="tag_management_delete_title">Delete tag</string>
     <string name="tag_management_delete_message">Delete \'%1$s\'? It is removed from %2$d entries, and the entries themselves are kept.</string>
     <string name="tag_management_delete_unused_message">Delete \'%1$s\'? No entry uses this tag.</string>
+    <string name="tag_filter_show_all">ᱡᱚᱛᱚ ᱴᱮᱜᱽ ᱧᱮᱞ ᱢᱮ</string>
+    <string name="tag_filter_all_title">ᱡᱚᱛᱚ ᱴᱮᱜᱽ</string>
+    <string name="tag_filter_all_search_hint">ᱴᱮᱜᱽ ᱯᱟᱱᱛᱮ ᱢᱮ</string>
+    <string name="tag_filter_all_empty">ᱪᱮᱫ ᱴᱮᱜᱽ ᱦᱚᱸ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ</string>
     <string name="writing_streak_title">Writing streak</string>
     <string name="writing_streak_rule_daily">Daily</string>
     <string name="writing_streak_rule_two_day">2-day rule</string>

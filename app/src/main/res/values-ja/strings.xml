@@ -1249,6 +1249,10 @@
     <string name="tag_management_delete_title">タグを削除</string>
     <string name="tag_management_delete_message">\'%1$s\' を削除しますか？%2$d件の日記からこのタグが外れ、日記そのものは残ります。</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' を削除しますか？このタグを使っている日記はありません。</string>
+    <string name="tag_filter_show_all">すべてのタグを表示</string>
+    <string name="tag_filter_all_title">すべてのタグ</string>
+    <string name="tag_filter_all_search_hint">タグを検索</string>
+    <string name="tag_filter_all_empty">検索に一致するタグがありません</string>
     <string name="writing_streak_title">連続記録</string>
     <string name="writing_streak_rule_daily">毎日</string>
     <string name="writing_streak_rule_two_day">2日ルール</string>

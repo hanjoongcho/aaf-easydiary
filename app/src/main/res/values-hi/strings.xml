@@ -1249,6 +1249,10 @@
     <string name="tag_management_delete_title">टैग हटाएँ</string>
     <string name="tag_management_delete_message">\'%1$s\' हटाएँ? यह %2$d प्रविष्टियों से हट जाएगा, प्रविष्टियाँ स्वयं बनी रहेंगी।</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' हटाएँ? कोई प्रविष्टि इस टैग का उपयोग नहीं करती।</string>
+    <string name="tag_filter_show_all">सभी टैग दिखाएँ</string>
+    <string name="tag_filter_all_title">सभी टैग</string>
+    <string name="tag_filter_all_search_hint">टैग खोजें</string>
+    <string name="tag_filter_all_empty">खोज से कोई टैग नहीं मिला</string>
     <string name="writing_streak_title">राइटिंग स्ट्रीक</string>
     <string name="writing_streak_rule_daily">रोज़</string>
     <string name="writing_streak_rule_two_day">2-दिन नियम</string>

@@ -1249,6 +1249,10 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="tag_management_delete_title">Supprimer l\'étiquette</string>
     <string name="tag_management_delete_message">Supprimer \'%1$s\' ? Elle sera retirée de %2$d entrées, les entrées elles-mêmes sont conservées.</string>
     <string name="tag_management_delete_unused_message">Supprimer \'%1$s\' ? Aucune entrée n\'utilise cette étiquette.</string>
+    <string name="tag_filter_show_all">Afficher toutes les étiquettes</string>
+    <string name="tag_filter_all_title">Toutes les étiquettes</string>
+    <string name="tag_filter_all_search_hint">Rechercher des étiquettes</string>
+    <string name="tag_filter_all_empty">Aucune étiquette ne correspond à la recherche</string>
     <string name="writing_streak_title">Série d\'écriture</string>
     <string name="writing_streak_rule_daily">Chaque jour</string>
     <string name="writing_streak_rule_two_day">Règle des 2 jours</string>
