@@ -11,6 +11,10 @@
     <dimen name="dashboard_card_padding">10dp</dimen>
     <dimen name="dashboard_symbol_padding">5dp</dimen>
     <dimen name="dashboard_title_padding">10dp</dimen>
+    <!-- The gutter a dashboard pager keeps beside each card it pages: the card answers the padding the two rows used
+         to get from their programmatic width, and the padding does not turn the pager's page offset negative the way
+         a margin on the page would. -->
+    <dimen name="dashboard_pager_page_padding">16dp</dimen>
     <dimen name="dialog_card_padding">10dp</dimen>
     <dimen name="diary_card_text_padding">3sp</dimen>
 

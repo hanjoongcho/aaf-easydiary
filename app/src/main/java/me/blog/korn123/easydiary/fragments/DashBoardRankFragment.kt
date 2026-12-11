@@ -32,7 +32,7 @@ class DashBoardRankFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        binding = FragmentDashboardRankBinding.inflate(layoutInflater)
+        binding = FragmentDashboardRankBinding.inflate(inflater, container, false)
         return binding.root
     }
 

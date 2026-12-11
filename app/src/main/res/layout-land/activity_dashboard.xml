@@ -137,73 +137,29 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <HorizontalScrollView
-                android:layout_width="wrap_content"
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/rankingPager"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:scrollbars="none">
+                android:paddingStart="@dimen/dashboard_pager_page_padding"
+                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
 
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/rankingPagerIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
-                    <LinearLayout
-                        android:id="@+id/lifetime"
-                        android:layout_width="350dp"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/statisticsPager"
+                android:layout_width="match_parent"
+                android:layout_height="450dp"
+                android:paddingStart="@dimen/dashboard_pager_page_padding"
+                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
 
-                    <LinearLayout
-                        android:id="@+id/lastMonth"
-                        android:layout_width="350dp"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                    <LinearLayout
-                        android:id="@+id/lastWeek"
-                        android:layout_width="350dp"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-            </HorizontalScrollView>
-
-            <HorizontalScrollView
-                android:id="@+id/statisticContainer"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:scrollbars="none">
-
-                <androidx.appcompat.widget.LinearLayoutCompat
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:id="@+id/statistics1"
-                        android:layout_width="match_parent"
-                        android:layout_height="450dp"
-                        android:orientation="vertical" />
-
-                    <LinearLayout
-                        android:id="@+id/statistics2"
-                        android:layout_width="match_parent"
-                        android:layout_height="450dp"
-                        android:orientation="vertical" />
-
-                    <LinearLayout
-                        android:id="@+id/statistics6"
-                        android:layout_width="match_parent"
-                        android:layout_height="450dp"
-                        android:orientation="vertical" />
-
-                    <LinearLayout
-                        android:id="@+id/statistics4"
-                        android:layout_width="match_parent"
-                        android:layout_height="450dp"
-                        android:orientation="vertical"
-                        android:visibility="gone" />
-                </androidx.appcompat.widget.LinearLayoutCompat>
-            </HorizontalScrollView>
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/statisticsPagerIndicator"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
 
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/progressContainer"

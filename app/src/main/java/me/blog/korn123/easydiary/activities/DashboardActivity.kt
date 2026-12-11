@@ -6,17 +6,25 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updateLayoutParams
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.adapters.DashboardCardPagerAdapter
 import me.blog.korn123.easydiary.databinding.ActivityDashboardBinding
 import me.blog.korn123.easydiary.extensions.*
 import me.blog.korn123.easydiary.fragments.*
@@ -26,6 +34,7 @@ import me.blog.korn123.easydiary.helper.DiaryComponentConstants
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
+import me.blog.korn123.easydiary.presentation.components.PagerDotsIndicator
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 
 /**
@@ -164,116 +173,24 @@ class DashboardActivity : EasyDiaryActivity() {
             // 08-1. Writing Streak
             replace(R.id.writingStreak, WritingStreakFragment())
 
-            // 09. DashBoardRank-Lifetime
-            replace(
-                R.id.lifetime,
-                DashBoardRankFragment().apply {
-                    val args = Bundle()
-                    args.putString(
-                        DashboardConstants.MODE_FLAG,
-                        DashboardConstants.MODE_LIFETIME,
-                    )
-                    arguments = args
-                },
-            )
-
-            // 10. DashBoardRank-LastMonth
-            replace(
-                R.id.lastMonth,
-                DashBoardRankFragment().apply {
-                    val args = Bundle()
-                    args.putString(
-                        DashboardConstants.MODE_FLAG,
-                        DashboardConstants.MODE_LAST_MONTH,
-                    )
-                    arguments = args
-                },
-            )
-
-            // 11. DashBoardRank-LastWeek
-            replace(
-                R.id.lastWeek,
-                DashBoardRankFragment().apply {
-                    val args = Bundle()
-                    args.putString(
-                        DashboardConstants.MODE_FLAG,
-                        DashboardConstants.MODE_LAST_WEEK,
-                    )
-                    arguments = args
-                },
-            )
-
-            // 12. Statistics-Creation Time
-            val chartTitle = getString(R.string.statistics_creation_time)
-            replace(
-                R.id.statistics1,
-                WritingBarChartFragment().apply {
-                    val args = Bundle()
-                    args.putString(ChartConstants.CHART_TITLE, chartTitle)
-                    arguments = args
-                },
-            )
-
-            // 13. Statistics-Symbol All
-            val symbolAllTitle = getString(R.string.statistics_symbol_all)
-            replace(
-                R.id.statistics2,
-                SymbolBarChartFragment().apply {
-                    val args = Bundle()
-                    args.putString(ChartConstants.CHART_TITLE, symbolAllTitle)
-                    arguments = args
-                },
-            )
-
-            // 14. Statistics-Tag TopTen
-            val tagTopTenTitle = getString(R.string.statistics_tag_top_ten)
-            replace(
-                R.id.statistics6,
-                TagHorizontalBarChartFragment().apply {
-                    val args = Bundle()
-                    args.putString(ChartConstants.CHART_TITLE, tagTopTenTitle)
-                    arguments = args
-                },
-            )
-
-            // 15. Chart Weight
-            if (config.enableDebugOptionVisibleChartWeight) {
-                val weightChartTitle = getString(R.string.dashboard_chart_weight)
-                binding.statistics4.visibility = View.VISIBLE
-                replace(
-                    R.id.statistics4,
-                    WeightLineChartFragment().apply {
-                        val args = Bundle()
-                        args.putString(ChartConstants.CHART_TITLE, weightChartTitle)
-                        arguments = args
-                    },
-                )
-            }
-
             // Commit
             commit()
         }
 
-        binding.run {
-            getDashboardCardWidth(0.9F).also {
-                lifetime.layoutParams.width = it
-                lastMonth.layoutParams.width = it
-                lastWeek.layoutParams.width = it
-            }
+        // 09~15. The ranking and statistics cards are pages of their own row now, not fragments replaced into a
+        // container of a HorizontalScrollView.
+        setupRankingPager()
+        setupStatisticsPager()
 
-            getDashboardCardWidth(0.95F).also {
-                statistics1.layoutParams.width = it
-                statistics2.layoutParams.width = it
-                statistics4.layoutParams.width = it
-                statistics6.layoutParams.width = it
-                if (isLandScape()) {
-                    val height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight()
-                    statistics1.layoutParams.height = height
-                    statistics2.layoutParams.height = height
-                    statistics4.layoutParams.height = height
-                    statistics6.layoutParams.height = height
+        binding.run {
+            if (isLandScape()) {
+                // One card fills the screen height in landscape, so the dots under the cards take their own room
+                // from it instead of pushing the row into the dashboard's scroll.
+                statisticsPager.updateLayoutParams {
+                    height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight() - dpToPixel(INDICATOR_HEIGHT)
                 }
             }
+            rankingPager.keepTallestPageHeight()
 
             insertDiaryButton.post { insertDiaryButton.visibility = View.VISIBLE }
             insertDiaryButton.setOnClickListener {
@@ -283,6 +200,116 @@ class DashboardActivity : EasyDiaryActivity() {
         }
 
         supportFragmentManager.executePendingTransactions()
+    }
+
+    /**
+     * The three periods of the symbol ranking, each a page of one pager: a swipe lands on a card instead of leaving
+     * two of them half cut off the way the row's free horizontal scroll did.
+     */
+    private fun setupRankingPager() {
+        val cards: List<() -> Fragment> =
+            listOf(
+                { rankCard(DashboardConstants.MODE_LIFETIME) },
+                { rankCard(DashboardConstants.MODE_LAST_MONTH) },
+                { rankCard(DashboardConstants.MODE_LAST_WEEK) },
+            )
+        binding.rankingPager.adapter = DashboardCardPagerAdapter(this, cards)
+        // All three periods stay alive so the row can be measured against the tallest of them, whichever page is on
+        // screen, instead of growing and shrinking as the row is paged.
+        binding.rankingPager.offscreenPageLimit = cards.size - 1
+        bindPageIndicator(binding.rankingPagerIndicator, binding.rankingPager)
+    }
+
+    /**
+     * The chart cards in the order the statistics screen lists them, plus the weight chart when the debug option shows
+     * it, each a page of the row's pager with the title the card draws.
+     */
+    private fun setupStatisticsPager() {
+        val creationTimeTitle = getString(R.string.statistics_creation_time)
+        val symbolAllTitle = getString(R.string.statistics_symbol_all)
+        val tagTopTenTitle = getString(R.string.statistics_tag_top_ten)
+        val weightChartTitle = getString(R.string.dashboard_chart_weight)
+        val cards: MutableList<() -> Fragment> =
+            mutableListOf(
+                { chartCard(WritingBarChartFragment(), creationTimeTitle) },
+                { chartCard(SymbolBarChartFragment(), symbolAllTitle) },
+                { chartCard(TagHorizontalBarChartFragment(), tagTopTenTitle) },
+            )
+        if (config.enableDebugOptionVisibleChartWeight) {
+            cards += { chartCard(WeightLineChartFragment(), weightChartTitle) }
+        }
+        binding.statisticsPager.adapter = DashboardCardPagerAdapter(this, cards)
+        bindPageIndicator(binding.statisticsPagerIndicator, binding.statisticsPager)
+    }
+
+    private fun rankCard(mode: String): Fragment =
+        DashBoardRankFragment().apply {
+            arguments = Bundle().apply { putString(DashboardConstants.MODE_FLAG, mode) }
+        }
+
+    private fun chartCard(fragment: Fragment, title: String): Fragment =
+        fragment.apply {
+            arguments = Bundle().apply { putString(ChartConstants.CHART_TITLE, title) }
+        }
+
+    /**
+     * Draws the dots of [pager] under it. The pager reports the page it settled on, so the dots follow a swipe and a
+     * restored page alike.
+     */
+    private fun bindPageIndicator(indicator: ComposeView, pager: ViewPager2) {
+        val pageCount = pager.adapter?.itemCount ?: 0
+        val selectedPage = mutableIntStateOf(pager.currentItem)
+        pager.registerOnPageChangeCallback(
+            object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    super.onPageSelected(position)
+                    selectedPage.intValue = position
+                }
+            },
+        )
+        indicator.setContent {
+            AppTheme {
+                PagerDotsIndicator(
+                    pageCount = pageCount,
+                    selectedPage = selectedPage.intValue,
+                    onPageClick = { page -> pager.setCurrentItem(page, true) },
+                )
+            }
+        }
+    }
+
+    /**
+     * Keeps the ranking row as tall as its tallest card.
+     *
+     * The ranking cards are not the same height: a period with four symbols or more shows the ranking grid and a
+     * thinner period shows only the guide card. A row that followed the page on screen would move everything under it
+     * every time it was paged, so the row keeps the room of the tallest card its pages need — measured from the cards
+     * themselves, because their height follows the font setting.
+     */
+    private fun ViewPager2.keepTallestPageHeight() {
+        viewTreeObserver.addOnGlobalLayoutListener(
+            object : ViewTreeObserver.OnGlobalLayoutListener {
+                override fun onGlobalLayout() {
+                    val tallest = tallestPageHeight()
+                    if (tallest <= 0 || tallest == layoutParams.height) return
+                    post { updateLayoutParams { height = tallest } }
+                }
+            },
+        )
+    }
+
+    private fun ViewPager2.tallestPageHeight(): Int {
+        val pageWidth = width - paddingStart - paddingEnd
+        val pages = getChildAt(0) as? RecyclerView ?: return 0
+        if (pageWidth <= 0 || pages.childCount == 0) return 0
+        val widthSpec = View.MeasureSpec.makeMeasureSpec(pageWidth, View.MeasureSpec.EXACTLY)
+        return (0 until pages.childCount).maxOf { index ->
+            pages.getChildAt(index).run {
+                // The pager's own height would cap a card that grew, so each page is asked for its natural height.
+                measure(widthSpec, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+                measuredHeight
+            }
+        }
     }
 
     override fun onResume() {
@@ -358,3 +385,6 @@ class DashboardActivity : EasyDiaryActivity() {
         }, 300)
     }
 }
+
+/** The room the dots under a card take: their 24dp touch target and 4dp of padding above and below it. */
+private const val INDICATOR_HEIGHT = 32F
