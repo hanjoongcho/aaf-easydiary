@@ -21,6 +21,7 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbolMigrationItem
 import me.blog.korn123.easydiary.domain.model.CustomSymbolRules
 import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
+import me.blog.korn123.easydiary.extensions.applyExifOrientation
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.cropCenter
 import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
@@ -249,7 +250,9 @@ class CustomSymbolRepositoryImpl
          * Decodes [sourceFile] as a square of at most [SYMBOL_IMAGE_MAX_SIZE] pixels, the icon of a symbol.
          *
          * The picture is read at a smaller sample first and only then cropped and scaled, so a camera photo does not
-         * have to fit in memory at its full size.
+         * have to fit in memory at its full size. The EXIF orientation is applied before the crop: a picture of a phone
+         * held on its side is stored with its pixels sideways and the direction in its EXIF tag, so cropping the
+         * pixels as they are would cut the wrong axis and store the icon turned (#359 P3.6).
          */
         private fun decodeSymbolBitmap(sourceFile: File): Bitmap? {
             if (!sourceFile.isFile) return null
@@ -266,10 +269,12 @@ class CustomSymbolRepositoryImpl
                         inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight)
                     }
                 val decoded = BitmapFactory.decodeFile(sourceFile.absolutePath, options) ?: return null
-                val cropped = decoded.cropCenter()
+                val upright = decoded.applyExifOrientation(sourceFile.absolutePath)
+                val cropped = upright.cropCenter()
                 val side = minOf(cropped.width, cropped.height, SYMBOL_IMAGE_MAX_SIZE)
                 val scaled = Bitmap.createScaledBitmap(cropped, side, side, true)
-                if (decoded !== cropped) decoded.recycle()
+                if (upright !== cropped) upright.recycle()
+                if (decoded !== upright) decoded.recycle()
                 if (cropped !== scaled) cropped.recycle()
                 scaled
             } catch (e: OutOfMemoryError) {

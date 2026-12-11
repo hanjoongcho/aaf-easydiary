@@ -5,17 +5,16 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
-import android.media.ExifInterface
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.DiaryPdfSnapshot
+import me.blog.korn123.easydiary.extensions.applyExifOrientation
 import java.io.File
 import java.io.OutputStream
 
@@ -341,51 +340,14 @@ object DiaryPdfExporter {
                         )
                 }
             val decoded = BitmapFactory.decodeFile(path, options) ?: return null
-            applyExifOrientation(decoded, path)
+            val upright = decoded.applyExifOrientation(path)
+            if (upright !== decoded) decoded.recycle()
+            upright
         } catch (_: OutOfMemoryError) {
             null
         } catch (_: Exception) {
             null
         }
-    }
-
-    private fun applyExifOrientation(
-        bitmap: Bitmap,
-        path: String,
-    ): Bitmap {
-        val orientation =
-            try {
-                ExifInterface(path).getAttributeInt(
-                    ExifInterface.TAG_ORIENTATION,
-                    ExifInterface.ORIENTATION_NORMAL,
-                )
-            } catch (_: Exception) {
-                ExifInterface.ORIENTATION_NORMAL
-            }
-
-        val matrix = Matrix()
-        when (orientation) {
-            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
-            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
-            ExifInterface.ORIENTATION_FLIP_VERTICAL -> matrix.setScale(1f, -1f)
-            ExifInterface.ORIENTATION_TRANSPOSE -> {
-                matrix.setRotate(90f)
-                matrix.postScale(-1f, 1f)
-            }
-
-            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
-            ExifInterface.ORIENTATION_TRANSVERSE -> {
-                matrix.setRotate(-90f)
-                matrix.postScale(-1f, 1f)
-            }
-
-            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(-90f)
-            else -> return bitmap
-        }
-
-        val rotated = Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
-        if (rotated != bitmap) bitmap.recycle()
-        return rotated
     }
 
     /** Holds the currently open PDF page and writes the page number footer when it is finished. */

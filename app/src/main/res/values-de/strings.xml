@@ -818,6 +818,17 @@
         Wiederholte Tagessymbole als ×n gruppiert, D-Day-Karte mit Status-Badge und Wochentag
     </string>
 
+    <string name="release_359">
+        v1.4.359.202612110 / 2026.12.11\n
+        Benutzerdefinierte Symbole je Tab: hinzufügen, umbenennen, löschen, sichern\n
+        Easter-Egg-Fotos werden ersetzt; Fotos behalten Transparenz und Drehung\n
+        Der Chip öffnet die Tagebücher mit offenen Aufgaben\n
+        Ein gezoomtes Foto lässt sich frei verschieben\n
+        Postkartenfilter: acht bleiben, Kontrast und Helligkeit wirken\n
+        Schreibzeit-Statistik in halben Stunden bis 23:30\n
+        Geplante Vollbackups: nur die letzten 3, 5 oder 10 behalten
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

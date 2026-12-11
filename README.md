@@ -67,7 +67,7 @@ As of 2023, user manuals are available on Notion and YouTube.
 
 Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
-## Previews (v1.4.359.202612xx0 ~ Present)
+## Previews (v1.4.359.202612110 ~ Present)
 ### Custom Themes
 https://github.com/user-attachments/assets/acb8cc59-45ca-48ce-9d02-039f0462d8c3
 

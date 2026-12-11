@@ -79,7 +79,6 @@ import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.helper.FILE_URI_PREFIX
 import me.blog.korn123.easydiary.helper.KeyboardIncognitoHelper
 import me.blog.korn123.easydiary.helper.LIST_URI_STRING
-import me.blog.korn123.easydiary.helper.MIME_TYPE_JPEG
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.REPLACING_PHOTO_INDEX
 import me.blog.korn123.easydiary.helper.SELECTED_DAY
@@ -932,14 +931,8 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 try {
                     val mimeType: String =
                         when (isUriString) {
-                            true -> {
-                                EasyDiaryUtils.downSamplingImage(this, item.toUri(), File(photoPath))
-                            }
-
-                            false -> {
-                                EasyDiaryUtils.downSamplingImage(this, File(item), File(photoPath))
-                                MIME_TYPE_JPEG
-                            }
+                            true -> EasyDiaryUtils.downSamplingImage(this, item.toUri(), File(photoPath))
+                            false -> EasyDiaryUtils.downSamplingImage(File(item), File(photoPath))
                         }
                     val photoUriDto = PhotoUriDomain(FILE_URI_PREFIX + photoPath, mimeType)
                     photoUris.add(photoUriDto)
