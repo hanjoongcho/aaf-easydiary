@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.adapters
 
 import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BaseBannerAdapter
@@ -10,6 +11,7 @@ import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.FragmentDashboardRankBinding
 import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
+import me.blog.korn123.easydiary.extensions.fillPagerPage
 import me.blog.korn123.easydiary.helper.DashboardConstants
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.utils.DateUtils
@@ -32,6 +34,16 @@ class DashboardRankPagerAdapter(
     val modes: List<String>,
 ) : BaseBannerAdapter<String>() {
     override fun getLayoutId(viewType: Int): Int = R.layout.fragment_dashboard_rank
+
+    /** A ranking card is a page of the row, so it fills the page area rather than its own content. */
+    override fun createViewHolder(
+        parent: ViewGroup,
+        itemView: View,
+        viewType: Int,
+    ): BaseViewHolder<String> {
+        itemView.fillPagerPage()
+        return super.createViewHolder(parent, itemView, viewType)
+    }
 
     override fun bindData(
         holder: BaseViewHolder<String>,

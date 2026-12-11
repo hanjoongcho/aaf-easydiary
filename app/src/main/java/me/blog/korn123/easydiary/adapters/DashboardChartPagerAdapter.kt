@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.adapters
 
 import android.view.View
+import android.view.ViewGroup
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,6 +16,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.FragmentWeightLineChartBinding
 import me.blog.korn123.easydiary.domain.model.WeightChartMode
 import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
+import me.blog.korn123.easydiary.extensions.fillPagerPage
 import me.blog.korn123.easydiary.helper.DAILY_SCALE
 import me.blog.korn123.easydiary.helper.StatisticsConstants
 import me.blog.korn123.easydiary.presentation.statistics.ChartCardShell
@@ -80,6 +82,16 @@ class DashboardChartPagerAdapter(
     override fun getViewType(position: Int): Int = position
 
     override fun getLayoutId(viewType: Int): Int = cards[viewType].layoutId
+
+    /** A chart card is a page of the row, so it fills the page area rather than its own content. */
+    override fun createViewHolder(
+        parent: ViewGroup,
+        itemView: View,
+        viewType: Int,
+    ): BaseViewHolder<DashboardChartCard> {
+        itemView.fillPagerPage()
+        return super.createViewHolder(parent, itemView, viewType)
+    }
 
     override fun bindData(
         holder: BaseViewHolder<DashboardChartCard>,

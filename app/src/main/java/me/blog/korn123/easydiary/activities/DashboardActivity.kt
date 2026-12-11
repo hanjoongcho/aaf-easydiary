@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.viewModels
@@ -13,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BannerViewPager
@@ -40,6 +42,7 @@ import me.blog.korn123.easydiary.presentation.statistics.WeightChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartViewModel
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.views.FigureIndicatorView
+import me.blog.korn123.easydiary.views.FixedCardView
 
 /**
  * Created by CHO HANJOONG on 2017-03-16.
@@ -237,6 +240,45 @@ class DashboardActivity : EasyDiaryActivity() {
             applyDashboardRowStyle()
             this.adapter = adapter
             create(modes)
+            // A page fills the row, so the row keeps the room of the tallest card once it knows the width a page gets.
+            doOnLayout { keepTallestRankPageHeight() }
+        }
+    }
+
+    /**
+     * Keeps the ranking row as tall as its tallest card.
+     *
+     * A ranking card is a page that fills the row, so the height the row is given is the height of every card in it.
+     * The cards are not all the same height — a period with four symbols or more shows the ranking grid and a thinner
+     * period shows only the guide card — so the row keeps the room of the tallest card instead of growing and shrinking
+     * as it is paged and moving everything under it. The room is measured from the card layout at the width the row
+     * gives a page, because its height follows the font setting the writer chose.
+     */
+    private fun keepTallestRankPageHeight() {
+        val pager = binding.rankingPager
+        val pageWidth =
+            pager.width - pager.paddingStart - pager.paddingEnd -
+                resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width)
+        if (pageWidth <= 0) return
+
+        val inflater = LayoutInflater.from(this)
+        val tallest =
+            listOf(true, false).maxOf { showRanking ->
+                val card = inflater.inflate(R.layout.fragment_dashboard_rank, pager, false) as ViewGroup
+                // A page is styled by its adapter when it is bound; the measured copy takes the same styling so it is
+                // asked for the room the card takes on screen.
+                (card as? FixedCardView)?.useCompatPadding = true
+                card.applyDashboardCardStyle()
+                card.findViewById<View>(R.id.rankingCard).visibility = if (showRanking) View.VISIBLE else View.GONE
+                card.findViewById<View>(R.id.guideCard).visibility = if (showRanking) View.GONE else View.VISIBLE
+                card.measure(
+                    View.MeasureSpec.makeMeasureSpec(pageWidth, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                )
+                card.measuredHeight
+            }
+        if (tallest > 0 && tallest != pager.layoutParams.height) {
+            pager.updateLayoutParams { height = tallest }
         }
     }
 

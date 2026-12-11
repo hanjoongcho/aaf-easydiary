@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.extensions
 
 import android.content.Context
+import android.view.View
 import android.view.ViewGroup
 import me.blog.korn123.easydiary.utils.FontUtils
 
@@ -20,4 +21,25 @@ fun ViewGroup.applyDashboardCardStyle(context: Context = this.context) {
     context.initTextSize(this)
     context.updateCardViewPolicy(this)
     FontUtils.setFontsTypeface(context, null, this)
+}
+
+/**
+ * States both dimensions of a pager page as `match_parent`, which is what `ViewPager2` asks of every page it attaches
+ * and turns into `IllegalStateException: Pages must fill the whole ViewPager2 (use match_parent)` for a page that does
+ * not.
+ *
+ * A page is a card layout whose size comes from its own attributes and from the style it inherits, and a card meant to
+ * wrap its content for a screen that places it by hand can leave a dimension at `wrap_content` here. The page states
+ * its size when it is created, so a card layout can keep the size it needs elsewhere.
+ */
+fun View.fillPagerPage() {
+    val params =
+        layoutParams as? ViewGroup.MarginLayoutParams
+            ?: ViewGroup.MarginLayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+            )
+    params.width = ViewGroup.LayoutParams.MATCH_PARENT
+    params.height = ViewGroup.LayoutParams.MATCH_PARENT
+    layoutParams = params
 }
