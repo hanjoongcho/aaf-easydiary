@@ -137,29 +137,15 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <androidx.viewpager2.widget.ViewPager2
+            <com.zhpan.bannerview.BannerViewPager
                 android:id="@+id/rankingPager"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="@dimen/dashboard_pager_page_padding"
-                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
-
-            <androidx.compose.ui.platform.ComposeView
-                android:id="@+id/rankingPagerIndicator"
-                android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <androidx.viewpager2.widget.ViewPager2
+            <com.zhpan.bannerview.BannerViewPager
                 android:id="@+id/statisticsPager"
                 android:layout_width="match_parent"
-                android:layout_height="450dp"
-                android:paddingStart="@dimen/dashboard_pager_page_padding"
-                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
-
-            <androidx.compose.ui.platform.ComposeView
-                android:id="@+id/statisticsPagerIndicator"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="450dp" />
 
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/progressContainer"

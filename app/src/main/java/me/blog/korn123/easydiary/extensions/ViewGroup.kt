@@ -1,0 +1,23 @@
+package me.blog.korn123.easydiary.extensions
+
+import android.content.Context
+import android.view.ViewGroup
+import me.blog.korn123.easydiary.utils.FontUtils
+
+/**
+ * Applies the colors, the card background and shadow, the text size and the font the writer chose to a dashboard card
+ * that a pager binds.
+ *
+ * A card the dashboard places itself is styled once when the screen is drawn. A card bound by a pager page — the
+ * ranking and chart rows of the dashboard, whose pages a `BannerViewPager` inflates and rebinds — is not on screen
+ * when the screen styles its views, and a page rebuilt after `EasyDiaryActivity.onResume()` (or paged back to) would
+ * otherwise fall back to the layout's own colors. Binding the page goes through here, so every card of the dashboard
+ * keeps the same background, shadow, margin and text color whatever moment it was bound in.
+ */
+fun ViewGroup.applyDashboardCardStyle(context: Context = this.context) {
+    context.updateTextColors(this, 0, 0)
+    context.updateAppViews(this)
+    context.initTextSize(this)
+    context.updateCardViewPolicy(this)
+    FontUtils.setFontsTypeface(context, null, this)
+}

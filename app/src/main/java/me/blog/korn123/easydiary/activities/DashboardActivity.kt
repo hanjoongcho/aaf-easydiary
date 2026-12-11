@@ -6,36 +6,40 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewTreeObserver
+import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
-import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
-import androidx.viewpager2.widget.ViewPager2
+import com.zhpan.bannerview.BannerViewPager
+import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
-import me.blog.korn123.easydiary.adapters.DashboardCardPagerAdapter
+import me.blog.korn123.easydiary.adapters.DashboardChartCard
+import me.blog.korn123.easydiary.adapters.DashboardChartPagerAdapter
+import me.blog.korn123.easydiary.adapters.DashboardRankPagerAdapter
+import me.blog.korn123.easydiary.adapters.WeightChartOptions
 import me.blog.korn123.easydiary.databinding.ActivityDashboardBinding
+import me.blog.korn123.easydiary.domain.model.WeightChartMode
 import me.blog.korn123.easydiary.extensions.*
 import me.blog.korn123.easydiary.fragments.*
-import me.blog.korn123.easydiary.helper.ChartConstants
 import me.blog.korn123.easydiary.helper.DashboardConstants
 import me.blog.korn123.easydiary.helper.DiaryComponentConstants
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
-import me.blog.korn123.easydiary.presentation.components.PagerDotsIndicator
+import me.blog.korn123.easydiary.presentation.statistics.SymbolChartViewModel
+import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartViewModel
+import me.blog.korn123.easydiary.presentation.statistics.WeightChartViewModel
+import me.blog.korn123.easydiary.presentation.statistics.WritingChartViewModel
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.views.FigureIndicatorView
 
 /**
  * Created by CHO HANJOONG on 2017-03-16.
@@ -48,6 +52,11 @@ class DashboardActivity : EasyDiaryActivity() {
      ***************************************************************************************************/
     private lateinit var binding: ActivityDashboardBinding
     private lateinit var dailySymbolFragment: DailySymbolFragment
+    private val weightChartOptions = WeightChartOptions()
+    private val writingChartViewModel: WritingChartViewModel by viewModels()
+    private val symbolChartViewModel: SymbolChartViewModel by viewModels()
+    private val tagTopTenChartViewModel: TagTopTenChartViewModel by viewModels()
+    private val weightChartViewModel: WeightChartViewModel by viewModels()
     private var isHighLightCallbackDone = false
 
     /***************************************************************************************************
@@ -78,6 +87,8 @@ class DashboardActivity : EasyDiaryActivity() {
             title = getString(R.string.dashboard_title)
             setDisplayHomeAsUpEnabled(true)
         }
+
+        restoreWeightChartOptions(savedInstanceState)
 
         dailySymbolFragment = DailySymbolFragment()
         binding.close.setOnClickListener { view ->
@@ -177,20 +188,19 @@ class DashboardActivity : EasyDiaryActivity() {
             commit()
         }
 
-        // 09~15. The ranking and statistics cards are pages of their own row now, not fragments replaced into a
-        // container of a HorizontalScrollView.
+        // 09~15. The ranking and statistics cards are the pages of their own row, paged the way the diary cards
+        // above them are.
         setupRankingPager()
         setupStatisticsPager()
 
         binding.run {
             if (isLandScape()) {
-                // One card fills the screen height in landscape, so the dots under the cards take their own room
-                // from it instead of pushing the row into the dashboard's scroll.
+                // One card fills the screen height in landscape, and the row states on screen which card that is
+                // over the card itself, so the height does not need room for an indicator under it.
                 statisticsPager.updateLayoutParams {
-                    height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight() - dpToPixel(INDICATOR_HEIGHT)
+                    height = getDefaultDisplay().y - statusBarHeight() - actionBarHeight()
                 }
             }
-            rankingPager.keepTallestPageHeight()
 
             insertDiaryButton.post { insertDiaryButton.visibility = View.VISIBLE }
             insertDiaryButton.setOnClickListener {
@@ -202,112 +212,99 @@ class DashboardActivity : EasyDiaryActivity() {
         supportFragmentManager.executePendingTransactions()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // The weight card states its options on the card; a rotation recreates the card, so the dashboard keeps them.
+        outState.putString(KEY_WEIGHT_CHART_MODE, weightChartOptions.mode.name)
+        outState.putBoolean(KEY_WEIGHT_DRAW_FILL, weightChartOptions.drawFill)
+    }
+
     /**
-     * The three periods of the symbol ranking, each a page of one pager: a swipe lands on a card instead of leaving
-     * two of them half cut off the way the row's free horizontal scroll did.
+     * The three periods of the symbol ranking as the pages of one row. A swipe lands on a card instead of leaving two
+     * of them half cut off the way the row's horizontal scroll did, the card after the one on screen shows at its
+     * edge, and the figure indicator states which of the three periods is on screen.
      */
     private fun setupRankingPager() {
-        val cards: List<() -> Fragment> =
+        val modes =
             listOf(
-                { rankCard(DashboardConstants.MODE_LIFETIME) },
-                { rankCard(DashboardConstants.MODE_LAST_MONTH) },
-                { rankCard(DashboardConstants.MODE_LAST_WEEK) },
+                DashboardConstants.MODE_LIFETIME,
+                DashboardConstants.MODE_LAST_MONTH,
+                DashboardConstants.MODE_LAST_WEEK,
             )
-        binding.rankingPager.adapter = DashboardCardPagerAdapter(this, cards)
-        // All three periods stay alive so the row can be measured against the tallest of them, whichever page is on
-        // screen, instead of growing and shrinking as the row is paged.
-        binding.rankingPager.offscreenPageLimit = cards.size - 1
-        bindPageIndicator(binding.rankingPagerIndicator, binding.rankingPager)
+        val adapter = DashboardRankPagerAdapter(this, diaryViewModel, modes)
+        @Suppress("UNCHECKED_CAST")
+        (binding.rankingPager as BannerViewPager<String>).apply {
+            applyDashboardRowStyle()
+            this.adapter = adapter
+            create(modes)
+        }
     }
 
     /**
-     * The chart cards in the order the statistics screen lists them, plus the weight chart when the debug option shows
-     * it, each a page of the row's pager with the title the card draws.
+     * The chart cards as the pages of one row, in the order the statistics screen lists them, with the weight chart
+     * only while the debug option shows it.
      */
     private fun setupStatisticsPager() {
-        val creationTimeTitle = getString(R.string.statistics_creation_time)
-        val symbolAllTitle = getString(R.string.statistics_symbol_all)
-        val tagTopTenTitle = getString(R.string.statistics_tag_top_ten)
-        val weightChartTitle = getString(R.string.dashboard_chart_weight)
-        val cards: MutableList<() -> Fragment> =
+        val cards =
             mutableListOf(
-                { chartCard(WritingBarChartFragment(), creationTimeTitle) },
-                { chartCard(SymbolBarChartFragment(), symbolAllTitle) },
-                { chartCard(TagHorizontalBarChartFragment(), tagTopTenTitle) },
+                DashboardChartCard.Writing(getString(R.string.statistics_creation_time)),
+                DashboardChartCard.Symbol(getString(R.string.statistics_symbol_all)),
+                DashboardChartCard.Tags(getString(R.string.statistics_tag_top_ten)),
             )
         if (config.enableDebugOptionVisibleChartWeight) {
-            cards += { chartCard(WeightLineChartFragment(), weightChartTitle) }
-        }
-        binding.statisticsPager.adapter = DashboardCardPagerAdapter(this, cards)
-        bindPageIndicator(binding.statisticsPagerIndicator, binding.statisticsPager)
-    }
-
-    private fun rankCard(mode: String): Fragment =
-        DashBoardRankFragment().apply {
-            arguments = Bundle().apply { putString(DashboardConstants.MODE_FLAG, mode) }
+            cards += DashboardChartCard.Weight(getString(R.string.dashboard_chart_weight))
         }
 
-    private fun chartCard(fragment: Fragment, title: String): Fragment =
-        fragment.apply {
-            arguments = Bundle().apply { putString(ChartConstants.CHART_TITLE, title) }
-        }
-
-    /**
-     * Draws the dots of [pager] under it. The pager reports the page it settled on, so the dots follow a swipe and a
-     * restored page alike.
-     */
-    private fun bindPageIndicator(indicator: ComposeView, pager: ViewPager2) {
-        val pageCount = pager.adapter?.itemCount ?: 0
-        val selectedPage = mutableIntStateOf(pager.currentItem)
-        pager.registerOnPageChangeCallback(
-            object : ViewPager2.OnPageChangeCallback() {
-                override fun onPageSelected(position: Int) {
-                    super.onPageSelected(position)
-                    selectedPage.intValue = position
-                }
-            },
-        )
-        indicator.setContent {
-            AppTheme {
-                PagerDotsIndicator(
-                    pageCount = pageCount,
-                    selectedPage = selectedPage.intValue,
-                    onPageClick = { page -> pager.setCurrentItem(page, true) },
-                )
-            }
+        val adapter =
+            DashboardChartPagerAdapter(
+                activity = this,
+                writingChartViewModel = writingChartViewModel,
+                symbolChartViewModel = symbolChartViewModel,
+                tagTopTenChartViewModel = tagTopTenChartViewModel,
+                weightChartViewModel = weightChartViewModel,
+                weightChartOptions = weightChartOptions,
+                cards = cards,
+            )
+        @Suppress("UNCHECKED_CAST")
+        (binding.statisticsPager as BannerViewPager<DashboardChartCard>).apply {
+            applyDashboardRowStyle()
+            this.adapter = adapter
+            create(cards)
         }
     }
 
     /**
-     * Keeps the ranking row as tall as its tallest card.
-     *
-     * The ranking cards are not the same height: a period with four symbols or more shows the ranking grid and a
-     * thinner period shows only the guide card. A row that followed the page on screen would move everything under it
-     * every time it was paged, so the row keeps the room of the tallest card its pages need — measured from the cards
-     * themselves, because their height follows the font setting.
+     * Sets a row up the way the diary cards at the top of the dashboard page: the card on screen fills the row, the
+     * card after it shows at the edge, nothing plays or loops back on its own, and the same figure indicator in the
+     * primary color states which card of the row is on screen.
      */
-    private fun ViewPager2.keepTallestPageHeight() {
-        viewTreeObserver.addOnGlobalLayoutListener(
-            object : ViewTreeObserver.OnGlobalLayoutListener {
-                override fun onGlobalLayout() {
-                    val tallest = tallestPageHeight()
-                    if (tallest <= 0 || tallest == layoutParams.height) return
-                    post { updateLayoutParams { height = tallest } }
-                }
+    private fun <T> BannerViewPager<T>.applyDashboardRowStyle() {
+        setLifecycleRegistry(lifecycle)
+        setAutoPlay(false)
+        setCanLoop(false)
+        setInterval(3000)
+        setScrollDuration(300)
+        setPageMargin(0)
+        setPageStyle(PageStyle.MULTI_PAGE_SCALE)
+        setRevealWidth(0, resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width))
+        removeDefaultPageTransformer()
+        setIndicatorView(
+            FigureIndicatorView(context).apply {
+                setTextSize(context.spToPixelFloatValue(12F).toInt())
+                setBackgroundColor(context.config.primaryColor)
+                setIndicatorGravity(IndicatorGravity.END)
             },
         )
     }
 
-    private fun ViewPager2.tallestPageHeight(): Int {
-        val pageWidth = width - paddingStart - paddingEnd
-        val pages = getChildAt(0) as? RecyclerView ?: return 0
-        if (pageWidth <= 0 || pages.childCount == 0) return 0
-        val widthSpec = View.MeasureSpec.makeMeasureSpec(pageWidth, View.MeasureSpec.EXACTLY)
-        return (0 until pages.childCount).maxOf { index ->
-            pages.getChildAt(index).run {
-                // The pager's own height would cap a card that grew, so each page is asked for its natural height.
-                measure(widthSpec, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
-                measuredHeight
+    /** Reads back the options the weight card was drawn with when the screen was rotated. */
+    private fun restoreWeightChartOptions(savedInstanceState: Bundle?) {
+        savedInstanceState?.run {
+            getString(KEY_WEIGHT_CHART_MODE)
+                ?.let { name -> WeightChartMode.entries.firstOrNull { mode -> mode.name == name } }
+                ?.let { mode -> weightChartOptions.mode = mode }
+            if (containsKey(KEY_WEIGHT_DRAW_FILL)) {
+                weightChartOptions.drawFill = getBoolean(KEY_WEIGHT_DRAW_FILL, true)
             }
         }
     }
@@ -384,7 +381,9 @@ class DashboardActivity : EasyDiaryActivity() {
             diaryViewModel.isLoading = false
         }, 300)
     }
-}
 
-/** The room the dots under a card take: their 24dp touch target and 4dp of padding above and below it. */
-private const val INDICATOR_HEIGHT = 32F
+    private companion object {
+        private const val KEY_WEIGHT_CHART_MODE = "weight_chart_mode"
+        private const val KEY_WEIGHT_DRAW_FILL = "weight_draw_fill"
+    }
+}

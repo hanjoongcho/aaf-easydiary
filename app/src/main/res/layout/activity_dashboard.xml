@@ -130,30 +130,15 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <androidx.viewpager2.widget.ViewPager2
+            <com.zhpan.bannerview.BannerViewPager
                 android:id="@+id/rankingPager"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="@dimen/dashboard_pager_page_padding"
-                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
-
-            <androidx.compose.ui.platform.ComposeView
-                android:id="@+id/rankingPagerIndicator"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
-            <androidx.viewpager2.widget.ViewPager2
+            <com.zhpan.bannerview.BannerViewPager
                 android:id="@+id/statisticsPager"
                 android:layout_width="match_parent"
                 android:layout_height="500dp"
-                android:paddingStart="@dimen/dashboard_pager_page_padding"
-                android:paddingEnd="@dimen/dashboard_pager_page_padding" />
-
-            <!--  16 + mini fab 40 + 16 -->
-            <androidx.compose.ui.platform.ComposeView
-                android:id="@+id/statisticsPagerIndicator"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:layout_marginBottom="72dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
