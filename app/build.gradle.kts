@@ -234,7 +234,6 @@ dependencies {
     // etc.
     implementation(libs.com.kizitonwose.calendar.compose)
     implementation(libs.com.tbuonomo.dotsindicator)
-    implementation(libs.com.github.philjay.mpandroidchart)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
     implementation(libs.com.github.skydoves.landscapist.glide)
     implementation(libs.org.jasypt.jasypt)

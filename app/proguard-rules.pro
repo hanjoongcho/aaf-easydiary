@@ -13,9 +13,6 @@
 -keep class com.google.api.** { *; }
 -dontwarn com.google.api.**
 
--keep class com.github.mikephil.charting.** { *; }
--dontwarn com.github.mikephil.charting.**
-
 # For BannerViewPager
 -keep class androidx.recyclerview.widget.**{*;}
 -keep class androidx.viewpager2.widget.**{*;}
