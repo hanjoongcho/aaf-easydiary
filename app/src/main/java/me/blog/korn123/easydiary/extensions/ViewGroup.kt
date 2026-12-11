@@ -3,7 +3,10 @@ package me.blog.korn123.easydiary.extensions
 import android.content.Context
 import android.view.View
 import android.view.ViewGroup
+import androidx.cardview.widget.CardView
+import androidx.core.view.updateLayoutParams
 import me.blog.korn123.easydiary.utils.FontUtils
+import me.blog.korn123.easydiary.views.FixedCardView
 
 /**
  * Applies the colors, the card background and shadow, the text size and the font the writer chose to a dashboard card
@@ -16,6 +19,29 @@ import me.blog.korn123.easydiary.utils.FontUtils
  * keeps the same background, shadow, margin and text color whatever moment it was bound in.
  */
 fun ViewGroup.applyDashboardCardStyle(context: Context = this.context) {
+    if (!context.isNightMode()) {
+        when (this) {
+            is FixedCardView -> {
+                if (applyCardBackgroundColor) setCardBackgroundColor(context.config.backgroundColor)
+                if (dashboardInnerCard) context.updateDashboardInnerCard(this)
+                if (fixedAppcompatPadding) {
+                    useCompatPadding = true
+                    cardElevation = context.dpToPixelFloatValue(3F)
+                    updateLayoutParams<ViewGroup.MarginLayoutParams> {
+                        val margin = context.dpToPixel(3F)
+                        setMargins(margin, margin, margin, margin)
+                    }
+                } else {
+                    useCompatPadding = false
+                    cardElevation = 0F
+                }
+            }
+
+            is CardView -> {
+                setCardBackgroundColor(context.config.backgroundColor)
+            }
+        }
+    }
     context.updateTextColors(this, 0, 0)
     context.updateAppViews(this)
     context.initTextSize(this)
