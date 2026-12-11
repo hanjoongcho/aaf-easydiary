@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -18,14 +19,21 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
@@ -87,8 +95,9 @@ fun TagChip(
  * that clears the filter. Hidden while no entry is tagged, so the screen keeps its usual height.
  *
  * The row keeps the height of one line of chips: the chips scroll sideways and [onShowAllTagsClick], when given,
- * draws a search chip at the end of the row that stays where it is while the chips pass under it. That chip opens
- * the dialog that lists every tag at once, which is how a tag is found among many without swiping the row.
+ * draws a search chip at the end of the row that holds its own place, so a chip is cut off at the edge of the
+ * scrolling row a chip spacing before it instead of passing under it. That chip opens the dialog that lists every
+ * tag at once, which is how a tag is found among many without swiping the row.
  *
  * A filter that comes from somewhere else than this row (the dialog, the chips of an entry) is brought into view:
  * whenever the selected tag is not on screen the row scrolls to it, so the sheet shows which filter is on.
@@ -124,8 +133,14 @@ fun TagFilterBar(
         }
     }
 
+    // A chip takes the height of its label, which is a different number of pixels for every font size, so the
+    // search chip is given the height the chips of this row were actually drawn with rather than a guessed one.
+    var chipHeight by remember { mutableIntStateOf(0) }
+    val chipHeightDp = with(LocalDensity.current) { chipHeight.toDp() }
+
     Row(
         modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(TAG_FILTER_BAR_CHIP_SPACING),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         LazyRow(
@@ -136,7 +151,9 @@ fun TagFilterBar(
                 PaddingValues(
                     start = TAG_FILTER_BAR_HORIZONTAL_PADDING,
                     top = TAG_FILTER_BAR_VERTICAL_PADDING,
-                    end = if (onShowAllTagsClick != null) TAG_FILTER_BAR_CHIP_SPACING else TAG_FILTER_BAR_HORIZONTAL_PADDING,
+                    // The row stops at the spacing the two children above keep, so a chip that runs past the edge
+                    // is cut off there and the search chip keeps its own 6dp of room on the left.
+                    end = if (onShowAllTagsClick != null) 0.dp else TAG_FILTER_BAR_HORIZONTAL_PADDING,
                     bottom = TAG_FILTER_BAR_VERTICAL_PADDING,
                 ),
         ) {
@@ -145,6 +162,10 @@ fun TagFilterBar(
                     name = stringResource(R.string.tag_filter_all),
                     selected = selectedTagId == null,
                     showMarker = false,
+                    modifier =
+                        Modifier.onGloballyPositioned { coordinates ->
+                            if (chipHeight != coordinates.size.height) chipHeight = coordinates.size.height
+                        },
                     onClick = { onTagSelected(null) },
                 )
             }
@@ -161,6 +182,7 @@ fun TagFilterBar(
             TagFilterAllChip(
                 onClick = onShowAllTagsClick,
                 modifier = Modifier.padding(end = TAG_FILTER_BAR_HORIZONTAL_PADDING),
+                height = if (chipHeight > 0) chipHeightDp else null,
             )
         }
     }
@@ -171,18 +193,22 @@ fun TagFilterBar(
  *
  * It is a sibling of the chips rather than one of them: same corner, same shadow and the same inner card tone, so
  * it reads as part of the row, but it is a control and takes the primary color for its icon. The row is one line
- * high, so the chip is sized to the height of a tag chip instead of the 48dp a standalone button would take.
+ * high, so the chip is sized to the height of a tag chip instead of the 48dp a standalone button would take: it is
+ * given that height ([height]) as it was measured on a chip, because a chip grows with the font size and a fixed
+ * icon and padding would leave it shorter than the chips beside it.
  */
 @Composable
 private fun TagFilterAllChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    height: Dp? = null,
 ) {
     val context = LocalContext.current
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     Box(
         modifier =
             modifier
+                .then(if (height != null) Modifier.height(height) else Modifier)
                 .shadow(elevation = TAG_CHIP_ELEVATION, shape = shape, clip = true)
                 .background(
                     Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor())),
@@ -219,8 +245,9 @@ private val TAG_FILTER_BAR_HORIZONTAL_PADDING = 20.dp
 private val TAG_FILTER_BAR_VERTICAL_PADDING = 6.dp
 
 /**
- * The search chip takes a 16dp icon and 3dp above and below it, the padding of a tag chip around its 12sp label,
- * so both chips stand the same height in the one-line row.
+ * The search chip takes a 16dp icon with 3dp above and below it, the padding of a tag chip around its 12sp label,
+ * inside the height a chip of the row measured ([TagFilterAllChip]'s `height`), so both chips stand the same height
+ * in the one-line row whatever the font size.
  */
 private val TAG_FILTER_ALL_CHIP_ICON_SIZE = 16.dp
 private val TAG_FILTER_ALL_CHIP_VERTICAL_PADDING = 3.dp
