@@ -1,18 +1,21 @@
 package me.blog.korn123.easydiary.presentation.components
 
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,10 +25,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagRules
@@ -45,13 +52,16 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  * [TAG_GRID_MAX_HEIGHT_DP] so a long list of tags does not run past the screen: the dialog keeps its title and its
  * close button, and the grid scrolls inside them.
  *
+ * The search field is the one-line field of the timeline filter panel (`SearchQueryInput`),
+ * [SEARCH_FIELD_HEIGHT_DP] tall instead of the 56dp an `OutlinedTextField` takes, so the dialog keeps its compact
+ * shape and the field reads as the same control as the search fields elsewhere in the app.
+ *
  * @param tags The tags to offer, in the order the filter row shows them.
  * @param selectedTagId The tag the list is filtered by, drawn as selected, or null for no filter.
  * @param onTagSelected The tag whose chip was tapped, or null for the 'All' chip. The dialog closes itself after
  * this call, so a caller applies the filter rather than toggling it.
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the close button.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TagFilterAllDialog(
     tags: List<Tag>,
@@ -64,6 +74,9 @@ fun TagFilterAllDialog(
     val primaryColor = Color(context.config.primaryColor)
     var query by rememberSaveable { mutableStateOf("") }
     val matchingTags = remember(tags, query) { tags.filter { tag -> TagRules.containsQuery(tag.name, query) } }
+    // One source for the focus, hover and press of the field: the text field, its decoration and the border it draws
+    // read the same, so the border turns primary exactly while the writer is in the field.
+    val interactionSource = remember { MutableInteractionSource() }
 
     EasyDiaryAlertDialog(
         onDismissRequest = onDismissRequest,
@@ -78,33 +91,59 @@ fun TagFilterAllDialog(
         // more room under it than the other dialogs' buttons do, instead of sitting on the window edge.
         buttonsBottomPadding = TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP.dp,
     ) {
-        OutlinedTextField(
+        // Drawn as the field of the timeline filter panel rather than as an `OutlinedTextField`: that one takes the
+        // 56dp of Material's default field, which is more room than this one-line search needs. The height is on the
+        // text field itself, inside the margin below it, so the field measures exactly [SEARCH_FIELD_HEIGHT_DP].
+        BasicTextField(
             value = query,
             onValueChange = { typed -> query = typed },
-            modifier = Modifier.fillMaxWidth().padding(bottom = SEARCH_FIELD_BOTTOM_MARGIN_DP.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = SEARCH_FIELD_BOTTOM_MARGIN_DP.dp)
+                    .height(SEARCH_FIELD_HEIGHT_DP.dp),
+            textStyle = TextStyle(color = textColor, fontSize = SEARCH_TEXT_SIZE_SP.sp),
             singleLine = true,
-            placeholder = {
-                SimpleText(
-                    text = stringResource(R.string.tag_filter_all_search_hint),
-                    alpha = 0.6f,
-                    fontColor = textColor,
+            cursorBrush = SolidColor(primaryColor),
+            interactionSource = interactionSource,
+            decorationBox = { innerTextField ->
+                OutlinedTextFieldDefaults.DecorationBox(
+                    value = query,
+                    innerTextField = innerTextField,
+                    enabled = true,
+                    singleLine = true,
+                    visualTransformation = VisualTransformation.None,
+                    interactionSource = interactionSource,
+                    placeholder = {
+                        SimpleText(
+                            text = stringResource(R.string.tag_filter_all_search_hint),
+                            alpha = 0.6f,
+                            fontColor = textColor,
+                        )
+                    },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = null,
+                            tint = primaryColor,
+                            modifier = Modifier.size(SEARCH_ICON_SIZE_DP.dp),
+                        )
+                    },
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                    container = {
+                        OutlinedTextFieldDefaults.Container(
+                            enabled = true,
+                            isError = false,
+                            interactionSource = interactionSource,
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = primaryColor,
+                                    unfocusedBorderColor = textColor.copy(alpha = 0.4f),
+                                ),
+                        )
+                    },
                 )
             },
-            leadingIcon = {
-                Icon(
-                    imageVector = Icons.Outlined.Search,
-                    contentDescription = null,
-                    tint = primaryColor,
-                )
-            },
-            colors =
-                OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = textColor,
-                    unfocusedTextColor = textColor,
-                    cursorColor = primaryColor,
-                    focusedBorderColor = primaryColor,
-                    unfocusedBorderColor = textColor.copy(alpha = 0.4f),
-                ),
         )
 
         Column(
@@ -165,6 +204,17 @@ private const val CHIP_SPACING_DP = 6
  * list that fills the grid.
  */
 private const val CHIP_SHADOW_ROOM_DP = 4
+
+/**
+ * The height of the search field, the one `SearchQueryInput` of the timeline filter panel is drawn at. Material's
+ * `OutlinedTextField` takes 56dp, which stood as tall as two chip lines in this dialog.
+ */
+private const val SEARCH_FIELD_HEIGHT_DP = 36
+
+private const val SEARCH_TEXT_SIZE_SP = 13
+
+/** The 18dp search glyph sits in the field's 36dp height without forcing a taller row. */
+private const val SEARCH_ICON_SIZE_DP = 18
 
 private const val SEARCH_FIELD_BOTTOM_MARGIN_DP = 8
 
