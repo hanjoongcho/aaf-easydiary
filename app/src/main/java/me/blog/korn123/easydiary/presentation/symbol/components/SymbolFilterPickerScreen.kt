@@ -34,7 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.SymbolPagerAdapter
@@ -46,7 +46,7 @@ import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.symbol.SymbolFilterPickerUiState
-import me.blog.korn123.easydiary.views.SlidingTabLayout
+import me.blog.korn123.easydiary.views.SymbolTabStrip
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,7 +113,7 @@ fun SymbolFilterPickerScreen(
                 }
             }
 
-            // Bottom Symbol Picker ViewPager (using SymbolPagerAdapter like openFeelingSymbolDialog)
+            // Bottom Symbol Picker pager (using SymbolPagerAdapter like openFeelingSymbolDialog)
             if (activity != null && uiState.categories.isNotEmpty()) {
                 val pages = uiState.categories
 
@@ -131,13 +131,10 @@ fun SymbolFilterPickerScreen(
                         }
 
                         val viewPager =
-                            view.findViewById<ViewPager>(R.id.viewpager).apply {
+                            view.findViewById<ViewPager2>(R.id.viewpager).apply {
                                 setBackgroundColor(ctx.config.backgroundColor)
                             }
-                        val slidingTabLayout =
-                            view.findViewById<SlidingTabLayout>(R.id.sliding_tabs).apply {
-                                setBackgroundColor(ctx.config.backgroundColor)
-                            }
+                        val tabStrip = view.findViewById<SymbolTabStrip>(R.id.symbol_tabs)
 
                         val adapter =
                             SymbolPagerAdapter(
@@ -149,12 +146,11 @@ fun SymbolFilterPickerScreen(
                                 },
                             )
                         viewPager.adapter = adapter
-                        slidingTabLayout.setViewPager(viewPager)
+                        tabStrip.attachTo(viewPager, pages.map { it.title })
                         // The filter opens on the first tab of the picker, which is the tab the symbols start in: the
                         // screen chooses no symbol, so it must not land on the last tab of a picker that came back
                         // from a state save either (issue #353).
                         viewPager.setCurrentItem(0, false)
-                        slidingTabLayout.post { slidingTabLayout.scrollTo(0, 0) }
                         view
                     },
                 )

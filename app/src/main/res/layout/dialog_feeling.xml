@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- One page of the symbol picker. `ViewPager2` asks every page to fill it in both directions, so the page and the
+     grid inside it take the height of the pager: 250dp in portrait, 150dp in landscape. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent">
     <!-- The grid itself answers no tap: a symbol is picked on the circle inside `item_weather` and a custom one is
          edited on the mark of its tile (issue #353). The selector is drawn over the whole cell a tap lands on, and a
          null one falls back to the highlight of the theme, so it is set to a transparent color: no color is drawn
@@ -16,6 +18,6 @@
         android:drawSelectorOnTop="false"
         android:layout_width="match_parent"
         android:overScrollMode="never"
-        android:layout_height="250dp">
+        android:layout_height="match_parent">
     </GridView>
 </LinearLayout>
