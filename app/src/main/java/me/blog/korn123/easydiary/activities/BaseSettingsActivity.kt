@@ -49,8 +49,14 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
                     iconResourceId = R.drawable.ic_outline_schedule_24,
                     iconSize = 18.dp,
                 ) {
+                    // ViewPager2 keeps the page fragments in its own view holders, so the live schedule page has to be
+                    // looked up instead of instantiated: the pager already added that fragment, and creating a second
+                    // one for the same position would throw. The button only appears on the schedule page, which is the
+                    // page the pager holds while the button is visible.
                     val schedulePage =
-                        dotIndicatorPager2Adapter.instantiateItem(binding.viewPager, binding.viewPager.currentItem) as? SettingsScheduleFragment
+                        supportFragmentManager.fragments
+                            .filterIsInstance<SettingsScheduleFragment>()
+                            .firstOrNull()
                     schedulePage?.let { fragment ->
                         scope.launch {
                             fragment.openAlarmDialog(alarmViewModel.makeTemporaryAlarm(), null)

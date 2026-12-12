@@ -3,6 +3,7 @@ package me.blog.korn123.easydiary.activities
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.viewpager2.widget.ViewPager2
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.extensions.EMPTY
@@ -28,17 +29,11 @@ class SettingsActivity : BaseSettingsActivity() {
                 SettingsScheduleFragment(),
                 SettingsAppInfoFragment(),
             )
-        dotIndicatorPager2Adapter = DotIndicatorPager2Adapter(supportFragmentManager, fragmentList)
+        dotIndicatorPager2Adapter = DotIndicatorPager2Adapter(supportFragmentManager, lifecycle, fragmentList)
         binding.run {
             viewPager.adapter = dotIndicatorPager2Adapter
-            val pageChangeListener =
-                object : androidx.viewpager.widget.ViewPager.OnPageChangeListener {
-                    override fun onPageScrolled(
-                        position: Int,
-                        positionOffset: Float,
-                        positionOffsetPixels: Int,
-                    ) {}
-
+            val pageChangeCallback =
+                object : ViewPager2.OnPageChangeCallback() {
                     override fun onPageSelected(position: Int) {
                         currentPosition = position
                         supportActionBar?.run {
@@ -84,12 +79,10 @@ class SettingsActivity : BaseSettingsActivity() {
                         }
                         invalidateOptionsMenu()
                     }
-
-                    override fun onPageScrollStateChanged(state: Int) {}
                 }
-            viewPager.addOnPageChangeListener(pageChangeListener)
-            pageChangeListener.onPageSelected(viewPager.currentItem)
-            dotsIndicator.setViewPager(viewPager)
+            viewPager.registerOnPageChangeCallback(pageChangeCallback)
+            pageChangeCallback.onPageSelected(viewPager.currentItem)
+            dotsIndicator.attachTo(viewPager)
             getProgressContainer().setOnTouchListener { _, _ -> true }
             showSchedulePageIfRequested(intent)
         }
