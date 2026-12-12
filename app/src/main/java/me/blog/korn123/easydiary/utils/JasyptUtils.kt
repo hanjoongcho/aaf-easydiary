@@ -81,6 +81,45 @@ class JasyptUtils {
 
         fun sha256(targetString: String): String = hashString(targetString, "SHA-256")
 
+        /**
+         * Whether [keyString] is the passphrase [title] and [contents] were encrypted with.
+         *
+         * An `ENC2:` value proves the passphrase itself: AES-GCM rejects a wrong key on its 128-bit tag, and the
+         * tag covers the whole ciphertext, so a successful [decrypt] cannot be a coincidence.
+         *
+         * A jasypt value cannot prove it that way. `DES/CBC/PKCS5Padding` accepts about one wrong key in 256 (the
+         * padding check passes on average once per 256 random last blocks), and a six-digit PIN is small enough
+         * to search, so a value written before #359 4.1 is decided by the unsalted `SHA-256` of its PIN that the
+         * entry still carries in [legacyKeyHash] — exact, and already stored, so comparing it discloses nothing
+         * new. Without that hash every stored value has to decrypt, so a coincidence on one field alone cannot
+         * pass and no caller writes a wrongly decrypted entry back. An entry whose title and body are both empty
+         * holds no ciphertext at all: opening it discloses nothing and refusing would lock it for good.
+         */
+        fun isValidPassword(
+            title: String,
+            contents: String,
+            legacyKeyHash: String?,
+            keyString: String,
+        ): Boolean {
+            if (legacyKeyHash != null && !title.startsWith(CURRENT_PREFIX) && !contents.startsWith(CURRENT_PREFIX)) {
+                return legacyKeyHash == sha256(keyString)
+            }
+
+            val encryptedValues = listOf(title, contents).filter { it.isNotEmpty() }
+            return encryptedValues.all { decryptsWith(it, keyString) }
+        }
+
+        private fun decryptsWith(
+            cipherText: String,
+            keyString: String,
+        ): Boolean =
+            try {
+                decrypt(cipherText, keyString)
+                true
+            } catch (_: Exception) {
+                false
+            }
+
         private fun decryptCurrent(
             cipherText: String,
             keyString: String,

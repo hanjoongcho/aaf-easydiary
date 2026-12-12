@@ -2,6 +2,7 @@ package me.blog.korn123.commons.utils
 
 import me.blog.korn123.easydiary.utils.JasyptUtils
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertThrows
@@ -116,6 +117,67 @@ class JasyptUtilsTest {
             assertTrue(migrated.startsWith("ENC2:"))
             assertEquals(vector.plainText, JasyptUtils.decrypt(migrated, vector.key))
         }
+    }
+
+    @Test
+    fun `isValidPassword accepts the passphrase of an ENC2 entry that keeps no hash`() {
+        val title = JasyptUtils.encrypt(plainText, keyString)
+        val contents = JasyptUtils.encrypt("body of the entry", keyString)
+
+        assertTrue(JasyptUtils.isValidPassword(title, contents, null, keyString))
+    }
+
+    @Test
+    fun `isValidPassword rejects a wrong passphrase on an ENC2 entry`() {
+        val cipherText = JasyptUtils.encrypt(plainText, keyString)
+
+        assertFalse(JasyptUtils.isValidPassword(cipherText, cipherText, null, "wrong-passphrase"))
+    }
+
+    @Test
+    fun `isValidPassword reads an empty title against the body`() {
+        val cipherText = JasyptUtils.encrypt(plainText, keyString)
+
+        assertTrue(JasyptUtils.isValidPassword("", cipherText, null, keyString))
+        assertFalse(JasyptUtils.isValidPassword("", cipherText, null, "wrong-passphrase"))
+    }
+
+    @Test
+    fun `isValidPassword accepts an entry that holds no ciphertext`() {
+        assertTrue(JasyptUtils.isValidPassword("", "", null, "123456"))
+    }
+
+    @Test
+    fun `isValidPassword decides a jasypt entry by the hash it still carries`() {
+        val vector = legacyVectors.first { it.name == "korean sentence" }
+
+        assertTrue(JasyptUtils.isValidPassword(vector.cipherText, vector.cipherText, JasyptUtils.sha256(vector.key), vector.key))
+        assertFalse(JasyptUtils.isValidPassword(vector.cipherText, vector.cipherText, JasyptUtils.sha256("654321"), vector.key))
+    }
+
+    @Test
+    fun `isValidPassword decrypts a jasypt entry that carries no hash`() {
+        val vector = legacyVectors.first { it.name == "english phrase" }
+
+        assertTrue(JasyptUtils.isValidPassword(vector.cipherText, vector.cipherText, null, vector.key))
+        assertFalse(JasyptUtils.isValidPassword(vector.cipherText, vector.cipherText, null, "654321"))
+    }
+
+    @Test
+    fun `isValidPassword ignores the stored hash once the entry is ENC2`() {
+        val cipherText = JasyptUtils.encrypt(plainText, keyString)
+
+        // A hash an earlier version wrote must not be able to lock the entry once its values were re-encrypted
+        assertTrue(JasyptUtils.isValidPassword(cipherText, cipherText, JasyptUtils.sha256("654321"), keyString))
+    }
+
+    @Test
+    fun `isValidPassword requires every stored value of a jasypt entry to decrypt`() {
+        val openable = legacyVectors.first { it.name == "english phrase" }
+        val other = legacyVectors.first { it.name == "six-digit pin key" }
+
+        assertTrue(JasyptUtils.isValidPassword(openable.cipherText, openable.cipherText, null, openable.key))
+        assertFalse(JasyptUtils.isValidPassword(openable.cipherText, other.cipherText, null, openable.key))
     }
 
     @Test
