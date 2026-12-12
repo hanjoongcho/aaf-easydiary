@@ -40,7 +40,6 @@ calendarCompose = "2.10.1"
 dotsindicator = "5.1.2"
 bannerViewPager = "3.5.17"
 landscapistGlide = "2.5.1"
-jasypt = "1.9.3"
 zip4j = "2.11.6"
 
 markwon = "4.6.2"
@@ -107,7 +106,6 @@ com-kizitonwose-calendar-compose = { group = "com.kizitonwose.calendar", name = 
 com-tbuonomo-dotsindicator = { group = "com.tbuonomo", name = "dotsindicator", version.ref = "dotsindicator" }
 com-github-zhpanvip-bannerviewpager = { group = "com.github.zhpanvip", name = "bannerviewpager", version.ref = "bannerViewPager" }
 com-github-skydoves-landscapist-glide = { group = "com.github.skydoves", name = "landscapist-glide", version.ref = "landscapistGlide" }
-org-jasypt-jasypt = { group = "org.jasypt", name = "jasypt", version.ref = "jasypt" }
 net-lingala-zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref = "zip4j" }
 
 io-noties-markwon-core = { group = "io.noties.markwon", name = "core", version.ref = "markwon" }

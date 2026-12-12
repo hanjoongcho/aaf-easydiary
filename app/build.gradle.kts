@@ -242,7 +242,6 @@ dependencies {
     implementation(libs.com.tbuonomo.dotsindicator)
     implementation(libs.com.github.zhpanvip.bannerviewpager)
     implementation(libs.com.github.skydoves.landscapist.glide)
-    implementation(libs.org.jasypt.jasypt)
     implementation(libs.net.lingala.zip4j)
 
     // io.noties (Markwon)
