@@ -26,12 +26,12 @@
             android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <me.blog.korn123.easydiary.views.SlidingTabLayout
-        android:id="@+id/sliding_tabs"
+    <me.blog.korn123.easydiary.views.SymbolTabStrip
+        android:id="@+id/symbol_tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <androidx.viewpager.widget.ViewPager
+    <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewpager"
         android:layout_width="match_parent"
         android:layout_height="250dp" />

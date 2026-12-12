@@ -38,7 +38,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
-import androidx.viewpager.widget.ViewPager
+import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -69,7 +69,7 @@ import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockAct
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryPage
-import me.blog.korn123.easydiary.views.SlidingTabLayout
+import me.blog.korn123.easydiary.views.SymbolTabStrip
 
 /***************************************************************************************************
  *   Hilt EntryPoint for Repository access in extensions
@@ -433,17 +433,15 @@ suspend fun Activity.openFeelingSymbolDialog(
 
     val symbolDialog = layoutInflater.inflate(R.layout.dialog_feeling_pager, null)
     val viewPager =
-        symbolDialog.findViewById<ViewPager>(R.id.viewpager).apply {
+        symbolDialog.findViewById<ViewPager2>(R.id.viewpager).apply {
             setBackgroundColor(config.backgroundColor)
         }
-    val slidingTabLayout =
-        symbolDialog
-            .findViewById<SlidingTabLayout>(R.id.sliding_tabs)
-            .apply { setBackgroundColor(config.backgroundColor) }
+    val tabStrip = symbolDialog.findViewById<SymbolTabStrip>(R.id.symbol_tabs)
 
     fun bindPages(
         pages: List<SymbolCategoryPage>,
         tabIndex: Int,
+        smoothScroll: Boolean,
     ) {
         currentTab = tabIndex.coerceIn(0, (pages.size - 1).coerceAtLeast(0))
         viewPager.adapter =
@@ -462,10 +460,10 @@ suspend fun Activity.openFeelingSymbolDialog(
                 // covers the picker and its own ripple plays underneath.
                 selectionDelayMs = SymbolPagerAdapter.SYMBOL_PICK_RIPPLE_DELAY_MS,
             )
-        // The tab strip is filled from the adapter of the pager, so it is set again with every new adapter: that is
-        // what makes the strip follow the tabs of a picker that was rebuilt after a symbol was added or removed.
-        slidingTabLayout.setViewPager(viewPager)
-        viewPager.setCurrentItem(currentTab, true)
+        // The tab strip is filled from the pages, so it is attached again with every new adapter: that is what makes
+        // the strip follow the tabs of a picker that was rebuilt after a symbol was added or removed.
+        tabStrip.attachTo(viewPager, pages.map { it.title })
+        viewPager.setCurrentItem(currentTab, smoothScroll)
     }
 
     fun reloadPages(openCategory: String?) {
@@ -484,7 +482,7 @@ suspend fun Activity.openFeelingSymbolDialog(
                     ?.let { category -> pages.indexOfFirst { it.category == category } }
                     ?.takeIf { it >= 0 }
                     ?: currentTab
-            bindPages(pages, targetTab)
+            bindPages(pages, targetTab, smoothScroll = true)
         }
     }
 
@@ -499,7 +497,9 @@ suspend fun Activity.openFeelingSymbolDialog(
     // The custom symbols are read once and handed to the resolver as well: a stored picture is numbered above the
     // built-in blocks whatever tab it was added to, so only the table says which tab the picker opens for it.
     val targetCategory = CustomSymbolCategory.ofSymbolOrNull(selectedSymbolSequence, customSymbols)
-    bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0)
+    // The picker opens on the tab of the symbol being edited without a slide: the sheet is not on screen yet, so a
+    // scroll of the pager from its first page would be seen as the picker opening on the wrong tab (#353).
+    bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0, smoothScroll = false)
 
     symbolDialog.findViewById<TextView>(R.id.diarySymbolGuide)?.let {
         it.text = guideMessage
