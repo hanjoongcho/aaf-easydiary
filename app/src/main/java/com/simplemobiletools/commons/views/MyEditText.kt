@@ -3,8 +3,8 @@ package com.simplemobiletools.commons.views
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.EditText
-import com.simplemobiletools.commons.extensions.adjustAlpha
-import com.simplemobiletools.commons.extensions.applyColorFilter
+import me.blog.korn123.easydiary.extensions.adjustAlpha
+import me.blog.korn123.easydiary.extensions.applyColorFilter
 
 class MyEditText : EditText {
     constructor(context: Context) : super(context)

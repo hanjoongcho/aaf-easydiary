@@ -5,8 +5,8 @@ import android.content.res.ColorStateList
 import android.util.AttributeSet
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.drawable.DrawableCompat
-import com.simplemobiletools.commons.extensions.adjustAlpha
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.adjustAlpha
 
 class MySwitchCompat : SwitchCompat {
     constructor(context: Context) : super(context)

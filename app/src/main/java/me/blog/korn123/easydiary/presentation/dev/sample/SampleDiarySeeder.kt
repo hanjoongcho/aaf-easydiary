@@ -2,12 +2,12 @@ package me.blog.korn123.easydiary.presentation.dev.sample
 
 import android.content.Context
 import androidx.core.content.edit
-import com.simplemobiletools.commons.extensions.getSharedPrefs
 import java.time.ZonedDateTime
 import kotlinx.coroutines.flow.first
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.extensions.diaryRepository
+import me.blog.korn123.easydiary.extensions.getSharedPrefs
 import me.blog.korn123.easydiary.extensions.tagRepository
 
 /**

@@ -27,7 +27,6 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.google.gson.GsonBuilder
-import com.simplemobiletools.commons.helpers.isOreoPlus
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -475,19 +474,17 @@ open class BaseDevActivity : EasyDiaryActivity() {
     private fun createNotification(
         notificationInfo: NotificationInfo,
     ): NotificationCompat.Builder {
-        if (isOreoPlus()) {
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel =
-                NotificationChannel(
-                    "${NOTIFICATION_CHANNEL_ID}_dev",
-                    getString(R.string.notification_channel_name_dev),
-                    importance,
-                )
-            channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel =
+            NotificationChannel(
+                "${NOTIFICATION_CHANNEL_ID}_dev",
+                getString(R.string.notification_channel_name_dev),
+                importance,
+            )
+        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
 
-            val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
 
         val notificationBuilder =
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_dev").apply {

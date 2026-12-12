@@ -9,7 +9,6 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
 import android.widget.RemoteViews
-import com.simplemobiletools.commons.helpers.isOreoPlus
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
 import me.blog.korn123.easydiary.activities.DiaryWritingActivity
@@ -141,10 +140,5 @@ class DiaryMainWidget : AppWidgetProvider() {
         }
     }
 
-    private fun getProperLayout(context: Context) =
-        if (isOreoPlus()) {
-            R.layout.widget_diary_main
-        } else {
-            R.layout.widget_diary_main
-        }
+    private fun getProperLayout(context: Context) = R.layout.widget_diary_main
 }

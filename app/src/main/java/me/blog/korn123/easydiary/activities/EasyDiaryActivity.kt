@@ -7,10 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
-import com.simplemobiletools.commons.models.Release
 import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.dialogs.Release
 import me.blog.korn123.easydiary.extensions.applyHorizontalInsets
 import me.blog.korn123.easydiary.extensions.applyPolicyForRecentApps
 import me.blog.korn123.easydiary.extensions.checkWhatsNew

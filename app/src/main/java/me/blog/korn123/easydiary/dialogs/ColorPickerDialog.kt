@@ -1,4 +1,4 @@
-package com.simplemobiletools.commons.dialogs
+package me.blog.korn123.easydiary.dialogs
 
 import android.app.Activity
 import android.graphics.Color
@@ -11,10 +11,16 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
-import com.simplemobiletools.commons.extensions.*
 import com.simplemobiletools.commons.views.ColorPickerSquare
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.DialogColorPickerBinding
+import me.blog.korn123.easydiary.extensions.applyColorFilter
+import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.onGlobalLayout
+import me.blog.korn123.easydiary.extensions.setBackgroundWithStroke
+import me.blog.korn123.easydiary.extensions.setupDialogStuff
+import me.blog.korn123.easydiary.extensions.toHex
+import me.blog.korn123.easydiary.extensions.value
 
 // forked from https://github.com/yukuku/ambilwarna
 class ColorPickerDialog(
@@ -30,7 +36,7 @@ class ColorPickerDialog(
     lateinit var newHexField: EditText
     lateinit var viewContainer: ViewGroup
     val currentColorHsv = FloatArray(3)
-    val backgroundColor = activity.baseConfig.backgroundColor
+    val backgroundColor = activity.config.backgroundColor
     var isHueBeingDragged = false
     private lateinit var binding: DialogColorPickerBinding
 
@@ -150,7 +156,7 @@ class ColorPickerDialog(
             },
         )
 
-        val textColor = activity.baseConfig.textColor
+        val textColor = activity.config.textColor
         AlertDialog
             .Builder(activity)
             .setPositiveButton(R.string.ok, { dialog, which -> confirmNewColor() })

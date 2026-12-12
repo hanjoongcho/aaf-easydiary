@@ -1,7 +1,6 @@
 package me.blog.korn123.easydiary.extensions
 
 import android.app.Activity
-import com.simplemobiletools.commons.extensions.baseConfig
 import me.blog.korn123.easydiary.R
 
 /**
@@ -11,7 +10,7 @@ import me.blog.korn123.easydiary.R
  * https://github.com/SimpleMobileTools/Simple-Commons
  */
 
-fun Activity.getThemeId(color: Int = baseConfig.primaryColor) =
+fun Activity.getThemeId(color: Int = config.primaryColor) =
     when (color) {
         -12846 -> R.style.AppTheme_Red_100
         -543562 -> R.style.AppTheme_Red_150

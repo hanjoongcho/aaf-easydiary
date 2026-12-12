@@ -5,10 +5,10 @@ import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.widget.LinearLayout
-import com.simplemobiletools.commons.extensions.isRTLLayout
-import com.simplemobiletools.commons.extensions.onGlobalLayout
 import com.simplemobiletools.commons.interfaces.LineColorPickerListener
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.isRTLLayout
+import me.blog.korn123.easydiary.extensions.onGlobalLayout
 import java.util.*
 
 class LineColorPicker(

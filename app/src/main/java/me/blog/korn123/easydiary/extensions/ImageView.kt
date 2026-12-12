@@ -1,4 +1,4 @@
-package com.simplemobiletools.commons.extensions
+package me.blog.korn123.easydiary.extensions
 
 import android.graphics.PorterDuff
 import android.graphics.drawable.GradientDrawable

@@ -83,38 +83,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
-import com.simplemobiletools.commons.extensions.adjustAlpha
-import com.simplemobiletools.commons.extensions.baseConfig
-import com.simplemobiletools.commons.extensions.formatMinutesToTimeString
-import com.simplemobiletools.commons.extensions.isBlackAndWhiteTheme
-import com.simplemobiletools.commons.extensions.toast
-import com.simplemobiletools.commons.helpers.BACKGROUND_COLOR
-import com.simplemobiletools.commons.helpers.DAY_MINUTES
-import com.simplemobiletools.commons.helpers.FRIDAY_BIT
-import com.simplemobiletools.commons.helpers.MONDAY_BIT
-import com.simplemobiletools.commons.helpers.PERMISSION_CALL_PHONE
-import com.simplemobiletools.commons.helpers.PERMISSION_CAMERA
-import com.simplemobiletools.commons.helpers.PERMISSION_READ_CALENDAR
-import com.simplemobiletools.commons.helpers.PERMISSION_READ_CONTACTS
-import com.simplemobiletools.commons.helpers.PERMISSION_RECORD_AUDIO
-import com.simplemobiletools.commons.helpers.PERMISSION_WRITE_CALENDAR
-import com.simplemobiletools.commons.helpers.PERMISSION_WRITE_CONTACTS
-import com.simplemobiletools.commons.helpers.PRIMARY_COLOR
-import com.simplemobiletools.commons.helpers.SATURDAY_BIT
-import com.simplemobiletools.commons.helpers.SETTING_CARD_VIEW_BACKGROUND_COLOR
-import com.simplemobiletools.commons.helpers.SUNDAY_BIT
-import com.simplemobiletools.commons.helpers.SUNDAY_FIRST
-import com.simplemobiletools.commons.helpers.TEXT_COLOR
-import com.simplemobiletools.commons.helpers.THURSDAY_BIT
-import com.simplemobiletools.commons.helpers.TUESDAY_BIT
-import com.simplemobiletools.commons.helpers.USE_24_HOUR_FORMAT
-import com.simplemobiletools.commons.helpers.WEDNESDAY_BIT
-import com.simplemobiletools.commons.helpers.isOreoPlus
-import com.simplemobiletools.commons.views.MyAppCompatSpinner
-import com.simplemobiletools.commons.views.MyButton
 import com.simplemobiletools.commons.views.MyEditText
 import com.simplemobiletools.commons.views.MyFloatingActionButton
-import com.simplemobiletools.commons.views.MySeekBar
 import com.simplemobiletools.commons.views.MySwitchCompat
 import com.simplemobiletools.commons.views.MyTextView
 import dagger.hilt.EntryPoint
@@ -428,13 +398,11 @@ fun Context.reExecuteGmsBackup(
 @SuppressLint("NewApi", "LaunchActivityFromNotification")
 fun Context.openSnoozeNotification(alarm: AlarmDomain) {
     val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-    if (isOreoPlus()) {
-        val importance = NotificationManager.IMPORTANCE_HIGH
-        val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
-        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-        notificationManager.createNotificationChannel(channel)
-    }
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    notificationManager.createNotificationChannel(channel)
 
     val builder =
         NotificationCompat
@@ -487,13 +455,11 @@ fun Context.openBackupDestinationUnavailableNotification(
     scheduleLabel: String?,
 ) {
     val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-    if (isOreoPlus()) {
-        val importance = NotificationManager.IMPORTANCE_HIGH
-        val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
-        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-        notificationManager.createNotificationChannel(channel)
-    }
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    notificationManager.createNotificationChannel(channel)
 
     val message = getString(R.string.schedule_backup_external_invalid_message)
     val label = scheduleLabel?.takeIf { it.isNotBlank() }
@@ -551,13 +517,11 @@ fun Context.openBackupPasswordUnreadableNotification(
     message: String,
 ) {
     val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-    if (isOreoPlus()) {
-        val importance = NotificationManager.IMPORTANCE_HIGH
-        val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
-        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-        notificationManager.createNotificationChannel(channel)
-    }
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    notificationManager.createNotificationChannel(channel)
 
     val label = scheduleLabel?.takeIf { it.isNotBlank() }
     val title =
@@ -695,13 +659,11 @@ private fun Context.openScheduleProblemNotification(
     contentIntent: PendingIntent,
 ) {
     val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-    if (isOreoPlus()) {
-        val importance = NotificationManager.IMPORTANCE_HIGH
-        val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
-        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-        notificationManager.createNotificationChannel(channel)
-    }
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    notificationManager.createNotificationChannel(channel)
 
     val label = scheduleLabel?.takeIf { it.isNotBlank() }
     val contentTitle =
@@ -974,17 +936,15 @@ fun Context.getAlarmNotification(
     pendingIntent: PendingIntent,
     alarm: AlarmDomain,
 ): Notification {
-    if (isOreoPlus()) {
-        // Create the NotificationChannel
-        val importance = NotificationManager.IMPORTANCE_HIGH
-        val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
-        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-        // Register the channel with the system; you can't change the importance
-        // or other notification behaviors after this
-        val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.createNotificationChannel(channel)
-    }
+    // Create the NotificationChannel
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    // Register the channel with the system; you can't change the importance
+    // or other notification behaviors after this
+    val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+    notificationManager.createNotificationChannel(channel)
 
     var largeIcon: Bitmap? = null
     var description: String? = null
@@ -1039,7 +999,7 @@ fun Context.getSelectedDaysString(bitMask: Int): String {
     val weekDays = resources.getStringArray(R.array.week_days).toMutableList()
 
     // 일요일 시작 설정에 따른 데이터 재배치
-    if (baseConfig.isSundayFirst) {
+    if (config.isSundayFirst) {
         val lastBit = dayBits.removeAt(dayBits.size - 1)
         dayBits.add(0, lastBit)
 
@@ -1067,18 +1027,16 @@ fun Context.openOverDueNotification(diaryList: List<DiaryDomain>) {
         notificationInfo: NotificationInfo,
         bitmap: Bitmap? = null,
     ): NotificationCompat.Builder {
-        if (isOreoPlus()) {
-            // Create the NotificationChannel
-            val importance = NotificationManager.IMPORTANCE_HIGH
-            val channel =
-                NotificationChannel("${NOTIFICATION_CHANNEL_ID}_dev", getString(R.string.notification_channel_name_dev), importance)
-            channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        // Create the NotificationChannel
+        val importance = NotificationManager.IMPORTANCE_HIGH
+        val channel =
+            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_dev", getString(R.string.notification_channel_name_dev), importance)
+        channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
 
-            // Register the channel with the system; you can't change the importance
-            // or other notification behaviors after this
-            val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-            notificationManager.createNotificationChannel(channel)
-        }
+        // Register the channel with the system; you can't change the importance
+        // or other notification behaviors after this
+        val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager.createNotificationChannel(channel)
 
         val notificationBuilder =
             NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_dev").apply {
@@ -1431,6 +1389,63 @@ fun Context.updateAlertDialog(
  ***************************************************************************************************/
 val Context.config: Config get() = Config.newInstance(this)
 
+fun Context.getSharedPrefs() = getSharedPreferences(PREFS_KEY, Context.MODE_PRIVATE)
+
+fun Context.toast(
+    id: Int,
+    length: Int = Toast.LENGTH_SHORT,
+) {
+    Toast.makeText(this, id, length).show()
+}
+
+fun Context.toast(
+    msg: String,
+    length: Int = Toast.LENGTH_SHORT,
+) {
+    Toast.makeText(this, msg, length).show()
+}
+
+val Context.isRTLLayout: Boolean get() = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
+
+fun Context.isBlackAndWhiteTheme() = config.textColor == Color.WHITE && config.primaryColor == Color.BLACK && config.backgroundColor == Color.BLACK
+
+fun Context.getAdjustedPrimaryColor() = if (isBlackAndWhiteTheme()) Color.WHITE else config.primaryColor
+
+fun Context.formatMinutesToTimeString(totalMinutes: Int) = formatSecondsToTimeString(totalMinutes * 60)
+
+fun Context.formatSecondsToTimeString(totalSeconds: Int): String {
+    val days = totalSeconds / DAY_SECONDS
+    val hours = (totalSeconds % DAY_SECONDS) / HOUR_SECONDS
+    val minutes = (totalSeconds % HOUR_SECONDS) / MINUTE_SECONDS
+    val seconds = totalSeconds % MINUTE_SECONDS
+    val timesString = StringBuilder()
+    if (days > 0) {
+        val daysString = String.format(resources.getQuantityString(R.plurals.days, days, days))
+        timesString.append("$daysString, ")
+    }
+
+    if (hours > 0) {
+        val hoursString = String.format(resources.getQuantityString(R.plurals.hours, hours, hours))
+        timesString.append("$hoursString, ")
+    }
+
+    if (minutes > 0) {
+        val minutesString = String.format(resources.getQuantityString(R.plurals.minutes, minutes, minutes))
+        timesString.append("$minutesString, ")
+    }
+
+    if (seconds > 0) {
+        val secondsString = String.format(resources.getQuantityString(R.plurals.seconds, seconds, seconds))
+        timesString.append(secondsString)
+    }
+
+    var result = timesString.toString().trim().trimEnd(',')
+    if (result.isEmpty()) {
+        result = String.format(resources.getQuantityString(R.plurals.minutes, 0, 0))
+    }
+    return result
+}
+
 fun isBelowVanillaIceCream() = Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM
 
 fun isVanillaIceCreamPlus() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM
@@ -1532,10 +1547,6 @@ fun Context.updateTextColors(
                     if (it.applyGlobalColor) it.setColors(textColor, accentColor, backgroundColor)
                 }
 
-                is MyAppCompatSpinner -> {
-                    it.setColors(textColor, accentColor, backgroundColor)
-                }
-
                 is MySwitchCompat -> {
                     it.setColors(textColor, accentColor, backgroundColor)
                 }
@@ -1550,14 +1561,6 @@ fun Context.updateTextColors(
 
                 is MyFloatingActionButton -> {
                     it.backgroundTintList = ColorStateList.valueOf(accentColor)
-                }
-
-                is MySeekBar -> {
-                    it.setColors(textColor, accentColor, backgroundColor)
-                }
-
-                is MyButton -> {
-                    it.setColors(textColor, accentColor, backgroundColor)
                 }
 
                 is ViewGroup -> {
