@@ -85,7 +85,7 @@ class DiaryFragment : Fragment() {
     private fun setupDiary() {
         bannerDiary =
             (binding.bannerViewPagerDiary as BannerViewPager<DiaryDomain>).apply {
-                setLifecycleRegistry(lifecycle)
+                registerLifecycleObserver(lifecycle)
                 adapter = DiaryDashboardItemAdapter(requireActivity())
                 setAutoPlay(false)
                 setInterval(3000)
