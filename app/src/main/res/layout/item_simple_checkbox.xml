@@ -20,7 +20,7 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <com.simplemobiletools.commons.views.MyTextView
+        <me.blog.korn123.easydiary.views.MyTextView
             tools:text="diary.realm_20190531"
             android:id="@+id/title"
             android:textSize="15dp"
@@ -28,7 +28,7 @@
             android:singleLine="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
-        <com.simplemobiletools.commons.views.MyTextView
+        <me.blog.korn123.easydiary.views.MyTextView
             tools:text="2019-05-31"
             android:gravity="end"
             android:ellipsize="end"

@@ -5,7 +5,6 @@ import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.toColorInt
-import com.simplemobiletools.commons.interfaces.LineColorPickerListener
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSimpleActivity
 import me.blog.korn123.easydiary.databinding.DialogLineColorPickerBinding
@@ -19,6 +18,7 @@ import me.blog.korn123.easydiary.extensions.setupDialogStuff
 import me.blog.korn123.easydiary.extensions.toHex
 import me.blog.korn123.easydiary.extensions.value
 import me.blog.korn123.easydiary.helper.AUTO_SETUP_SCREEN_BACKGROUND_DARKEN_COLOR
+import me.blog.korn123.easydiary.interfaces.LineColorPickerListener
 
 /**
  * Created by Hanjoong Cho on 2017-12-18.

@@ -18,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/text_sync_from_date_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -45,7 +45,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/text_sync_from_date_label"
                 app:layout_constraintTop_toTopOf="@+id/text_sync_from_date_label" />
 
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/text_sync_to_date_label"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

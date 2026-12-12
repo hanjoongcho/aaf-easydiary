@@ -68,12 +68,12 @@
                             android:layout_width="0dp"
                             android:layout_weight="1">
 
-                            <com.simplemobiletools.commons.views.MyTextView
+                            <me.blog.korn123.easydiary.views.MyTextView
                                 android:id="@+id/text_title"
                                 style="@style/text_diary_main_item_inner_contents"
                                 android:gravity="center_vertical" />
 
-                            <com.simplemobiletools.commons.views.MyTextView
+                            <me.blog.korn123.easydiary.views.MyTextView
                                 android:id="@+id/text_date_time"
                                 android:layout_width="wrap_content"
                                 style="@style/text_diary_main_item_inner_contents"
@@ -82,7 +82,7 @@
                         </LinearLayout>
                     </LinearLayout>
 
-                    <com.simplemobiletools.commons.views.MyTextView
+                    <me.blog.korn123.easydiary.views.MyTextView
                         android:id="@+id/text_contents"
                         style="@style/text_diary_main_item_inner_contents"
                         android:layout_marginTop="@dimen/card_contents_padding"

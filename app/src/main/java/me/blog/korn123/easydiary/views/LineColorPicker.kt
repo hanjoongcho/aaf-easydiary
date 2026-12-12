@@ -1,14 +1,14 @@
-package com.simplemobiletools.commons.views
+package me.blog.korn123.easydiary.views
 
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.widget.LinearLayout
-import com.simplemobiletools.commons.interfaces.LineColorPickerListener
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.isRTLLayout
 import me.blog.korn123.easydiary.extensions.onGlobalLayout
+import me.blog.korn123.easydiary.interfaces.LineColorPickerListener
 import java.util.*
 
 class LineColorPicker(

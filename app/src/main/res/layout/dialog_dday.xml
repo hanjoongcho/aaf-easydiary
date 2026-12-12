@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.simplemobiletools.commons.views.MyEditText
+        <me.blog.korn123.easydiary.views.MyEditText
             android:id="@+id/text_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

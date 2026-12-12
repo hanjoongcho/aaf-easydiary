@@ -42,7 +42,7 @@
                     android:orientation="vertical"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <com.simplemobiletools.commons.views.MyTextView
+                    <me.blog.korn123.easydiary.views.MyTextView
                         android:id="@+id/user_setup_label"
                         android:text="@string/user_custom_setting"
                         android:padding="@dimen/activity_margin"
@@ -54,7 +54,7 @@
                         android:layout_height="wrap_content"
                         android:background="?attr/selectableItemBackground"
                         android:padding="@dimen/activity_margin">
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:id="@+id/customization_primary_color_label"
                             android:text="@string/primary_color"/>
@@ -69,7 +69,7 @@
                         android:layout_marginTop="@dimen/medium_margin"
                         android:background="?attr/selectableItemBackground"
                         android:padding="@dimen/activity_margin">
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:id="@+id/customization_background_color_label"
                             android:text="@string/background_color"/>
@@ -84,7 +84,7 @@
                         android:layout_marginTop="@dimen/medium_margin"
                         android:background="?attr/selectableItemBackground"
                         android:padding="@dimen/activity_margin">
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:id="@+id/customization_background_color_label2"
                             android:text="@string/screen_background_color"/>
@@ -99,7 +99,7 @@
                         android:layout_marginTop="@dimen/medium_margin"
                         android:background="?attr/selectableItemBackground"
                         android:padding="@dimen/activity_margin">
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:id="@+id/customization_text_color_label"
                             android:text="@string/text_color"/>
@@ -107,7 +107,7 @@
                             style="@style/image_custom_color_icon"
                             android:id="@+id/customization_text_color" />
                     </RelativeLayout>
-                    <com.simplemobiletools.commons.views.MyTextView
+                    <me.blog.korn123.easydiary.views.MyTextView
                         android:id="@+id/auto_setup_label"
                         android:padding="@dimen/activity_margin"
                         android:text="@string/automation_settings"
@@ -121,7 +121,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@mipmap/ic_launcher_round" />
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:layout_toRightOf="@+id/image_easy_diary_launcher"
                             android:text="EasyDiary Theme" />
@@ -137,7 +137,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@mipmap/ic_launcher_dark_round" />
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:layout_toRightOf="@+id/image_easy_dark_launcher"
                             android:text="Dark Theme" />
@@ -153,7 +153,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@mipmap/ic_launcher_green_round" />
-                        <com.simplemobiletools.commons.views.MyTextView
+                        <me.blog.korn123.easydiary.views.MyTextView
                             style="@style/text_custom_theme_item"
                             android:layout_toRightOf="@+id/image_easy_diary_green_launcher"
                             android:text="Green Theme" />

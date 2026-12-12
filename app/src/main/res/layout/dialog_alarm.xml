@@ -17,7 +17,7 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:text="@string/schedule_time"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
                     app:applyGlobalSize="false"
                     app:applyGlobalColor="true"
                     />
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:id="@+id/text_alarm_days"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -78,7 +78,7 @@
                         android:clickable="true"
                         android:focusable="true"
                         />
-                    <com.simplemobiletools.commons.views.MySwitchCompat
+                    <me.blog.korn123.easydiary.views.MySwitchCompat
                         android:id="@+id/switch_alarm"
                         android:layout_width="wrap_content"
                         android:layout_height="match_parent"
@@ -93,7 +93,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="3dp"
                 />
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:text="@string/schedule_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -148,13 +148,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="3dp"
                 />
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:text="@string/schedule_description"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/SettingsTitle"
                 />
-            <com.simplemobiletools.commons.views.MyEditText
+            <me.blog.korn123.easydiary.views.MyEditText
                 android:id="@+id/edit_alarm_description"
                 android:paddingTop="0dp"
                 android:hint="@string/schedule_description_hint"
@@ -165,7 +165,7 @@
                 android:layout_height="wrap_content"
                 style="@style/SettingsSummary"
                 >
-            </com.simplemobiletools.commons.views.MyEditText>
+            </me.blog.korn123.easydiary.views.MyEditText>
             <!--
                 Backup options, which follow the schedule description because they refine what the backup does. The
                 divider above them is shown only while one of them is visible, so a schedule that does not back up
@@ -191,13 +191,13 @@
                 android:layout_height="wrap_content"
                 android:visibility="gone"
                 >
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_folder"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/SettingsTitle"
                     />
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:id="@+id/text_alarm_backup_folder"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -222,13 +222,13 @@
                 android:layout_height="wrap_content"
                 android:visibility="gone"
                 >
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_password"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/SettingsTitle"
                     />
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_password_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -240,7 +240,7 @@
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     >
-                    <com.simplemobiletools.commons.views.MyEditText
+                    <me.blog.korn123.easydiary.views.MyEditText
                         android:id="@+id/edit_alarm_backup_password"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -253,7 +253,7 @@
                         android:paddingTop="0dp"
                         style="@style/SettingsSummary"
                         >
-                    </com.simplemobiletools.commons.views.MyEditText>
+                    </me.blog.korn123.easydiary.views.MyEditText>
                     <ImageButton
                         android:id="@+id/button_alarm_backup_password_visibility"
                         android:layout_width="wrap_content"
@@ -276,7 +276,7 @@
                 android:layout_marginTop="5dp"
                 android:visibility="gone"
                 >
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_file_mode"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -318,13 +318,13 @@
                 android:layout_marginTop="5dp"
                 android:visibility="gone"
                 >
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_retention"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/SettingsTitle"
                     />
-                <com.simplemobiletools.commons.views.MyTextView
+                <me.blog.korn123.easydiary.views.MyTextView
                     android:text="@string/schedule_backup_external_retention_description"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

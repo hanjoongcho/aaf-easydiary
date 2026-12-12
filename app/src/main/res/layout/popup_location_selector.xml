@@ -16,11 +16,11 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/modeInternalTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/modeInternalDescription"
                 android:alpha="0.7"
                 android:layout_width="match_parent"
@@ -33,11 +33,11 @@
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/modeExternalTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/modeExternalDescription"
                 android:alpha="0.7"
                 android:layout_width="match_parent"
