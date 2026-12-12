@@ -104,7 +104,7 @@ data/local/datasource/*LocalDataSourceImpl  →  data/local/dao/*Dao  →  AppDa
 
 **단점·유의 사항**
 
-* DB 파일 자체는 암호화하지 않습니다. 암호화 일기는 앱 계층에서 제목·본문을 Jasypt(`utils/JasyptUtils.kt`)로 암복호화하고 `isEncrypt`·`encryptKeyHash`로 표시합니다. ADR-0001이 기대한 "Realm의 투명한 DB 암호화"에 해당하는 기능은 없으므로, 기기 저장소 보호는 OS 수준 암호화에 의존합니다. 다만 백업 ZIP은 다릅니다. 사용자가 비밀번호를 정하면 압축 파일을 AES-256으로 암호화합니다.
+* DB 파일 자체는 암호화하지 않습니다. 암호화 일기는 앱 계층에서 제목·본문을 `utils/JasyptUtils.kt`의 AES-256-GCM(PBKDF2-HMAC-SHA256)으로 암복호화하고 `isEncrypt`·`encryptKeyHash`로 표시합니다. 라이브러리 jasypt는 #359 4.1에서 제거됐고, 그 이전 버전이 저장한 암호문은 복호화 전용 호환 경로로 계속 열립니다. ADR-0001이 기대한 "Realm의 투명한 DB 암호화"에 해당하는 기능은 없으므로, 기기 저장소 보호는 OS 수준 암호화에 의존합니다. 다만 백업 ZIP은 다릅니다. 사용자가 비밀번호를 정하면 압축 파일을 AES-256으로 암호화합니다.
 * 전환기 코드가 남아 있습니다. `@RemoteDataSource` 스텁 4종, Repository의 `FIXME: Remove temporary code`, `Config.enableJetpackRoomDatabase` 플래그(기본값 `false`, `DiaryViewModel`의 날짜 범위 조회 분기)는 정리가 필요합니다.
 * 레거시 Realm 파일은 삭제하지 않고 내보내기 경로(`Context.exportLegacyRealmFile()`, `diary.realm_`)로만 남아 있습니다.
 * JSON 백업은 테이블 전체를 메모리에 올려 직렬화하므로 일기 수가 많을수록 복구 시간과 메모리 사용이 늘어납니다.

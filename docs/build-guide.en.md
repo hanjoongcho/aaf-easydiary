@@ -150,7 +150,7 @@ Unit tests live in `app/src/test`:
 ./gradlew test
 ```
 
-They cover the logic that is worth pinning down without a device: tag name rules and tag share arithmetic, streak calculation, the writing-time, symbol and tag statistics, the time-zone handling of all-day entries, clickable links, the draft auto-save, the Jasypt encryption helpers, PDF export and postcard photos, the ZIP helpers (archive classification and the Keystore envelope for scheduled backup passwords), and a check that no string is missing from any locale. Instrumented tests in `app/src/androidTest` need a device or emulator.
+They cover the logic that is worth pinning down without a device: tag name rules and tag share arithmetic, streak calculation, the writing-time, symbol and tag statistics, the time-zone handling of all-day entries, clickable links, the draft auto-save, the diary encryption helpers (AES-GCM and the read-only jasypt compatibility path), PDF export and postcard photos, the ZIP helpers (archive classification and the Keystore envelope for scheduled backup passwords), and a check that no string is missing from any locale. Instrumented tests in `app/src/androidTest` need a device or emulator.
 
 ## Continuous integration
 

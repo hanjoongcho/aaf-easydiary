@@ -111,7 +111,7 @@ classDiagram
 | `diaryId` | INTEGER | PK, autoGenerate | 일기 식별자. 저장 전 새 일기는 `0`(`DIARY_SEQUENCE_INIT`) |
 | `originDiaryId` | INTEGER | NOT NULL | `0`이면 저장된 일기, `0`이 아니면 임시저장(초안) 행. 초안은 자기가 대신할 일기의 id를 담고(새 일기 초안은 `-1`, `DIARY_SEQUENCE_TEMPORARY`) 목록 조회에서 제외됩니다 |
 | `currentTimeMillis` | INTEGER | NOT NULL, 인덱스 | 작성 시각. 목록 정렬 기준 |
-| `title`, `contents` | TEXT | nullable | 암호화 일기는 Jasypt 암호문이 들어갑니다 |
+| `title`, `contents` | TEXT | nullable | 암호화 일기는 `ENC2:` AES-GCM 암호문이 들어갑니다. 이전 버전이 저장한 값은 jasypt(PBEWithMD5AndDES) 암호문이며 계속 복호화됩니다 |
 | `dateString` | TEXT | nullable | `yyyy-MM-dd`. 종일 일기는 표시·편집의 기준 날짜로 유지됩니다 |
 | `symbolSequence` | INTEGER | NOT NULL | 기분 심볼 id. 심볼 자체는 테이블이 아니라 앱 리소스(`DiarySymbol`)입니다 |
 | `linkedDiaries` | TEXT | NOT NULL | 연결된 일기 id 목록. `Converters`가 Gson JSON 문자열로 저장합니다(외래 키 없음) |
