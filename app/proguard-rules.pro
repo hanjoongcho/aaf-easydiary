@@ -2,9 +2,6 @@
 -keep class me.blog.korn123.easydiary.** { *; }
 -dontwarn me.blog.korn123.easydiary.**
 
--keep class com.simplemobiletools.** { *; }
--dontwarn com.simplemobiletools.**
-
 # Guava is not declared directly any more; it still arrives through google-http-client,
 # which the Drive/Calendar REST clients use.
 -keep class com.google.common.** { *; }

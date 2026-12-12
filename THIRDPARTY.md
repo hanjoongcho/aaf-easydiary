@@ -24,7 +24,7 @@ Copyright and license notices must be preserved.
 Contributors provide an express grant of patent rights.
 ```
 
-A copy of the library's sources is vendored in `app/src/main/java/com/simplemobiletools/commons`.
+The library is no longer vendored as its own package: the helpers and widgets the app still uses were lifted into its own `me.blog.korn123.easydiary.*` packages (#359 4.2) and the vendored copy was deleted. Those files keep their Simple-Commons provenance, and this notice stays because they are derived from Simple-Commons sources.
 
 ### AndroidX (Jetpack)
 https://developer.android.com/jetpack/androidx
