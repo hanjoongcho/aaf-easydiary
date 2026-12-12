@@ -11,7 +11,6 @@ import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AlertDialog
-import com.simplemobiletools.commons.views.ColorPickerSquare
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.DialogColorPickerBinding
 import me.blog.korn123.easydiary.extensions.applyColorFilter
@@ -21,6 +20,7 @@ import me.blog.korn123.easydiary.extensions.setBackgroundWithStroke
 import me.blog.korn123.easydiary.extensions.setupDialogStuff
 import me.blog.korn123.easydiary.extensions.toHex
 import me.blog.korn123.easydiary.extensions.value
+import me.blog.korn123.easydiary.views.ColorPickerSquare
 
 // forked from https://github.com/yukuku/ambilwarna
 class ColorPickerDialog(

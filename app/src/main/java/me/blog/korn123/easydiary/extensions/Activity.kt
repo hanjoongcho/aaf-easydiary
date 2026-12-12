@@ -49,7 +49,6 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
-import com.simplemobiletools.commons.views.MyTextView
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
@@ -76,6 +75,7 @@ import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockAct
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryPage
+import me.blog.korn123.easydiary.views.MyTextView
 import me.blog.korn123.easydiary.views.SymbolTabStrip
 
 /***************************************************************************************************

@@ -697,7 +697,7 @@ const val AAF_PIN_LOCK_PAUSE_MILLIS = "aaf_pin_lock_pause_millis"
 const val AAF_THEME_CHANGE = "aaf_theme_change"
 
 /***************************************************************************************************
- *   Simple-Commons settings (moved out of the vendored com.simplemobiletools.commons copy, #359 4.2)
+ *   Simple-Commons settings (adapted from Simple-Commons, now part of the app's own constants, #359 4.2)
  *
  ***************************************************************************************************/
 

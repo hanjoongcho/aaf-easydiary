@@ -1,4 +1,4 @@
-package com.simplemobiletools.commons.views
+package me.blog.korn123.easydiary.views
 
 import android.content.Context
 import android.content.res.ColorStateList

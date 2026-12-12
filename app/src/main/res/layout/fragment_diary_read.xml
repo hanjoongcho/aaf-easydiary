@@ -73,13 +73,13 @@
                                     android:layout_height="wrap_content"
                                     android:orientation="vertical">
 
-                                    <com.simplemobiletools.commons.views.MyTextView
+                                    <me.blog.korn123.easydiary.views.MyTextView
                                         android:id="@+id/diaryTitle"
                                         style="@style/text_diary_read_fragment_inner_contents"
                                         android:gravity="center_vertical"
                                         tools:text="Diary Title" />
 
-                                    <com.simplemobiletools.commons.views.MyTextView
+                                    <me.blog.korn123.easydiary.views.MyTextView
                                         android:id="@+id/date"
                                         style="@style/text_diary_read_fragment_inner_contents"
                                         android:gravity="center_vertical|end"
@@ -157,7 +157,7 @@
                                 </me.blog.korn123.easydiary.views.FixedCardView>
                             </RelativeLayout>
 
-                            <com.simplemobiletools.commons.views.MyTextView
+                            <me.blog.korn123.easydiary.views.MyTextView
                                 android:id="@+id/diaryContents"
                                 style="@style/text_diary_read_fragment_inner_contents"
                                 android:layout_marginTop="@dimen/card_contents_padding"

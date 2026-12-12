@@ -103,7 +103,7 @@
                         android:id="@+id/diarySymbol"
                         android:layout_width="@dimen/diary_symbol_width_s"
                         android:layout_height="@dimen/diary_symbol_height_s" />
-                    <com.simplemobiletools.commons.views.MyTextView
+                    <me.blog.korn123.easydiary.views.MyTextView
                         android:id="@+id/text1"
                         tools:text="Diary contents..."
                         android:ellipsize="end"

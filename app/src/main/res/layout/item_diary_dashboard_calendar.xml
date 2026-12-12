@@ -16,7 +16,7 @@
                 android:layout_width="@dimen/diary_symbol_width_s"
                 android:layout_height="@dimen/diary_symbol_height_s" />
             
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:textColor="@color/default_text_color"
                 android:id="@+id/text1"
                 android:layout_width="match_parent"

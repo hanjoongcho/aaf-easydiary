@@ -11,11 +11,11 @@
         style="@style/AppCard">
         <LinearLayout
             style="@style/LinearLayoutVertical">
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/text_title"
                 tools:text="Title"
                 style="@style/SettingsTitle" />
-            <com.simplemobiletools.commons.views.MyTextView
+            <me.blog.korn123.easydiary.views.MyTextView
                 android:id="@+id/text_description"
                 tools:text="Description"
                 style="@style/SettingsSummary" />

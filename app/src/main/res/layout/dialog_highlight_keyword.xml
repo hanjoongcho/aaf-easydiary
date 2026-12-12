@@ -8,7 +8,7 @@
     android:layout_height="wrap_content"
     tools:background="@color/color_primary"
     >
-    <com.simplemobiletools.commons.views.MyTextView
+    <me.blog.korn123.easydiary.views.MyTextView
         app:layout_constraintTop_toTopOf="@+id/previous"
         app:layout_constraintBottom_toBottomOf="@+id/previous"
         app:layout_constraintEnd_toStartOf="@+id/previous"
@@ -37,7 +37,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         />
-    <com.simplemobiletools.commons.views.MyEditText
+    <me.blog.korn123.easydiary.views.MyEditText
         tools:text="Easy Diary"
         android:hint="Enter the word you want to find."
         app:layout_constraintStart_toStartOf="parent"

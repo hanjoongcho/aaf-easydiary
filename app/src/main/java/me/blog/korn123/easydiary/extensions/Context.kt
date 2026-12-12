@@ -83,10 +83,6 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
-import com.simplemobiletools.commons.views.MyEditText
-import com.simplemobiletools.commons.views.MyFloatingActionButton
-import com.simplemobiletools.commons.views.MySwitchCompat
-import com.simplemobiletools.commons.views.MyTextView
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -184,6 +180,10 @@ import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.views.FixedCardView
 import me.blog.korn123.easydiary.views.FixedTextView
 import me.blog.korn123.easydiary.views.ItemCardView
+import me.blog.korn123.easydiary.views.MyEditText
+import me.blog.korn123.easydiary.views.MyFloatingActionButton
+import me.blog.korn123.easydiary.views.MySwitchCompat
+import me.blog.korn123.easydiary.views.MyTextView
 import net.lingala.zip4j.io.inputstream.ZipInputStream as Zip4jInputStream
 import java.io.File
 import java.io.FileInputStream

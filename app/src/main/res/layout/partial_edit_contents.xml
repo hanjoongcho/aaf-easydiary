@@ -78,14 +78,14 @@
                                             android:layout_marginEnd="10dp"
                                             android:visibility="gone" />
 
-                                        <com.simplemobiletools.commons.views.MyTextView
+                                        <me.blog.korn123.easydiary.views.MyTextView
                                             android:id="@+id/symbolText"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:layout_marginEnd="10dp"
                                             android:text="@string/diary_symbol" />
 
-                                        <com.simplemobiletools.commons.views.MyTextView
+                                        <me.blog.korn123.easydiary.views.MyTextView
                                             android:id="@+id/symbolTextArrow"
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
@@ -94,7 +94,7 @@
                                             android:textSize="10dp" />
                                     </LinearLayout>
 
-                                    <com.simplemobiletools.commons.views.MyEditText
+                                    <me.blog.korn123.easydiary.views.MyEditText
                                         android:id="@+id/diaryTitle"
                                         style="@style/edit_diary_edit_inner_contents"
                                         android:textCursorDrawable="@null"
@@ -110,7 +110,7 @@
                                     android:gravity="center_vertical|end"
                                     android:orientation="horizontal">
 
-                                    <com.simplemobiletools.commons.views.MyTextView
+                                    <me.blog.korn123.easydiary.views.MyTextView
                                         android:id="@+id/date"
                                         style="@style/text_diary_read_fragment_inner_contents"
                                         android:layout_width="0dp"
@@ -132,7 +132,7 @@
                                             android:clickable="false"
                                             app:buttonTint="@android:color/white" />
 
-                                        <com.simplemobiletools.commons.views.MyTextView
+                                        <me.blog.korn123.easydiary.views.MyTextView
                                             android:layout_width="wrap_content"
                                             android:layout_height="wrap_content"
                                             android:text="@string/all_day"
@@ -141,7 +141,7 @@
                                 </androidx.appcompat.widget.LinearLayoutCompat>
                             </LinearLayout>
 
-                            <com.simplemobiletools.commons.views.MyEditText
+                            <me.blog.korn123.easydiary.views.MyEditText
                                 android:layout_marginBottom="@dimen/card_contents_padding"
                                 android:id="@+id/diaryContents"
                                 style="@style/edit_diary_edit_inner_contents"
