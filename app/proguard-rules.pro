@@ -36,12 +36,6 @@
 -dontwarn com.caverock.androidsvg.SVGParseException
 -dontwarn pl.droidsonroids.gif.GifDrawable
 
-# jasypt normalizes through ICU4J when it is on the classpath.
--dontwarn com.ibm.icu.**
-
-# jasypt stays a dependency and ships web helper classes that need servlet/spring.
--dontwarn org.jasypt.web.**
-
 # google-http-client (gmsProd/gmsDev/lab only - the foss flavor does not include it) pulls
 # org.apache.httpcomponents:httpclient:4.5.14. Its SSL and auth helpers reference JDK-only
 # packages that Android does not ship, so a minified gms/lab build stops with

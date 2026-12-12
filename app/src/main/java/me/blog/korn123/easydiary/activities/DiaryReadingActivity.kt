@@ -659,14 +659,15 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             }
 
             workMode == DiaryReadingConstants.DECRYPTION -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    Log.i(AAF_TEST, "${fragment.getPasswordHash()},$newInputPass, ${JasyptUtils.sha256(newInputPass)}, ${fragment.getPasswordHash() == JasyptUtils.sha256(newInputPass)}")
-                    when (fragment.getPasswordHash() == JasyptUtils.sha256(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
                             if (decMode1.isChecked) {
-                                fragment.decryptDataOnce(newInputPass)
+                                fragment.decryptDataOnce(submittedPass)
                             } else {
-                                fragment.decryptData(newInputPass)
+                                fragment.decryptData(submittedPass)
                             }
                             popupWindow.dismiss()
                             clearHoldOrientation()
@@ -676,15 +677,16 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
             workMode == DiaryReadingConstants.EDITING -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    when (fragment.getPasswordHash() == JasyptUtils.sha256(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
-                            callback?.invoke(newInputPass)
+                            callback?.invoke(submittedPass)
                             popupWindow.dismiss()
                             clearHoldOrientation()
                         }
@@ -693,15 +695,16 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
             workMode == DiaryReadingConstants.PDF_EXPORT -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    when (fragment.getPasswordHash() == JasyptUtils.sha256(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
-                            callback?.invoke(newInputPass)
+                            callback?.invoke(submittedPass)
                             popupWindow.dismiss()
                             clearHoldOrientation()
                         }
@@ -710,7 +713,6 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
@@ -1351,7 +1353,24 @@ class DiaryReadingActivity : EasyDiaryActivity() {
 
         suspend fun isEncryptContents() = diaryViewModel.findDiaryById(getSequence())?.isEncrypt ?: false
 
-        suspend fun getPasswordHash() = diaryViewModel.findDiaryById(getSequence())?.encryptKeyHash
+        /**
+         * Whether [inputPass] opens this entry. The PIN is proven by decrypting the entry, so a new entry keeps
+         * no `SHA-256` of it; only an entry saved before #359 4.1 still compares against the hash it carries.
+         *
+         * Decrypting derives a PBKDF2 key per stored value (100,000 iterations), so the check runs on
+         * [Dispatchers.Default] rather than on the caller's main thread.
+         */
+        suspend fun isValidPassword(inputPass: String): Boolean {
+            val diary = diaryViewModel.findDiaryById(getSequence()) ?: return false
+            return withContext(Dispatchers.Default) {
+                JasyptUtils.isValidPassword(
+                    title = diary.title,
+                    contents = diary.contents,
+                    legacyKeyHash = diary.encryptKeyHash,
+                    keyString = inputPass,
+                )
+            }
+        }
 
         fun highlightDiary(
             query: String,
@@ -1554,7 +1573,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             isEncrypt = true,
                             title = JasyptUtils.encrypt(it.title, inputPass),
                             contents = JasyptUtils.encrypt(it.contents, inputPass),
-                            encryptKeyHash = JasyptUtils.sha256(inputPass),
+                            // No SHA-256 of the PIN is stored: the PIN is proven by decrypting the entry (#359 4.1)
+                            encryptKeyHash = null,
                         )
                     requireContext().diaryRepository.updateDiaryWithPhotos(diary)
                     initContents()
@@ -1576,27 +1596,21 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             }
         }
 
-        fun decryptData(inputPass: String): Boolean {
-            var result = true
-            lifecycleScope.launch {
-                var diary = diaryViewModel.findDiaryById(getSequence())
-                diary?.let {
-                    if (it.encryptKeyHash == JasyptUtils.sha256(inputPass)) {
-                        diary =
-                            diary.copy(
-                                isEncrypt = false,
-                                title = JasyptUtils.decrypt(it.title, inputPass),
-                                contents = JasyptUtils.decrypt(it.contents, inputPass),
-                            )
-                        requireContext().diaryRepository.updateDiaryWithPhotos(diary)
-                        initContents()
-                    } else {
-                        result = false
-                    }
-                }
-            }
+        suspend fun decryptData(inputPass: String): Boolean {
+            val diary = diaryViewModel.findDiaryById(getSequence()) ?: return false
+            if (!isValidPassword(inputPass)) return false
 
-            return result
+            val decrypted =
+                diary.copy(
+                    isEncrypt = false,
+                    title = JasyptUtils.decrypt(diary.title, inputPass),
+                    contents = JasyptUtils.decrypt(diary.contents, inputPass),
+                    // A plain entry has no PIN left to verify, so the weak hash an older version stored is dropped
+                    encryptKeyHash = null,
+                )
+            requireContext().diaryRepository.updateDiaryWithPhotos(decrypted)
+            initContents()
+            return true
         }
 
         fun getContentsPositionY(): Int = (binding.diaryContents.parent.parent.parent as ScrollView).scrollY
