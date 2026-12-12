@@ -133,6 +133,9 @@ configure<ApplicationExtension> {
     packaging {
         resources {
             excludes += "META-INF/DEPENDENCIES"
+            // google-auth-library-credentials 와 google-auth-library-oauth2-http 가
+            // 같은 META-INF/INDEX.LIST 를 담고 있어 gms 빌드의 자원 병합에서 충돌한다.
+            excludes += "META-INF/INDEX.LIST"
         }
     }
 
