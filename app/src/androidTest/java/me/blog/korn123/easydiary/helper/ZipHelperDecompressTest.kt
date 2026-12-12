@@ -2,7 +2,6 @@ package me.blog.korn123.easydiary.helper
 
 import android.content.Context
 import android.net.Uri
-import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -109,11 +108,6 @@ class ZipHelperDecompressTest {
 
     @Test
     fun decompressUri_rejectsEntryWhoseExistingParentLinkResolvesOutsideWorkingRoot() {
-        Assume.assumeTrue(
-            "Symbolic-link containment coverage requires Android O or later",
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-        )
-
         val linkedParent = File(workingRoot, "$testId-linked-parent")
         val outsideDirectory = File(context.cacheDir, "$testId-link-target")
         createdLinks += linkedParent

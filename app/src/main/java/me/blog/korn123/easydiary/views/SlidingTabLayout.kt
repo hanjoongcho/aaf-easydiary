@@ -171,9 +171,7 @@ class SlidingTabLayout
             textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, TAB_VIEW_TEXT_SIZE_SP.toFloat())
             textView.typeface = Typeface.DEFAULT_BOLD
 
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
-            // If we're running on Honeycomb or newer, then we can use the Theme's
-            // selectableItemBackground to ensure that the View has a pressed state
+            // The theme's selectableItemBackground gives the tab a pressed state.
             val outValue = TypedValue()
             getContext().theme.resolveAttribute(
                 android.R.attr.selectableItemBackground,
@@ -181,12 +179,9 @@ class SlidingTabLayout
                 true,
             )
             textView.setBackgroundResource(outValue.resourceId)
-//        }
 
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.ICE_CREAM_SANDWICH) {
-            // If we're running on ICS or newer, enable all-caps to match the Action Bar tab style
+            // All-caps matches the Action Bar tab style.
             textView.isAllCaps = true
-//        }
 
             val padding = (TAB_VIEW_PADDING_DIPS * resources.displayMetrics.density).toInt()
             textView.setPadding(padding, padding, padding, padding)
