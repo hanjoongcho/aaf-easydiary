@@ -96,7 +96,7 @@ class PhotoHighlightFragment : Fragment() {
         pageCallbacksRegistered = false
         bannerHistory =
             (binding.bannerHistory as BannerViewPager<History>).apply {
-                setLifecycleRegistry(lifecycle)
+                registerLifecycleObserver(lifecycle)
                 adapter = HistoryAdapter()
                 setAutoPlay(arguments?.getBoolean(PhotoHighlightConstants.AUTO_PLAY) ?: false)
                 setInterval(3000)

@@ -26,7 +26,7 @@ fun <T> BannerViewPager<T>.applyDashboardRowStyle(
     revealWidth: Int = resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width),
     showIndicator: Boolean = true,
 ) {
-    setLifecycleRegistry(lifecycle)
+    registerLifecycleObserver(lifecycle)
     setAutoPlay(false)
     setCanLoop(false)
     setInterval(3000)
