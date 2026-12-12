@@ -4,7 +4,7 @@ import android.app.IntentService
 import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.WorkManager
-import com.simplemobiletools.commons.extensions.toast
+import me.blog.korn123.easydiary.extensions.toast
 import me.blog.korn123.easydiary.helper.NOTIFICATION_COMPRESS_COMPLETE_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_COMPRESS_ID
 import me.blog.korn123.easydiary.helper.NOTIFICATION_DECOMPRESS_ID

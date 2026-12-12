@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.simplemobiletools.commons.extensions.applyColorFilter
-import com.simplemobiletools.commons.extensions.getContrastColor
+import me.blog.korn123.easydiary.extensions.applyColorFilter
+import me.blog.korn123.easydiary.extensions.getContrastColor
 
 class MyFloatingActionButton : FloatingActionButton {
     constructor(context: Context) : super(context)

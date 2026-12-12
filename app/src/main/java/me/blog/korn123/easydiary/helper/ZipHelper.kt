@@ -13,7 +13,6 @@ import android.os.ParcelFileDescriptor
 import android.util.Log
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
-import com.simplemobiletools.commons.helpers.isOreoPlus
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.pendingIntentFlag
@@ -84,12 +83,10 @@ class ZipHelper(
         actionString: String,
     ): Notification {
         val notificationManager = context.getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
-        if (isOreoPlus()) {
-            val importance = NotificationManager.IMPORTANCE_DEFAULT
-            val mChannel = NotificationChannel("${NOTIFICATION_CHANNEL_ID}_zip_helper", context.getString(R.string.notification_channel_name_zip_helper), importance)
-            mChannel.description = NOTIFICATION_CHANNEL_DESCRIPTION
-            notificationManager.createNotificationChannel(mChannel)
-        }
+        val importance = NotificationManager.IMPORTANCE_DEFAULT
+        val mChannel = NotificationChannel("${NOTIFICATION_CHANNEL_ID}_zip_helper", context.getString(R.string.notification_channel_name_zip_helper), importance)
+        mChannel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+        notificationManager.createNotificationChannel(mChannel)
 
         mBuilder =
             NotificationCompat

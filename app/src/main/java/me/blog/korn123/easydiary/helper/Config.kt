@@ -8,13 +8,12 @@ import androidx.core.graphics.toColorInt
 import androidx.preference.PreferenceManager
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
-import com.simplemobiletools.commons.extensions.getSharedPrefs
-import com.simplemobiletools.commons.helpers.*
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DateTimeFormat
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
+import me.blog.korn123.easydiary.extensions.getSharedPrefs
 import java.security.KeyStore
 import java.util.*
 import me.blog.korn123.easydiary.domain.model.PhotoUri as PhotoUriDomain
@@ -68,6 +67,20 @@ class Config(
     var screenBackgroundColor: Int
         get() = prefs.getInt(SETTING_CARD_VIEW_BACKGROUND_COLOR, EASYDIARY_THEME_SCREEN_BACKGROUND_COLOR.toColorInt())
         set(screenBackgroundColor) = prefs.edit { putInt(SETTING_CARD_VIEW_BACKGROUND_COLOR, screenBackgroundColor) }
+
+    /**
+     * Version code of the release whose "what's new" the user has already seen.
+     *
+     * Also the marker for a fresh install: [me.blog.korn123.easydiary.extensions.checkWhatsNew] stores the current
+     * version on the first run instead of showing every release note the app ever had.
+     */
+    var lastVersion: Int
+        get() = prefs.getInt(LAST_VERSION, 0)
+        set(lastVersion) = prefs.edit { putInt(LAST_VERSION, lastVersion) }
+
+    var avoidWhatsNew: Boolean
+        get() = prefs.getBoolean(AVOID_WHATS_NEW, false)
+        set(avoidWhatsNew) = prefs.edit { putBoolean(AVOID_WHATS_NEW, avoidWhatsNew) }
 
     // / ------------------------------------------------------------------
     // / Awesome Application Factory legacy properties

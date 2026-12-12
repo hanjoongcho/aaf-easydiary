@@ -683,11 +683,55 @@ const val ATTACH_PHOTO_CARD_CONTENT_PADDING_DP = 0F
  *   AAFactory Legacy
  *
  ***************************************************************************************************/
+const val PERMISSION_CAMERA = 3
+const val PERMISSION_RECORD_AUDIO = 4
+const val PERMISSION_READ_CONTACTS = 5
+const val PERMISSION_WRITE_CONTACTS = 6
+const val PERMISSION_READ_CALENDAR = 7
+const val PERMISSION_WRITE_CALENDAR = 8
+const val PERMISSION_CALL_PHONE = 9
 const val PERMISSION_ACCESS_COARSE_LOCATION = 10
 const val PERMISSION_ACCESS_FINE_LOCATION = 11
 
 const val AAF_PIN_LOCK_PAUSE_MILLIS = "aaf_pin_lock_pause_millis"
 const val AAF_THEME_CHANGE = "aaf_theme_change"
+
+/***************************************************************************************************
+ *   Simple-Commons settings (moved out of the vendored com.simplemobiletools.commons copy, #359 4.2)
+ *
+ ***************************************************************************************************/
+
+/**
+ * Name of the SharedPreferences file that holds the theme and schedule settings below.
+ *
+ * The name is the on-disk format: changing it would hide every setting an installed app already wrote.
+ */
+const val PREFS_KEY = "Prefs"
+
+const val HOUR_MINUTES = 60
+const val DAY_MINUTES = 24 * HOUR_MINUTES
+const val MINUTE_SECONDS = 60
+const val HOUR_SECONDS = HOUR_MINUTES * 60
+const val DAY_SECONDS = DAY_MINUTES * 60
+
+// theme and whats-new preference keys
+const val TEXT_COLOR = "text_color"
+const val BACKGROUND_COLOR = "background_color"
+const val PRIMARY_COLOR = "primary_color_2"
+const val SETTING_CARD_VIEW_BACKGROUND_COLOR = "setting_card_view_background_color"
+const val USE_24_HOUR_FORMAT = "use_24_hour_format"
+const val SUNDAY_FIRST = "sunday_first"
+const val LAST_VERSION = "last_version"
+const val AVOID_WHATS_NEW = "avoid_whats_new"
+
+// day bits of a schedule, Monday first
+const val MONDAY_BIT = 1
+const val TUESDAY_BIT = 2
+const val WEDNESDAY_BIT = 4
+const val THURSDAY_BIT = 8
+const val FRIDAY_BIT = 16
+const val SATURDAY_BIT = 32
+const val SUNDAY_BIT = 64
 
 /***************************************************************************************************
  *   Dev

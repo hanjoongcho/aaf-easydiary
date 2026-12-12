@@ -1,6 +1,4 @@
-package com.simplemobiletools.commons.extensions
-
-import java.util.*
+package me.blog.korn123.easydiary.extensions
 
 fun <T> ArrayList<T>.moveLastItemToFront() {
     val last = removeAt(size - 1)

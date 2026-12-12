@@ -6,19 +6,24 @@ import android.app.Activity
 import android.app.Dialog
 import android.app.NotificationManager
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Point
+import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
+import android.os.Looper
 import android.provider.Settings
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
@@ -26,6 +31,7 @@ import android.widget.AdapterView
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -43,8 +49,7 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
-import com.simplemobiletools.commons.extensions.baseConfig
-import com.simplemobiletools.commons.models.Release
+import com.simplemobiletools.commons.views.MyTextView
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
@@ -53,6 +58,8 @@ import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.EasyDiaryActivity
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
 import me.blog.korn123.easydiary.adapters.SymbolPagerAdapter
+import me.blog.korn123.easydiary.databinding.DialogTitleBinding
+import me.blog.korn123.easydiary.dialogs.Release
 import me.blog.korn123.easydiary.dialogs.WhatsNewDialog
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.enums.DialogMode
@@ -358,19 +365,19 @@ fun Activity.checkWhatsNew(
 ) {
     when (applyFilter) {
         true -> {
-            if (baseConfig.lastVersion == 0) {
-                baseConfig.lastVersion = currVersion
+            if (config.lastVersion == 0) {
+                config.lastVersion = currVersion
                 return
             }
 
             val newReleases = arrayListOf<Release>()
-            releases.filterTo(newReleases) { it.id > baseConfig.lastVersion }
+            releases.filterTo(newReleases) { it.id > config.lastVersion }
 
-            if (newReleases.isNotEmpty() && !baseConfig.avoidWhatsNew) {
+            if (newReleases.isNotEmpty() && !config.avoidWhatsNew) {
                 WhatsNewDialog(this, newReleases)
             }
 
-            baseConfig.lastVersion = currVersion
+            config.lastVersion = currVersion
         }
 
         false -> {
@@ -743,3 +750,96 @@ fun Activity.isGmsOrLabFlavor(): Boolean = !BuildConfig.IS_FOSS
 fun Activity.isFossFlavor(): Boolean = BuildConfig.IS_FOSS
 
 fun Activity.isLabFlavor(): Boolean = BuildConfig.IS_LAB
+
+fun Activity.toast(
+    id: Int,
+    length: Int = Toast.LENGTH_SHORT,
+) {
+    if (isOnMainThread()) {
+        showToast(this, id, length)
+    } else {
+        runOnUiThread {
+            showToast(this, id, length)
+        }
+    }
+}
+
+fun Activity.toast(
+    msg: String,
+    length: Int = Toast.LENGTH_SHORT,
+) {
+    if (isOnMainThread()) {
+        showToast(this, msg, length)
+    } else {
+        runOnUiThread {
+            showToast(this, msg, length)
+        }
+    }
+}
+
+private fun showToast(
+    activity: Activity,
+    messageId: Int,
+    length: Int,
+) {
+    if (!activity.isActivityDestroyed()) {
+        Toast.makeText(activity.applicationContext, messageId, length).show()
+    }
+}
+
+private fun showToast(
+    activity: Activity,
+    message: String,
+    length: Int,
+) {
+    if (!activity.isActivityDestroyed()) {
+        Toast.makeText(activity.applicationContext, message, length).show()
+    }
+}
+
+fun Activity.isActivityDestroyed() = isDestroyed
+
+fun isOnMainThread() = Looper.myLooper() == Looper.getMainLooper()
+
+fun Activity.copyToClipboard(text: String) {
+    val clip = ClipData.newPlainText(getString(R.string.simple_commons), text)
+    (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
+    toast(R.string.value_copied_to_clipboard)
+}
+
+fun Activity.setupDialogStuff(
+    view: View,
+    dialog: AlertDialog,
+    titleId: Int = 0,
+    callback: (() -> Unit)? = null,
+) {
+    if (isActivityDestroyed()) {
+        return
+    }
+
+    if (view is ViewGroup) {
+        updateTextColors(view)
+    } else if (view is MyTextView) {
+        view.setColors(config.textColor, getAdjustedPrimaryColor(), config.backgroundColor)
+    }
+
+    dialog.apply {
+        setView(view)
+        requestWindowFeature(Window.FEATURE_NO_TITLE)
+        if (titleId != 0) {
+            val binding = DialogTitleBinding.inflate(layoutInflater)
+            binding.dialogTitleTextview.apply {
+                setText(titleId)
+                setTextColor(config.textColor)
+            }
+            setCustomTitle(binding.dialogTitleTextview)
+        }
+        setCanceledOnTouchOutside(true)
+        show()
+        getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(config.textColor)
+        getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(config.textColor)
+        getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(config.textColor)
+        window!!.setBackgroundDrawable(ColorDrawable(config.backgroundColor))
+    }
+    callback?.invoke()
+}

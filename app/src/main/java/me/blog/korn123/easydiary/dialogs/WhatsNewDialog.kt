@@ -4,9 +4,8 @@ import android.app.Activity
 import androidx.appcompat.app.AlertDialog
 import android.view.LayoutInflater
 import android.widget.TextView
-import com.simplemobiletools.commons.extensions.setupDialogStuff
-import com.simplemobiletools.commons.models.Release
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.setupDialogStuff
 
 class WhatsNewDialog(val activity: Activity, val releases: List<Release>) {
     init {

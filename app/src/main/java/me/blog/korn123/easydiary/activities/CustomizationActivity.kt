@@ -8,13 +8,13 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.simplemobiletools.commons.dialogs.ColorPickerDialog
-import com.simplemobiletools.commons.extensions.setBackgroundWithStroke
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ActivityCustomizationBinding
+import me.blog.korn123.easydiary.dialogs.ColorPickerDialog
 import me.blog.korn123.easydiary.dialogs.LineColorPickerDialog
 import me.blog.korn123.easydiary.enums.Launcher
 import me.blog.korn123.easydiary.extensions.*
+import me.blog.korn123.easydiary.extensions.setBackgroundWithStroke
 import me.blog.korn123.easydiary.helper.*
 import me.blog.korn123.easydiary.utils.FontUtils
 

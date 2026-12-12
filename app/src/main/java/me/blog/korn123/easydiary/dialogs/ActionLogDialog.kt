@@ -4,9 +4,9 @@ import android.app.Activity
 import android.view.LayoutInflater
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import com.simplemobiletools.commons.extensions.setupDialogStuff
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.ActionLog as ActionLogDomain
+import me.blog.korn123.easydiary.extensions.setupDialogStuff
 
 class ActionLogDialog(
     val activity: Activity,
