@@ -118,7 +118,7 @@ classDiagram
 | `fontName`, `fontSize` | TEXT / REAL | | 일기별 글꼴 설정 |
 | `isAllDay` | INTEGER | NOT NULL | 종일 일기 여부 |
 | `isEncrypt` | INTEGER | NOT NULL | 암호화 일기 여부 |
-| `encryptKeyHash` | TEXT | nullable | 암호화에 쓴 비밀번호의 SHA-256 |
+| `encryptKeyHash` | TEXT | nullable | #359 4.1 이전 일기의 PIN 검증용 SHA-256(솔트 없음). 새로 저장하는 일기는 `null`이고, PIN은 일기를 실제로 복호화해 확인합니다 |
 | `isSelected` | INTEGER | NOT NULL | 목록 다중 선택 상태 |
 | `isHoliday` | INTEGER | NOT NULL | 공휴일 표시 |
 | `loc_address`, `loc_latitude`, `loc_longitude` | TEXT / REAL / REAL | nullable | `LocationEntity`를 `@Embedded(prefix = "loc_")`로 펼친 컬럼 |
