@@ -659,13 +659,15 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             }
 
             workMode == DiaryReadingConstants.DECRYPTION -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    when (fragment.isValidPassword(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
                             if (decMode1.isChecked) {
-                                fragment.decryptDataOnce(newInputPass)
+                                fragment.decryptDataOnce(submittedPass)
                             } else {
-                                fragment.decryptData(newInputPass)
+                                fragment.decryptData(submittedPass)
                             }
                             popupWindow.dismiss()
                             clearHoldOrientation()
@@ -675,15 +677,16 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
             workMode == DiaryReadingConstants.EDITING -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    when (fragment.isValidPassword(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
-                            callback?.invoke(newInputPass)
+                            callback?.invoke(submittedPass)
                             popupWindow.dismiss()
                             clearHoldOrientation()
                         }
@@ -692,15 +695,16 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
             workMode == DiaryReadingConstants.PDF_EXPORT -> {
+                val submittedPass = newInputPass
+                newInputPass = String.EMPTY
                 lifecycleScope.launch {
-                    when (fragment.isValidPassword(newInputPass)) {
+                    when (fragment.isValidPassword(submittedPass)) {
                         true -> {
-                            callback?.invoke(newInputPass)
+                            callback?.invoke(submittedPass)
                             popupWindow.dismiss()
                             clearHoldOrientation()
                         }
@@ -709,7 +713,6 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             guideMessage.text = getString(R.string.diary_pin_number_verification_error)
                         }
                     }
-                    newInputPass = String.EMPTY
                 }
             }
 
