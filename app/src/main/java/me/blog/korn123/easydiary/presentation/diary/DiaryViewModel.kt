@@ -11,9 +11,6 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -44,13 +41,14 @@ import me.blog.korn123.easydiary.helper.PhotoHighlightState
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.OnThisDayUtils
+import me.blog.korn123.easydiary.utils.PhotoHighlightUtils
 import java.io.File
 import java.text.MessageFormat
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.time.YearMonth
-import java.util.Calendar
+import java.time.ZoneId
 import javax.inject.Inject
-import kotlin.system.measureTimeMillis
 
 @HiltViewModel
 class DiaryViewModel
@@ -87,118 +85,64 @@ class DiaryViewModel
          * Every entry is scanned once for the photo days the banner lines up, oldest first. An entry-less database
          * and a database without photos both end as an empty list: the manager turns that into a finished answer so
          * the screens stop waiting instead of showing an empty banner area until the app restarts.
+         *
+         * Which day each period shows is decided by [PhotoHighlightUtils] in calendar days, so the hour the scan runs
+         * at cannot change the result (issue #408).
          */
         private suspend fun calculatePhotoHighlight(): List<History> {
             val startTime = System.currentTimeMillis()
-            var totalHistoryCount = 0
             Log.i(AAF_TEST, "updateHistory start from ViewModel")
 
-            return coroutineScope {
-                val oldestDiary = findOldestDiary() ?: return@coroutineScope emptyList()
-                val historyItems = mutableListOf<History>()
-                val oneDayMillis: Long = 1000 * 60 * 60 * 24
-                val oneYearDays = 365
-                val betweenMillis = System.currentTimeMillis().minus(oldestDiary.currentTimeMillis)
-                val betweenDays = betweenMillis / oneDayMillis
+            val oldestDiary = findOldestDiary() ?: return emptyList()
+            val allDiaries = findDiary(null)
 
-                val allDiaries = findDiary(null)
+            val zone = ZoneId.systemDefault()
+            val today = LocalDate.now(zone)
+            val oldestDate = PhotoHighlightUtils.dateOf(oldestDiary, zone) ?: today
+            val highlights = PhotoHighlightUtils.highlights(today, oldestDate, allDiaries, zone)
 
-                val deferredHistories = mutableListOf<kotlinx.coroutines.Deferred<List<History>>>()
+            val historyItems = mutableListOf<History>()
+            highlights.forEach { highlight ->
+                val historyTag =
+                    if (highlight.period.isYearly) {
+                        MessageFormat.format(
+                            app.getString(R.string.yearly_highlight_tag),
+                            highlight.period.yearsAgo,
+                        )
+                    } else {
+                        MessageFormat.format(
+                            app.getString(R.string.monthly_highlight_tag),
+                            highlight.period.monthsAgo,
+                        )
+                    }
 
-                fun fetchHistoryForPeriod(
-                    pastMillis: Long,
-                    historyTag: String,
-                ): List<History> {
-                    val periodHistories = mutableListOf<History>()
-                    val defaultDayBuffer = 1
-                    val noDataDayBufferMaxLoop = 3
-                    val elapsedTime =
-                        measureTimeMillis {
-                            val maxBufferMillis =
-                                pastMillis.plus((defaultDayBuffer + noDataDayBufferMaxLoop) * oneDayMillis)
-
-                            val diaryItems =
-                                allDiaries
-                                    .filter { it.currentTimeMillis in pastMillis..maxBufferMillis }
-                                    .sortedBy { it.currentTimeMillis }
-
-                            if (diaryItems.isNotEmpty()) {
-                                val targetDate = diaryItems.first().currentTimeMillis
-                                diaryItems
-                                    .filter { it.currentTimeMillis <= targetDate + oneDayMillis }
-                                    .forEach { diary ->
-                                        diary.photoUrisWithEncryptionPolicy()?.forEach { photoUri ->
-                                            periodHistories.add(
-                                                History(
-                                                    historyTag,
-                                                    DateUtils.getDateStringFromTimeMillis(
-                                                        diary.dateAnchorTimeMillis(),
-                                                        SimpleDateFormat.FULL,
-                                                    ),
-                                                    if (diary.isEncrypt) {
-                                                        ""
-                                                    } else {
-                                                        EasyDiaryUtils.getApplicationDataDirectory(
-                                                            app,
-                                                        ) + photoUri.getFilePath()
-                                                    },
-                                                    diary.diaryId,
-                                                ),
-                                            )
-                                        }
-                                    }
-                            }
-                        }
-                    Log.i(AAF_TEST, "[$totalHistoryCount] fetchHistoryForPeriod end: ${elapsedTime}ms")
-                    totalHistoryCount++
-                    return periodHistories
-                }
-
-                for (i in 1..11) {
-                    val pastMills = EasyDiaryUtils.convDateToTimeMillis(Calendar.MONTH, i.unaryMinus())
-                    if (oldestDiary.currentTimeMillis < pastMills) {
-                        deferredHistories.add(
-                            async {
-                                fetchHistoryForPeriod(
-                                    pastMills,
-                                    MessageFormat.format(
-                                        app.getString(R.string.monthly_highlight_tag),
-                                        i,
-                                    ),
-                                )
-                            },
+                highlight.diaries.forEach { diary ->
+                    diary.photoUrisWithEncryptionPolicy()?.forEach { photoUri ->
+                        historyItems.add(
+                            History(
+                                historyTag,
+                                DateUtils.getDateStringFromTimeMillis(
+                                    diary.dateAnchorTimeMillis(),
+                                    SimpleDateFormat.FULL,
+                                ),
+                                if (diary.isEncrypt) {
+                                    ""
+                                } else {
+                                    EasyDiaryUtils.getApplicationDataDirectory(app) + photoUri.getFilePath()
+                                },
+                                diary.diaryId,
+                            ),
                         )
                     }
                 }
-
-                if (betweenDays > oneYearDays) {
-                    for (i in 1..(betweenDays / oneYearDays).toInt()) {
-                        val pastMills =
-                            EasyDiaryUtils.convDateToTimeMillis(Calendar.YEAR, i.unaryMinus())
-                        deferredHistories.add(
-                            async {
-                                fetchHistoryForPeriod(
-                                    pastMills,
-                                    MessageFormat.format(
-                                        app.getString(R.string.yearly_highlight_tag),
-                                        i,
-                                    ),
-                                )
-                            },
-                        )
-                    }
-                }
-
-                val results = deferredHistories.awaitAll()
-                results.forEach { historyItems.addAll(it) }
-                historyItems.reverse()
-                Log.i(
-                    AAF_TEST,
-                    "[totalHistoryCount: $totalHistoryCount] updateHistory step-02 finished time in ViewModel: ${System.currentTimeMillis() - startTime}",
-                )
-
-                return@coroutineScope historyItems
             }
+            historyItems.reverse()
+            Log.i(
+                AAF_TEST,
+                "[highlight count: ${highlights.size}] updateHistory step-02 finished time in ViewModel: ${System.currentTimeMillis() - startTime}",
+            )
+
+            return historyItems
         }
 
         fun invalidatePhotoHighlightCache() {
