@@ -76,7 +76,7 @@ The title and body of that entry, so a leaked backup does not hold them as plain
 No. The PIN is not stored anywhere in recoverable form, by design.
 
 **Does an encrypted entry stay encrypted in a backup?**
-Yes. The backup holds the ciphertext and the hash of the PIN; the same PIN opens it on the new phone.
+Yes. The backup holds the ciphertext as it is, and the same 6-digit PIN opens it on the new phone. An entry written before v1.4.360 also brings the SHA-256 of its PIN along, which is what that older version compares against; from v1.4.360 no hash is stored at all and the PIN is proven by decrypting the entry.
 
 ## Backup and restore
 
@@ -100,6 +100,9 @@ No. Neither the app's backup nor (since v1.4.358) Android's own backup carries t
 
 **I forgot my backup password. Can I open the file?**
 No. Use an unencrypted backup you made earlier, or accept the loss. Passwords are never stored in a recoverable form.
+
+**How many backups does a backup schedule keep?**
+A full backup into an external folder that creates a new file on every run can be told to keep **every** archive or only the latest **3, 5 or 10** (**Backups to keep** on the schedule dialog, since v1.4.359). The older archives are deleted only after the new one has been written, and only files the app named `easy_diary_yyyyMMdd_HHmmss.zip` are counted. The database backups a schedule keeps in the app's own storage are not pruned — **Delete backup file** clears those.
 
 **Why does Android's own backup not restore my diary properly?**
 Android's cloud backup has a 25 MB per-app quota and does not include your photo folder. For a diary of any size, use the app's own backup.
@@ -156,10 +159,16 @@ Yes, since v1.4.359. Open the symbol picker in the editor, choose a tab, tap the
 Yes, a diary widget you add like any other.
 
 **Can I search?**
-Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter.
+Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter. The tag row keeps **All** at its front and ends with a search chip that opens **All tags**, where every tag you use is listed and can be searched (v1.4.360).
 
 **Does it support D-Day countdowns?**
-Yes, as cards on the dashboard (BETA), with an elapsed-days badge on diary cards if you turn it on.
+Yes, as cards on the dashboard (BETA), with an elapsed-days badge on the diary cards and on the reading screen if you turn it on.
+
+**Can I see only the unfinished tasks?**
+Yes. While an entry carries a TODO or DOING symbol, the main toolbar shows a chip with the number of them (**Incomplete Tasks: N**); tap it to read only those entries. With none, the toolbar subtitle says **No tasks in progress** (v1.4.359).
+
+**Why are photos from years ago on my main screen?**
+That is the photo highlight banner. It shows the photos of the same day a month or a year back — one line for each of the last eleven months and one for each year back to your oldest entry, labelled **3 Months Ago**, **2 Years Ago** and so on; when that exact day has no photo it uses the nearest photo day within three days. Settings → Basic Settings turns it on for the main screen and for the dashboard separately.
 
 **How do I report a bug or ask for a feature?**
 [Open an issue](https://github.com/hanjoongcho/aaf-easydiary/issues/new). Include the app version (Settings → Application Information), your Android version and device, and the steps to reproduce. Or email hanjoongcho@gmail.com.
