@@ -116,7 +116,6 @@ class DiaryEditingActivity : BaseDiaryEditingActivity() {
                                             encryptionPass,
                                         ),
                                     isEncrypt = true,
-                                    encryptKeyHash = JasyptUtils.sha256(encryptionPass),
                                     symbolSequence = selectedItemPosition,
                                     isAllDay = binding.partialEditContents.allDay.isChecked,
                                     photoUris = photoUris.map { it },
