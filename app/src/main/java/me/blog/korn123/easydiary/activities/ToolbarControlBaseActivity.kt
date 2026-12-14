@@ -33,8 +33,12 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
     /** Where the running (or finished) animation is heading; `null` until the bar first moves. */
     private var targetTranslationY: Float? = null
 
-    /** Distance the list has to travel one way before the bar follows it (see [updateToolbarVisibility]). */
-    private val toolbarToggleDistance: Float by lazy { dpToPixel(6F).toFloat() }
+    /**
+     * Distance the list has to travel one way before the bar follows it (see [updateToolbarVisibility]).
+     * Twice the 8 dp touch slop a finger has to cover before a list scrolls at all, so neither the
+     * pixels a resting finger moves nor a drag that is slowly coming to a stop toggles the bar.
+     */
+    private val toolbarToggleDistance: Float by lazy { dpToPixel(16F).toFloat() }
 
     /** Distance the list has travelled in the direction it is moving now; a turn of the direction drops it. */
     private var scrollDelta = 0F
@@ -94,9 +98,20 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
      *
      * Both directions only start an animation when the bar is not already on its way to that side, so
      * the 500 ms slide a deliberate scroll starts runs uninterrupted.
+     *
+     * Nothing is measured while that slide runs. `moveToolbar()` moves `mainHolder` under the finger
+     * the list is scrolled against, so a list that is still being touched reports the content moving
+     * the other way although the gesture never turned around. Following those reports made the bar
+     * come back the moment the slide had passed the threshold and slide away again right after, with
+     * the fast scrollbar going along with it. The slide ends with a clean [scrollDelta], and the next
+     * toggle is measured from there (issue #410).
      */
     private fun updateToolbarVisibility(dy: Int) {
         if (keypadIsShown()) {
+            scrollDelta = 0F
+            return
+        }
+        if (valueAnimator?.isRunning == true) {
             scrollDelta = 0F
             return
         }
