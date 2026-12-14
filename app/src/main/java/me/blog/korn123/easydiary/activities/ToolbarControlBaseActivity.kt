@@ -19,8 +19,8 @@ import kotlin.math.abs
  * brings it back when the list is scrolled down.
  *
  * The direction is read from every [RecyclerView.OnScrollListener.onScrolled] report, so the app bar
- * starts sliding away as soon as the content moves up under the finger and slides back in on the
- * first movement the other way, before the gesture ends.
+ * starts sliding away once the content has moved up under the finger and slides back in once the list
+ * has travelled down a little the other way, before the gesture ends.
  */
 abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity() {
     protected lateinit var binding: ActivityDiaryMainBinding
@@ -32,6 +32,12 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
 
     /** Where the running (or finished) animation is heading; `null` until the bar first moves. */
     private var targetTranslationY: Float? = null
+
+    /** Distance the list has to travel one way before the bar follows it (see [updateToolbarVisibility]). */
+    private val toolbarToggleDistance: Float by lazy { dpToPixel(6F).toFloat() }
+
+    /** Distance the list has travelled in the direction it is moving now; a turn of the direction drops it. */
+    private var scrollDelta = 0F
 
     private val toolbarScrollListener =
         object : RecyclerView.OnScrollListener() {
@@ -75,18 +81,31 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
     protected abstract fun createScrollable(): S
 
     /**
-     * Hides the toolbar while the list keeps moving up and shows it again as soon as the list moves
-     * down ([dy]). Scrolling with the keyboard open does not change the toolbar, which would look
-     * like a jump while the list is resized.
+     * Hides the toolbar while the list keeps moving up and shows it again when the list moves down
+     * ([dy]). Scrolling with the keyboard open does not change the toolbar, which would look like a
+     * jump while the list is resized.
      *
-     * `onScrolled` runs on every frame of a scroll, so both directions only start an animation when
-     * the bar is not already on its way to that side; the 500 ms slide then runs uninterrupted.
+     * `onScrolled` runs on every frame of a scroll, including the one or two pixels a finger resting
+     * on a list moves it back and forth, and following every one of those reports made the bar hide
+     * and show again every other frame (issue #410). Only the distance the list travels one way
+     * counts, a turn of the direction drops the distance gathered so far, and the bar moves once that
+     * distance passes [toolbarToggleDistance]. A touch that stays in place therefore never moves the
+     * bar, and with it never recolours the status bar.
+     *
+     * Both directions only start an animation when the bar is not already on its way to that side, so
+     * the 500 ms slide a deliberate scroll starts runs uninterrupted.
      */
     private fun updateToolbarVisibility(dy: Int) {
-        if (keypadIsShown()) return
+        if (keypadIsShown()) {
+            scrollDelta = 0F
+            return
+        }
+        if (dy == 0) return
+        if ((scrollDelta > 0F) != (dy > 0)) scrollDelta = 0F
+        scrollDelta += dy
         when {
-            dy > 0 -> if (toolbarIsShown()) hideToolbar()
-            dy < 0 -> if (toolbarIsHidden()) showToolbar()
+            scrollDelta > toolbarToggleDistance -> if (toolbarIsShown()) hideToolbar()
+            scrollDelta < -toolbarToggleDistance -> if (toolbarIsHidden()) showToolbar()
         }
     }
 
@@ -138,16 +157,21 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
 
     private fun showToolbar() {
         moveToolbar(0F)
-//        if (config.enableCardViewPolicy) binding.searchCard.useCompatPadding = true
-        updateStatusBarAppearance()
     }
 
     private fun hideToolbar() {
-        val translationY = -(binding.appBar.height).toFloat()
-        moveToolbar(translationY)
-//        binding.searchCard.useCompatPadding = false
-        updateStatusBarAppearance(android.graphics.Color.WHITE)
+        moveToolbar(-(binding.appBar.height).toFloat())
     }
+
+    /**
+     * Whether the bar has slid so far that the list shows through the status bar area.
+     *
+     * The bar takes the status bar room as its top padding, so its colour still covers the status
+     * bar until only the toolbar part of it is left ([translationY] past the height left below that
+     * padding). That is where the status bar has to switch to the colour it takes over the list.
+     */
+    private fun toolbarIsAwayFromStatusBar(translationY: Float): Boolean =
+        -translationY >= (binding.appBar.height - binding.appBar.paddingTop).toFloat()
 
     private fun moveToolbar(toTranslationY: Float) {
         // The bar is already sliding to (or resting at) this position: leave the running animation
@@ -157,6 +181,8 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
         }
 
         targetTranslationY = toTranslationY
+        // The bar has taken this move; the distance for the next one is measured from here.
+        scrollDelta = 0F
         if (abs(binding.appBar.translationY - toTranslationY) < 0.1f) {
             return
         }
@@ -166,6 +192,13 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
         valueAnimator =
             ValueAnimator.ofFloat(binding.appBar.translationY, toTranslationY).apply {
                 duration = 500
+
+                // The status bar colour of this slide. The bar recolours the status bar when it is
+                // actually past the status bar area (see toolbarIsAwayFromStatusBar()), not when it
+                // starts moving to hide, so a slide that is turned around before it gets there
+                // leaves the status bar as it was. The value stays inside the animator, so every
+                // slide applies the colour for where the bar is when it starts.
+                var statusBarFollowsHiddenToolbar: Boolean? = null
                 addUpdateListener { animation ->
                     val translationY = animation.animatedValue as Float
                     binding.appBar.translationY = translationY
@@ -173,6 +206,15 @@ abstract class ToolbarControlBaseActivity<S : RecyclerView> : EasyDiaryActivity(
                     val lp = binding.mainHolder.layoutParams as CoordinatorLayout.LayoutParams
                     lp.height = (-translationY).toInt() + getScreenHeight() - lp.topMargin - binding.appBar.height
                     binding.mainHolder.requestLayout()
+                    val toolbarIsAway = toolbarIsAwayFromStatusBar(translationY)
+                    if (toolbarIsAway != statusBarFollowsHiddenToolbar) {
+                        statusBarFollowsHiddenToolbar = toolbarIsAway
+                        if (toolbarIsAway) {
+                            updateStatusBarAppearance(android.graphics.Color.WHITE)
+                        } else {
+                            updateStatusBarAppearance()
+                        }
+                    }
                 }
                 addListener(
                     object : AnimatorListenerAdapter() {
