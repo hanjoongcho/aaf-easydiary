@@ -1,5 +1,7 @@
 # FAQ
 
+> **This page has moved.** Since v1.4.361 the English FAQ is kept at [docs/faq/faq_en.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_en.md). This root copy stays for app versions up to v1.4.360, which still read it.
+
 **English** · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/FAQs_ko.md)
 
 Short answers to the questions that come up most. Each answer links to the page that explains it in full.

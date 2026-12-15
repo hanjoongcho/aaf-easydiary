@@ -25,7 +25,7 @@ As of 2023, user manuals are available on Notion and YouTube.
 
 ## Documentation
 * [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
-* [FAQ](https://github.com/hanjoongcho/aaf-easydiary/wiki/FAQ)
+* [FAQ](./docs/faq/faq_en.md) — short answers to the questions that come up most
 * [Build Guide](./docs/build-guide.en.md) — requirements, the four flavors, signing, and the build, test and Room schema steps
 * [ADR and Diagram Guide](./docs/adr/README.en.md) — how architecture decisions and diagrams are recorded
 

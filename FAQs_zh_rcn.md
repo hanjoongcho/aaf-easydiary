@@ -1,5 +1,7 @@
 # Easy Diary 的常见问题及解答
 
+> **本页面已迁移。** 从 v1.4.361 起，简体中文 FAQ 位于 [docs/faq/faq_zh_rcn.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_zh_rcn.md)。此根目录文件为 v1.4.360 及更早版本的应用保留，这些版本仍读取本文件。
+
 这是 Easy Diary 的常见问题列表，旨在用作自助服务实用程序文档。 该文档为了帮助Easy Diary的新用户或现有用户。本文档可能会时时更新，以适应软件的所有新的开发或更改。
 
 ---

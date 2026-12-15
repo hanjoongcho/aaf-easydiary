@@ -22,7 +22,8 @@ Those documents sit on two levels, and only the first one is the source:
 | `docs/build-guide.en.md`, `docs/build-guide.ko.md` | Build guide in English and Korean: requirements, the four flavors and their symbol/icon scope, signing, the FOSS and GMS build commands, tests, CI, the Room schema workflow, troubleshooting |
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/adr/README.en.md` and `docs/adr/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
-| `FAQs.md`, `FAQs_ko.md`, `FAQs_zh_rcn.md` | FAQ text, which the released app also reads from `master` through its `faq_url` strings |
+| `docs/faq/faq_en.md`, `docs/faq/faq_ko.md`, `docs/faq/faq_zh_rcn.md` | FAQ text in English, Korean and Simplified Chinese, which the released app reads from `master` through its `faq_url` strings |
+| `FAQs.md`, `FAQs_ko.md`, `FAQs_zh_rcn.md` | A legacy mirror of the same FAQ, kept at the repository root for the app versions up to v1.4.360 whose `faq_url` still points there; nothing is decided here that `docs/faq/` does not say |
 | `PRIVACY.md`, `PRIVACY_ko.md` | Privacy policy |
 | `THIRDPARTY.md`, `LICENSE` | Licenses, including the attribution terms of the third-party icon packs |
 
