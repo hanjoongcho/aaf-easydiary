@@ -136,7 +136,7 @@
 구글드라이브 백업, 캘린더 스케줄, 앱 안의 매뉴얼·개인정보 처리방침을 열 때만 필요합니다. 나머지는 오프라인에서 동작합니다.
 
 **개인정보 처리방침은 어디에 있나요?**
-[Privacy_ko.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy_ko.md) · [English](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy.md)
+[PRIVACY_ko.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY_ko.md) · [English](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY.md)
 
 ## 기능과 잡다한 것
 

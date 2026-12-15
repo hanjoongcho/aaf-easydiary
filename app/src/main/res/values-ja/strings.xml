@@ -891,7 +891,7 @@
     <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
     <string name="privacy_policy_title">個人情報保護方針</string>
     <string name="privacy_policy_description">Easy Diaryにおける個人情報の保護方針です。</string>
-    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
+    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
     <string name="diary_symbol">日記のシンボル</string>
     <string name="diary_symbol_guide_message">今日の天気や日記の内容に一致するシンボルを選択しましょう。</string>
     <string name="diary_symbol_search_hint">シンボル名を入力するか選択してください。</string>

@@ -136,7 +136,7 @@ No. There is no analytics and no account. What leaves the phone is what you send
 Only for Google Drive backup, the calendar schedule, and opening the in-app manual or privacy policy. Everything else works offline.
 
 **Where is the privacy policy?**
-[Privacy.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy.md) · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy_ko.md)
+[PRIVACY.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY.md) · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY_ko.md)
 
 ## Features and odds and ends
 

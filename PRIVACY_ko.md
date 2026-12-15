@@ -1,4 +1,4 @@
-## 이지 다이어리 개인정보 보호정책 [(English)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/Privacy.md)
+## 이지 다이어리 개인정보 보호정책 [(English)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY.md)
 ![](https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/app/src/main/res/mipmap-xxhdpi/ic_launcher.png)   
 
 v2026.12.03-01   

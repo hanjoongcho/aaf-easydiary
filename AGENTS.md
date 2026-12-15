@@ -23,7 +23,7 @@ Those documents sit on two levels, and only the first one is the source:
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/README.en.md` and `docs/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
 | `FAQs.md`, `FAQs_ko.md`, `FAQs_zh_rcn.md` | FAQ text, which the released app also reads from `master` through its `faq_url` strings |
-| `Privacy.md`, `Privacy_ko.md` | Privacy policy |
+| `PRIVACY.md`, `PRIVACY_ko.md` | Privacy policy |
 | `THIRDPARTY.md`, `LICENSE` | Licenses, including the attribution terms of the third-party icon packs |
 
 ### 1.2 Derived and guidance documents
