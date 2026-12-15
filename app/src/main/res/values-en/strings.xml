@@ -828,6 +828,17 @@
         Backup schedules can keep the latest 3, 5 or 10
     </string>
 
+    <string name="release_360">
+        v1.4.360.202612150 / 2026.12.15\n
+        Tag filter: All stays first, a search chip lists every tag\n
+        Photo highlights: no empty banner, each period shows its own day\n
+        No status bar flicker or toolbar shake when the list is touched\n
+        The bottom sheet reopens as you left it, and a backup keeps it\n
+        The symbol picker bar searches every symbol, custom ones too\n
+        Tap an attached photo to view it full size or delete it\n
+        Dashboard rows page one card at a time
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

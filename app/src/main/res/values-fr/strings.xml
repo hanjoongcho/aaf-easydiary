@@ -828,6 +828,17 @@
         Sauvegarde complète : ne garder que les 3, 5 ou 10 dernières
     </string>
 
+    <string name="release_360">
+        v1.4.360.202612150 / 2026.12.15\n
+        Filtre d\'étiquettes : Tout en tête, puce de recherche\n
+        Photos marquantes : sans bannière vide, chaque période son jour\n
+        Toucher la liste ne fait plus clignoter la barre d\'état\n
+        Le panneau inférieur rouvre comme laissé, copie comprise\n
+        Le sélecteur cherche tous les symboles, y compris les vôtres\n
+        Toucher une photo jointe : plein écran, supprimer, annuler\n
+        Classement, graphiques, sauvegardes : une carte à la fois
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

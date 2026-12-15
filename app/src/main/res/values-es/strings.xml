@@ -828,6 +828,17 @@
         Una copia completa puede guardar solo las últimas 3, 5 o 10
     </string>
 
+    <string name="release_360">
+        v1.4.360.202612150 / 2026.12.15\n
+        Filtro de etiquetas: Todo primero, un chip de búsqueda\n
+        Fotos destacadas: sin banner vacío, cada periodo con su día\n
+        Tocar la lista ya no hace parpadear la barra de estado\n
+        El panel inferior abre como lo dejaste y la copia lo guarda\n
+        El selector busca todos los símbolos, también los propios\n
+        Toca una foto adjunta para verla completa, borrar o cancelar\n
+        Ranking, gráficos y copias pasan de una tarjeta a la vez
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

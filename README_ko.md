@@ -83,7 +83,7 @@ PIN 번호나 지문 인식이 일기와, 폰을 든 다른 사람 사이를 갈
 
 백업 및 복구, 잠금, 심벌·태그, 스케줄은 **[위키 홈](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에 자세히 정리되어 있습니다.
 
-## 미리보기 (v1.4.359.202612110 ~ 현재)
+## 미리보기 (v1.4.360.202612150 ~ 현재)
 ### 개요
 https://github.com/user-attachments/assets/ce00f5bf-701d-4a02-ade7-0db7234e8a10
 

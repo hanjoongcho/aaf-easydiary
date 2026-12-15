@@ -828,6 +828,17 @@
         Un backup completo può conservare solo gli ultimi 3, 5 o 10
     </string>
 
+    <string name="release_360">
+        v1.4.360.202612150 / 2026.12.15\n
+        Filtro tag: Tutti resta in testa, chip di ricerca per tutti\n
+        Foto in evidenza: niente banner vuoto, ogni periodo il suo giorno\n
+        Toccare la lista non fa più lampeggiare la barra di stato\n
+        Il pannello inferiore riapre come lasciato, backup incluso\n
+        La barra del selettore cerca tutti i simboli, anche i tuoi\n
+        Tocca una foto allegata: grandezza piena, elimina o annulla\n
+        Classifica, grafici e backup: una scheda alla volta
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

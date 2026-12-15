@@ -828,6 +828,17 @@
         Geplante Vollbackups: nur die letzten 3, 5 oder 10 behalten
     </string>
 
+    <string name="release_360">
+        v1.4.360.202612150 / 2026.12.15\n
+        Tag-Filter: Alle bleibt vorn, Such-Chip für alle Tags\n
+        Foto-Highlights: kein leeres Banner, jeder Zeitraum sein Tag\n
+        Berühren der Liste lässt Status- und Symbolleiste still\n
+        Bottom Sheet öffnet wie verlassen, auch nach Sicherung\n
+        Suchleiste im Symbol-Picker findet jedes Symbol, auch eigene\n
+        Tipp auf ein Foto: groß ansehen, löschen oder abbrechen\n
+        Rangliste, Diagramme und Sicherungen: eine Karte je Wisch
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
