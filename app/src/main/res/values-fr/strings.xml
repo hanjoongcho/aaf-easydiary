@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
     <string name="diary_symbol">Symbole du journal</string>
     <string name="diary_symbol_guide_message">Choisir un symbole qui correspond à la météo actuelle ou au contenu du journal.</string>
+    <string name="diary_symbol_search_hint">Saisissez le nom d\'un symbole ou sélectionnez-en un.</string>
     <string name="category_weather">Météo</string>
     <string name="category_emotion">Émotion</string>
     <string name="category_daily">Vie quotidienne&amp;Choses diverses</string>

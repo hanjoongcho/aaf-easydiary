@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy_ko.md</string>
     <string name="diary_symbol">다이어리 심벌</string>
     <string name="diary_symbol_guide_message">현재 날씨 또는 다이어리의 내용과 어울리는 심벌을 선택하세요.</string>
+    <string name="diary_symbol_search_hint">심벌이름을 입력하거나 선택하세요.</string>
     <string name="category_weather">날씨</string>
     <string name="category_emotion">감정</string>
     <string name="category_daily">일상생활&amp;물건</string>

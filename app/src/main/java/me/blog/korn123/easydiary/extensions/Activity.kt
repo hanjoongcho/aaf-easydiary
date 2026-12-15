@@ -28,9 +28,10 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.AdapterView
+import android.widget.EditText
+import android.widget.GridView
 import android.widget.ImageView
 import android.widget.ListView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
@@ -43,10 +44,12 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.CollapsingToolbarLayout
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -55,12 +58,14 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSimpleActivity
 import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.EasyDiaryActivity
+import me.blog.korn123.easydiary.adapters.DiaryWeatherItemAdapter
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
 import me.blog.korn123.easydiary.adapters.SymbolPagerAdapter
 import me.blog.korn123.easydiary.databinding.DialogTitleBinding
 import me.blog.korn123.easydiary.dialogs.Release
 import me.blog.korn123.easydiary.dialogs.WhatsNewDialog
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
+import me.blog.korn123.easydiary.domain.model.DiarySymbol
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
@@ -75,6 +80,7 @@ import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockAct
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategoryPage
+import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.views.MyTextView
 import me.blog.korn123.easydiary.views.SymbolTabStrip
 
@@ -418,7 +424,15 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  * built again from the database and the tab the change belongs to is shown, so the new symbol is on screen without
  * reopening the picker.
  *
- * @param guideMessage the line above the tabs, which says what the picker is choosing for.
+ * The bar above the tabs is a search field as well (issue #412): a name typed there replaces the tabs with one grid of
+ * every symbol whose name contains it, from all ten category tabs including the custom symbols, and emptying the field
+ * brings the tabs back. The field opens with the keyboard down - the sheet takes the focus instead - so a user who
+ * came to pick a symbol from its tab is not pushed through the keyboard.
+ *
+ * @param guideMessage what the picker is choosing for, which the bar said before it became a search field (#412). The
+ * bar's hint is now the same line in every picker - [R.string.diary_symbol_search_hint], which says that a symbol can be
+ * named as well as picked - so this parameter is no longer read. It is kept so the call sites that still pass their
+ * message do not have to change.
  * @param selectedSymbolSequence the symbol of the diary being edited: its tab is opened and its tile scrolled into
  * view. The tab is the one the symbol is filed under - the block of a built-in number, or the tab a custom symbol was
  * added to - so a diary carrying a picture of the `Weather` tab opens that tab and not the last `Custom` one
@@ -428,6 +442,7 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  * @param symbolUsedCountMap how often each symbol is used, which builds the `Recently used` tab.
  * @param callback receives the sequence the user tapped.
  */
+@Suppress("UNUSED_PARAMETER")
 suspend fun Activity.openFeelingSymbolDialog(
     guideMessage: String,
     selectedSymbolSequence: Int = 0,
@@ -444,12 +459,97 @@ suspend fun Activity.openFeelingSymbolDialog(
             setBackgroundColor(config.backgroundColor)
         }
     val tabStrip = symbolDialog.findViewById<SymbolTabStrip>(R.id.symbol_tabs)
+    val searchResultsGrid =
+        symbolDialog.findViewById<GridView>(R.id.searchResultsGrid).apply {
+            setBackgroundColor(config.backgroundColor)
+        }
+    // The hint of the field says what the bar can be used for rather than what the picker is choosing for (#412): a user
+    // who came to pick a symbol from its tab read the guide message of the caller as a line about the tabs and did not
+    // see that the bar takes a name. The magnifier says that the line takes text, and what the user types replaces the
+    // hint.
+    val searchHint = getString(R.string.diary_symbol_search_hint)
+    val searchField =
+        symbolDialog.findViewById<EditText>(R.id.diarySymbolGuide).apply {
+            hint = searchHint
+        }
+    // The app font reaches the sheet as well, starting with the search field in the bar.
+    FontUtils.setFontsTypeface(this, null, symbolDialog as? ViewGroup)
+
+    // The pages on screen, so a search reads the tabs as they are: a symbol added, renamed or removed while a name is
+    // typed is found by the same query when the picker is rebuilt (issue #412).
+    var symbolPages: List<SymbolCategoryPage> = emptyList()
+
+    /**
+     * The symbols whose name contains [keyword], from every category tab.
+     *
+     * The `Recently used` page is left out, because it is a view of symbols other tabs own and every symbol on it is
+     * found on its own tab. So are the items of a grid that are not a symbol to pick: the empty symbol (`sequence` 0,
+     * which every tab carries in front of its own items) and the `+` tile that adds a picture. A custom symbol saved
+     * without a name is left out too - it has nothing to match, and a query of spaces is trimmed away before this is
+     * asked.
+     *
+     * A sequence is listed once, in the order of the tabs, so a symbol stored under two tabs is still one tile.
+     */
+    fun symbolsMatching(keyword: String): List<DiarySymbol> {
+        val query = keyword.trim()
+        if (query.isEmpty()) return emptyList()
+
+        val matchedSequences = hashSetOf<Int>()
+        val matchedSymbols = arrayListOf<DiarySymbol>()
+        for (page in symbolPages) {
+            // The `Recently used` page owns no symbol of its own: every symbol on it is on the tab it is filed under.
+            if (page.category == null) continue
+            for (symbol in page.symbols) {
+                if (symbol.sequence == 0 || symbol.sequence == SymbolCategories.ADD_SYMBOL_SEQUENCE) continue
+                if (symbol.description.isBlank()) continue
+                if (!symbol.description.contains(query, ignoreCase = true)) continue
+                if (matchedSequences.add(symbol.sequence)) matchedSymbols.add(symbol)
+            }
+        }
+        return matchedSymbols
+    }
+
+    /**
+     * Shows the tabs of the picker or, once a name is typed in the search field, the one grid that name matches.
+     *
+     * The results are drawn by the adapter of a tab, so a result is picked, rippled and edited exactly like the same
+     * symbol on its tab: the tap closes the sheet after the ripple has been seen, and the mark of a custom symbol
+     * opens its editor. Emptying the field - by deleting the text or by the sheet opening again after the editor came
+     * back - puts the tabs back on the tab the picker was on.
+     */
+    fun showSearchResults(keyword: String) {
+        val isSearching = keyword.trim().isNotEmpty()
+        tabStrip.visibility = if (isSearching) View.GONE else View.VISIBLE
+        viewPager.visibility = if (isSearching) View.GONE else View.VISIBLE
+        searchResultsGrid.visibility = if (isSearching) View.VISIBLE else View.GONE
+        if (!isSearching) {
+            // The results are dropped rather than hidden, so no tap of a stale list changes the symbol of the diary.
+            searchResultsGrid.adapter = null
+            return
+        }
+
+        searchResultsGrid.adapter =
+            DiaryWeatherItemAdapter(
+                context = this,
+                layoutResourceId = R.layout.item_weather,
+                mList = symbolsMatching(keyword),
+                onSymbolClick = { symbol ->
+                    callback.invoke(symbol.sequence)
+                    dialog?.dismiss()
+                },
+                onEditSymbol = { sequence -> host?.editCustomSymbol(sequence) },
+                selectionDelayMs = SymbolPagerAdapter.SYMBOL_PICK_RIPPLE_DELAY_MS,
+            )
+    }
+
+    searchField.doAfterTextChanged { text -> showSearchResults(text?.toString().orEmpty()) }
 
     fun bindPages(
         pages: List<SymbolCategoryPage>,
         tabIndex: Int,
         smoothScroll: Boolean,
     ) {
+        symbolPages = pages
         currentTab = tabIndex.coerceIn(0, (pages.size - 1).coerceAtLeast(0))
         viewPager.adapter =
             SymbolPagerAdapter(
@@ -490,6 +590,9 @@ suspend fun Activity.openFeelingSymbolDialog(
                     ?.takeIf { it >= 0 }
                     ?: currentTab
             bindPages(pages, targetTab, smoothScroll = true)
+            // A name typed in the search field stays typed: the results follow the tabs that were just rebuilt, so a
+            // custom symbol that was renamed is found under its new name and one that was deleted is gone (issue #412).
+            showSearchResults(searchField.text?.toString().orEmpty())
         }
     }
 
@@ -508,10 +611,6 @@ suspend fun Activity.openFeelingSymbolDialog(
     // scroll of the pager from its first page would be seen as the picker opening on the wrong tab (#353).
     bindPages(pages, pages.indexOfFirst { it.category == targetCategory }.takeIf { it >= 0 } ?: 0, smoothScroll = false)
 
-    symbolDialog.findViewById<TextView>(R.id.diarySymbolGuide)?.let {
-        it.text = guideMessage
-    }
-
     val dismissButton = symbolDialog.findViewById(R.id.closeBottomSheet) as ImageView
     dismissButton.setOnClickListener { dialog?.dismiss() }
 
@@ -525,6 +624,20 @@ suspend fun Activity.openFeelingSymbolDialog(
             setContentView(symbolDialog)
             setCancelable(false)
             setCanceledOnTouchOutside(true)
+        }
+    }
+    // The sheet opens with the keyboard down: the root of the layout takes the focus, so the search field is not the
+    // focused view of a window that opens, and the window is told to hide the keyboard as well, because a sheet that
+    // opens over a focused text field would still show it. Tapping the field is what raises the keyboard (issue #412).
+    symbolDialog.requestFocus()
+    dialog.window?.setSoftInputMode(
+        WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+    )
+    // A sheet that opened at half height would hide the results behind the keyboard, so it opens expanded.
+    (dialog as? BottomSheetDialog)?.let { bottomSheetDialog ->
+        bottomSheetDialog.behavior.skipCollapsed = true
+        bottomSheetDialog.setOnShowListener {
+            bottomSheetDialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         }
     }
     dialog.setOnDismissListener {

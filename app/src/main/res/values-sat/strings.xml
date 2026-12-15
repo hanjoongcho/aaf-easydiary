@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
     <string name="diary_symbol">ᱰᱟᱭᱨᱤ ᱪᱤᱱᱦᱟᱹ</string>
     <string name="diary_symbol_guide_message">ᱱᱤᱛᱚᱜᱟᱜ ᱟᱛᱟᱥ ᱠᱚ ᱥᱟᱞᱟᱜ ᱢᱮᱪ ᱠᱟᱱᱟ ᱪᱤᱱᱦᱟᱹ ᱠᱚ ᱟᱨ ᱵᱟᱝ ᱰᱟᱭᱨᱤ ᱡᱤᱱᱤᱥ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
+    <string name="diary_symbol_search_hint">Enter a symbol name or select one.</string>
     <string name="category_weather">ᱟᱛᱟᱥ</string>
     <string name="category_emotion">ᱵᱷᱟᱹᱵᱽᱱᱟᱹ</string>
     <string name="category_daily">ᱫᱤᱱᱠᱤᱭᱟᱹ ᱡᱤᱭᱚᱱ &amp; ᱡᱤᱱᱤᱥᱠᱚ</string>

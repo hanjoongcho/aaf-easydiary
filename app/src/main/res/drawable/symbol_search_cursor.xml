@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The cursor of the search field of the symbol picker (issue #412).
+
+    The bar of the picker is the accent color and so is the cursor the platform draws by default, which leaves the
+    blinking caret invisible on it. The field says with this drawable that its cursor is a thin white line, the color of
+    the text and of the magnifier next to it, so it reads on the accent bar in every theme.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <size
+        android:width="2dp" />
+    <solid
+        android:color="@android:color/white" />
+</shape>
