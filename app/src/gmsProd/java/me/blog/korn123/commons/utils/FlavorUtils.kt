@@ -315,6 +315,14 @@ import me.blog.korn123.easydiary.helper.WEATHER_UMBRELLA
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 
 object FlavorUtils {
+    /**
+     * The picture of the built-in symbol [sequence], or `0` for a number this build draws some other way.
+     *
+     * [SYMBOL_EASTER_EGG] is still answered, though the symbol is no longer offered (issue #353): a diary written
+     * before that carries `10000` and keeps drawing the easter egg picture this build has. The custom symbols above
+     * [me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START] are not here at all - they are pictures of the user,
+     * resolved from the `custom_symbols` table and never from a resource.
+     */
     fun sequenceToSymbolResourceId(sequence: Int) =
         when (sequence) {
             SYMBOL_SELECT_ALL -> R.drawable.ic_select_symbol

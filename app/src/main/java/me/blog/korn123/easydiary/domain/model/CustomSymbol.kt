@@ -91,7 +91,9 @@ object CustomSymbolCategory {
         when (sequence) {
             in 1..LAST_BUILT_IN_SEQUENCE -> ofSequence(sequence)
             in SYMBOL_USER_CUSTOM_START..Int.MAX_VALUE -> CUSTOM
-            // The easter egg symbol is the photo of that diary, so it is a picture of the `Custom` tab as well.
+            // The easter egg symbol is the photo of that diary, so it is a picture of the `Custom` tab as well. The
+            // symbol is not offered any more (issue #353), but a diary written before that carries `10000` and has to
+            // open on the tab where its picture is drawn, which is why the number is still answered here.
             SYMBOL_EASTER_EGG -> CUSTOM
             else -> null
         }
@@ -108,8 +110,11 @@ object CustomSymbolCategory {
      *
      * Two numbers keep the answer they had: the easter egg symbol, which is the photo of its diary and not a picture of
      * any tab, is `Custom`, and a number that names nothing (the empty symbol, [me.blog.korn123.easydiary.helper.SYMBOL_SELECT_ALL])
-     * is `null`. A picture the table no longer holds is `null` for the same reason: its diary was left without a symbol
-     * when it was deleted, so the picker has no tab to open for it and shows its first page.
+     * is `null`. The easter egg symbol is kept for the diaries that still carry it: no screen hands out the number any
+     * more (issue #353), and it has no row in the table to ask, so the number itself has to say `Custom` or the picker
+     * of such a diary would open on its first page. A picture the table no longer holds is `null` for the same reason:
+     * its diary was left without a symbol when it was deleted, so the picker has no tab to open for it and shows its
+     * first page.
      */
     fun ofSymbolOrNull(
         sequence: Int,

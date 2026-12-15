@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -27,7 +28,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import me.blog.korn123.easydiary.R
-import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.model.PhotoUri
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -40,7 +40,8 @@ import me.blog.korn123.easydiary.utils.FontUtils
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PhotoViewPagerScreen(
-    diary: Diary?,
+    photoUris: List<PhotoUri>,
+    isEncrypt: Boolean,
     initialPosition: Int,
     isLoading: Boolean,
     onShareClick: (PhotoUri) -> Unit,
@@ -48,7 +49,6 @@ fun PhotoViewPagerScreen(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val photoUris = diary?.photoUrisWithEncryptionPolicy() ?: emptyList()
     val totalCount = photoUris.size
     val safeInitialPage = if (initialPosition in photoUris.indices) initialPosition else 0
     val pagerState =
@@ -56,6 +56,15 @@ fun PhotoViewPagerScreen(
             initialPage = safeInitialPage,
             pageCount = { photoUris.size },
         )
+
+    // The photos of a stored diary arrive after this screen is composed, while the list is still empty, and the pager
+    // takes its first page when it is created: the page the thumbnail pointed at is applied once the photos are here
+    // (issue #417). The editor's list is already there at the first composition, so this leaves its page untouched.
+    LaunchedEffect(totalCount) {
+        if (safeInitialPage != pagerState.currentPage && safeInitialPage in photoUris.indices) {
+            pagerState.scrollToPage(safeInitialPage)
+        }
+    }
 
     val rotations = remember { mutableStateMapOf<Int, Float>() }
     val zoomedPages = remember { mutableStateMapOf<Int, Boolean>() }
@@ -132,8 +141,8 @@ fun PhotoViewPagerScreen(
                     val photoUri = photoUris[page]
                     val imageFilePath = EasyDiaryUtils.getApplicationDataDirectory(context) + photoUri.getFilePath()
                     val bitmap =
-                        remember(imageFilePath, diary?.isEncrypt) {
-                            if (diary?.isEncrypt == true) {
+                        remember(imageFilePath, isEncrypt) {
+                            if (isEncrypt) {
                                 null
                             } else {
                                 BitmapFactory.decodeFile(imageFilePath)
@@ -149,7 +158,7 @@ fun PhotoViewPagerScreen(
                         )
                     } else {
                         val errorMessage =
-                            if (diary?.isEncrypt == true) {
+                            if (isEncrypt) {
                                 "The diary is encrypted. You will need to decrypt the diary to see the attached photos."
                             } else {
                                 stringResource(id = R.string.photo_view_error_info)
@@ -181,7 +190,8 @@ fun PhotoViewPagerScreen(
 private fun PhotoViewPagerScreenPreview() {
     AppTheme {
         PhotoViewPagerScreen(
-            diary = null,
+            photoUris = emptyList(),
+            isEncrypt = false,
             initialPosition = 0,
             isLoading = false,
             onShareClick = {},

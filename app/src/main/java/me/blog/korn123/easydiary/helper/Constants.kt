@@ -17,6 +17,18 @@ const val WORK_MANAGER_RECOVERY = "work_manager_recovery"
  *
  ***************************************************************************************************/
 const val SYMBOL_SELECT_ALL = 9999
+
+/**
+ * The number of the easter egg symbol, which no screen offers any more (issue #353).
+ *
+ * It stays because stored data still speaks it, and a number is the only thing a diary keeps of its symbol. A diary
+ * written through the easter egg of an earlier version carries `10000`, so the reading screen, the timeline, the
+ * dashboard and the statistics have to render it and the symbol picker has to place it on the `Custom` tab
+ * (`CustomSymbolCategory.ofSequence()`). The pictures of that diary are the custom symbols of `10001` and up, and the
+ * one-time migration that copies them into the `custom_symbols` table addresses them by that number
+ * (`CustomSymbolRepositoryImpl`). Removing the constant would leave those entries without a name for the number they
+ * are stored under, so it is kept even though nothing creates a diary with it.
+ */
 const val SYMBOL_EASTER_EGG = 10000
 const val SYMBOL_USER_CUSTOM_START = 10001
 
@@ -347,7 +359,6 @@ const val FLAG_THAILAND = 710
  ***************************************************************************************************/
 const val LIST_URI_STRING = "list_uri_string"
 const val SYMBOL_SEQUENCE = "symbol_sequence"
-const val REPLACING_PHOTO_INDEX = "replacing_photo_index"
 const val SELECTED_YEAR = "selected_year"
 const val SELECTED_MONTH = "selected_month"
 const val SELECTED_DAY = "selected_day"
@@ -582,6 +593,19 @@ const val SELECTED_SEARCH_QUERY = "selected_search_query"
 const val SELECTED_SYMBOL_SEQUENCE = "selected_symbol_sequence"
 const val DIARY_CONTENTS_SCROLL_Y = "diary_contents_scroll_y"
 const val DIARY_ATTACH_PHOTO_INDEX = "diary_attach_photo_index"
+
+/**
+ * The photos [me.blog.korn123.easydiary.presentation.photoviewer.PhotoViewPagerActivity] shows when the editor opens
+ * it, in the order the entry would store them (`PhotoViewerExtras`).
+ *
+ * The screen otherwise reads the photos of a stored diary by [DIARY_SEQUENCE], which an editor cannot answer for: a
+ * photo picked there is not stored yet, and one whose removal the user already asked for is still in the editor's
+ * list. The paths travel in this key and their mime types in [DIARY_ATTACH_PHOTO_MIME_TYPES], position by position.
+ */
+const val DIARY_ATTACH_PHOTO_URIS = "diary_attach_photo_uris"
+
+/** The mime types of [DIARY_ATTACH_PHOTO_URIS], one per path, empty where a photo has none. */
+const val DIARY_ATTACH_PHOTO_MIME_TYPES = "diary_attach_photo_mime_types"
 const val DIARY_ENCRYPT_PASSWORD = "diary_encrypt_password"
 const val POSTCARD_SEQUENCE = "postcard_sequence"
 
