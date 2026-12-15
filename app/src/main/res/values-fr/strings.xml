@@ -891,7 +891,7 @@
     <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
     <string name="privacy_policy_title">Politique de confidentialité</string>
     <string name="privacy_policy_description">Politique de confidentialité de Easy Diary.</string>
-    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
+    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
     <string name="diary_symbol">Symbole du journal</string>
     <string name="diary_symbol_guide_message">Choisir un symbole qui correspond à la météo actuelle ou au contenu du journal.</string>
     <string name="diary_symbol_search_hint">Saisissez le nom d\'un symbole ou sélectionnez-en un.</string>

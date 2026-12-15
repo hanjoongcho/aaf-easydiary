@@ -216,7 +216,7 @@ gh pr create --base master --head develop \
 
 - 본문에 `develop`·`master`의 앞선/뒤진 커밋 수, 포함된 PR 표(릴리스 PR이 맨 위), 이번 릴리스 사용자 체감 변경(노트와 같은 목록), CI 초록불 근거 커밋 SHA를 적는다.
 - `master`는 보호 규칙이 걸려 있어 머지는 maintainer가 웹에서 한다. 이 PR은 `master` 대상이라 `FOSS Release CI`가 자동 실행되지 않는다 — 코드는 이미 `develop`에서 검증된 커밋 그대로임을 본문에 밝힌다.
-- 앱이 `master`의 raw 문서(`Privacy.md`, `FAQs.md`, `faq_url`)를 읽으므로, 문서 변경은 이 머지에 함께 실려야 한다.
+- 앱이 `master`의 raw 문서(`PRIVACY.md`, `FAQs.md`, `faq_url`)를 읽으므로, 문서 변경은 이 머지에 함께 실려야 한다.
 
 ### 6.2 태그
 

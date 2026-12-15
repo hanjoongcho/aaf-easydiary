@@ -891,7 +891,7 @@
     <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
     <string name="privacy_policy_title">隐私政策</string>
     <string name="privacy_policy_description">简易日记隐私政策</string>
-    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
+    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
     <string name="diary_symbol">日记符号</string>
     <string name="diary_symbol_guide_message">选择与当前天气或日记内容相匹配的符号</string>
     <string name="diary_symbol_search_hint">输入符号名称或选择符号。</string>

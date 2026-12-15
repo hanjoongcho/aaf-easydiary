@@ -891,7 +891,7 @@
     <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
     <string name="privacy_policy_title">ᱯᱨᱭᱵᱷᱮᱥᱤ ᱱᱤᱛᱤ</string>
     <string name="privacy_policy_description">Easy Diary ᱯᱨᱟᱭᱣᱮᱥᱭ ᱱᱤᱛᱤ ᱾</string>
-    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
+    <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
     <string name="diary_symbol">ᱰᱟᱭᱨᱤ ᱪᱤᱱᱦᱟᱹ</string>
     <string name="diary_symbol_guide_message">ᱱᱤᱛᱚᱜᱟᱜ ᱟᱛᱟᱥ ᱠᱚ ᱥᱟᱞᱟᱜ ᱢᱮᱪ ᱠᱟᱱᱟ ᱪᱤᱱᱦᱟᱹ ᱠᱚ ᱟᱨ ᱵᱟᱝ ᱰᱟᱭᱨᱤ ᱡᱤᱱᱤᱥ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
     <string name="diary_symbol_search_hint">Enter a symbol name or select one.</string>
