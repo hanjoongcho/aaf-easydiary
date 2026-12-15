@@ -5,6 +5,13 @@ name: Deploy GitHub Pages
 # playable video. GitHub Pages (Jekyll) shows such a line as plain text instead,
 # so this workflow rewrites those lines into <video> tags in the working copy
 # only and publishes the converted site.
+#
+# The privacy policy is now PRIVACY.md / PRIVACY_ko.md. Jekyll serves a page
+# under the file's own name, so the copies published before the rename (the
+# /Privacy URL linked from the Google Play listing and from the READMEs, and
+# /Privacy_ko) would stop resolving. The legacy names are copied from the
+# current files in the working copy before the build, so both URLs keep serving
+# the same, up-to-date text.
 on:
   push:
     branches:
@@ -46,6 +53,13 @@ jobs:
           if [ "$total" -eq 0 ]; then
             echo "::warning::No standalone user-attachments URL line was found in README.md or README_ko.md"
           fi
+
+      - name: Serve the legacy privacy policy URLs from the current files
+        run: |
+          set -euo pipefail
+          cp PRIVACY.md Privacy.md
+          cp PRIVACY_ko.md Privacy_ko.md
+          ls -l PRIVACY.md PRIVACY_ko.md Privacy.md Privacy_ko.md
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
