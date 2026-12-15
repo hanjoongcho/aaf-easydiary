@@ -899,7 +899,7 @@
     <string name="init_cipher_error_guide_message">设备的指纹信息已被更改。将PIN锁定模式更改为解锁，然后解锁指纹锁并重新设置</string>
     <string name="faq_title">常见问题</string>
     <string name="faq_description">你可以在此查阅常见的问题及答案</string>
-    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
+    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/faq/faq_zh_rcn.md</string>
     <string name="privacy_policy_title">隐私政策</string>
     <string name="privacy_policy_description">简易日记隐私政策</string>
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>

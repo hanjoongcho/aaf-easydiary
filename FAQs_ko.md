@@ -1,5 +1,7 @@
 # 자주 묻는 질문
 
+> **이 문서는 새 위치로 옮겨졌습니다.** v1.4.361부터 한국어 FAQ는 [docs/faq/faq_ko.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_ko.md)에 있습니다. 이 루트 문서는 아직 이 경로를 읽는 v1.4.360 이하 앱을 위해 남겨 둡니다.
+
 [English](https://github.com/hanjoongcho/aaf-easydiary/blob/master/FAQs.md) · **한국어**
 
 가장 자주 나오는 질문에 짧게 답합니다. 각 답변에는 자세한 문서로 가는 링크가 있습니다.

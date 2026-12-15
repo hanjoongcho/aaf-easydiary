@@ -899,7 +899,7 @@
     <string name="init_cipher_error_guide_message">The device\'s fingerprint information has changed. Change the PIN lock mode to unlock, then disable and re-enable the fingerprint lock.</string>
     <string name="faq_title">FAQs</string>
     <string name="faq_description">You can check frequently asked questions and answers.</string>
-    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
+    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/faq/faq_en.md</string>
     <string name="privacy_policy_title">Privacy Policy</string>
     <string name="privacy_policy_description">Easy Diary Privacy Policy.</string>
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
