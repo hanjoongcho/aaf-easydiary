@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The magnifier at the left of the search field of the symbol picker (issue #412).
+
+    Drawn as a vector, like the `+` tile of a symbol category tab, so it stays sharp at the size of the top bar and
+    takes the color of the bar through the image tint the layout sets: the bar is the accent color, so the icon is
+    tinted white next to the white hint of the field.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M10.5,3.5 A7,7 0 0 1 10.5,17.5 A7,7 0 0 1 10.5,3.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF000000"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M15.5,15.5 L20.5,20.5"
+        android:strokeWidth="1.8"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round" />
+</vector>

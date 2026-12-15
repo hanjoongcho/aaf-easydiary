@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The symbol picker in landscape, where it opens as an alert dialog: the bar that says what the picker is choosing
+     for and searches the symbols, the tabs of the categories with the grid of the tab on screen, and the one grid a
+     search is shown in (issue #412). The root takes the focus when the dialog opens, so the search field does not open
+     the keyboard on its own. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
     android:orientation="vertical">
     <LinearLayout
         android:background="?attr/colorAccent"
@@ -10,9 +16,26 @@
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <TextView
+        <!-- The search field: the guide message is the hint, so the bar reads as the guide line does until the user
+             types, and no string is added for it. The magnifier says that the line takes text. -->
+        <ImageView
+            android:id="@+id/symbolSearchIcon"
+            android:src="@drawable/ic_symbol_search"
+            android:tint="@android:color/white"
+            android:layout_marginEnd="6dp"
+            android:importantForAccessibility="no"
+            android:layout_width="18dp"
+            android:layout_height="18dp" />
+        <EditText
             android:id="@+id/diarySymbolGuide"
             android:textColor="@android:color/white"
+            android:textColorHint="#CCFFFFFF"
+            android:textSize="14sp"
+            android:background="@null"
+            android:padding="0dp"
+            android:maxLines="1"
+            android:inputType="text"
+            android:imeOptions="actionSearch"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="wrap_content" />
@@ -33,6 +56,21 @@
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewpager"
+        android:layout_width="match_parent"
+        android:layout_height="150dp" />
+
+    <!-- The symbols a search matches, in the place of the tabs and the pager and at the height of the pager, so the
+         dialog keeps its height while the user searches. Hidden while the field is empty. -->
+    <GridView
+        android:id="@+id/searchResultsGrid"
+        android:numColumns="5"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:divider="@null"
+        android:listSelector="@android:color/transparent"
+        android:drawSelectorOnTop="false"
+        android:overScrollMode="never"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="150dp" />
 </LinearLayout>
