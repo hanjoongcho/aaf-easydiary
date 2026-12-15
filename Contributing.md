@@ -47,6 +47,7 @@ For code contributions that will lead to huge operational changes, please first 
 * Open pull requests against the **`develop`** branch. `develop` is where the next release is prepared; `master` holds the released sources and is updated by the maintainer at release time.
 * The version number lives in `app/build.gradle.kts` (`versionCode` and `versionName` in `defaultConfig`). They are written as literals there so F-Droid's `checkupdates` can read them. Do not raise them in a pull request unless the maintainer asks; they are set with the release.
 * The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt` and `EasyDiaryActivity.checkWhatsNewDialog()`, and are written together with the release.
+* The step-by-step release checklist — the notice issue, the release notes in every locale, the version bump, the `develop` → `master` merge, the tag, the GitHub Release and the F-Droid check — is [`.agents/skills/release-process/SKILL.md`](.agents/skills/release-process/SKILL.md) (written in Korean).
 
 ## UI strings and the 13 locales
 
@@ -57,7 +58,7 @@ When you add or change a string, change all 13 files in the same pull request. A
 ## Code rules and architecture
 
 * `GEMINI.md` holds the coding rules an AI agent follows in this repository (Compose first, Hilt, Room, naming).
-* `.agents/skills/*/SKILL.md` holds the review checklists (refactoring, flavor build verification, Compose performance, coroutine safety).
+* `.agents/skills/*/SKILL.md` holds the review checklists (refactoring, flavor build verification, Compose performance, coroutine safety, the release process).
 * `docs/adr/` records architecture decisions and `docs/README.en.md` explains how they are written.
 
 ## Bug & Crash Reports

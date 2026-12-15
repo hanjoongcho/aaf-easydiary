@@ -6,19 +6,34 @@ Working rules for AI agents that read, change or document this repository — Cl
 
 The Markdown documents committed in this repository are the **single source of truth (SSOT)** of the project. What the app is, how it is built and released, how the code is organised, what a contribution must follow and how the documentation is written are decided only in these files, which travel with the source.
 
+Those documents sit on two levels, and only the first one is the source:
+
+- **SSOT — the canonical documents (1.1).** The project Markdown files in the repository root and under `docs/`. A rule, a version, a path or a decision is defined here and nowhere else.
+- **Derived and guidance documents (1.2).** `AGENTS.md`, `GEMINI.md`, `.agents/skills/*/SKILL.md` and the GitHub Wiki. They keep to the SSOT and cite or link it wherever they need one of its rules or values, and they may freely define what it leaves open — how a task is carried out, checklists, working methods — as long as that does not contradict it. They never become the place where a fact owned by the SSOT is decided: when the two disagree, the SSOT is right and the guidance document is corrected.
+
+`AGENTS.md` and `GEMINI.md` lie in the root but are guidance, not source. What they carry is where a rule lives and how to follow it, and they point at the SSOT for the rule itself.
+
+### 1.1 SSOT documents
+
 | Repository document | What it is the source of |
 | --- | --- |
 | `README.md`, `README_ko.md` | English and Korean README: what the app is, features, previews, downloads, translation credits |
 | `Contributing.md` | Contribution rules: `develop` as the pull-request target, the 13 locales, the version literals in `defaultConfig`, tests, bug reports |
-| `GEMINI.md` | Coding rules: Compose first, Clean Architecture (Presentation/Domain/Data, no UseCase layer), Hilt, Room, naming, the pre-commit checklist |
-| `.agents/skills/*/SKILL.md` | Per-task checklists: `android-code-refactor`, `clean-architecture-scaffold`, `compose-performance-reviewer`, `coroutines-flow-safety`, `flavor-build-verification`, `warning-code-refactor` |
 | `docs/build-guide.en.md`, `docs/build-guide.ko.md` | Build guide in English and Korean: requirements, the four flavors and their symbol/icon scope, signing, the FOSS and GMS build commands, tests, CI, the Room schema workflow, troubleshooting |
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/README.en.md` and `docs/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
-| `FAQs.md`, `FAQs_ko.md` | FAQ text, which the released app also reads from `master` through its `faq_url` strings |
+| `FAQs.md`, `FAQs_ko.md`, `FAQs_zh_rcn.md` | FAQ text, which the released app also reads from `master` through its `faq_url` strings |
 | `Privacy.md`, `Privacy_ko.md` | Privacy policy |
-| `THIRDPARTY.md`, `LICENSE` | Licenses |
-| `AGENTS.md` | This file: the map of everything above |
+| `THIRDPARTY.md`, `LICENSE` | Licenses, including the attribution terms of the third-party icon packs |
+
+### 1.2 Derived and guidance documents
+
+| Document | What it does |
+| --- | --- |
+| `AGENTS.md` | This file: the map of where each rule lives, and the order to follow before opening a pull request (section 4) |
+| `GEMINI.md` | Working rules for an agent that writes code — Compose first, Clean Architecture (Presentation/Domain/Data, no UseCase layer), Hilt, Room, naming, the pre-commit checklist — following the SSOT for the architecture decisions `docs/adr/` records and for the process `Contributing.md` sets |
+| `.agents/skills/*/SKILL.md` | Per-task checklists: `android-code-refactor`, `clean-architecture-scaffold`, `compose-performance-reviewer`, `coroutines-flow-safety`, `flavor-build-verification`, `release-process`, `warning-code-refactor` |
+| GitHub Wiki | A reader-facing mirror of the SSOT documents, kept behind them (section 2) |
 
 ## 2. The GitHub Wiki is a mirror, not the source
 
