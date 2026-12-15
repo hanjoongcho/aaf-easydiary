@@ -15,8 +15,10 @@
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <!-- The search field: the guide message is the hint, so the bar reads as the guide line does until the user
-             types, and no string is added for it. The magnifier says that the line takes text. -->
+        <!-- The search field: its hint is `diary_symbol_search_hint`, so the bar says that a symbol can be named or
+             picked until the user types one. The magnifier says that the line takes text. The cursor and the selection
+             are drawn in white, because the platform draws both in the accent color of this bar and they would not be
+             seen on it. -->
         <ImageView
             android:id="@+id/symbolSearchIcon"
             android:src="@drawable/ic_symbol_search"
@@ -29,6 +31,8 @@
             android:id="@+id/diarySymbolGuide"
             android:textColor="@android:color/white"
             android:textColorHint="#CCFFFFFF"
+            android:textCursorDrawable="@drawable/symbol_search_cursor"
+            android:textColorHighlight="#4DFFFFFF"
             android:textSize="14sp"
             android:background="@null"
             android:padding="0dp"

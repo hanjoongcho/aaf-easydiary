@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
     <string name="diary_symbol">Символ Дневника</string>
     <string name="diary_symbol_guide_message">Выберите символ, который соответствует текущей погоде или содержанию дневника.</string>
+    <string name="diary_symbol_search_hint">Введите название символа или выберите его.</string>
     <string name="category_weather">Погода</string>
     <string name="category_emotion">Настроение</string>
     <string name="category_daily">Повседневная жизнь&amp;Дела</string>

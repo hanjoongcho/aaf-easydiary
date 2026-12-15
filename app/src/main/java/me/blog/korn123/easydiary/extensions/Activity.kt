@@ -429,9 +429,10 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  * brings the tabs back. The field opens with the keyboard down - the sheet takes the focus instead - so a user who
  * came to pick a symbol from its tab is not pushed through the keyboard.
  *
- * @param guideMessage the line above the tabs, which says what the picker is choosing for. It is the hint of the
- * search field, so it is on screen while the field is empty and goes away once a name is typed, where it would say
- * nothing about the search that is on screen instead of the tabs it speaks of.
+ * @param guideMessage what the picker is choosing for, which the bar said before it became a search field (#412). The
+ * bar's hint is now the same line in every picker - [R.string.diary_symbol_search_hint], which says that a symbol can be
+ * named as well as picked - so this parameter is no longer read. It is kept so the call sites that still pass their
+ * message do not have to change.
  * @param selectedSymbolSequence the symbol of the diary being edited: its tab is opened and its tile scrolled into
  * view. The tab is the one the symbol is filed under - the block of a built-in number, or the tab a custom symbol was
  * added to - so a diary carrying a picture of the `Weather` tab opens that tab and not the last `Custom` one
@@ -441,6 +442,7 @@ fun Activity.isAccessFromOutside(): Boolean = intent.getStringExtra(DIARY_EXECUT
  * @param symbolUsedCountMap how often each symbol is used, which builds the `Recently used` tab.
  * @param callback receives the sequence the user tapped.
  */
+@Suppress("UNUSED_PARAMETER")
 suspend fun Activity.openFeelingSymbolDialog(
     guideMessage: String,
     selectedSymbolSequence: Int = 0,
@@ -461,12 +463,14 @@ suspend fun Activity.openFeelingSymbolDialog(
         symbolDialog.findViewById<GridView>(R.id.searchResultsGrid).apply {
             setBackgroundColor(config.backgroundColor)
         }
-    // The guide message of the caller is the hint rather than the text of the field: the bar reads as it always did
-    // while the field is empty, and what the user types replaces it (issue #412). No string is added for the search:
-    // the hint already says what the picker is choosing for, and the magnifier says the line takes text.
+    // The hint of the field says what the bar can be used for rather than what the picker is choosing for (#412): a user
+    // who came to pick a symbol from its tab read the guide message of the caller as a line about the tabs and did not
+    // see that the bar takes a name. The magnifier says that the line takes text, and what the user types replaces the
+    // hint.
+    val searchHint = getString(R.string.diary_symbol_search_hint)
     val searchField =
         symbolDialog.findViewById<EditText>(R.id.diarySymbolGuide).apply {
-            hint = guideMessage
+            hint = searchHint
         }
     // The app font reaches the sheet as well, starting with the search field in the bar.
     FontUtils.setFontsTypeface(this, null, symbolDialog as? ViewGroup)

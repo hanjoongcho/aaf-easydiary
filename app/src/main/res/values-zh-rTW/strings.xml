@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
     <string name="diary_symbol">日記圖標</string>
     <string name="diary_symbol_guide_message">選擇一個符合目前天氣或日記內容的圖標。</string>
+    <string name="diary_symbol_search_hint">輸入符號名稱或選擇符號。</string>
     <string name="category_weather">天氣</string>
     <string name="category_emotion">心情</string>
     <string name="category_daily">日常生活&amp;事物</string>

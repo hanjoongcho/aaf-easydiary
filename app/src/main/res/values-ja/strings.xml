@@ -895,6 +895,7 @@
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/Privacy.md</string>
     <string name="diary_symbol">日記のシンボル</string>
     <string name="diary_symbol_guide_message">今日の天気や日記の内容に一致するシンボルを選択しましょう。</string>
+    <string name="diary_symbol_search_hint">シンボル名を入力するか選択してください。</string>
     <string name="category_weather">天気</string>
     <string name="category_emotion">感情</string>
     <string name="category_daily">日常生活と物事</string>
