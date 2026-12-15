@@ -5,7 +5,7 @@ description: Easy Diary 릴리스(release) 절차 — develop에 쌓인 사용�
 
 # Easy Diary 릴리스 절차
 
-`develop`에 쌓인 변경을 정식 배포(`v{versionName}`)로 만드는 전 과정이다. 저장소의 마크다운이 SSOT이므로(`AGENTS.md` 1·2절) 이 문서는 그 규칙을 릴리스 순서로 엮은 실행서이고, 값이 어긋나면 `Contributing.md`·`app/build.gradle.kts`·`docs/build-guide.en.md`가 우선한다.
+`develop`에 쌓인 변경을 정식 배포(`v{versionName}`)로 만드는 전 과정이다. 저장소의 마크다운이 SSOT이므로(`AGENTS.md` 1·2절) 이 문서는 그 규칙을 릴리스 순서로 엮은 실행서이고, 값이 어긋나면 `CONTRIBUTING.md`·`app/build.gradle.kts`·`docs/build-guide.en.md`가 우선한다.
 
 이 문서의 예시 값은 2026-12-15 시점 저장소 상태다 — 마지막 배포 `v1.4.359.202612110`(versionCode `359`), `develop`의 다음 버전 `360`. 릴리스할 때는 그 시점의 `app/build.gradle.kts`와 `[Notice]` 이슈를 읽고 숫자를 확인한다.
 
@@ -41,7 +41,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
 - 브랜치 이름은 `release/google-play/v{versionName}`이다(예: `release/google-play/v1.4.359.202612110`). 이 브랜치 이름을 그대로 PR 머지 때 남긴다.
 - 과거에 쓴 `chore/release-1.4.357`, `docs/release-notes-356` 같은 이름은 더 쓰지 않는다.
 - 커밋 작성자는 `Bulbasaur <hanjoongcho@gmail.com>`로 맞춘다. 릴리스 PR은 보통 문서·리소스만 바꾸므로 커밋 하나(`docs: add the 1.4.359 release notes and bump the app version`)로 묶는다.
-- `versionCode`·`versionName` 상향을 기능 PR에 섞지 않는다(`Contributing.md` "Branches and releases"). 릴리스 PR에서만 만진다.
+- `versionCode`·`versionName` 상향을 기능 PR에 섞지 않는다(`CONTRIBUTING.md` "Branches and releases"). 릴리스 PR에서만 만진다.
 
 ## 3. 13개 로케일 릴리즈 노트
 

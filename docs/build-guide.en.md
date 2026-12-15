@@ -4,7 +4,7 @@
 
 This is the repository's source of truth for building the app: it takes you from a fresh clone to an installable APK. The FOSS build needs nothing but Android Studio. The Google (GMS) build comes in two forms that differ in how much artwork you have to supply: `gmsDev` needs only the ten weather icons and is the light way to work on the Google code, while `gmsProd`, the build published on Google Play, also needs the symbol pictures that are not in the repository.
 
-Contribution rules, the pull-request target and the version-bump rule are in [Contributing.md](../Contributing.md); the coding rules an AI agent follows are in [GEMINI.md](../GEMINI.md).
+Contribution rules, the pull-request target and the version-bump rule are in [CONTRIBUTING.md](../CONTRIBUTING.md); the coding rules an AI agent follows are in [GEMINI.md](../GEMINI.md).
 
 ## Requirements
 
@@ -30,7 +30,7 @@ Four product flavors are defined in `app/build.gradle.kts`; the flavor dimension
 | `foss` | No | What F-Droid builds; no Google Drive, no calendar sync, fewer symbols |
 | `lab` | Yes | A scratch flavor that reuses `gmsProd`'s code and resources; not published |
 
-Each flavor has `debug` and `release` build types, so the variants are `gmsProdRelease`, `fossRelease`, and so on. Release builds enable R8 (`isMinifyEnabled`) and resource shrinking, and are named `app-<variant>-<versionName>.apk`. The version lives in `versionCode` and `versionName` in `defaultConfig` of `app/build.gradle.kts`. Both are kept as literals there because F-Droid's `checkupdates` bot reads them, and they are set with the release rather than in a feature pull request — see [Contributing.md](../Contributing.md).
+Each flavor has `debug` and `release` build types, so the variants are `gmsProdRelease`, `fossRelease`, and so on. Release builds enable R8 (`isMinifyEnabled`) and resource shrinking, and are named `app-<variant>-<versionName>.apk`. The version lives in `versionCode` and `versionName` in `defaultConfig` of `app/build.gradle.kts`. Both are kept as literals there because F-Droid's `checkupdates` bot reads them, and they are set with the release rather than in a feature pull request — see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ### Symbol and icon scope
 

@@ -4,7 +4,7 @@
 
 빌드에 관한 저장소 정본 문서로, 새로 클론한 소스에서 설치 가능한 APK까지 가는 과정을 정리했습니다. FOSS 빌드는 Android Studio만 있으면 됩니다. GMS 빌드는 아이콘을 어디까지 준비해야 하는지에 따라 두 갈래로 나뉩니다. 구글 기능을 개발하거나 확인할 때는 날씨 아이콘 10개만 넣으면 되는 `gmsDev`가 가볍고, Google Play에 배포되는 `gmsProd`는 저장소에 없는 심벌 그림까지 모두 넣어야 합니다.
 
-기여 규칙과 풀 리퀘스트 대상, 버전 상향 규칙은 [Contributing.md](../Contributing.md)에, AI 에이전트가 따르는 코딩 규칙은 [GEMINI.md](../GEMINI.md)에 있습니다.
+기여 규칙과 풀 리퀘스트 대상, 버전 상향 규칙은 [CONTRIBUTING.md](../CONTRIBUTING.md)에, AI 에이전트가 따르는 코딩 규칙은 [GEMINI.md](../GEMINI.md)에 있습니다.
 
 ## 준비물
 
@@ -30,7 +30,7 @@
 | `foss` | 미포함 | F-Droid가 빌드하는 대상. 구글드라이브·캘린더 연동 없음, 심벌 수 적음 |
 | `lab` | 포함 | 실험용. `gmsProd`의 코드와 리소스를 그대로 쓰고 배포하지 않음 |
 
-각 플레이버에 `debug`·`release` 빌드 타입이 있어 변형 이름은 `gmsProdRelease`, `fossRelease`처럼 됩니다. 릴리스 빌드는 R8(`isMinifyEnabled`)과 리소스 축소를 켜고, 결과 파일 이름은 `app-<variant>-<versionName>.apk`입니다. 버전은 `app/build.gradle.kts`의 `defaultConfig`에 있는 `versionCode`와 `versionName`에 있습니다. 두 값은 F-Droid의 `checkupdates` 봇이 읽어 가기 때문에 리터럴로 두고, 기능 풀 리퀘스트가 아니라 릴리스 때 올립니다 — [Contributing.md](../Contributing.md)를 보세요.
+각 플레이버에 `debug`·`release` 빌드 타입이 있어 변형 이름은 `gmsProdRelease`, `fossRelease`처럼 됩니다. 릴리스 빌드는 R8(`isMinifyEnabled`)과 리소스 축소를 켜고, 결과 파일 이름은 `app-<variant>-<versionName>.apk`입니다. 버전은 `app/build.gradle.kts`의 `defaultConfig`에 있는 `versionCode`와 `versionName`에 있습니다. 두 값은 F-Droid의 `checkupdates` 봇이 읽어 가기 때문에 리터럴로 두고, 기능 풀 리퀘스트가 아니라 릴리스 때 올립니다 — [CONTRIBUTING.md](../CONTRIBUTING.md)를 보세요.
 
 ### 심벌과 아이콘 범위
 

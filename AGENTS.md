@@ -18,7 +18,7 @@ Those documents sit on two levels, and only the first one is the source:
 | Repository document | What it is the source of |
 | --- | --- |
 | `README.md`, `README_ko.md` | English and Korean README: what the app is, features, previews, downloads, translation credits |
-| `Contributing.md` | Contribution rules: `develop` as the pull-request target, the 13 locales, the version literals in `defaultConfig`, tests, bug reports |
+| `CONTRIBUTING.md` | Contribution rules: `develop` as the pull-request target, the 13 locales, the version literals in `defaultConfig`, tests, bug reports |
 | `docs/build-guide.en.md`, `docs/build-guide.ko.md` | Build guide in English and Korean: requirements, the four flavors and their symbol/icon scope, signing, the FOSS and GMS build commands, tests, CI, the Room schema workflow, troubleshooting |
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/README.en.md` and `docs/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
@@ -31,7 +31,7 @@ Those documents sit on two levels, and only the first one is the source:
 | Document | What it does |
 | --- | --- |
 | `AGENTS.md` | This file: the map of where each rule lives, and the order to follow before opening a pull request (section 4) |
-| `GEMINI.md` | Working rules for an agent that writes code — Compose first, Clean Architecture (Presentation/Domain/Data, no UseCase layer), Hilt, Room, naming, the pre-commit checklist — following the SSOT for the architecture decisions `docs/adr/` records and for the process `Contributing.md` sets |
+| `GEMINI.md` | Working rules for an agent that writes code — Compose first, Clean Architecture (Presentation/Domain/Data, no UseCase layer), Hilt, Room, naming, the pre-commit checklist — following the SSOT for the architecture decisions `docs/adr/` records and for the process `CONTRIBUTING.md` sets |
 | `.agents/skills/*/SKILL.md` | Per-task checklists: `android-code-refactor`, `clean-architecture-scaffold`, `compose-performance-reviewer`, `coroutines-flow-safety`, `flavor-build-verification`, `release-process`, `warning-code-refactor` |
 | GitHub Wiki | A reader-facing mirror of the SSOT documents, kept behind them (section 2) |
 
@@ -47,11 +47,11 @@ Those documents sit on two levels, and only the first one is the source:
 - `README.md` and `README_ko.md` are kept one-to-one. A change to one is made to the other in the same pull request, with the same sections, links and images in both.
 - Link instead of copying. A rule has one home (the table in section 1) and other documents point at it; when a rule moves, update the pointer rather than leaving two versions behind.
 - README files render in two places and must work in both: GitHub itself and GitHub Pages (Jekyll with kramdown, deployed by `.github/workflows/deploy-pages.yml` from `master`). Raw HTML that wraps Markdown, such as `<details>`, needs the `markdown="1"` attribute to be parsed by kramdown, with a blank line after `<summary>`. Kramdown also needs a blank line between a heading and a table. The Pages workflow rewrites the standalone `https://github.com/user-attachments/assets/...` lines into `<video>` tags in the working copy only, so keep those URLs on a line of their own.
-- Text the user sees is not documentation: UI strings live in the 13 `strings.xml` files described in `Contributing.md`.
+- Text the user sees is not documentation: UI strings live in the 13 `strings.xml` files described in `CONTRIBUTING.md`.
 
 ## 4. Before you open a pull request
 
-1. Read the document that owns the area you are touching — `Contributing.md` for process, `GEMINI.md` and the matching `.agents/skills/*/SKILL.md` checklist for code, `docs/adr/` for architecture.
+1. Read the document that owns the area you are touching — `CONTRIBUTING.md` for process, `GEMINI.md` and the matching `.agents/skills/*/SKILL.md` checklist for code, `docs/adr/` for architecture.
 2. Open the pull request against `develop`; `master` holds the released sources and is updated by the maintainer at release time.
 3. Add or change a user-facing string in all 13 locales in the same pull request, and leave `versionCode`/`versionName` alone unless the maintainer asked for a release bump.
 4. When the change reverses or creates an architecture decision, record it in `docs/adr/` (English and Korean) and update the diagrams it affects.

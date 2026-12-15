@@ -228,7 +228,7 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 | 스페인어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## 기여하기
-* [기여 가이드](Contributing.md)
+* [기여 가이드](CONTRIBUTING.md)
 
 ## 라이선스
 
