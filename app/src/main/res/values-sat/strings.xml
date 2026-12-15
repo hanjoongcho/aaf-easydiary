@@ -899,7 +899,7 @@
     <string name="init_cipher_error_guide_message">ᱥᱟᱫᱷᱚᱱ ᱨᱮᱭᱟᱜ ᱛᱤᱠᱟᱹᱴᱩᱵᱪᱷᱟᱯᱟ ᱵᱤᱵᱨᱚᱬ ᱫᱚ ᱵᱚᱫᱚᱞ ᱮᱱᱟ ᱾ ᱠᱷᱩᱞᱟᱹ ᱞᱟᱹᱜᱤᱫ PIN ᱠᱩᱞᱩᱯ ᱢᱳᱰ ᱵᱚᱫᱚᱞ ᱢᱮ, ᱯᱚᱨᱮ ᱛᱤᱠᱟᱹᱴᱩᱵᱪᱷᱟᱯᱟ  ᱠᱩᱞᱩᱯ ᱠᱷᱩᱞᱟᱹᱭ ᱢᱮ ᱟᱨ ᱟᱨ ᱢᱤᱫ ᱡᱮᱠᱷᱟ ᱥᱮ ᱢᱮ ᱾</string>
     <string name="faq_title">ᱠᱩᱠᱞᱤᱠᱚ</string>
     <string name="faq_description">ᱟᱢ ᱡᱷᱚᱛᱚ ᱵᱮᱲᱟ ᱠᱩᱠᱞᱤ ᱠᱚ ᱟᱨ ᱚᱱᱟ ᱠᱚᱶᱟᱜ ᱛᱮᱞᱟᱠᱚ ᱧᱮᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾</string>
-    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
+    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/faq/faq_en.md</string>
     <string name="privacy_policy_title">ᱯᱨᱭᱵᱷᱮᱥᱤ ᱱᱤᱛᱤ</string>
     <string name="privacy_policy_description">Easy Diary ᱯᱨᱟᱭᱣᱮᱥᱭ ᱱᱤᱛᱤ ᱾</string>
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>

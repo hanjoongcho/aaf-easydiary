@@ -899,7 +899,7 @@
     <string name="init_cipher_error_guide_message">デバイスの指紋情報が変更されました。PINロックモードに変更してロックを解除し、指紋のロックを解除した後、再設定して使用します。</string>
     <string name="faq_title">よくある質問と回答</string>
     <string name="faq_description">Easy Diaryについての「よくある質問と回答」を確認することができます。</string>
-    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
+    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/faq/faq_en.md</string>
     <string name="privacy_policy_title">個人情報保護方針</string>
     <string name="privacy_policy_description">Easy Diaryにおける個人情報の保護方針です。</string>
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>

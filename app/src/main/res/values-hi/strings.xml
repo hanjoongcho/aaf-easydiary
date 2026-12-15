@@ -899,7 +899,7 @@
     <string name="init_cipher_error_guide_message">डिवाइस की फिंगरप्रिंट जानकारी को बदल दिया गया है। अनलॉक करने के लिए पिन लॉक मोड बदलें, फिर फिंगरप्रिंट लॉक अनलॉक करें और इसे फिर से सेट करें।</string>
     <string name="faq_title">FAQs</string>
     <string name="faq_description">आप अक्सर पूछे जाने वाले प्रश्नों और उत्तरों की जांच कर सकते हैं।</string>
-    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/FAQs.md</string>
+    <string name="faq_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/faq/faq_en.md</string>
     <string name="privacy_policy_title">गोपनीयता नीति</string>
     <string name="privacy_policy_description">आसान डायरी गोपनीयता नीति।</string>
     <string name="privacy_policy_url">https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/PRIVACY.md</string>
