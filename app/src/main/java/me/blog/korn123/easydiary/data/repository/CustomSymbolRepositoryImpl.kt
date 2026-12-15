@@ -192,6 +192,14 @@ class CustomSymbolRepositoryImpl
          * The diary itself is read, because it is where the symbols came from: the setting of earlier versions held the
          * same list, written on every screen the user opened, and is only a fallback for a device whose diary row is
          * gone but whose photos are still listed.
+         *
+         * [SYMBOL_EASTER_EGG] is read here, and the constant is kept for it: the diary of that symbol is the only place
+         * where those pictures are still indexed by number, because `10001`, `10002`, ... are the positions of its
+         * photos. A database of version 10 or earlier has no `custom_symbols` table, so a backup of one restores only
+         * the diaries, and the numbers they store still mean "the photo at that position of the easter egg diary".
+         * `CustomSymbolRestore.Unchanged` in `extensions/Context.kt` puts this migration back to "not run" for such a
+         * file and runs it right away against the diaries that were just restored, which is why the query and the copy
+         * of those photos into `CustomSymbols/` stay after the symbol itself was retired (issue #353).
          */
         private suspend fun legacyCustomSymbolImagePaths(): List<String> {
             val diaryImagePaths =

@@ -72,6 +72,7 @@ import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_MONDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SUNDAY
 import me.blog.korn123.easydiary.helper.CAPTURE_CAMERA_FILE_NAME
+import me.blog.korn123.easydiary.helper.DIARY_ATTACH_PHOTO_INDEX
 import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_SCROLL_Y
 import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
@@ -80,17 +81,18 @@ import me.blog.korn123.easydiary.helper.FILE_URI_PREFIX
 import me.blog.korn123.easydiary.helper.KeyboardIncognitoHelper
 import me.blog.korn123.easydiary.helper.LIST_URI_STRING
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
-import me.blog.korn123.easydiary.helper.REPLACING_PHOTO_INDEX
 import me.blog.korn123.easydiary.helper.SELECTED_DAY
 import me.blog.korn123.easydiary.helper.SELECTED_HOUR
 import me.blog.korn123.easydiary.helper.SELECTED_MINUTE
 import me.blog.korn123.easydiary.helper.SELECTED_MONTH
 import me.blog.korn123.easydiary.helper.SELECTED_SECOND
 import me.blog.korn123.easydiary.helper.SELECTED_YEAR
-import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
 import me.blog.korn123.easydiary.helper.SYMBOL_SEQUENCE
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.THUMBNAIL_BACKGROUND_ALPHA
+import me.blog.korn123.easydiary.helper.TransitionHelper
+import me.blog.korn123.easydiary.presentation.photoviewer.PhotoViewPagerActivity
+import me.blog.korn123.easydiary.presentation.photoviewer.PhotoViewerExtras
 import me.blog.korn123.easydiary.presentation.sketchpad.SketchpadActivity
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.DiaryAutoSavePolicy
@@ -120,13 +122,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     private lateinit var secondsPickerDialog: AlertDialog
     private val calendarInstance = Calendar.getInstance(Locale.getDefault())
     private val removeIndexes = ArrayList<Int>()
-
-    /**
-     * Position in [photoUris] of the photo an Easter Egg diary is replacing, or -1 when no replacement is
-     * waiting for the picker. It survives a configuration change, so the image the picker returns still
-     * lands on the photo the user tapped.
-     */
-    private var replacingPhotoIndex = -1
     private val locationManager by lazy { getSystemService(LOCATION_SERVICE) as LocationManager }
     private val networkLocationListener =
         object : LocationListener {
@@ -188,18 +183,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             }
         }
 
-    /**
-     * Single image picker of the Easter Egg photo replacement.
-     */
-    private val pickReplacementMedia =
-        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-            pauseLock()
-            if (uri == null) {
-                replacingPhotoIndex = -1
-            } else {
-                replacePhoto(uri.toString())
-            }
-        }
     val requestCaptureCamera =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             pauseLock()
@@ -346,8 +329,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         applyBottomImeInsets(binding.partialEditContents.root)
         applyKeyboardIncognitoPolicy()
 
-        replacingPhotoIndex = savedInstanceState?.getInt(REPLACING_PHOTO_INDEX, -1) ?: -1
-
         onBackPressedDispatcher.addCallback(
             this,
             object : OnBackPressedCallback(true) {
@@ -359,18 +340,10 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        // Pending removals are applied to photoUris below, which shifts the indexes of the photos after
-        // them, so the position of a replacement still waiting for the picker is moved along with it.
-        val savedReplacingPhotoIndex =
-            when (replacingPhotoIndex < 0) {
-                true -> -1
-                false -> replacingPhotoIndex - removeIndexes.count { it < replacingPhotoIndex }
-            }
         applyRemoveIndex()
         outState.run {
             val listUriString = ArrayList(photoUris.mapNotNull { it.photoUri })
             putStringArrayList(LIST_URI_STRING, listUriString)
-            putInt(REPLACING_PHOTO_INDEX, savedReplacingPhotoIndex)
             putInt(SELECTED_YEAR, year)
             putInt(SELECTED_MONTH, month)
             putInt(SELECTED_DAY, dayOfMonth)
@@ -486,14 +459,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         } else {
             pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
-    }
-
-    /**
-     * Picks a single image for the Easter Egg photo replacement. The deletion path would remove the photo,
-     * so a separate launcher keeps the result away from [attachPhotos], which appends.
-     */
-    private fun callReplacementImagePicker() {
-        pickReplacementMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
     private fun confirmFinish() {
@@ -976,70 +941,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             }
         }.start()
     }
-
-    /**
-     * Replaces the photo the user tapped in an Easter Egg diary with the image they picked, leaving every
-     * other photo untouched. The symbols of that diary are named after the position of their photo (`10001` and up,
-     * fixed by `CustomSymbolMigration`), so removing a photo would shift the symbol of every photo after it; keeping
-     * the position replaces only the picture the tapped photo stands for.
-     */
-    private fun replacePhoto(uriString: String) {
-        // Taken and cleared before the work starts, so a result that arrives twice cannot replace two photos.
-        val targetIndex = replacingPhotoIndex
-        replacingPhotoIndex = -1
-        if (targetIndex !in photoUris.indices) return
-        setVisiblePhotoProgress(true)
-        Thread {
-            val photoPath = EasyDiaryUtils.getApplicationDataDirectory(this) + DIARY_PHOTO_DIRECTORY + UUID.randomUUID().toString()
-            try {
-                val mimeType = EasyDiaryUtils.downSamplingImage(this, uriString.toUri(), File(photoPath))
-                val photoUriDto = PhotoUriDomain(FILE_URI_PREFIX + photoPath, mimeType)
-                runOnUiThread {
-                    if (isFinishing.not() && isDestroyed.not()) {
-                        if (targetIndex in photoUris.indices) {
-                            photoUris[targetIndex] = photoUriDto
-                            replacePhotoThumbnail(targetIndex, photoUriDto)
-                            initBottomToolbar()
-                            onEditorStateChanged()
-                        }
-                        setVisiblePhotoProgress(false)
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-                runOnUiThread {
-                    if (isFinishing.not() && isDestroyed.not()) setVisiblePhotoProgress(false)
-                }
-            }
-        }.start()
-    }
-
-    /**
-     * Swaps the thumbnail of [photoIndex] in place, keeping its position, size and margins in the container.
-     *
-     * The photo views of the container follow [photoUris] in order without the photos whose deletion is still
-     * pending: their views are gone while their entries stay in [photoUris] until the removal is applied
-     * (applyRemoveIndex), so the index of a view is lowered by the removals queued before it.
-     */
-    private fun replacePhotoThumbnail(
-        photoIndex: Int,
-        photoUriDto: PhotoUriDomain,
-    ) {
-        binding.partialEditContents.partialEditPhotoContainer.run {
-            val viewIndex = photoIndex - removeIndexes.count { it < photoIndex }
-            // The last child of the container is the 'add photo' button, not an attached photo.
-            if (viewIndex !in 0 until (photoContainer.childCount - 1)) return
-            val imageView =
-                when (isLandScape()) {
-                    true -> EasyDiaryUtils.createAttachedPhotoView(this@BaseDiaryEditingActivity, photoUriDto, 0F, 0F, 0F, 3F)
-                    false -> EasyDiaryUtils.createAttachedPhotoView(this@BaseDiaryEditingActivity, photoUriDto, 0F, 0F, 3F, 0F)
-                }
-            imageView.setOnClickListener(PhotoClickListener(photoIndex))
-            photoContainer.removeViewAt(viewIndex)
-            photoContainer.addView(imageView, viewIndex)
-        }
-    }
-
     protected fun initBottomToolbar() {
         binding.partialEditContents.partialEditPhotoContainer.run {
             binding.partialEditContents.partialBottomToolbar.bottomTitle.text =
@@ -1204,26 +1105,6 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
     }
 
-    protected suspend fun isExistEasterEggDiary(allowStoredCnt: Int) =
-        selectedItemPosition == SYMBOL_EASTER_EGG && diaryViewModel
-            .findDiary(
-                null,
-                false,
-                0,
-                0,
-                SYMBOL_EASTER_EGG,
-            ).filter { diary -> diary.originDiaryId == DiaryEditingConstants.DIARY_ORIGIN_SEQUENCE_INIT }
-            .size > allowStoredCnt
-
-    protected fun duplicatedEasterEggWarning() {
-        showAlertDialog(
-            "A diary set to the easter egg symbol already exists.",
-            null,
-            null,
-            DialogMode.INFO,
-        )
-    }
-
     /***************************************************************************************************
      *   Abstract functions
      ***************************************************************************************************/
@@ -1236,37 +1117,82 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         private val photoIndex: Int,
     ) : View.OnClickListener {
         override fun onClick(v: View) {
-            when (selectedItemPosition == SYMBOL_EASTER_EGG) {
-                true -> confirmEasterEggPhotoReplace(photoIndex)
-                false -> {
-                    showAlertDialog(
-                        getString(R.string.delete_photo_confirm_message),
-                        { _, _ ->
-                            removeIndexes.add(photoIndex)
-                            binding.partialEditContents.partialEditPhotoContainer.photoContainer
-                                .removeView(v)
-                            initBottomToolbar()
-                            onEditorStateChanged()
-                        },
-                        { _, _ -> },
-                        DialogMode.INFO,
-                    )
-                }
-            }
+            showAttachedPhotoOptions(photoIndex, v)
         }
     }
 
     /**
-     * Deleting a photo of an Easter Egg diary would shift the position of every photo after it, and custom
-     * symbols are the photos of that diary taken by position, so the editor explains the effect and offers
-     * a replacement instead of a removal.
+     * Asks what the user wants to do with the attached photo at [photoIndex]: look at it in full size, or remove it
+     * from the entry.
+     *
+     * A tap on a thumbnail used to ask for the removal right away, so the editor was the one place where an attached
+     * photo could be destroyed but never seen - the viewer was reachable from the reading screen only (issue #417).
+     * The removal keeps its own confirmation (`confirmRemovePhoto`), so a tap costs one step more at worst and never
+     * fewer: the option dialog itself deletes nothing.
+     *
+     * The buttons are passed in the order Android draws them: the neutral one on the left, the negative one in the
+     * middle and the positive one on the right, which puts `Delete` far from the spot a reflex tap lands on and `View`
+     * on the default button.
      */
-    private fun confirmEasterEggPhotoReplace(photoIndex: Int) {
+    private fun showAttachedPhotoOptions(
+        photoIndex: Int,
+        photoView: View,
+    ) {
         showAlertDialog(
-            getString(R.string.easter_egg_photo_replace_guide_message),
+            getString(R.string.photo_attached_option_message),
+            { _, _ -> openPhotoDetailView(photoIndex) },
+            { _, _ -> },
+            { _, _ -> confirmRemovePhoto(photoIndex, photoView) },
+            DialogMode.INFO,
+            true,
+            null,
+            getString(R.string.view),
+            getString(R.string.cancel),
+            getString(R.string.delete),
+        )
+    }
+
+    /**
+     * Opens [photoIndex] of this editor in the full-size viewer.
+     *
+     * The viewer reads the photos of a stored diary by its sequence, and that is not what an editor holds: a photo
+     * picked here is not stored yet, and one whose removal the user already asked for is still in [photoUris] until
+     * the entry is saved. So the photos the entry would carry right now ([draftPhotoUris], the list the autosave
+     * writes) are handed over with the position of the tapped one inside that list.
+     */
+    private fun openPhotoDetailView(photoIndex: Int) {
+        val photos = draftPhotoUris()
+        if (photos.isEmpty()) return
+        // The thumbnails index into photoUris, while a pending removal only took its view away: the position of a
+        // photo in the valid list is lowered by the removals queued before it (the rule the container's views follow).
+        val validIndex = photoIndex - removeIndexes.count { it < photoIndex }
+        if (validIndex !in photos.indices) return
+        val photoViewPager =
+            Intent(this, PhotoViewPagerActivity::class.java).apply {
+                PhotoViewerExtras.putPhotos(this, photos, validIndex)
+            }
+        TransitionHelper.startActivityWithTransition(this, photoViewPager)
+    }
+
+    /**
+     * Takes the attached photo at [photoIndex] out of the entry after the user confirmed it.
+     *
+     * Only its view leaves the container now: the position is recorded in [removeIndexes] and the entry stays in
+     * [photoUris] until the removal is applied on save (`applyRemoveIndex`), which is what keeps the positions of the
+     * photos after it - and of an autosave that runs in between - correct.
+     */
+    private fun confirmRemovePhoto(
+        photoIndex: Int,
+        photoView: View,
+    ) {
+        showAlertDialog(
+            getString(R.string.delete_photo_confirm_message),
             { _, _ ->
-                replacingPhotoIndex = photoIndex
-                callReplacementImagePicker()
+                removeIndexes.add(photoIndex)
+                binding.partialEditContents.partialEditPhotoContainer.photoContainer
+                    .removeView(photoView)
+                initBottomToolbar()
+                onEditorStateChanged()
             },
             { _, _ -> },
             DialogMode.INFO,

@@ -5,7 +5,6 @@
     <string name="guide_message">タイトルを入力するか、話してください。</string>
     <string name="contents_text_hint">内容を入力するか、話してください。</string>
     <string name="delete_photo_confirm_message">この写真を削除しますか？</string>
-    <string name="easter_egg_photo_replace_guide_message">イースターエッグ日記に添付した写真は、追加した順番にカスタムシンボルになります。この写真を削除すると順番がずれて他の日記のシンボルも変わってしまうため、削除の代わりに別の写真へ変更できます。\n\n新しい写真を選択しますか？</string>
     <string name="gallery_intent_not_found_message">ギャラリーアプリがインストールされていないか、無効になっています。</string>
     <string name="guide_message_2">検索ワードを入力するか、話してください。</string>
     <string name="recognizer_intent_not_found_message">音声認識モジュールがインストールされていないか、無効になっています。</string>
@@ -1351,4 +1350,6 @@
     <string name="symbol_filter_picker_confirm">確定</string>
     <string name="symbol_filter_picker_remove">シンボルを削除</string>
     <string name="symbol_filter_picker_duplicate_guide_message">選択したシンボルはすでにフィルター一覧にあります。</string>
+    <string name="photo_attached_option_message">この写真をどうしますか？</string>
+    <string name="view">表示</string>
 </resources>
