@@ -1961,6 +1961,7 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
         preferenceMap[SETTING_DISABLE_FUTURE_DIARY] = disableFutureDiary
         preferenceMap[SETTING_ENABLE_SHAKE_DETECTOR] = enableShakeDetector
         preferenceMap[SETTING_ENABLE_KEYBOARD_INCOGNITO] = enableKeyboardIncognito
+        preferenceMap[SETTING_MAIN_BOTTOM_SHEET_COLLAPSED] = isMainBottomSheetCollapsed
         preferenceMap[SETTING_APP_LANGUAGE] = settingAppLanguage
         preferenceMap[SETTING_CUSTOM_SYMBOL_PATHS] = customSymbolPaths
     }
@@ -2049,6 +2050,7 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[SETTING_DISABLE_FUTURE_DIARY]?.let { disableFutureDiary = it as? Boolean ?: disableFutureDiary }
         map[SETTING_ENABLE_SHAKE_DETECTOR]?.let { enableShakeDetector = it as? Boolean ?: enableShakeDetector }
         map[SETTING_ENABLE_KEYBOARD_INCOGNITO]?.let { enableKeyboardIncognito = it as? Boolean ?: enableKeyboardIncognito }
+        map[SETTING_MAIN_BOTTOM_SHEET_COLLAPSED]?.let { isMainBottomSheetCollapsed = it as? Boolean ?: isMainBottomSheetCollapsed }
         map[SETTING_APP_LANGUAGE]?.let { settingAppLanguage = it as? String ?: settingAppLanguage }
         map[SETTING_CUSTOM_SYMBOL_PATHS]?.let {
             val json = gson.toJson(it)

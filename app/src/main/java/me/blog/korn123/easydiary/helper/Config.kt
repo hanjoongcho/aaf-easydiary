@@ -386,6 +386,16 @@ class Config(
         get() = prefs.getBoolean(SETTING_ENABLE_KEYBOARD_INCOGNITO, false)
         set(enableKeyboardIncognito) = prefs.edit { putBoolean(SETTING_ENABLE_KEYBOARD_INCOGNITO, enableKeyboardIncognito) }
 
+    /**
+     * Whether the main screen keeps its bottom sheet put away and shows only the button that brings it back
+     * (issue #414). The state is a setting rather than a value of the screen alone, so the screen opens the way it
+     * was left after a restart or a rotation, and a restored settings backup carries it.
+     */
+    var isMainBottomSheetCollapsed: Boolean
+        get() = prefs.getBoolean(SETTING_MAIN_BOTTOM_SHEET_COLLAPSED, false)
+        set(isMainBottomSheetCollapsed) =
+            prefs.edit { putBoolean(SETTING_MAIN_BOTTOM_SHEET_COLLAPSED, isMainBottomSheetCollapsed) }
+
     var settingAppLanguage: String
         get() = prefs.getString(SETTING_APP_LANGUAGE, LANGUAGE_SYSTEM_DEFAULT)!!
         set(settingAppLanguage) = prefs.edit { putString(SETTING_APP_LANGUAGE, settingAppLanguage) }
