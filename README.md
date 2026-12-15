@@ -228,7 +228,7 @@ Special thanks to everyone who helped translate this app. Currently supported la
 | Spanish | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## Contributing
-* [Contributing](Contributing.md)
+* [Contributing](CONTRIBUTING.md)
 
 ## License
 
