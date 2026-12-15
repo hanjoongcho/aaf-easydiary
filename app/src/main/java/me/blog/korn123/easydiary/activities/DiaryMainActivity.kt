@@ -38,7 +38,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -159,6 +158,14 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
      * [updateListBottomClearance]).
      */
     private var lastBottomOverlayHeightPx = 0
+
+    /**
+     * Whether the bottom sheet of this screen is put away, with only the floating button that brings it back showing
+     * (issue #414). The value lives on the activity rather than inside the Compose content so that opening the screen
+     * can seed it from the setting and returning to the screen can bring it back in step with that setting; the Compose
+     * content still reads it as state, so a tap on either the arrow of the sheet or the button recomposes the pair.
+     */
+    private var isBottomSheetCollapsed by mutableStateOf(false)
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
 
@@ -326,6 +333,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
 
         lifecycleScope.launch {
             diaryViewModel.isLoading = true
+            // The sheet opens the way the last session left it, the state being a setting of its own (issue #414).
+            isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
             setupComposeView()
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
@@ -393,6 +402,16 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
         binding.diaryListView.invalidateItemDecorations()
     }
 
+    /**
+     * Puts the bottom sheet away or brings it back, and keeps the setting in step with it so the screen opens the same
+     * way the next time (issue #414). Only a tap on the arrow of the sheet or on the collapsed button comes here: the
+     * copies of the state the screen takes while opening and returning do not go back into the setting.
+     */
+    private fun updateBottomSheetCollapsed(collapsed: Boolean) {
+        isBottomSheetCollapsed = collapsed
+        config.isMainBottomSheetCollapsed = collapsed
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putSerializable(DIARY_MODE, diaryMode)
         super.onSaveInstanceState(outState)
@@ -421,6 +440,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
 
     override fun onResume() {
         super.onResume()
+        // A settings backup restored or changed in another screen reaches this screen without a restart: the sheet
+        // takes the state the setting now holds each time the screen comes back (issue #414).
+        isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
         // activity, so the chip and the subtitle have to pick up that colour again here.
         updateSubtitle()
@@ -1061,7 +1083,6 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
             val tags by diaryViewModel.tagsInUse.collectAsStateWithLifecycle()
             val selectedTagId by diaryViewModel.selectedTagId.collectAsStateWithLifecycle()
             val density = LocalDensity.current
-            var isBottomSheetCollapsed by remember { mutableStateOf(false) }
             // How much room the list keeps at its bottom for whatever stands over it there, in px: the sheet while
             // it is open, the button of its collapsed state while it is put away. Both report the bounds they draw in
             // down to the edge of the screen, navigation bar included, so the room is settled against the padding of
@@ -1137,7 +1158,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                                     }
                                 }
                             },
-                            onCollapseClick = { isBottomSheetCollapsed = true },
+                            onCollapseClick = { updateBottomSheetCollapsed(true) },
                             onHeightChanged = { height ->
                                 // The sheet keeps reporting its bounds while it slides out, and those are stale
                                 // for a list that is already making room for the collapsed button only.
@@ -1152,7 +1173,7 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                         exit = fadeOut(animationSpec = tween(200)),
                     ) {
                         CollapsedBottomSheetButton(
-                            onExpandClick = { isBottomSheetCollapsed = false },
+                            onExpandClick = { updateBottomSheetCollapsed(false) },
                             onHeightChanged = { height ->
                                 // Likewise, the button keeps its bounds while it fades out to the sheet's return.
                                 // Its bounds stop at the button itself, so the last card of the list would come to
