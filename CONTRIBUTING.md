@@ -59,7 +59,7 @@ When you add or change a string, change all 13 files in the same pull request. A
 
 * `GEMINI.md` holds the coding rules an AI agent follows in this repository (Compose first, Hilt, Room, naming).
 * `.agents/skills/*/SKILL.md` holds the review checklists (refactoring, flavor build verification, Compose performance, coroutine safety, the release process).
-* `docs/adr/` records architecture decisions and `docs/README.en.md` explains how they are written.
+* `docs/adr/` records architecture decisions and `docs/adr/README.en.md` explains how they are written.
 
 ## Bug & Crash Reports
 
