@@ -842,11 +842,11 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     }
 
     protected fun hideSoftInputFromWindow() {
-        val currentView = this.currentFocus
-        if (currentView != null) {
-            val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
-            imm.hideSoftInputFromWindow(currentView.windowToken, 0)
-        }
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
+        // The window token of the screen works when no view holds the focus as well, so the keyboard goes down
+        // even when the focus was cleared just before.
+        val windowToken = (currentFocus ?: window.decorView).windowToken
+        imm.hideSoftInputFromWindow(windowToken, 0)
     }
 
     protected fun setupDialog() {

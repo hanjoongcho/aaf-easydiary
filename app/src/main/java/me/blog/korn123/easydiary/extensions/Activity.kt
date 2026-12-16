@@ -23,10 +23,12 @@ import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.Window
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
 import android.widget.EditText
 import android.widget.GridView
@@ -449,6 +451,16 @@ suspend fun Activity.openFeelingSymbolDialog(
     symbolUsedCountMap: Map<Int, Int>,
     callback: (Int) -> Unit,
 ) {
+    // The keyboard is closed before the picker is put together, not after the sheet is on screen: a sheet that opens
+    // while the keyboard is still up is laid out in the room left above it and can keep that height once the keyboard
+    // has gone, floating above a gap the height of the keyboard (issue #426). Clearing the focus of a field alone does
+    // not close an IME that is already shown, so it is hidden from the window of the screen behind the sheet. Reading
+    // the symbols and building the pages below gives the IME the time of its closing animation.
+    val focusedView = currentFocus
+    val inputMethodManager = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+    inputMethodManager.hideSoftInputFromWindow((focusedView ?: window.decorView).windowToken, 0)
+    focusedView?.clearFocus()
+
     val host = this as? BaseSimpleActivity
     var dialog: Dialog? = null
     var currentTab = 0
@@ -631,22 +643,60 @@ suspend fun Activity.openFeelingSymbolDialog(
     // opens over a focused text field would still show it. Tapping the field is what raises the keyboard (issue #412).
     symbolDialog.requestFocus()
     dialog.window?.setSoftInputMode(
-        WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+        WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
     )
     // A sheet that opened at half height would hide the results behind the keyboard, so it opens expanded.
-    (dialog as? BottomSheetDialog)?.let { bottomSheetDialog ->
-        bottomSheetDialog.behavior.skipCollapsed = true
-        bottomSheetDialog.setOnShowListener {
-            bottomSheetDialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+    val bottomSheetDialog = dialog as? BottomSheetDialog
+    bottomSheetDialog?.let { sheetDialog ->
+        sheetDialog.behavior.skipCollapsed = true
+        sheetDialog.setOnShowListener {
+            sheetDialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
         }
     }
+
+    var imeWatcher: Pair<ViewTreeObserver, ViewTreeObserver.OnGlobalLayoutListener>? = null
     dialog.setOnDismissListener {
+        imeWatcher?.let { (observer, listener) ->
+            if (observer.isAlive) observer.removeOnGlobalLayoutListener(listener)
+        }
         // The picker is gone, so the screen behind it has nothing to refresh.
         host?.onCustomSymbolChanged = null
     }
     host?.onCustomSymbolChanged = { category -> reloadPages(category) }
 
     dialog.show()
+
+    // A picker that was opened while the keyboard was still going down can be laid out in the room above the keyboard
+    // and keep that height after the keyboard has gone (issue #426). The IME inset is read on every layout of the
+    // sheet window: the moment it changes from visible to gone, the insets are handed to the window again and the
+    // sheet is laid out against the whole window, and the expanded state is checked again. A keyboard the user raises
+    // later by tapping the search field is left alone here - the resize it asks for is what lifts the sheet above it.
+    bottomSheetDialog?.window?.decorView?.let { decorView ->
+        val observer = decorView.viewTreeObserver
+        var imeWasVisible = false
+        val listener =
+            ViewTreeObserver.OnGlobalLayoutListener {
+                val insets = ViewCompat.getRootWindowInsets(decorView) ?: return@OnGlobalLayoutListener
+                if (insets.isVisible(WindowInsetsCompat.Type.ime())) {
+                    imeWasVisible = true
+                } else if (imeWasVisible) {
+                    imeWasVisible = false
+                    // The keyboard has finished going down: put the sheet back on the bottom of the window.
+                    bottomSheetDialog.window?.setLayout(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                    )
+                    ViewCompat.requestApplyInsets(decorView)
+                    decorView.requestLayout()
+                    symbolDialog.requestLayout()
+                    if (bottomSheetDialog.behavior.state != BottomSheetBehavior.STATE_EXPANDED) {
+                        bottomSheetDialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+                    }
+                }
+            }
+        observer.addOnGlobalLayoutListener(listener)
+        imeWatcher = observer to listener
+    }
 }
 
 fun Context.getUncheckedSymbolItem(): String {

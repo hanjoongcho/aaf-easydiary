@@ -125,6 +125,7 @@ class DiaryWritingActivity : BaseDiaryEditingActivity() {
         }
 
         binding.partialEditContents.feelingSymbolButton.setOnClickListener {
+            hideSoftInputFromWindow()
             binding.partialEditContents.diaryContents.clearFocus()
             lifecycleScope.launch {
                 openFeelingSymbolDialog(
