@@ -28,6 +28,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.setVisibleIf
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
@@ -98,11 +99,11 @@ class DiaryMainWidgetFactory(
             setTextColor(R.id.text1, ContextCompat.getColor(context, R.color.widget_text_primary))
             setTextColor(R.id.text2, ContextCompat.getColor(context, R.color.widget_text_secondary))
             setTextColor(R.id.text3, ContextCompat.getColor(context, R.color.widget_text_meta))
-            setTextViewText(R.id.text1, diaryDto.title)
-            setTextViewText(R.id.text2, widgetItemContents(diaryDto))
-            setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.contents!!))
+            // One write for the title and one for the body: the title is the preview title and the body is drawn
+            // through widgetItemContents, so the later writes that #433 and #435 left side by side here no longer
+            // overwrite both of them (issue #436).
             setTextViewText(R.id.text1, previewTitle)
-            setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.previewContents(context)))
+            setTextViewText(R.id.text2, widgetItemContents(diaryDto))
             setTextViewText(
                 R.id.text3,
                 when (diaryDto.isAllDay) {
@@ -156,11 +157,16 @@ class DiaryMainWidgetFactory(
     override fun onDestroy() { }
 
     /**
-     * The body a widget row draws (issue #432).
+     * The body a widget row draws (issues #432 and #436).
      *
      * The row follows the Markdown setting of the app, the way the lists of the app do
      * (`Context.applyMarkDownPolicy`): with the setting off the body is the plain text the app draws, and with it
      * on it is rendered as Markdown.
+     *
+     * The stored value is read through [previewContents], so an encrypted entry draws the localized notice of
+     * issue #430 instead of its ciphertext. That notice is the app's own sentence rather than entry text, so it is
+     * returned as it is: the rewrite below belongs to what the user wrote, not to a line the app puts on the
+     * screen.
      *
      * Markdown is not a checklist on its own, so a task marker is turned into its box before rendering: `- [x]`,
      * `* [ ]`, `[x]` and `[ ]` become `☑` / `☐` instead of a bullet with a literal `[x]` in it. `markwon:ext-tasklist`
@@ -169,7 +175,8 @@ class DiaryMainWidgetFactory(
      * of the list uneven.
      */
     private fun widgetItemContents(diary: DiaryDomain): CharSequence {
-        val contents = diary.contents!!
+        val contents = diary.previewContents(context)
+        if (diary.previewIsEncrypted) return contents
         if (!context.config.enableMarkdown) return contents
 
         val compact =
