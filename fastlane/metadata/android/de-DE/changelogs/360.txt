@@ -1,0 +1,7 @@
+Tag-Filter: Alle bleibt vorn, Such-Chip für alle Tags
+Foto-Highlights: kein leeres Banner, jeder Zeitraum sein Tag
+Berühren der Liste lässt Status- und Symbolleiste still
+Bottom Sheet öffnet wie verlassen, auch nach Sicherung
+Suchleiste im Symbol-Picker findet jedes Symbol, auch eigene
+Tipp auf ein Foto: groß ansehen, löschen oder abbrechen
+Rangliste, Diagramme und Sicherungen: eine Karte je Wisch

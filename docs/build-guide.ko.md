@@ -30,7 +30,7 @@
 | `foss` | 미포함 | F-Droid가 빌드하는 대상. 구글드라이브·캘린더 연동 없음, 심벌 수 적음 |
 | `lab` | 포함 | 실험용. `gmsProd`의 코드와 리소스를 그대로 쓰고 배포하지 않음 |
 
-각 플레이버에 `debug`·`release` 빌드 타입이 있어 변형 이름은 `gmsProdRelease`, `fossRelease`처럼 됩니다. 릴리스 빌드는 R8(`isMinifyEnabled`)과 리소스 축소를 켜고, 결과 파일 이름은 `app-<variant>-<versionName>.apk`입니다. 버전은 `app/build.gradle.kts`의 `defaultConfig`에 있는 `versionCode`와 `versionName`에 있습니다. 두 값은 F-Droid의 `checkupdates` 봇이 읽어 가기 때문에 리터럴로 두고, 기능 풀 리퀘스트가 아니라 릴리스 때 올립니다 — [CONTRIBUTING.md](../CONTRIBUTING.md)를 보세요.
+각 플레이버에 `debug`·`release` 빌드 타입이 있어 변형 이름은 `gmsProdRelease`, `fossRelease`처럼 됩니다. 릴리스 빌드는 R8(`isMinifyEnabled`)과 리소스 축소를 켜고, 결과 파일 이름은 `app-<variant>-<versionName>.apk`입니다. 버전은 `app/build.gradle.kts`의 `defaultConfig`에 있는 `versionCode`와 `versionName`에 있습니다. 두 값은 F-Droid의 `checkupdates` 봇이 읽어 가기 때문에 리터럴로 두고, 기능 풀 리퀘스트가 아니라 릴리스 때 올립니다 — [CONTRIBUTING.md](../CONTRIBUTING.md)를 보세요. F-Droid가 보여주는 버전별 "새 소식"도 같은 릴리스에서 `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`(파일마다 500자 이내)로 함께 씁니다. 형식과 로케일 목록은 [CONTRIBUTING.md](../CONTRIBUTING.md)의 F-Droid "What's New" changelogs 절에 있습니다.
 
 ### 심벌과 아이콘 범위
 

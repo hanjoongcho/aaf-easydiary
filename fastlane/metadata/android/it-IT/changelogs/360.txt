@@ -1,0 +1,7 @@
+Filtro tag: Tutti resta in testa, chip di ricerca per tutti
+Foto in evidenza: niente banner vuoto, ogni periodo il suo giorno
+Toccare la lista non fa più lampeggiare la barra di stato
+Il pannello inferiore riapre come lasciato, backup incluso
+La barra del selettore cerca tutti i simboli, anche i tuoi
+Tocca una foto allegata: grandezza piena, elimina o annulla
+Classifica, grafici e backup: una scheda alla volta

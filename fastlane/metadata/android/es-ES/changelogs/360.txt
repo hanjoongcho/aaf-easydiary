@@ -1,0 +1,7 @@
+Filtro de etiquetas: Todo primero, un chip de búsqueda
+Fotos destacadas: sin banner vacío, cada periodo con su día
+Tocar la lista ya no hace parpadear la barra de estado
+El panel inferior abre como lo dejaste y la copia lo guarda
+El selector busca todos los símbolos, también los propios
+Toca una foto adjunta para verla completa, borrar o cancelar
+Ranking, gráficos y copias pasan de una tarjeta a la vez

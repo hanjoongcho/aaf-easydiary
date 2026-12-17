@@ -30,7 +30,7 @@ Four product flavors are defined in `app/build.gradle.kts`; the flavor dimension
 | `foss` | No | What F-Droid builds; no Google Drive, no calendar sync, fewer symbols |
 | `lab` | Yes | A scratch flavor that reuses `gmsProd`'s code and resources; not published |
 
-Each flavor has `debug` and `release` build types, so the variants are `gmsProdRelease`, `fossRelease`, and so on. Release builds enable R8 (`isMinifyEnabled`) and resource shrinking, and are named `app-<variant>-<versionName>.apk`. The version lives in `versionCode` and `versionName` in `defaultConfig` of `app/build.gradle.kts`. Both are kept as literals there because F-Droid's `checkupdates` bot reads them, and they are set with the release rather than in a feature pull request — see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Each flavor has `debug` and `release` build types, so the variants are `gmsProdRelease`, `fossRelease`, and so on. Release builds enable R8 (`isMinifyEnabled`) and resource shrinking, and are named `app-<variant>-<versionName>.apk`. The version lives in `versionCode` and `versionName` in `defaultConfig` of `app/build.gradle.kts`. Both are kept as literals there because F-Droid's `checkupdates` bot reads them, and they are set with the release rather than in a feature pull request — see [CONTRIBUTING.md](../CONTRIBUTING.md). The per-version "What's New" F-Droid shows is written in the same release as `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt` (500 characters at most per file); [CONTRIBUTING.md](../CONTRIBUTING.md) describes the format and the locale list under the F-Droid "What's New" changelogs heading.
 
 ### Symbol and icon scope
 
