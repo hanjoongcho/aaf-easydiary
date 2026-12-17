@@ -55,6 +55,10 @@
         <item name="windowSplashScreenBackground">@color/ic_launcher_green_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label_light</item>
     </style>
+    <style name="SplashScreenTheme.Brown" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_brown_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label_light</item>
+    </style>
 
     <!-- Additional App Theme -->
     <style name="AppTheme.Green_450" parent="AppTheme.NoActionBar">

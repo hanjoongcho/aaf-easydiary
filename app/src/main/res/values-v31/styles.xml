@@ -41,4 +41,8 @@
         <item name="windowSplashScreenBackground">@color/ic_launcher_green_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/aaf_easydiary_green</item>
     </style>
+    <style name="SplashScreenTheme.Brown" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_brown_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/aaf_easydiary_brown</item>
+    </style>
 </resources>

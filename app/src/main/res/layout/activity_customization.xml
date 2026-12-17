@@ -161,6 +161,22 @@
                             style="@style/image_custom_theme_icon"
                             android:id="@+id/image_auto_setup_green_theme"/>
                     </RelativeLayout>
+                    <RelativeLayout
+                        style="@style/relative_theme_container"
+                        android:id="@+id/auto_setup_brown_theme">
+                        <ImageView
+                            android:id="@+id/image_easy_diary_brown_launcher"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:src="@mipmap/ic_launcher_brown_round" />
+                        <me.blog.korn123.easydiary.views.MyTextView
+                            style="@style/text_custom_theme_item"
+                            android:layout_toRightOf="@+id/image_easy_diary_brown_launcher"
+                            android:text="Brown Theme" />
+                        <ImageView
+                            style="@style/image_custom_theme_icon"
+                            android:id="@+id/image_auto_setup_brown_theme"/>
+                    </RelativeLayout>
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </ScrollView>
         </me.blog.korn123.easydiary.views.FixedCardView>

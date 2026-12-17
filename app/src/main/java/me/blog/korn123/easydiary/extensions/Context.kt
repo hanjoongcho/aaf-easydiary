@@ -2330,7 +2330,7 @@ fun Context.getLabelBackground(): GradientDrawable {
     }
 }
 
-val themeItems = listOf(Launcher.EASY_DIARY, Launcher.DARK, Launcher.GREEN, Launcher.DEBUG)
+val themeItems = listOf(Launcher.EASY_DIARY, Launcher.DARK, Launcher.GREEN, Launcher.BROWN, Launcher.DEBUG)
 
 /**
  * The launcher entry of a preset: the `<activity-alias>` the manifest declares for it. The alias keeps the name the app

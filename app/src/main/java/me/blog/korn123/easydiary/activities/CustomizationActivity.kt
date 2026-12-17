@@ -84,6 +84,14 @@ class CustomizationActivity : BaseSimpleActivity() {
                 colorChanged()
                 launcher = Launcher.GREEN
             }
+            autoSetupBrownTheme.setOnClickListener {
+                setCurrentPrimaryColor(Color.parseColor(BROWN_THEME_PRIMARY_COLOR))
+                setCurrentBackgroundColor(Color.parseColor(BROWN_THEME_BACKGROUND_COLOR))
+                setCurrentScreenBackgroundColor(Color.parseColor(BROWN_THEME_SCREEN_BACKGROUND_COLOR))
+                setCurrentTextColor(Color.parseColor(BROWN_THEME_TEXT_COLOR))
+                colorChanged()
+                launcher = Launcher.BROWN
+            }
 
             //  Edge-to-Edge 정책이 활성화 상태가 아닌 경우 인셋 조정이 필요 없으나 방어 코드로 버전 체크를 추가함
             if (isVanillaIceCreamPlus()) {
@@ -152,6 +160,7 @@ class CustomizationActivity : BaseSimpleActivity() {
             updateDrawableColorInnerCardView(imageAutoSetupEasyDiaryTheme, color)
             updateDrawableColorInnerCardView(imageAutoSetupDarkTheme, color)
             updateDrawableColorInnerCardView(imageAutoSetupGreenTheme, color)
+            updateDrawableColorInnerCardView(imageAutoSetupBrownTheme, color)
         }
     }
 
