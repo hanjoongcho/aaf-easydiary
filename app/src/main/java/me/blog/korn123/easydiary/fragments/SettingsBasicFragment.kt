@@ -67,6 +67,7 @@ import me.blog.korn123.easydiary.presentation.settings.components.SwitchCardTodo
 import me.blog.korn123.easydiary.presentation.tagmanagement.TagManagementActivity
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 import java.text.SimpleDateFormat
 
 class SettingsBasicFragment : Fragment() {
@@ -384,6 +385,8 @@ class SettingsBasicFragment : Fragment() {
                     ) { key ->
                         timeFormatMode = key
                         TimeFormatMode.entries.getOrNull(key)?.let { requireContext().config.settingTimeFormat = it.name }
+                        // The widget writes the time of a row with this setting, so it is asked to redraw (issue #438).
+                        DiaryMainWidget.requestUpdate(requireContext())
                         settingsViewModel.updateDatetimeFormatSubDescription()
                     }
 
@@ -727,6 +730,8 @@ class SettingsBasicFragment : Fragment() {
                     val fontInfo = parent.adapter.getItem(position) as? Map<*, *>
                     (fontInfo?.get("optionValue") as? String)?.let {
                         config.settingDatetimeFormat = it
+                        // The widget writes the date of a row with this setting, so it is asked to redraw (issue #438).
+                        DiaryMainWidget.requestUpdate(requireContext())
                         settingsViewModel.updateDatetimeFormatSubDescription()
                         initPreference()
                     }

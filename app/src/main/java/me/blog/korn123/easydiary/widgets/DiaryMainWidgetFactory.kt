@@ -31,6 +31,7 @@ import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.setVisibleIf
+import me.blog.korn123.easydiary.extensions.storedDatetimeFormat
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.DateUtils
@@ -108,11 +109,16 @@ class DiaryMainWidgetFactory(
                 R.id.text3,
                 when (diaryDto.isAllDay) {
                     true -> {
-                        DateUtils.getWidgetDateString(diaryDto.dateAnchorTimeMillis())
+                        // An all-day entry writes its day alone, in the date format the user stored instead of the
+                        // month and day #431 pinned here (issue #438).
+                        DateUtils.getDateStringFromTimeMillis(
+                            diaryDto.dateAnchorTimeMillis(),
+                            context.storedDatetimeFormat().getDateKey(),
+                        )
                     }
 
                     false -> {
-                        DateUtils.getWidgetDateTimeString(
+                        DateUtils.getDateTimeStringForceFormatting(
                             diaryDto.currentTimeMillis,
                             context,
                         )
@@ -216,8 +222,14 @@ class DiaryMainWidgetFactory(
                         DiaryRepositoryEntryPoint::class.java,
                     ).diaryRepository()
                     .getDiariesWithPhotos(null)
-            val limit = if (realmList.size > 100) 100 else realmList.size
-            diaryItems.addAll(realmList.subList(0, limit))
+            // The widget draws the same list the main screen does, so it goes through the same filter (issue #438):
+            // with "Disable future diary" on, an entry dated ahead is hidden here too and the rows are ordered newest
+            // first; a draft row follows `enableDebugOptionVisibleTemporaryDiary`, and `enableTaskSymbolTopOrder` moves
+            // the task symbols up as it does on the main list. The helper reads `context.config`, the same preferences
+            // file the settings screen writes, so it gives the same answer in the widget's process.
+            val filteredList = EasyDiaryUtils.resolveDiaryFilter(realmList, context, checkFutureDiaryOption = true)
+            val limit = if (filteredList.size > 100) 100 else filteredList.size
+            diaryItems.addAll(filteredList.subList(0, limit))
         }
     }
 }

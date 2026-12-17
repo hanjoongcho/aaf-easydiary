@@ -58,6 +58,7 @@ import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.settings.components.SwitchCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.domain.model.Alarm as AlarmDomain
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 
 class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
     /***************************************************************************************************
@@ -164,6 +165,9 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     context.config.enableMarkdown = !enableMarkdown
                     enableMarkdown = !enableMarkdown
+                    // The widget body is drawn with this setting (`widgetItemContents`), so the widget is asked to
+                    // redraw as it is for the switch below (issue #438).
+                    DiaryMainWidget.requestUpdate(this@QuickSettingsActivity)
                 }
             }
             item {
@@ -217,6 +221,9 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     context.config.disableFutureDiary = !disableFutureDiary
                     disableFutureDiary = !disableFutureDiary
+                    // The widget draws its own list from the same setting, so it is asked to redraw here rather than
+                    // left with the rows it built before the switch was moved (issue #438).
+                    DiaryMainWidget.requestUpdate(context)
                 }
             }
             if (config.enableDebugMode) {
