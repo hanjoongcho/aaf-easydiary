@@ -46,8 +46,19 @@ For code contributions that will lead to huge operational changes, please first 
 
 * Open pull requests against the **`develop`** branch. `develop` is where the next release is prepared; `master` holds the released sources and is updated by the maintainer at release time.
 * The version number lives in `app/build.gradle.kts` (`versionCode` and `versionName` in `defaultConfig`). They are written as literals there so F-Droid's `checkupdates` can read them. Do not raise them in a pull request unless the maintainer asks; they are set with the release.
-* The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt` and `EasyDiaryActivity.checkWhatsNewDialog()`, and are written together with the release.
+* The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt`, `EasyDiaryActivity.checkWhatsNewDialog()` and the F-Droid changelogs under `fastlane/metadata/android/`, and are written together with the release.
 * The step-by-step release checklist — the notice issue, the release notes in every locale, the version bump, the `develop` → `master` merge, the tag, the GitHub Release and the F-Droid check — is [`.agents/skills/release-process/SKILL.md`](.agents/skills/release-process/SKILL.md) (written in Korean).
+
+### F-Droid "What's New" changelogs
+
+F-Droid only shows release notes for a version when the app's own sources carry them, so every release also writes `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`.
+
+* The file name is the released APK's `versionCode`, literally and without padding (`360.txt`, then `361.txt`). It must match the `versionCode` in `app/build.gradle.kts`.
+* Each file is at most **500 characters** — `fdroidserver` truncates anything longer — so keep one short line per item.
+* The text is the locale's `release_{versionCode}` string with the `v{versionName} / yyyy.MM.dd` header line left out (the client already shows the version name and date), its `\n` escapes turned into real line breaks and its `\'` escapes turned into `'`.
+* One directory per F-Droid locale. `en-US` is F-Droid's fallback language and carries the English note; the others are `ko-KR`, `ja-JP`, `de-DE`, `es-ES`, `fr-FR`, `hi-IN`, `it-IT`, `ru-RU`, `zh-CN` and `zh-TW`. `values`, `values-en` and `values-sat` are all English, so all three feed `en-US`.
+* The file for a version belongs to the commit that version is tagged from — that is, to the release pull request, next to the strings and the `assets` notes. F-Droid reads the app's metadata from the newest release it knows, so a changelog committed after its own release tag reaches F-Droid clients only once a later release is built.
+* The store listing is separate and is not written per release: `metadata/en-US/` carries `title.txt`, `short_description.txt`, `full_description.txt` and `images/`, which F-Droid uses because `fdroiddata`'s `me.blog.korn123.easydiary.yml` sets no `Summary` or `Description` of its own. Change those together with the app description.
 
 ## UI strings and the 13 locales
 

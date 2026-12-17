@@ -1,0 +1,7 @@
+Tag filter: All stays first, a search chip lists every tag
+Photo highlights: no empty banner, each period shows its own day
+No status bar flicker or toolbar shake when the list is touched
+The bottom sheet reopens as you left it, and a backup keeps it
+The symbol picker bar searches every symbol, custom ones too
+Tap an attached photo to view it full size or delete it
+Dashboard rows page one card at a time

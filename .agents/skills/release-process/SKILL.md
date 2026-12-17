@@ -7,7 +7,7 @@ description: Easy Diary 릴리스(release) 절차 — develop에 쌓인 사용�
 
 `develop`에 쌓인 변경을 정식 배포(`v{versionName}`)로 만드는 전 과정이다. 저장소의 마크다운이 SSOT이므로(`AGENTS.md` 1·2절) 이 문서는 그 규칙을 릴리스 순서로 엮은 실행서이고, 값이 어긋나면 `CONTRIBUTING.md`·`app/build.gradle.kts`·`docs/build-guide.en.md`가 우선한다.
 
-이 문서의 예시 값은 2026-12-15 시점 저장소 상태다 — 마지막 배포 `v1.4.359.202612110`(versionCode `359`), `develop`의 다음 버전 `360`. 릴리스할 때는 그 시점의 `app/build.gradle.kts`와 `[Notice]` 이슈를 읽고 숫자를 확인한다.
+이 문서의 예시 값은 2026-12-17 시점 저장소 상태다 — 마지막 배포 `v1.4.360.202612150`(versionCode `360`), `develop`의 다음 버전 `361`. 릴리스할 때는 그 시점의 `app/build.gradle.kts`와 `[Notice]` 이슈를 읽고 숫자를 확인한다.
 
 ## 0. 한눈에
 
@@ -15,7 +15,7 @@ description: Easy Diary 릴리스(release) 절차 — develop에 쌓인 사용�
 | --- | --- | --- |
 | 1. 사전 준비 | 평소 개발 중 `[Notice] Upcoming changes in v{version}` 이슈에 PR마다 변경을 적는다 | 공지 이슈 본문 |
 | 2. 릴리스 브랜치 | 최신 `develop`에서 `release/google-play/v{versionName}` 생성 | 브랜치 |
-| 3. 릴리즈 노트 | 13개 `strings.xml`에 `release_{versionCode}`, `Release(...)`, `assets/RELEASE_{en,ko,ja}.txt` | 노트 3종 |
+| 3. 릴리즈 노트 | 13개 `strings.xml`에 `release_{versionCode}`, `Release(...)`, `assets/RELEASE_{en,ko,ja}.txt`, 11개 로케일 `fastlane/metadata/android/<locale>/changelogs/{versionCode}.txt` | 노트 4종 |
 | 4. 버전 상향 | `versionName` 날짜 확정, README 미리보기 머리글 | 릴리스 커밋 |
 | 5. 검증·PR | 정적 검증 → `develop` 대상 PR → `FOSS Release CI` 초록불 | 머지된 릴리스 PR |
 | 6. 배포 | `develop`→`master` PR, 태그, GitHub Release, F-Droid 확인, 공지 이슈 교체, 다음 버전 상향 | 배포 완료 |
@@ -45,7 +45,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
 
 ## 3. 13개 로케일 릴리즈 노트
 
-한 릴리스의 노트는 다음 네 곳에 **같은 내용**으로 들어간다. 하나라도 빠지면 릴리즈 노트 화면·새 소식 다이얼로그·GitHub Release 중 한 곳에서만 보인다.
+한 릴리스의 노트는 다음 다섯 곳에 **같은 내용**으로 들어간다. 하나라도 빠지면 릴리즈 노트 화면·새 소식 다이얼로그·GitHub Release·F-Droid 클라이언트 중 한 곳에서만 보인다.
 
 ### 3.1 `release_{versionCode}` 문자열 (13개 `strings.xml`)
 
@@ -59,7 +59,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
 
 키는 `release_{versionCode}`이고 이름의 숫자는 `versionCode`와 같다(예: `versionCode = 359` → `release_359`).
 
-- 위치: 각 `strings.xml`의 마지막 `release_*` 블록 바로 다음, `Resources added since version 1.4.47 here` 주석 **위**. `values/strings.xml` 기준 2026-12-15에는 `release_359`가 821~830행이고 `release_360`은 아직 없다.
+- 위치: 각 `strings.xml`의 마지막 `release_*` 블록 바로 다음, `Resources added since version 1.4.47 here` 주석 **위**. `values/strings.xml` 기준 2026-12-17에는 `release_360`이 831~840행이다.
 - 형식(값이 `release_359`인 실물과 같게):
 
 ```xml
@@ -130,9 +130,22 @@ add(Release(360, R.string.release_360))
 
 `README.md`와 `README_ko.md`는 1:1이므로 같은 PR에서 함께 고친다(`AGENTS.md` 3절).
 
-### 3.5 손대지 않는 곳
+### 3.5 F-Droid 체인지로그 (`fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`)
 
-- `metadata/en-US/`에는 `title.txt`·`short_description.txt`·`full_description.txt`·`images/`만 있고 **`changelogs/` 디렉터리가 없다.** 릴리스 노트는 Fastlane 메타데이터로 올리지 않고, Play "새로운 기능"은 콘솔에 직접 입력한다(그래서 3.1의 500자 제한을 지킨다).
+F-Droid는 앱 소스에 릴리즈 노트가 있어야만 버전별 "새 소식"을 보여준다(그래서 v1.4.360까지 F-Droid 사용자는 빈 칸만 봤다, `#428`). 규칙의 정본은 `CONTRIBUTING.md`의 F-Droid "What's New" changelogs 절이고, 여기에는 릴리스할 때 할 일만 적는다.
+
+- 로케일마다 파일 하나씩, 모두 **11개**: `en-US`(F-Droid의 대체 언어) `ko-KR` `ja-JP` `de-DE` `es-ES` `fr-FR` `hi-IN` `it-IT` `ru-RU` `zh-CN` `zh-TW`. `values`·`values-en`·`values-sat`은 모두 영어라 `en-US` 하나로 간다. `sat`(산탈리) 디렉터리는 만들지 않는다 — 내용이 `en-US`와 같은 데다 없어도 대체 언어로 같은 글이 나온다.
+- 파일 이름은 `versionCode` 그대로 쓴다(예: `360.txt`). `1.4.360.txt`나 0을 채운 이름은 fdroidserver가 어떤 `Builds` 항목에도 붙이지 못해 조용히 버려진다.
+- 내용은 그 로케일 `release_{versionCode}`의 **헤더 줄을 뺀 7줄**이다. 클라이언트가 버전명과 날짜를 이미 표시하므로 `v{versionName} / yyyy.MM.dd` 줄은 넣지 않는다. 항목 문구는 3.1과 글자 단위로 같게 둔다.
+- `strings.xml` 값을 그대로 복사하면 안 된다. 그 파일의 줄바꿈은 역슬래시+n 이스케이프이고 작은따옴표도 역슬래시로 이스케이프돼 있어서, 복사하면 줄 끝마다 역슬래시와 n이, 프랑스어·이탈리아어에는 단어 안에 역슬래시가 남는다. 이스케이프를 풀어 실제 줄바꿈과 `'`로 쓴다.
+- **500자 제한**(fdroidserver `char_limits.whatsNew`)은 바이트가 아니라 글자 수다. 넘치면 fdroidserver가 뒤를 잘라내므로 `wc -m`으로 확인한다. v1.4.360 실측(`wc -m`, 끝 줄바꿈 포함): en 407 / de 401 / es 406 / fr 409 / it 414 / ru 399 / hi 312 / ko 258 / ja 251 / zh-CN 172 / zh-TW 169.
+- 파일은 **릴리스 PR에** 넣는다. F-Droid는 자기가 아는 최신 릴리스(태그)의 소스만 스캔하므로(UpdateCheckMode: Tags) 태그 뒤 커밋으로 넣으면 그 버전의 새 소식은 다음 릴리스가 빌드될 때에야 붙는다. 과거 버전을 뒤늦게 채우는 파일도 다음 릴리스 때 함께 실려 가 그때 채워진다.
+- 도착지는 `metadata/<locale>/`(Triplet)도 된다 — fdroidserver가 두 구조를 다 스캔한다. 이 저장소는 `metadata/en-US/`에 목록 문구를 이미 두고 있지만, 체인지로그는 표준 구조인 `fastlane/metadata/android/`에만 쓴다.
+
+### 3.6 손대지 않는 곳
+
+- `metadata/en-US/`의 `title.txt`·`short_description.txt`·`full_description.txt`·`images/`는 릴리스마다 건드리지 않는다(앱 설명이 바뀔 때만 고친다). `fdroiddata`의 `me.blog.korn123.easydiary.yml`에는 `Summary`·`Description` 키가 없어서 이 파일들이 실제로 F-Droid 목록에 쓰인다. 체인지로그는 3.5의 `fastlane/` 쪽에만 쓴다.
+- Google Play의 "새로운 기능"은 fastlane 메타데이터로 올리지 않고 콘솔에 직접 입력한다(3.1의 500자 제한을 지키는 이유이기도 하다).
 - 앱 안에 원격 업데이트 체크·버전 비교 로직은 **없다**(2026-12-15 확인: 런타임 코드에서 버전을 비교하는 곳은 없고 `BuildConfig.VERSION_CODE`는 `checkWhatsNew`와 설정 화면 표시에만 쓰인다). `utils/PrepareRelease.kt`는 빌드 타임 동기화 도구이지 앱 기능이 아니다. 릴리스마다 만질 "앱 내 업데이트 체크 로직"은 존재하지 않으니, 없다고 해서 새로 만들지 않는다.
 - `GEMINI.md`는 브랜치·버전 규칙만 말하고 스킬 목록을 따로 나열하지 않으므로, 릴리스 절차를 바꿔도 여기는 고칠 것이 없다.
 
@@ -182,6 +195,12 @@ grep -A 9 'name="release_360"' app/src/main/res/values/strings.xml
 awk '/# Changes in 1.4.360/{f=1; next} /^# Changes in/{f=0} f && /^  \*/' app/src/main/assets/RELEASE_ko.txt | wc -l
 wc -m app/src/main/assets/RELEASE_en.txt app/src/main/assets/RELEASE_ko.txt app/src/main/assets/RELEASE_ja.txt
 
+# F-Droid 체인지로그: 파일 이름·개수·글자수
+ls fastlane/metadata/android/ | sort
+ls fastlane/metadata/android/*/changelogs/*.txt | wc -l        # 11
+grep -c '' fastlane/metadata/android/*/changelogs/*.txt        # 로케일마다 7줄
+wc -m fastlane/metadata/android/*/changelogs/*.txt             # 모두 500 이하
+
 git diff --check
 ```
 
@@ -192,6 +211,7 @@ git diff --check
 - [ ] 헤더의 `versionName`·날짜가 `app/build.gradle.kts`의 `versionName`과 일치.
 - [ ] `Release({versionCode}, R.string.release_{versionCode})`가 목록 맨 위에 있고 참조가 1곳.
 - [ ] `assets/RELEASE_{en,ko,ja}.txt` 세 파일의 새 섹션 항목이 각 로케일 `strings.xml`과 글자 단위로 일치.
+- [ ] `fastlane/metadata/android/<locale>/changelogs/{versionCode}.txt`가 11개 로케일에 있고, 파일 이름이 `versionCode`와 같고, 로케일마다 헤더 없이 7줄이며, 항목이 각 로케일 `release_{versionCode}`와 같고, 파일마다 500자 이내다. 이스케이프(`\n`, `\'`)가 풀려 있고 `\`가 남아 있지 않다.
 - [ ] 헤더 포함 글자수 500자 이내. 로케일별 글자수 표를 PR 본문에 남긴다(`#383` 방식).
 - [ ] README 두 벌의 미리보기 머리글이 같은 `versionName`(영상 교체가 없으면 그대로).
 - [ ] `git diff --check` 통과, 변경 파일 수가 예상과 같다(예: `#383`은 20개 파일, +174/−3).
@@ -286,6 +306,8 @@ versionName = "1.4.361.2026MMxx0"
 | 릴리즈 노트 화면에서 문장이 붙어 나온다 | 줄 끝 `\n` 누락, 마지막 줄에 `\n`이 남음 | 3.1 형식대로 |
 | 빌드가 리소스 오류로 깨진다 | 작은따옴표·`%` 미이스케이프 | `\'`·`%%` |
 | F-Droid 봇 MR이 안 열린다 | 버전이 변수로 빠짐, 태그 없음, 태그가 릴리스 소스가 아닌 커밋을 가리킴 | 4·6.2 확인 |
+| F-Droid의 "새 소식"이 비어 있다 | `changelogs/{versionCode}.txt`가 없는 커밋에서 태그를 달았거나, 파일 이름이 `versionCode`와 다름 | 3.5 — 파일을 릴리스 PR에 넣고 그 태그가 그 커밋을 가리키게 |
+| 일부 언어에서 "새 소식"이 없거나 영어로만 보인다 | 로케일 디렉터리 누락(`sat`은 의도적 제외), 파일 안에 역슬래시 이스케이프가 남음 | 3.5의 11개 목록과 이스케이프 확인 |
 | Obtainium이 새 버전을 못 잡는다 | GitHub Release가 `Latest`가 아님 | `--latest`로 다시 게시 |
 | APK가 기존 앱 위에 설치되지 않는다 | 다른 키로 서명(FOSS·CI 빌드) | `gmsProdRelease`를 릴리스 키로 서명 |
 | 릴리스 자산으로 `FOSS Release CI` APK(`-ci.foss`)를 올리거나, 같은 배포를 Actions로 자동화하려 한다 | 배포본 리소스가 저장소에 없음 | 6.3.1 — 로컬 `gmsProdRelease`가 정해진 경로 |

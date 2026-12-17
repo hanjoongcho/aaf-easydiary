@@ -1,0 +1,7 @@
+Filtre d'étiquettes : Tout en tête, puce de recherche
+Photos marquantes : sans bannière vide, chaque période son jour
+Toucher la liste ne fait plus clignoter la barre d'état
+Le panneau inférieur rouvre comme laissé, copie comprise
+Le sélecteur cherche tous les symboles, y compris les vôtres
+Toucher une photo jointe : plein écran, supprimer, annuler
+Classement, graphiques, sauvegardes : une carte à la fois
