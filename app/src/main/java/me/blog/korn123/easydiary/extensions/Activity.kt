@@ -58,7 +58,6 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSimpleActivity
-import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.EasyDiaryActivity
 import me.blog.korn123.easydiary.adapters.DiaryWeatherItemAdapter
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
@@ -401,14 +400,14 @@ fun Activity.startActivityWithTransition(intent: Intent) {
 fun Activity.refreshApp() {
     getSystemService<NotificationManager>()?.cancelAll()
 
-    val readDiaryIntent = Intent(this, DiaryMainActivity::class.java)
+    val readDiaryIntent = mainActivityIntent()
     readDiaryIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
     TransitionHelper.startActivityWithTransition(this, readDiaryIntent)
 }
 
 fun Activity.startMainActivityWithClearTask() {
     val intent =
-        Intent(this, DiaryMainActivity::class.java).apply {
+        mainActivityIntent().apply {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     startActivityWithAnimation(intent, 0, 0)

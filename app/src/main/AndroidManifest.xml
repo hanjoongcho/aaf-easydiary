@@ -32,8 +32,37 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/SplashScreenTheme">
+        <!--
+            Launcher entries (issue #441). The alias names the app has always had (`.activities.DiaryMainActivity.EasyDiary`
+            and its Dark/Green/Debug siblings) stay exactly as they are, so a user's chosen icon and any pinned home-screen
+            shortcut survive an app update. What changed is where each alias points: instead of the one DiaryMainActivity,
+            each alias targets its own activity below, and only the target carries an android:theme - an activity-alias
+            takes its theme from the activity it targets, and the theme's windowSplashScreenBackground is what the system
+            draws before the app's code runs. That is how the splash follows the preset.
+
+            Only one alias is enabled at a time; Context.toggleLauncher() switches which (see extensions/Context.kt).
+            The target activities are not exported and hold no intent-filter: they are entered through their alias.
+        -->
         <activity
             android:name=".activities.DiaryMainActivity"
+            android:exported="false"
+            android:theme="@style/SplashScreenTheme" />
+
+        <activity
+            android:name=".activities.DiaryMainActivityEasyDiary"
+            android:exported="false"
+            android:theme="@style/SplashScreenTheme.EasyDiary" />
+        <activity
+            android:name=".activities.DiaryMainActivityDark"
+            android:exported="false"
+            android:theme="@style/SplashScreenTheme.Dark" />
+        <activity
+            android:name=".activities.DiaryMainActivityGreen"
+            android:exported="false"
+            android:theme="@style/SplashScreenTheme.Green" />
+        <!-- The debug icon has no preset colour of its own, so its entry keeps the default splash theme. -->
+        <activity
+            android:name=".activities.DiaryMainActivityDebug"
             android:exported="false"
             android:theme="@style/SplashScreenTheme" />
 
@@ -43,7 +72,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:targetActivity=".activities.DiaryMainActivityEasyDiary">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
@@ -57,7 +86,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_dark"
             android:roundIcon="@mipmap/ic_launcher_dark_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:targetActivity=".activities.DiaryMainActivityDark">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
@@ -71,7 +100,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_green"
             android:roundIcon="@mipmap/ic_launcher_green_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:targetActivity=".activities.DiaryMainActivityGreen">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
@@ -85,7 +114,7 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_debug"
             android:roundIcon="@mipmap/ic_launcher_debug_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:targetActivity=".activities.DiaryMainActivityDebug">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />

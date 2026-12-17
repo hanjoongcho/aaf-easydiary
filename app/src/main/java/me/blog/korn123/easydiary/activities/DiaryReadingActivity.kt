@@ -79,6 +79,7 @@ import me.blog.korn123.easydiary.extensions.isAccessFromOutside
 import me.blog.korn123.easydiary.extensions.isLabFlavor
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
+import me.blog.korn123.easydiary.extensions.mainActivityIntent
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.pushMarkDown
@@ -1347,7 +1348,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
          */
         private fun filterMainByTag(tagId: Long) {
             val intent =
-                Intent(requireContext(), DiaryMainActivity::class.java).apply {
+                requireContext().mainActivityIntent().apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                     putExtra(TagPickerConstants.SELECTED_TAG_ID, tagId)
                 }

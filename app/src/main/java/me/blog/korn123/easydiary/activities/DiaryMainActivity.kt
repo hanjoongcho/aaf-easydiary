@@ -137,9 +137,13 @@ import javax.inject.Inject
 
 /**
  * Created by CHO HANJOONG on 2017-03-16.
+ *
+ * The main screen. It is open only so that the launcher aliases can point at an activity of their own, each carrying the
+ * splash theme of its preset (issue #441): [DiaryMainActivityEasyDiary], [DiaryMainActivityDark],
+ * [DiaryMainActivityGreen] and [DiaryMainActivityDebug] hold nothing beyond that manifest entry.
  */
 @AndroidEntryPoint
-class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
+open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
     /***************************************************************************************************
      *   global properties
      *

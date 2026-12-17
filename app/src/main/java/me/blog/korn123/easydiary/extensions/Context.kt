@@ -103,7 +103,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
@@ -2333,47 +2332,68 @@ fun Context.getLabelBackground(): GradientDrawable {
 
 val themeItems = listOf(Launcher.EASY_DIARY, Launcher.DARK, Launcher.GREEN, Launcher.DEBUG)
 
+/**
+ * The launcher entry of a preset: the `<activity-alias>` the manifest declares for it. The alias keeps the name the app
+ * has always had, so the icon the user picked and any shortcut pinned to it survive an app update, and it takes its
+ * splash theme from the activity it targets - the only place an `android:theme` can sit (issue #441).
+ *
+ * The class part comes from the base activity's own class name rather than from the application id, so the `.ci.foss`
+ * suffix a CI build adds to the application id never reaches it, while the package stays the id the system knows the
+ * app by. The activity classes live in the namespace, which no build variant changes.
+ */
+fun Context.launcherEntry(launcher: Launcher): ComponentName =
+    ComponentName(packageName, "${DiaryMainActivity::class.java.name}.${launcher.aliasSuffix}")
+
+/**
+ * Whether a launcher entry is the one the user is on. An entry nobody has touched keeps the manifest default, which
+ * enables EasyDiary alone.
+ */
+fun Context.isLauncherEnabled(launcher: Launcher): Boolean =
+    when (packageManager.getComponentEnabledSetting(launcherEntry(launcher))) {
+        PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
+        PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> launcher == Launcher.EASY_DIARY
+        else -> false
+    }
+
+/** The launcher entry the user is on, or null when none of them is enabled. */
+fun Context.currentLauncher(): Launcher? = themeItems.firstOrNull { isLauncherEnabled(it) }
+
+/**
+ * The main screen as the launcher opens it - the enabled alias, which resolves to the activity carrying that preset's
+ * splash theme. The paths that restart the app or bring it back while it is running - [refreshApp],
+ * [startMainActivityWithClearTask], the tag chip of a reading screen - start this rather than [DiaryMainActivity], so
+ * they reopen the very component the icon does: an internal restart keeps the preset's splash, and the `CLEAR_TOP` of
+ * the tag chip finds the running screen instead of stacking a second one on it.
+ *
+ * A PendingIntent that is posted now and sent later, possibly by another package, keeps opening the base
+ * [DiaryMainActivity] instead: it has no `android:enabled` of its own and is therefore always startable, while an alias
+ * the user switched away from is disabled by the time the tap arrives, which the send would answer with
+ * ActivityNotFoundException.
+ *
+ * The base activity is also the fallback for the case that no alias is enabled at all, as an explicit start of a
+ * disabled component would throw just the same.
+ */
+fun Context.mainActivityIntent(): Intent {
+    val launcher = currentLauncher() ?: return Intent(this, DiaryMainActivity::class.java)
+    return Intent().setComponent(launcherEntry(launcher))
+}
+
 fun Context.toggleLauncher(launcher: Launcher) {
     themeItems.forEach {
-        checkAppIconColor(it.themeName, it == launcher)
+        toggleAppIconColor(it, it == launcher)
     }
 }
 
-fun Context.checkAppIconColor(
-    colorName: String,
-    enable: Boolean = false,
-) {
-    val appId = BuildConfig.APPLICATION_ID
-    toggleAppIconColor(appId, -1, -1, enable, colorName)
-//    if (appId.isNotEmpty() && baseConfig.lastIconColor != baseConfig.appIconColor) {
-//        getAppIconColors().forEachIndexed { index, color ->
-//            toggleAppIconColor(appId, index, color, false)
-//        }
-//
-//        getAppIconColors().forEachIndexed { index, color ->
-//            if (baseConfig.appIconColor == color) {
-//                toggleAppIconColor(appId, index, color, true)
-//            }
-//        }
-//    }
-}
-
-fun Context.toggleAppIconColor(
-    appId: String,
-    colorIndex: Int,
-    color: Int,
-    enable: Boolean,
-    colorName: String,
-) {
-//    val className = "${appId.removeSuffix(".debug")}.activities.SplashActivity${appIconColorStrings[colorIndex]}"
-    val className = "${appId.removeSuffix(".debug")}.activities.DiaryMainActivity.$colorName"
+fun Context.toggleAppIconColor(launcher: Launcher, enable: Boolean) {
     val state = if (enable) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED
     try {
-        packageManager.setComponentEnabledSetting(ComponentName(appId, className), state, PackageManager.DONT_KILL_APP)
-//        if (enable) {
-//            baseConfig.lastIconColor = color
-//        }
+        packageManager.setComponentEnabledSetting(
+            launcherEntry(launcher),
+            state,
+            PackageManager.DONT_KILL_APP,
+        )
     } catch (e: Exception) {
+        e.printStackTrace()
     }
 }
 

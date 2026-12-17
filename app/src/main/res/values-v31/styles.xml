@@ -23,4 +23,22 @@
         <!-- brand image-->
         <!--        <item name="android:windowSplashScreenBrandingImage">@drawable/ic_brand_tm_bold_white</item>-->
     </style>
+
+    <!--
+        One splash per launcher preset (issue #441). Each preset keeps its own background and its own animated icon:
+        the letters animate from that preset's background colour to the light #F8F8F8, so the wordmark never flashes
+        the teal of another preset. SplashScreenTheme serves the default easy-diary preset.
+    -->
+    <style name="SplashScreenTheme.EasyDiary" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/aaf_easydiary</item>
+    </style>
+    <style name="SplashScreenTheme.Dark" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_dark_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/aaf_easydiary_dark</item>
+    </style>
+    <style name="SplashScreenTheme.Green" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_green_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/aaf_easydiary_green</item>
+    </style>
 </resources>
