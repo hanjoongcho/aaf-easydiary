@@ -40,7 +40,10 @@ class DiaryMainWidget : AppWidgetProvider() {
                     Intent(context, DiaryReadingActivity::class.java).apply {
                         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         putExtra(DIARY_EXECUTION_MODE, EXECUTION_MODE_ACCESS_FROM_OUTSIDE)
-                        putExtra(DIARY_SEQUENCE, intent.getIntExtra(DIARY_SEQUENCE, -1))
+                        // The row writes the id as a Long (DiaryMainWidgetFactory.getViewAt) and the reading
+                        // screen reads it as one, so reading it as an Int here gave -1 for every row and opened
+                        // the first diary instead of the tapped one (issue #436).
+                        putExtra(DIARY_SEQUENCE, intent.getLongExtra(DIARY_SEQUENCE, -1L))
                     },
                 )
             }
