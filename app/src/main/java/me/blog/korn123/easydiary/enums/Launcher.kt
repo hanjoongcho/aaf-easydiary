@@ -11,5 +11,6 @@ enum class Launcher(
     EASY_DIARY("EasyDiary"),
     DARK("Dark"),
     GREEN("Green"),
+    BROWN("Brown"),
     DEBUG("Debug"),
 }

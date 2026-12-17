@@ -7,4 +7,5 @@
     <style name="SplashScreenTheme.EasyDiary" parent="AppTheme.NoActionBar" />
     <style name="SplashScreenTheme.Dark" parent="AppTheme.NoActionBar" />
     <style name="SplashScreenTheme.Green" parent="AppTheme.NoActionBar" />
+    <style name="SplashScreenTheme.Brown" parent="AppTheme.NoActionBar" />
 </resources>

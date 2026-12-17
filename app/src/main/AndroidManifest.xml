@@ -60,6 +60,10 @@
             android:name=".activities.DiaryMainActivityGreen"
             android:exported="false"
             android:theme="@style/SplashScreenTheme.Green" />
+        <activity
+            android:name=".activities.DiaryMainActivityBrown"
+            android:exported="false"
+            android:theme="@style/SplashScreenTheme.Brown" />
         <!-- The debug icon has no preset colour of its own, so its entry keeps the default splash theme. -->
         <activity
             android:name=".activities.DiaryMainActivityDebug"
@@ -101,6 +105,20 @@
             android:icon="@mipmap/ic_launcher_green"
             android:roundIcon="@mipmap/ic_launcher_green_round"
             android:targetActivity=".activities.DiaryMainActivityGreen">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".activities.DiaryMainActivity.Brown"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_brown"
+            android:roundIcon="@mipmap/ic_launcher_brown_round"
+            android:targetActivity=".activities.DiaryMainActivityBrown">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />

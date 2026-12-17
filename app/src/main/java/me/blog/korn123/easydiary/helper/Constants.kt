@@ -551,6 +551,10 @@ const val GREEN_THEME_PRIMARY_COLOR = "#43A047"
 const val GREEN_THEME_BACKGROUND_COLOR = "#FFF5E0"
 const val GREEN_THEME_SCREEN_BACKGROUND_COLOR = "#EFFFEF"
 const val GREEN_THEME_TEXT_COLOR = "#4D4C4C"
+const val BROWN_THEME_PRIMARY_COLOR = "#5D4037"
+const val BROWN_THEME_BACKGROUND_COLOR = "#F2ECDF"
+const val BROWN_THEME_SCREEN_BACKGROUND_COLOR = "#B1887C"
+const val BROWN_THEME_TEXT_COLOR = "#4D4C4C"
 
 /***************************************************************************************************
  *   Debug Options

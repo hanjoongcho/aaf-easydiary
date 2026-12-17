@@ -942,6 +942,12 @@ fun CustomLauncher(
             imageResourceId = R.drawable.ic_launcher_green_round,
         ) { currentContext.toggleLauncher(Launcher.GREEN) }
         SimpleCardWithImage(
+            "Brown Launcher",
+            "Brown theme launcher icon",
+            modifier = modifier,
+            imageResourceId = R.drawable.ic_launcher_brown_round,
+        ) { currentContext.toggleLauncher(Launcher.BROWN) }
+        SimpleCardWithImage(
             "Debug Launcher",
             "Debug launcher icon",
             modifier = modifier,
