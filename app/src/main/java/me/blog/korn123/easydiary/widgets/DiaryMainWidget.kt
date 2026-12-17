@@ -148,7 +148,9 @@ class DiaryMainWidget : AppWidgetProvider() {
         /**
          * Ask the home screen widget to draw itself again, the way the refresh button of the widget does: the
          * broadcast reaches [onReceive], which runs [performUpdate] and rebinds the rows. A setting that changes what
-         * the widget draws calls this, so the launcher does not keep the rows it built before the change (issue #438).
+         * the widget draws calls this, so the launcher does not keep the rows it built before the change (issue #438),
+         * and so does a screen that writes, edits or deletes a diary, so the home screen follows the database it just
+         * changed (issue #440).
          */
         fun requestUpdate(context: Context) {
             context.sendBroadcast(
