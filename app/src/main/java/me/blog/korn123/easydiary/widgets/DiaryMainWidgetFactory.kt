@@ -99,6 +99,7 @@ class DiaryMainWidgetFactory(
             setTextColor(R.id.text2, ContextCompat.getColor(context, R.color.widget_text_secondary))
             setTextColor(R.id.text3, ContextCompat.getColor(context, R.color.widget_text_meta))
             setTextViewText(R.id.text1, diaryDto.title)
+            setTextViewText(R.id.text2, widgetItemContents(diaryDto))
             setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.contents!!))
             setTextViewText(R.id.text1, previewTitle)
             setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.previewContents(context)))
@@ -153,6 +154,42 @@ class DiaryMainWidgetFactory(
     override fun getViewTypeCount(): Int = 1
 
     override fun onDestroy() { }
+
+    /**
+     * The body a widget row draws (issue #432).
+     *
+     * The row follows the Markdown setting of the app, the way the lists of the app do
+     * (`Context.applyMarkDownPolicy`): with the setting off the body is the plain text the app draws, and with it
+     * on it is rendered as Markdown.
+     *
+     * Markdown is not a checklist on its own, so a task marker is turned into its box before rendering: `- [x]`,
+     * `* [ ]`, `[x]` and `[ ]` become `☑` / `☐` instead of a bullet with a literal `[x]` in it. `markwon:ext-tasklist`
+     * is not a dependency of the app, and two symbols are not worth a library in a FOSS build. The blank lines of
+     * the entry are dropped as well, because a widget row has room for two lines and the gaps only made the rows
+     * of the list uneven.
+     */
+    private fun widgetItemContents(diary: DiaryDomain): CharSequence {
+        val contents = diary.contents!!
+        if (!context.config.enableMarkdown) return contents
+
+        val compact =
+            contents
+                .replace(TASK_MARKER_REGEX) { marker ->
+                    val indent = marker.groupValues[1]
+                    val box = if (marker.groupValues[2].isBlank()) "☐" else "☑"
+                    "$indent$box"
+                }.replace(BLANK_LINES_REGEX, "\n")
+                .trim()
+        return mMarkwon.toMarkdown(compact)
+    }
+
+    companion object {
+        /** A Markdown task marker at the head of a line: `- [x]`, `* [ ]`, `+ [X]` or a bare `[x]`. */
+        private val TASK_MARKER_REGEX = Regex("""^([ \t]*)(?:[-*+][ \t]+)?\[( |x|X)]""", RegexOption.MULTILINE)
+
+        /** Two or more line breaks in a row, with any spaces or tabs left on the empty lines between them. */
+        private val BLANK_LINES_REGEX = Regex("""\n[ \t]*(\n[ \t]*)+\n?""")
+    }
 
     private suspend fun setData() {
         diaryItems.clear()
