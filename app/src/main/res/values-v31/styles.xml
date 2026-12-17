@@ -23,4 +23,19 @@
         <!-- brand image-->
         <!--        <item name="android:windowSplashScreenBrandingImage">@drawable/ic_brand_tm_bold_white</item>-->
     </style>
+
+    <!--
+        One splash per launcher preset (issue #441). Only the background differs: the preset colour is the background
+        of that preset's launcher icon, and the animated icon of SplashScreenTheme (which ends in the light #F8F8F8)
+        stays readable on all three.
+    -->
+    <style name="SplashScreenTheme.EasyDiary" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+    </style>
+    <style name="SplashScreenTheme.Dark" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_dark_background</item>
+    </style>
+    <style name="SplashScreenTheme.Green" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_green_background</item>
+    </style>
 </resources>

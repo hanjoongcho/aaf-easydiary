@@ -32,67 +32,75 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/SplashScreenTheme">
+        <!--
+            Launcher entries (issue #441). Each preset is a real activity, not an activity-alias, because only an
+            activity carries an android:theme of its own: the theme's windowSplashScreenBackground is what the system
+            draws before the app's code runs, so it is the only way the splash can follow the chosen preset.
+            Only one of them is enabled at a time; Context.toggleLauncher() switches which (see extensions/Context.kt).
+            The base DiaryMainActivity stays non-exported for explicit internal starts and DiaryMainActivityTest.
+        -->
         <activity
             android:name=".activities.DiaryMainActivity"
             android:exported="false"
             android:theme="@style/SplashScreenTheme" />
 
-        <activity-alias
-            android:name=".activities.DiaryMainActivity.EasyDiary"
+        <activity
+            android:name=".activities.DiaryMainActivityEasyDiary"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:theme="@style/SplashScreenTheme.EasyDiary">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".activities.DiaryMainActivity.Dark"
+        </activity>
+        <activity
+            android:name=".activities.DiaryMainActivityDark"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_dark"
             android:roundIcon="@mipmap/ic_launcher_dark_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:theme="@style/SplashScreenTheme.Dark">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".activities.DiaryMainActivity.Green"
+        </activity>
+        <activity
+            android:name=".activities.DiaryMainActivityGreen"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_green"
             android:roundIcon="@mipmap/ic_launcher_green_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:theme="@style/SplashScreenTheme.Green">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name=".activities.DiaryMainActivity.Debug"
+        </activity>
+        <!-- The debug icon has no preset colour of its own, so its entry keeps the default splash theme. -->
+        <activity
+            android:name=".activities.DiaryMainActivityDebug"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_debug"
             android:roundIcon="@mipmap/ic_launcher_debug_round"
-            android:targetActivity=".activities.DiaryMainActivity">
+            android:theme="@style/SplashScreenTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity-alias>
+        </activity>
 
         <activity
             android:name=".activities.DiaryWritingActivity"

@@ -2,4 +2,9 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- App Theme -->
     <style name="SplashScreenTheme" parent="AppTheme.NoActionBar" />
+
+    <!-- Launcher presets carry their own splash theme (issue #441); in landscape no splash is shown either. -->
+    <style name="SplashScreenTheme.EasyDiary" parent="AppTheme.NoActionBar" />
+    <style name="SplashScreenTheme.Dark" parent="AppTheme.NoActionBar" />
+    <style name="SplashScreenTheme.Green" parent="AppTheme.NoActionBar" />
 </resources>

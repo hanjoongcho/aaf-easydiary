@@ -37,6 +37,25 @@
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label</item>
     </style>
 
+    <!--
+        One splash per launcher preset (issue #441). The background is the colour of the launcher icon background of
+        that preset, so the screen drawn before the app's own code runs matches the icon the app was opened from.
+        The teal label of SplashScreenTheme all but disappears on these backgrounds, so the preset splashes carry the
+        light one - the same colour the animated splash icon ends in on Android 12 and above.
+    -->
+    <style name="SplashScreenTheme.EasyDiary" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label_light</item>
+    </style>
+    <style name="SplashScreenTheme.Dark" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_dark_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label_light</item>
+    </style>
+    <style name="SplashScreenTheme.Green" parent="SplashScreenTheme">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_green_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_easydiary_label_light</item>
+    </style>
+
     <!-- Additional App Theme -->
     <style name="AppTheme.Green_450" parent="AppTheme.NoActionBar">
         <item name="colorPrimary">@color/md_green_450</item>

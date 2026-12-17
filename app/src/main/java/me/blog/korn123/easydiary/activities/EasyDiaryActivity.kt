@@ -68,16 +68,14 @@ open class EasyDiaryActivity :
      */
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (arrayOf("DiaryMainActivity", "DashboardActivity").contains(this::class.java.simpleName)) {
-            // Edge to edge mode 대응이 완료 된 Activity인 경우
-            applyHorizontalInsets()
-        } else {
-            // Edge to edge mode 대응이 완료 되지 않은 Activity인 경우
-            // 강제로 시스템 바를 숨김 처리함
-            // DevActivity의 경우 내부적으로 ComposeView를 사용하기 때문에 강제적용 대상에서 제외함
-            if (!arrayOf("DevActivity").contains(this::class.java.simpleName)) {
-                hideSystemBarsVanillaIceCreamPlusIsLandScape()
-            }
+        when {
+            // An activity that handles edge to edge itself: the main screen (the launcher preset subclasses included)
+            // and the dashboard. A type check rather than a name check, so every subclass of the main screen matches.
+            this is DiaryMainActivity || this is DashboardActivity -> applyHorizontalInsets()
+            // DevActivity holds a ComposeView of its own, so it is left out of the forced handling below.
+            this::class.java.simpleName == "DevActivity" -> Unit
+            // An activity that does not handle edge to edge yet: hide the system bars for it.
+            else -> hideSystemBarsVanillaIceCreamPlusIsLandScape()
         }
     }
 
