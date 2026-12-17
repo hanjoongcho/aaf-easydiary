@@ -143,4 +143,19 @@ class DiaryMainWidget : AppWidgetProvider() {
     }
 
     private fun getProperLayout(context: Context) = R.layout.widget_diary_main
+
+    companion object {
+        /**
+         * Ask the home screen widget to draw itself again, the way the refresh button of the widget does: the
+         * broadcast reaches [onReceive], which runs [performUpdate] and rebinds the rows. A setting that changes what
+         * the widget draws calls this, so the launcher does not keep the rows it built before the change (issue #438).
+         */
+        fun requestUpdate(context: Context) {
+            context.sendBroadcast(
+                Intent(context, DiaryMainWidget::class.java).apply {
+                    action = WidgetConstants.UPDATE_WIDGET
+                },
+            )
+        }
+    }
 }
