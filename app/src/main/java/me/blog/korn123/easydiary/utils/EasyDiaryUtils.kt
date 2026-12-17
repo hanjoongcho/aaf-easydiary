@@ -63,6 +63,8 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.isLandScape
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CARD_CONTENT_PADDING_DP
 import me.blog.korn123.easydiary.helper.ATTACH_PHOTO_CONTAINER_CARD_PADDING_DP
@@ -126,7 +128,16 @@ object EasyDiaryUtils {
      *   String Utils
      *
      ***************************************************************************************************/
-    fun summaryDiaryLabel(diary: DiaryDomain): String = if (diary.title.isNullOrEmpty()) diary.contents.lines()[0] else diary.title
+    fun summaryDiaryLabel(
+        context: Context,
+        diary: DiaryDomain,
+    ): String =
+        when {
+            // An encrypted entry keeps its ciphertext off the screen wherever its label is drawn (issue #430).
+            diary.previewIsEncrypted -> diary.previewContents(context)
+            diary.title.isNullOrEmpty() -> diary.contents.lines()[0]
+            else -> diary.title
+        }
 
     fun searchWordIndexes(
         contents: String,

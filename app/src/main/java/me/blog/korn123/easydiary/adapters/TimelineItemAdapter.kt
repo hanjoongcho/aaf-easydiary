@@ -12,6 +12,8 @@ import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.initTextSize
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -80,8 +82,9 @@ class TimelineItemAdapter(
                 true -> lineBreakStrings.add(if (context.config.enableDebugOptionVisibleDiarySequence) "[${diaryDto.originDiaryId}] ${context.resources.getString(R.string.all_day)}" else context.resources.getString(R.string.all_day))
                 false -> lineBreakStrings.add(if (context.config.enableDebugOptionVisibleDiarySequence) "[${diaryDto.originDiaryId}] ${DateUtils.getTimeStringFromTimeMillis(diaryDto.currentTimeMillis, SimpleDateFormat.MEDIUM, timeFormatMode = context.storedTimeFormat())}" else DateUtils.getTimeStringFromTimeMillis(diaryDto.currentTimeMillis, SimpleDateFormat.MEDIUM, timeFormatMode = context.storedTimeFormat()))
             }
-            if (diaryDto.title?.isNotEmpty() == true) lineBreakStrings.add(diaryDto.title)
-            activity.applyMarkDownPolicy(text1, diaryDto.contents, true, lineBreakStrings, true)
+            val previewTitle = diaryDto.previewTitle()
+            if (previewTitle.isNotEmpty()) lineBreakStrings.add(previewTitle)
+            activity.applyMarkDownPolicy(text1, diaryDto.previewContents(context), true, lineBreakStrings, true)
             itemHolder.let {
                 context.updateTextColors(it, 0, 0)
                 context.updateAppViews(it)

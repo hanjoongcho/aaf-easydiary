@@ -35,6 +35,9 @@ import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.initTextSize
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
@@ -107,9 +110,9 @@ class DiaryMainItemAdapter(
         }
 
         val label =
-            when (diaryItems[position].title?.isNotEmpty() ?: false) {
-                true -> String.format("%s", ellipsis(diaryItems[position].title))
-                false -> String.format("%s", ellipsis(diaryItems[position].contents))
+            when (diaryItems[position].previewTitle().isNotEmpty()) {
+                true -> String.format("%s", ellipsis(diaryItems[position].previewTitle()))
+                false -> String.format("%s", ellipsis(diaryItems[position].previewContents(activity)))
             }
         return label
     }
@@ -221,7 +224,7 @@ class DiaryMainItemAdapter(
                         locationContainer.visibility = View.GONE
                     }
 
-                    if (config.enableCountCharacters) {
+                    if (config.enableCountCharacters && !diary.previewIsEncrypted) {
                         contentsLength.run {
 //                        setTextColor(config.textColor)
 //                        background = getLabelBackground()
@@ -240,13 +243,13 @@ class DiaryMainItemAdapter(
 
                 bindCheckbox(diary)
 
-                if (diary.title.isNullOrEmpty()) {
+                if (diary.previewTitle().isEmpty()) {
                     textTitle.visibility = View.GONE
                 } else {
                     textTitle.visibility = View.VISIBLE
                 }
-                textTitle.text = diary.title
-                activity.applyMarkDownPolicy(textContents, diary.contents!!, false, arrayListOf(), true)
+                textTitle.text = diary.previewTitle()
+                activity.applyMarkDownPolicy(textContents, diary.previewContents(activity), false, arrayListOf(), true)
                 if (activity.config.enableMarkdown) {
                     textContents.tag = diary.diaryId
                     EasyDiaryUtils.applyMarkDownEllipsize(textContents, diary.diaryId, 500)

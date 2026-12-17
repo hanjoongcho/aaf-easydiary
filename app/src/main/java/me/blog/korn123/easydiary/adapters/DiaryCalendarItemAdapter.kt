@@ -14,6 +14,8 @@ import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.initTextSize
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -52,9 +54,10 @@ class DiaryCalendarItemAdapter(
             FontUtils.setFontsTypeface(context, null, item_holder)
             val diaryDto = list[position]
             textView1.run {
-                when (diaryDto.title?.isNotEmpty() == true) {
-                    true -> context.applyMarkDownPolicy(this, "${diaryDto.title}\n${diaryDto.contents}", false, arrayListOf(), true)
-                    false -> context.applyMarkDownPolicy(this, "${diaryDto.contents}", false, arrayListOf(), true)
+                val previewTitle = diaryDto.previewTitle()
+                when (previewTitle.isNotEmpty()) {
+                    true -> context.applyMarkDownPolicy(this, "$previewTitle\n${diaryDto.previewContents(context)}", false, arrayListOf(), true)
+                    false -> context.applyMarkDownPolicy(this, "${diaryDto.previewContents(context)}", false, arrayListOf(), true)
                 }
 
                 if (layoutResourceId != R.layout.item_diary_dashboard_calendar) {

@@ -33,6 +33,8 @@ import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.getUriForFile
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.saveBitmapToFileCache
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.statusBarHeight
@@ -77,13 +79,13 @@ class PostcardActivity : EasyDiaryActivity() {
             lifecycleScope.launch {
                 val diaryDto = diaryViewModel.findDiaryById(sequence) ?: return@launch
                 FlavorUtils.initWeatherView(this@PostcardActivity, weather, diaryDto.symbolSequence)
-                when (diaryDto.title.isNullOrEmpty()) {
+                when (diaryDto.previewTitle().isEmpty()) {
                     true -> diaryTitle.visibility = View.GONE
-                    false -> diaryTitle.text = diaryDto.title
+                    false -> diaryTitle.text = diaryDto.previewTitle()
                 }
                 applyMarkDownPolicy(
                     contents,
-                    diaryDto.contents,
+                    diaryDto.previewContents(this@PostcardActivity),
                     // The postcard is captured as an image, so phone numbers keep their plain look there
                     linkifyPhoneNumbers = false,
                 )

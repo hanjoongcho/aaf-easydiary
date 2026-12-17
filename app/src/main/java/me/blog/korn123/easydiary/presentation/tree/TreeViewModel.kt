@@ -1,8 +1,10 @@
 package me.blog.korn123.easydiary.presentation.tree
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,6 +17,9 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.presentation.tree.TreeUtils.buildFileTreeFromDomain
 import me.blog.korn123.easydiary.presentation.tree.TreeUtils.flattenTree
 import me.blog.korn123.easydiary.domain.model.Diary
@@ -32,6 +37,7 @@ class TreeViewModel
     @Inject
     constructor(
         private val diaryRepository: DiaryRepository,
+        @ApplicationContext private val context: Context,
     ) : ViewModel() {
         /***************************************************************************************************
          *   Tree Component
@@ -119,7 +125,7 @@ class TreeViewModel
 
                 val fileNode =
                     buildFileTreeFromDomain(
-                        items = filteredDiaries,
+                        items = filteredDiaries.asPreviewItems(),
                     ) { diary ->
                         diary.title!!.split("/").toMutableList()
                     }
@@ -167,7 +173,7 @@ class TreeViewModel
 
                 val fileNode =
                     buildFileTreeFromDomain(
-                        items = filteredDiaries,
+                        items = filteredDiaries.asPreviewItems(),
                         addOptionalTitle = true,
                         addOptionalSortPrefix = true,
                     ) { diary ->
@@ -197,4 +203,22 @@ class TreeViewModel
                 }
             }
         }
+
+        /**
+         * The entries as the tree draws them (issue #430): an encrypted entry keeps its ciphertext for the
+         * reading screen and offers the notice as both its path and its label, so the picker cannot show the
+         * value the encryption is hiding.
+         */
+        private fun List<Diary>.asPreviewItems(): List<Diary> =
+            map { diary ->
+                when (diary.previewIsEncrypted) {
+                    true ->
+                        diary.copy(
+                            title = diary.previewContents(context),
+                            contents = String.EMPTY,
+                        )
+
+                    false -> diary
+                }
+            }
     }

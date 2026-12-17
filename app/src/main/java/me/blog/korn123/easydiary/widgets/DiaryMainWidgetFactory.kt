@@ -26,6 +26,8 @@ import me.blog.korn123.easydiary.extensions.customSymbolImagePath
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.setVisibleIf
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
@@ -85,10 +87,13 @@ class DiaryMainWidgetFactory(
     override fun getViewAt(position: Int): RemoteViews {
         val widgetItem = RemoteViews(context.packageName, R.layout.widget_item_diary_main)
         val diaryDto = diaryItems[position]
+        // An encrypted entry keeps only its ciphertext in title and contents, so the widget draws the notice the
+        // app-wide preview policy returns instead (issue #430).
+        val previewTitle = diaryDto.previewTitle()
 
         widgetItem.run {
-            setTextViewText(R.id.text1, diaryDto.title)
-            setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.contents!!))
+            setTextViewText(R.id.text1, previewTitle)
+            setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.previewContents(context)))
             setTextViewText(
                 R.id.text3,
                 when (diaryDto.isAllDay) {
@@ -123,7 +128,7 @@ class DiaryMainWidgetFactory(
                 }
             }
 
-            setVisibleIf(R.id.text1, diaryDto.title.isNullOrEmpty().not())
+            setVisibleIf(R.id.text1, previewTitle.isNullOrEmpty().not())
             setVisibleIf(R.id.diarySymbol, diaryDto.symbolSequence > 0)
         }
 
