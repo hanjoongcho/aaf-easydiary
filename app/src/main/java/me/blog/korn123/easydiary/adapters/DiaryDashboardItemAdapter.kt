@@ -33,6 +33,9 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.initTextSize
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateTextColors
@@ -76,8 +79,8 @@ class DiaryDashboardItemAdapter(
             FontUtils.setFontsTypeface(context, null, this)
             binding.run {
                 textTitle.run {
-                    visibility = if (diary.title.isNullOrEmpty()) View.GONE else View.VISIBLE
-                    text = diary.title
+                    visibility = if (diary.previewTitle().isEmpty()) View.GONE else View.VISIBLE
+                    text = diary.previewTitle()
                     EasyDiaryUtils.boldString(activity, this)
                 }
 
@@ -102,9 +105,10 @@ class DiaryDashboardItemAdapter(
                             Integer.MAX_VALUE
                         }
                     }
-                if (textContents.getTag(R.id.diary_dashboard_item) != diary.contents!!) {
-                    textContents.setTag(R.id.diary_dashboard_item, diary.contents!!)
-                    activity.applyMarkDownPolicy(textContents, diary.contents!!, false, arrayListOf(), true)
+                val previewContents = diary.previewContents(context)
+                if (textContents.getTag(R.id.diary_dashboard_item) != previewContents) {
+                    textContents.setTag(R.id.diary_dashboard_item, previewContents)
+                    activity.applyMarkDownPolicy(textContents, previewContents, false, arrayListOf(), true)
                     if (activity.config.enableMarkdown) {
                         textContents.tag = diary.diaryId
                         EasyDiaryUtils.applyMarkDownEllipsize(textContents, diary.diaryId)
@@ -127,7 +131,7 @@ class DiaryDashboardItemAdapter(
                         locationContainer.visibility = View.GONE
                     }
 
-                    if (config.enableCountCharacters) {
+                    if (config.enableCountCharacters && !diary.previewIsEncrypted) {
                         contentsLength.run {
                             text = context.getString(R.string.diary_contents_length, diary.contents?.length ?: 0)
                         }

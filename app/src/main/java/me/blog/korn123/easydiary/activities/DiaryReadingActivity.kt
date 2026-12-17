@@ -79,6 +79,8 @@ import me.blog.korn123.easydiary.extensions.isAccessFromOutside
 import me.blog.korn123.easydiary.extensions.isLabFlavor
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.pushMarkDown
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.showPdfExportOptionsDialog
@@ -981,9 +983,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                                 R.id.push -> {
                                     lifecycleScope.launch {
                                         diaryViewModel.findDiaryById(fragment.getSequence())?.let {
-                                            val title = it.title
-                                            val contents = it.contents
-                                            pushMarkDown(title, contents)
+                                            // An encrypted entry is pushed as the notice, never as its ciphertext (#430).
+                                            pushMarkDown(it.previewTitle(), it.previewContents(this@DiaryReadingActivity))
                                         }
                                     }
                                 }
@@ -1435,14 +1436,14 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                     }
 
                     diaryTitle.visibility =
-                        if (diaryDto.title.isEmpty()) View.GONE else View.VISIBLE
-                    diaryTitle.text = diaryDto.title
+                        if (diaryDto.previewTitle().isEmpty()) View.GONE else View.VISIBLE
+                    diaryTitle.text = diaryDto.previewTitle()
 
                     EasyDiaryUtils.boldString(requireContext(), diaryTitle)
                     if (storedContents != diaryDto.contents) {
                         requireActivity().applyMarkDownPolicy(
                             diaryContents,
-                            diaryDto.contents,
+                            diaryDto.previewContents(requireContext()),
                             applyTextLinks =
                                 ClickableLinkUtils.shouldApplyTextLinks(
                                     isEncrypt = diaryDto.isEncrypt,

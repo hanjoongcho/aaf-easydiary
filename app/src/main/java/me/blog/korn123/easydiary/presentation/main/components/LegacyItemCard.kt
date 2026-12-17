@@ -51,6 +51,9 @@ import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewIsEncrypted
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
@@ -135,7 +138,7 @@ fun LegacyDiaryItemCard(
                     binding.locationContainer.visibility = View.GONE
                 }
 
-                if (config.enableCountCharacters) {
+                if (config.enableCountCharacters && !diary.previewIsEncrypted) {
                     binding.contentsLength.run {
                         text =
                             context.getString(
@@ -164,16 +167,16 @@ fun LegacyDiaryItemCard(
 //                                            }
                 binding.selection.visibility = View.GONE
 
-                if (diary.title?.isEmpty() == true) {
+                if (diary.previewTitle().isEmpty()) {
                     binding.textTitle.visibility = View.GONE
                 } else {
                     binding.textTitle.visibility = View.VISIBLE
                 }
-                binding.textTitle.text = diary.title
+                binding.textTitle.text = diary.previewTitle()
 
                 applyMarkDownPolicy(
                     binding.textContents,
-                    diary.contents!!,
+                    diary.previewContents(ctx),
                     false,
                     arrayListOf(),
                     true,
@@ -425,7 +428,7 @@ fun LegacyDiarySubItemCard(
                     EasyDiaryUtils.boldString(context, textTitle)
                     context.applyMarkDownPolicy(
                         textTitle,
-                        EasyDiaryUtils.summaryDiaryLabel(diary),
+                        EasyDiaryUtils.summaryDiaryLabel(context, diary),
                         false,
                         arrayListOf(),
                         true,

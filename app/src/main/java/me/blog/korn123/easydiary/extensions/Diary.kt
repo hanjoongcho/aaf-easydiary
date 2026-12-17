@@ -1,7 +1,10 @@
 package me.blog.korn123.easydiary.extensions
 
+import android.content.Context
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.utils.DateUtils
+import me.blog.korn123.easydiary.utils.JasyptUtils
 
 /**
  * The instant the day of this diary starts at in the device time zone (issue #214).
@@ -19,3 +22,38 @@ fun Diary.dateAnchorTimeMillis(): Long {
     if (!isAllDay) return currentTimeMillis
     return DateUtils.startOfDayTimeMillis(dateString) ?: currentTimeMillis
 }
+
+/**
+ * Whether this diary keeps its title and body as ciphertext, so no screen may draw them (issue #430).
+ *
+ * `isEncrypt` is the flag the reading screen clears when the entry is decrypted, so an entry that carries it
+ * holds its values as written by [JasyptUtils.encrypt]. A value that still starts with the `ENC2:` prefix is
+ * ciphertext even when the flag was lost on the way, which is why both are checked here.
+ */
+val Diary.previewIsEncrypted: Boolean
+    get() = isEncrypt || JasyptUtils.isEncryptedValue(title) || JasyptUtils.isEncryptedValue(contents)
+
+/**
+ * The title a card, the widget or a notification may show (issue #430).
+ *
+ * An encrypted entry keeps its title to itself: the notice [previewContents] writes already speaks for it, and
+ * showing both would print the same line twice.
+ */
+fun Diary.previewTitle(): String =
+    when (previewIsEncrypted) {
+        true -> String.EMPTY
+        false -> title
+    }
+
+/**
+ * The body a card, the widget, the reading screen or a notification may show (issue #430).
+ *
+ * An encrypted entry is replaced by a localized notice of its encryption state, so the `ENC2:` ciphertext never
+ * reaches a screen. Only the drawing is replaced: the stored value is still what the reading screen decrypts,
+ * what the editor writes back and what the backup carries.
+ */
+fun Diary.previewContents(context: Context): String =
+    when (previewIsEncrypted) {
+        true -> context.getString(R.string.diary_encrypted_notice)
+        false -> contents
+    }

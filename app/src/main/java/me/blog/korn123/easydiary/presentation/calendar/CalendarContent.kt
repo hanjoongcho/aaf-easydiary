@@ -377,7 +377,7 @@ internal fun SelectedDateEventsSection(
                                         },
                                     )
                                 },
-                                onLongClick = { context.makeToast(EasyDiaryUtils.summaryDiaryLabel(event)) },
+                                onLongClick = { context.makeToast(EasyDiaryUtils.summaryDiaryLabel(context, event)) },
                             ),
                         elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
                     ) {
@@ -391,7 +391,7 @@ internal fun SelectedDateEventsSection(
                                     },
                                 )
                             },
-                            itemLongClickCallback = { context.makeToast(EasyDiaryUtils.summaryDiaryLabel(event)) },
+                            itemLongClickCallback = { context.makeToast(EasyDiaryUtils.summaryDiaryLabel(context, event)) },
                         )
                     }
                 }
@@ -620,7 +620,7 @@ fun DayContent(
                                 update = { FlavorUtils.initWeatherView(it.context, it, diary.symbolSequence) },
                             )
                             Spacer(modifier = Modifier.width(2.dp))
-                            SimpleText(text = EasyDiaryUtils.summaryDiaryLabel(diary), maxLines = 1, fontSize = pxValue)
+                            SimpleText(text = EasyDiaryUtils.summaryDiaryLabel(context, diary), maxLines = 1, fontSize = pxValue)
                         }
                     }
                 }

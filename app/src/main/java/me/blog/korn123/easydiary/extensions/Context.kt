@@ -1097,7 +1097,13 @@ fun Context.openOverDueNotification(diaryList: List<DiaryDomain>) {
                             } else {
                                 "\uD83D\uDFE2"
                             }} 《$dday》 ${DateUtils.getDateStringFromTimeMillis(diary.dateAnchorTimeMillis())}"
-                            val contentText = if (diary.title.isNullOrEmpty()) diary.contents!!.split("\n")[0] else diary.title
+                            // An encrypted entry is announced with the notice instead of its ciphertext (issue #430).
+                            val contentText =
+                                when {
+                                    diary.previewIsEncrypted -> diary.previewContents(this@openOverDueNotification)
+                                    diary.title.isNullOrEmpty() -> diary.contents!!.split("\n")[0]
+                                    else -> diary.title
+                                }
 //                    contentText += diary.contents
                             it.setContentTitle(contentTitle)
                             it.setContentText(contentText)

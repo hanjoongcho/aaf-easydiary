@@ -54,6 +54,7 @@ fun FastScroll(
 ) {
     // --- Fast Scroll 트랙 + 썸 + 버블 ---
     val density = LocalDensity.current
+    val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     var containerHeightPx by remember { mutableFloatStateOf(0f) }
     var thumbY by remember { mutableFloatStateOf(0f) } // 썸의 y-offset (픽셀)
@@ -90,7 +91,7 @@ fun FastScroll(
     // --- Fast Scroll 트랙 + 썸 ---
     fun parseBubbleText(item: Any): String =
         when (item) {
-            is DiaryDomain -> summaryDiaryLabel(item)
+            is DiaryDomain -> summaryDiaryLabel(context, item)
             is Pair<*, *> -> (item.first as? FileNode)?.name.orEmpty()
             else -> item.toString()
         }

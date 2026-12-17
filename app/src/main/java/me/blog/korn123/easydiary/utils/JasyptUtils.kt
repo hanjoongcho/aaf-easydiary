@@ -77,6 +77,15 @@ class JasyptUtils {
             }
         }
 
+        /**
+         * Whether [value] is a value [encrypt] wrote (`ENC2:` + Base64) rather than the plain text of an entry that
+         * is not encrypted.
+         *
+         * [decrypt] tells the two formats apart by this prefix, and so does a preview that refuses to draw a
+         * ciphertext whose entry lost its `isEncrypt` flag (issue #430).
+         */
+        fun isEncryptedValue(value: String?): Boolean = value?.startsWith(CURRENT_PREFIX) == true
+
         fun md5(targetString: String): String = hashString(targetString, "MD5")
 
         fun sha256(targetString: String): String = hashString(targetString, "SHA-256")

@@ -16,6 +16,8 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.extensions.initTextSize
+import me.blog.korn123.easydiary.extensions.previewContents
+import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -76,9 +78,10 @@ fun TimelineItemCard(
                     )
                 }
             }
-            if (diary.title?.isNotEmpty() == true) lineBreakStrings.add(diary.title)
+            val previewTitle = diary.previewTitle()
+            if (previewTitle.isNotEmpty()) lineBreakStrings.add(previewTitle)
 
-            activity?.applyMarkDownPolicy(binding.text1, diary.contents, true, lineBreakStrings, true)
+            activity?.applyMarkDownPolicy(binding.text1, diary.previewContents(ctx), true, lineBreakStrings, true)
 
             ctx.updateTextColors(binding.itemHolder, 0, 0)
             ctx.updateAppViews(binding.itemHolder)
