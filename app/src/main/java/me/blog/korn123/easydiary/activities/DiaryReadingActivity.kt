@@ -127,6 +127,7 @@ import me.blog.korn123.easydiary.utils.EasyDiaryUtils.createAttachedPhotoViewFor
 import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.utils.JasyptUtils
 import me.blog.korn123.easydiary.utils.PdfExportUtils
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 import java.util.Locale
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
 import me.blog.korn123.easydiary.domain.model.Tag as TagDomain
@@ -937,6 +938,9 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                                         DialogInterface.OnClickListener { _, _ ->
                                             lifecycleScope.launch {
                                                 diaryRepository.deleteDiaryById(fragment.getSequence())
+                                                // The row of the deleted entry stays on the home screen until the
+                                                // widget is asked to draw itself again (issue #440).
+                                                DiaryMainWidget.requestUpdate(this@DiaryReadingActivity)
                                                 TransitionHelper.finishActivityWithTransition(this@DiaryReadingActivity)
                                             }
                                         }
@@ -1578,6 +1582,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                             encryptKeyHash = null,
                         )
                     requireContext().diaryRepository.updateDiaryWithPhotos(diary)
+                    // The row turns into the encrypted notice only when it is drawn again (issue #440).
+                    DiaryMainWidget.requestUpdate(requireContext())
                     initContents()
                 }
             }
@@ -1610,6 +1616,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                     encryptKeyHash = null,
                 )
             requireContext().diaryRepository.updateDiaryWithPhotos(decrypted)
+            // The notice goes back to the title and body of the entry only when the row is drawn again (issue #440).
+            DiaryMainWidget.requestUpdate(requireContext())
             initContents()
             return true
         }

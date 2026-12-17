@@ -19,6 +19,7 @@ import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.helper.PREVIOUS_ACTIVITY_CREATE
 import me.blog.korn123.easydiary.helper.SHOWCASE_SINGLE_SHOT_CREATE_DIARY_NUMBER
 import me.blog.korn123.easydiary.helper.TransitionHelper
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 
 @AndroidEntryPoint
 class DiaryWritingActivity : BaseDiaryEditingActivity() {
@@ -94,6 +95,10 @@ class DiaryWritingActivity : BaseDiaryEditingActivity() {
                         location = location,
                     )
                 diaryRepository.insertDiary(diary)
+                // The home screen widget keeps the rows it built at its last bind, so it is asked to draw itself
+                // again once the entry is written — including a diary written from the widget's own write button
+                // (issue #440).
+                DiaryMainWidget.requestUpdate(this@DiaryWritingActivity)
                 isDiarySaved = true
                 clearDraftAfterSave(DiaryEditingConstants.DIARY_SEQUENCE_TEMPORARY)
                 config.previousActivity = PREVIOUS_ACTIVITY_CREATE

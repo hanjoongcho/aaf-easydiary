@@ -33,6 +33,7 @@ import me.blog.korn123.easydiary.helper.PinLockConstants
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.SwitchCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 
 class SettingsLockFragment : Fragment() {
     /***************************************************************************************************
@@ -95,6 +96,9 @@ class SettingsLockFragment : Fragment() {
                                     } else {
                                         aafPinLockEnable = false
                                         config.aafPinLockEnable = aafPinLockEnable
+                                        // The widget draws no row while the app lock is on, so it is asked to redraw as
+                                        // soon as the switch moves instead of at the next bind (issue #440).
+                                        DiaryMainWidget.requestUpdate(currentActivity)
                                         showAlertDialog(getString(R.string.pin_setting_release))
                                         applyPolicyForRecentApps()
                                     }
@@ -103,6 +107,9 @@ class SettingsLockFragment : Fragment() {
                                 false -> {
                                     aafPinLockEnable = true
                                     config.aafPinLockEnable = aafPinLockEnable
+                                    // Same as the release above: the rows leave the home screen only when the widget
+                                    // is asked to draw itself again (issue #440).
+                                    DiaryMainWidget.requestUpdate(currentActivity)
                                     startActivity(
                                         Intent(this, PinLockActivity::class.java).apply {
                                             putExtra(
@@ -130,6 +137,9 @@ class SettingsLockFragment : Fragment() {
                                 true -> {
                                     fingerprintLockEnable = false
                                     config.fingerprintLockEnable = fingerprintLockEnable
+                                    // The app lock decides whether the widget draws its rows, so it is asked to redraw
+                                    // here as well (issue #440).
+                                    DiaryMainWidget.requestUpdate(currentActivity)
                                     showAlertDialog(getString(R.string.fingerprint_setting_release))
                                     applyPolicyForRecentApps()
                                 }
@@ -139,6 +149,9 @@ class SettingsLockFragment : Fragment() {
                                         true -> {
                                             fingerprintLockEnable = true
                                             config.fingerprintLockEnable = fingerprintLockEnable
+                                            // The widget empties (or comes back) only when it is asked to redraw, as
+                                            // with the PIN switch above (issue #440).
+                                            DiaryMainWidget.requestUpdate(currentActivity)
                                             startActivity(
                                                 Intent(
                                                     this,

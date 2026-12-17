@@ -128,6 +128,7 @@ import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
 import me.blog.korn123.easydiary.utils.PdfExportUtils
 import me.blog.korn123.easydiary.views.FastScrollRecyclerView
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 import java.util.Calendar
 import java.util.Locale
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
@@ -546,6 +547,9 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                                 forEach {
                                     diaryRepository.deleteDiaryById(it.diaryId)
                                 }
+                                // The selection is one change to the list, so the widget is asked to redraw once after
+                                // the last row is deleted instead of once per row (issue #440).
+                                DiaryMainWidget.requestUpdate(this@DiaryMainActivity)
                             }
                         },
                         { _, _ -> },
@@ -578,6 +582,8 @@ class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView>() {
                                     it.isSelected = false
                                     diaryRepository.duplicateDiary(it)
                                 }
+                                // One redraw for the whole selection, as in the delete above (issue #440).
+                                DiaryMainWidget.requestUpdate(this@DiaryMainActivity)
                                 Handler(Looper.getMainLooper()).post {
                                     binding.diaryListView.layoutManager?.scrollToPosition(
                                         0,

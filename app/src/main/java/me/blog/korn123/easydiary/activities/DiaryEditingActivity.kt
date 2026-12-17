@@ -13,6 +13,7 @@ import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.utils.JasyptUtils
+import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
 
 @AndroidEntryPoint
@@ -125,6 +126,9 @@ class DiaryEditingActivity : BaseDiaryEditingActivity() {
                 // The editor edits no tags: they are set from the reading screen's option menu, so this
                 // update hands no tag list and the tags the entry already carries are left alone (#270).
                 diaryRepository.updateDiaryWithPhotos(diary)
+                // The widget row of this entry draws its title, body, date and symbol, so the widget is asked to
+                // redraw after the edit is written (issue #440).
+                DiaryMainWidget.requestUpdate(this@DiaryEditingActivity)
                 isDiarySaved = true
                 clearDraftAfterSave(diarySequence)
                 TransitionHelper.finishActivityWithTransition(this@DiaryEditingActivity)
