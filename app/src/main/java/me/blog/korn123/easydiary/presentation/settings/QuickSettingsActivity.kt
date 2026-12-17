@@ -165,6 +165,9 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     context.config.enableMarkdown = !enableMarkdown
                     enableMarkdown = !enableMarkdown
+                    // The widget body is drawn with this setting (`widgetItemContents`), so the widget is asked to
+                    // redraw as it is for the switch below (issue #438).
+                    DiaryMainWidget.requestUpdate(this@QuickSettingsActivity)
                 }
             }
             item {

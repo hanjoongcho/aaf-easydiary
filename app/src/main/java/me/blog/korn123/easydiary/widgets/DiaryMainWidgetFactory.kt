@@ -31,6 +31,7 @@ import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.setVisibleIf
+import me.blog.korn123.easydiary.extensions.storedDatetimeFormat
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.DateUtils
@@ -108,11 +109,16 @@ class DiaryMainWidgetFactory(
                 R.id.text3,
                 when (diaryDto.isAllDay) {
                     true -> {
-                        DateUtils.getWidgetDateString(diaryDto.dateAnchorTimeMillis())
+                        // An all-day entry writes its day alone, in the date format the user stored instead of the
+                        // month and day #431 pinned here (issue #438).
+                        DateUtils.getDateStringFromTimeMillis(
+                            diaryDto.dateAnchorTimeMillis(),
+                            context.storedDatetimeFormat().getDateKey(),
+                        )
                     }
 
                     false -> {
-                        DateUtils.getWidgetDateTimeString(
+                        DateUtils.getDateTimeStringForceFormatting(
                             diaryDto.currentTimeMillis,
                             context,
                         )
