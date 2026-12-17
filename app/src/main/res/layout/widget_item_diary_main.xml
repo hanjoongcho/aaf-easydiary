@@ -18,28 +18,40 @@
             android:layout_width="0dp"
             android:layout_weight="1">
 
+            <!-- The title leads the row: bold, one line, cut with an ellipsis (issue #431). -->
             <TextView
                 android:id="@+id/text1"
                 style="@style/text_diary_main_item_inner_contents"
+                android:ellipsize="end"
                 android:gravity="center_vertical"
-                android:textSize="@dimen/widget_text_medium"
+                android:maxLines="1"
+                android:textColor="@color/widget_text_primary"
+                android:textSize="@dimen/widget_text_title"
+                android:textStyle="bold"
                 tools:text="Today is a very pleasant day." />
 
+            <!-- The date is metadata: the smallest line of the row, in the muted colour, compact (issue #431). -->
             <TextView
                 android:id="@+id/text3"
                 style="@style/text_diary_main_item_inner_contents"
+                android:ellipsize="end"
                 android:gravity="end"
-                android:textSize="@dimen/widget_text_medium"
-                tools:text="2020년 06월 22일 월요일 09:44" />
+                android:maxLines="1"
+                android:textColor="@color/widget_text_meta"
+                android:textSize="@dimen/widget_text_meta"
+                tools:text="12.10 (목) 11:30" />
         </LinearLayout>
     </LinearLayout>
 
+    <!-- The body sits one step below the title and stops at two lines (issue #431). -->
     <TextView
         android:id="@+id/text2"
         style="@style/text_diary_main_item_inner_contents"
         android:layout_marginTop="@dimen/card_contents_padding"
+        android:ellipsize="end"
         android:gravity="start"
-        android:maxLines="3"
-        android:textSize="@dimen/widget_text_medium"
+        android:maxLines="2"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="@dimen/widget_text_body"
         tools:text="Easy diary in a optimize to..." />
 </LinearLayout>

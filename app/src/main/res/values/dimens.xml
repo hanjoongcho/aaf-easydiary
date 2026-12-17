@@ -22,7 +22,11 @@
     <dimen name="basic_text_small">13sp</dimen>
     <dimen name="basic_text_medium">15sp</dimen>
     <dimen name="basic_text_large">17sp</dimen>
-    <dimen name="widget_text_medium">15sp</dimen>
+    <!-- Home screen diary widget (issue #431): a title, a compact date line and a two-line body, each one
+         step apart so the row reads top to bottom instead of as three equal lines. -->
+    <dimen name="widget_text_title">16sp</dimen>
+    <dimen name="widget_text_body">13sp</dimen>
+    <dimen name="widget_text_meta">11sp</dimen>
 
     <!-- Component Size -->
     <dimen name="dashboard_card_radius">@dimen/card_radius</dimen>

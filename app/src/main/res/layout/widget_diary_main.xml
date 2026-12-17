@@ -1,7 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widgetRoot"
     android:theme="@style/AppTheme"
-    android:background="#ffffffff"
+    android:background="@color/widget_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -34,7 +36,8 @@
         android:gravity="center"
         android:paddingStart="@dimen/big_margin"
         android:paddingEnd="@dimen/big_margin"
-        android:text="There is no written diary or the diary is locked."
+        android:text="@string/widget_empty_diary"
+        android:textColor="@color/widget_text_secondary"
         android:textSize="@dimen/bigger_text_size" />
     <ListView
         android:id="@+id/diaryListView"

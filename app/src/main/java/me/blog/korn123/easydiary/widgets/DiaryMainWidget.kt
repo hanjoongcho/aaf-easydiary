@@ -6,9 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
-import android.graphics.Color
+import android.os.Build
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
 import me.blog.korn123.easydiary.activities.DiaryWritingActivity
@@ -83,25 +83,24 @@ class DiaryMainWidget : AppWidgetProvider() {
     private fun getComponentName(context: Context) = ComponentName(context, this::class.java)
 
     private fun performUpdate(context: Context) {
-        var iconColor = 0
-        var toolbarColor = 0
-        when (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) {
-            Configuration.UI_MODE_NIGHT_YES -> {
-                toolbarColor = Color.parseColor("#ff121212")
-                iconColor = Color.parseColor("#ffffffff")
-            }
-
-            else -> {
-                toolbarColor = Color.parseColor("#ffd6d6d6")
-                iconColor = Color.parseColor("#ffffffff")
-            }
-        }
+        // The icons and the toolbar are drawn by the launcher, so they are coloured here rather than by the theme:
+        // a light home screen gets a light toolbar with dark icons and a dark one gets the reverse (issue #431).
+        val toolbarColor = ContextCompat.getColor(context, R.color.widget_surface)
+        val iconColor = ContextCompat.getColor(context, R.color.widget_icon_tint)
+        val emptyTextColor = ContextCompat.getColor(context, R.color.widget_text_secondary)
         val appWidgetManager = AppWidgetManager.getInstance(context)
         appWidgetManager.getAppWidgetIds(getComponentName(context)).forEach {
             RemoteViews(context.packageName, getProperLayout(context)).apply {
                 setInt(R.id.widgetToolbar, "setBackgroundColor", toolbarColor)
                 setImageViewBitmap(R.id.openWritePage, context.changeBitmapColor(R.drawable.ic_outline_list_alt_add, iconColor))
                 setImageViewBitmap(R.id.updateWidget, context.changeBitmapColor(R.drawable.ic_update, iconColor))
+                setTextColor(R.id.widget_event_list_empty, emptyTextColor)
+                // The rounded card of the API 29 layout carries its own background from `bg_card_widget`, which
+                // follows the day/night configuration. The plain layout below it is a flat colour that has to be
+                // put on the view here, where a re-apply of the RemoteViews still reaches it.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    setInt(R.id.widgetRoot, "setBackgroundColor", ContextCompat.getColor(context, R.color.widget_background))
+                }
 
                 setupIntent(context, this, WidgetConstants.OPEN_WRITE_PAGE, R.id.openWritePage)
                 setupIntent(context, this, WidgetConstants.UPDATE_WIDGET, R.id.updateWidget)

@@ -3,8 +3,9 @@
     <corners
         android:radius="5dp"
         />
+    <!-- The card follows the widget colours, so a dark home screen gets a dark card (issue #431). -->
     <solid
-        android:color="?android:attr/colorBackground"
+        android:color="@color/widget_background"
         />
     <padding
         android:left="0dp"
@@ -14,6 +15,6 @@
         />
     <stroke
         android:width="0dp"
-        android:color="?android:attr/colorBackground"
+        android:color="@color/widget_background"
         />
 </shape>

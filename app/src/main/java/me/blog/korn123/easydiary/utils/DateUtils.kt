@@ -51,6 +51,35 @@ object DateUtils {
         return "${getDateStringFromTimeMillis(timeMillis, SimpleDateFormat.MEDIUM, locale)} ($weekday)"
     }
 
+    /**
+     * The date a home screen widget row writes beside its title: the month, the day and the short weekday of
+     * [locale] (`12.10 (목)`, `12.10 (Thu)`) instead of the full date the screens of the app write, because a
+     * widget row keeps one line for it (issue #431).
+     */
+    fun getWidgetDateString(
+        timeMillis: Long,
+        locale: Locale = Locale.getDefault(),
+    ): String = SimpleDateFormat("MM.dd (E)", locale).format(Date(timeMillis))
+
+    /**
+     * [getWidgetDateString] followed by the time, written with the time format the user stored in the settings
+     * (`12.10 (목) 11:30`), for a widget row of a diary that keeps a time (issue #431).
+     */
+    fun getWidgetDateTimeString(
+        timeMillis: Long,
+        context: Context,
+    ): String {
+        val date = getWidgetDateString(timeMillis)
+        val time =
+            getTimeStringFromTimeMillis(
+                timeMillis,
+                SimpleDateFormat.SHORT,
+                Locale.getDefault(),
+                context.storedTimeFormat(),
+            )
+        return "$date $time"
+    }
+
     fun getTimeStringFromTimeMillis(
         timeMillis: Long,
         timeFormat: Int = SimpleDateFormat.SHORT,

@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Home screen diary widget (issue #431). The widget draws itself outside the app theme, so it keeps its
+         own neutral colours, and every one of them has a values-night counterpart. -->
+    <color name="widget_background">#FFFFFFFF</color>
+    <color name="widget_surface">#FFF1F3F4</color>
+    <color name="widget_icon_tint">#FF5F6368</color>
+    <color name="widget_text_primary">#FF202124</color>
+    <color name="widget_text_secondary">#FF5F6368</color>
+    <color name="widget_text_meta">#FF80868B</color>
+
     <!--App Color-->
     <color name="pinLockText">#272626</color>
 

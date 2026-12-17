@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home screen diary widget on a dark home screen (issue #431). -->
+    <color name="widget_background">#FF121212</color>
+    <color name="widget_surface">#FF1F1F1F</color>
+    <color name="widget_icon_tint">#FFE8EAED</color>
+    <color name="widget_text_primary">#FFE8EAED</color>
+    <color name="widget_text_secondary">#FFBDC1C6</color>
+    <color name="widget_text_meta">#FF9AA0A6</color>
+</resources>
