@@ -7,6 +7,7 @@ import android.text.style.BulletSpan
 import android.text.style.StyleSpan
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
+import androidx.core.content.ContextCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.CenterCrop
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
@@ -92,17 +93,24 @@ class DiaryMainWidgetFactory(
         val previewTitle = diaryDto.previewTitle()
 
         widgetItem.run {
+            // The widget draws outside the app theme, so the colour of every line is set here from the night-aware
+            // widget colours instead of the layout alone (issue #431).
+            setTextColor(R.id.text1, ContextCompat.getColor(context, R.color.widget_text_primary))
+            setTextColor(R.id.text2, ContextCompat.getColor(context, R.color.widget_text_secondary))
+            setTextColor(R.id.text3, ContextCompat.getColor(context, R.color.widget_text_meta))
+            setTextViewText(R.id.text1, diaryDto.title)
+            setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.contents!!))
             setTextViewText(R.id.text1, previewTitle)
             setTextViewText(R.id.text2, mMarkwon.toMarkdown(diaryDto.previewContents(context)))
             setTextViewText(
                 R.id.text3,
                 when (diaryDto.isAllDay) {
                     true -> {
-                        DateUtils.getDateStringFromTimeMillis(diaryDto.dateAnchorTimeMillis())
+                        DateUtils.getWidgetDateString(diaryDto.dateAnchorTimeMillis())
                     }
 
                     false -> {
-                        DateUtils.getDateTimeStringForceFormatting(
+                        DateUtils.getWidgetDateTimeString(
                             diaryDto.currentTimeMillis,
                             context,
                         )

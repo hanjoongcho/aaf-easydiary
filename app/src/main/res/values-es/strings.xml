@@ -1275,6 +1275,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="writing_streak_status_broken">Empieza hoy de nuevo con el día 1</string>
     <string name="writing_streak_day_diaries_title">Diarios del %1$s</string>
     <string name="writing_streak_encrypted_diary">Diario cifrado</string>
+    <string name="widget_empty_diary">No hay ningún diario escrito o el diario está bloqueado.</string>
     <string name="diary_encrypted_notice">🔒 Diario cifrado.</string>
     <string name="button_collapse_bottom_sheet">Contraer</string>
     <string name="button_expand_bottom_sheet">Expandir</string>
