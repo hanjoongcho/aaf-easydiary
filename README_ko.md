@@ -243,6 +243,7 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 
 * [vocabook](https://github.com/hanjoongcho/vocabook) — [웹 소개](https://hanjoongcho.github.io/vocabook/): Jetpack Compose로 만든 영어 단어장 앱. 단어를 직접 입력하거나 CSV로 한꺼번에 가져와 플래시카드, 발음 듣기, 4지선다·스펠링 퀴즈, 오답 노트, 복습 주기(SRS)로 외웁니다.
 * [gugudan](https://github.com/hanjoongcho/gugudan) — [웹 소개](https://hanjoongcho.github.io/gugudan/): Jetpack Compose로 만든 구구단 게임 앱. 단별 연습·랜덤 퀴즈·60초 타임어택 세 가지 모드와 기기 안 명예의 전당을 제공합니다.
+* [watchface-octocat](https://github.com/hanjoongcho/watchface-octocat) — [웹 소개](https://hanjoongcho.github.io/watchface-octocat/): 갤럭시 워치7과 Wear OS 5 이상 워치에서 쓰는 워치페이스 'Octocat Dark'. 순수 검정 바탕에 반전한 GitHub 옥토캣 마크를 얹고 날짜, 24시간 시계, 배터리, 걸음 수, 심박수를 표시하며, Watch Face Format v2로 시계가 직접 그립니다.
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE

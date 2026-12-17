@@ -243,6 +243,7 @@ These apps by the same developer have no ads and no in-app purchases. They need 
 
 * [vocabook](https://github.com/hanjoongcho/vocabook) — [Web](https://hanjoongcho.github.io/vocabook/): an English vocabulary app built with Jetpack Compose. Add words by hand or import them as CSV, then learn them with flashcards, pronunciation, multiple-choice and spelling quizzes, a wrong-answer notebook and spaced repetition.
 * [gugudan](https://github.com/hanjoongcho/gugudan) — [Web](https://hanjoongcho.github.io/gugudan/): a multiplication-table game built with Jetpack Compose. Practise one table at a time, take random quizzes or a 60-second time attack, and compete in the on-device hall of fame.
+* [watchface-octocat](https://github.com/hanjoongcho/watchface-octocat) — [Web](https://hanjoongcho.github.io/watchface-octocat/): Octocat Dark, a watch face for the Galaxy Watch 7 and any Wear OS 5+ watch. The inverted GitHub mark sits on pure black with the date, a 24-hour clock, battery, steps and heart rate, drawn by the watch itself with Watch Face Format v2.
 
 [licensesvg]: https://img.shields.io/badge/License-GPL--3.0-brightgreen.svg
 [LICENSE]: https://github.com/hanjoongcho/aaf-easydiary/blob/master/LICENSE
