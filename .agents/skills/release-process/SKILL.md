@@ -75,7 +75,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
   - **8칸 들여쓰기**, 각 줄 끝에 `\n`, **마지막 항목 줄에는 `\n` 없이** `</string>`을 다음 줄에 4칸 들여쓰기로 닫는다. `PrepareRelease`가 이 모양으로 줄을 잘라 쓰므로 형식을 바꾸면 동기화가 깨진다.
   - 작은따옴표는 `\'`로 이스케이프한다(`fr`·`it`에서 자주 걸린다). 인자 없는 문자열의 `%`도 이스케이프 대상이다.
 - 항목 수: **최대 7개**. 사용자 체감 기준으로 고르고, 간단한 수정·내부 변경·회귀 수정은 뺀다(직전 `#343`·`#383` 모두 7개).
-- 글자수: 헤더 포함 **500자 이내**로 줄인다. Google Play "새로운 기능" 입력란과 같은 한도이고, 릴리즈 노트 화면이 한 화면에 들어오는 크기이기도 하다(`#383` 실측: ko 286 / en 410 / ja 281 / de 451 / zh-rCN 201자).
+- 글자수: 헤더 포함 **500자 이내**는 하드 리밋(Google Play "새로운 기능" 입력란과 같은 한도, 릴리즈 노트 화면이 한 화면에 들어오는 크기)이고, 작성 목표는 **헤더 포함 420자 이하**다. Google Play 콘솔의 불릿·줄바꿈·언어 태그 여유와 F-Droid 안전 마진을 남기기 위한 목표이며, 490자대에 걸쳐 턱걸이하지 않는다(정본은 `CONTRIBUTING.md`의 F-Droid "What's New" changelogs 절). v1.4.361은 en 495 / fr 497 / es 494자로 한도에 바짝 붙어 콘솔에서 마지막 줄을 수동으로 빼야 했다. (`#383` 실측: ko 286 / en 410 / ja 281 / de 451 / zh-rCN 201자)
 - 번역: 각 로케일의 직전 `release_*`에서 쓰던 용어를 그대로 이어 쓴다(예: 커스텀 심볼, 미완료 작업, Easter Egg → 彩蛋). 확인할 수 없는 언어에 기계 번역을 밀어 넣지 않는다.
 
 초안 동기화를 도울 Gradle 태스크가 있다(`app/build.gradle.kts`의 `release` 그룹, `me.blog.korn123.easydiary.utils.PrepareRelease`):
@@ -138,14 +138,14 @@ F-Droid는 앱 소스에 릴리즈 노트가 있어야만 버전별 "새 소식"
 - 파일 이름은 `versionCode` 그대로 쓴다(예: `360.txt`). `1.4.360.txt`나 0을 채운 이름은 fdroidserver가 어떤 `Builds` 항목에도 붙이지 못해 조용히 버려진다.
 - 내용은 그 로케일 `release_{versionCode}`의 **헤더 줄을 뺀 7줄**이다. 클라이언트가 버전명과 날짜를 이미 표시하므로 `v{versionName} / yyyy.MM.dd` 줄은 넣지 않는다. 항목 문구는 3.1과 글자 단위로 같게 둔다.
 - `strings.xml` 값을 그대로 복사하면 안 된다. 그 파일의 줄바꿈은 역슬래시+n 이스케이프이고 작은따옴표도 역슬래시로 이스케이프돼 있어서, 복사하면 줄 끝마다 역슬래시와 n이, 프랑스어·이탈리아어에는 단어 안에 역슬래시가 남는다. 이스케이프를 풀어 실제 줄바꿈과 `'`로 쓴다.
-- **500자 제한**(fdroidserver `char_limits.whatsNew`)은 바이트가 아니라 글자 수다. 넘치면 fdroidserver가 뒤를 잘라내므로 `wc -m`으로 확인한다. v1.4.360 실측(`wc -m`, 끝 줄바꿈 포함): en 407 / de 401 / es 406 / fr 409 / it 414 / ru 399 / hi 312 / ko 258 / ja 251 / zh-CN 172 / zh-TW 169.
+- **500자 제한**(fdroidserver `char_limits.whatsNew`)은 바이트가 아니라 글자 수인 하드 리밋이다. 넘치면 fdroidserver가 뒤를 잘라내므로 `wc -m`으로 확인하되, 작성 목표는 헤더를 포함한 `release_{versionCode}`과 함께 **420자 이하**다(500자 턱걸이 금지, 정본 `CONTRIBUTING.md`). v1.4.360 실측(`wc -m`, 끝 줄바꿈 포함): en 407 / de 401 / es 406 / fr 409 / it 414 / ru 399 / hi 312 / ko 258 / ja 251 / zh-CN 172 / zh-TW 169.
 - 파일은 **릴리스 PR에** 넣는다. F-Droid는 자기가 아는 최신 릴리스(태그)의 소스만 스캔하므로(UpdateCheckMode: Tags) 태그 뒤 커밋으로 넣으면 그 버전의 새 소식은 다음 릴리스가 빌드될 때에야 붙는다. 과거 버전을 뒤늦게 채우는 파일도 다음 릴리스 때 함께 실려 가 그때 채워진다.
 - 도착지는 `metadata/<locale>/`(Triplet)도 된다 — fdroidserver가 두 구조를 다 스캔한다. 이 저장소는 `metadata/en-US/`에 목록 문구를 이미 두고 있지만, 체인지로그는 표준 구조인 `fastlane/metadata/android/`에만 쓴다.
 
 ### 3.6 손대지 않는 곳
 
 - `metadata/en-US/`의 `title.txt`·`short_description.txt`·`full_description.txt`·`images/`는 릴리스마다 건드리지 않는다(앱 설명이 바뀔 때만 고친다). `fdroiddata`의 `me.blog.korn123.easydiary.yml`에는 `Summary`·`Description` 키가 없어서 이 파일들이 실제로 F-Droid 목록에 쓰인다. 체인지로그는 3.5의 `fastlane/` 쪽에만 쓴다.
-- Google Play의 "새로운 기능"은 fastlane 메타데이터로 올리지 않고 콘솔에 직접 입력한다(3.1의 500자 제한을 지키는 이유이기도 하다).
+- Google Play의 "새로운 기능"은 fastlane 메타데이터로 올리지 않고 콘솔에 직접 입력한다(3.1의 글자수 규칙을 지키는 이유이기도 하다 — 상한 500자, 목표 420자).
 - 앱 안에 원격 업데이트 체크·버전 비교 로직은 **없다**(2026-12-15 확인: 런타임 코드에서 버전을 비교하는 곳은 없고 `BuildConfig.VERSION_CODE`는 `checkWhatsNew`와 설정 화면 표시에만 쓰인다). `utils/PrepareRelease.kt`는 빌드 타임 동기화 도구이지 앱 기능이 아니다. 릴리스마다 만질 "앱 내 업데이트 체크 로직"은 존재하지 않으니, 없다고 해서 새로 만들지 않는다.
 - `GEMINI.md`는 브랜치·버전 규칙만 말하고 스킬 목록을 따로 나열하지 않으므로, 릴리스 절차를 바꿔도 여기는 고칠 것이 없다.
 
@@ -191,7 +191,7 @@ grep -c '<string name=' app/src/main/res/values*/strings.xml
 # 새 릴리즈 블록의 줄 수·이스케이프
 grep -A 9 'name="release_360"' app/src/main/res/values/strings.xml
 
-# assets 노트와 strings.xml 항목이 같은지, 500자 이내인지
+# assets 노트와 strings.xml 항목이 같은지, 420자 이하(목표)·500자 이내(상한)인지
 awk '/# Changes in 1.4.360/{f=1; next} /^# Changes in/{f=0} f && /^  \*/' app/src/main/assets/RELEASE_ko.txt | wc -l
 wc -m app/src/main/assets/RELEASE_en.txt app/src/main/assets/RELEASE_ko.txt app/src/main/assets/RELEASE_ja.txt
 
@@ -199,7 +199,7 @@ wc -m app/src/main/assets/RELEASE_en.txt app/src/main/assets/RELEASE_ko.txt app/
 ls fastlane/metadata/android/ | sort
 ls fastlane/metadata/android/*/changelogs/*.txt | wc -l        # 11
 grep -c '' fastlane/metadata/android/*/changelogs/*.txt        # 로케일마다 7줄
-wc -m fastlane/metadata/android/*/changelogs/*.txt             # 모두 500 이하
+wc -m fastlane/metadata/android/*/changelogs/*.txt             # 모두 420 이하 목표, 500 이하
 
 git diff --check
 ```
@@ -211,8 +211,8 @@ git diff --check
 - [ ] 헤더의 `versionName`·날짜가 `app/build.gradle.kts`의 `versionName`과 일치.
 - [ ] `Release({versionCode}, R.string.release_{versionCode})`가 목록 맨 위에 있고 참조가 1곳.
 - [ ] `assets/RELEASE_{en,ko,ja}.txt` 세 파일의 새 섹션 항목이 각 로케일 `strings.xml`과 글자 단위로 일치.
-- [ ] `fastlane/metadata/android/<locale>/changelogs/{versionCode}.txt`가 11개 로케일에 있고, 파일 이름이 `versionCode`와 같고, 로케일마다 헤더 없이 7줄이며, 항목이 각 로케일 `release_{versionCode}`와 같고, 파일마다 500자 이내다. 이스케이프(`\n`, `\'`)가 풀려 있고 `\`가 남아 있지 않다.
-- [ ] 헤더 포함 글자수 500자 이내. 로케일별 글자수 표를 PR 본문에 남긴다(`#383` 방식).
+- [ ] `fastlane/metadata/android/<locale>/changelogs/{versionCode}.txt`가 11개 로케일에 있고, 파일 이름이 `versionCode`와 같고, 로케일마다 헤더 없이 7줄이며, 항목이 각 로케일 `release_{versionCode}`와 같고, 파일마다 420자 이하를 목표로 하고 500자를 넘지 않는다. 이스케이프(`\n`, `\'`)가 풀려 있고 `\`가 남아 있지 않다.
+- [ ] 헤더 포함 글자수 420자 이하(하드 리밋 500자, 490자대 턱걸이 금지). 로케일별 글자수 표를 PR 본문에 남긴다(`#383` 방식).
 - [ ] README 두 벌의 미리보기 머리글이 같은 `versionName`(영상 교체가 없으면 그대로).
 - [ ] `git diff --check` 통과, 변경 파일 수가 예상과 같다(예: `#383`은 20개 파일, +174/−3).
 
