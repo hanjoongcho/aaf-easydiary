@@ -16,6 +16,7 @@ import me.blog.korn123.easydiary.databinding.FragmentDdayBinding
 import me.blog.korn123.easydiary.domain.model.DDay
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dDayRepository
+import me.blog.korn123.easydiary.extensions.storedDatetimeFormat
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.presentation.dday.components.DDayCardItem
 import me.blog.korn123.easydiary.presentation.dday.components.DDayHighlight
@@ -156,13 +157,15 @@ class DDayFragment : Fragment() {
         )
 
     /**
-     * The card of a stored D-Day: the title, the target date with its weekday, and the remaining days on which the
-     * status badge depends - today, a day that has passed, or a day still to come.
+     * The card of a stored D-Day: the title, the target date in the date format of the app setting (the full date,
+     * `2027년 11월 26일 금요일`, by default), and the remaining days on which the status badge depends - today, a day
+     * that has passed, or a day still to come.
      */
     private fun DDay.toCardItem(): DDayCardItem {
-        val targetDate = DateUtils.getDateStringWithWeekdayFromTimeMillis(targetTimeStamp)
+        val dateFormat = requireContext().config.storedDatetimeFormat().getDateKey()
+        val targetDate = DateUtils.getDateStringFromTimeMillis(targetTimeStamp, dateFormat)
         // The same form as the date above, so the card still tells its own day apart from every other day.
-        val today = DateUtils.getDateStringWithWeekdayFromTimeMillis(System.currentTimeMillis())
+        val today = DateUtils.getDateStringFromTimeMillis(System.currentTimeMillis(), dateFormat)
         val remaining = getOnlyDayRemaining()
         return DDayCardItem(
             dDay = this,
