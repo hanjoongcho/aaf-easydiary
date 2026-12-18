@@ -60,9 +60,8 @@ import me.blog.korn123.easydiary.domain.model.TagRankShare
 import me.blog.korn123.easydiary.domain.model.TagStatistics
 import me.blog.korn123.easydiary.domain.model.TagWithCount
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.darkenColor
-import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
+import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -636,7 +635,12 @@ private fun CompactTagLegend(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val chipBackground = Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor()))
+    val chipBackground =
+        DashboardInnerCardStyle.tint(
+            Color(context.config.backgroundColor),
+            Color(context.config.primaryColor),
+            Color(context.config.textColor),
+        )
     BoxWithConstraints(modifier = modifier) {
         // A chip never takes more than half of a line, however long its tag name is: the name is shortened inside
         // the chip instead of pushing its neighbour past the card's edge, so two chips always share a line.

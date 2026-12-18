@@ -31,6 +31,7 @@ import me.blog.korn123.easydiary.databinding.PartialDailySymbolBinding
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DateUtilConstants
@@ -246,7 +247,9 @@ class DailySymbolFragment : Fragment() {
             selectedSymbolFlexBox.removeAllViews()
 
             config.selectedSymbols.split(",").map { sequence ->
-                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(layoutInflater)
+                // Inflated against the flexbox so the chip keeps its own margin (dashboard_inner_card_margin); an
+                // inner card has no compat padding or card policy margin of its own any more (issue #454).
+                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(layoutInflater, selectedSymbolFlexBox, false)
                 FlavorUtils.initWeatherView(
                     requireContext(),
                     partialDailySymbolBinding.dailySymbol,
@@ -255,6 +258,7 @@ class DailySymbolFragment : Fragment() {
                 requireActivity().updateDashboardInnerCard(partialDailySymbolBinding.root)
                 selectedSymbolFlexBox.addView(partialDailySymbolBinding.root)
             }
+            requireActivity().updateCardViewPolicy(selectedSymbolFlexBox)
 
             dailyCardRecyclerView.minimumHeight = dailyCardRecyclerView.height
             dailySymbolAdapter.notifyDataSetChanged()

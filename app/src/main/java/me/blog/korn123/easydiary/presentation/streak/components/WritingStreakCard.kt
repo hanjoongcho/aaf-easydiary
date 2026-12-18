@@ -41,12 +41,11 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.darkenColor
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
-import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
+import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -177,7 +176,7 @@ private fun StreakRuleChips(
         modifier =
             Modifier
                 .clip(shape)
-                .background(Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor())))
+                .background(DashboardInnerCardStyle.tint(Color(context.config.backgroundColor), primaryColor, textColor))
                 .padding(2.dp),
     ) {
         StreakRuleChip(

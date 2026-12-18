@@ -30,7 +30,10 @@
 
     <!-- Component Size -->
     <dimen name="dashboard_card_radius">@dimen/card_radius</dimen>
-    <dimen name="dashboard_card_radius_inner">10dp</dimen>
+    <dimen name="dashboard_card_radius_inner">@dimen/dashboard_card_radius</dimen>
+    <!-- The gap around one dashboard inner card (issue #454): the margin the card policy used to set for its shadow,
+         now set on the card itself so two flat inner cards sit 6dp apart. -->
+    <dimen name="dashboard_inner_card_margin">3dp</dimen>
     <dimen name="dashboard_symbol_small">20dp</dimen>
     <dimen name="dashboard_symbol_large">40dp</dimen>
     <dimen name="diary_symbol_width">32dp</dimen>
