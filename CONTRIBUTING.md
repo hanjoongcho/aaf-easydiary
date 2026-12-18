@@ -49,6 +49,15 @@ For code contributions that will lead to huge operational changes, please first 
 * The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt`, `EasyDiaryActivity.checkWhatsNewDialog()` and the F-Droid changelogs under `fastlane/metadata/android/`, and are written together with the release.
 * The step-by-step release checklist — the notice issue, the release notes in every locale, the version bump, the `develop` → `master` merge, the tag, the GitHub Release and the F-Droid check — is [`.agents/skills/release-process/SKILL.md`](.agents/skills/release-process/SKILL.md) (written in Korean).
 
+### Notice issue: `[Notice] Upcoming changes in v<version>`
+
+Every release has one pinned notice issue, titled `[Notice] Upcoming changes in v<version>`. Its number changes with every release, so find it by title (`gh issue list --search "Upcoming changes in:title" --state all`). It collects the changes merged into `develop` for the next release, and the release notes are chosen from it.
+
+* **Add a change only after its pull request is merged into `develop`.** An open pull request may still change or never land.
+* **Add only what a user can notice.** Internal refactors (such as the `#359` library replacements), CI, documentation and the dev console samples stay out.
+* **Keep each item to one or two sentences and the pull request link.** Say what changed for the user, not the whole history of the pull request. The issue is not a changelog: it holds only as much as a reader needs to know what is different in the new version.
+* **Choose at most seven items from the issue for the release notes**, within the 420-character target and the 500-character hard limit described below. A change the notice issue does not carry — a regression fix with no new user-facing behaviour, for example — does not go into the notes either.
+
 ### F-Droid "What's New" changelogs
 
 F-Droid only shows release notes for a version when the app's own sources carry them, so every release also writes `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`.
