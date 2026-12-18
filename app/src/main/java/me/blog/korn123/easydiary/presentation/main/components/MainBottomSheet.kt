@@ -87,6 +87,9 @@ fun MainBottomSheet(
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     onMicrophoneClick: () -> Unit = {},
     onMoveToday: () -> Unit = {},
+    /** Whether diaries dated ahead of today are hidden; the future toggle button shows this state. */
+    disableFutureDiary: Boolean = false,
+    onToggleFutureDiary: () -> Unit = {},
     onFeelingSymbolClick: () -> Unit = {},
     clearFilter: () -> Unit = {},
     callbackQuery: (query: String) -> Unit = {},
@@ -274,6 +277,19 @@ fun MainBottomSheet(
                         iconSize = 18.dp,
                     ) {
                         onMoveToday()
+                    }
+                    CustomElevatedSquareButton(
+                        text = stringResource(R.string.button_future_diary),
+                        iconResourceId = if (disableFutureDiary) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
+                        iconSize = 18.dp,
+                        containerColor =
+                            if (disableFutureDiary) {
+                                Color(context.config.primaryColor)
+                            } else {
+                                Color(context.config.primaryColor).copy(alpha = 0.45f)
+                            },
+                    ) {
+                        onToggleFutureDiary()
                     }
                     CustomElevatedSquareButton(
                         text = stringResource(R.string.button_tree_view),

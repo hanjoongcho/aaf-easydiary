@@ -87,6 +87,7 @@ fun CustomElevatedSquareButton(
     fontColor: Color = Color.White,
     enabled: Boolean = true,
     tint: Color = Color.White,
+    containerColor: Color = Color(LocalContext.current.config.primaryColor),
     onClick: () -> Unit,
 ) {
     ElevatedButton(
@@ -94,7 +95,7 @@ fun CustomElevatedSquareButton(
         onClick = onClick,
         colors =
             ButtonDefaults.elevatedButtonColors(
-                containerColor = Color(LocalContext.current.config.primaryColor), // 배경색
+                containerColor = containerColor, // 배경색
                 contentColor = fontColor, // 텍스트/아이콘 색
                 disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, // 비활성화 배경색
                 disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant, // 비활성화 텍스트색

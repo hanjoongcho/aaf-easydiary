@@ -1132,6 +1132,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="quick_setting_summary">Se abiliti questa opzione, puoi scuotere il dispositivo per aprire la schermata delle impostazioni rapide.</string>
     <string name="button_new_entry">Nuova voce</string>
     <string name="button_tree_view">Vista a albero</string>
+    <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Impostazioni rapide</string>
     <string name="link_entry">Collega voce</string>
     <string name="link_entry_category_parent">🌳 Voci genitore</string>

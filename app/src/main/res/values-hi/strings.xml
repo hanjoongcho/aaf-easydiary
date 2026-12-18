@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">अगर आप इस विकल्प को चालू करते हैं, तो आप क्विक सेटिंग्स स्क्रीन खोलने के लिए अपने डिवाइस को हिला सकते हैं।.</string>
     <string name="button_new_entry">नई एंट्री</string>
     <string name="button_tree_view">ट्री व्यू</string>
+    <string name="button_future_diary">भविष्य</string>
     <string name="button_quick_settings">त्वरित सेटिंग</string>
     <string name="link_entry">लिंक एंट्री करें</string>
     <string name="link_entry_category_parent">🌳 मूल प्रविष्टियाँ</string>

@@ -169,6 +169,13 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
      * content still reads it as state, so a tap on either the arrow of the sheet or the button recomposes the pair.
      */
     private var isBottomSheetCollapsed by mutableStateOf(false)
+
+    /**
+     * Whether diaries dated ahead of today are hidden (the `미래일정` toggle of the bottom sheet). Kept on the activity
+     * like [isBottomSheetCollapsed] so opening the screen seeds it from the setting and returning from another screen
+     * brings it back in step with the setting, while Compose reads it as state and follows each tap on the toggle.
+     */
+    private var isDisableFutureDiary by mutableStateOf(false)
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
 
@@ -338,6 +345,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             diaryViewModel.isLoading = true
             // The sheet opens the way the last session left it, the state being a setting of its own (issue #414).
             isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
+            isDisableFutureDiary = config.disableFutureDiary
             setupComposeView()
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
@@ -449,6 +457,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         // A settings backup restored or changed in another screen reaches this screen without a restart: the sheet
         // takes the state the setting now holds each time the screen comes back (issue #414).
         isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
+        isDisableFutureDiary = config.disableFutureDiary
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
         // activity, so the chip and the subtitle have to pick up that colour again here.
         updateSubtitle()
@@ -1091,6 +1100,14 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                             onTagFilterSelect = { tag -> diaryViewModel.setTagFilter(tag?.tagId) },
                             onMicrophoneClick = { showSpeechDialog() },
                             onMoveToday = { moveToday() },
+                            disableFutureDiary = isDisableFutureDiary,
+                            onToggleFutureDiary = {
+                                val next = !isDisableFutureDiary
+                                isDisableFutureDiary = next
+                                config.disableFutureDiary = next
+                                diaryViewModel.refreshDiaries()
+                                DiaryMainWidget.requestUpdate(this@DiaryMainActivity)
+                            },
                             onFeelingSymbolClick = {
                                 lifecycleScope.launch {
                                     openFeelingSymbolDialog(

@@ -1132,6 +1132,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="quick_setting_summary">Si habilita esta opción, puede agitar su dispositivo para abrir la pantalla de configuración rápida.</string>
     <string name="button_new_entry">Nueva entrada</string>
     <string name="button_tree_view">Vista de árbol</string>
+    <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Configuración rápida</string>
     <string name="link_entry">Vincular entrada</string>
     <string name="link_entry_category_parent">🌳 Entradas principales</string>

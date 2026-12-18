@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">如果启用此选项，您可以摇晃设备来打开快速设置界面。</string>
     <string name="button_new_entry">新建条目</string>
     <string name="button_tree_view">树状视图</string>
+    <string name="button_future_diary">未来日程</string>
     <string name="button_quick_settings">快速设置</string>
     <string name="link_entry">链接条目</string>
     <string name="link_entry_category_parent">🌳 父条目</string>

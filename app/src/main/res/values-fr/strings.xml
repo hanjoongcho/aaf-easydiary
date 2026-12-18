@@ -1132,6 +1132,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="quick_setting_summary">Si vous activez cette option, vous pouvez secouer votre appareil pour ouvrir l\'écran des paramètres rapides.</string>
     <string name="button_new_entry">Nouvelle entrée</string>
     <string name="button_tree_view">Vue arborescente</string>
+    <string name="button_future_diary">Futur</string>
     <string name="button_quick_settings">Paramètres rapides</string>
     <string name="link_entry">Lier l\'entrée</string>
     <string name="link_entry_category_parent">🌳 Entrées parentes</string>

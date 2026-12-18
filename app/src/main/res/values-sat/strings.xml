@@ -1132,6 +1132,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="quick_setting_summary">ᱡᱩᱫᱤ ᱟᱢ ᱱᱚᱣᱟ ᱚᱯᱥᱚᱱ ᱮᱢ ᱪᱟᱹᱞᱩ ᱮᱫᱟ, ᱟᱢ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱩᱥᱟᱹᱨᱟ ᱥᱠᱨᱤᱱ ᱥᱟᱡᱟᱣ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱦᱤᱞᱟᱹᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾ </string>
     <string name="button_new_entry">ᱱᱚᱶᱟ ᱚᱞ ᱫᱟᱠᱷᱚᱞ</string>
     <string name="button_tree_view">ᱫᱟᱨᱮ ᱧᱮᱞ</string>
+    <string name="button_future_diary">Future</string>
     <string name="button_quick_settings">ᱴᱟᱴᱠᱟ ᱥᱟᱡᱟᱣ</string>
     <string name="link_entry">ᱟᱫᱮᱨ ᱡᱟᱲᱟᱣ ᱢᱮ</string>
     <string name="link_entry_category_parent">🌳 ᱟᱭᱳ-ᱵᱟᱵᱟ ᱟᱫᱮᱨ</string>

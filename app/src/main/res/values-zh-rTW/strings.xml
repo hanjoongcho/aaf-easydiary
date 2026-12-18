@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>
     <string name="button_new_entry">新增記錄</string>
     <string name="button_tree_view">樹狀檢視</string>
+    <string name="button_future_diary">未來日程</string>
     <string name="button_quick_settings">快速設定</string>
     <string name="link_entry">連結記錄</string>
     <string name="link_entry_category_parent">🌳 父記錄</string>

@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">Если вы включите эту опцию, вы можете встряхнуть устройство, чтобы открыть экран быстрых настроек.</string>
     <string name="button_new_entry">Новая запись</string>
     <string name="button_tree_view">Древовидный вид</string>
+    <string name="button_future_diary">Будущее</string>
     <string name="button_quick_settings">Быстрые настройки</string>
     <string name="link_entry">Связать запись</string>
     <string name="link_entry_category_parent">🌳 Родительские записи</string>

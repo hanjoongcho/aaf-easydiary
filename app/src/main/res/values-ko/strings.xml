@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">이 옵션을 활성화 시키면 디바이스를 흔들어서 빠른설정 화면을 열 수 있습니다.</string>
     <string name="button_new_entry">새로운 기록</string>
     <string name="button_tree_view">트리뷰</string>
+    <string name="button_future_diary">미래일정</string>
     <string name="button_quick_settings">빠른설정</string>
     <string name="link_entry">항목 연결</string>
     <string name="link_entry_category_parent">🌳 상위 항목</string>
