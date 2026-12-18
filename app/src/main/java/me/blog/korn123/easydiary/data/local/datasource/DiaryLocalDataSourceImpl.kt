@@ -21,7 +21,7 @@ class DiaryLocalDataSourceImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: List<Long>,
         ): Flow<List<DiaryWithPhotos>> =
             diaryDao.getDiariesWithPhotosFlow(
                 query,
@@ -29,7 +29,8 @@ class DiaryLocalDataSourceImpl
                 startTimeMillis,
                 endTimeMillis,
                 symbolSequence,
-                tagId,
+                tagIds,
+                filterByTag = tagIds.isNotEmpty(),
             )
 
         override suspend fun getDiariesWithPhotos(
@@ -38,7 +39,7 @@ class DiaryLocalDataSourceImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: List<Long>,
         ): List<DiaryWithPhotos> =
             diaryDao.getDiariesWithPhotos(
                 query,
@@ -46,7 +47,8 @@ class DiaryLocalDataSourceImpl
                 startTimeMillis,
                 endTimeMillis,
                 symbolSequence,
-                tagId,
+                tagIds,
+                filterByTag = tagIds.isNotEmpty(),
             )
 
         override fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?> = diaryDao.getDiaryWithPhotosById(id)

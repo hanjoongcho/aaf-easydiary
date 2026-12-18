@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -94,6 +95,10 @@ fun TagChip(
  * The tag filter of the main screen (issue #270): every tag at least one entry carries, with an 'All' chip
  * that clears the filter. Hidden while no entry is tagged, so the screen keeps its usual height.
  *
+ * Each tag chip toggles its tag in or out of [selectedTagIds], and an entry matches when it carries any one of
+ * the selected tags (OR, issue #463). The 'All' chip stands for the empty set, so it is highlighted while no tag
+ * is selected and tapping it clears every selected tag.
+ *
  * The row keeps the height of one line of chips, and only the tags scroll between its two fixed ends: the 'All'
  * chip stands at the start and [onShowAllTagsClick], when given, draws a search chip at the end, both inset by
  * [TAG_FILTER_BAR_HORIZONTAL_PADDING] so they line up with the sheet's other rows and with each other. The tags
@@ -101,13 +106,14 @@ fun TagChip(
  * the sheet never shows half a chip against its border. The search chip opens the dialog that lists every tag at
  * once, which is how a tag is found among many without swiping the row.
  *
- * A filter that comes from somewhere else than this row (the dialog, the chips of an entry) is brought into view:
- * whenever the selected tag is not on screen the row scrolls to it, so the sheet shows which filter is on.
+ * A filter that comes from somewhere else than this row (the dialog, the chips of an entry, the reading screen) is
+ * brought into view: whenever a tag has just been added to the selection and its chip is not on screen, the row
+ * scrolls to it, so the sheet shows which filter is on.
  */
 @Composable
 fun TagFilterBar(
     tags: List<Tag>,
-    selectedTagId: Long?,
+    selectedTagIds: Set<Long>,
     modifier: Modifier = Modifier,
     onTagSelected: (Tag?) -> Unit = {},
     onShowAllTagsClick: (() -> Unit)? = null,
@@ -115,12 +121,23 @@ fun TagFilterBar(
     if (tags.isEmpty()) return
 
     val listState = rememberLazyListState()
-    // Only the tags scroll, so the index of a selected one is its place in [tags].
-    val selectedIndex = tags.indexOfFirst { tag -> tag.tagId == selectedTagId }
-    LaunchedEffect(selectedIndex, tags.size) {
-        if (selectedIndex < 0) return@LaunchedEffect
+    // Remembers the selection the row was last drawn with, so only a tag that has just been added (from the dialog,
+    // a diary card chip or the reading screen) is scrolled into view: deselecting a chip never moves the row. On the
+    // first frame every selected tag counts as new, so a restored selection is brought into view as well.
+    var previousSelection by remember { mutableStateOf<Set<Long>?>(null) }
+    LaunchedEffect(selectedTagIds, tags) {
+        val previous = previousSelection
+        previousSelection = selectedTagIds
+        val newlySelected = if (previous == null) selectedTagIds else selectedTagIds - previous
+        if (newlySelected.isEmpty()) return@LaunchedEffect
+        // Only the tags scroll, so the index of a selected one is its place in [tags].
+        val targetIndex =
+            newlySelected
+                .mapNotNull { tagId -> tags.indexOfFirst { tag -> tag.tagId == tagId }.takeIf { it >= 0 } }
+                .minOrNull()
+                ?: return@LaunchedEffect
         val layoutInfo = listState.layoutInfo
-        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { item -> item.index == selectedIndex }
+        val visibleItem = layoutInfo.visibleItemsInfo.firstOrNull { item -> item.index == targetIndex }
         // Offsets are measured from the start of the scrolling area, so an item is on screen when both of its edges
         // are inside the viewport the row reports.
         val fullyVisible =
@@ -130,7 +147,7 @@ fun TagFilterBar(
         if (!fullyVisible) {
             // One chip before the selected one is kept on screen as well, so the row still shows where the tag
             // sits in the list after scrolling.
-            listState.animateScrollToItem((selectedIndex - 1).coerceAtLeast(0))
+            listState.animateScrollToItem((targetIndex - 1).coerceAtLeast(0))
         }
     }
 
@@ -148,7 +165,7 @@ fun TagFilterBar(
         // scrolled to and reads as the mirror image of the search chip at the other end.
         TagChip(
             name = stringResource(R.string.tag_filter_all),
-            selected = selectedTagId == null,
+            selected = selectedTagIds.isEmpty(),
             showMarker = false,
             modifier =
                 Modifier
@@ -176,7 +193,7 @@ fun TagFilterBar(
             items(tags, key = { it.tagId }) { tag ->
                 TagChip(
                     name = tag.name,
-                    selected = selectedTagId == tag.tagId,
+                    selected = tag.tagId in selectedTagIds,
                     onClick = { onTagSelected(tag) },
                 )
             }

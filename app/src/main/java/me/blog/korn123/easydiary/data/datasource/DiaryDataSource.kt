@@ -14,7 +14,7 @@ interface DiaryDataSource {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: List<Long> = emptyList(),
     ): Flow<List<DiaryWithPhotos>>
 
     suspend fun getDiariesWithPhotos(
@@ -23,7 +23,7 @@ interface DiaryDataSource {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: List<Long> = emptyList(),
     ): List<DiaryWithPhotos>
 
     fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?>

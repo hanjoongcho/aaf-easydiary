@@ -288,11 +288,16 @@ class DiaryReadingActivity : EasyDiaryActivity() {
 
         val query = intent.getStringExtra(SELECTED_SEARCH_QUERY)
         val symbolSequence = intent.getIntExtra(SELECTED_SYMBOL_SEQUENCE, 0)
-        // The main screen hands over its tag filter so that swiping here stays inside that tag (#270).
-        val tagId =
-            intent
+        // The main screen hands over its tag filter so that swiping here stays inside the same (OR) filter (#270,
+        // #463). The single-tag extra is kept readable for callers written before multi-tag filtering.
+        val tagIds: Set<Long> =
+            intent.getLongArrayExtra(TagPickerConstants.SELECTED_TAG_IDS)?.let { ids ->
+                ids.filter { it > 0L }.toSet()
+            } ?: intent
                 .getLongExtra(TagPickerConstants.SELECTED_TAG_ID, TagPickerConstants.NO_TAG_ID)
                 .takeIf { it > 0L }
+                ?.let { setOf(it) }
+                ?: emptySet()
         sectionsPagerAdapter = SectionsPagerAdapter(this, diaryList, query)
         setupViewPager()
 
@@ -309,7 +314,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                                 0,
                                 0,
                                 symbolSequence,
-                                tagId = tagId,
+                                tagIds = tagIds,
                             )
                         }
 
@@ -1350,7 +1355,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             val intent =
                 requireContext().mainActivityIntent().apply {
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-                    putExtra(TagPickerConstants.SELECTED_TAG_ID, tagId)
+                    putExtra(TagPickerConstants.SELECTED_TAG_IDS, longArrayOf(tagId))
                 }
             startActivity(intent)
         }

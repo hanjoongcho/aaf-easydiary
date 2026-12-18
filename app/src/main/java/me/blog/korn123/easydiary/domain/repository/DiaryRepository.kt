@@ -44,7 +44,7 @@ interface DiaryRepository {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: Set<Long> = emptySet(),
     ): Flow<List<Diary>>
 
     fun observeDiaryWithPhotosById(id: Long): Flow<Diary?>
@@ -61,7 +61,7 @@ interface DiaryRepository {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: Set<Long> = emptySet(),
     ): List<Diary>
 
     fun observeDiariesByDateString(

@@ -18,7 +18,7 @@ class DiaryRemoteDataSourceImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: List<Long>,
         ): Flow<List<DiaryWithPhotos>> = flowOf(emptyList())
 
         override suspend fun getDiariesWithPhotos(
@@ -27,7 +27,7 @@ class DiaryRemoteDataSourceImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: List<Long>,
         ): List<DiaryWithPhotos> = emptyList()
 
         override fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?> = flowOf(null)

@@ -44,9 +44,11 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  *
  * The tag row of the bottom sheet is one line high and scrolls sideways, so a tag among many is found there only by
  * swiping through it. This dialog lays the same tags out in wrapping lines with a search field above them: the field
- * narrows the list as the writer types, and one tap on a chip applies its filter and closes the dialog.
+ * narrows the list as the writer types, and a tap on a chip toggles that tag in or out of the filter and keeps the
+ * dialog open so several tags can be picked in a row (issue #463). The 'All' chip clears the whole selection. The
+ * dialog closes through the Close button, a tap outside it, or the back key.
  *
- * The chips are the [TagChip] of every other screen, so the 'All' option and the highlight of the tag that is
+ * The chips are the [TagChip] of every other screen, so the 'All' option and the highlight of the tags that are
  * filtering the list right now read exactly as they do in the row. The dialog itself is the app's
  * [EasyDiaryAlertDialog], the window every other screen opens, and its grid stops growing at
  * [TAG_GRID_MAX_HEIGHT_DP] so a long list of tags does not run past the screen: the dialog keeps its title and its
@@ -57,16 +59,17 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  * shape and the field reads as the same control as the search fields elsewhere in the app.
  *
  * @param tags The tags to offer, in the order the filter row shows them.
- * @param selectedTagId The tag the list is filtered by, drawn as selected, or null for no filter.
- * @param onTagSelected The tag whose chip was tapped, or null for the 'All' chip. The dialog closes itself after
- * this call, so a caller applies the filter rather than toggling it.
+ * @param selectedTagIds The tags the list is filtered by, drawn as selected; an empty set means no tag filter and
+ * the 'All' chip is highlighted.
+ * @param onTagFilterClick The tag whose chip was tapped, to be toggled in or out of the selection, or null for the
+ * 'All' chip, which clears every selected tag. The dialog does not close itself after this call.
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the close button.
  */
 @Composable
 fun TagFilterAllDialog(
     tags: List<Tag>,
-    selectedTagId: Long?,
-    onTagSelected: (Tag?) -> Unit,
+    selectedTagIds: Set<Long>,
+    onTagFilterClick: (Tag?) -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -165,15 +168,15 @@ fun TagFilterAllDialog(
             ) {
                 TagChip(
                     name = stringResource(R.string.tag_filter_all),
-                    selected = selectedTagId == null,
+                    selected = selectedTagIds.isEmpty(),
                     showMarker = false,
-                    onClick = { onTagSelected(null) },
+                    onClick = { onTagFilterClick(null) },
                 )
                 matchingTags.forEach { tag ->
                     TagChip(
                         name = tag.name,
-                        selected = selectedTagId == tag.tagId,
-                        onClick = { onTagSelected(tag) },
+                        selected = tag.tagId in selectedTagIds,
+                        onClick = { onTagFilterClick(tag) },
                     )
                 }
             }
@@ -234,8 +237,8 @@ private fun TagFilterAllDialogPreview() {
     AppTheme {
         TagFilterAllDialog(
             tags = listOf(Tag(1L, "travel"), Tag(2L, "work"), Tag(3L, "family")),
-            selectedTagId = 2L,
-            onTagSelected = {},
+            selectedTagIds = setOf(2L),
+            onTagFilterClick = {},
             onDismissRequest = {},
         )
     }

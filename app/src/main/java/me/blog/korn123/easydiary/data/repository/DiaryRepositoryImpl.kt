@@ -43,7 +43,7 @@ class DiaryRepositoryImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: Set<Long>,
         ): Flow<List<Diary>> =
             dataSource
                 .getDiariesWithPhotosFlow(
@@ -52,7 +52,7 @@ class DiaryRepositoryImpl
                     startTimeMillis,
                     endTimeMillis,
                     symbolSequence,
-                    tagId,
+                    tagIds.toList(),
                 ).map { entities ->
                     entities.map { it.toDomain() }
                 }
@@ -74,7 +74,7 @@ class DiaryRepositoryImpl
             startTimeMillis: Long,
             endTimeMillis: Long,
             symbolSequence: Int,
-            tagId: Long?,
+            tagIds: Set<Long>,
         ): List<Diary> =
             dataSource
                 .getDiariesWithPhotos(
@@ -83,7 +83,7 @@ class DiaryRepositoryImpl
                     startTimeMillis,
                     endTimeMillis,
                     symbolSequence,
-                    tagId,
+                    tagIds.toList(),
                 ).map { it.toDomain() }
 
         override fun observeDiariesByDateString(

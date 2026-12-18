@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
@@ -155,8 +156,8 @@ class DiaryViewModel
         val endTimeMillis = MutableStateFlow(0L)
         val symbolSequence = MutableStateFlow(0)
 
-        /** The tag the main screen is filtered by, or null when every entry is shown (issue #270). */
-        val selectedTagId = MutableStateFlow<Long?>(null)
+        /** The tags the main screen is filtered by, or an empty set when every entry is shown (issue #270). */
+        val selectedTagIds = MutableStateFlow<Set<Long>>(emptySet())
 
         /** The tags at least one entry carries, offered as filter chips on the main screen. */
         val tagsInUse: StateFlow<List<Tag>> =
@@ -168,21 +169,35 @@ class DiaryViewModel
                     initialValue = emptyList(),
                 )
 
-        fun setTagFilter(tagId: Long?) {
-            selectedTagId.value = tagId
+        /**
+         * Adds the tag to the filter when it is not selected, or takes it out when it is (issue #463). Several
+         * selected tags match entries carrying any one of them, an OR filter.
+         */
+        fun toggleTagFilter(tagId: Long) {
+            selectedTagIds.update { current ->
+                if (tagId in current) current - tagId else current + tagId
+            }
+        }
+
+        /** Shows every entry: no tag filters the list. */
+        fun clearTagFilter() {
+            selectedTagIds.value = emptySet()
+        }
+
+        /** Filters the list by [tagIds] as an OR filter; an empty set shows every entry. */
+        fun setTagFilters(tagIds: Set<Long>) {
+            selectedTagIds.value = tagIds
         }
 
         /**
-         * Forgets a tag filter whose tag no longer carries any entry, so deleting the last entry of a tag
-         * while the screen is filtered by it cannot leave an empty list with no chip left to clear it.
+         * Drops a selected tag that no entry carries any more, so deleting the last entry of a tag (or the tag
+         * itself) while the screen is filtered by it cannot leave an empty list with no chip left to clear it.
          */
         init {
             viewModelScope.launch {
                 tagRepository.observeTagsInUse().collect { tagsInUse ->
-                    val currentTagId = selectedTagId.value
-                    if (currentTagId != null && tagsInUse.none { it.tagId == currentTagId }) {
-                        selectedTagId.value = null
-                    }
+                    val activeIds = tagsInUse.map { it.tagId }.toSet()
+                    selectedTagIds.update { current -> current.intersect(activeIds) }
                 }
             }
         }
@@ -200,7 +215,7 @@ class DiaryViewModel
             val startTimeMillis: Long = 0,
             val endTimeMillis: Long = 0,
             val symbolSequence: Int = 0,
-            val tagId: Long? = null,
+            val tagIds: Set<Long> = emptySet(),
             val checkFutureDiaryOption: Boolean = false,
         )
 
@@ -210,7 +225,7 @@ class DiaryViewModel
                 isSensitive,
                 startTimeMillis,
                 endTimeMillis,
-                combine(symbolSequence, selectedTagId) { symbol, tagId -> symbol to tagId },
+                combine(symbolSequence, selectedTagIds) { symbol, tagIds -> symbol to tagIds },
             ) {
                 query,
                 isSensitive,
@@ -240,7 +255,7 @@ class DiaryViewModel
                             startTimeMillis = params.startTimeMillis,
                             endTimeMillis = params.endTimeMillis,
                             symbolSequence = params.symbolSequence,
-                            tagId = params.tagId,
+                            tagIds = params.tagIds,
                         ).map {
                             EasyDiaryUtils.resolveDiaryFilter(
                                 it,
@@ -281,7 +296,7 @@ class DiaryViewModel
             endTimeMillis: Long = 0,
             symbolSequence: Int = 0,
             checkFutureDiaryOption: Boolean = false,
-            tagId: Long? = null,
+            tagIds: Set<Long> = emptySet(),
         ): List<Diary> =
             EasyDiaryUtils.resolveDiaryFilter(
                 diaryRepository
@@ -291,7 +306,7 @@ class DiaryViewModel
                         startTimeMillis = startTimeMillis,
                         endTimeMillis = endTimeMillis,
                         symbolSequence = symbolSequence,
-                        tagId = tagId,
+                        tagIds = tagIds,
                     ),
                 app,
                 startTimeMillis,
