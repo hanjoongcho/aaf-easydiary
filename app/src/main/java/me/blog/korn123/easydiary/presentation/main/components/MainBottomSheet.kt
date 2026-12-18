@@ -286,10 +286,10 @@ fun MainBottomSheet(
                         containerColor =
                             if (disableFutureDiary) {
                                 Color(context.config.primaryColor)
-                            } else {
-                                Color(context.config.primaryColor)
                                     .copy(alpha = 0.45f)
                                     .compositeOver(Color(context.config.backgroundColor))
+                            } else {
+                                Color(context.config.primaryColor)
                             },
                     ) {
                         onToggleFutureDiary()
