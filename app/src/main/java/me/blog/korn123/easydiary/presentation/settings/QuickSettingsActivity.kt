@@ -136,7 +136,6 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
         state: LazyGridState = rememberLazyGridState(),
     ) {
         val context = LocalContext.current
-        var disableFutureDiary by remember { mutableStateOf(context.config.disableFutureDiary) }
         var enableWelcomeDashboardPopup by remember { mutableStateOf(context.config.enableWelcomeDashboardPopup) }
         var enableMarkdown by remember { mutableStateOf(context.config.enableMarkdown) }
         val settingCardModifier = Modifier.fillMaxWidth()
@@ -209,21 +208,6 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                 ) {
                     context.config.enableCardViewPolicy = enableCardViewPolicy.not()
                     settingsViewModel.setEnableCardViewPolicy(context.config.enableCardViewPolicy)
-                }
-            }
-            item {
-                SwitchCard(
-                    stringResource(R.string.disable_future_diary_title),
-                    stringResource(R.string.disable_future_diary_summary),
-                    settingCardModifier,
-                    disableFutureDiary,
-                    enableCardViewPolicy = enableCardViewPolicy,
-                ) {
-                    context.config.disableFutureDiary = !disableFutureDiary
-                    disableFutureDiary = !disableFutureDiary
-                    // The widget draws its own list from the same setting, so it is asked to redraw here rather than
-                    // left with the rows it built before the switch was moved (issue #438).
-                    DiaryMainWidget.requestUpdate(context)
                 }
             }
             if (config.enableDebugMode) {
