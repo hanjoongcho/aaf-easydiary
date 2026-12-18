@@ -1,0 +1,7 @@
+Widget: Markdown ☑/☐, Datum/Zeit-Format, Zukunft ausblenden, sofort neu
+Verschlüsseltes Tagebuch: Hinweis statt ENC2:, ohne Zeichenzähler
+Dashboard-Karten 8dp flach; Tagebuchkarte neu nach Bearbeitung
+D-Day: App-Schrift (Datum, Badge 70%) und Datumsformat
+Splash folgt dem gewählten Launcher-Symbol; neues Brown-Theme
+Überfällige Aufgaben: eigene Option; Benachrichtigung bei Start/Backup
+Symbol-Picker über der Tastatur; FAQ auf Koreanisch/Chinesisch
