@@ -161,8 +161,9 @@ class DiaryFragment : Fragment() {
             diaryList.clear()
             diaryList.addAll(filteredDiaries)
             binding.layoutDiaryContainer.visibility = if (diaryList.isNotEmpty()) View.VISIBLE else View.GONE
-            bannerDiary.data.clear()
-            bannerDiary.addData(diaryList)
+            // refreshData() replaces the adapter data, rebinds the page on screen and refreshes the indicator,
+            // so a diary written or edited is shown as soon as the dashboard returns instead of on the next swipe.
+            bannerDiary.refreshData(diaryList)
         }
     }
 }
