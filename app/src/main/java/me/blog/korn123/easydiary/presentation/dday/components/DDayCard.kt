@@ -1,7 +1,6 @@
 package me.blog.korn123.easydiary.presentation.dday.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
@@ -28,18 +26,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.darkenColor
-import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
+import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 
 /**
  * One card of the D-Day list of the dashboard.
  *
- * It is drawn the way `item_dday.xml` and `item_dday_add.xml` drew it inside the recycler: the same inner card of
- * the dashboard (the theme background a little darker, a 10dp corner, a 3dp shadow and a margin around it that the
- * recycler item set at 3dp and that is 5dp now, so two cards of a line sit 10dp apart) and the same font of the app.
- * A tap opens the dialog of the fragment, which adds a D-Day for the `ADD` card and changes or deletes one for a
- * stored card.
+ * It is drawn as the flat inner card the dashboard is being unified on (issue #454): the reference is the day
+ * segment cell of `WritingTimeChart` — an 8dp corner, the primary color at 6% alpha, no shadow and no border — with
+ * a margin around it that keeps the cards of a line apart, and the same font of the app. A tap opens the dialog of
+ * the fragment, which adds a D-Day for the `ADD` card and changes or deletes one for a stored card.
  *
  * A stored D-Day is one line of a title, the target date with its weekday under it and, at the right edge under the
  * date, one status badge: the remaining days in the color of their state — today orange, a day that has passed red, a
@@ -63,22 +59,20 @@ fun DdayCard(
 ) {
     val context = LocalContext.current
     val config = context.config
-    val shape = RoundedCornerShape(CARD_CORNER_RADIUS)
-    val cardColor = Color(config.backgroundColor.darkenColor(context.innerCardDarkenFactor()))
+    val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
+    val backgroundColor = Color(config.backgroundColor)
     val textColor = Color(config.textColor)
+    val cardTint = ddayCardTint(backgroundColor, Color(config.primaryColor), textColor)
 
     Box(
         modifier =
             modifier
-                // The margin around the compat padded card, a little wider than the recycler item had it, and the
-                // room the shadow is drawn in, so the cards of a line stay apart without a spacing of their own.
+                // The margin around the card, kept inside the width the card is measured with: the wrap mode wraps
+                // the cards on their measured widths and the horizontal list lays them out edge to edge, so the
+                // margin is what keeps two cards of a line apart without either list having a spacing of its own.
                 .padding(CARD_MARGIN)
-                .shadow(elevation = CARD_ELEVATION, shape = shape)
                 .clip(shape)
-                .background(cardColor)
-                // A hairline of the text color, so the card keeps an edge of its own on a background that is close
-                // to it: a white card of a light theme and a near-gray card of a dark theme both need it.
-                .border(width = CARD_BORDER_WIDTH, color = textColor.copy(alpha = CARD_BORDER_ALPHA), shape = shape)
+                .background(cardTint)
                 .clickable(onClick = onClick)
                 .padding(if (item.isNewItem) NEW_ITEM_CONTENT_PADDING else CARD_CONTENT_PADDING),
         // Off, the content of a card widened by its line would keep the width it asks for and stay at the start of
@@ -88,7 +82,7 @@ fun DdayCard(
     ) {
         when (item.isNewItem) {
             true -> DdayAddLabel(textColor = textColor)
-            false -> DdayContent(item = item, textColor = textColor, cardColor = cardColor)
+            false -> DdayContent(item = item, textColor = textColor, backgroundColor = backgroundColor)
         }
     }
 }
@@ -122,7 +116,7 @@ private fun DdayAddLabel(textColor: Color) {
 private fun DdayContent(
     item: DDayCardItem,
     textColor: Color,
-    cardColor: Color,
+    backgroundColor: Color,
 ) {
     val density = LocalDensity.current
     val titleSize = with(density) { TITLE_TEXT_SIZE_SP.sp.toPx() }
@@ -149,7 +143,7 @@ private fun DdayContent(
         )
         DdayStatusBadge(
             text = item.dayRemaining,
-            color = ddayStatusColor(item.highlight, cardColor),
+            color = ddayStatusColor(item.highlight, backgroundColor),
             fontSize = dayRemainingSize,
             modifier =
                 Modifier
@@ -200,36 +194,58 @@ private fun DdayStatusBadge(
 }
 
 /**
+ * The tint of a D-Day card: the flat tint of the day segment cells of the reference `WritingTimeChart` (issue #454),
+ * the primary color at 6% alpha, which is drawn over the background of the dashboard card the D-Day card stands in.
+ *
+ * The Dark preset has a black primary color (`#000000`) on a near-gray background (`#464646`), and 6% of black over
+ * it moves the surface by only a few levels (`#464646` -> `#424242`), so the card would have no edge at all without
+ * the shadow and the border it used to carry. When the primary color is that dark and the background is dark as
+ * well, the tint is taken from the text color instead, which lifts the card the way the primary color tint does on
+ * the light presets (`#464646` -> `#4D4D4D` on Dark). A dark primary color on a light background, such as Brown
+ * (`#5D4037` on `#F2ECDF`), still tints with the primary color.
+ */
+private fun ddayCardTint(
+    backgroundColor: Color,
+    primaryColor: Color,
+    textColor: Color,
+): Color {
+    val isDarkBackground = backgroundColor.luminance() < DARK_CARD_LUMINANCE
+    val isDarkPrimary = primaryColor.luminance() < DARK_PRIMARY_LUMINANCE
+    val tintColor = if (isDarkBackground && isDarkPrimary) textColor else primaryColor
+    return tintColor.copy(alpha = CARD_TINT_ALPHA)
+}
+
+/**
  * The color the state of a D-Day is written in on the card it is drawn on.
  *
- * A red, orange or green that reads on a light card turns muddy on the near-gray card of a dark theme, the way the
- * red and blue of the calendar did, so a dark card takes lifted versions of the same three colors (the same
- * threshold the calendar and the statistics charts read a background as dark with).
+ * A red, orange or green that reads on a light card turns muddy on the near-gray background of a dark theme, the way
+ * the red and blue of the calendar did, so a dark background takes lifted versions of the same three colors (the
+ * same threshold the calendar and the statistics charts read a background as dark with). The card tint is
+ * translucent, so the surface the badge actually sits on is the dashboard card's background color, not the tint.
  */
 private fun ddayStatusColor(
     highlight: DDayHighlight,
-    cardColor: Color,
+    backgroundColor: Color,
 ): Color {
-    val isDarkCard = cardColor.luminance() < DARK_CARD_LUMINANCE
+    val isDarkBackground = backgroundColor.luminance() < DARK_CARD_LUMINANCE
     return when (highlight) {
-        DDayHighlight.ELAPSED -> if (isDarkCard) STATUS_RED_ON_DARK else STATUS_RED
-        DDayHighlight.TODAY -> if (isDarkCard) STATUS_ORANGE_ON_DARK else STATUS_ORANGE
-        DDayHighlight.UPCOMING -> if (isDarkCard) STATUS_GREEN_ON_DARK else STATUS_GREEN
+        DDayHighlight.ELAPSED -> if (isDarkBackground) STATUS_RED_ON_DARK else STATUS_RED
+        DDayHighlight.TODAY -> if (isDarkBackground) STATUS_ORANGE_ON_DARK else STATUS_ORANGE
+        DDayHighlight.UPCOMING -> if (isDarkBackground) STATUS_GREEN_ON_DARK else STATUS_GREEN
     }
 }
 
-/** The inner card of `card_dashboard_inner`, the card the D-Day list has always been drawn in. */
-private val CARD_CORNER_RADIUS = 10.dp
+/** `SEGMENT_CELL_TINT_ALPHA` of the reference `WritingTimeChart` cells: the flat primary color tint of an inner card. */
+private const val CARD_TINT_ALPHA = 0.06F
 
-/** `android:cardElevation` and the `MarginLayoutParams` margin of the recycler item, as `updateCardViewPolicy` set them. */
-private val CARD_ELEVATION = 3.dp
+/**
+ * A primary color this dark (the black of the Dark preset is 0, Brown `#5D4037` is about 0.06) cannot tint a dark
+ * background at 6% alpha, so it falls back to the text color tint on a dark background.
+ */
+private const val DARK_PRIMARY_LUMINANCE = 0.05F
 
-/** Wider than the 3dp margin the recycler item set, so that two cards of a line sit 10dp apart instead of 6dp. */
+/** The gap a card keeps around itself; kept inside the card's own width so the wrap and the horizontal list keep it. */
 private val CARD_MARGIN = 6.dp
-
-/** The hairline that keeps the edge of the card, and how faint it is. */
-private val CARD_BORDER_WIDTH = 1.dp
-private const val CARD_BORDER_ALPHA = 0.08F
 
 /** `card_contents_padding`: the padding of a stored D-Day card, a little tighter than the recycler item had. */
 private val CARD_CONTENT_PADDING = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
@@ -265,7 +281,7 @@ private val STATUS_BADGE_HORIZONTAL_PADDING = 8.dp
 private val STATUS_BADGE_VERTICAL_PADDING = 2.dp
 private const val STATUS_BADGE_TINT_ALPHA = 0.14F
 
-/** A card surface this dark would swallow the colors of the three states. */
+/** A background this dark would swallow the colors of the three states, and a primary tint of a dark primary color. */
 private const val DARK_CARD_LUMINANCE = 0.35F
 
 /** `bg_circle_red`, `bg_circle_orange` and `bg_circle_green`, deepened enough to be read as text on a light card. */
