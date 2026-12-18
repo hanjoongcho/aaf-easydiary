@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>
     <string name="button_new_entry">新增記錄</string>
     <string name="button_tree_view">樹狀檢視</string>
+    <string name="button_future_diary">未來日程</string>
     <string name="button_quick_settings">快速設定</string>
     <string name="link_entry">連結記錄</string>
     <string name="link_entry_category_parent">🌳 父記錄</string>
@@ -1196,8 +1197,6 @@
     <string name="friday_short">週五</string>
     <string name="saturday_short">週六</string>
     <string name="sunday_short">週日</string>
-    <string name="disable_future_diary_title">隱藏未來日程</string>
-    <string name="disable_future_diary_summary">設定在主畫面列表中不顯示未來日程。</string>
     <string name="language_setting_title">語言設定</string>
     <string name="language_setting_summary">設定優先於裝置設定的應用程式語言</string>
     <string name="language_system_default">系統預設</string>

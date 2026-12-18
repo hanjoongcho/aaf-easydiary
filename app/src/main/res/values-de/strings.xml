@@ -1132,6 +1132,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="quick_setting_summary">Wenn du diese Option aktivierst, kannst du dein Gerät schütteln, um den Schnell-Einstellungsbildschirm zu öffnen.</string>
     <string name="button_new_entry">Neuer Eintrag</string>
     <string name="button_tree_view">Baumansicht</string>
+    <string name="button_future_diary">Zukunft</string>
     <string name="button_quick_settings">Schnell-Einstellungen</string>
     <string name="link_entry">Eintrag verknüpfen</string>
     <string name="link_entry_category_parent">🌳 Übergeordnete Einträge</string>
@@ -1196,8 +1197,6 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="friday_short">Fr</string>
     <string name="saturday_short">Sa</string>
     <string name="sunday_short">So</string>
-    <string name="disable_future_diary_title">Zukünftige Termine ausblenden</string>
-    <string name="disable_future_diary_summary">Konfigurieren, um zukünftige Termine in der Hauptbildschirm-Liste auszublenden.</string>
     <string name="language_setting_title">Sprache</string>
     <string name="language_setting_summary">Stellen Sie die App-Sprache ein, die die Geräteeinstellungen überschreibt</string>
     <string name="language_system_default">Systemstandard</string>

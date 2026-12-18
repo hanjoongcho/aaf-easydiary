@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -87,6 +88,9 @@ fun MainBottomSheet(
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     onMicrophoneClick: () -> Unit = {},
     onMoveToday: () -> Unit = {},
+    /** Whether diaries dated ahead of today are hidden; the future toggle button shows this state. */
+    disableFutureDiary: Boolean = false,
+    onToggleFutureDiary: () -> Unit = {},
     onFeelingSymbolClick: () -> Unit = {},
     clearFilter: () -> Unit = {},
     callbackQuery: (query: String) -> Unit = {},
@@ -274,6 +278,21 @@ fun MainBottomSheet(
                         iconSize = 18.dp,
                     ) {
                         onMoveToday()
+                    }
+                    CustomElevatedSquareButton(
+                        text = stringResource(R.string.button_future_diary),
+                        iconResourceId = if (disableFutureDiary) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
+                        iconSize = 18.dp,
+                        containerColor =
+                            if (disableFutureDiary) {
+                                Color(context.config.primaryColor)
+                                    .copy(alpha = 0.45f)
+                                    .compositeOver(Color(context.config.backgroundColor))
+                            } else {
+                                Color(context.config.primaryColor)
+                            },
+                    ) {
+                        onToggleFutureDiary()
                     }
                     CustomElevatedSquareButton(
                         text = stringResource(R.string.button_tree_view),

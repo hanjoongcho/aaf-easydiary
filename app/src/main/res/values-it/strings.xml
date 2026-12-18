@@ -1132,6 +1132,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="quick_setting_summary">Se abiliti questa opzione, puoi scuotere il dispositivo per aprire la schermata delle impostazioni rapide.</string>
     <string name="button_new_entry">Nuova voce</string>
     <string name="button_tree_view">Vista a albero</string>
+    <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Impostazioni rapide</string>
     <string name="link_entry">Collega voce</string>
     <string name="link_entry_category_parent">🌳 Voci genitore</string>
@@ -1196,8 +1197,6 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="friday_short">Ven</string>
     <string name="saturday_short">Sab</string>
     <string name="sunday_short">Dom</string>
-    <string name="disable_future_diary_title">Nascondi programmi futuri</string>
-    <string name="disable_future_diary_summary">Configura per nascondere i programmi futuri dall\'elenco della schermata principale.</string>
     <string name="language_setting_title">Lingua</string>
     <string name="language_setting_summary">Imposta la lingua dell\'app con priorità rispetto alle impostazioni del dispositivo</string>
     <string name="language_system_default">Predefinito di sistema</string>

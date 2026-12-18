@@ -1132,6 +1132,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="quick_setting_summary">Si vous activez cette option, vous pouvez secouer votre appareil pour ouvrir l\'écran des paramètres rapides.</string>
     <string name="button_new_entry">Nouvelle entrée</string>
     <string name="button_tree_view">Vue arborescente</string>
+    <string name="button_future_diary">Futur</string>
     <string name="button_quick_settings">Paramètres rapides</string>
     <string name="link_entry">Lier l\'entrée</string>
     <string name="link_entry_category_parent">🌳 Entrées parentes</string>
@@ -1196,8 +1197,6 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="friday_short">Ven</string>
     <string name="saturday_short">Sam</string>
     <string name="sunday_short">Dim</string>
-    <string name="disable_future_diary_title">Masquer les plannings futurs</string>
-    <string name="disable_future_diary_summary">Configurer pour masquer les plannings futurs de la liste de l\'écran principal.</string>
     <string name="language_setting_title">Langue</string>
     <string name="language_setting_summary">Définir la langue de l\'application prioritaire sur les paramètres du système</string>
     <string name="language_system_default">Par défaut du système</string>

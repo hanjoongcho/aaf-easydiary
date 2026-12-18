@@ -1132,6 +1132,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="quick_setting_summary">Si habilita esta opción, puede agitar su dispositivo para abrir la pantalla de configuración rápida.</string>
     <string name="button_new_entry">Nueva entrada</string>
     <string name="button_tree_view">Vista de árbol</string>
+    <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Configuración rápida</string>
     <string name="link_entry">Vincular entrada</string>
     <string name="link_entry_category_parent">🌳 Entradas principales</string>
@@ -1196,8 +1197,6 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="friday_short">Vie</string>
     <string name="saturday_short">Sáb</string>
     <string name="sunday_short">Dom</string>
-    <string name="disable_future_diary_title">Ocultar horarios futuros</string>
-    <string name="disable_future_diary_summary">Configurar para ocultar horarios futuros de la lista de la pantalla principal.</string>
     <string name="language_setting_title">Idioma</string>
     <string name="language_setting_summary">Establecer el idioma de la aplicación por encima de la configuración del dispositivo</string>
     <string name="language_system_default">Predeterminado del sistema</string>

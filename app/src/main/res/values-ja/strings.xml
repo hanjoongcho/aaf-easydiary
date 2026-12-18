@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">このオプションを有効にすると、デバイスを振ってクイック設定画面を開くことができます。</string>
     <string name="button_new_entry">新規作成</string>
     <string name="button_tree_view">ツリービュー</string>
+    <string name="button_future_diary">未来予定</string>
     <string name="button_quick_settings">クイック設定</string>
     <string name="link_entry">エントリをリンク</string>
     <string name="link_entry_category_parent">🌳 親エントリ</string>
@@ -1196,8 +1197,6 @@
     <string name="friday_short">金</string>
     <string name="saturday_short">土</string>
     <string name="sunday_short">日</string>
-    <string name="disable_future_diary_title">将来の予定を非表示</string>
-    <string name="disable_future_diary_summary">メイン画面のリストに将来の予定が表示されないように設定します。</string>
     <string name="language_setting_title">言語設定</string>
     <string name="language_setting_summary">デバイスの設定に優先するアプリの言語を設定します</string>
     <string name="language_system_default">システムデフォルト</string>

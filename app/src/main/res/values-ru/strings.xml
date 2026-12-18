@@ -1132,6 +1132,7 @@
     <string name="quick_setting_summary">Если вы включите эту опцию, вы можете встряхнуть устройство, чтобы открыть экран быстрых настроек.</string>
     <string name="button_new_entry">Новая запись</string>
     <string name="button_tree_view">Древовидный вид</string>
+    <string name="button_future_diary">Будущее</string>
     <string name="button_quick_settings">Быстрые настройки</string>
     <string name="link_entry">Связать запись</string>
     <string name="link_entry_category_parent">🌳 Родительские записи</string>
@@ -1196,8 +1197,6 @@
     <string name="friday_short">Пт</string>
     <string name="saturday_short">Сб</string>
     <string name="sunday_short">Вс</string>
-    <string name="disable_future_diary_title">Скрыть будущие расписания</string>
-    <string name="disable_future_diary_summary">Настройте скрытие будущих расписаний из списка на главном экране.</string>
     <string name="language_setting_title">Язык</string>
     <string name="language_setting_summary">Установка языка приложения в приоритете над настройками устройства</string>
     <string name="language_system_default">По умолчанию</string>
