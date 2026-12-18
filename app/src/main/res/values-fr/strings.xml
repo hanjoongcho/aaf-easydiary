@@ -1127,7 +1127,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="delete_unlinked_photo">Supprimer les photos non liées</string>
     <string name="delete_unlinked_photo_confirm_message">Voulez-vous supprimer du stockage de l\'appareil les photos sans information de lien ?\nMême supprimées de l\'appareil, elles peuvent toujours exister sur Google Drive ou dans d\'autres sauvegardes.</string>
     <string name="sync_google_calendar_event_title">Synchroniser Google Agenda</string>
-    <string name="sync_google_calendar_event_summary">Un journal est automatiquement créé à l\'aide des événements enregistrés dans Google Agenda. Les événements déjà synchronisés ne seront pas dupliqués.</string>
+    <string name="sync_google_calendar_event_summary">Un journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
     <string name="quick_setting_title">[BETA] Paramètres rapides</string>
     <string name="quick_setting_summary">Si vous activez cette option, vous pouvez secouer votre appareil pour ouvrir l\'écran des paramètres rapides.</string>
     <string name="button_new_entry">Nouvelle entrée</string>

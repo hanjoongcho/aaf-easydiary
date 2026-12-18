@@ -1127,7 +1127,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="delete_unlinked_photo">Delete unlinked photos</string>
     <string name="delete_unlinked_photo_confirm_message">Do you want to delete photos that have no link information from device storage?\nEven if deleted from device storage, they may still exist in Google Drive or other backup files.</string>
     <string name="sync_google_calendar_event_title">Sync Google Calendar</string>
-    <string name="sync_google_calendar_event_summary">A diary is automatically created using the schedule registered in Google Calendar. Schedules already synchronized will not be created additionally.</string>
+    <string name="sync_google_calendar_event_summary">A diary is automatically created using schedules within 3 months before and after today in Google Calendar. Previously synchronized schedules will not be created again.</string>
     <string name="quick_setting_title">[BETA] Quick Settings</string>
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>
     <string name="button_new_entry">New Entry</string>

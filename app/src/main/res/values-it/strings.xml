@@ -1127,7 +1127,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="delete_unlinked_photo">Elimina foto non collegate</string>
     <string name="delete_unlinked_photo_confirm_message">Vuoi eliminare dalla memoria del dispositivo le foto che non hanno informazioni di collegamento?\nAnche se eliminate dalla memoria del dispositivo, potrebbero esistere ancora su Google Drive o in altri file di backup.</string>
     <string name="sync_google_calendar_event_title">Sincronizza Google Calendar</string>
-    <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi registrati in Google Calendar. Gli eventi già sincronizzati non verranno creati ulteriormente.</string>
+    <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
     <string name="quick_setting_title">[BETA] Impostazioni rapide</string>
     <string name="quick_setting_summary">Se abiliti questa opzione, puoi scuotere il dispositivo per aprire la schermata delle impostazioni rapide.</string>
     <string name="button_new_entry">Nuova voce</string>
