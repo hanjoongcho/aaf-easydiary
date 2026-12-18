@@ -442,14 +442,24 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     }
 
     private fun applyTagFilterFromIntent(intent: Intent?) {
-        if (intent?.hasExtra(TagPickerConstants.SELECTED_TAG_ID) != true) return
-        val tagId =
-            intent.getLongExtra(
-                TagPickerConstants.SELECTED_TAG_ID,
-                TagPickerConstants.NO_TAG_ID,
+        if (intent == null) return
+        if (intent.hasExtra(TagPickerConstants.SELECTED_TAG_IDS)) {
+            // The reading screen asks for the tags it was sent (or the one `#tag` chip it tapped) as a LongArray
+            // (issue #463). NO_TAG_ID only marks an empty legacy value and never names a stored tag.
+            val tagIds =
+                (intent.getLongArrayExtra(TagPickerConstants.SELECTED_TAG_IDS) ?: longArrayOf())
+                    .filter { it != TagPickerConstants.NO_TAG_ID }
+                    .toSet()
+            diaryViewModel.setTagFilters(tagIds)
+            intent.removeExtra(TagPickerConstants.SELECTED_TAG_IDS)
+        } else if (intent.hasExtra(TagPickerConstants.SELECTED_TAG_ID)) {
+            // Single-tag extra kept readable for callers written before multi-tag filtering (issue #463).
+            val tagId = intent.getLongExtra(TagPickerConstants.SELECTED_TAG_ID, TagPickerConstants.NO_TAG_ID)
+            diaryViewModel.setTagFilters(
+                tagId.takeIf { it != TagPickerConstants.NO_TAG_ID }?.let { setOf(it) } ?: emptySet(),
             )
-        diaryViewModel.setTagFilter(tagId.takeIf { it != TagPickerConstants.NO_TAG_ID })
-        intent.removeExtra(TagPickerConstants.SELECTED_TAG_ID)
+            intent.removeExtra(TagPickerConstants.SELECTED_TAG_ID)
+        }
     }
 
     override fun onResume() {
@@ -1016,10 +1026,10 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                     detailIntent.putExtra(DIARY_SEQUENCE, it.diaryId)
                     detailIntent.putExtra(SELECTED_SEARCH_QUERY, diaryViewModel.query.value)
                     detailIntent.putExtra(SELECTED_SYMBOL_SEQUENCE, viewModel.symbol.value)
-                    // Keeps swiping in the reading screen inside the tag the main screen is filtered by (#270).
+                    // Keeps swiping in the reading screen inside the tags the main screen is filtered by (#270, #463).
                     detailIntent.putExtra(
-                        TagPickerConstants.SELECTED_TAG_ID,
-                        diaryViewModel.selectedTagId.value ?: TagPickerConstants.NO_TAG_ID,
+                        TagPickerConstants.SELECTED_TAG_IDS,
+                        diaryViewModel.selectedTagIds.value.toLongArray(),
                     )
                     TransitionHelper.startActivityWithTransition(this@DiaryMainActivity, detailIntent)
                 },
@@ -1028,7 +1038,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                     invalidateOptionsMenu()
                 },
                 itemTagClickCallback = { tag ->
-                    diaryViewModel.setTagFilter(tag.tagId)
+                    diaryViewModel.toggleTagFilter(tag.tagId)
                 },
             )
 
@@ -1054,7 +1064,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             val items by diaryViewModel.diaries.collectAsStateWithLifecycle()
             val currentSymbol by viewModel.symbol.collectAsState()
             val tags by diaryViewModel.tagsInUse.collectAsStateWithLifecycle()
-            val selectedTagId by diaryViewModel.selectedTagId.collectAsStateWithLifecycle()
+            val selectedTagIds by diaryViewModel.selectedTagIds.collectAsStateWithLifecycle()
             val density = LocalDensity.current
             // How much room the list keeps at its bottom for whatever stands over it there, in px: the sheet while
             // it is open, the button of its collapsed state while it is put away. Both report the bounds they draw in
@@ -1082,22 +1092,15 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                             currentQuery = currentQuery,
                             symbolSequence = currentSymbol,
                             tags = tags,
-                            selectedTagId = selectedTagId,
+                            selectedTagIds = selectedTagIds,
                             onTagFilterClick = { tag ->
-                                // Tapping the chip of the tag that is already filtering the list takes the filter off, so
-                                // the row needs no separate clear control besides its 'All' chip (issue #270).
-                                val currentTagId = diaryViewModel.selectedTagId.value
-                                diaryViewModel.setTagFilter(
-                                    when {
-                                        tag == null -> null
-                                        tag.tagId == currentTagId -> null
-                                        else -> tag.tagId
-                                    },
-                                )
+                                // A tag chip toggles its tag in the filter, and the 'All' chip clears every selected
+                                // tag, so the row needs no separate clear control besides its 'All' chip (#270, #463).
+                                when (tag) {
+                                    null -> diaryViewModel.clearTagFilter()
+                                    else -> diaryViewModel.toggleTagFilter(tag.tagId)
+                                }
                             },
-                            // The dialog that lists every tag closes on the pick, so its chip applies the filter it
-                            // stands for even when that tag already filters the list.
-                            onTagFilterSelect = { tag -> diaryViewModel.setTagFilter(tag?.tagId) },
                             onMicrophoneClick = { showSpeechDialog() },
                             onMoveToday = { moveToday() },
                             disableFutureDiary = isDisableFutureDiary,

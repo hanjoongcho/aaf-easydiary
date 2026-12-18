@@ -987,7 +987,10 @@ object TagPickerConstants {
     /** The picker's answer: the selected names in the order they were picked. */
     const val RESULT_SELECTED_TAG_NAMES = "tag_picker_result_selected_tag_names"
 
-    /** Extra a diary screen sends to the main screen to filter it by a tag. */
+    /** Extra the main screen sends to a diary screen, and a diary screen sends back, to filter by tags (OR, #463). */
+    const val SELECTED_TAG_IDS = "selected_tag_ids"
+
+    /** Single-tag extra kept readable for callers written before multi-tag filtering (#463). */
     const val SELECTED_TAG_ID = "selected_tag_id"
 
     /** [SELECTED_TAG_ID] value that asks the main screen for every entry. */

@@ -64,14 +64,10 @@ fun MainBottomSheet(
     symbolSequence: Int = SYMBOL_SELECT_ALL,
     /** The tags the entries carry, drawn as the filter row at the top of the bottom sheet (issue #270). */
     tags: List<Tag> = emptyList(),
-    selectedTagId: Long? = null,
+    /** The tags the list is filtered by (OR, issue #463); an empty set shows every entry. */
+    selectedTagIds: Set<Long> = emptySet(),
+    /** A chip tapped in the row or the all-tags dialog: null for 'All' (clears the filter), or the tag to toggle. */
     onTagFilterClick: (Tag?) -> Unit = {},
-    /**
-     * The tag picked in the dialog that lists every tag, or null for its 'All' chip. Unlike [onTagFilterClick] this
-     * keeps the filter a chip of the dialog stands for, because the dialog is closed right after the pick: a tap on
-     * the chip of the tag that is already filtering the list should leave the filter on rather than clear it.
-     */
-    onTagFilterSelect: (Tag?) -> Unit = onTagFilterClick,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
     fontSize: Float = LocalContext.current.config.settingFontSize,
     fontColor: Color = Color(LocalContext.current.config.textColor),
@@ -172,7 +168,7 @@ fun MainBottomSheet(
                     // chips, the same 16dp the sheet's top padding and the bar's top padding leave above them.
                     TagFilterBar(
                         tags = tags,
-                        selectedTagId = selectedTagId,
+                        selectedTagIds = selectedTagIds,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -182,15 +178,13 @@ fun MainBottomSheet(
                     )
                 }
 
-                // Every tag at once, for a tag that is hard to find by swiping the one-line row (issue #270).
+                // Every tag at once, for a tag that is hard to find by swiping the one-line row (issue #270). Chips
+                // toggle several tags in a row while the dialog stays open (issue #463).
                 if (showTagFilterDialog && tags.isNotEmpty()) {
                     TagFilterAllDialog(
                         tags = tags,
-                        selectedTagId = selectedTagId,
-                        onTagSelected = { tag ->
-                            showTagFilterDialog = false
-                            onTagFilterSelect(tag)
-                        },
+                        selectedTagIds = selectedTagIds,
+                        onTagFilterClick = onTagFilterClick,
                         onDismissRequest = { showTagFilterDialog = false },
                     )
                 }

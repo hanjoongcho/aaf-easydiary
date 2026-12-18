@@ -15,6 +15,10 @@ import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 
 @Dao
 interface DiaryDao {
+    /**
+     * The entries matching the filters, each with its photos and tags. With [filterByTag] on, an entry matches when
+     * it carries any one of [tagIds] (OR, issue #463); with it off, no tag condition is applied.
+     */
     @Transaction
     @Query(
         """
@@ -28,9 +32,9 @@ interface DiaryDao {
         AND (:startTimeMillis = 0 OR currentTimeMillis >= :startTimeMillis)
         AND (:endTimeMillis = 0 OR currentTimeMillis <= :endTimeMillis)
         AND (:symbolSequence = 0 OR :symbolSequence = 9999 OR symbolSequence = :symbolSequence)
-        AND (:tagId IS NULL OR :tagId = 0 OR EXISTS (
+        AND (:filterByTag = 0 OR EXISTS (
             SELECT 1 FROM diary_tag_cross_ref crossRef
-            WHERE crossRef.diaryId = diaries.diaryId AND crossRef.tagId = :tagId
+            WHERE crossRef.diaryId = diaries.diaryId AND crossRef.tagId IN (:tagIds)
         ))
         ORDER BY currentTimeMillis DESC
     """,
@@ -41,9 +45,11 @@ interface DiaryDao {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: List<Long> = emptyList(),
+        filterByTag: Boolean = false,
     ): List<DiaryWithPhotos>
 
+    /** The [Flow] form of [getDiariesWithPhotos], with the same [filterByTag] OR tag filter (issue #463). */
     @Transaction
     @Query(
         """
@@ -57,9 +63,9 @@ interface DiaryDao {
         AND (:startTimeMillis = 0 OR currentTimeMillis >= :startTimeMillis)
         AND (:endTimeMillis = 0 OR currentTimeMillis <= :endTimeMillis)
         AND (:symbolSequence = 0 OR :symbolSequence = 9999 OR symbolSequence = :symbolSequence)
-        AND (:tagId IS NULL OR :tagId = 0 OR EXISTS (
+        AND (:filterByTag = 0 OR EXISTS (
             SELECT 1 FROM diary_tag_cross_ref crossRef
-            WHERE crossRef.diaryId = diaries.diaryId AND crossRef.tagId = :tagId
+            WHERE crossRef.diaryId = diaries.diaryId AND crossRef.tagId IN (:tagIds)
         ))
         ORDER BY currentTimeMillis DESC
     """,
@@ -70,7 +76,8 @@ interface DiaryDao {
         startTimeMillis: Long = 0,
         endTimeMillis: Long = 0,
         symbolSequence: Int = 0,
-        tagId: Long? = null,
+        tagIds: List<Long> = emptyList(),
+        filterByTag: Boolean = false,
     ): Flow<List<DiaryWithPhotos>>
 
     @Transaction
