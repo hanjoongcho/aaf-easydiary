@@ -1365,6 +1365,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_exact_alarm_permission_toggle_message">Android non consente a Easy Diary le sveglie esatte, quindi questa pianificazione non può avviarsi all\'ora impostata. Consenti a Easy Diary le sveglie esatte nelle impostazioni di sistema, poi attiva la pianificazione.</string>
     <string name="schedule_notification_permission_required_title">Autorizzazione alle notifiche necessaria</string>
     <string name="schedule_notification_permission_required_message">Android non consente le notifiche per Easy Diary, quindi una pianificazione che viene eseguita non può avvisarti. Consenti le notifiche per Easy Diary nelle impostazioni di sistema e le pianificazioni torneranno a segnalare le loro esecuzioni.</string>
+    <string name="backup_notification_permission_message">Android non consente le notifiche per Easy Diary, quindi un backup o un ripristino non può mostrarne l\'avanzamento. Consenti le notifiche per Easy Diary nelle impostazioni di sistema, poi riprova.</string>
     <string name="symbol_filter_picker_title">Selettore di simboli</string>
     <string name="symbol_filter_picker_confirm">Conferma</string>
     <string name="symbol_filter_picker_remove">Rimuovi simbolo</string>

@@ -66,6 +66,7 @@ import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.refreshApp
+import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
@@ -337,13 +338,30 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
     }
 
     /**
+     * Runs [action] once Android lets the app post a notification, asking for the permission first when it does not.
+     *
+     * A Drive backup, recovery and the photo services report their progress and result through a notification, and a
+     * notice posted without `POST_NOTIFICATIONS` is dropped by the system without a word. With the permission on or
+     * below Android 13 the action starts straight away, as it always did.
+     */
+    private fun withNotificationPermission(action: () -> Unit) {
+        runWithNotificationPermission(
+            permissionTitle = getString(R.string.schedule_notification_permission_required_title),
+            permissionMessage = getString(R.string.backup_notification_permission_message),
+            onGranted = action,
+        )
+    }
+
+    /**
      * Asks for the optional zip password of the Drive database backup before anything is written, then uploads it.
      *
      * A blank pair of fields keeps the plain archive the Drive backup has always produced, and cancelling the dialog
      * writes and uploads nothing. The scheduled Drive backup carries the same value on its schedule instead of asking.
      */
     private fun backupDiaryRoom() {
-        showBackupPasswordDialog { password -> uploadRoomBackup(password) }
+        withNotificationPermission {
+            showBackupPasswordDialog { password -> uploadRoomBackup(password) }
+        }
     }
 
     private fun uploadRoomBackup(password: String?) {
@@ -394,9 +412,11 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
     }
 
     private fun recoverDiaryRoom() {
-        requireActivity().holdCurrentOrientation()
-        progressContainer.visibility = View.VISIBLE
-        openRoomFilePickerDialog()
+        withNotificationPermission {
+            requireActivity().holdCurrentOrientation()
+            progressContainer.visibility = View.VISIBLE
+            openRoomFilePickerDialog()
+        }
     }
 
     private fun openRoomFilePickerDialog() {
@@ -571,79 +591,83 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
     }
 
     private fun recoverDiaryPhoto() {
-        requireActivity().holdCurrentOrientation()
-        progressContainer.visibility = View.VISIBLE
-        lifecycleScope.launch {
-            val finalResult =
-                runCatching {
-                    authManager.getGoogleAccount()
-                    requestDrivePermissions()
-                    progressContainer.visibility = View.GONE
-                    requireActivity().run {
-                        showAlertDialog(
-                            getString(R.string.recover_confirm_attached_photo),
-                            { _, _ ->
-                                val recoverPhotoService =
-                                    Intent(this, RecoverPhotoService::class.java)
-                                ContextCompat.startForegroundService(requireContext(), recoverPhotoService)
-                                finish()
-                            },
-                            { _, _ -> clearHoldOrientation() },
-                            DialogMode.INFO,
-                            false,
-                        )
+        withNotificationPermission {
+            requireActivity().holdCurrentOrientation()
+            progressContainer.visibility = View.VISIBLE
+            lifecycleScope.launch {
+                val finalResult =
+                    runCatching {
+                        authManager.getGoogleAccount()
+                        requestDrivePermissions()
+                        progressContainer.visibility = View.GONE
+                        requireActivity().run {
+                            showAlertDialog(
+                                getString(R.string.recover_confirm_attached_photo),
+                                { _, _ ->
+                                    val recoverPhotoService =
+                                        Intent(this, RecoverPhotoService::class.java)
+                                    ContextCompat.startForegroundService(requireContext(), recoverPhotoService)
+                                    finish()
+                                },
+                                { _, _ -> clearHoldOrientation() },
+                                DialogMode.INFO,
+                                false,
+                            )
+                        }
                     }
-                }
 
-            finalResult.onFailure { e ->
-                progressContainer.visibility = View.GONE
-                requireActivity().clearHoldOrientation()
-                requireActivity().makeSnackBar(e.message ?: "Please try again later.")
+                finalResult.onFailure { e ->
+                    progressContainer.visibility = View.GONE
+                    requireActivity().clearHoldOrientation()
+                    requireActivity().makeSnackBar(e.message ?: "Please try again later.")
+                }
             }
         }
     }
 
     private fun backupDiaryPhoto() {
-        requireActivity().holdCurrentOrientation()
-        progressContainer.visibility = View.VISIBLE
-        lifecycleScope.launch {
-            val finalResult =
-                runCatching {
-                    val googleAccount = authManager.getGoogleAccount()
-                    requestDrivePermissions()
-                    val driveServiceHelper = DriveServiceHelper(requireContext(), googleAccount)
-                    val photoFolderId = driveServiceHelper.initDriveWorkingDirectory(GDriveConstants.AAF_EASY_DIARY_PHOTO_FOLDER_NAME)
-                    progressContainer.visibility = View.GONE
+        withNotificationPermission {
+            requireActivity().holdCurrentOrientation()
+            progressContainer.visibility = View.VISIBLE
+            lifecycleScope.launch {
+                val finalResult =
+                    runCatching {
+                        val googleAccount = authManager.getGoogleAccount()
+                        requestDrivePermissions()
+                        val driveServiceHelper = DriveServiceHelper(requireContext(), googleAccount)
+                        val photoFolderId = driveServiceHelper.initDriveWorkingDirectory(GDriveConstants.AAF_EASY_DIARY_PHOTO_FOLDER_NAME)
+                        progressContainer.visibility = View.GONE
 
-                    // this call is not coroutine scope
-                    // If photoFolderId is successfully verified, it can be executed regardless of the runCatching return
-                    requireActivity().run {
-                        showAlertDialog(
-                            getString(R.string.backup_confirm_message),
-                            { _, _ ->
-                                val backupPhotoService =
-                                    Intent(this, BackupPhotoService::class.java)
-                                backupPhotoService.putExtra(
-                                    GDriveConstants.WORKING_FOLDER_ID,
-                                    photoFolderId,
-                                )
-                                ContextCompat.startForegroundService(
-                                    requireContext(),
-                                    backupPhotoService,
-                                )
-                                finish()
-                            },
-                            { _, _ -> clearHoldOrientation() },
-                            DialogMode.INFO,
-                            false,
-                        )
+                        // this call is not coroutine scope
+                        // If photoFolderId is successfully verified, it can be executed regardless of the runCatching return
+                        requireActivity().run {
+                            showAlertDialog(
+                                getString(R.string.backup_confirm_message),
+                                { _, _ ->
+                                    val backupPhotoService =
+                                        Intent(this, BackupPhotoService::class.java)
+                                    backupPhotoService.putExtra(
+                                        GDriveConstants.WORKING_FOLDER_ID,
+                                        photoFolderId,
+                                    )
+                                    ContextCompat.startForegroundService(
+                                        requireContext(),
+                                        backupPhotoService,
+                                    )
+                                    finish()
+                                },
+                                { _, _ -> clearHoldOrientation() },
+                                DialogMode.INFO,
+                                false,
+                            )
+                        }
                     }
-                }
 
-            finalResult.onFailure { e ->
-                progressContainer.visibility = View.GONE
-                requireActivity().clearHoldOrientation()
-                requireActivity().makeSnackBar(e.message ?: "Please try again later.")
+                finalResult.onFailure { e ->
+                    progressContainer.visibility = View.GONE
+                    requireActivity().clearHoldOrientation()
+                    requireActivity().makeSnackBar(e.message ?: "Please try again later.")
+                }
             }
         }
     }

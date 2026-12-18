@@ -47,6 +47,7 @@ import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.refreshApp
+import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
@@ -203,7 +204,9 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.export_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        showDatabaseBackupPasswordDialog()
+                        withNotificationPermission {
+                            showDatabaseBackupPasswordDialog()
+                        }
                     }
 
                     SimpleCard(
@@ -211,13 +214,15 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.import_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        showLocationSelectionPopup(
-                            SettingLocalConstants.MODE_RECOVERY,
-                            getString(R.string.recovery_internal_title),
-                            getString(R.string.recovery_internal_description),
-                            getString(R.string.recovery_external_title),
-                            getString(R.string.recovery_external_description),
-                        )
+                        withNotificationPermission {
+                            showLocationSelectionPopup(
+                                SettingLocalConstants.MODE_RECOVERY,
+                                getString(R.string.recovery_internal_title),
+                                getString(R.string.recovery_internal_description),
+                                getString(R.string.recovery_external_title),
+                                getString(R.string.recovery_external_description),
+                            )
+                        }
                     }
 
                     SimpleCard(
@@ -233,7 +238,9 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.export_full_backup_description),
                         modifier = settingCardModifier,
                     ) {
-                        showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
+                        withNotificationPermission {
+                            showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
+                        }
                     }
 
                     SimpleCard(
@@ -241,8 +248,10 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.import_full_backup_description),
                         modifier = settingCardModifier,
                     ) {
-                        setupLauncher(REQUEST_CODE_SAF_READ_ZIP) {
-                            EasyDiaryUtils.readFileWithSAF(MIME_TYPE_ZIP, requestReadFileWithSAF)
+                        withNotificationPermission {
+                            setupLauncher(REQUEST_CODE_SAF_READ_ZIP) {
+                                EasyDiaryUtils.readFileWithSAF(MIME_TYPE_ZIP, requestReadFileWithSAF)
+                            }
                         }
                     }
 
@@ -255,6 +264,22 @@ class SettingsLocalBackupFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         updateFragmentUI(binding.root)
+    }
+
+    /**
+     * Runs [action] once Android lets the app post a notification, asking for the permission first when it does not.
+     *
+     * A backup and a recovery report their progress and result through a notification (the foreground notice of the
+     * full backup and recovery workers, and the notices a restore posts about schedules it could not bring back), and
+     * a notice posted without `POST_NOTIFICATIONS` is dropped by the system without a word. With the permission on or
+     * below Android 13 the action starts straight away, as it always did.
+     */
+    private fun withNotificationPermission(action: () -> Unit) {
+        runWithNotificationPermission(
+            permissionTitle = getString(R.string.schedule_notification_permission_required_title),
+            permissionMessage = getString(R.string.backup_notification_permission_message),
+            onGranted = action,
+        )
     }
 
     /***************************************************************************************************

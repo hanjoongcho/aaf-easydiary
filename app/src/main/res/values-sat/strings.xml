@@ -1365,6 +1365,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_exact_alarm_permission_toggle_message">Android is not allowing exact alarms for Easy Diary, so this schedule cannot run at the time you set. Allow exact alarms for Easy Diary in the system settings, then turn the schedule on.</string>
     <string name="schedule_notification_permission_required_title">Notification permission required</string>
     <string name="schedule_notification_permission_required_message">Android is not allowing notifications for Easy Diary, so a schedule that runs cannot tell you about it. Allow notifications for Easy Diary in the system settings and the schedules report their runs again.</string>
+    <string name="backup_notification_permission_message">Android is not allowing notifications for Easy Diary, so a backup or recovery cannot show its progress. Allow notifications for Easy Diary in the system settings, then try again.</string>
     <string name="symbol_filter_picker_title">Symbol Picker</string>
     <string name="symbol_filter_picker_confirm">Confirm</string>
     <string name="symbol_filter_picker_remove">Remove symbol</string>

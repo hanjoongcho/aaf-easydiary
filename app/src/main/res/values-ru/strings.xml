@@ -1365,6 +1365,7 @@
     <string name="schedule_exact_alarm_permission_toggle_message">Android не разрешает Easy Diary точные будильники, поэтому это расписание не может запуститься в заданное время. Разрешите Easy Diary точные будильники в настройках системы, а затем включите расписание.</string>
     <string name="schedule_notification_permission_required_title">Нужно разрешение на уведомления</string>
     <string name="schedule_notification_permission_required_message">Android не разрешает Easy Diary уведомления, поэтому выполненное расписание не может сообщить об этом. Разрешите Easy Diary уведомления в настройках системы, и расписания снова будут сообщать о своих запусках.</string>
+    <string name="backup_notification_permission_message">Android не разрешает Easy Diary уведомления, поэтому резервное копирование или восстановление не может показать ход выполнения. Разрешите Easy Diary уведомления в настройках системы и повторите попытку.</string>
     <string name="symbol_filter_picker_title">Выбор символа</string>
     <string name="symbol_filter_picker_confirm">Подтвердить</string>
     <string name="symbol_filter_picker_remove">Удалить символ</string>

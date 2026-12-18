@@ -72,11 +72,9 @@ import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.CustomTypefaceSpan
 import me.blog.korn123.easydiary.extensions.EMPTY
-import me.blog.korn123.easydiary.extensions.alarmRepository
 import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
 import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.confirmPermission
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryMainSpanCount
 import me.blog.korn123.easydiary.extensions.diaryRepository
@@ -85,9 +83,7 @@ import me.blog.korn123.easydiary.extensions.getContrastColor
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
-import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
-import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
 import me.blog.korn123.easydiary.extensions.openOverDueNotification
@@ -484,39 +480,6 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         }
     }
 
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray,
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        when (requestCode) {
-            REQUEST_CODE_NOTIFICATION -> {
-                // An interrupted request comes back with no permission at all, and the state it was asked in is still
-                // the one the screens read, so nothing is said about a request that never reached the user.
-                if (!permissions.contains(Manifest.permission.POST_NOTIFICATIONS)) return
-                if (canPostNotifications()) return
-                if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)) {
-                    // The system dialog was shown and the user declined it: it can still be shown again, so the
-                    // schedules page is where the state is explained and the switch is turned back on.
-                    makeSnackBar(
-                        findViewById(android.R.id.content),
-                        getString(R.string.guide_message_3),
-                    )
-                } else {
-                    // Android answered without showing its dialog, which is what it does once notifications were
-                    // turned off in the system settings or the dialog was denied for good. A snackbar leaves the user
-                    // without the reason and without the way out, so the reason is stated and the app's own
-                    // notification settings are one press away.
-                    showNotificationPermissionSettingsDialog()
-                }
-            }
-
-            else -> {
-            }
-        }
-    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             android.R.id.home -> return handleHomeSelected()
@@ -890,41 +853,27 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     }
 
     /**
-     * Asks for the notification permission only for a user who actually has a schedule to be told about.
+     * Asks for the notification permission once on the first launch where it is still off.
      *
-     * A schedule that is on raises its notification when it runs, and Android drops that notification while
-     * `POST_NOTIFICATIONS` is off. A user who only writes diaries has nothing behind the permission, so the request
-     * waits until at least one schedule is turned on instead of meeting them on the first launch with no explanation.
+     * Notifications are behind more than the schedules: a backup or recovery reports its progress and result through
+     * one, and the overdue-task reminder posts one too. The request therefore no longer waits for a schedule to be
+     * turned on. It is asked once, so a refusal is not brought up on every launch and no dialog follows the answer;
+     * the screens whose feature needs a notification (schedules, the overdue-task setting, backup and recovery)
+     * explain the state and offer the app's notification settings when that feature is run.
      *
-     * When Android will not put its dialog up any more the request returns denied straight away and
-     * [onRequestPermissionsResult] explains the state with a way into the system settings.
+     * A user who declined the request in an earlier version keeps that answer, and Android will not put its dialog up
+     * again once notifications were turned off in the settings.
      */
-    private suspend fun confirmPrePermissions() {
+    private fun confirmPrePermissions() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         if (canPostNotifications()) return
-        if (alarmRepository.getAllAlarms().none { it.isEnabled }) return
-        confirmPermission(
+        if (config.postNotificationsRequested) return
+        config.postNotificationsRequested = true
+        if (ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.POST_NOTIFICATIONS)) return
+        ActivityCompat.requestPermissions(
+            this,
             arrayOf(Manifest.permission.POST_NOTIFICATIONS),
             REQUEST_CODE_NOTIFICATION,
-        )
-    }
-
-    /**
-     * Explains that Android is not allowing notifications for this app and offers the screen that allows them.
-     *
-     * The schedules stay on the rows and still run; what is missing is the notification behind a run, which the system
-     * drops without a word while the permission is off. The state is read on every launch, so the explanation is gone
-     * from the next one once the switch has been turned on in the system settings.
-     */
-    private fun showNotificationPermissionSettingsDialog() {
-        showAlertDialog(
-            message = getString(R.string.schedule_notification_permission_required_message),
-            positiveListener = { _, _ -> openAppNotificationSettings() },
-            negativeListener = { _, _ -> },
-            dialogMode = DialogMode.WARNING,
-            paramTitle = getString(R.string.schedule_notification_permission_required_title),
-            positiveButtonLabel = getString(R.string.settings),
-            negativeButtonLabel = getString(android.R.string.cancel),
         )
     }
 
