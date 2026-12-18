@@ -1019,17 +1019,31 @@ fun Context.getSelectedDaysString(bitMask: Int): String {
  *
  ***************************************************************************************************/
 
+/**
+ * Announces the unfinished tasks of [diaryList], one notification per task, each opening that task's diary.
+ *
+ * The notices go to the channel of the overdue tasks rather than to the developer channel they were first tried on, so
+ * a user who turned the setting on sees them among the app's own notifications and can silence them on their own. The
+ * dismiss action is [NotificationConstants.ACTION_DEV_DISMISS], which only cancels the notification it names and so is
+ * independent of the channel. A task is announced only while the device lets the app post a notification; the system
+ * drops one posted without the permission without a word.
+ */
 fun Context.openOverDueNotification(diaryList: List<DiaryDomain>) {
+    // Nothing to announce is the ordinary case - a launch with every task still on time - so the empty list leaves
+    // before any channel is registered or any loop is entered.
+    if (diaryList.isEmpty()) return
+
     val notificationStartId = 9000
 
     fun createNotification(
         notificationInfo: NotificationInfo,
         bitmap: Bitmap? = null,
     ): NotificationCompat.Builder {
-        // Create the NotificationChannel
+        // Create the NotificationChannel. The overdue tasks have a channel of their own, so a user can silence them
+        // without silencing the schedules that share the app, and a notification from one is never read as the other.
         val importance = NotificationManager.IMPORTANCE_HIGH
         val channel =
-            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_dev", getString(R.string.notification_channel_name_dev), importance)
+            NotificationChannel("${NOTIFICATION_CHANNEL_ID}_task", getString(R.string.notification_channel_name_task), importance)
         channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
 
         // Register the channel with the system; you can't change the importance
@@ -1038,7 +1052,7 @@ fun Context.openOverDueNotification(diaryList: List<DiaryDomain>) {
         notificationManager.createNotificationChannel(channel)
 
         val notificationBuilder =
-            NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_dev").apply {
+            NotificationCompat.Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_task").apply {
                 setDefaults(Notification.DEFAULT_ALL)
                 setWhen(System.currentTimeMillis())
                 setSmallIcon(R.drawable.ic_easydiary)
@@ -1929,6 +1943,7 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
         preferenceMap[SETTING_ENABLE_DEBUG_CONSOLE] = enableDebugMode
         preferenceMap[SETTING_LOCATION_INFO] = enableLocationInfo
         preferenceMap[SETTING_TASK_SYMBOL_TOP_ORDER] = enableTaskSymbolTopOrder
+        preferenceMap[SETTING_TASK_OVERDUE_NOTIFICATION] = enableTaskOverdueNotification
         preferenceMap[SETTING_SELECTED_SYMBOLS] = selectedSymbols
         preferenceMap[APP_EXECUTION_COUNT] = appExecutionCount
         preferenceMap[SETTING_ENABLE_REVIEW_FLOW] = enableReviewFlow
@@ -2018,6 +2033,7 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[SETTING_ENABLE_DEBUG_CONSOLE]?.let { enableDebugMode = it as? Boolean ?: enableDebugMode }
         map[SETTING_LOCATION_INFO]?.let { enableLocationInfo = it as? Boolean ?: enableLocationInfo }
         map[SETTING_TASK_SYMBOL_TOP_ORDER]?.let { enableTaskSymbolTopOrder = it as? Boolean ?: enableTaskSymbolTopOrder }
+        map[SETTING_TASK_OVERDUE_NOTIFICATION]?.let { enableTaskOverdueNotification = it as? Boolean ?: enableTaskOverdueNotification }
         map[SETTING_SELECTED_SYMBOLS]?.let { selectedSymbols = it as? String ?: selectedSymbols }
         map[APP_EXECUTION_COUNT]?.let { appExecutionCount = (it as? Double)?.toInt() ?: appExecutionCount }
         map[SETTING_ENABLE_REVIEW_FLOW]?.let { enableReviewFlow = it as? Boolean ?: enableReviewFlow }
@@ -2426,6 +2442,7 @@ fun Context.getPermissionString(id: Int) =
         PERMISSION_CALL_PHONE -> Manifest.permission.CALL_PHONE
         PERMISSION_ACCESS_FINE_LOCATION -> Manifest.permission.ACCESS_FINE_LOCATION
         PERMISSION_ACCESS_COARSE_LOCATION -> Manifest.permission.ACCESS_COARSE_LOCATION
+        PERMISSION_POST_NOTIFICATIONS -> Manifest.permission.POST_NOTIFICATIONS
         else -> ""
     }
 

@@ -1052,6 +1052,10 @@
     <string name="category_tasks">任務</string>
     <string name="task_symbol_top_order_title">將任務符號置頂</string>
     <string name="task_symbol_top_order_description">如果任務符號的類型是 TODO 或 DOING，那麼它將被置頂顯示。</string>
+    <string name="task_overdue_notification_title">逾期任務提醒</string>
+    <string name="task_overdue_notification_description">開啟應用程式時，提醒日期已過且尚未完成的 TODO、DOING 任務。今天或以後的任務不會提醒。</string>
+    <string name="task_overdue_notification_permission_title">通知已關閉</string>
+    <string name="task_overdue_notification_permission_message">Android 不允許此應用程式傳送通知，因此無法提醒逾期任務。請在應用程式設定中開啟通知，然後再次開啟此設定。</string>
     <string name="dashboard_title_daily_symbol_tile">根據使用的符號篩選過去一年的情況</string>
     <string name="symbol_filter_picker_remove_guide_message">至少要選擇一個符號</string>
     <string name="title_dialog_postcard_photo_option">照片裁剪及篩選設定</string>
@@ -1075,6 +1079,7 @@
     <string name="monthly_highlight_tag">{0,number} {0,choice,1#月前|1&lt;月前}</string>
     <string name="notification_channel_name_dev">通知測試</string>
     <string name="notification_channel_name_alarm">日記排程</string>
+    <string name="notification_channel_name_task">逾期任務</string>
     <string name="notification_channel_name_upload">Google Drive上傳</string>
     <string name="notification_channel_name_download">Google Drive下載</string>
     <string name="notification_channel_name_zip_helper">管理 ZIP 備份</string>

@@ -131,6 +131,23 @@ object DateUtils {
             }
         }
 
+    /**
+     * The start of today in the device time zone, as epoch millis.
+     *
+     * This is the point a diary's day is compared with to tell a date that has passed from one that is still to come:
+     * an entry anchored to today or later is not behind, and one anchored before it is. [getOnlyDayRemaining] reads it
+     * for its D-Day count, so a screen that calls a task overdue and a badge that says `D＋1` agree on the day.
+     */
+    fun startOfTodayTimeMillis(): Long =
+        Calendar
+            .getInstance(Locale.getDefault())
+            .apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }.timeInMillis
+
     fun getOnlyDayRemaining(
         targetTimeStamp: Long,
         onlyDays: Boolean = true,
@@ -148,15 +165,7 @@ object DateUtils {
                     set(Calendar.SECOND, 0)
                     set(Calendar.MILLISECOND, 0)
                 }.timeInMillis
-        val todayTimeStamp =
-            Calendar
-                .getInstance(Locale.getDefault())
-                .apply {
-                    set(Calendar.HOUR_OF_DAY, 0)
-                    set(Calendar.MINUTE, 0)
-                    set(Calendar.SECOND, 0)
-                    set(Calendar.MILLISECOND, 0)
-                }.timeInMillis
+        val todayTimeStamp = startOfTodayTimeMillis()
 
         val diffDays = abs(diffTarget.minus(todayTimeStamp).div(oneDayMillis))
         val dayRemaining =

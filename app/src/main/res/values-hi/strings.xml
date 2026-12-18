@@ -1052,6 +1052,10 @@
     <string name="category_tasks">कार्य</string>
     <string name="task_symbol_top_order_title">शीर्ष पर कार्य प्रतीक संरेखित करें</string>
     <string name="task_symbol_top_order_description">यदि टास्क सिंबल का प्रकार TODO है या डायरियों के बीच है जिसमें कार्य चिन्ह लगाया गया है, तो यह सूची के शीर्ष पर व्यवस्थित होता है।</string>
+    <string name="task_overdue_notification_title">अतिदेय कार्य सूचना</string>
+    <string name="task_overdue_notification_description">ऐप खोलने पर उन अधूरे TODO और DOING कार्यों की सूचना मिलती है जिनकी तारीख बीत चुकी है। आज के और आगे के कार्यों की सूचना नहीं मिलती।</string>
+    <string name="task_overdue_notification_permission_title">सूचनाएँ बंद हैं</string>
+    <string name="task_overdue_notification_permission_message">Android इस ऐप की सूचनाओं की अनुमति नहीं दे रहा है, इसलिए अतिदेय कार्य की सूचना नहीं मिल सकती। ऐप सेटिंग में सूचनाएँ चालू करें, फिर यह सेटिंग दोबारा चालू करें।</string>
     <string name="dashboard_title_daily_symbol_tile">एक वर्ष के आधार पर दिन के द्वारा प्रतीक के उपयोग को छानना</string>
     <string name="symbol_filter_picker_remove_guide_message">कम से कम एक प्रतीक का चयन करना होगा।</string>
     <string name="title_dialog_postcard_photo_option">फोटो काटना और फिल्टर सेटिंग्स</string>
@@ -1075,6 +1079,7 @@
     <string name="monthly_highlight_tag">{0,number} महीने पहले</string>
     <string name="notification_channel_name_dev">अधिसूचना परीक्षण</string>
     <string name="notification_channel_name_alarm">डायरी अनुसूची</string>
+    <string name="notification_channel_name_task">अतिदेय कार्य</string>
     <string name="notification_channel_name_upload">Google Drive अपलोड</string>
     <string name="notification_channel_name_download">Google Drive डाउनलोड</string>
     <string name="notification_channel_name_zip_helper">प्रबंधन ज़िप बैकअप</string>

@@ -1052,6 +1052,10 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="category_tasks">Tâche</string>
     <string name="task_symbol_top_order_title">Aligner les symboles de tâches en haut</string>
     <string name="task_symbol_top_order_description">Si le type de symbole de tâche est TODO ou DOING parmi les journaux auxquels il est appliqué, il est placé en haut de la liste.</string>
+    <string name="task_overdue_notification_title">Rappel des tâches en retard</string>
+    <string name="task_overdue_notification_description">Au lancement, les tâches TODO et DOING non terminées dont la date est passée sont signalées. Les tâches du jour ou à venir ne sont pas signalées.</string>
+    <string name="task_overdue_notification_permission_title">Les notifications sont désactivées</string>
+    <string name="task_overdue_notification_permission_message">Les notifications de cette application sont refusées par Android, une tâche en retard ne peut donc pas être signalée. Activez les notifications dans les paramètres de cette application, puis activez de nouveau ce réglage.</string>
     <string name="dashboard_title_daily_symbol_tile">Filtrage de l\'utilisation des symboles par jour sur un an</string>
     <string name="symbol_filter_picker_remove_guide_message">Au moins un symbole doit être sélectionné.</string>
     <string name="title_dialog_postcard_photo_option">Paramètres de recadrage et de filtre de photo</string>
@@ -1075,6 +1079,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="monthly_highlight_tag">{0,choice,1#il y a 1 mois|1&lt;il y a {0,number} mois}</string>
     <string name="notification_channel_name_dev">Test de notification</string>
     <string name="notification_channel_name_alarm">Calendrier du journal</string>
+    <string name="notification_channel_name_task">Tâches en retard</string>
     <string name="notification_channel_name_upload">Téléversement Google Drive</string>
     <string name="notification_channel_name_download">Téléchargement Google Drive</string>
     <string name="notification_channel_name_zip_helper">Gestion des sauvegardes ZIP</string>

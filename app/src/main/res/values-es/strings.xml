@@ -1052,6 +1052,10 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="category_tasks">Tarea</string>
     <string name="task_symbol_top_order_title">Alinear el símbolo de la tarea en la parte superior</string>
     <string name="task_symbol_top_order_description">Si el tipo de símbolo de tarea es TODO o DOING entre los diarios a los que se aplica el símbolo de tarea, se coloca en la parte superior de la lista.</string>
+    <string name="task_overdue_notification_title">Aviso de tareas vencidas</string>
+    <string name="task_overdue_notification_description">Al abrir la app se avisa de las tareas TODO y DOING sin terminar cuya fecha ya ha pasado. Las tareas de hoy o posteriores no se avisan.</string>
+    <string name="task_overdue_notification_permission_title">Las notificaciones están desactivadas</string>
+    <string name="task_overdue_notification_permission_message">Android no permite las notificaciones de esta aplicación, así que no se puede avisar de una tarea vencida. Activa las notificaciones en los ajustes de la aplicación y vuelve a activar este ajuste.</string>
     <string name="dashboard_title_daily_symbol_tile">Filtrado del uso de símbolos por día basado en un año</string>
     <string name="symbol_filter_picker_remove_guide_message">Debe seleccionarse al menos un símbolo.</string>
     <string name="title_dialog_postcard_photo_option">Configuración de filtro y recorte de fotos</string>
@@ -1075,6 +1079,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="monthly_highlight_tag">{0,choice,1#hace 1 mes|1&lt;hace {0,number} meses}</string>
     <string name="notification_channel_name_dev">Prueba de notificación</string>
     <string name="notification_channel_name_alarm">Horario del diario</string>
+    <string name="notification_channel_name_task">Tareas vencidas</string>
     <string name="notification_channel_name_upload">Subida a Google Drive</string>
     <string name="notification_channel_name_download">Descarga de Google Drive</string>
     <string name="notification_channel_name_zip_helper">Gestión de copia de seguridad ZIP</string>

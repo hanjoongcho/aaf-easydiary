@@ -1052,6 +1052,10 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="category_tasks">ᱠᱟᱹᱢᱤ</string>
     <string name="task_symbol_top_order_title">ᱪᱚᱛᱟᱱ ᱛᱮ ᱠᱟᱹᱢᱤ ᱪᱤᱱᱦᱟᱫ ᱥᱮᱴ ᱢᱮ</string>
     <string name="task_symbol_top_order_description">ᱡᱩᱫᱤ ᱠᱟᱹᱢᱤ ᱪᱤᱱᱦᱟᱹ ᱫᱚ TODO ᱟᱨ ᱵᱟᱝDOING ᱠᱟᱱᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱚᱱᱟ ᱫᱚ ᱞᱤᱥᱴ ᱨᱮᱭᱟᱜ ᱪᱮᱛᱟᱱ ᱯᱟᱦᱴᱟ ᱨᱮ ᱛᱟᱦᱮᱸᱱᱟ ᱾</string>
+    <string name="task_overdue_notification_title">ᱯᱟᱨᱚᱢ ᱟᱠᱟᱱ ᱠᱟᱹᱢᱤ ᱠᱷᱚᱵᱚᱨ</string>
+    <string name="task_overdue_notification_description">ᱮᱯ ᱠᱷᱩᱞᱟᱭ ᱡᱚᱠᱷᱚᱱ ᱡᱟᱦᱟᱸ TODO ᱟᱨ DOING ᱠᱟᱹᱢᱤ ᱨᱮᱭᱟᱜ ᱢᱟᱹᱦᱤᱛ ᱯᱟᱨᱚᱢ ᱟᱠᱟᱱᱟ ᱚᱱᱟ ᱠᱚ ᱠᱷᱚᱵᱚᱨ ᱮᱢᱚᱜᱼᱟ ᱾ ᱛᱮᱦᱮᱸᱧ ᱟᱨ ᱦᱤᱡᱩᱜ ᱠᱟᱱ ᱠᱟᱹᱢᱤ ᱠᱚ ᱵᱟᱝ ᱠᱷᱚᱵᱚᱨᱚᱜᱼᱟ ᱾</string>
+    <string name="task_overdue_notification_permission_title">ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱵᱚᱸᱫᱽ ᱢᱮᱱᱟᱜᱼᱟ</string>
+    <string name="task_overdue_notification_permission_message">ᱟᱱᱰᱨᱚᱭᱮᱰ ᱱᱚᱶᱟ ᱮᱯ ᱨᱮᱱᱟᱜ ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱵᱟᱭ ᱦᱮᱥᱮᱞ ᱮᱫᱟ ᱚᱱᱟᱛᱮ ᱯᱟᱨᱚᱢ ᱟᱠᱟᱱ ᱠᱟᱹᱢᱤ ᱠᱷᱚᱵᱚᱨ ᱵᱟᱝ ᱮᱢ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾ ᱮᱯ ᱥᱮᱴᱤᱝ ᱨᱮ ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱪᱟᱹᱞᱩ ᱠᱟᱛᱮ ᱟᱨᱦᱚᱸ ᱱᱚᱶᱟ ᱥᱮᱴᱤᱝ ᱪᱟᱹᱞᱩ ᱢᱮ ᱾</string>
     <string name="dashboard_title_daily_symbol_tile">ᱥᱮᱨᱢᱟ ᱨᱮᱭᱟᱜ ᱢᱤᱫ ᱫᱤᱱ ᱦᱤᱥᱟᱹᱵ ᱛᱮ ᱪᱤᱱᱦᱟᱹ ᱵᱮᱵᱷᱟᱨ ᱠᱚ ᱯᱷᱤᱞᱴᱚᱨᱚᱜ ᱠᱟᱱᱟ</string>
     <string name="symbol_filter_picker_remove_guide_message">ᱚᱛᱤ ᱠᱚᱢ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱪᱤᱱᱦᱟᱹ ᱱᱤᱦᱟᱹᱛᱤ ᱵᱟᱪᱷᱟᱣ ᱫᱚᱨᱠᱟᱨ ᱾</string>
     <string name="title_dialog_postcard_photo_option">ᱯᱷᱚᱴᱚ ᱜᱮᱫ ᱟᱨ ᱯᱷᱤᱞᱴᱚᱨ ᱥᱟᱡᱟᱣᱠᱚ</string>
@@ -1075,6 +1079,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="monthly_highlight_tag">{0,number} {0,choice,1#Month Ago|1&lt;Months Ago}</string>
     <string name="notification_channel_name_dev">ᱠᱷᱚᱵᱚᱨ ᱵᱤᱱᱤᱰ</string>
     <string name="notification_channel_name_alarm">ᱥᱟᱭᱨᱤ ᱥᱮᱰᱭᱩᱞ</string>
+    <string name="notification_channel_name_task">ᱯᱟᱨᱚᱢ ᱟᱠᱟᱱ ᱠᱟᱹᱢᱤ</string>
     <string name="notification_channel_name_upload">Google Drive ᱞᱟᱫᱮ</string>
     <string name="notification_channel_name_download">Google Drive ᱰᱟᱩᱱᱞᱚᱰ</string>
     <string name="notification_channel_name_zip_helper">ZIP ᱥᱟᱹᱣᱛᱤ ᱫᱚᱦᱚ ᱥᱮᱢᱵᱷᱲᱟᱣ</string>
