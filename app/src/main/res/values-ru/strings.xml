@@ -1363,6 +1363,9 @@
     <string name="schedule_backup_password_unreadable_restored_message">Сохранённый для этого восстановленного расписания пароль резервной копии не удалось открыть на этом устройстве, поэтому расписание отключено. Откройте настройки расписания, введите пароль резервной копии заново и включите расписание.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Требуется вход в Google Календарь</string>
     <string name="schedule_calendar_sync_sign_in_required_message">Расписание синхронизации календаря не смогло прочитать Google Календарь, так как на этом устройстве не выполнен вход в аккаунт Google. Войдите снова на экране Google Диска, и следующий запуск синхронизирует. Следующий запуск расписания остаётся запланированным.</string>
+    <string name="schedule_calendar_sync_complete_count">Событий календаря сохранено как записи дневника: %1$d.</string>
+    <string name="schedule_calendar_sync_complete_none">Синхронизация календаря завершена. Новых событий для добавления нет.</string>
+    <string name="schedule_calendar_sync_failed">Ошибка синхронизации календаря: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Требуется вход в Google</string>
     <string name="schedule_gms_backup_sign_in_required_message">Расписание резервного копирования Google Диска пропустило этот запуск, так как на этом устройстве не выполнен вход в аккаунт Google. Войдите снова на экране Google Диска, и следующий запуск загрузит резервную копию. Следующий запуск расписания остаётся запланированным.</string>
     <string name="schedule_calendar_sync_unsupported_title">Синхронизация календаря не поддерживается</string>

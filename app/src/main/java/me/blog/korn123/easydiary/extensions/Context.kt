@@ -333,9 +333,12 @@ val Context.applicationScope: CoroutineScope
  *   Alarm Extension
  *
  ***************************************************************************************************/
-fun Context.openNotification(alarm: AlarmDomain) {
+fun Context.openNotification(
+    alarm: AlarmDomain,
+    message: String? = null,
+) {
     val pendingIntent = getAlarmNotificationIntent(alarm)
-    val notification = getAlarmNotification(pendingIntent, alarm)
+    val notification = getAlarmNotification(pendingIntent, alarm, message)
     val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     notificationManager.notify(alarm.alarmId, notification)
 
@@ -934,6 +937,7 @@ suspend fun Context.rescheduleEnabledAlarmsNow(reportWhenBlocked: Boolean = fals
 fun Context.getAlarmNotification(
     pendingIntent: PendingIntent,
     alarm: AlarmDomain,
+    message: String? = null,
 ): Notification {
     // Create the NotificationChannel
     val importance = NotificationManager.IMPORTANCE_HIGH
@@ -970,7 +974,9 @@ fun Context.getAlarmNotification(
 
         AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC -> {
             largeIcon = BitmapFactory.decodeResource(resources, R.drawable.logo_google_calendar)
-            description = "Calendar schedule has been created as a diary."
+            // The run passes the result it counted - how many diaries the sync added, none, or why it failed.
+            // Without one the sync finished with nothing new to add.
+            description = message ?: getString(R.string.schedule_calendar_sync_complete_none)
         }
     }
     val builder =
