@@ -1363,6 +1363,7 @@
     <string name="schedule_backup_password_unreadable_restored_message">復元されたスケジュールに保存されたバックアップパスワードをこの端末で開けなかったため、スケジュールをオフにしました。スケジュール設定を開き、バックアップパスワードを再入力してスケジュールをオンにしてください。</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google カレンダーへの再ログインが必要です</string>
     <string name="schedule_calendar_sync_sign_in_required_message">この端末で Google アカウントにログインしていないため、カレンダー同期スケジュールは Google カレンダーを読み取れませんでした。Google ドライブ画面で再ログインすると、次回から同期されます。スケジュールの次回実行は予約されたままです。</string>
+    <string name="schedule_calendar_sync_in_progress">Google カレンダーの予定を同期しています...</string>
     <string name="schedule_calendar_sync_complete_count">%1$d件のカレンダー予定を日記として保存しました。</string>
     <string name="schedule_calendar_sync_complete_none">カレンダーの同期が完了しました。追加する新しい予定はありません。</string>
     <string name="schedule_calendar_sync_failed">カレンダーの同期に失敗しました: %1$s</string>

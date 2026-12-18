@@ -1363,6 +1363,7 @@
     <string name="schedule_backup_password_unreadable_restored_message">无法在此设备上打开此恢复的计划保存的备份密码，因此已关闭该计划。请打开计划设置，重新输入备份密码并开启该计划。</string>
     <string name="schedule_calendar_sync_sign_in_required_title">需要重新登录 Google 日历</string>
     <string name="schedule_calendar_sync_sign_in_required_message">此设备未登录 Google 账号，因此日历同步计划无法读取 Google 日历。请在 Google 云端硬盘界面重新登录，下次运行即可同步。该计划的下次运行仍已安排。</string>
+    <string name="schedule_calendar_sync_in_progress">正在同步 Google 日历日程...</string>
     <string name="schedule_calendar_sync_complete_count">已将 %1$d 个日历日程保存为日记。</string>
     <string name="schedule_calendar_sync_complete_none">日历同步完成。没有需要添加的新日程。</string>
     <string name="schedule_calendar_sync_failed">日历同步失败：%1$s</string>

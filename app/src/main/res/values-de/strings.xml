@@ -1363,6 +1363,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="schedule_backup_password_unreadable_restored_message">Das für diesen wiederhergestellten Zeitplan gespeicherte Backup-Passwort konnte auf diesem Gerät nicht geöffnet werden, daher wurde der Zeitplan deaktiviert. Öffne die Zeitplan-Einstellung, gib das Backup-Passwort erneut ein und aktiviere den Zeitplan.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google Kalender-Anmeldung erforderlich</string>
     <string name="schedule_calendar_sync_sign_in_required_message">Der Kalender-Synchronisierungsplan konnte Google Kalender nicht lesen, weil auf diesem Gerät kein Google-Konto angemeldet ist. Melde dich auf dem Google Drive-Bildschirm erneut an, dann synchronisiert der nächste Lauf. Der nächste Lauf des Zeitplans bleibt gebucht.</string>
+    <string name="schedule_calendar_sync_in_progress">Google Kalendertermine werden synchronisiert...</string>
     <string name="schedule_calendar_sync_complete_count">%1$d Kalendertermin(e) als Tagebucheinträge gespeichert.</string>
     <string name="schedule_calendar_sync_complete_none">Kalendersynchronisierung abgeschlossen. Keine neuen Termine hinzuzufügen.</string>
     <string name="schedule_calendar_sync_failed">Kalendersynchronisierung fehlgeschlagen: %1$s</string>

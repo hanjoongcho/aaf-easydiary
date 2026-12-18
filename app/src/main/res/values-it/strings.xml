@@ -1363,6 +1363,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_password_unreadable_restored_message">La password di backup salvata per questa programmazione ripristinata non può essere aperta su questo dispositivo, quindi la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Accesso a Google Calendar richiesto</string>
     <string name="schedule_calendar_sync_sign_in_required_message">La programmazione di sincronizzazione del calendario non ha potuto leggere Google Calendar perché su questo dispositivo non è connesso alcun account Google. Accedi di nuovo dalla schermata Google Drive: la prossima esecuzione sincronizzerà. La programmazione mantiene la prossima esecuzione.</string>
+    <string name="schedule_calendar_sync_in_progress">Sincronizzazione degli eventi di Google Calendar in corso...</string>
     <string name="schedule_calendar_sync_complete_count">%1$d evento/i del calendario salvato/i come voci del diario.</string>
     <string name="schedule_calendar_sync_complete_none">Sincronizzazione del calendario completata. Nessun nuovo evento da aggiungere.</string>
     <string name="schedule_calendar_sync_failed">Sincronizzazione del calendario non riuscita: %1$s</string>

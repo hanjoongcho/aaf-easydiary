@@ -13,6 +13,7 @@ import me.blog.korn123.easydiary.domain.model.Alarm as AlarmDomain
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.disableScheduleWithUnreadableBackupPassword
 import me.blog.korn123.easydiary.extensions.isScreenOn
+import me.blog.korn123.easydiary.extensions.openCalendarSyncProgressNotification
 import me.blog.korn123.easydiary.extensions.openNotification
 import me.blog.korn123.easydiary.extensions.openScheduleSignInRequiredNotification
 import me.blog.korn123.easydiary.extensions.reExecuteGmsBackup
@@ -101,6 +102,9 @@ class AlarmWorkExecutor(
                         return
                     }
 
+                    // The run has something to sync from here on, so it says so at once under the schedule's own
+                    // notification id. The result notification below replaces it when the sync ends.
+                    context.openCalendarSyncProgressNotification(alarm)
                     val calendarService =
                         authManager.getCalendarService(
                             context,

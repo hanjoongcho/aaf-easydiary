@@ -1363,6 +1363,7 @@
     <string name="schedule_backup_password_unreadable_restored_message">इस पुनर्स्थापित शेड्यूल के लिए सहेजा गया बैकअप पासवर्ड इस डिवाइस पर नहीं खोला जा सका, इसलिए शेड्यूल बंद कर दिया गया। शेड्यूल सेटिंग खोलें, बैकअप पासवर्ड फिर से दर्ज करें और शेड्यूल चालू करें।</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google Calendar में साइन इन आवश्यक है</string>
     <string name="schedule_calendar_sync_sign_in_required_message">कैलेंडर सिंक शेड्यूल Google Calendar को पढ़ नहीं सका क्योंकि इस डिवाइस पर कोई Google खाता साइन इन नहीं है। Google Drive स्क्रीन पर फिर से साइन इन करें, अगली बार सिंक हो जाएगा। शेड्यूल का अगला रन निर्धारित रहता है।</string>
+    <string name="schedule_calendar_sync_in_progress">Google Calendar के इवेंट सिंक किए जा रहे हैं...</string>
     <string name="schedule_calendar_sync_complete_count">%1$d कैलेंडर इवेंट डायरी प्रविष्टियों के रूप में सहेजे गए।</string>
     <string name="schedule_calendar_sync_complete_none">कैलेंडर सिंक पूरा हुआ। जोड़ने के लिए कोई नया इवेंट नहीं है।</string>
     <string name="schedule_calendar_sync_failed">कैलेंडर सिंक विफल रहा: %1$s</string>

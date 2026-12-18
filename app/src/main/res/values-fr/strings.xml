@@ -1363,6 +1363,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="schedule_backup_password_unreadable_restored_message">Le mot de passe de sauvegarde enregistré pour cette programmation restaurée n\'a pas pu être ouvert sur cet appareil ; la programmation a donc été désactivée. Ouvrez les réglages de programmation, saisissez à nouveau le mot de passe de sauvegarde et activez la programmation.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Connexion à Google Agenda requise</string>
     <string name="schedule_calendar_sync_sign_in_required_message">La programmation de synchronisation de l\'agenda n\'a pas pu lire Google Agenda car aucun compte Google n\'est connecté sur cet appareil. Reconnectez-vous depuis l\'écran Google Drive : la prochaine exécution se synchronisera. La programmation conserve sa prochaine exécution.</string>
+    <string name="schedule_calendar_sync_in_progress">Synchronisation des événements Google Agenda en cours...</string>
     <string name="schedule_calendar_sync_complete_count">%1$d événement(s) d\'agenda enregistré(s) comme entrées du journal.</string>
     <string name="schedule_calendar_sync_complete_none">Synchronisation de l\'agenda terminée. Aucun nouvel événement à ajouter.</string>
     <string name="schedule_calendar_sync_failed">Échec de la synchronisation de l\'agenda : %1$s</string>
