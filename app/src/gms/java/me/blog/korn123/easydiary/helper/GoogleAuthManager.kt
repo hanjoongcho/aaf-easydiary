@@ -291,8 +291,8 @@ class GoogleAuthManager(
     ) {
         var insertCount = 0
         val fromCalendar =
-            EasyDiaryUtils.getCalendarInstance(false, java.util.Calendar.MONTH, -1)
-        val toCalendar = EasyDiaryUtils.getCalendarInstance(true, java.util.Calendar.MONTH, 1)
+            EasyDiaryUtils.getCalendarInstance(false, java.util.Calendar.MONTH, -3)
+        val toCalendar = EasyDiaryUtils.getCalendarInstance(true, java.util.Calendar.MONTH, 3)
         val mTimeMin = DateTime(fromCalendar.timeInMillis)
         val mTimeMax = DateTime(toCalendar.timeInMillis)
 

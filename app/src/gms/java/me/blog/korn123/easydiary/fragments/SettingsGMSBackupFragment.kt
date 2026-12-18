@@ -859,9 +859,9 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                                     }
 
                                     val fromCalendar =
-                                        getCalendarInstance(false, java.util.Calendar.MONTH, -1)
+                                        getCalendarInstance(false, java.util.Calendar.MONTH, -3)
                                     val toCalendar =
-                                        getCalendarInstance(true, java.util.Calendar.MONTH, 1)
+                                        getCalendarInstance(true, java.util.Calendar.MONTH, 3)
                                     mTimeMin = DateTime(fromCalendar.timeInMillis)
                                     mTimeMax = DateTime(toCalendar.timeInMillis)
 

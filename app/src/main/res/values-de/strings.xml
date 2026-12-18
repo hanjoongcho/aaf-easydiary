@@ -1126,7 +1126,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="total_photo_count">Gesamtanzahl der Fotos</string>
     <string name="delete_unlinked_photo">Unverknüpfte Fotos löschen</string>
     <string name="delete_unlinked_photo_confirm_message">Möchtest du Fotos ohne Verknüpfungsinformationen aus dem Gerätespeicher löschen?\nAuch wenn sie aus dem Gerätespeicher gelöscht werden, sind sie möglicherweise noch in Google Drive oder anderen Backup-Dateien vorhanden.</string>
-    <string name="sync_google_calendar_event_title">[BETA] Google Kalender synchronisieren</string>
+    <string name="sync_google_calendar_event_title">Google Kalender synchronisieren</string>
     <string name="sync_google_calendar_event_summary">Ein Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
     <string name="quick_setting_title">[BETA] Schnell-Einstellungen</string>
     <string name="quick_setting_summary">Wenn du diese Option aktivierst, kannst du dein Gerät schütteln, um den Schnell-Einstellungsbildschirm zu öffnen.</string>

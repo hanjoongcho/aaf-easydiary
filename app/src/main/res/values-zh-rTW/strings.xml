@@ -1126,7 +1126,7 @@
     <string name="total_photo_count">總相片數</string>
     <string name="delete_unlinked_photo">刪除未連結的相片</string>
     <string name="delete_unlinked_photo_confirm_message">您是否希望從裝置儲存空間中刪除沒有連結資訊的相片？\n即使從裝置儲存空間中刪除，這些相片也不會從 Google Drive 或裝置上的其他備份檔案中刪除。</string>
-    <string name="sync_google_calendar_event_title">[BETA] 同步 Google 日曆</string>
+    <string name="sync_google_calendar_event_title">同步 Google 日曆</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日曆中登記的行程自動建立日記。已經同步過的行程將不會重複建立。</string>
     <string name="quick_setting_title">[BETA] 快速設定</string>
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>

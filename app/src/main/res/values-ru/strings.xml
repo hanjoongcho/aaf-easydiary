@@ -1126,7 +1126,7 @@
     <string name="total_photo_count">Общее количество фото</string>
     <string name="delete_unlinked_photo">Удалить несвязанные фото</string>
     <string name="delete_unlinked_photo_confirm_message">Хотите удалить фотографии без информации о связи из памяти устройства?\nДаже при удалении из памяти устройства они могут оставаться на Google Диске или в других резервных копиях.</string>
-    <string name="sync_google_calendar_event_title">[BETA] Синхронизация с Календарем Google</string>
+    <string name="sync_google_calendar_event_title">Синхронизация с Календарем Google</string>
     <string name="sync_google_calendar_event_summary">Дневник создается автоматически на основе расписания из Календаря Google. Уже синхронизированные события не будут дублироваться.</string>
     <string name="quick_setting_title">[BETA] Быстрые настройки</string>
     <string name="quick_setting_summary">Если вы включите эту опцию, вы можете встряхнуть устройство, чтобы открыть экран быстрых настроек.</string>

@@ -1126,7 +1126,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="total_photo_count">Número total de fotos</string>
     <string name="delete_unlinked_photo">Eliminar fotos no vinculadas</string>
     <string name="delete_unlinked_photo_confirm_message">¿Desea eliminar del almacenamiento del dispositivo las fotos que no tienen información de enlace?\nAunque se eliminen del almacenamiento del dispositivo, es posible que sigan existiendo en Google Drive u otros archivos de copia de seguridad.</string>
-    <string name="sync_google_calendar_event_title">[BETA] Sincronizar Google Calendar</string>
+    <string name="sync_google_calendar_event_title">Sincronizar Google Calendar</string>
     <string name="sync_google_calendar_event_summary">Se crea automáticamente un diario utilizando el horario registrado en Google Calendar. Los horarios ya sincronizados no se crearán adicionalmente.</string>
     <string name="quick_setting_title">[BETA] Configuración rápida</string>
     <string name="quick_setting_summary">Si habilita esta opción, puede agitar su dispositivo para abrir la pantalla de configuración rápida.</string>
