@@ -162,7 +162,7 @@ class DDayFragment : Fragment() {
      * that has passed, or a day still to come.
      */
     private fun DDay.toCardItem(): DDayCardItem {
-        val dateFormat = requireContext().config.storedDatetimeFormat().getDateKey()
+        val dateFormat = requireContext().storedDatetimeFormat().getDateKey()
         val targetDate = DateUtils.getDateStringFromTimeMillis(targetTimeStamp, dateFormat)
         // The same form as the date above, so the card still tells its own day apart from every other day.
         val today = DateUtils.getDateStringFromTimeMillis(System.currentTimeMillis(), dateFormat)
