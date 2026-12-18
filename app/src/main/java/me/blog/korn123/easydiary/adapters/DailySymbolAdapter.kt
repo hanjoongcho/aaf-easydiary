@@ -91,7 +91,9 @@ class DailySymbolAdapter(
 
             binding.symbolFlexbox.removeAllViews()
             symbolGroups.take(MAX_SYMBOL_KIND_COUNT).forEach { (symbolSequence, diaries) ->
-                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(activity.layoutInflater)
+                // Inflated against the flexbox so the chip keeps its own margin (dashboard_inner_card_margin); an
+                // inner card has no compat padding or card policy margin of its own any more (issue #454).
+                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(activity.layoutInflater, binding.symbolFlexbox, false)
                 FlavorUtils.initWeatherView(activity, partialDailySymbolBinding.dailySymbol, symbolSequence)
                 when (diaries.size > 1) {
                     true -> {

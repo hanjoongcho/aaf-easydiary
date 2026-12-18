@@ -1592,7 +1592,16 @@ fun Context.updateTextColors(
 fun Context.innerCardDarkenFactor(): Int = if (isColorLight(config.backgroundColor)) 2 else 2.unaryMinus()
 
 fun Context.updateDashboardInnerCard(cardView: CardView) {
-    cardView.setCardBackgroundColor(config.backgroundColor.darkenColor(innerCardDarkenFactor()))
+    // Only the dashboard inner cards (the `card_dashboard_inner` style and `card_dashboard_inner_tint`) take the flat
+    // primary tint of the dashboard (issue #454). The photo thumbnail cards of the main diary screen call this too
+    // and keep the inner card tone they have always had.
+    if (cardView is FixedCardView && cardView.dashboardInnerCard) {
+        cardView.setCardBackgroundColor(
+            DashboardInnerCardStyle.tintColor(config.backgroundColor, config.primaryColor, config.textColor),
+        )
+    } else {
+        cardView.setCardBackgroundColor(config.backgroundColor.darkenColor(innerCardDarkenFactor()))
+    }
 }
 
 fun Context.updateAppViews(

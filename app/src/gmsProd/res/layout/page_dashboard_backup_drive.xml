@@ -24,6 +24,7 @@
         <me.blog.korn123.easydiary.views.FixedCardView
             style="@style/card_dashboard_inner"
             android:layout_width="match_parent"
+            android:layout_margin="@dimen/dashboard_inner_card_margin"
             app:contentPadding="@dimen/dashboard_card_padding">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -62,6 +63,7 @@
         <me.blog.korn123.easydiary.views.FixedCardView
             style="@style/card_dashboard_inner"
             android:layout_width="match_parent"
+            android:layout_margin="@dimen/dashboard_inner_card_margin"
             app:contentPadding="@dimen/dashboard_card_padding">
 
             <androidx.constraintlayout.widget.ConstraintLayout

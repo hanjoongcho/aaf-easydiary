@@ -245,14 +245,19 @@
         <item name="applyCardBackgroundColor">true</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
     </style>
-    <style name="card_dashboard_inner">
+    <!-- The flat inner card of a dashboard card (issue #454): the 8dp corner, the 6% primary color tint and the
+         no shadow / no border look of the day segment cells of WritingTimeChart. The tint is a stored primary color
+         that cannot be written here, so it is set in code from DashboardInnerCardStyle by
+         Context.updateDashboardInnerCard when the view has dashboardInnerCard set. -->
+    <style name="card_dashboard_inner_tint">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="cardCornerRadius">@dimen/dashboard_card_radius_inner</item>
-        <item name="contentPadding">5dp</item>
-        <item name="fixedAppcompatPadding">true</item>
-        <item name="applyCardBackgroundColor">true</item>
+        <item name="fixedAppcompatPadding">false</item>
         <item name="dashboardInnerCard">true</item>
+    </style>
+    <style name="card_dashboard_inner" parent="card_dashboard_inner_tint">
+        <item name="contentPadding">5dp</item>
         <item name="android:foreground">?attr/selectableItemBackground</item>
     </style>
     <style name="text_popup_menu_item">

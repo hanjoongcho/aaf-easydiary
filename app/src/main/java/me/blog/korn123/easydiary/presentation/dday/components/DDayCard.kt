@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
+import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 
 /**
@@ -62,7 +63,7 @@ fun DdayCard(
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val backgroundColor = Color(config.backgroundColor)
     val textColor = Color(config.textColor)
-    val cardTint = ddayCardTint(backgroundColor, Color(config.primaryColor), textColor)
+    val cardTint = DashboardInnerCardStyle.tint(backgroundColor, Color(config.primaryColor), textColor)
 
     Box(
         modifier =
@@ -194,28 +195,6 @@ private fun DdayStatusBadge(
 }
 
 /**
- * The tint of a D-Day card: the flat tint of the day segment cells of the reference `WritingTimeChart` (issue #454),
- * the primary color at 6% alpha, which is drawn over the background of the dashboard card the D-Day card stands in.
- *
- * The Dark preset has a black primary color (`#000000`) on a near-gray background (`#464646`), and 6% of black over
- * it moves the surface by only a few levels (`#464646` -> `#424242`), so the card would have no edge at all without
- * the shadow and the border it used to carry. When the primary color is that dark and the background is dark as
- * well, the tint is taken from the text color instead, which lifts the card the way the primary color tint does on
- * the light presets (`#464646` -> `#4D4D4D` on Dark). A dark primary color on a light background, such as Brown
- * (`#5D4037` on `#F2ECDF`), still tints with the primary color.
- */
-private fun ddayCardTint(
-    backgroundColor: Color,
-    primaryColor: Color,
-    textColor: Color,
-): Color {
-    val isDarkBackground = backgroundColor.luminance() < DARK_CARD_LUMINANCE
-    val isDarkPrimary = primaryColor.luminance() < DARK_PRIMARY_LUMINANCE
-    val tintColor = if (isDarkBackground && isDarkPrimary) textColor else primaryColor
-    return tintColor.copy(alpha = CARD_TINT_ALPHA)
-}
-
-/**
  * The color the state of a D-Day is written in on the card it is drawn on.
  *
  * A red, orange or green that reads on a light card turns muddy on the near-gray background of a dark theme, the way
@@ -227,22 +206,13 @@ private fun ddayStatusColor(
     highlight: DDayHighlight,
     backgroundColor: Color,
 ): Color {
-    val isDarkBackground = backgroundColor.luminance() < DARK_CARD_LUMINANCE
+    val isDarkBackground = backgroundColor.luminance() < DashboardInnerCardStyle.DARK_BACKGROUND_LUMINANCE
     return when (highlight) {
         DDayHighlight.ELAPSED -> if (isDarkBackground) STATUS_RED_ON_DARK else STATUS_RED
         DDayHighlight.TODAY -> if (isDarkBackground) STATUS_ORANGE_ON_DARK else STATUS_ORANGE
         DDayHighlight.UPCOMING -> if (isDarkBackground) STATUS_GREEN_ON_DARK else STATUS_GREEN
     }
 }
-
-/** `SEGMENT_CELL_TINT_ALPHA` of the reference `WritingTimeChart` cells: the flat primary color tint of an inner card. */
-private const val CARD_TINT_ALPHA = 0.06F
-
-/**
- * A primary color this dark (the black of the Dark preset is 0, Brown `#5D4037` is about 0.06) cannot tint a dark
- * background at 6% alpha, so it falls back to the text color tint on a dark background.
- */
-private const val DARK_PRIMARY_LUMINANCE = 0.05F
 
 /** The gap a card keeps around itself; kept inside the card's own width so the wrap and the horizontal list keep it. */
 private val CARD_MARGIN = 6.dp
@@ -280,9 +250,6 @@ private val STATUS_DOT_SPACING = 4.dp
 private val STATUS_BADGE_HORIZONTAL_PADDING = 8.dp
 private val STATUS_BADGE_VERTICAL_PADDING = 2.dp
 private const val STATUS_BADGE_TINT_ALPHA = 0.14F
-
-/** A background this dark would swallow the colors of the three states, and a primary tint of a dark primary color. */
-private const val DARK_CARD_LUMINANCE = 0.35F
 
 /** `bg_circle_red`, `bg_circle_orange` and `bg_circle_green`, deepened enough to be read as text on a light card. */
 private val STATUS_RED = Color(0xFFD32F2F)

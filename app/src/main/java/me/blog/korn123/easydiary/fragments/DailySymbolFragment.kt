@@ -246,7 +246,9 @@ class DailySymbolFragment : Fragment() {
             selectedSymbolFlexBox.removeAllViews()
 
             config.selectedSymbols.split(",").map { sequence ->
-                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(layoutInflater)
+                // Inflated against the flexbox so the chip keeps its own margin (dashboard_inner_card_margin); an
+                // inner card has no compat padding or card policy margin of its own any more (issue #454).
+                val partialDailySymbolBinding = PartialDailySymbolBinding.inflate(layoutInflater, selectedSymbolFlexBox, false)
                 FlavorUtils.initWeatherView(
                     requireContext(),
                     partialDailySymbolBinding.dailySymbol,
