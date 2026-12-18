@@ -1,0 +1,7 @@
+Widget : Markdown ☑/☐, date/heure, futurs masqués, actualisation immédiate
+Journal chiffré : avis traduit au lieu d'ENC2:, sans compteur
+Tableau de bord : cartes teintées 8dp ; journal à jour après édition
+Carte D-Day : police de l'app (date, badge 70%) et format de date
+Démarrage selon l'icône de lanceur ; nouveau thème Brown
+Tâches en retard : réglage propre ; notifications au lancement/copies
+Sélecteur de symboles au-dessus du clavier ; FAQ en coréen/chinois

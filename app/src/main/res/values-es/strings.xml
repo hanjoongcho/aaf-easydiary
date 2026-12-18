@@ -840,6 +840,17 @@
         Ranking, gráficos y copias pasan de una tarjeta a la vez
     </string>
 
+    <string name="release_361" formatted="false">
+        v1.4.361.202612180 / 2026.12.18\n
+        Widget: Markdown ☑/☐, formato fecha/hora, futuros ocultos, refresco\n
+        Diario cifrado: aviso traducido, no ENC2:, sin chip de caracteres\n
+        Panel: tarjetas con tinte plano 8dp; diario se actualiza al editar\n
+        D-Day: fuente de la app (fecha, badge 70%) y formato guardado\n
+        Inicio sigue el icono de launcher elegido; nuevo tema Brown\n
+        Tareas vencidas: ajuste propio; permiso de notificaciones al iniciar/copias\n
+        Selector de símbolos encima del teclado; FAQ en coreano y chino
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -840,6 +840,17 @@
         Classement, graphiques, sauvegardes : une carte à la fois
     </string>
 
+    <string name="release_361" formatted="false">
+        v1.4.361.202612180 / 2026.12.18\n
+        Widget : Markdown ☑/☐, date/heure, futurs masqués, actualisation immédiate\n
+        Journal chiffré : avis traduit au lieu d\'ENC2:, sans compteur\n
+        Tableau de bord : cartes teintées 8dp ; journal à jour après édition\n
+        Carte D-Day : police de l\'app (date, badge 70%) et format de date\n
+        Démarrage selon l\'icône de lanceur ; nouveau thème Brown\n
+        Tâches en retard : réglage propre ; notifications au lancement/copies\n
+        Sélecteur de symboles au-dessus du clavier ; FAQ en coréen/chinois
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

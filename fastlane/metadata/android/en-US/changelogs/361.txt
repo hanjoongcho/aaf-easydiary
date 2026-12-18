@@ -1,0 +1,7 @@
+Widget: ☑/☐ Markdown tasks, date/time format, future hidden, auto refresh
+Encrypted diary: localized notice instead of ENC2:, no count chip
+Dashboard cards: flat 8dp tint, diary card refreshes after edits
+D-Day card: app font size (date, badge 70%) and stored date format
+Splash matches the chosen launcher icon; new Brown theme preset
+Overdue task setting; notification permission at launch, backup, restore
+Symbol picker stays above keyboard; Korean/Chinese FAQ

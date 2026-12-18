@@ -840,6 +840,17 @@
         Dashboard rows page one card at a time
     </string>
 
+    <string name="release_361" formatted="false">
+        v1.4.361.202612180 / 2026.12.18\n
+        Widget: ☑/☐ Markdown tasks, date/time format, future hidden, auto refresh\n
+        Encrypted diary: localized notice instead of ENC2:, no count chip\n
+        Dashboard cards: flat 8dp tint, diary card refreshes after edits\n
+        D-Day card: app font size (date, badge 70%) and stored date format\n
+        Splash matches the chosen launcher icon; new Brown theme preset\n
+        Overdue task setting; notification permission at launch, backup, restore\n
+        Symbol picker stays above keyboard; Korean/Chinese FAQ
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

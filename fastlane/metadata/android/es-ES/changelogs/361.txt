@@ -1,0 +1,7 @@
+Widget: Markdown ☑/☐, formato fecha/hora, futuros ocultos, refresco
+Diario cifrado: aviso traducido, no ENC2:, sin chip de caracteres
+Panel: tarjetas con tinte plano 8dp; diario se actualiza al editar
+D-Day: fuente de la app (fecha, badge 70%) y formato guardado
+Inicio sigue el icono de launcher elegido; nuevo tema Brown
+Tareas vencidas: ajuste propio; permiso de notificaciones al iniciar/copias
+Selector de símbolos encima del teclado; FAQ en coreano y chino

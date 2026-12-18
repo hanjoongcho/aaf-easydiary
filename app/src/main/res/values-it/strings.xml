@@ -840,6 +840,17 @@
         Classifica, grafici e backup: una scheda alla volta
     </string>
 
+    <string name="release_361" formatted="false">
+        v1.4.361.202612180 / 2026.12.18\n
+        Widget: Markdown ☑/☐, formato data/ora, futuri nascosti, refresh\n
+        Diario criptato: avviso tradotto, non ENC2:, senza chip caratteri\n
+        Dashboard: schede tinte 8dp; diario aggiornato dopo modifica\n
+        Scheda D-Day: carattere dell\'app (data, badge 70%) e formato data\n
+        Avvio nel colore dell\'icona launcher; nuovo tema Brown\n
+        Attività scadute: impostazione propria; permesso notifiche all\'avvio/backup\n
+        Selettore simboli sopra la tastiera; FAQ in coreano e cinese
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

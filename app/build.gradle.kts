@@ -48,7 +48,7 @@ configure<ApplicationExtension> {
         // F-Droid 의 checkupdates 봇은 이 파일에 적힌 versionCode/versionName 리터럴을 읽는다.
         // 변수로 빼면 버전을 파싱하지 못해 MR 이 생성되지 않으므로 이 두 줄은 리터럴로 유지한다.
         versionCode = 361
-        versionName = "1.4.361.202612xx0"
+        versionName = "1.4.361.202612180"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // 앱 이름은 매니페스트가 `${appLabel}` 로 받는다. 기본값은 기존과 같은 `@string/app_name` 이고,
         // CI 빌드(-PciBuild=true)에서만 아래 foss 플레이버가 접미사를 붙인 이름으로 바꾼다.

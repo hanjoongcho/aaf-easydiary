@@ -840,6 +840,17 @@
         Rangliste, Diagramme und Sicherungen: eine Karte je Wisch
     </string>
 
+    <string name="release_361" formatted="false">
+        v1.4.361.202612180 / 2026.12.18\n
+        Widget: Markdown ☑/☐, Datum/Zeit-Format, Zukunft ausblenden, sofort neu\n
+        Verschlüsseltes Tagebuch: Hinweis statt ENC2:, ohne Zeichenzähler\n
+        Dashboard-Karten 8dp flach; Tagebuchkarte neu nach Bearbeitung\n
+        D-Day: App-Schrift (Datum, Badge 70%) und Datumsformat\n
+        Splash folgt dem gewählten Launcher-Symbol; neues Brown-Theme\n
+        Überfällige Aufgaben: eigene Option; Benachrichtigung bei Start/Backup\n
+        Symbol-Picker über der Tastatur; FAQ auf Koreanisch/Chinesisch
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
