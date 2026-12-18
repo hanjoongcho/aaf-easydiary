@@ -5,6 +5,17 @@ on:
   pull_request:
     branches:
       - develop
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.agents/**'
+      - 'data/**'
+      - 'fastlane/metadata/**'
+      - 'metadata/**'
+      - 'screenshots/**'
+      - 'LICENSE'
+      - '.editorconfig'
+      - '.github/FUNDING.yml'
 
 permissions:
   contents: read
