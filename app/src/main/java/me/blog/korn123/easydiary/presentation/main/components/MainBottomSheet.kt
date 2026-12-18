@@ -4,6 +4,8 @@ import android.content.Intent
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -143,6 +145,13 @@ fun MainBottomSheet(
                             context.config.primaryColor,
                         ),
                         shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
+                    ).clickable(
+                        // Swallows taps on the sheet's own background so they do not pass through the ComposeView to the
+                        // diary card of the RecyclerView behind it. Buttons, chips, the search input and the scrollers
+                        // inside the sheet still take their own touches.
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
                     ).onGloballyPositioned { coordinates ->
                         val heightDp = with(density) { coordinates.size.height.toDp() }
                         onHeightChanged(heightDp)
