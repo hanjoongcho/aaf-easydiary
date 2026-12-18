@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -286,7 +287,9 @@ fun MainBottomSheet(
                             if (disableFutureDiary) {
                                 Color(context.config.primaryColor)
                             } else {
-                                Color(context.config.primaryColor).copy(alpha = 0.45f)
+                                Color(context.config.primaryColor)
+                                    .copy(alpha = 0.45f)
+                                    .compositeOver(Color(context.config.backgroundColor))
                             },
                     ) {
                         onToggleFutureDiary()
