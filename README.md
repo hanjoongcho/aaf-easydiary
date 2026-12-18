@@ -52,7 +52,7 @@ Attach several tags to a single entry, keep the tag list tidy, and filter the wh
 ### 🎯 A face for every kind of day
 Nine families — weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags — and about 300 built-in symbols among them. One look at the list tells you what kind of day it was. (The FOSS build carries the weather and task families.)
 
-Your own pictures can join them: register a photo or an icon as a custom symbol, add it to a category in the symbol picker, then rename, move or delete it there. Custom symbols appear alongside the standard list from the next release onward.
+Your own pictures can join them: register a photo or an icon as a custom symbol, add it to a category in the symbol picker, then rename, move or delete it there. Custom symbols have appeared alongside the standard symbols since [v1.4.359](https://github.com/hanjoongcho/aaf-easydiary/releases/tag/v1.4.359.202612110).
 
 ### 📊 The dashboard keeps the score
 Lifetime, last 30 days and last 7 days rankings of symbols and tags, a writing streak with a heatmap, a diary tree, a D-Day counter (BETA) and "On This Day" — all on one screen.
@@ -81,7 +81,7 @@ When in the day you write, how much each symbol is used, and the top 10 tags. Th
 ### 💾 Back it up, lock it up, bring it back
 Back up the database, tags, custom symbols, schedules and attached photos to the app's own storage or a folder you pick — optionally as a password-protected (AES-256) ZIP — and restore them from there. The Google Play build also backs these up to Google Drive.
 
-Backup and restore, the app lock, symbols and tags, and schedules are described in detail in the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
+What each backup path carries and how to restore from it is described in **[Backup and Restore](https://github.com/hanjoongcho/aaf-easydiary/wiki/Backup-and-Restore)**. The app lock, symbols and tags, and schedules are on the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Previews (v1.4.360.202612150 ~ Present)
 ### Overview
@@ -210,7 +210,7 @@ Signing keys (`local.properties`), requirements, per-flavor icon lists and build
 The rest of the documentation, including backup and lock details, is at the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
 ## Translation
-Special thanks to everyone who helped translate this app. Currently supported languages include the 12 locales below, and the AI-assisted text in each of them is maintained with Pickle (AI assistant) and Gemini (AI assistant):
+Special thanks to everyone who helped translate this app. The app ships in the 12 languages below; its text lives in 13 `strings.xml` resources — these 12 plus the default `values` (English) — as [CONTRIBUTING.md](CONTRIBUTING.md#ui-strings-and-the-13-locales) describes. The AI-assisted text in each language is maintained with Pickle (AI assistant) and Gemini (AI assistant):
 
 | Language | Resource | Contributors |
 | --- | --- | --- |
@@ -228,7 +228,8 @@ Special thanks to everyone who helped translate this app. Currently supported la
 | Spanish | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## Contributing
-* [Contributing](CONTRIBUTING.md)
+* [Contributing](CONTRIBUTING.md) — the contribution rules; pull requests go to the `develop` branch, not to `master`.
+* [Build Guide](./docs/build-guide.en.md) — how to build the app and run its tests before you open one.
 
 ## License
 

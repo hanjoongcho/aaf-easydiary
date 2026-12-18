@@ -52,7 +52,7 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 ### 🎯 오늘 하루에 어울리는 표정 하나
 날씨·기분·일상·할 일·음식·여가·풍경·기호·국기 9개 계열에 약 300종의 기본 심벌이 있어요. 목록만 봐도 그날이 어떤 날이었는지 감이 와요. (FOSS 빌드는 날씨·할 일 계열만 담아요.)
 
-직접 찍은 사진이나 아이콘도 커스텀 심벌로 등록할 수 있어요. 심벌 선택 화면에서 카테고리별로 추가하고 이름·위치를 바꾸거나 삭제하면 되고, 다음 배포부터는 기본 심벌 목록과 나란히 표시돼요.
+직접 찍은 사진이나 아이콘도 커스텀 심벌로 등록할 수 있어요. 심벌 선택 화면에서 카테고리별로 추가하고 이름·위치를 바꾸거나 삭제하면 되고, 커스텀 심벌은 [v1.4.359](https://github.com/hanjoongcho/aaf-easydiary/releases/tag/v1.4.359.202612110)부터 기본 심벌과 나란히 표시돼요.
 
 ### 📊 대시보드가 알아서 세어 줘요
 전체·지난 30일·지난 7일 기준 심벌과 태그 순위, 히트맵이 딸린 연속 기록, 일기 트리, D-Day(BETA), ‘과거의 오늘’이 한 화면에 모여 있어요.
@@ -81,7 +81,7 @@ PIN 번호나 지문 인식이 일기와, 폰을 든 다른 사람 사이를 갈
 ### 💾 백업하고, 잠그고, 다시 꺼내요
 데이터베이스·태그·커스텀 심벌·스케줄·첨부 사진을 앱 내부 저장소나 고른 폴더로 백업하고 거기서 복원해요. 원하면 비밀번호를 건 AES-256 ZIP으로 암호화할 수 있고, Google Play 빌드는 Google Drive 백업도 지원해요.
 
-백업 및 복구, 잠금, 심벌·태그, 스케줄은 **[위키 홈](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에 자세히 정리되어 있습니다.
+백업마다 무엇이 담기고 어떻게 복원하는지는 **[백업 및 복원](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B0%B1%EC%97%85-%EB%B0%8F-%EB%B3%B5%EC%9B%90)** 문서에 자세히 정리되어 있어요. 잠금, 심벌·태그, 스케줄은 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있어요.
 
 ## 미리보기 (v1.4.360.202612150 ~ 현재)
 ### 개요
@@ -210,7 +210,7 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 백업·잠금 등 나머지 문서는 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있습니다.
 
 ## 번역
-이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 지원되는 언어는 아래 12개이며, 각 언어의 AI 보조 번역은 피클 (AI 비서)과 제미나이 (AI 비서)가 함께 반영했습니다:
+이 앱의 번역에 도움을 주신 모든 분들께 진심으로 감사드립니다. 앱은 아래 12개 언어로 제공되고, 화면 문구는 이 12개 언어와 기본 `values`(영어)까지 13개 `strings.xml` 리소스로 관리합니다([CONTRIBUTING.md](CONTRIBUTING.md#ui-strings-and-the-13-locales) 참고). 각 언어의 AI 보조 번역은 피클 (AI 비서)과 제미나이 (AI 비서)가 함께 반영했습니다:
 
 | 언어 | 리소스 | 기여자 |
 | --- | --- | --- |
@@ -228,7 +228,8 @@ FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없
 | 스페인어 | [strings.xml](https://github.com/hanjoongcho/aaf-easydiary/blob/master/app/src/main/res/values-es/strings.xml) | [Khahory](https://github.com/Khahory) |
 
 ## 기여하기
-* [기여 가이드](CONTRIBUTING.md)
+* [기여 가이드](CONTRIBUTING.md) — 기여 규칙 전체. 풀 리퀘스트는 `master`가 아니라 `develop` 브랜치로 보냅니다.
+* [빌드 가이드](./docs/build-guide.ko.md) — 풀 리퀘스트를 열기 전에 앱을 빌드하고 테스트하는 방법입니다.
 
 ## 라이선스
 
