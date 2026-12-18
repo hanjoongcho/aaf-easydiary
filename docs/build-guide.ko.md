@@ -154,7 +154,7 @@ APK는 `app/build/outputs/apk/gmsDev/debug/`와 `app/build/outputs/apk/gmsProd/r
 
 ## 지속적 통합
 
-`.github/workflows/foss-release-ci.yml`이 `develop` 대상 풀 리퀘스트마다 JDK 21에서 `./gradlew assembleFossRelease -PciBuild=true`를 빌드하고 APK를 빌드 산출물로 올립니다. SDK를 설치하지 않고도 풀 리퀘스트의 FOSS 빌드를 확인할 수 있습니다. `-PciBuild=true`는 키스토어가 없을 때 디버그 키로 서명하고, 애플리케이션 ID에 `.ci.foss`를, 버전 이름에 `-ci.foss`를 붙여 산출물이 Google Play판 앱과 나란히 설치되게 합니다.
+`.github/workflows/foss-release-ci.yml`은 `develop` 대상 풀 리퀘스트 가운데 빌드가 읽는 파일을 바꾼 경우에 JDK 21에서 `./gradlew assembleFossRelease -PciBuild=true`를 빌드하고 APK를 빌드 산출물로 올립니다. SDK를 설치하지 않고도 풀 리퀘스트의 FOSS 빌드를 확인할 수 있습니다. 바꾼 파일이 모두 워크플로의 `paths-ignore` 목록 — 문서, 에이전트 스킬, 스토어 메타데이터와 이미지 — 에 해당하는 풀 리퀘스트는 실행되지 않으며, 그래도 빌드가 필요하면 Actions에서 *FOSS Release CI* → *Run workflow*로 직접 실행합니다. `-PciBuild=true`는 키스토어가 없을 때 디버그 키로 서명하고, 애플리케이션 ID에 `.ci.foss`를, 버전 이름에 `-ci.foss`를 붙여 산출물이 Google Play판 앱과 나란히 설치되게 합니다.
 
 ## Room 스키마
 
