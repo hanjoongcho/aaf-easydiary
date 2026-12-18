@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.zhpan.bannerview.BannerViewPager
 import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
@@ -128,16 +127,6 @@ class DiaryFragment : Fragment() {
                         },
                     )
                 }
-                registerOnPageChangeCallback(
-                    object : OnPageChangeCallback() {
-                        override fun onPageSelected(position: Int) {
-                            super.onPageSelected(position)
-                            Handler(Looper.getMainLooper()).postDelayed({
-                                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
-                            }, 300)
-                        }
-                    },
-                )
                 create()
             }
     }
@@ -161,8 +150,17 @@ class DiaryFragment : Fragment() {
             diaryList.clear()
             diaryList.addAll(filteredDiaries)
             binding.layoutDiaryContainer.visibility = if (diaryList.isNotEmpty()) View.VISIBLE else View.GONE
-            bannerDiary.data.clear()
-            bannerDiary.addData(diaryList)
+            // refreshData() replaces the adapter data, resets the current page and refreshes the indicator,
+            // so a diary written or edited is shown as soon as the dashboard returns instead of on the next swipe.
+            bannerDiary.refreshData(diaryList)
+            // In loop mode the visible pages sit around position 5000 (MAX_VALUE / 2), while the adapter's
+            // setData() inside refreshData() only notifies positions 0..size-1, so those bound ViewHolders
+            // keep the old diary. Posting here runs right after refreshData()'s own post (FIFO), once
+            // setData/resetCurrentItem/refreshIndicator have finished, and rebinds the current loop page and
+            // its neighbours.
+            bannerDiary.post {
+                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
+            }
         }
     }
 }
