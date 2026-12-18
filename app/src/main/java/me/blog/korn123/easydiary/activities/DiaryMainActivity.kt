@@ -447,9 +447,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             // The reading screen asks for the tags it was sent (or the one `#tag` chip it tapped) as a LongArray
             // (issue #463). NO_TAG_ID only marks an empty legacy value and never names a stored tag.
             val tagIds =
-                intent
-                    .getLongArrayExtra(TagPickerConstants.SELECTED_TAG_IDS)
-                    .orEmpty()
+                (intent.getLongArrayExtra(TagPickerConstants.SELECTED_TAG_IDS) ?: longArrayOf())
                     .filter { it != TagPickerConstants.NO_TAG_ID }
                     .toSet()
             diaryViewModel.setTagFilters(tagIds)
