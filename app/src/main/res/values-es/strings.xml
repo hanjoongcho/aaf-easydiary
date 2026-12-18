@@ -1364,6 +1364,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_exact_alarm_permission_toggle_message">Android no permite alarmas exactas a Easy Diary, así que esta programación no se ejecuta a la hora que fijaste. Permite las alarmas exactas a Easy Diary en los ajustes del sistema y luego activa la programación.</string>
     <string name="schedule_notification_permission_required_title">Se requiere permiso de notificaciones</string>
     <string name="schedule_notification_permission_required_message">Android no permite las notificaciones de Easy Diary, así que una programación que se ejecuta no puede avisarte. Permite las notificaciones de Easy Diary en los ajustes del sistema y las programaciones volverán a avisar de sus ejecuciones.</string>
+    <string name="backup_notification_permission_message">Android no permite las notificaciones de Easy Diary, así que una copia de seguridad o recuperación no puede mostrar su progreso. Permite las notificaciones de Easy Diary en los ajustes del sistema e inténtalo de nuevo.</string>
     <string name="symbol_filter_picker_title">Selector de símbolos</string>
     <string name="symbol_filter_picker_confirm">Confirmar</string>
     <string name="symbol_filter_picker_remove">Quitar símbolo</string>

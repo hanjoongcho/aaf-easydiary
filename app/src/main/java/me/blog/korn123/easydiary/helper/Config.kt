@@ -222,6 +222,14 @@ class Config(
         get() = prefs.getBoolean(SETTING_TASK_OVERDUE_NOTIFICATION, false)
         set(enableTaskOverdueNotification) = prefs.edit { putBoolean(SETTING_TASK_OVERDUE_NOTIFICATION, enableTaskOverdueNotification) }
 
+    /**
+     * Whether the one-time notification permission request has been made at launch. Kept out of the settings backup:
+     * a restore on a new device asks once there, the way a fresh install does.
+     */
+    var postNotificationsRequested: Boolean
+        get() = prefs.getBoolean(PREF_POST_NOTIFICATIONS_REQUESTED, false)
+        set(postNotificationsRequested) = prefs.edit { putBoolean(PREF_POST_NOTIFICATIONS_REQUESTED, postNotificationsRequested) }
+
     var selectedSymbols: String
         get() = prefs.getString(SETTING_SELECTED_SYMBOLS, SELECTED_SYMBOLS_DEFAULT)!!
         set(selectedSymbols) = prefs.edit { putString(SETTING_SELECTED_SYMBOLS, selectedSymbols) }

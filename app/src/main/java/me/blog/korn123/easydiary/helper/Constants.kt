@@ -648,6 +648,12 @@ const val SETTING_ENABLE_ELAPSED_DAYS = "setting_enable_elapsed_days"
  * meant to finish is not left on the list unnoticed. Today's tasks and the ones ahead are not announced.
  */
 const val SETTING_TASK_OVERDUE_NOTIFICATION = "setting_task_overdue_notification"
+
+/**
+ * Whether the one-time `POST_NOTIFICATIONS` request of the launch has already been made, so a refused launch request
+ * is not brought up on every start. A feature that needs a notification explains the state when it runs instead.
+ */
+const val PREF_POST_NOTIFICATIONS_REQUESTED = "pref_post_notifications_requested"
 const val SETTING_TASK_SYMBOL_TOP_ORDER = "setting_task_symbol_top_order"
 const val SETTING_SELECTED_SYMBOLS = "setting_selected_symbols"
 const val SETTING_ENABLE_REVIEW_FLOW = "setting_enable_review_flow"
