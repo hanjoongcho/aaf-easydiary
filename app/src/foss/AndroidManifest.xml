@@ -4,7 +4,7 @@
         android:allowBackup="true"
         android:name=".helper.EasyDiaryApplication"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="${appLabel}"
         android:supportsRtl="true"
         android:theme="@style/SplashScreenTheme">
     </application>
