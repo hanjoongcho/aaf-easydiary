@@ -76,7 +76,8 @@ configure<ApplicationExtension> {
                 applicationIdSuffix = ".ci.foss"
                 versionNameSuffix = "-ci.foss"
                 // 나란히 설치했을 때 앱 목록·런처에서 어느 쪽이 CI 빌드인지 보이도록 이름에 접미사를 붙인다.
-                manifestPlaceholders["appLabel"] = "Easy Diary (ci.foss)"
+                // 로케일별 `app_name_ci` 리소스가 각 언어의 `app_name` 뒤에 " (ci.foss)"를 붙인 이름을 제공한다.
+                manifestPlaceholders["appLabel"] = "@string/app_name_ci"
             }
         }
         create("lab") {
