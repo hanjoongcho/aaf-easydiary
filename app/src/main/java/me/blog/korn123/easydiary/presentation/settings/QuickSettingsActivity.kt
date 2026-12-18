@@ -48,6 +48,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isGmsOrLabFlavor
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.photoHighlightManager
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.AlarmConstants
@@ -260,7 +261,10 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
                                 workMode = AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC,
                                 label = "Quick Settings",
                             )
-                        AlarmWorkExecutor(this@QuickSettingsActivity).run { executeWork(alarm) }
+                        // The sync runs in the background and reports its result in a notification, so the card says
+                        // at once that the tap did something instead of leaving the screen unchanged until it ends.
+                        context.makeToast(getString(R.string.schedule_calendar_sync_in_progress))
+                        AlarmWorkExecutor(this@QuickSettingsActivity).executeWork(alarm)
                     }
                 }
             }

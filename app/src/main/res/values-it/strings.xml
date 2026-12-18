@@ -1126,8 +1126,8 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="total_photo_count">Numero totale di foto</string>
     <string name="delete_unlinked_photo">Elimina foto non collegate</string>
     <string name="delete_unlinked_photo_confirm_message">Vuoi eliminare dalla memoria del dispositivo le foto che non hanno informazioni di collegamento?\nAnche se eliminate dalla memoria del dispositivo, potrebbero esistere ancora su Google Drive o in altri file di backup.</string>
-    <string name="sync_google_calendar_event_title">[BETA] Sincronizza Google Calendar</string>
-    <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi registrati in Google Calendar. Gli eventi già sincronizzati non verranno creati ulteriormente.</string>
+    <string name="sync_google_calendar_event_title">Sincronizza Google Calendar</string>
+    <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
     <string name="quick_setting_title">[BETA] Impostazioni rapide</string>
     <string name="quick_setting_summary">Se abiliti questa opzione, puoi scuotere il dispositivo per aprire la schermata delle impostazioni rapide.</string>
     <string name="button_new_entry">Nuova voce</string>
@@ -1363,6 +1363,10 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_backup_password_unreadable_restored_message">La password di backup salvata per questa programmazione ripristinata non può essere aperta su questo dispositivo, quindi la programmazione è stata disattivata. Apri le impostazioni della programmazione, inserisci di nuovo la password di backup e attiva la programmazione.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Accesso a Google Calendar richiesto</string>
     <string name="schedule_calendar_sync_sign_in_required_message">La programmazione di sincronizzazione del calendario non ha potuto leggere Google Calendar perché su questo dispositivo non è connesso alcun account Google. Accedi di nuovo dalla schermata Google Drive: la prossima esecuzione sincronizzerà. La programmazione mantiene la prossima esecuzione.</string>
+    <string name="schedule_calendar_sync_in_progress">Sincronizzazione degli eventi di Google Calendar in corso...</string>
+    <string name="schedule_calendar_sync_complete_count">%1$d evento/i del calendario salvato/i come voci del diario.</string>
+    <string name="schedule_calendar_sync_complete_none">Sincronizzazione del calendario completata. Nessun nuovo evento da aggiungere.</string>
+    <string name="schedule_calendar_sync_failed">Sincronizzazione del calendario non riuscita: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Accesso a Google richiesto</string>
     <string name="schedule_gms_backup_sign_in_required_message">La programmazione del backup su Google Drive ha saltato questa esecuzione perché su questo dispositivo non è connesso alcun account Google. Accedi di nuovo dalla schermata Google Drive: la prossima esecuzione caricherà il backup. La programmazione mantiene la prossima esecuzione.</string>
     <string name="schedule_calendar_sync_unsupported_title">Sincronizzazione del calendario non supportata</string>

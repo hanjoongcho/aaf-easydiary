@@ -1126,8 +1126,8 @@
     <string name="total_photo_count">Общее количество фото</string>
     <string name="delete_unlinked_photo">Удалить несвязанные фото</string>
     <string name="delete_unlinked_photo_confirm_message">Хотите удалить фотографии без информации о связи из памяти устройства?\nДаже при удалении из памяти устройства они могут оставаться на Google Диске или в других резервных копиях.</string>
-    <string name="sync_google_calendar_event_title">[BETA] Синхронизация с Календарем Google</string>
-    <string name="sync_google_calendar_event_summary">Дневник создается автоматически на основе расписания из Календаря Google. Уже синхронизированные события не будут дублироваться.</string>
+    <string name="sync_google_calendar_event_title">Синхронизация с Календарем Google</string>
+    <string name="sync_google_calendar_event_summary">Дневник автоматически создается на основе событий Календаря Google за 3 месяца до и после сегодняшнего дня. Уже синхронизированные события повторно не создаются.</string>
     <string name="quick_setting_title">[BETA] Быстрые настройки</string>
     <string name="quick_setting_summary">Если вы включите эту опцию, вы можете встряхнуть устройство, чтобы открыть экран быстрых настроек.</string>
     <string name="button_new_entry">Новая запись</string>
@@ -1363,6 +1363,10 @@
     <string name="schedule_backup_password_unreadable_restored_message">Сохранённый для этого восстановленного расписания пароль резервной копии не удалось открыть на этом устройстве, поэтому расписание отключено. Откройте настройки расписания, введите пароль резервной копии заново и включите расписание.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Требуется вход в Google Календарь</string>
     <string name="schedule_calendar_sync_sign_in_required_message">Расписание синхронизации календаря не смогло прочитать Google Календарь, так как на этом устройстве не выполнен вход в аккаунт Google. Войдите снова на экране Google Диска, и следующий запуск синхронизирует. Следующий запуск расписания остаётся запланированным.</string>
+    <string name="schedule_calendar_sync_in_progress">Синхронизация событий Google Календаря...</string>
+    <string name="schedule_calendar_sync_complete_count">Событий календаря сохранено как записи дневника: %1$d.</string>
+    <string name="schedule_calendar_sync_complete_none">Синхронизация календаря завершена. Новых событий для добавления нет.</string>
+    <string name="schedule_calendar_sync_failed">Ошибка синхронизации календаря: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Требуется вход в Google</string>
     <string name="schedule_gms_backup_sign_in_required_message">Расписание резервного копирования Google Диска пропустило этот запуск, так как на этом устройстве не выполнен вход в аккаунт Google. Войдите снова на экране Google Диска, и следующий запуск загрузит резервную копию. Следующий запуск расписания остаётся запланированным.</string>
     <string name="schedule_calendar_sync_unsupported_title">Синхронизация календаря не поддерживается</string>

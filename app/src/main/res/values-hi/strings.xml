@@ -1126,8 +1126,8 @@
     <string name="total_photo_count">कुल फ़ोटो की संख्या</string>
     <string name="delete_unlinked_photo">अनलिंक की गई फ़ोटो हटाएँ</string>
     <string name="delete_unlinked_photo_confirm_message">क्या आप डिवाइस स्टोरेज से लिंक जानकारी के बिना फ़ोटो हटाना चाहते हैं?\nभले ही इसे डिवाइस स्टोरेज से हटा दिया गया हो, फिर भी इसे Google ड्राइव से हटाया नहीं जाता है या डिवाइस पर अलग से फ़ाइलों का बैकअप नहीं लिया जाता है।</string>
-    <string name="sync_google_calendar_event_title">[बीटा] Google कैलेंडर सिंक करें</string>
-    <string name="sync_google_calendar_event_summary">Google कैलेंडर में पंजीकृत शेड्यूल का उपयोग करके एक डायरी स्वचालित रूप से बनाई जाती है। पहले से सिंक्रनाइज़ किए गए शेड्यूल अतिरिक्त रूप से नहीं बनाए जाएंगे।</string>
+    <string name="sync_google_calendar_event_title">Google कैलेंडर सिंक करें</string>
+    <string name="sync_google_calendar_event_summary">Google कैलेंडर में आज से 3 महीने पहले और बाद के शेड्यूल का उपयोग करके एक डायरी स्वचालित रूप से बनाई जाती है। पहले से सिंक्रनाइज़ किए गए शेड्यूल दोबारा नहीं बनाए जाएंगे।</string>
     <string name="quick_setting_title">[बीटा] क्विक सेटिंग्स</string>
     <string name="quick_setting_summary">अगर आप इस विकल्प को चालू करते हैं, तो आप क्विक सेटिंग्स स्क्रीन खोलने के लिए अपने डिवाइस को हिला सकते हैं।.</string>
     <string name="button_new_entry">नई एंट्री</string>
@@ -1363,6 +1363,10 @@
     <string name="schedule_backup_password_unreadable_restored_message">इस पुनर्स्थापित शेड्यूल के लिए सहेजा गया बैकअप पासवर्ड इस डिवाइस पर नहीं खोला जा सका, इसलिए शेड्यूल बंद कर दिया गया। शेड्यूल सेटिंग खोलें, बैकअप पासवर्ड फिर से दर्ज करें और शेड्यूल चालू करें।</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google Calendar में साइन इन आवश्यक है</string>
     <string name="schedule_calendar_sync_sign_in_required_message">कैलेंडर सिंक शेड्यूल Google Calendar को पढ़ नहीं सका क्योंकि इस डिवाइस पर कोई Google खाता साइन इन नहीं है। Google Drive स्क्रीन पर फिर से साइन इन करें, अगली बार सिंक हो जाएगा। शेड्यूल का अगला रन निर्धारित रहता है।</string>
+    <string name="schedule_calendar_sync_in_progress">Google Calendar के इवेंट सिंक किए जा रहे हैं...</string>
+    <string name="schedule_calendar_sync_complete_count">%1$d कैलेंडर इवेंट डायरी प्रविष्टियों के रूप में सहेजे गए।</string>
+    <string name="schedule_calendar_sync_complete_none">कैलेंडर सिंक पूरा हुआ। जोड़ने के लिए कोई नया इवेंट नहीं है।</string>
+    <string name="schedule_calendar_sync_failed">कैलेंडर सिंक विफल रहा: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Google में साइन इन आवश्यक है</string>
     <string name="schedule_gms_backup_sign_in_required_message">Google Drive बैकअप शेड्यूल ने यह बार छोड़ दिया क्योंकि इस डिवाइस पर कोई Google खाता साइन इन नहीं है। Google Drive स्क्रीन पर फिर से साइन इन करें, अगली बार बैकअप अपलोड हो जाएगा। शेड्यूल का अगला रन निर्धारित रहता है।</string>
     <string name="schedule_calendar_sync_unsupported_title">कैलेंडर सिंक समर्थित नहीं है</string>

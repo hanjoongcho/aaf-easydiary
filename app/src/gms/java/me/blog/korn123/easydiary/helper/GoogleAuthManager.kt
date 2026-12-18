@@ -21,12 +21,10 @@ import com.google.api.services.calendar.model.Event
 import com.google.api.services.calendar.model.EventDateTime
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.DiaryRepositoryEntryPoint
 import me.blog.korn123.easydiary.extensions.EMPTY
-import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.AAF_TEST
@@ -282,65 +280,52 @@ class GoogleAuthManager(
             ).setApplicationName(context.getString(R.string.app_name))
             .build()
 
-    fun fetchData(
-        context: Context,
+    /**
+     * Imports the events of one calendar within the ±3-month sync window as diaries and returns how many diaries
+     * were created.
+     *
+     * Every page of the event list is read before this returns, so the caller can wait for the whole sync and
+     * report the total. The previous version launched a new coroutine for each next page and threw the count away,
+     * which is why the schedule could not tell when the sync had finished or what it added.
+     */
+    suspend fun fetchCalendarEvents(
         calendarService: Calendar,
         calendarId: String,
-        nextPageToken: String?,
-        total: Int = 0,
-    ) {
-        var insertCount = 0
-        val fromCalendar =
-            EasyDiaryUtils.getCalendarInstance(false, java.util.Calendar.MONTH, -1)
-        val toCalendar = EasyDiaryUtils.getCalendarInstance(true, java.util.Calendar.MONTH, 1)
-        val mTimeMin = DateTime(fromCalendar.timeInMillis)
-        val mTimeMax = DateTime(toCalendar.timeInMillis)
+    ): Int =
+        withContext(Dispatchers.IO) {
+            var insertCount = 0
+            val fromCalendar =
+                EasyDiaryUtils.getCalendarInstance(false, java.util.Calendar.MONTH, -3)
+            val toCalendar = EasyDiaryUtils.getCalendarInstance(true, java.util.Calendar.MONTH, 3)
+            val mTimeMin = DateTime(fromCalendar.timeInMillis)
+            val mTimeMax = DateTime(toCalendar.timeInMillis)
 
-        context.applicationScope.launch {
-            withContext(Dispatchers.IO) {
-                val result =
-                    if (nextPageToken == null) {
-                        calendarService
-                            .events()
-                            .list(calendarId)
-                            .setMaxResults(2000)
-                            .setTimeMin(mTimeMin)
-                            .setTimeMax(mTimeMax)
-                            .setSingleEvents(true)
-                            .execute()
-                    } else {
-                        calendarService
-                            .events()
-                            .list(calendarId)
-                            .setPageToken(nextPageToken)
-                            .setMaxResults(2000)
-                            .setTimeMin(mTimeMin)
-                            .setTimeMax(mTimeMax)
-                            .setSingleEvents(true)
-                            .execute()
-                    }
-                result.items.forEachIndexed { index, item ->
+            var nextPageToken: String? = null
+            do {
+                val pageToken = nextPageToken
+                val request =
+                    calendarService
+                        .events()
+                        .list(calendarId)
+                        .setMaxResults(2000)
+                        .setTimeMin(mTimeMin)
+                        .setTimeMax(mTimeMax)
+                        .setSingleEvents(true)
+                if (pageToken != null) request.setPageToken(pageToken)
+                val result = request.execute()
+                result.items.orEmpty().forEachIndexed { index, item ->
                     Log.i(
                         AAF_TEST,
                         "$index ${item.start?.date} ${item.summary} ${item.start?.dateTime}",
                     )
-//                                descriptions.add(item.summary)
                     withContext(Dispatchers.Main) {
                         insertCount += calendarEventToDiary(item, calendarId)
                     }
                 }
-                if (result.nextPageToken != null) {
-                    fetchData(
-                        context,
-                        calendarService,
-                        calendarId,
-                        result.nextPageToken,
-                        total.plus(insertCount),
-                    )
-                }
-            }
+                nextPageToken = result.nextPageToken
+            } while (nextPageToken != null)
+            insertCount
         }
-    }
 
     suspend fun calendarEventToDiary(
         item: Event,

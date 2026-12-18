@@ -4,12 +4,16 @@ import GoogleAuthManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Alarm as AlarmDomain
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.disableScheduleWithUnreadableBackupPassword
 import me.blog.korn123.easydiary.extensions.isScreenOn
+import me.blog.korn123.easydiary.extensions.openCalendarSyncProgressNotification
 import me.blog.korn123.easydiary.extensions.openNotification
 import me.blog.korn123.easydiary.extensions.openScheduleSignInRequiredNotification
 import me.blog.korn123.easydiary.extensions.reExecuteGmsBackup
@@ -98,20 +102,58 @@ class AlarmWorkExecutor(
                         return
                     }
 
+                    // The run has something to sync from here on, so it says so at once under the schedule's own
+                    // notification id. The result notification below replaces it when the sync ends.
+                    context.openCalendarSyncProgressNotification(alarm)
                     val calendarService =
                         authManager.getCalendarService(
                             context,
                             credential,
                         )
+                    // The result notification waits for the sync now. It used to be posted as soon as the coroutine
+                    // was started, before a single event had been read, and the count the fetch worked out was
+                    // thrown away with each page. When the run finishes - added diaries, nothing new, or the error -
+                    // openNotification still books the next run and wakes the screen, as before.
                     applicationScope.launch {
-                        val result = calendarService.calendarList().list().execute()
-                        result.items.forEach { calendar ->
-                            authManager.fetchData(context, calendarService, calendar.id, null)
-                        }
+                        val message =
+                            try {
+                                val totalInserted =
+                                    withContext(Dispatchers.IO) {
+                                        var inserted = 0
+                                        val calendars =
+                                            calendarService
+                                                .calendarList()
+                                                .list()
+                                                .execute()
+                                                .items
+                                                .orEmpty()
+                                        for (calendar in calendars) {
+                                            inserted +=
+                                                authManager.fetchCalendarEvents(
+                                                    calendarService,
+                                                    calendar.id,
+                                                )
+                                        }
+                                        inserted
+                                    }
+                                if (totalInserted > 0) {
+                                    context.getString(
+                                        R.string.schedule_calendar_sync_complete_count,
+                                        totalInserted,
+                                    )
+                                } else {
+                                    context.getString(R.string.schedule_calendar_sync_complete_none)
+                                }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                context.getString(
+                                    R.string.schedule_calendar_sync_failed,
+                                    e.localizedMessage?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName,
+                                )
+                            }
+                        context.openNotification(alarm, message)
                     }
-                    // Still the result notification and the next run, as before: a sync that failed inside the
-                    // coroutine above must not leave the schedule silent either.
-                    openNotification(alarm)
                 }
 
                 else -> {}

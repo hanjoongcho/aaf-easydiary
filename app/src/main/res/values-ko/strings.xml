@@ -1126,8 +1126,8 @@
     <string name="total_photo_count">전체 첨부사진 수</string>
     <string name="delete_unlinked_photo">링크정보 없는 첨부사진 삭제</string>
     <string name="delete_unlinked_photo_confirm_message">링크정보가 없는 사진을 디바이스 저장소에서 삭제하시겠습니까?\n디바이스 저장소에서 삭제되어도 구글드라이브 또는 디바이스에 별도로 백업된 파일에서는 삭제되지 않습니다.</string>
-    <string name="sync_google_calendar_event_title">[BETA] 구글캘린더 동기화</string>
-    <string name="sync_google_calendar_event_summary">구글캘린더에 등록된 이벤트를 이용하여 다이어리를 자동으로 생성합니다. 이미 동기화된 다이어리의 이벤트는 추가로 생성되지 않습니다.</string>
+    <string name="sync_google_calendar_event_title">구글캘린더 동기화</string>
+    <string name="sync_google_calendar_event_summary">구글캘린더의 오늘 기준 전후 3개월 일정을 바탕으로 일기가 자동으로 생성됩니다. 이미 동기화된 일정은 중복 생성되지 않습니다.</string>
     <string name="quick_setting_title">[BETA] 빠른 설정</string>
     <string name="quick_setting_summary">이 옵션을 활성화 시키면 디바이스를 흔들어서 빠른설정 화면을 열 수 있습니다.</string>
     <string name="button_new_entry">새로운 기록</string>
@@ -1363,6 +1363,10 @@
     <string name="schedule_backup_password_unreadable_restored_message">복원된 스케줄에 저장된 백업 비밀번호를 이 기기에서 열 수 없어 스케줄을 껐습니다. 스케줄 설정을 열어 백업 비밀번호를 다시 입력하고 스케줄을 켜 주세요.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google 캘린더 재인증 필요</string>
     <string name="schedule_calendar_sync_sign_in_required_message">이 기기에 Google 계정이 로그인되어 있지 않아 달력 동기화 스케줄이 Google 캘린더를 읽지 못했습니다. Google 드라이브 화면에서 다시 로그인하면 다음 회차부터 동기화됩니다. 스케줄의 다음 회차는 그대로 예약되어 있습니다.</string>
+    <string name="schedule_calendar_sync_in_progress">구글캘린더 일정을 동기화하고 있습니다...</string>
+    <string name="schedule_calendar_sync_complete_count">%1$d건의 캘린더 일정이 일기로 등록되었습니다.</string>
+    <string name="schedule_calendar_sync_complete_none">캘린더 동기화 완료. 새로 등록할 일정이 없습니다.</string>
+    <string name="schedule_calendar_sync_failed">캘린더 동기화에 실패했습니다: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Google 로그인 필요</string>
     <string name="schedule_gms_backup_sign_in_required_message">이 기기에 Google 계정이 로그인되어 있지 않아 Google 드라이브 자동 백업을 건너뛰었습니다. Google 드라이브 화면에서 다시 로그인하면 다음 회차부터 백업이 업로드됩니다. 스케줄의 다음 회차는 그대로 예약되어 있습니다.</string>
     <string name="schedule_calendar_sync_unsupported_title">달력 동기화를 지원하지 않습니다</string>

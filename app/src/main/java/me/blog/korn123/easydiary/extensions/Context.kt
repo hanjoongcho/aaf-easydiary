@@ -333,9 +333,12 @@ val Context.applicationScope: CoroutineScope
  *   Alarm Extension
  *
  ***************************************************************************************************/
-fun Context.openNotification(alarm: AlarmDomain) {
+fun Context.openNotification(
+    alarm: AlarmDomain,
+    message: String? = null,
+) {
     val pendingIntent = getAlarmNotificationIntent(alarm)
-    val notification = getAlarmNotification(pendingIntent, alarm)
+    val notification = getAlarmNotification(pendingIntent, alarm, message)
     val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     notificationManager.notify(alarm.alarmId, notification)
 
@@ -352,6 +355,43 @@ fun Context.openNotification(alarm: AlarmDomain) {
                 acquire(3000)
             }
     }
+}
+
+/**
+ * Shows that a Google Calendar sync has started, before it fetches anything.
+ *
+ * It takes the schedule's own notification id and channel, so the result [openNotification] posts when the sync ends
+ * replaces this one instead of leaving a second notification behind. It stays ongoing and shows an indeterminate
+ * progress bar until then. The next run is not booked here: [openNotification] books it once when the sync is done, so
+ * a run never registers its next alarm twice.
+ */
+@SuppressLint("NewApi")
+fun Context.openCalendarSyncProgressNotification(alarm: AlarmDomain) {
+    val importance = NotificationManager.IMPORTANCE_HIGH
+    val channel =
+        NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
+    channel.description = NOTIFICATION_CHANNEL_DESCRIPTION
+    val notificationManager = getSystemService(AppCompatActivity.NOTIFICATION_SERVICE) as NotificationManager
+    notificationManager.createNotificationChannel(channel)
+
+    val description = getString(R.string.schedule_calendar_sync_in_progress)
+    val builder =
+        NotificationCompat
+            .Builder(applicationContext, "${NOTIFICATION_CHANNEL_ID}_alarm")
+            .setDefaults(Notification.DEFAULT_ALL)
+            .setWhen(System.currentTimeMillis())
+            .setSmallIcon(R.drawable.ic_easydiary)
+            .setLargeIcon(BitmapFactory.decodeResource(resources, R.drawable.logo_google_calendar))
+            .setOngoing(true)
+            .setAutoCancel(false)
+            .setOnlyAlertOnce(true)
+            .setProgress(0, 0, true)
+            .setContentTitle(if (config.enableDebugOptionVisibleAlarmSequence) "[${alarm.alarmId}] ${alarm.label}" else alarm.label)
+            .setContentText(description)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(description))
+            .setContentIntent(getAlarmNotificationIntent(alarm))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+    notificationManager.notify(alarm.alarmId, builder.build())
 }
 
 fun Context.reExecuteGmsBackup(
@@ -934,6 +974,7 @@ suspend fun Context.rescheduleEnabledAlarmsNow(reportWhenBlocked: Boolean = fals
 fun Context.getAlarmNotification(
     pendingIntent: PendingIntent,
     alarm: AlarmDomain,
+    message: String? = null,
 ): Notification {
     // Create the NotificationChannel
     val importance = NotificationManager.IMPORTANCE_HIGH
@@ -970,7 +1011,9 @@ fun Context.getAlarmNotification(
 
         AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC -> {
             largeIcon = BitmapFactory.decodeResource(resources, R.drawable.logo_google_calendar)
-            description = "Calendar schedule has been created as a diary."
+            // The run passes the result it counted - how many diaries the sync added, none, or why it failed.
+            // Without one the sync finished with nothing new to add.
+            description = message ?: getString(R.string.schedule_calendar_sync_complete_none)
         }
     }
     val builder =
@@ -982,6 +1025,9 @@ fun Context.getAlarmNotification(
             .setLargeIcon(largeIcon)
             .setOngoing(false)
             .setAutoCancel(true)
+            // The calendar sync shows an ongoing progress notification under the same id first; saying explicitly that
+            // this result is not in progress clears the progress bar the replacement would otherwise keep.
+            .setProgress(0, 0, false)
             .setContentTitle(if (config.enableDebugOptionVisibleAlarmSequence) "[${alarm.alarmId}] ${alarm.label}" else alarm.label)
             .setContentText(description)
             .setStyle(NotificationCompat.BigTextStyle().bigText(description))

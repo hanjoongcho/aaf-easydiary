@@ -1126,8 +1126,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="total_photo_count">ᱢᱩᱴ ᱯᱷᱚᱴᱚ ᱨᱮᱭᱟᱜ ᱮᱞ</string>
     <string name="delete_unlinked_photo">ᱵᱟᱝ ᱞᱤᱝᱠ ᱠᱟᱱ ᱯᱷᱚᱴᱚᱠᱚ</string>
     <string name="delete_unlinked_photo_confirm_message">ᱟᱢ ᱫᱚ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱨᱮᱭᱟᱜ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱵᱟᱱ ᱞᱤᱝᱠ ᱛᱮ ᱪᱤᱛᱟᱹᱨ ᱢᱮᱴᱟᱣ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ ?\nᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱦᱚᱸ ᱢᱮᱴᱟᱣ ᱞᱮᱠᱷᱟᱱ, ᱱᱚᱣᱟ ᱫᱚ Google Drive ᱥᱮ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱮᱴᱟᱜ ᱵᱚᱠᱚᱯ ᱨᱮᱫᱽ ᱠᱷᱚᱱ ᱵᱟᱭ ᱢᱮᱴᱟᱣᱜᱼᱟ ᱾</string>
-    <string name="sync_google_calendar_event_title">[BETA] Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ</string>
-    <string name="sync_google_calendar_event_summary">ᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱡᱟᱦᱟᱸ ᱥᱮᱰᱭᱩᱞ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱛᱮᱭᱟᱨ ᱠᱟᱱᱟ ᱚᱱᱟ ᱫᱚ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
+    <string name="sync_google_calendar_event_title">Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ</string>
+    <string name="sync_google_calendar_event_summary">ᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱨᱮ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱓ ᱪᱟᱸᱫᱚ ᱞᱟᱦᱟ ᱟᱨ ᱓ ᱪᱟᱸᱫᱚ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱹᱭᱩᱨᱢᱤᱫ ᱟᱠᱟᱱ ᱥᱮᱰᱭᱩᱞ ᱫᱚ ᱟᱨ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
     <string name="quick_setting_title">[BETA] Quick Settings</string>
     <string name="quick_setting_summary">ᱡᱩᱫᱤ ᱟᱢ ᱱᱚᱣᱟ ᱚᱯᱥᱚᱱ ᱮᱢ ᱪᱟᱹᱞᱩ ᱮᱫᱟ, ᱟᱢ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱩᱥᱟᱹᱨᱟ ᱥᱠᱨᱤᱱ ᱥᱟᱡᱟᱣ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱦᱤᱞᱟᱹᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾ </string>
     <string name="button_new_entry">ᱱᱚᱶᱟ ᱚᱞ ᱫᱟᱠᱷᱚᱞ</string>
@@ -1363,6 +1363,10 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_backup_password_unreadable_restored_message">The backup password saved for this restored schedule could not be opened on this device, so the schedule was turned off. Open the schedule settings, enter the backup password again and turn the schedule on.</string>
     <string name="schedule_calendar_sync_sign_in_required_title">Google Calendar sign-in required</string>
     <string name="schedule_calendar_sync_sign_in_required_message">The calendar sync schedule could not read Google Calendar because no Google account is signed in on this device. Sign in again on the Google Drive screen, and the next run will sync. The schedule keeps its next run.</string>
+    <string name="schedule_calendar_sync_in_progress">Syncing Google Calendar events...</string>
+    <string name="schedule_calendar_sync_complete_count">%1$d calendar event(s) saved as diary entries.</string>
+    <string name="schedule_calendar_sync_complete_none">Calendar sync complete. No new events to add.</string>
+    <string name="schedule_calendar_sync_failed">Calendar sync failed: %1$s</string>
     <string name="schedule_gms_backup_sign_in_required_title">Google sign-in required</string>
     <string name="schedule_gms_backup_sign_in_required_message">The Google Drive backup schedule skipped this run because no Google account is signed in on this device. Sign in again on the Google Drive screen, and the next run will upload the backup. The schedule keeps its next run.</string>
     <string name="schedule_calendar_sync_unsupported_title">Calendar sync not supported</string>
