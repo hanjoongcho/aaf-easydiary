@@ -31,6 +31,7 @@ import me.blog.korn123.easydiary.databinding.PartialDailySymbolBinding
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DateUtilConstants
@@ -257,6 +258,7 @@ class DailySymbolFragment : Fragment() {
                 requireActivity().updateDashboardInnerCard(partialDailySymbolBinding.root)
                 selectedSymbolFlexBox.addView(partialDailySymbolBinding.root)
             }
+            requireActivity().updateCardViewPolicy(selectedSymbolFlexBox)
 
             dailyCardRecyclerView.minimumHeight = dailyCardRecyclerView.height
             dailySymbolAdapter.notifyDataSetChanged()

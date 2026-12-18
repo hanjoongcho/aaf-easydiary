@@ -120,6 +120,7 @@ class DailySymbolAdapter(
 
             activity.updateAppViews(binding.symbolFlexbox)
             activity.updateTextColors(binding.symbolFlexbox)
+            activity.updateCardViewPolicy(binding.symbolFlexbox)
             FontUtils.setFontsTypeface(activity, null, binding.symbolFlexbox)
         }
     }

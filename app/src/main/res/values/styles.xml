@@ -253,6 +253,10 @@
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="cardCornerRadius">@dimen/dashboard_card_radius_inner</item>
+        <!-- Flat from inflation: the daily symbol chips are inflated into a list at bind time, so they start
+             with the CardView default elevation and shadow unless the style itself is flat. -->
+        <item name="cardElevation">0dp</item>
+        <item name="cardUseCompatPadding">false</item>
         <item name="fixedAppcompatPadding">false</item>
         <item name="dashboardInnerCard">true</item>
     </style>
