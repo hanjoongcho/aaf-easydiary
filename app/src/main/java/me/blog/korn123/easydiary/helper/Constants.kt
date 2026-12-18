@@ -642,6 +642,12 @@ const val SETTING_ENABLE_DEBUG_CONSOLE = "setting_enable_debug_console"
 const val SETTING_COUNT_CHARACTERS = "setting_count_characters"
 const val SETTING_LOCATION_INFO = "setting_location_info"
 const val SETTING_ENABLE_ELAPSED_DAYS = "setting_enable_elapsed_days"
+
+/**
+ * Whether the app announces the TODO and DOING tasks whose date has already passed when it starts, so a task the user
+ * meant to finish is not left on the list unnoticed. Today's tasks and the ones ahead are not announced.
+ */
+const val SETTING_TASK_OVERDUE_NOTIFICATION = "setting_task_overdue_notification"
 const val SETTING_TASK_SYMBOL_TOP_ORDER = "setting_task_symbol_top_order"
 const val SETTING_SELECTED_SYMBOLS = "setting_selected_symbols"
 const val SETTING_ENABLE_REVIEW_FLOW = "setting_enable_review_flow"
@@ -721,6 +727,7 @@ const val PERMISSION_WRITE_CALENDAR = 8
 const val PERMISSION_CALL_PHONE = 9
 const val PERMISSION_ACCESS_COARSE_LOCATION = 10
 const val PERMISSION_ACCESS_FINE_LOCATION = 11
+const val PERMISSION_POST_NOTIFICATIONS = 13
 
 const val AAF_PIN_LOCK_PAUSE_MILLIS = "aaf_pin_lock_pause_millis"
 const val AAF_THEME_CHANGE = "aaf_theme_change"

@@ -1052,6 +1052,10 @@
     <string name="category_tasks">태스크</string>
     <string name="task_symbol_top_order_title">태스크 심벌 최상단 정렬</string>
     <string name="task_symbol_top_order_description">태스크 심벌이 적용된 다이어리 중 심벌의 종류가 TODO 또는 DOING인 경우 해당 다이어리를 목록의 최상단에 노출 시킵니다.</string>
+    <string name="task_overdue_notification_title">기한 지난 태스크 알림</string>
+    <string name="task_overdue_notification_description">앱을 실행할 때 날짜가 지난 TODO·DOING 태스크를 알려 줍니다. 오늘 날짜이거나 앞으로의 태스크는 알리지 않습니다.</string>
+    <string name="task_overdue_notification_permission_title">알림이 꺼져 있습니다</string>
+    <string name="task_overdue_notification_permission_message">이 앱의 알림이 허용되지 않아 기한이 지난 태스크를 알려 드릴 수 없습니다. 앱 설정에서 알림을 켠 뒤 이 설정을 다시 켜 주세요.</string>
     <string name="dashboard_title_daily_symbol_tile">1년기준 일별 심벌사용 현황 필터링</string>
     <string name="symbol_filter_picker_remove_guide_message">적어도 1개 이상의 심벌을 선택해야 합니다.</string>
     <string name="title_dialog_postcard_photo_option">사진 크롭 및 필터 설정</string>
@@ -1075,6 +1079,7 @@
     <string name="monthly_highlight_tag">{0,number}개월 전</string>
     <string name="notification_channel_name_dev">알림 테스트</string>
     <string name="notification_channel_name_alarm">다이어리 스케줄</string>
+    <string name="notification_channel_name_task">기한 지난 태스크</string>
     <string name="notification_channel_name_upload">구글드라이브 업로드</string>
     <string name="notification_channel_name_download">구글드라이브 다운로드</string>
     <string name="notification_channel_name_zip_helper">ZIP 백업 관리</string>

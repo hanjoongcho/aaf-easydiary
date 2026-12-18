@@ -218,6 +218,10 @@ class Config(
         get() = prefs.getBoolean(SETTING_TASK_SYMBOL_TOP_ORDER, false)
         set(enableTaskSymbolTopOrder) = prefs.edit { putBoolean(SETTING_TASK_SYMBOL_TOP_ORDER, enableTaskSymbolTopOrder) }
 
+    var enableTaskOverdueNotification: Boolean
+        get() = prefs.getBoolean(SETTING_TASK_OVERDUE_NOTIFICATION, false)
+        set(enableTaskOverdueNotification) = prefs.edit { putBoolean(SETTING_TASK_OVERDUE_NOTIFICATION, enableTaskOverdueNotification) }
+
     var selectedSymbols: String
         get() = prefs.getString(SETTING_SELECTED_SYMBOLS, SELECTED_SYMBOLS_DEFAULT)!!
         set(selectedSymbols) = prefs.edit { putString(SETTING_SELECTED_SYMBOLS, selectedSymbols) }

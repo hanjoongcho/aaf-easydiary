@@ -77,6 +77,7 @@ import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
 import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.confirmPermission
+import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryMainSpanCount
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -123,6 +124,7 @@ import me.blog.korn123.easydiary.presentation.main.components.COLLAPSED_BUTTON_C
 import me.blog.korn123.easydiary.presentation.main.components.CollapsedBottomSheetButton
 import me.blog.korn123.easydiary.presentation.main.components.MainBottomSheet
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.DiaryPdfExporter
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
@@ -360,7 +362,10 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             showDebugNotificationInfo()
             setupDiaryListScrollListener()
 
-            if (config.enableDebugMode) {
+            if (config.enableTaskOverdueNotification) {
+                // Only a task the user has not finished and whose day has passed: today's task still has the day left
+                // and one dated ahead is not behind, so both are left out and the notice means what it says.
+                val todayStartMillis = DateUtils.startOfTodayTimeMillis()
                 openOverDueNotification(
                     diaryViewModel
                         .findDiary(
@@ -369,7 +374,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                             0,
                             0,
                             0,
-                        ).filter { item -> item.symbolSequence in 80..81 },
+                        ).filter { item -> item.symbolSequence in 80..81 && item.dateAnchorTimeMillis() < todayStartMillis },
                 )
             }
 

@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.fragments
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.res.Configuration
@@ -28,6 +29,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import me.blog.korn123.easydiary.BuildConfig
@@ -41,14 +43,17 @@ import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.acquireGPSPermissions
 import me.blog.korn123.easydiary.extensions.applyAppLanguage
+import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.hasGPSPermissions
 import me.blog.korn123.easydiary.extensions.isFossFlavor
 import me.blog.korn123.easydiary.extensions.isLocationEnabled
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.photoHighlightManager
+import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
@@ -58,6 +63,7 @@ import me.blog.korn123.easydiary.helper.CALENDAR_SORTING_DESC
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_MONDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SUNDAY
+import me.blog.korn123.easydiary.helper.PERMISSION_POST_NOTIFICATIONS
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.RadioGroupCard
@@ -248,6 +254,32 @@ class SettingsBasicFragment : Fragment() {
                     ) {
                         enableTaskSymbolTopOrder = enableTaskSymbolTopOrder.not()
                         config.enableTaskSymbolTopOrder = enableTaskSymbolTopOrder
+                    }
+
+                    var enableTaskOverdueNotification by remember { mutableStateOf(requireContext().config.enableTaskOverdueNotification) }
+                    SwitchCardTodo(
+                        title = getString(R.string.task_overdue_notification_title),
+                        description = getString(R.string.task_overdue_notification_description),
+                        modifier = settingCardModifier,
+                        isOn = enableTaskOverdueNotification,
+                        enableCardViewPolicy = enableCardViewPolicy,
+                        fontFamily = fontFamily,
+                    ) {
+                        when (enableTaskOverdueNotification) {
+                            true -> {
+                                enableTaskOverdueNotification = false
+                                config.enableTaskOverdueNotification = false
+                            }
+
+                            // The setting is stored once Android lets the app post a notification, because a notice
+                            // posted without the permission is dropped by the system without a word: a switch that was
+                            // already on would stand for reminders that never arrive.
+                            false ->
+                                requestNotificationPermission {
+                                    enableTaskOverdueNotification = true
+                                    config.enableTaskOverdueNotification = true
+                                }
+                        }
                     }
 
                     SimpleCard(
@@ -790,6 +822,57 @@ class SettingsBasicFragment : Fragment() {
                 }
             listView.setSelection(selectedIndex)
         }
+    }
+
+    /**
+     * Runs [onGranted] once Android lets the app post a notification, asking for the permission first when it does not.
+     *
+     * `POST_NOTIFICATIONS` is a runtime permission since Android 13, and a notice posted without it is dropped by the
+     * system without a word. The request is the one the schedules make, so a refusal is answered the same way on both
+     * screens: a snackbar while Android still puts its dialog up, and the app's own notification settings once it will
+     * not, which is the only way left to turn the permission on.
+     */
+    private fun requestNotificationPermission(onGranted: () -> Unit) {
+        val activity = requireActivity()
+        if (activity.canPostNotifications()) {
+            onGranted()
+            return
+        }
+
+        val easyDiaryActivity = activity as? EasyDiaryActivity
+        if (easyDiaryActivity == null) {
+            showNotificationPermissionSettingsDialog()
+            return
+        }
+
+        easyDiaryActivity.handlePermission(PERMISSION_POST_NOTIFICATIONS) { granted ->
+            if (!isAdded) return@handlePermission
+            when {
+                granted -> onGranted()
+                ActivityCompat.shouldShowRequestPermissionRationale(easyDiaryActivity, Manifest.permission.POST_NOTIFICATIONS) ->
+                    requireContext().makeSnackBar(requireView(), getString(R.string.guide_message_3))
+                else -> showNotificationPermissionSettingsDialog()
+            }
+        }
+    }
+
+    /**
+     * Explains that Android is not allowing notifications for this app and offers the screen that allows them.
+     *
+     * The setting stays off behind the dialog: the switch is the user's to turn on again once the permission is on, and
+     * a reminder setting that is on while nothing can be posted would be a promise the app cannot keep.
+     */
+    private fun showNotificationPermissionSettingsDialog() {
+        if (!isAdded) return
+        requireActivity().showAlertDialog(
+            message = getString(R.string.task_overdue_notification_permission_message),
+            positiveListener = { _, _ -> requireContext().openAppNotificationSettings() },
+            negativeListener = { _, _ -> },
+            dialogMode = DialogMode.WARNING,
+            paramTitle = getString(R.string.task_overdue_notification_permission_title),
+            positiveButtonLabel = getString(R.string.settings),
+            negativeButtonLabel = getString(android.R.string.cancel),
+        )
     }
 
     private fun openLanguageSettingDialog() {

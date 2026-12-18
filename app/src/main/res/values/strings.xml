@@ -1052,6 +1052,10 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="category_tasks">Task</string>
     <string name="task_symbol_top_order_title">Align the task symbol to the top</string>
     <string name="task_symbol_top_order_description">Diaries with a Task Symbol of TODO or DOING are placed at the top of the list.</string>
+    <string name="task_overdue_notification_title">Overdue task notification</string>
+    <string name="task_overdue_notification_description">At launch, the app tells you about unfinished TODO and DOING tasks whose date has already passed. Tasks dated today or later are left alone.</string>
+    <string name="task_overdue_notification_permission_title">Notifications are turned off</string>
+    <string name="task_overdue_notification_permission_message">Android is not allowing notifications for this app, so an overdue task cannot be announced. Turn notifications on in the app settings, then turn this setting on again.</string>
     <string name="dashboard_title_daily_symbol_tile">Symbol usage filtering by day over a year</string>
     <string name="symbol_filter_picker_remove_guide_message">At least one symbol must be selected.</string>
     <string name="title_dialog_postcard_photo_option">Photo crop and filter settings</string>
@@ -1075,6 +1079,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="monthly_highlight_tag">{0,number} {0,choice,1#Month Ago|1&lt;Months Ago}</string>
     <string name="notification_channel_name_dev">Notification Test</string>
     <string name="notification_channel_name_alarm">Diary Schedule</string>
+    <string name="notification_channel_name_task">Overdue tasks</string>
     <string name="notification_channel_name_upload">Google Drive Upload</string>
     <string name="notification_channel_name_download">Google Drive Download</string>
     <string name="notification_channel_name_zip_helper">Management ZIP Backup</string>

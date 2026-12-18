@@ -1052,6 +1052,10 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="category_tasks">Attività</string>
     <string name="task_symbol_top_order_title">Allinea in alto il simbolo dell\'attività</string>
     <string name="task_symbol_top_order_description">Tra i diari contrassegnati dal simbolo Attività, quelli che presentano un\'attività TODO o DOING verranno posizionati in cima alla lista.</string>
+    <string name="task_overdue_notification_title">Avviso attività scadute</string>
+    <string name="task_overdue_notification_description">A ogni avvio vengono segnalate le attività TODO e DOING non completate la cui data è già passata. Le attività di oggi o future non vengono segnalate.</string>
+    <string name="task_overdue_notification_permission_title">Le notifiche sono disattivate</string>
+    <string name="task_overdue_notification_permission_message">Android non consente le notifiche di questa app, quindi una attività scaduta non può essere segnalata. Attiva le notifiche nelle impostazioni della app, poi attiva di nuovo questa impostazione.</string>
     <string name="dashboard_title_daily_symbol_tile">Filtra simboli per utilizzo giornaliero in base all\'anno</string>
     <string name="symbol_filter_picker_remove_guide_message">È necessario selezionare almeno un simbolo.</string>
     <string name="title_dialog_postcard_photo_option">Ritaglia e filtra foto</string>
@@ -1075,6 +1079,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="monthly_highlight_tag">{0,number} {0,choice,1#mese fa|1&lt;mesi fa}</string>
     <string name="notification_channel_name_dev">Test di notifica</string>
     <string name="notification_channel_name_alarm">Promemoria diario</string>
+    <string name="notification_channel_name_task">Attività scadute</string>
     <string name="notification_channel_name_upload">Caricamento Google Drive</string>
     <string name="notification_channel_name_download">Download Google Drive</string>
     <string name="notification_channel_name_zip_helper">Gestione backup ZIP</string>

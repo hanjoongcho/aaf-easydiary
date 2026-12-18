@@ -1052,6 +1052,10 @@
     <string name="category_tasks">タスク</string>
     <string name="task_symbol_top_order_title">タスクシンボル最上段の並べ替え</string>
     <string name="task_symbol_top_order_description">タスクシンボルが適用された日記のうち、タイプが TODO または DOING のものをリストの最上部に配置します。</string>
+    <string name="task_overdue_notification_title">期限切れタスクの通知</string>
+    <string name="task_overdue_notification_description">アプリを起動したときに、日付が過ぎた TODO・DOING のタスクをお知らせします。今日のタスクとこれからのタスクはお知らせしません。</string>
+    <string name="task_overdue_notification_permission_title">通知がオフになっています</string>
+    <string name="task_overdue_notification_permission_message">このアプリの通知が許可されていないため、期限切れのタスクをお知らせできません。アプリの設定で通知をオンにしてから、この設定をもう一度オンにしてください。</string>
     <string name="dashboard_title_daily_symbol_tile">1年間における日別シンボル使用状況のフィルタリング</string>
     <string name="symbol_filter_picker_remove_guide_message">少なくとも1つのシンボルを選択する必要があります。</string>
     <string name="title_dialog_postcard_photo_option">写真のトリミングとフィルターの設定</string>
@@ -1075,6 +1079,7 @@
     <string name="monthly_highlight_tag">{0,number} ヶ月前</string>
     <string name="notification_channel_name_dev">通知テスト</string>
     <string name="notification_channel_name_alarm">日記スケジュール</string>
+    <string name="notification_channel_name_task">期限切れタスク</string>
     <string name="notification_channel_name_upload">Googleドライブ アップロード</string>
     <string name="notification_channel_name_download">Googleドライブ ダウンロード</string>
     <string name="notification_channel_name_zip_helper">ZIPバックアップ管理</string>

@@ -1052,6 +1052,10 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="category_tasks">Task</string>
     <string name="task_symbol_top_order_title">Richten Sie das Aufgabensymbol nach oben aus</string>
     <string name="task_symbol_top_order_description">Wenn der Typ des Aufgabensymbols unter den Tagebüchern, auf die das Aufgabensymbol angewendet wird, TODO oder DOING ist, wird es am Anfang der Liste angeordnet.</string>
+    <string name="task_overdue_notification_title">Erinnerung an überfällige Aufgaben</string>
+    <string name="task_overdue_notification_description">Beim Start meldet die App unerledigte TODO- und DOING-Aufgaben, deren Datum bereits vorbei ist. Aufgaben von heute oder später werden nicht gemeldet.</string>
+    <string name="task_overdue_notification_permission_title">Benachrichtigungen sind ausgeschaltet</string>
+    <string name="task_overdue_notification_permission_message">Android erlaubt dieser App keine Benachrichtigungen, daher kann eine überfällige Aufgabe nicht gemeldet werden. Schalten Sie die Benachrichtigungen in den App-Einstellungen ein und schalten Sie diese Einstellung dann erneut ein.</string>
     <string name="dashboard_title_daily_symbol_tile">Filterung der Symbolnutzung nach Tag über ein Jahr</string>
     <string name="symbol_filter_picker_remove_guide_message">Es muss mindestens ein Symbol ausgewählt werden.</string>
     <string name="title_dialog_postcard_photo_option">Fotozuschneide- und Filteroptionen</string>
@@ -1075,6 +1079,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="monthly_highlight_tag">{0,choice,1#vor 1 Monat|1&lt;vor {0,number} Monaten}</string>
     <string name="notification_channel_name_dev">Benachrichtigungstest</string>
     <string name="notification_channel_name_alarm">Tagebuch-Zeitplan</string>
+    <string name="notification_channel_name_task">Überfällige Aufgaben</string>
     <string name="notification_channel_name_upload">Google Drive Upload</string>
     <string name="notification_channel_name_download">Google Drive Download</string>
     <string name="notification_channel_name_zip_helper">ZIP-Backup-Verwaltung</string>

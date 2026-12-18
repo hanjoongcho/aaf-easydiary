@@ -1052,6 +1052,10 @@
     <string name="category_tasks">Задачи</string>
     <string name="task_symbol_top_order_title">Выравнивать символ задачи вверху</string>
     <string name="task_symbol_top_order_description">Если типом символа задачи является TODO или DOING среди дневников, к которым применяется символ задачи, то он располагается вверху списка.</string>
+    <string name="task_overdue_notification_title">Напоминание о просроченных задачах</string>
+    <string name="task_overdue_notification_description">При запуске приложение сообщает о незавершённых задачах TODO и DOING, срок которых уже прошёл. Задачи на сегодня и на будущее не показываются.</string>
+    <string name="task_overdue_notification_permission_title">Уведомления выключены</string>
+    <string name="task_overdue_notification_permission_message">Android не разрешает уведомления для этого приложения, поэтому о просроченной задаче сообщить нельзя. Включите уведомления в настройках приложения и снова включите эту настройку.</string>
     <string name="dashboard_title_daily_symbol_tile">Фильтрация использования символов по дням за год</string>
     <string name="symbol_filter_picker_remove_guide_message">Необходимо выбрать хотя бы один символ.</string>
     <string name="title_dialog_postcard_photo_option">Настройки обрезки и фильтрации фото</string>
@@ -1075,6 +1079,7 @@
     <string name="monthly_highlight_tag">{0,number} {0,choice,1#месяц назад|1&lt;месяцев назад}</string>
     <string name="notification_channel_name_dev">Тест уведомлений</string>
     <string name="notification_channel_name_alarm">Расписание дневника</string>
+    <string name="notification_channel_name_task">Просроченные задачи</string>
     <string name="notification_channel_name_upload">Загрузка на Google Диск</string>
     <string name="notification_channel_name_download">Скачивание с Google Диска</string>
     <string name="notification_channel_name_zip_helper">Управление ZIP-бекапом</string>
