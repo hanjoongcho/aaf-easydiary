@@ -318,6 +318,7 @@ fun MainBottomSheet(
                             iconResourceId = R.drawable.ic_bug_2,
                             text = "Debug",
                             iconSize = 18.dp,
+                            fontColor = debugColor,
                             tint = debugColor,
                         ) {
                             activity?.let {
@@ -331,6 +332,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.button_quick_settings),
                             iconResourceId = R.drawable.ic_running,
                             iconSize = 18.dp,
+                            fontColor = debugColor,
                             tint = debugColor,
                         ) {
                             activity?.let {
@@ -344,6 +346,7 @@ fun MainBottomSheet(
                             text = "Calendar",
                             iconResourceId = R.drawable.ic_outline_calendar_month,
                             iconSize = 18.dp,
+                            fontColor = debugColor,
                             tint = debugColor,
                         ) {
                             activity?.let {

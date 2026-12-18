@@ -123,6 +123,7 @@ fun SimpleCard(
             )
         },
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
+    fontColor: Color = Color(LocalContext.current.config.textColor),
     isBoldTitle: Boolean = true,
     onLongClick: () -> Unit = {},
     onClick: () -> Unit = {},
@@ -137,6 +138,7 @@ fun SimpleCard(
         fontSize = fontSize,
         fontFamily = fontFamily,
         lineSpacingScaleFactor = lineSpacingScaleFactor,
+        fontColor = fontColor,
         isBoldTitle = isBoldTitle,
         onLongClick = onLongClick,
         onClick = onClick,
@@ -162,6 +164,7 @@ fun SimpleCardWithImage(
             )
         },
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
+    fontColor: Color = Color(LocalContext.current.config.textColor),
     isBoldTitle: Boolean = true,
     onLongClick: () -> Unit = {},
     onClick: () -> Unit = {},
@@ -197,6 +200,7 @@ fun SimpleCardWithImage(
                     text = title,
                     fontWeight = if (isBoldTitle) FontWeight.Bold else FontWeight.Normal,
                     fontSize = fontSize,
+                    fontColor = fontColor,
                     fontFamily = fontFamily,
                     lineSpacingScaleFactor = lineSpacingScaleFactor,
                 )
@@ -245,6 +249,7 @@ fun SimpleCardWithImage(
                             text = description,
                             alpha = 0.7f,
                             fontSize = fontSize,
+                            fontColor = fontColor,
                             fontFamily = fontFamily,
                             lineSpacingScaleFactor = lineSpacingScaleFactor,
                         )
@@ -261,6 +266,7 @@ fun SimpleCardWithImage(
                         text = subDescription,
                         alpha = 0.7f,
                         fontSize = fontSize,
+                        fontColor = fontColor,
                         fontFamily = fontFamily,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
                     )
