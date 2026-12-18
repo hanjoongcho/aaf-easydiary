@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.zhpan.bannerview.BannerViewPager
 import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
@@ -127,6 +128,19 @@ class DiaryFragment : Fragment() {
                         },
                     )
                 }
+                // The diary cards differ in height and content size, and ViewPager2 keeps the measured size of the
+                // first bound page for the others. Notify the adapter once the swipe settles so the pager measures
+                // the newly selected card again and lays out the pages at their own heights.
+                registerOnPageChangeCallback(
+                    object : OnPageChangeCallback() {
+                        override fun onPageSelected(position: Int) {
+                            super.onPageSelected(position)
+                            Handler(Looper.getMainLooper()).postDelayed({
+                                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
+                            }, 300)
+                        }
+                    },
+                )
                 create()
             }
     }
