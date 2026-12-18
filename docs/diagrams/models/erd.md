@@ -1,6 +1,6 @@
 # EasyDiary 모델 ERD (Room)
 
-`develop`의 Room 스키마 `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/9.json`과 `data/local/entity/*`를 기준으로 작성했습니다. Realm 시절의 `<<RealmObject>>` 모델은 `v1.4.353`에서 모두 제거되었습니다.
+`develop`의 Room 스키마 `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/11.json`과 `data/local/entity/*`를 기준으로 작성했습니다. Realm 시절의 `<<RealmObject>>` 모델은 `v1.4.353`에서 모두 제거되었습니다.
 
 ```mermaid
 classDiagram
@@ -52,6 +52,15 @@ classDiagram
         +Long tagId <<PK>>
     }
 
+    class CustomSymbolEntity {
+        <<Entity>>
+        +Int sequence <<PK>>
+        +String category
+        +String description
+        +String imagePath
+        +Long createdAt
+    }
+
     class AlarmEntity {
         <<Entity>>
         +Int alarmId <<PK>>
@@ -68,6 +77,7 @@ classDiagram
         +String? backupFolderName
         +String? backupPassword
         +Int backupFileNameMode
+        +Int backupRetentionCount
     }
 
     class ActionLogEntity {
@@ -149,11 +159,23 @@ classDiagram
 
 복합 PK(`diaryId`, `tagId`)로 같은 연결이 두 번 생기지 않고, `diaryId`·`tagId` 각각에 인덱스가 있습니다.
 
+### `custom_symbols` ← `CustomSymbolEntity`
+
+| 컬럼 | 타입 | 제약 |
+| --- | --- | --- |
+| `sequence` | INTEGER | PK. `CustomSymbolRules.nextSequence()`가 `10001`부터 발급합니다(`10000`은 Easter Egg 전용) |
+| `category` | TEXT | NOT NULL, 인덱스 `index_custom_symbols_category`. `CustomSymbolCategory`의 키 |
+| `description` | TEXT | NOT NULL. 사용자가 붙인 이름(비어 있을 수 있음) |
+| `imagePath` | TEXT | NOT NULL. 앱 데이터 디렉터리 기준 상대 경로(`CustomSymbols/…`) |
+| `createdAt` | INTEGER | NOT NULL |
+
+`custom_symbols`는 10→11 마이그레이션 `MIGRATION_10_11`에서 추가되었습니다(#352).
+
 ### `alarms` ← `AlarmEntity`
 
-`alarmId`(PK), `timeInMinutes`, `days`, `isEnabled`, `vibrate`, `soundTitle`, `soundUri`, `label`, `workMode`, `retryCount`, `backupFolderUri`, `backupFolderName`, `backupPassword`, `backupFileNameMode`.
+`alarmId`(PK), `timeInMinutes`, `days`, `isEnabled`, `vibrate`, `soundTitle`, `soundUri`, `label`, `workMode`, `retryCount`, `backupFolderUri`, `backupFolderName`, `backupPassword`, `backupFileNameMode`, `backupRetentionCount`.
 
-뒤의 네 컬럼은 스케줄이 외부 폴더로 전체 백업을 하도록 하며(#302), 8→9 마이그레이션 `MIGRATION_8_9`에서 추가되었습니다.
+뒤의 네 컬럼은 스케줄이 외부 폴더로 전체 백업을 하도록 하며(#302), 8→9 마이그레이션 `MIGRATION_8_9`에서 추가되었습니다. `backupRetentionCount`는 9→10 마이그레이션 `MIGRATION_9_10`에서 추가되었습니다.
 
 | 컬럼 | 타입 | 제약·설명 |
 | --- | --- | --- |
@@ -161,6 +183,7 @@ classDiagram
 | `backupFolderName` | TEXT | nullable. 폴더를 고를 때의 표시 이름. 오프라인에서도 편집 화면이 폴더를 표시할 수 있게 합니다 |
 | `backupPassword` | TEXT | nullable. 예약 백업 ZIP의 비밀번호. `AlarmBackupPasswordCipher`의 `ks1:` 봉투로 Android Keystore에 봉인된 값이며, null·빈 값이면 암호화하지 않은 ZIP을 씁니다 |
 | `backupFileNameMode` | INTEGER | NOT NULL, 기본값 `0`. `BACKUP_FILE_MODE_OVERWRITE`(0) 또는 `BACKUP_FILE_MODE_TIMESTAMPED`(1) |
+| `backupRetentionCount` | INTEGER | NOT NULL, 기본값 `0`. 실행마다 새 파일을 만들 때 보관할 최신 압축 파일 수(`0`이면 모두 보관) |
 
 ### `d_days` ← `DDayEntity`
 

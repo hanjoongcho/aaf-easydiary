@@ -47,7 +47,7 @@ Entries are organized by date in the built-in calendar. Tap a date and read what
 The timeline lays your entries out from the earliest to today, for the days when you simply want to keep reading.
 
 ### 🏷 One entry, as many tags as it deserves
-Attach several tags to a single entry, keep the tag list tidy, and filter the whole diary down to one tag.
+Attach several tags to a single entry, keep the tag list tidy, and filter the whole diary by one or more tags at once.
 
 ### 🎯 A face for every kind of day
 Nine families — weather, mood, daily life, tasks, food, leisure, landscape, symbols and flags — and about 300 built-in symbols among them. One look at the list tells you what kind of day it was. (The FOSS build carries the weather and task families.)
