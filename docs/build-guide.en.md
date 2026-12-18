@@ -154,7 +154,7 @@ They cover the logic that is worth pinning down without a device: tag name rules
 
 ## Continuous integration
 
-`.github/workflows/foss-release-ci.yml` builds `./gradlew assembleFossRelease -PciBuild=true` on JDK 21 for every pull request against `develop` and uploads the APK as a build artifact, so a pull request can be checked without installing the SDK. `-PciBuild=true` signs with the debug key when no keystore is present and adds `.ci.foss` to the application ID and `-ci.foss` to the version name, so the artifact installs beside a Google Play build of the app.
+`.github/workflows/foss-release-ci.yml` builds `./gradlew assembleFossRelease -PciBuild=true` on JDK 21 for pull requests against `develop` that change a file the build reads, and uploads the APK as a build artifact, so a pull request can be checked without installing the SDK. A pull request whose changed files all fall under the workflow's `paths-ignore` list — documentation, agent skills, store metadata and images — starts no run; use *FOSS Release CI* → *Run workflow* from Actions when one is wanted anyway. `-PciBuild=true` signs with the debug key when no keystore is present and adds `.ci.foss` to the application ID and `-ci.foss` to the version name, so the artifact installs beside a Google Play build of the app.
 
 ## The Room schema
 
