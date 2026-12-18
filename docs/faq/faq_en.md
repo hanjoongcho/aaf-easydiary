@@ -112,8 +112,8 @@ A backup is a ZIP. With no password, any unzip tool can open it; the database in
 
 ## Schedules
 
-**Why does the app ask for notification permission now, and not before?**
-Because a schedule that cannot notify you is a schedule that fails silently. Since v1.4.358 the permission is asked only when at least one schedule is turned on.
+**Why does the app ask for notification permission?**
+Because a schedule that cannot notify you is a schedule that fails silently, and a backup or recovery reports its progress and result the same way. Since v1.4.361 the app asks once on the first launch where notifications are still off, whatever schedules are set, and does not bring the request up again. If the permission is still off, starting a backup or recovery asks then, the overdue-task setting (Settings → Task) asks when you turn it on, and the screens whose feature needs a notification explain the state and offer the app's notification settings.
 
 **Why does it ask for permission to set exact alarms?**
 So a schedule runs at the minute you chose. Android 14 and later require the user to grant this, and the app warns you on the schedule page when it is missing.
@@ -159,7 +159,7 @@ Yes, since v1.4.359. Open the symbol picker in the editor, choose a tab, tap the
 Yes, a diary widget you add like any other.
 
 **Can I search?**
-Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter. The tag row keeps **All** at its front and ends with a search chip that opens **All tags**, where every tag you use is listed and can be searched (v1.4.360).
+Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter where you can pick several tags at once: an entry stays in the list if it carries any one of the chosen tags (OR). The tag row keeps **All** at its front and ends with a search chip that opens **All tags**, where every tag you use is listed and can be searched; a chip tapped there toggles in or out while the dialog stays open, and **All** clears them all (v1.4.360).
 
 **Does it support D-Day countdowns?**
 Yes, as cards on the dashboard (BETA), with an elapsed-days badge on the diary cards and on the reading screen if you turn it on.

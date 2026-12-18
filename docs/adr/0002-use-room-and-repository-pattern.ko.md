@@ -23,14 +23,14 @@ ADR-0001에서 로컬 저장소로 Realm을 채택했지만, 운영 과정에서
 
 | 항목 | 구현 |
 | --- | --- |
-| 데이터베이스 | `AppDatabase` (`data/local/AppDatabase.kt`), `@Database`, 버전 9, `exportSchema = true` |
+| 데이터베이스 | `AppDatabase` (`data/local/AppDatabase.kt`), `@Database`, 버전 11, `exportSchema = true` |
 | DB 파일 | `easy_diary.db` (`RoomConstants.DIARY_DB_NAME`) |
-| 스키마 스냅샷 | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` ~ `9.json` (`ksp { arg("room.schemaLocation", "$projectDir/schemas") }`) |
-| 마이그레이션 | `data/local/Migrations.kt`의 `MIGRATION_1_2` ~ `MIGRATION_8_9`, `DatabaseModule.provideAppDatabase()`에서 `addMigrations(...)`로 등록 |
+| 스키마 스냅샷 | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` ~ `11.json` (`ksp { arg("room.schemaLocation", "$projectDir/schemas") }`) |
+| 마이그레이션 | `data/local/Migrations.kt`의 `MIGRATION_1_2` ~ `MIGRATION_10_11`, `DatabaseModule.provideAppDatabase()`에서 `addMigrations(...)`로 등록 |
 | 타입 변환 | `Converters` — `List<Long>`(`DiaryEntity.linkedDiaries`)을 Gson JSON 문자열로 저장 |
 | DI | Hilt `SingletonComponent` — `data/local/di/DatabaseModule.kt`, `data/remote/di/RemoteModule.kt`, `di/RepositoryModule.kt` |
 
-엔티티 7종과 테이블 이름은 다음과 같습니다.
+엔티티 8종과 테이블 이름은 다음과 같습니다.
 
 | 엔티티 | 테이블 | 주요 키·제약 |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ ADR-0001에서 로컬 저장소로 Realm을 채택했지만, 운영 과정에서
 | `DDayEntity` | `d_days` | PK `id` |
 | `TagEntity` | `tags` | PK `tagId`, `normalizedName` 유니크 인덱스 |
 | `DiaryTagCrossRefEntity` | `diary_tag_cross_ref` | 복합 PK (`diaryId`, `tagId`), 양쪽 FK CASCADE |
+| `CustomSymbolEntity` | `custom_symbols` | PK `sequence`(`10001`부터 발급), `category` 인덱스 |
 
 `LocationEntity`는 별도 테이블이 아니라 `diaries`의 `loc_address`·`loc_latitude`·`loc_longitude` 컬럼으로 펼쳐집니다(1:1 포함). 엔티티별 컬럼과 관계는 [모델 ERD](../diagrams/models/erd.md)에 정리했습니다.
 
@@ -51,7 +52,7 @@ Compose 화면 · Activity · Fragment
         ↓ (Hilt 주입)
 @HiltViewModel  ── 예: DiaryViewModel, TagPicker 계열 화면 상태
         ↓
-domain/repository  ── DiaryRepository, TagRepository, AlarmRepository, DDayRepository, ActionLogRepository (인터페이스)
+domain/repository  ── DiaryRepository, TagRepository, AlarmRepository, DDayRepository, ActionLogRepository, CustomSymbolRepository (인터페이스)
         ↓ (RepositoryModule @Binds)
 data/repository/*RepositoryImpl  ── 도메인 모델 ↔ 엔티티 매핑(RoomMapper), 트랜잭션 경계
         ↓
@@ -75,12 +76,13 @@ data/local/datasource/*LocalDataSourceImpl  →  data/local/dao/*Dao  →  AppDa
 * 백업: `Context.exportRoomData()`가 `generateRoomDataMap()`으로 각 Repository에서 읽은 데이터를 모아 ZIP 한 개를 만듭니다.
   * 파일 이름: `easy_diary.db_<yyyyMMdd_HHmmss>.zip` (`BACKUP_DB_DIRECTORY` 아래)
   * ZIP 엔트리: `easy_diary_all.json` (`RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME`, pretty JSON)
-  * 키: `PREFERENCE`, `META`, `ACTION_LOG`, `ALARM`, `D_DAY`, `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`
+  * 키: `PREFERENCE`, `META`, `ACTION_LOG`, `ALARM`, `D_DAY`, `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`, `CUSTOM_SYMBOL`(v1.4.359부터)
   * 선택적 비밀번호: `password`가 null이거나 비어 있으면 이전처럼 평문 ZIP을 쓰고, 비밀번호를 주면 같은 엔트리를 **AES-256 ZIP**으로 씁니다(`ZipHelper.writeEncryptedEntry`, zip4j). 백업 파일이 유출돼도 비밀번호 없이는 열리지 않습니다.
 * 복구: `Context.importRoomData()`가 같은 키를 읽어 섹션별로 기존 데이터를 지우고 다시 넣습니다. 일기 → 태그 → 태그 연결 순서로 넣어 외래 키를 만족시키고, 백업에 태그 키가 없는(태그 도입 이전) 파일도 그대로 복구됩니다. 연결 중 존재하지 않는 일기·태그를 가리키는 행은 건너뜁니다.
   * `importRoomData(file, …, password)`나 `importRoomDataWithSAF(uri, …, password)`에 비밀번호를 주면 zip4j 리더로 엔트리를 읽습니다. 암호화된 엔트리 헤더를 해독할 수 있는 리더는 이것뿐입니다. 이때 `easy_diary_all.json`이 없는 압축 파일은 "아무것도 바뀌지 않은 성공"이 아니라 실패로 보고합니다.
 * SAF 경로(`exportRoomDataWithSAF`·`importRoomDataWithSAF`)도 같은 JSON과 같은 선택적 비밀번호를 사용하고, 복구 파일 분류는 `classifyUriByExtension()`이 `.zip` + 파일명에 `db_` 포함 여부로 판단합니다.
 * 예약 백업의 비밀번호는 `AlarmBackupPasswordCipher`의 `ks1:` 봉투(Android Keystore)로 봉인해 `alarms.backupPassword`에 저장합니다. 그래야 그 행이 내보내기의 `ALARM` 섹션을 타고 기기를 떠나도 사용자가 입력한 비밀번호를 함께 나르지 않습니다. 이 비밀번호를 더 이상 풀 수 없으면 암호화되지 않은 압축 파일을 만드는 대신 스케줄을 끄고 사유를 알립니다.
+* 커스텀 심벌 행은 `CUSTOM_SYMBOL` 키로 이동합니다. 키가 없는 파일(스키마 10 이하)은 그대로 복원되고 앱이 복원된 일기의 `Easter Egg` 사진으로 심벌 목록을 다시 만들며, 키가 있는 파일은 이 기기의 목록을 파일의 행으로 바꿉니다.
 
 ## 선택 근거 (Rationale)
 
@@ -111,7 +113,7 @@ data/local/datasource/*LocalDataSourceImpl  →  data/local/dao/*Dao  →  AppDa
 
 **마이그레이션 영향**
 
-* 설치된 기기의 기존 데이터는 `MIGRATION_1_2` ~ `MIGRATION_8_9`로 이어서 올라옵니다. `MIGRATION_7_8`은 `tags`·`diary_tag_cross_ref`만 추가하고 `diaries` 테이블은 건드리지 않습니다. `MIGRATION_8_9`는 `alarms`에 예약 백업용 컬럼 4개를 추가하고, 기존 행은 폴더·비밀번호가 null이고 파일 이름 모드가 덮어쓰기(`0`)로 남습니다(다른 작업 모드는 이 값을 읽지 않습니다).
+* 설치된 기기의 기존 데이터는 `MIGRATION_1_2` ~ `MIGRATION_10_11`로 이어서 올라옵니다. `MIGRATION_7_8`은 `tags`·`diary_tag_cross_ref`만 추가하고 `diaries` 테이블은 건드리지 않습니다. `MIGRATION_8_9`는 `alarms`에 예약 백업용 컬럼 4개를 추가하고, 기존 행은 폴더·비밀번호가 null이고 파일 이름 모드가 덮어쓰기(`0`)로 남습니다(다른 작업 모드는 이 값을 읽지 않습니다). `MIGRATION_9_10`은 `alarms.backupRetentionCount`를(`0`이면 모든 압축 파일 보관), `MIGRATION_10_11`은 다른 테이블을 건드리지 않고 `custom_symbols`와 인덱스만 만듭니다.
 * 스키마를 바꿀 때는 엔티티 수정 → 스키마 JSON 추가 → `Migrations.kt`에 마이그레이션 작성 → `DatabaseModule`에 등록 순서를 지킵니다.
 
 ## 날짜

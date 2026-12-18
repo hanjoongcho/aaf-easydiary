@@ -60,7 +60,7 @@ Easy Diary declares the permissions listed below in its Android manifest. Normal
 
 #### POST_NOTIFICATIONS (dangerous, Android 13 and later)
 * Allows an app to post notifications.
-* This permission is required for the notification that reports the result of a schedule, and for the progress of a backup or recovery. The app asks for it only when at least one schedule is turned on, because a user who only writes diaries has nothing behind the permission.
+* This permission is required for the notification that reports the result of a schedule, for the progress and result of a backup or recovery, and for the overdue-task reminder. Since v1.4.361 the app asks for it once on the first launch where notifications are off, whatever schedules are set, and does not ask again on later launches; starting a backup or recovery, or turning on the overdue-task notification setting, asks again or explains how to enable the app's notifications when it is still off.
 
 #### ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION (dangerous)
 * Allows an app to access precise or approximate location.

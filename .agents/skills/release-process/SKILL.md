@@ -7,7 +7,7 @@ description: Easy Diary 릴리스(release) 절차 — develop에 쌓인 사용�
 
 `develop`에 쌓인 변경을 정식 배포(`v{versionName}`)로 만드는 전 과정이다. 저장소의 마크다운이 SSOT이므로(`AGENTS.md` 1·2절) 이 문서는 그 규칙을 릴리스 순서로 엮은 실행서이고, 값이 어긋나면 `CONTRIBUTING.md`·`app/build.gradle.kts`·`docs/build-guide.en.md`가 우선한다.
 
-이 문서의 예시 값은 2026-12-17 시점 저장소 상태다 — 마지막 배포 `v1.4.360.202612150`(versionCode `360`), `develop`의 다음 버전 `361`. 릴리스할 때는 그 시점의 `app/build.gradle.kts`와 `[Notice]` 이슈를 읽고 숫자를 확인한다.
+이 문서의 예시 값은 2026-12-19 시점 저장소 상태다 — 마지막 배포 `v1.4.361.202612180`(versionCode `361`), `develop`의 다음 버전 `362`. 릴리스할 때는 그 시점의 `app/build.gradle.kts`와 `[Notice]` 이슈를 읽고 숫자를 확인한다.
 
 ## 0. 한눈에
 
@@ -24,7 +24,7 @@ description: Easy Diary 릴리스(release) 절차 — develop에 쌓인 사용�
 
 릴리스는 하루에 끝나지만 변경 목록은 그 전에 모은다.
 
-1. `[Notice] Upcoming changes in v{version}` 이슈를 연다. 릴리스마다 새 이슈로 갈아타므로 번호가 아니라 제목으로 찾는다(`gh issue list --search "Upcoming changes in:title" --state all`). 현재 열린 공지는 `#394`(v1.4.360)이고 릴리스마다 GitHub에서 핀 고정한다.
+1. `[Notice] Upcoming changes in v{version}` 이슈를 연다. 릴리스마다 새 이슈로 갈아타므로 번호가 아니라 제목으로 찾는다(`gh issue list --search "Upcoming changes in:title" --state all`). 현재 열린 공지는 `#460`(v1.4.362)이고 릴리스마다 GitHub에서 핀 고정한다.
 2. `develop`에 머지된 PR마다 그 이슈 본문에 행을 추가한다. 규칙:
    - **머지된 뒤에만** 적는다(열린 PR은 예고만, 실제로 들어가지 않을 수 있다).
    - **사용자 체감 변경만** 적는다. 내부 리팩터링(`#359` 교체 작업 등), CI·문서·dev 콘솔 샘플은 뺀다.
@@ -59,7 +59,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
 
 키는 `release_{versionCode}`이고 이름의 숫자는 `versionCode`와 같다(예: `versionCode = 359` → `release_359`).
 
-- 위치: 각 `strings.xml`의 마지막 `release_*` 블록 바로 다음, `Resources added since version 1.4.47 here` 주석 **위**. `values/strings.xml` 기준 2026-12-17에는 `release_360`이 831~840행이다.
+- 위치: 각 `strings.xml`의 마지막 `release_*` 블록 바로 다음, `Resources added since version 1.4.47 here` 주석 **위**. `values/strings.xml` 기준 2026-12-19에는 `release_361`이 843~852행이다.
 - 형식(값이 `release_359`인 실물과 같게):
 
 ```xml
@@ -94,7 +94,7 @@ git checkout -b release/google-play/v{versionName} origin/develop
 `app/src/main/java/me/blog/korn123/easydiary/activities/EasyDiaryActivity.kt`의 `checkWhatsNewDialog()` 목록 **맨 위**에 한 줄 추가한다.
 
 ```kotlin
-add(Release(360, R.string.release_360))
+add(Release(361, R.string.release_361))
 ```
 
 - `Release(id: Int, textId: Int)`(`dialogs/Release.kt`)의 `id`는 `versionCode`다. `checkWhatsNew()`(`extensions/Activity.kt`)가 `it.id > Config.lastVersion`으로 걸러 새 버전 첫 실행 때 띄우므로, **id가 versionCode와 다르면 다이얼로그가 뜨지 않거나 매번 뜬다.**
@@ -124,8 +124,8 @@ add(Release(360, R.string.release_360))
 미리보기 영상을 새 버전에서 찍었다면 두 README의 머리글을 새 `versionName`으로 옮긴다.
 
 ```
-## Previews (v1.4.359.202612110 ~ Present)   ← README.md
-## 미리보기 (v1.4.359.202612110 ~ 현재)      ← README_ko.md
+## Previews (v1.4.361.202612180 ~ Present)   ← README.md
+## 미리보기 (v1.4.361.202612180 ~ 현재)      ← README_ko.md
 ```
 
 `README.md`와 `README_ko.md`는 1:1이므로 같은 PR에서 함께 고친다(`AGENTS.md` 3절).
@@ -158,8 +158,8 @@ defaultConfig {
     targetSdk = appCompileSdk
     // F-Droid 의 checkupdates 봇은 이 파일에 적힌 versionCode/versionName 리터럴을 읽는다.
     // 변수로 빼면 버전을 파싱하지 못해 MR 이 생성되지 않으므로 이 두 줄은 리터럴로 유지한다.
-    versionCode = 360
-    versionName = "1.4.360.202612xx0"
+    versionCode = 362
+    versionName = "1.4.362.202612xx0"
     ...
 }
 ```
@@ -189,10 +189,10 @@ PY
 grep -c '<string name=' app/src/main/res/values*/strings.xml
 
 # 새 릴리즈 블록의 줄 수·이스케이프
-grep -A 9 'name="release_360"' app/src/main/res/values/strings.xml
+grep -A 9 'name="release_361"' app/src/main/res/values/strings.xml
 
 # assets 노트와 strings.xml 항목이 같은지, 420자 이하(목표)·500자 이내(상한)인지
-awk '/# Changes in 1.4.360/{f=1; next} /^# Changes in/{f=0} f && /^  \*/' app/src/main/assets/RELEASE_ko.txt | wc -l
+awk '/# Changes in 1.4.361/{f=1; next} /^# Changes in/{f=0} f && /^  \*/' app/src/main/assets/RELEASE_ko.txt | wc -l
 wc -m app/src/main/assets/RELEASE_en.txt app/src/main/assets/RELEASE_ko.txt app/src/main/assets/RELEASE_ja.txt
 
 # F-Droid 체인지로그: 파일 이름·개수·글자수
@@ -263,7 +263,7 @@ gh release create v{versionName} \
 ```
 
 - APK는 `gmsProdRelease` 하나만 올린다(`app-gmsProdRelease-{versionName}.apk`). `foss`는 F-Droid가 빌드한다.
-- 제목은 `Changes in 1.4.359.202612110 (date: 2026.12.11)` 형식, 본문은 `* ` 항목 목록(영어, `assets/RELEASE_en.txt`의 항목과 같게).
+- 제목은 `Changes in 1.4.361.202612180 (date: 2026.12.18)` 형식, 본문은 `* ` 항목 목록(영어, `assets/RELEASE_en.txt`의 항목과 같게).
 - **`Latest`로 표시**해야 Obtainium 기본 설정에서 잡힌다(`--latest`, 초안·프리릴리스 금지). APK를 Play에만 올리고 끝내면 안 된다.
 
 #### 6.3.1 왜 배포본은 로컬 빌드인가 — Actions 자동화·CI APK를 쓰지 않는 이유
@@ -289,8 +289,8 @@ gh release create v{versionName} \
 2. 다음 버전 자리표시자를 올린다(`chore: update versionCode and versionName to {n+1}`).
 
 ```kotlin
-versionCode = 361
-versionName = "1.4.361.2026MMxx0"
+versionCode = 362
+versionName = "1.4.362.2026MMxx0"
 ```
 
 `versionName`의 `MM`은 다음 달, `xx`는 날짜 자리를 그대로 남기는 자리표시자다. 실제 날짜는 다음 릴리스 PR이 채운다.

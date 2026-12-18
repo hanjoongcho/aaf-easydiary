@@ -23,14 +23,14 @@ The local store is **Room (SQLite) with a Repository layer**.
 
 | Item | Implementation |
 | --- | --- |
-| Database | `AppDatabase` (`data/local/AppDatabase.kt`), `@Database`, version 9, `exportSchema = true` |
+| Database | `AppDatabase` (`data/local/AppDatabase.kt`), `@Database`, version 11, `exportSchema = true` |
 | Database file | `easy_diary.db` (`RoomConstants.DIARY_DB_NAME`) |
-| Schema snapshots | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` … `9.json` (`ksp { arg("room.schemaLocation", "$projectDir/schemas") }`) |
-| Migrations | `MIGRATION_1_2` … `MIGRATION_8_9` in `data/local/Migrations.kt`, registered with `addMigrations(...)` in `DatabaseModule.provideAppDatabase()` |
+| Schema snapshots | `app/schemas/me.blog.korn123.easydiary.data.local.AppDatabase/1.json` … `11.json` (`ksp { arg("room.schemaLocation", "$projectDir/schemas") }`) |
+| Migrations | `MIGRATION_1_2` … `MIGRATION_10_11` in `data/local/Migrations.kt`, registered with `addMigrations(...)` in `DatabaseModule.provideAppDatabase()` |
 | Type conversion | `Converters` — stores `List<Long>` (`DiaryEntity.linkedDiaries`) as a Gson JSON string |
 | DI | Hilt `SingletonComponent` — `data/local/di/DatabaseModule.kt`, `data/remote/di/RemoteModule.kt`, `di/RepositoryModule.kt` |
 
-The seven entities and their tables:
+The eight entities and their tables:
 
 | Entity | Table | Key and constraints |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ The seven entities and their tables:
 | `DDayEntity` | `d_days` | PK `id` |
 | `TagEntity` | `tags` | PK `tagId`, unique index on `normalizedName` |
 | `DiaryTagCrossRefEntity` | `diary_tag_cross_ref` | Composite PK (`diaryId`, `tagId`), both FKs CASCADE |
+| `CustomSymbolEntity` | `custom_symbols` | PK `sequence` (handed out from `10001`), index on `category` |
 
 `LocationEntity` is not a table of its own: it is flattened into the `loc_address`, `loc_latitude` and `loc_longitude` columns of `diaries` (a 1:1 embed). Columns and relations per entity are in the [model ERD](../diagrams/models/erd.md).
 
@@ -51,7 +52,7 @@ Compose screens · Activities · Fragments
         ↓ (Hilt injection)
 @HiltViewModel  — e.g. DiaryViewModel, tag picker screen state
         ↓
-domain/repository  — DiaryRepository, TagRepository, AlarmRepository, DDayRepository, ActionLogRepository (interfaces)
+domain/repository  — DiaryRepository, TagRepository, AlarmRepository, DDayRepository, ActionLogRepository, CustomSymbolRepository (interfaces)
         ↓ (@Binds in RepositoryModule)
 data/repository/*RepositoryImpl  — domain ↔ entity mapping (RoomMapper), transaction boundary
         ↓
@@ -75,12 +76,13 @@ data/local/datasource/*LocalDataSourceImpl  →  data/local/dao/*Dao  →  AppDa
 * Backup: `Context.exportRoomData()` collects the data of each repository through `generateRoomDataMap()` and writes one ZIP.
   * File name: `easy_diary.db_<yyyyMMdd_HHmmss>.zip` under `BACKUP_DB_DIRECTORY`.
   * ZIP entry: `easy_diary_all.json` (`RoomConstants.EXPORT_JSON_FILE_ENTRY_NAME`, pretty JSON).
-  * Keys: `PREFERENCE`, `META`, `ACTION_LOG`, `ALARM`, `D_DAY`, `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`.
+  * Keys: `PREFERENCE`, `META`, `ACTION_LOG`, `ALARM`, `D_DAY`, `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`, `CUSTOM_SYMBOL` (since v1.4.359).
   * Optional password: a null or blank `password` writes the plain archive as before; a password writes the same single entry as an **AES-256 archive** (`ZipHelper.writeEncryptedEntry`, zip4j), so a backup file that leaks cannot be read without it.
 * Restore: `Context.importRoomData()` reads the same keys, clears each section and writes it back. Entries, then tags, then tag attachments are written in that order so the foreign keys hold, and a backup written before tags existed (no tag keys) restores as it is. Attachments that point at an entry or a tag missing from this database are skipped.
   * A password given to `importRoomData(file, …, password)` or `importRoomDataWithSAF(uri, …, password)` reads the entry with zip4j's reader, which is the only one that can decode an encrypted entry. An archive without `easy_diary_all.json` is then reported as a failure instead of a success that changed nothing.
 * The SAF paths (`exportRoomDataWithSAF`, `importRoomDataWithSAF`) use the same JSON and the same optional password, and a restore file is classified by `classifyUriByExtension()` — a `.zip` whose name contains `db_`.
 * A scheduled backup stores its password sealed in the `ks1:` envelope of `AlarmBackupPasswordCipher` (Android Keystore) in `alarms.backupPassword`, so the row can travel through the `ALARM` section of an export without carrying the password the user typed. If that password can no longer be resolved, the schedule is turned off and the reason is notified rather than writing an unencrypted archive.
+* Custom symbol rows travel under `CUSTOM_SYMBOL`; a file without the key (schema 10 or older) restores as it is and makes the app rebuild the symbol list from the restored entries' `Easter Egg` photos, while a file with the key replaces this device's list with its rows.
 
 ## Rationale
 
@@ -111,7 +113,7 @@ The layer split exists so that screen code is not tied to a storage technology. 
 
 **Migration impact**
 
-* Data already on a device is carried forward by `MIGRATION_1_2` … `MIGRATION_8_9`. `MIGRATION_7_8` adds only `tags` and `diary_tag_cross_ref` and does not touch `diaries`. `MIGRATION_8_9` adds the four scheduled-backup columns to `alarms`; existing rows keep a null folder and password and the overwrite file mode (`0`), which none of the other work modes read.
+* Data already on a device is carried forward by `MIGRATION_1_2` … `MIGRATION_10_11`. `MIGRATION_7_8` adds only `tags` and `diary_tag_cross_ref` and does not touch `diaries`. `MIGRATION_8_9` adds the four scheduled-backup columns to `alarms`; existing rows keep a null folder and password and the overwrite file mode (`0`), which none of the other work modes read. `MIGRATION_9_10` adds `alarms.backupRetentionCount` (`0` keeps every archive), and `MIGRATION_10_11` creates `custom_symbols` and its index without touching any other table.
 * To change the schema: edit the entity, add the schema JSON, write the migration in `Migrations.kt`, and register it in `DatabaseModule`, in that order.
 
 ## Date
