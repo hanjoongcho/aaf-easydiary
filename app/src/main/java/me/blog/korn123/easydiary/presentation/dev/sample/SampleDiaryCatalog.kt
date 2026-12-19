@@ -40,16 +40,32 @@ data class SampleDiarySpec(
 )
 
 /**
- * The two catalogs the dev console offers, one per language the sample diaries are written in.
+ * The catalogs the dev console offers, one per language the sample diaries are written in. The eleven languages are
+ * the ones the Google Play store listing is localized into.
  *
  * They are assets rather than `strings.xml` resources: the sample bodies are paragraphs of prose, not a UI string
  * any screen looks up, and they are read once when the samples are generated.
+ *
+ * @property assetName the file under `assets/` that holds the catalog.
+ * @property displayName the language name shown in the dev console card description.
+ * @property shortName the language code shown in the dev console card title.
  */
 enum class SampleDiaryLocale(
     val assetName: String,
+    val displayName: String,
+    val shortName: String,
 ) {
-    KOREAN("sample_diaries_ko.json"),
-    ENGLISH("sample_diaries_en.json"),
+    KOREAN("sample_diaries_ko.json", "Korean", "KO"),
+    ENGLISH("sample_diaries_en.json", "English", "EN"),
+    JAPANESE("sample_diaries_ja.json", "Japanese", "JA"),
+    CHINESE_SIMPLIFIED("sample_diaries_zh_cn.json", "Chinese (Simplified)", "ZH-CN"),
+    CHINESE_TRADITIONAL("sample_diaries_zh_tw.json", "Chinese (Traditional)", "ZH-TW"),
+    GERMAN("sample_diaries_de.json", "German", "DE"),
+    SPANISH("sample_diaries_es.json", "Spanish", "ES"),
+    FRENCH("sample_diaries_fr.json", "French", "FR"),
+    HINDI("sample_diaries_hi.json", "Hindi", "HI"),
+    ITALIAN("sample_diaries_it.json", "Italian", "IT"),
+    RUSSIAN("sample_diaries_ru.json", "Russian", "RU"),
 }
 
 /**

@@ -1,0 +1,401 @@
+{
+  "version": 1,
+  "locale": "it",
+  "description": "Catalogo delle diarie di esempio che la console di sviluppo scrive per «Genera 30 esempi in italiano». Le date sono relative al momento della generazione (daysAgo) e symbol usa solo i simboli predefiniti presenti in entrambe le varianti (meteo 1-5, attività 80-83).",
+  "diaries": [
+    {
+      "title": "Una mattina tranquilla",
+      "contents": "Mi sono svegliato prima della sveglia e ho aperto la finestra: l'aria era fredda e limpida. Ho bevuto un bicchiere d'acqua, fatto dieci minuti di stretching e preparato la colazione con gli avanzi di ieri. Cominciare la giornata così la fa sembrare un po' più ampia. Oggi niente fretta, una cosa alla volta.",
+      "daysAgo": 0,
+      "hour": 6,
+      "minute": 40,
+      "symbol": 1,
+      "weather": "sunny",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "La lista delle cose da fare oggi",
+      "contents": "## Oggi\n- [x] Sistemare il branch di ieri\n- [x] Eseguire lo script di rotazione dei log\n- [ ] Ricontrollare il caso di ripristino dei backup\n- [ ] Aggiungere la nuova impostazione alla documentazione\n\nScrivere tutto mi alleggerisce la testa. Guardare le spunte che si accumulano è un piccolo piacere a sé.",
+      "daysAgo": 0,
+      "hour": 9,
+      "minute": 15,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sviluppo"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "La lista della spesa",
+      "contents": "Il frigo era quasi vuoto, così ho scritto la lista per il giro al mercato del pomeriggio. Latte, uova, tofu, mele e la merenda dei bambini. Se vado senza lista, manca sempre esattamente una cosa.",
+      "daysAgo": 0,
+      "hour": 11,
+      "minute": 30,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Leggere in una mattina di pioggia",
+      "contents": "Pioveva già dall'ora di prima. Ho preso l'ombrello, poi l'ho posato e mi sono seduto vicino alla finestra con il libro che sto leggendo. Con la pioggia come sottofondo le stesse frasi si leggono in modo diverso. È passata un'ora e non mi sono annoiato.",
+      "daysAgo": 1,
+      "hour": 8,
+      "minute": 10,
+      "symbol": 3,
+      "weather": "rain",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Riordino a tarda sera",
+      "contents": "La casa è diventata silenziosa solo dopo le dieci. Ho finito i piatti e la raccolta differenziata, poi ho preparato i vestiti per domani. Le piccole cose fatte in anticipo rendono la mattina molto più facile.",
+      "daysAgo": 1,
+      "hour": 22,
+      "minute": 5,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Una sera con i bambini",
+      "contents": "Dopo cena abbiamo costruito con i mattoncini. A quanto pare va di moda collegarli di lato invece di impilarli, così ho fatto anch'io lo stesso. Mettere a posto i mattoncini dal pavimento ha richiesto più tempo del gioco, ma è stata una sera piena di risate.",
+      "daysAgo": 2,
+      "hour": 21,
+      "minute": 40,
+      "symbol": 4,
+      "weather": "storm",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Trenta minuti di passeggiata mattutina",
+      "contents": "Ho fatto il giro del quartiere di mattina per la prima volta da un po'. Attraverso il parco fino all'ingresso del mercato e ritorno erano esattamente trenta minuti. Lungo la strada si è sciolto un pensiero bloccato dalla sera prima. Muovere il corpo sembra muovere anche la testa.",
+      "daysAgo": 3,
+      "hour": 7,
+      "minute": 55,
+      "symbol": 1,
+      "weather": "sunny",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Note di revisione del codice",
+      "contents": "Tre regole a cui sono tornato continuamente durante la revisione.\n\n**1. Dal nome soltanto si capisce cosa fa?**\n**2. Che stato resta quando fallisce?**\n**3. Lo stesso lavoro viene fatto in due punti?**\n\n> Tutto ciò che non si può annullare va sempre per ultimo.\n\nDopo averle scritte, la revisione di questa settimana è andata molto più veloce.",
+      "daysAgo": 4,
+      "hour": 12,
+      "minute": 30,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sviluppo"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Piano del fine settimana",
+      "contents": "Questo fine settimana sistemo finalmente le cose rimandate: la stanza di sgombero, gonfiare le gomme della bicicletta e la libreria di foto. Ciascuna richiede mezz'ora e ciascuna rimanda alla settimana prossima da un mese. Sabato mattina farò tutto e il pomeriggio non farò nulla.",
+      "daysAgo": 5,
+      "hour": 19,
+      "minute": 20,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Quotidiano",
+        "Sviluppo"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "La prima neve",
+      "contents": "A tarda sera ho guardato fuori dalla finestra e nevicava. Ho spento la luce e sono rimasto un po' in piedi a guardarla accumularsi senza un rumore. Domattina le strade saranno scivolose, quindi meglio uscire un po' prima del solito.",
+      "daysAgo": 6,
+      "hour": 23,
+      "minute": 15,
+      "symbol": 5,
+      "weather": "snow",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Chiudere un libro",
+      "contents": "Ho finito finalmente il libro che mi trascinavo da più di un mese. Quello che resta non è l'ultimo capitolo ma una scelta fatta da un personaggio a metà strada. Ogni volta che finisco un libro finisco per riaprirne la prima pagina.",
+      "daysAgo": 7,
+      "hour": 8,
+      "minute": 45,
+      "symbol": 3,
+      "weather": "rain",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Pranzo con un'amica",
+      "contents": "Ho pranzato con un'amica che non vedevo da tempo. Due ore sono passate solo scambiandoci gli aggiornamenti. Salutandoci abbiamo detto che la prossima volta dovremmo portare anche i bambini. Sulla strada di casa ho pensato che è bello che esistano queste occasioni, anche se rare.",
+      "daysAgo": 8,
+      "hour": 13,
+      "minute": 5,
+      "symbol": 2,
+      "weather": "partly-cloudy",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Venti minuti di scale",
+      "contents": "Ho preso le scale invece dell'ascensore. Dieci piani, una sosta a metà, e la sensazione di essere davvero arrivato senza fiato è stata piacevole. Vorrei farlo ogni giorno, ma per ora il piano è un giorno sì e uno no.",
+      "daysAgo": 9,
+      "hour": 18,
+      "minute": 35,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Organizzare un viaggio",
+      "contents": "Ho deciso dove andremo in primavera. Ho confrontato tre alloggi e salvato gli orari dei treni. Disegnando l'itinerario sulla mappa mi sono accorto che per un giorno era troppo, così ho tolto una tappa. Ho segnato anche qualche posto che vale una foto. Le foto le aggiungerò qui più avanti.",
+      "daysAgo": 10,
+      "hour": 9,
+      "minute": 50,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Viaggi"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Il cassetto che non ho mai riordinato",
+      "contents": "Ho svuotato un cassetto. Ogni cosa sembrava qualcosa che avrei usato prima o poi, e la maggior parte non veniva toccata da tre anni. Esercitarsi a buttare via è una capacità a sé. Il cassetto vuoto faceva sembrare la stanza intera più grande.",
+      "daysAgo": 11,
+      "hour": 22,
+      "minute": 40,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Noodles in una sera di pioggia",
+      "contents": "Per via della pioggia, a cena ho preparato una zuppa calda di noodles. Uno dei bambini ha finito il brodo e ha riportato la ciotola chiedendone dell'altro. Nessuno ha fatto nulla di speciale, ed è stata comunque una bella sera.",
+      "daysAgo": 12,
+      "hour": 20,
+      "minute": 15,
+      "symbol": 3,
+      "weather": "rain",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Pendolarismo sotto la neve",
+      "contents": "Ha nevicato tutta la notte e la strada è bianca. Sono uscito venti minuti prima e l'autobus è arrivato in ritardo lo stesso. Non mi sono né affrettato né messo a correre, e sono arrivato meno stanco del solito. Forse su una strada scivolosa anche la mente dovrebbe camminare piano.",
+      "daysAgo": 13,
+      "hour": 7,
+      "minute": 20,
+      "symbol": 5,
+      "weather": "snow",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Il mare a un'ora",
+      "contents": "Abbiamo guidato un'ora fino alla costa. Il mare d'inverno è bello perché c'è pochissima gente. Il vento era troppo forte per restare a lungo, ma ho fatto molte foto. Quello che ricordo di più non sono le onde ma le persone sedute sul molo. La prossima volta mi vestirò più pesante e resterò più a lungo.",
+      "daysAgo": 20,
+      "hour": 12,
+      "minute": 55,
+      "symbol": 1,
+      "weather": "sunny",
+      "tags": [
+        "Viaggi"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Una piccola automazione",
+      "contents": "Ho trasformato in uno script un lavoro settimanale che facevo a mano. Scriverlo ha richiesto due ore e si ripaga in un mese. Automazioni piccole come questa si sommano, e i giorni diventano un po' più lunghi.",
+      "daysAgo": 25,
+      "hour": 21,
+      "minute": 25,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sviluppo"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Un mese in rassegna",
+      "contents": "## Il mese scorso\n- Cosa è andato bene: ho mantenuto la routine del mattino venti volte\n- Cosa è mancato: due allenamenti a settimana è stato il massimo\n- Il mese prossimo: tre volte a settimana, ma più brevi\n\nI numeri scritti sono facili da confrontare il mese dopo. Partire da ciò che è andato bene conta più di quanto pensassi. Una rassegna che elenca solo le mancanze non è una rassegna, è un rimprovero.",
+      "daysAgo": 30,
+      "hour": 8,
+      "minute": 30,
+      "symbol": 3,
+      "weather": "rain",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Davanti al cancello della scuola",
+      "contents": "Sono arrivato presto al cancello della scuola per prendere mio figlio. Quando si sono aperte le porte, il suo volto è stato il primo che ho riconosciuto tra la folla. Siamo tornati a casa a piedi mentre raccontava senza pause tutto ciò che era successo. Andare a piedi invece che in auto è stata la scelta giusta.",
+      "daysAgo": 35,
+      "hour": 16,
+      "minute": 5,
+      "symbol": 2,
+      "weather": "partly-cloudy",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Al nuovo caffè",
+      "contents": "Ho provato il caffè che ha aperto qui vicino. Il posto alla finestra era così bello che ho aperto il portatile e sono rimasto due ore. Il caffè era buono e la musica non troppo alta, quindi tornerò. Mi è piaciuto anche il vicolo fuori dalla finestra, e ho fatto una foto da aggiungere qui più tardi.",
+      "daysAgo": 40,
+      "hour": 13,
+      "minute": 40,
+      "symbol": 2,
+      "weather": "partly-cloudy",
+      "tags": [
+        "Quotidiano",
+        "Viaggi"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Rientro tardi",
+      "contents": "Il lavoro si è protratto e ho preso l'ultimo treno. Il mio riflesso nel finestrino sembrava stanco, così gli ho sorriso senza motivo. Quando arrivo a casa mi lavo e vado dritto a letto. Il caffè di domani mattina dovrà essere un po' più forte.",
+      "daysAgo": 45,
+      "hour": 23,
+      "minute": 30,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Una passeggiata d'autunno",
+      "contents": "Qualcuno mi ha detto che le foglie erano al massimo del loro splendore, così sono andato al parco. Ho camminato per circa un'ora, poi mi sono seduto su una panchina e ho fatto delle foto. Ho fotografato lo stesso albero tre volte e ho ottenuto tre colori diversi. Volevo tornare a casa prima del tramonto, ma il passo è rimasto lento fino alla fine.",
+      "daysAgo": 60,
+      "hour": 17,
+      "minute": 10,
+      "symbol": 4,
+      "weather": "storm",
+      "tags": [
+        "Viaggi",
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Preparare una release",
+      "contents": "Ho sistemato cosa entra nella prossima versione. Ci sono più correzioni di bug che funzionalità, quindi questa release sarà tranquilla. Solo circa due cose saranno visibili a chi usa l'app. Una release tranquilla non è una brutta release.",
+      "daysAgo": 90,
+      "hour": 18,
+      "minute": 0,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sviluppo"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Una foto di famiglia",
+      "contents": "Abbiamo fatto una foto tutti insieme per la prima volta da un po'. Uno dei bambini ha insistito per premere l'otturatore, così gli ho passato la fotocamera invece di montare il treppiede. L'inquadratura è un disastro e ogni volto è vivo, ed è proprio questo che la rende migliore. Dovrei stamparla e appenderla al muro.",
+      "daysAgo": 120,
+      "hour": 14,
+      "minute": 20,
+      "symbol": 4,
+      "weather": "storm",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Mare di fine estate",
+      "contents": "Ho sistemato le foto del mare della fine dell'estate. Ricordo di aver saltellato sulla sabbia perché era troppo calda per starci sopra. Guardando le foto tornano anche i suoni di quel giorno. L'estate prossima porterò di sicuro una stuoia e un ombrellone.",
+      "daysAgo": 200,
+      "hour": 20,
+      "minute": 50,
+      "symbol": 1,
+      "weather": "sunny",
+      "tags": [
+        "Viaggi"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Iniziare un nuovo progetto",
+      "contents": "Ho finalmente iniziato il progetto che era solo un'idea. Ho creato il repository e scritto tre righe di obiettivi nel README. Sapendo che durare è più difficile che creare, questa volta ho tenuto lo scopo piccolo. Il primo commit è sempre emozionante.",
+      "daysAgo": 300,
+      "hour": 15,
+      "minute": 10,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Sviluppo",
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Quello che ho scritto un anno fa oggi",
+      "contents": "Ho riletto quello che avevo scritto più o meno in questo periodo l'anno scorso e ho trovato le stesse preoccupazioni. Mi ha fatto ridere che un anno avesse cambiato così poco. Comunque sono contento di averlo scritto. Il prossimo anno potrò rileggerlo.",
+      "daysAgo": 365,
+      "hour": 7,
+      "minute": 35,
+      "symbol": 5,
+      "weather": "snow",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Una notte d'inverno dell'anno scorso",
+      "contents": "L'inverno scorso uno dei bambini si è ammalato e siamo andati in ospedale di notte. Ero troppo scosso per scrivere qualcosa allora, quindi lo scrivo adesso. La mattina dopo ha fatto colazione con l'aria di essere completamente guarito. Credo che quella faccia sia il motivo per cui ho passato la notte in bianco.",
+      "daysAgo": 365,
+      "hour": 21,
+      "minute": 55,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    }
+  ]
+}

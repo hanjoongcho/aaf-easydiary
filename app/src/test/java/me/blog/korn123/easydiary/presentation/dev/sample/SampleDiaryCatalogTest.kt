@@ -99,7 +99,17 @@ class SampleDiaryCatalogTest {
             mapOf(
                 SampleDiaryLocale.KOREAN to setOf("여행", "개발", "가족", "독서", "운동", "일상"),
                 SampleDiaryLocale.ENGLISH to setOf("Travel", "Dev", "Family", "Reading", "Workout", "Daily"),
+                SampleDiaryLocale.JAPANESE to setOf("旅行", "開発", "家族", "読書", "運動", "日常"),
+                SampleDiaryLocale.CHINESE_SIMPLIFIED to setOf("旅行", "开发", "家庭", "阅读", "运动", "日常"),
+                SampleDiaryLocale.CHINESE_TRADITIONAL to setOf("旅行", "開發", "家庭", "閱讀", "運動", "日常"),
+                SampleDiaryLocale.GERMAN to setOf("Reisen", "Entwicklung", "Familie", "Lesen", "Sport", "Alltag"),
+                SampleDiaryLocale.SPANISH to setOf("Viajes", "Desarrollo", "Familia", "Lectura", "Deporte", "Cotidiano"),
+                SampleDiaryLocale.FRENCH to setOf("Voyage", "Développement", "Famille", "Lecture", "Sport", "Quotidien"),
+                SampleDiaryLocale.HINDI to setOf("यात्रा", "विकास", "परिवार", "पढ़ना", "व्यायाम", "दैनिक"),
+                SampleDiaryLocale.ITALIAN to setOf("Viaggi", "Sviluppo", "Famiglia", "Lettura", "Sport", "Quotidiano"),
+                SampleDiaryLocale.RUSSIAN to setOf("Путешествия", "Разработка", "Семья", "Чтение", "Спорт", "Повседневность"),
             )
+        assertEquals("every locale has an expected tag set", SampleDiaryLocale.entries.toSet(), expectedTags.keys)
 
         SampleDiaryLocale.entries.forEach { locale ->
             val specs = catalogOf(locale)
@@ -131,9 +141,12 @@ class SampleDiaryCatalogTest {
     }
 
     @Test
-    fun `both catalogs write the same days so switching the language keeps the charts`() {
+    fun `every catalog writes the same days so switching the language keeps the charts`() {
         val schedule = { locale: SampleDiaryLocale -> catalogOf(locale).map { spec -> Triple(spec.daysAgo, spec.hour, spec.symbol) } }
-        assertEquals(schedule(SampleDiaryLocale.KOREAN), schedule(SampleDiaryLocale.ENGLISH))
+        val korean = schedule(SampleDiaryLocale.KOREAN)
+        SampleDiaryLocale.entries.forEach { locale ->
+            assertEquals("${locale.assetName} schedule", korean, schedule(locale))
+        }
     }
 
     @Test
