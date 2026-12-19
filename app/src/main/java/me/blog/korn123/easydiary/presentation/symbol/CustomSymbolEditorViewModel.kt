@@ -49,8 +49,10 @@ data class CustomSymbolDeleteConfirm(
  * State of the screen that adds or edits a custom symbol (issue #352).
  *
  * [preview] is the picture as the screen shows it: the picked one while a symbol is added, and the stored one while
- * a symbol is edited. [closed] is how the screen knows the work is done and it can hand the result back; [saved]
- * carries the tab the change belongs to, so the symbol picker opens that tab when the editor returns.
+ * a symbol is edited. [previewImagePath] is the file of that picture for a screen that draws it through Glide, so a
+ * GIF previews as the animation it is instead of as its first frame. [closed] is how the screen knows the work is
+ * done and it can hand the result back; [saved] carries the tab the change belongs to, so the symbol picker opens
+ * that tab when the editor returns.
  *
  * The name is optional: a symbol the user cannot name yet (a picture they just want on an entry) is stored with an
  * empty description and listed without a name, and the tiles, the charts and the export carry that empty name as it
@@ -63,6 +65,7 @@ data class CustomSymbolEditorUiState(
     val category: String = CustomSymbolCategory.CUSTOM,
     val categories: List<SymbolCategoryOption> = emptyList(),
     val preview: Bitmap? = null,
+    val previewImagePath: String? = null,
     val pickedImagePath: String? = null,
     val imageFailed: Boolean = false,
     val saving: Boolean = false,
@@ -133,7 +136,8 @@ class CustomSymbolEditorViewModel
                     _uiState.update { it.copy(closed = true) }
                     return@launch
                 }
-                val preview = withContext(Dispatchers.IO) { decodePreview(File(EasyDiaryUtils.getApplicationDataDirectory(context) + symbol.imagePath)) }
+                val previewFile = File(EasyDiaryUtils.getApplicationDataDirectory(context) + symbol.imagePath)
+                val preview = withContext(Dispatchers.IO) { decodePreview(previewFile) }
                 _uiState.update {
                     it.copy(
                         mode = CustomSymbolEditorMode.EDIT,
@@ -142,6 +146,7 @@ class CustomSymbolEditorViewModel
                         category = CustomSymbolCategory.of(symbol.category),
                         categories = categoryOptions,
                         preview = preview,
+                        previewImagePath = if (preview != null) previewFile.absolutePath else null,
                     )
                 }
             }
@@ -178,6 +183,7 @@ class CustomSymbolEditorViewModel
                 _uiState.update {
                     it.copy(
                         preview = preview,
+                        previewImagePath = if (preview != null) copied.absolutePath else null,
                         pickedImagePath = copied.absolutePath,
                     )
                 }
@@ -274,7 +280,9 @@ class CustomSymbolEditorViewModel
 
         private fun deletePickedImage() {
             val path = _uiState.value.pickedImagePath ?: return
-            _uiState.update { it.copy(pickedImagePath = null) }
+            // The file is gone, so the screen falls back to the bitmap it already holds instead of asking Glide for a
+            // path that no longer exists.
+            _uiState.update { it.copy(pickedImagePath = null, previewImagePath = null) }
             try {
                 File(path).delete()
             } catch (e: Exception) {

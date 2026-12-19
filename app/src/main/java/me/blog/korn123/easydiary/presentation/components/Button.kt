@@ -1,6 +1,5 @@
 package me.blog.korn123.easydiary.presentation.components
 
-import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -29,11 +28,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.skydoves.landscapist.ImageOptions
+import com.skydoves.landscapist.glide.GlideImage
 import com.tbuonomo.viewpagerdotsindicator.dpToPx
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
@@ -204,15 +205,24 @@ fun SymbolIcon(
                 val imagePath = context.customSymbolImagePath(symbolSequence)
                 if (imagePath.isEmpty()) "" else EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath
             }
-        val bitmap =
-            remember(fullPath) {
-                if (fullPath.isEmpty()) null else BitmapFactory.decodeFile(fullPath)
-            }
-        if (bitmap != null) {
-            Image(
-                bitmap = bitmap.asImageBitmap(),
-                contentDescription = contentDescription,
+        if (fullPath.isNotEmpty()) {
+            // Glide draws the file the way the list views do, so a GIF symbol keeps moving in Compose as well instead
+            // of being frozen on the first frame by `BitmapFactory.decodeFile`.
+            GlideImage(
+                imageModel = { fullPath },
+                imageOptions =
+                    ImageOptions(
+                        contentScale = ContentScale.Crop,
+                        contentDescription = contentDescription,
+                    ),
                 modifier = Modifier.size(symbolSize),
+                failure = {
+                    Image(
+                        painter = painterResource(id = R.drawable.ic_select_symbol),
+                        contentDescription = contentDescription,
+                        modifier = Modifier.size(symbolSize),
+                    )
+                },
             )
         } else {
             Image(
