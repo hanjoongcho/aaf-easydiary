@@ -18,7 +18,6 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BannerViewPager
-import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
@@ -43,7 +42,6 @@ import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WeightChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartViewModel
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
-import me.blog.korn123.easydiary.views.FigureIndicatorView
 import me.blog.korn123.easydiary.views.FixedCardView
 
 /**
@@ -240,11 +238,11 @@ class DashboardActivity : EasyDiaryActivity() {
         val adapter = DashboardRankPagerAdapter(this, diaryViewModel, modes)
         @Suppress("UNCHECKED_CAST")
         (binding.rankingPager as BannerViewPager<String>).apply {
-            applyDashboardRowStyle(lifecycle)
+            applyDashboardRowStyle(lifecycle, modes.size)
             this.adapter = adapter
             create(modes)
             // A page fills the row, so the row keeps the room of the tallest card once it knows the width a page gets.
-            doOnLayout { keepTallestRankPageHeight() }
+            doOnLayout { keepTallestRankPageHeight(modes.size) }
         }
     }
 
@@ -255,13 +253,12 @@ class DashboardActivity : EasyDiaryActivity() {
      * The cards are not all the same height — a period with four symbols or more shows the ranking grid and a thinner
      * period shows only the guide card — so the row keeps the room of the tallest card instead of growing and shrinking
      * as it is paged and moving everything under it. The room is measured from the card layout at the width the row
-     * gives a page, because its height follows the font setting the writer chose.
+     * gives a page — the row without the reveal and page margin of both edges — because its height follows the font
+     * setting the writer chose.
      */
-    private fun keepTallestRankPageHeight() {
+    private fun keepTallestRankPageHeight(cardCount: Int) {
         val pager = binding.rankingPager
-        val pageWidth =
-            pager.width - pager.paddingStart - pager.paddingEnd -
-                resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width)
+        val pageWidth = pager.dashboardPageWidth(cardCount)
         if (pageWidth <= 0) return
 
         val inflater = LayoutInflater.from(this)
@@ -291,11 +288,9 @@ class DashboardActivity : EasyDiaryActivity() {
      * The chart cards as the pages of one row, in the order the statistics screen lists them, with the weight chart
      * only while the debug option shows it.
      *
-     * The row pages the way the photo highlight banner above it does — both neighbouring cards show at the edges at
-     * 20dp each, the pages scale with the swipe, the row loops and the same figure indicator states the position —
-     * and only its height stays the 500dp the layout fixes. So the pager takes the settings `PhotoHighlightFragment`
-     * gives its banner instead of `applyDashboardRowStyle()`, which keeps one neighbouring card and no loop for the
-     * rows below.
+     * The row pages the way the photo highlight banner above it does, through the same dashboard row style the
+     * ranking and backup history rows use, and its layout keeps the height fixed at 500dp instead of measuring its
+     * tallest card.
      */
     private fun setupStatisticsPager() {
         val cards =
@@ -320,24 +315,8 @@ class DashboardActivity : EasyDiaryActivity() {
             )
         @Suppress("UNCHECKED_CAST")
         (binding.statisticsPager as BannerViewPager<DashboardChartCard>).apply {
-            registerLifecycleObserver(lifecycle)
+            applyDashboardRowStyle(lifecycle, cards.size)
             this.adapter = adapter
-            setAutoPlay(false)
-            // The banner adapter loops only when there is more than one page to loop over.
-            setCanLoop(true)
-            setInterval(3000)
-            setScrollDuration(1000)
-            setPageMargin(dpToPixel(5F))
-            setPageStyle(PageStyle.MULTI_PAGE_SCALE)
-            // Both sides reveal the same 20dp, the way the dashboard's photo highlight banner passes its reveal width.
-            setRevealWidth(dpToPixel(20F))
-            FigureIndicatorView(this@DashboardActivity).apply {
-                setRadius(resources.getDimensionPixelOffset(R.dimen.dp_18))
-                setTextSize(spToPixelFloatValue(12F).toInt())
-                setBackgroundColor(config.primaryColor)
-                setIndicatorGravity(IndicatorGravity.END)
-                setIndicatorView(this)
-            }
             create(cards)
         }
     }
