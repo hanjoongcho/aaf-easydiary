@@ -138,7 +138,7 @@
             <com.zhpan.bannerview.BannerViewPager
                 android:id="@+id/statisticsPager"
                 android:layout_width="match_parent"
-                android:layout_height="500dp"
+                android:layout_height="400dp"
                 android:layout_marginBottom="72dp" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

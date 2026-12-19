@@ -289,7 +289,7 @@ class DashboardActivity : EasyDiaryActivity() {
      * only while the debug option shows it.
      *
      * The row pages the way the photo highlight banner above it does, through the same dashboard row style the
-     * ranking and backup history rows use, and its layout keeps the height fixed at 500dp instead of measuring its
+     * ranking and backup history rows use, and its layout keeps the height fixed at 400dp instead of measuring its
      * tallest card.
      */
     private fun setupStatisticsPager() {
