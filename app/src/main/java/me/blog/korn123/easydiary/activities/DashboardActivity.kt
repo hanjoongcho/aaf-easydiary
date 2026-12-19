@@ -238,11 +238,11 @@ class DashboardActivity : EasyDiaryActivity() {
         val adapter = DashboardRankPagerAdapter(this, diaryViewModel, modes)
         @Suppress("UNCHECKED_CAST")
         (binding.rankingPager as BannerViewPager<String>).apply {
-            applyDashboardRowStyle(lifecycle)
+            applyDashboardRowStyle(lifecycle, modes.size)
             this.adapter = adapter
             create(modes)
             // A page fills the row, so the row keeps the room of the tallest card once it knows the width a page gets.
-            doOnLayout { keepTallestRankPageHeight() }
+            doOnLayout { keepTallestRankPageHeight(modes.size) }
         }
     }
 
@@ -253,13 +253,12 @@ class DashboardActivity : EasyDiaryActivity() {
      * The cards are not all the same height — a period with four symbols or more shows the ranking grid and a thinner
      * period shows only the guide card — so the row keeps the room of the tallest card instead of growing and shrinking
      * as it is paged and moving everything under it. The room is measured from the card layout at the width the row
-     * gives a page, because its height follows the font setting the writer chose.
+     * gives a page — the row without the reveal and page margin of both edges — because its height follows the font
+     * setting the writer chose.
      */
-    private fun keepTallestRankPageHeight() {
+    private fun keepTallestRankPageHeight(cardCount: Int) {
         val pager = binding.rankingPager
-        val pageWidth =
-            pager.width - pager.paddingStart - pager.paddingEnd -
-                resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width)
+        val pageWidth = pager.dashboardPageWidth(cardCount)
         if (pageWidth <= 0) return
 
         val inflater = LayoutInflater.from(this)
@@ -288,6 +287,10 @@ class DashboardActivity : EasyDiaryActivity() {
     /**
      * The chart cards as the pages of one row, in the order the statistics screen lists them, with the weight chart
      * only while the debug option shows it.
+     *
+     * The row pages the way the photo highlight banner above it does, through the same dashboard row style the
+     * ranking and backup history rows use, and its layout keeps the height fixed at 400dp instead of measuring its
+     * tallest card.
      */
     private fun setupStatisticsPager() {
         val cards =
@@ -312,7 +315,7 @@ class DashboardActivity : EasyDiaryActivity() {
             )
         @Suppress("UNCHECKED_CAST")
         (binding.statisticsPager as BannerViewPager<DashboardChartCard>).apply {
-            applyDashboardRowStyle(lifecycle)
+            applyDashboardRowStyle(lifecycle, cards.size)
             this.adapter = adapter
             create(cards)
         }

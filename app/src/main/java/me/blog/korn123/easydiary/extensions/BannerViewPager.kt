@@ -9,40 +9,55 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.views.FigureIndicatorView
 
 /**
- * Sets a dashboard row up the way the diary cards at the top of the dashboard page: the card on screen fills the row,
- * the card after it shows at the edge, nothing plays or loops back on its own, and the same figure indicator in the
- * primary color states which card of the row is on screen.
+ * Sets a dashboard row up the way the photo highlight banner above it pages: both neighbouring cards show at the
+ * edges at 20dp each, the pages keep the pager's scale transformer, the row loops back to the first card after the
+ * last one, and the same figure indicator in the primary color states which card of the row is on screen.
  *
  * A row whose cards are the pages of one `BannerViewPager` — the ranking, the statistics and the backup history rows of
- * the dashboard — is set up here, so every row of the page pages in the same way.
+ * the dashboard — is set up here, so every row of the page pages in the same way as the photo highlight banner. The
+ * row's height stays fixed — by the layout or by the tallest card its screen measures — instead of changing as it is
+ * paged.
  *
- * @param revealWidth how much of the card after the one on screen shows at the edge, in pixels. A row of a single card
- *   is given `0`, so nothing peeks at its edge.
- * @param showIndicator whether the row states its position with the figure indicator. A row of a single card is given
- *   `false`, so it does not state `1/1` under a card that has nowhere to be paged to.
+ * @param cardCount how many cards the row has. A row of a single card does not loop, keeps no page margin or reveal
+ *   and states no position, so nothing peeks at its edge and it does not state `1/1` under a card that has nowhere to
+ *   be paged to.
  */
 fun <T> BannerViewPager<T>.applyDashboardRowStyle(
     lifecycle: Lifecycle,
-    revealWidth: Int = resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width),
-    showIndicator: Boolean = true,
+    cardCount: Int,
 ) {
+    val isPaged = cardCount > 1
+    val revealWidth = if (isPaged) resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width) else 0
     registerLifecycleObserver(lifecycle)
     setAutoPlay(false)
-    setCanLoop(false)
+    setCanLoop(isPaged)
     setInterval(3000)
-    setScrollDuration(300)
+    setScrollDuration(1000)
     setPageMargin(0)
     setPageStyle(PageStyle.MULTI_PAGE_SCALE)
-    setRevealWidth(0, revealWidth)
-    removeDefaultPageTransformer()
-    setIndicatorView(
-        FigureIndicatorView(context).apply {
-            setTextSize(context.spToPixelFloatValue(12F).toInt())
-            setBackgroundColor(context.config.primaryColor)
-            setIndicatorGravity(IndicatorGravity.END)
-        },
-    )
+    setRevealWidth(revealWidth)
+    FigureIndicatorView(context).apply {
+        setRadius(resources.getDimensionPixelOffset(R.dimen.dp_18))
+        setTextSize(context.spToPixelFloatValue(12F).toInt())
+        setBackgroundColor(context.config.primaryColor)
+        setIndicatorGravity(IndicatorGravity.END)
+        setIndicatorView(this)
+    }
     // The pager builds an indicator of its own for a row that is given none, so a row of a single card states no
     // position by hiding the indicator rather than by never setting one.
-    setIndicatorVisibility(if (showIndicator) View.VISIBLE else View.GONE)
+    setIndicatorVisibility(if (isPaged) View.VISIBLE else View.GONE)
+}
+
+/**
+ * The width a page of a dashboard row gets once the row is laid out.
+ *
+ * `BannerViewPager` pads the ViewPager2 inside it by its page margin plus the reveal width on both sides
+ * (`initRevealWidth`), so a page of a row whose cards are paged is narrower than the row by the reveal and page margin
+ * (0dp) of both edges. A row of a single card has neither and its page fills the whole row. The screens that keep a
+ * row as tall as its tallest card measure that card at this width.
+ */
+fun BannerViewPager<*>.dashboardPageWidth(cardCount: Int): Int {
+    val isPaged = cardCount > 1
+    val revealWidth = if (isPaged) resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width) else 0
+    return width - paddingStart - paddingEnd - 2 * revealWidth
 }
