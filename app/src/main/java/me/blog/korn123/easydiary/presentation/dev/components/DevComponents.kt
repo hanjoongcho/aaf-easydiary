@@ -60,6 +60,7 @@ import me.blog.korn123.easydiary.helper.UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP
 import me.blog.korn123.easydiary.presentation.dev.BaseDevViewModel
 import me.blog.korn123.easydiary.presentation.dev.Demo1Activity
 import me.blog.korn123.easydiary.presentation.dev.SelfDevelopmentRepoActivity
+import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiaryCatalog
 import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiaryLocale
 import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiarySeeder
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
@@ -234,19 +235,14 @@ fun SampleDiaryData(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "Sample Diary (KO)",
-            "Write 30 Korean sample diaries (assets/sample_diaries_ko.json) for screenshots.",
-            modifier = modifier,
-        ) {
-            requestGeneration(SampleDiaryLocale.KOREAN)
-        }
-        SimpleCard(
-            "Sample Diary (EN)",
-            "Write 30 English sample diaries (assets/sample_diaries_en.json) for screenshots.",
-            modifier = modifier,
-        ) {
-            requestGeneration(SampleDiaryLocale.ENGLISH)
+        SampleDiaryLocale.entries.forEach { locale ->
+            SimpleCard(
+                "Sample Diary (${locale.shortName})",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries (assets/${locale.assetName}) for screenshots.",
+                modifier = modifier,
+            ) {
+                requestGeneration(locale)
+            }
         }
         SimpleCard(
             "Delete Sample Diary",
