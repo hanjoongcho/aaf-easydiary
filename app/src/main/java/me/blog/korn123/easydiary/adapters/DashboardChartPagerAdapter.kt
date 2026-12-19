@@ -100,7 +100,15 @@ class DashboardChartPagerAdapter(
         pageSize: Int,
     ) {
         val itemView = holder.itemView
-        (itemView as? FixedCardView)?.applyDashboardCardStyle()
+        (itemView as? FixedCardView)?.run {
+            // The card fills its page the way a photo highlight page does, so the pager's reveal width and page
+            // margin alone set the gap at the card's edges. The dashboard card style's appcompat padding — the room
+            // it reserves for the shadow and the 3dp margins it adds — would inset the card inside its page and widen
+            // that gap, so the card turns it off before the style is applied.
+            fixedAppcompatPadding = false
+            useCompatPadding = false
+            applyDashboardCardStyle()
+        }
         val shell = ChartCardShell(activity, itemView, data.title, data.chartMode)
         when (data) {
             is DashboardChartCard.Weight -> {

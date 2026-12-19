@@ -18,6 +18,7 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.updateLayoutParams
 import androidx.lifecycle.lifecycleScope
 import com.zhpan.bannerview.BannerViewPager
+import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Job
@@ -42,6 +43,7 @@ import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WeightChartViewModel
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartViewModel
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.views.FigureIndicatorView
 import me.blog.korn123.easydiary.views.FixedCardView
 
 /**
@@ -288,6 +290,12 @@ class DashboardActivity : EasyDiaryActivity() {
     /**
      * The chart cards as the pages of one row, in the order the statistics screen lists them, with the weight chart
      * only while the debug option shows it.
+     *
+     * The row pages the way the photo highlight banner above it does — both neighbouring cards show at the edges at
+     * 20dp each, the pages scale with the swipe, the row loops and the same figure indicator states the position —
+     * and only its height stays the 500dp the layout fixes. So the pager takes the settings `PhotoHighlightFragment`
+     * gives its banner instead of `applyDashboardRowStyle()`, which keeps one neighbouring card and no loop for the
+     * rows below.
      */
     private fun setupStatisticsPager() {
         val cards =
@@ -312,8 +320,24 @@ class DashboardActivity : EasyDiaryActivity() {
             )
         @Suppress("UNCHECKED_CAST")
         (binding.statisticsPager as BannerViewPager<DashboardChartCard>).apply {
-            applyDashboardRowStyle(lifecycle)
+            registerLifecycleObserver(lifecycle)
             this.adapter = adapter
+            setAutoPlay(false)
+            // The banner adapter loops only when there is more than one page to loop over.
+            setCanLoop(true)
+            setInterval(3000)
+            setScrollDuration(1000)
+            setPageMargin(dpToPixel(5F))
+            setPageStyle(PageStyle.MULTI_PAGE_SCALE)
+            // Both sides reveal the same 20dp, the way the dashboard's photo highlight banner passes its reveal width.
+            setRevealWidth(dpToPixel(20F))
+            FigureIndicatorView(this@DashboardActivity).apply {
+                setRadius(resources.getDimensionPixelOffset(R.dimen.dp_18))
+                setTextSize(spToPixelFloatValue(12F).toInt())
+                setBackgroundColor(config.primaryColor)
+                setIndicatorGravity(IndicatorGravity.END)
+                setIndicatorView(this)
+            }
             create(cards)
         }
     }
