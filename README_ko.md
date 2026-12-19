@@ -20,8 +20,10 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 * [Easy Diary 개인정보 처리방침](https://hanjoongcho.github.io/aaf-easydiary/Privacy_ko)
   
 ## 사용자 매뉴얼  
-2023년 기준으로 사용자 매뉴얼은 Notion과 YouTube에서 제공됩니다.  
+2023년 기준으로 사용자 매뉴얼은 Notion과 YouTube에서 제공됩니다. 이 매뉴얼은 v1.4.360.202612150 이전 버전을 기준으로 작성되어 일부 기능이 현재 버전과 다를 수 있습니다.
 * [Easy Diary 매뉴얼 v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
+
+최신 기능과 더 자세한 설명은 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 을 참고해 주세요. 위키에 필요한 가이드가 아직 없다면 [이슈](https://github.com/hanjoongcho/aaf-easydiary/issues)로 등록해 주세요. 위키 페이지에 추가하겠습니다.
 
 ## 문서
 * [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
@@ -108,7 +110,7 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ## 미리보기 (2018 ~ 2026)
 
 <details markdown="1">
-<summary>미리보기 보기</summary>
+<summary>펼치기/닫기</summary>
 
 ### 개요
 [![Video Label](https://user-images.githubusercontent.com/7098851/236051294-2977764f-8878-4b3f-a1b2-e66e22daa99a.png)](https://youtu.be/7Lg8o-RHFhY)
@@ -138,7 +140,7 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ## 클래식 미리보기 (2018년 이전)
 
 <details markdown="1">
-<summary>클래식 미리보기 보기</summary>
+<summary>펼치기/닫기</summary>
 
 ### 일기 쓰기 (음성 또는 키패드)
 <p align="left">
