@@ -995,8 +995,10 @@
     <string name="dashboard_title_backup_drive">Google Drive備份歷程</string>
     <string name="dashboard_title_backup_local">本地裝置備份歷程</string>
     <string name="dashboard_backup_guide_message">沒有備份資訊</string>
-    <string name="last_diary_backup_time">Diary last backup time:</string>
-    <string name="last_photo_backup_time">Attached photo last backup time:</string>
+    <string name="last_diary_backup_time">日記最後備份時間:</string>
+    <string name="last_photo_backup_time">附加照片最後備份時間:</string>
+    <string name="last_database_backup_time">資料庫檔案最後備份時間:</string>
+    <string name="last_full_backup_time">全部資料最後備份時間:</string>
     <string name="export_full_backup_title">[BETA] 備份所有資料</string>
     <string name="export_full_backup_description">Compress and back up all the data related to the diary such as database, attached photo, post card, font, etc. into one file.\nThis feature is a beta feature therefore may not work properly on some devices.</string>
     <string name="diary_symbol_search_message">Select the diary symbol you want to filter.</string>

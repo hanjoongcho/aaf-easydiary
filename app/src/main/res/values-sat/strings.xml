@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">ᱚᱠᱟ ᱵᱮᱠᱟᱫᱯ ᱵᱤᱵᱨᱚᱬ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
     <string name="last_diary_backup_time">ᱢᱟᱲᱟᱝ ᱰᱟᱭᱨᱤ ᱵᱮᱠᱟᱹᱯ ᱚᱠᱛᱚᱺ</string>
     <string name="last_photo_backup_time">ᱞᱟᱴᱷᱟ ᱤᱛᱟᱹᱨ ᱢᱟᱲᱟᱝ ᱵᱮᱠᱟᱹᱯ ᱚᱠᱛᱚᱺ</string>
+    <string name="last_database_backup_time">Database file backup time:</string>
+    <string name="last_full_backup_time">Full data backup time:</string>
     <string name="export_full_backup_title">[BETA] ᱯᱩᱨᱟᱹ ᱰᱟᱴᱟ ᱵᱮᱠᱟᱹᱯ</string>
     <string name="export_full_backup_description">ᱰᱟᱴᱟᱵᱮᱥ, ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ, ᱰᱟᱠᱼᱠᱟᱰ, ᱪᱤᱠᱤ, ᱞᱤᱠᱷᱟ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱟᱨᱦᱚᱸ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱮᱭᱟᱜ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱠᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱨᱮᱫ ᱨᱮ ᱠᱚᱢᱯᱨᱮᱥ ᱟᱨ ᱵᱮᱠᱟᱹᱯ ᱢᱮ ᱾\nᱱᱚᱶᱟ ᱯᱷᱤᱪᱚᱨ ᱫᱚ ᱵᱮᱴᱟ ᱯᱷᱤᱪᱚᱨ ᱠᱟᱱᱟ ᱟᱨ ᱛᱤᱱᱟᱝ ᱜᱟᱱ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱟᱭ ᱾</string>
     <string name="diary_symbol_search_message">ᱟᱢ ᱯᱷᱤᱞᱴᱚᱨ ᱥᱮᱱᱟᱢ ᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>

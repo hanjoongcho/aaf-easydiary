@@ -8,6 +8,7 @@ import androidx.work.ForegroundInfo
 import androidx.work.Worker
 import androidx.work.WorkerParameters
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.openBackupDestinationUnavailableNotification
 import me.blog.korn123.easydiary.extensions.toDisplaySize
 import me.blog.korn123.easydiary.helper.AlarmConstants
@@ -78,6 +79,9 @@ class FullBackupWorker(
 
             if (isDelivered) {
                 isExportSuccessful = true
+                // Manual [BETA] Backup full data and the scheduled external-folder full backup both finish here, so
+                // the dashboard's full data backup time moves only once the archive has actually reached its target.
+                context.config.fullBackupLocal = System.currentTimeMillis()
 
                 // WorkManager가 종료될 때 생성해둔 포그라운드 노티가 제거되므로,
                 // 별도의 일반 Notification ID(NOTIFICATION_COMPRESS_COMPLETE_ID)로 상단 바에 알림을 새로 띄워 유지시킵니다.

@@ -53,7 +53,7 @@ class DashBoardSummaryFragment : Fragment() {
                 if (requireActivity().isGmsOrLabFlavor()) {
                     add(DashboardBackupCard.GoogleDrive(context.config.diaryBackupGoogle, context.config.photoBackupGoogle))
                 }
-                add(DashboardBackupCard.Local(context.config.diaryBackupLocal))
+                add(DashboardBackupCard.Local(context.config.diaryBackupLocal, context.config.fullBackupLocal))
             }
         @Suppress("UNCHECKED_CAST")
         (binding.backupPager as BannerViewPager<DashboardBackupCard>).apply {
@@ -68,8 +68,8 @@ class DashBoardSummaryFragment : Fragment() {
     /**
      * Keeps the backup history row as tall as its tallest card.
      *
-     * A card is a page that fills the row, so the height the row is given is the height of every card in it. The
-     * Google Drive card states two backups and the local card one, so the row keeps the room of the taller card
+     * A card is a page that fills the row, so the height the row is given is the height of every card in it. Both the
+     * Google Drive card and the local card state two backups, so the row keeps the room of the taller card
      * instead of cutting the bottom of it or growing and shrinking as it is paged and moving the ranking and
      * statistics rows under it. The room is measured from the card layout at the width the row gives a page, because
      * its height follows the font setting the writer chose.

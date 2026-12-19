@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">Keine Sicherungsinformationen</string>
     <string name="last_diary_backup_time">Tagebuch letzte Sicherungszeit:</string>
     <string name="last_photo_backup_time">Angehängtes Foto letzte Sicherungszeit:</string>
+    <string name="last_database_backup_time">Datenbankdatei letzte Sicherungszeit:</string>
+    <string name="last_full_backup_time">Vollständige Datensicherung letzte Sicherungszeit:</string>
     <string name="export_full_backup_title">[BETA] Vollständige Datensicherung</string>
     <string name="export_full_backup_description">Komprimieren und sichern Sie alle Daten im Zusammenhang mit dem Tagebuch wie Datenbank, angehängtes Foto, Postkarte, Schriftart usw. in einer Datei.\nBei dieser Funktion handelt es sich um eine Beta-Funktion, die daher auf einigen Geräten möglicherweise nicht richtig funktioniert.</string>
     <string name="diary_symbol_search_message">Wählen Sie das Tagebuchsymbol, das Sie filtern möchten.</string>

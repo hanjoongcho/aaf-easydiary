@@ -43,7 +43,7 @@
                 <me.blog.korn123.easydiary.views.FixedTextView
                     android:id="@+id/topLabelLocalCard1"
                     style="@style/text_dashboard_summary_sub_title"
-                    android:text="@string/last_diary_backup_time"
+                    android:text="@string/last_database_backup_time"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/symbolLocalCard1"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -56,6 +56,45 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/symbolLocalCard1"
                     app:layout_constraintTop_toBottomOf="@+id/topLabelLocalCard1"
+                    tools:text="2020 11 27" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </me.blog.korn123.easydiary.views.FixedCardView>
+
+        <me.blog.korn123.easydiary.views.FixedCardView
+            style="@style/card_dashboard_inner"
+            android:layout_width="match_parent"
+            android:layout_margin="@dimen/dashboard_inner_card_margin"
+            app:contentPadding="@dimen/dashboard_card_padding">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/symbolLocalCard2"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:srcCompat="@drawable/ic_server" />
+
+                <me.blog.korn123.easydiary.views.FixedTextView
+                    android:id="@+id/topLabelLocalCard2"
+                    style="@style/text_dashboard_summary_sub_title"
+                    android:text="@string/last_full_backup_time"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/symbolLocalCard2"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <me.blog.korn123.easydiary.views.FixedTextView
+                    android:id="@+id/fullBackupLocal"
+                    style="@style/text_dashboard_summary_sub_title"
+                    android:textSize="@dimen/basic_text_extra_small"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@+id/symbolLocalCard2"
+                    app:layout_constraintTop_toBottomOf="@+id/topLabelLocalCard2"
                     tools:text="2020 11 27" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </me.blog.korn123.easydiary.views.FixedCardView>
