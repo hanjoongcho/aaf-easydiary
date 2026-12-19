@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Easy Diary</string>
     <string name="app_name_ci">Easy Diary (ci.foss)</string>
+    <string name="app_name_ci_gms">Easy Diary (ci.gms)</string>
     <string name="common_create_seconds">Секунды создания</string>
     <string name="request_content_message">Пожалуйста, введите содержание.</string>
     <string name="guide_message">Введите или произнесите заголовок.</string>

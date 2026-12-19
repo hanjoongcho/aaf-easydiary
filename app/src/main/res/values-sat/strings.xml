@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">ᱥᱚᱦᱚᱡᱽ ᱰᱟᱭᱨᱤ</string>
     <string name="app_name_ci">ᱥᱚᱦᱚᱡᱽ ᱰᱟᱭᱨᱤ (ci.foss)</string>
+    <string name="app_name_ci_gms">ᱥᱚᱦᱚᱡᱽ ᱰᱟᱭᱨᱤ (ci.gms)</string>
     <string name="common_create_seconds">ᱛᱮᱭᱟᱨ ᱴᱤᱡ</string>
     <string name="request_content_message">ᱫᱚᱭᱟᱠᱟᱛᱮ ᱟᱢᱟᱜᱽ ᱡᱤᱱᱤᱥ ᱟᱫᱮᱨ ᱢᱮ ᱾</string>
     <string name="guide_message">ᱴᱟᱭᱴᱟᱹᱞ ᱫᱚ ᱴᱟᱭᱤᱯ ᱟᱨ ᱵᱟᱝ ᱢᱮᱱ ᱢᱮ ᱾</string>

@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Easy Diary</string>
     <string name="app_name_ci">Easy Diary (ci.foss)</string>
+    <string name="app_name_ci_gms">Easy Diary (ci.gms)</string>
     <string name="common_create_seconds">創作時間</string>
     <string name="request_content_message">請輸入您的內容</string>
     <string name="guide_message">打字或說出標題</string>
