@@ -20,8 +20,10 @@ Download the latest APK from the [Releases](https://github.com/hanjoongcho/aaf-e
 * [Easy Diary Privacy Policy](https://hanjoongcho.github.io/aaf-easydiary/Privacy)
   
 ## User Manual  
-As of 2023, user manuals are available on Notion and YouTube.  
+As of 2023, user manuals are available on Notion and YouTube. These manuals are based on versions before v1.4.360.202612150, so some features may differ from the current version.
 * [Easy Diary Manual v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
+
+For the latest features and more detailed explanations, see the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**. If a guide you need is still missing from the wiki, open an [issue](https://github.com/hanjoongcho/aaf-easydiary/issues) to request it, and we'll add it to the wiki.
 
 ## Documentation
 * [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
@@ -108,7 +110,7 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ## Previews (2018 ~ 2026)
 
 <details markdown="1">
-<summary>Show previews</summary>
+<summary>Expand / Collapse</summary>
 
 ### Overview
 [![Video Label](https://user-images.githubusercontent.com/7098851/236051294-2977764f-8878-4b3f-a1b2-e66e22daa99a.png)](https://youtu.be/7Lg8o-RHFhY)
@@ -138,7 +140,7 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 ## Classic Previews (Prior to 2018)
 
 <details markdown="1">
-<summary>Show classic previews</summary>
+<summary>Expand / Collapse</summary>
 
 ### Write Diary (Voice or Keypad)
 <p align="left">
