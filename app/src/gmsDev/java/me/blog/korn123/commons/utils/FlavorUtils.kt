@@ -3,11 +3,16 @@ package me.blog.korn123.commons.utils
 import android.content.Context
 import android.view.View
 import android.widget.ImageView
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.resource.bitmap.CenterCrop
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCache
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
-import me.blog.korn123.easydiary.extensions.customSymbolDrawable
+import me.blog.korn123.easydiary.extensions.customSymbolImagePath
+import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.helper.*
+import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 
 /**
  * Created by hanjoong on 2017-04-30.
@@ -46,11 +51,20 @@ object FlavorUtils {
             if (weatherFlag < SYMBOL_USER_CUSTOM_START) {
                 setImageResource(sequenceToSymbolResourceId(weatherFlag))
             } else {
-                // A custom symbol the user added (issue #352), decoded from the copy of the table the repository keeps.
-                // This flavor draws its symbols as drawables rather than through Glide, so the picture is decoded the
-                // same way `Context.customSymbolDrawable` does it, at the size of the icon the picker lays out.
-                val size = resources.getDimensionPixelSize(R.dimen.diary_symbol_width)
-                setImageDrawable(context.customSymbolDrawable(weatherFlag, size, size))
+                // A custom symbol the user added (issue #352). The picture is resolved from the copy of the table the
+                // repository keeps, and a diary whose symbol was deleted is drawn as no symbol rather than as a crash.
+                // Glide draws the file as it does in the other flavors, so an animated GIF symbol keeps moving here
+                // as well instead of being frozen on its first frame.
+                val imagePath = context.customSymbolImagePath(weatherFlag)
+                if (imagePath.isEmpty()) {
+                    setImageResource(0)
+                } else {
+                    Glide
+                        .with(this)
+                        .load(EasyDiaryUtils.getApplicationDataDirectory(context) + imagePath)
+                        .transform(CenterCrop(), RoundedCorners(context.dpToPixel(5F)))
+                        .into(this)
+                }
             }
         }
     }

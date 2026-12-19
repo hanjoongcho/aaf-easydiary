@@ -40,6 +40,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.skydoves.landscapist.ImageOptions
+import com.skydoves.landscapist.glide.GlideImage
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.extensions.config
@@ -125,20 +127,35 @@ fun CustomSymbolEditorScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 val preview = uiState.preview
-                if (preview != null) {
-                    Image(
-                        bitmap = preview.asImageBitmap(),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_symbol_add),
-                        contentDescription = null,
-                        modifier = Modifier.size(SYMBOL_PREVIEW_ICON_SIZE_DP.dp),
-                        tint = textColor.copy(alpha = 0.5f),
-                    )
+                val previewImagePath = uiState.previewImagePath
+                when {
+                    // The picture is drawn from its file so a GIF moves the way it will in the picker. Glide applies
+                    // the EXIF orientation and crops the centre, the same way the repository turns the stored icon.
+                    !previewImagePath.isNullOrEmpty() -> {
+                        GlideImage(
+                            imageModel = { previewImagePath },
+                            imageOptions = ImageOptions(contentScale = ContentScale.Crop),
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    }
+
+                    preview != null -> {
+                        Image(
+                            bitmap = preview.asImageBitmap(),
+                            contentDescription = null,
+                            modifier = Modifier.fillMaxSize(),
+                            contentScale = ContentScale.Crop,
+                        )
+                    }
+
+                    else -> {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_symbol_add),
+                            contentDescription = null,
+                            modifier = Modifier.size(SYMBOL_PREVIEW_ICON_SIZE_DP.dp),
+                            tint = textColor.copy(alpha = 0.5f),
+                        )
+                    }
                 }
             }
 

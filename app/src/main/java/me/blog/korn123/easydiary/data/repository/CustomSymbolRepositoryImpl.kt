@@ -28,6 +28,7 @@ import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
+import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.util.UUID
 import javax.inject.Inject
@@ -226,15 +227,50 @@ class CustomSymbolRepositoryImpl
         /**
          * Writes the picture of [sourceFile] as the image of [sequence].
          *
-         * The file is a PNG because the picture is an icon the user picked for what it is: a logo, a drawing, an emoji
-         * sticker, most often with a transparent background. JPEG has no alpha channel and paints that background
-         * black on the way in, which is what a symbol added from a transparent PNG looked like on a device (issue
-         * #353). PNG keeps the transparency, and at the 256 pixel size of a symbol it stays a small file.
+         * A GIF keeps its own bytes under a `.gif` name, because the frames that animate it are the whole reason the
+         * user picked it: running it through [BitmapFactory] into a PNG would keep only its first frame. The editor
+         * copies every picked picture into its cache as `.img`, so the kind is read from the magic bytes
+         * (`GIF87a` / `GIF89a`) rather than from the file name. The GIF is still checked to decode to a picture of real
+         * dimensions, so a file that merely starts with those bytes does not become a symbol that can never be drawn.
+         *
+         * Every other picture is written as a PNG, because the picture is an icon the user picked for what it is: a
+         * logo, a drawing, an emoji sticker, most often with a transparent background. JPEG has no alpha channel and
+         * paints that background black on the way in, which is what a symbol added from a transparent PNG looked like
+         * on a device (issue #353). PNG keeps the transparency, and at the 256 pixel size of a symbol it stays a small
+         * file.
          *
          * @return the path of the written file, relative to the application data directory, or `null` when the
          * picture cannot be read or written.
          */
         private fun writeSymbolImage(
+            sourceFile: File,
+            sequence: Int,
+        ): String? {
+            if (!sourceFile.isFile) return null
+            return if (isGifFile(sourceFile)) writeGifSymbol(sourceFile, sequence) else writePngSymbol(sourceFile, sequence)
+        }
+
+        /** Copies the GIF at [sourceFile] byte for byte, so the frames of the animation stay in the stored symbol. */
+        private fun writeGifSymbol(
+            sourceFile: File,
+            sequence: Int,
+        ): String? {
+            if (!isDecodableImage(sourceFile)) return null
+            val target = File(symbolDirectory.apply { mkdirs() }, "${sequence}-${UUID.randomUUID()}.gif")
+            return try {
+                sourceFile.inputStream().use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                }
+                USER_CUSTOM_SYMBOL_DIRECTORY + target.name
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to write the symbol GIF of sequence $sequence", e)
+                target.delete()
+                null
+            }
+        }
+
+        /** Decodes the picture to the square PNG icon of a symbol, at most [SYMBOL_IMAGE_MAX_SIZE] pixels a side. */
+        private fun writePngSymbol(
             sourceFile: File,
             sequence: Int,
         ): String? {
@@ -253,6 +289,38 @@ class CustomSymbolRepositoryImpl
                 bitmap.recycle()
             }
         }
+
+        /** Whether [sourceFile] starts with the `GIF87a` or `GIF89a` signature of a GIF picture. */
+        private fun isGifFile(sourceFile: File): Boolean =
+            try {
+                val header = ByteArray(GIF_HEADER_LENGTH)
+                var read = 0
+                FileInputStream(sourceFile).use { input ->
+                    while (read < header.size) {
+                        val count = input.read(header, read, header.size - read)
+                        if (count < 0) break
+                        read += count
+                    }
+                }
+                read == GIF_HEADER_LENGTH && String(header, Charsets.US_ASCII) in GIF_SIGNATURES
+            } catch (e: Exception) {
+                false
+            }
+
+        /** Whether [sourceFile] holds an image the platform can decode, with dimensions of at least one pixel. */
+        private fun isDecodableImage(sourceFile: File): Boolean =
+            try {
+                val bounds =
+                    BitmapFactory.Options().apply {
+                        inJustDecodeBounds = true
+                        BitmapFactory.decodeFile(sourceFile.absolutePath, this)
+                    }
+                bounds.outWidth > 0 && bounds.outHeight > 0
+            } catch (e: OutOfMemoryError) {
+                false
+            } catch (e: Exception) {
+                false
+            }
 
         /**
          * Decodes [sourceFile] as a square of at most [SYMBOL_IMAGE_MAX_SIZE] pixels, the icon of a symbol.
@@ -350,6 +418,12 @@ class CustomSymbolRepositoryImpl
 
             /** The longest side of a stored symbol picture, in pixels. */
             const val SYMBOL_IMAGE_MAX_SIZE = 256
+
+            /** The six bytes `GIF87a` and `GIF89a` that open a GIF picture. */
+            private const val GIF_HEADER_LENGTH = 6
+
+            /** The signatures of the GIF versions Android decodes. */
+            private val GIF_SIGNATURES = setOf("GIF87a", "GIF89a")
 
             /**
              * The quality handed to the encoder. PNG is lossless and ignores it, so it is the highest value: the
