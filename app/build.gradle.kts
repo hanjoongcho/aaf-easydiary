@@ -11,8 +11,8 @@ plugins {
 
 val appCompileSdk = 37
 
-// CI(GitHub Actions 등)에서 서명 키 없이 fossRelease APK를 만들기 위한 스위치.
-// -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, gmsProdRelease)는 기존과 동일하다.
+// CI(GitHub Actions 등)에서 서명 키 없이 CI용 APK(fossRelease·gmsProdRelease)를 만들기 위한 스위치.
+// -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, 일반 gmsProdRelease)는 기존과 동일하다.
 val isCiBuild = providers.gradleProperty("ciBuild").orNull?.toBoolean() ?: false
 
 // AGP 9.0+ / 10.0+ 대응을 위한 ApplicationExtension 적용
@@ -51,7 +51,7 @@ configure<ApplicationExtension> {
         versionName = "1.4.362.202612xx0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // 앱 이름은 매니페스트가 `${appLabel}` 로 받는다. 기본값은 기존과 같은 `@string/app_name` 이고,
-        // CI 빌드(-PciBuild=true)에서만 아래 foss 플레이버가 접미사를 붙인 이름으로 바꾼다.
+        // CI 빌드(-PciBuild=true)에서만 아래 foss·gmsProd 플레이버가 접미사를 붙인 이름으로 바꾼다.
         manifestPlaceholders["appLabel"] = "@string/app_name"
     }
 
@@ -61,6 +61,14 @@ configure<ApplicationExtension> {
             dimension = "mode"
             buildConfigField("Boolean", "IS_FOSS", "false")
             buildConfigField("Boolean", "IS_LAB", "false")
+            if (isCiBuild) {
+                // 기존 gmsProdRelease(me.blog.korn123.easydiary)와 나란히 설치할 수 있도록 패키지를 분리한다.
+                applicationIdSuffix = ".ci.gms"
+                versionNameSuffix = "-ci.gms"
+                // 나란히 설치했을 때 앱 목록·런처에서 어느 쪽이 CI 빌드인지 보이도록 이름에 접미사를 붙인다.
+                // 로케일별 `app_name_ci_gms` 리소스가 각 언어의 `app_name` 뒤에 " (ci.gms)"를 붙인 이름을 제공한다.
+                manifestPlaceholders["appLabel"] = "@string/app_name_ci_gms"
+            }
         }
         create("gmsDev") {
             dimension = "mode"

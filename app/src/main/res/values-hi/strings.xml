@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">आसान डायरी</string>
     <string name="app_name_ci">आसान डायरी (ci.foss)</string>
+    <string name="app_name_ci_gms">आसान डायरी (ci.gms)</string>
     <string name="common_create_seconds">सेकंड लगे</string>
     <string name="request_content_message">कृपया अपनी सामग्री दर्ज करें।</string>
     <string name="guide_message">शीर्षक टाइप करें या बोलें।</string>
