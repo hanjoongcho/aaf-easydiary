@@ -90,24 +90,11 @@ class DiaryFragment : Fragment() {
                 setAutoPlay(false)
                 setInterval(3000)
                 setScrollDuration(1000)
-                setPageMargin(requireContext().dpToPixel(0F))
-                setRevealWidth(0, requireContext().dpToPixel(30F))
-
-                when (arguments?.getString(DiaryComponentConstants.MODE_FLAG, DiaryComponentConstants.MODE_PREVIOUS_100)) {
-                    DiaryComponentConstants.MODE_PREVIOUS_100 -> {
-                        setPageMargin(requireContext().dpToPixel(0F))
-                        setPageStyle(PageStyle.MULTI_PAGE_SCALE)
-                        setRevealWidth(requireContext().dpToPixel(0F), requireContext().dpToPixel(20F))
-                        removeDefaultPageTransformer()
-                    }
-
-                    else -> {
-                        setPageMargin(requireContext().dpToPixel(0F))
-                        setPageStyle(PageStyle.MULTI_PAGE_SCALE)
-                        setRevealWidth(requireContext().dpToPixel(0F), requireContext().dpToPixel(20F))
-                        removeDefaultPageTransformer()
-                    }
-                }
+                // The photo highlight banner at the top of the dashboard shows the cards before and after the one on
+                // screen at both edges, so the first and last diary cards can be reached both ways in the loop.
+                setPageMargin(requireContext().dpToPixel(5F))
+                setPageStyle(PageStyle.MULTI_PAGE_SCALE)
+                setRevealWidth(requireContext().dpToPixel(14F), requireContext().dpToPixel(14F))
 
                 FigureIndicatorView(requireContext()).apply {
                     setTextSize(requireContext().spToPixelFloatValue(12F).toInt())
