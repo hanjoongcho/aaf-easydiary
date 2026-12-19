@@ -95,6 +95,9 @@ class DiaryFragment : Fragment() {
                 setPageMargin(requireContext().dpToPixel(5F))
                 setPageStyle(PageStyle.MULTI_PAGE_SCALE)
                 setRevealWidth(requireContext().dpToPixel(14F), requireContext().dpToPixel(14F))
+                // Keep both neighbouring pages laid out, so the card on screen is always drawn at full scale in the
+                // middle with the cards before and after it visible at the edges.
+                setOffScreenPageLimit(1)
 
                 FigureIndicatorView(requireContext()).apply {
                     setTextSize(requireContext().spToPixelFloatValue(12F).toInt())
@@ -128,7 +131,6 @@ class DiaryFragment : Fragment() {
                         }
                     },
                 )
-                create()
             }
     }
 
@@ -151,16 +153,26 @@ class DiaryFragment : Fragment() {
             diaryList.clear()
             diaryList.addAll(filteredDiaries)
             binding.layoutDiaryContainer.visibility = if (diaryList.isNotEmpty()) View.VISIBLE else View.GONE
-            // refreshData() replaces the adapter data, resets the current page and refreshes the indicator,
-            // so a diary written or edited is shown as soon as the dashboard returns instead of on the next swipe.
-            bannerDiary.refreshData(diaryList)
-            // In loop mode the visible pages sit around position 5000 (MAX_VALUE / 2), while the adapter's
-            // setData() inside refreshData() only notifies positions 0..size-1, so those bound ViewHolders
-            // keep the old diary. Posting here runs right after refreshData()'s own post (FIFO), once
-            // setData/resetCurrentItem/refreshIndicator have finished, and rebinds the current loop page and
-            // its neighbours.
-            bannerDiary.post {
-                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
+            if (diaryList.isEmpty()) return@launch
+
+            if (bannerDiary.data.isEmpty()) {
+                // A pager created without data stays at position 0 where there is no page on its left, and the
+                // scale transformer then draws the only page shrunk toward the right. Create the pager with the
+                // loaded diaries, as PhotoHighlightFragment does, so the loop starts at a page with both
+                // neighbours present.
+                bannerDiary.create(diaryList)
+            } else {
+                // refreshData() replaces the adapter data, resets the current page and refreshes the indicator,
+                // so a diary written or edited is shown as soon as the dashboard returns instead of on the next swipe.
+                bannerDiary.refreshData(diaryList)
+                // In loop mode the visible pages sit around position 5000 (MAX_VALUE / 2), while the adapter's
+                // setData() inside refreshData() only notifies positions 0..size-1, so those bound ViewHolders
+                // keep the old diary. Posting here runs right after refreshData()'s own post (FIFO), once
+                // setData/resetCurrentItem/refreshIndicator have finished, and rebinds the current loop page and
+                // its neighbours.
+                bannerDiary.post {
+                    if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
+                }
             }
         }
     }
