@@ -13,7 +13,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.zhpan.bannerview.BannerViewPager
 import com.zhpan.bannerview.constants.IndicatorGravity
-import com.zhpan.bannerview.constants.PageStyle
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
@@ -22,6 +21,7 @@ import me.blog.korn123.easydiary.adapters.DiaryDashboardItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentDiaryBinding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
+import me.blog.korn123.easydiary.extensions.requestPageMeasure
 import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.DiaryComponentConstants
@@ -93,10 +93,13 @@ class DiaryFragment : Fragment() {
                 // The photo highlight banner at the top of the dashboard shows the cards before and after the one on
                 // screen at both edges, so the first and last diary cards can be reached both ways in the loop.
                 setPageMargin(requireContext().dpToPixel(5F))
-                setPageStyle(PageStyle.MULTI_PAGE_SCALE)
+                // No scale transformer: the multi page style shrinks the neighbouring pages to 0.85 and leaves the
+                // card on screen shrunk when the page views are rebound. The cards stay full size and only the
+                // reveal width narrows them, the way the other rows of the dashboard page.
+                removeDefaultPageTransformer()
                 setRevealWidth(requireContext().dpToPixel(14F), requireContext().dpToPixel(14F))
-                // Keep both neighbouring pages laid out, so the card on screen is always drawn at full scale in the
-                // middle with the cards before and after it visible at the edges.
+                // Keep both neighbouring pages laid out, so the cards before and after the one on screen are drawn at
+                // the edges.
                 setOffScreenPageLimit(1)
 
                 FigureIndicatorView(requireContext()).apply {
@@ -119,14 +122,16 @@ class DiaryFragment : Fragment() {
                     )
                 }
                 // The diary cards differ in height and content size, and ViewPager2 keeps the measured size of the
-                // first bound page for the others. Notify the adapter once the swipe settles so the pager measures
-                // the newly selected card again and lays out the pages at their own heights.
+                // first bound page for the others. Measure the pages again once the swipe settles so the pager takes
+                // the height of the newly selected card. Notifying the adapter here instead (notifyDataSetChanged())
+                // rebound every page and dropped the neighbouring pages at the loop edges, leaving the left card out
+                // and the card on screen shrunk by the scale transformer.
                 registerOnPageChangeCallback(
                     object : OnPageChangeCallback() {
                         override fun onPageSelected(position: Int) {
                             super.onPageSelected(position)
                             Handler(Looper.getMainLooper()).postDelayed({
-                                if (isAdded && view != null) bannerDiary.adapter.notifyDataSetChanged()
+                                if (isAdded && view != null) bannerDiary.requestPageMeasure()
                             }, 300)
                         }
                     },

@@ -2,6 +2,8 @@ package me.blog.korn123.easydiary.extensions
 
 import android.view.View
 import androidx.lifecycle.Lifecycle
+import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 import com.zhpan.bannerview.BannerViewPager
 import com.zhpan.bannerview.constants.IndicatorGravity
 import com.zhpan.bannerview.constants.PageStyle
@@ -45,4 +47,21 @@ fun <T> BannerViewPager<T>.applyDashboardRowStyle(
     // The pager builds an indicator of its own for a row that is given none, so a row of a single card states no
     // position by hiding the indicator rather than by never setting one.
     setIndicatorVisibility(if (showIndicator) View.VISIBLE else View.GONE)
+}
+
+/**
+ * Asks the `ViewPager2` inside this pager to lay its pages out and measure them again, so a pager whose height wraps
+ * its content takes the height of the card now on screen.
+ *
+ * A pager measures its pages once and keeps that size while swiping, and the diary cards of the dashboard differ in
+ * height. Notifying the adapter (`notifyDataSetChanged()`) measures them again too, but it rebinds every page and
+ * dropped the pages beside the one on screen at the loop edges, so the two cards at the edges need this instead.
+ */
+fun BannerViewPager<*>.requestPageMeasure() {
+    // BannerViewPager inflates the library's ViewPager2 into itself, and the ViewPager2 holds its RecyclerView as its
+    // only child. A request on the ViewPager2 alone keeps the size the RecyclerView already measured, so both are
+    // asked to lay out again.
+    val viewPager = (0 until childCount).firstNotNullOfOrNull { getChildAt(it) as? ViewPager2 } ?: return
+    viewPager.requestLayout()
+    (viewPager.getChildAt(0) as? RecyclerView)?.requestLayout()
 }
