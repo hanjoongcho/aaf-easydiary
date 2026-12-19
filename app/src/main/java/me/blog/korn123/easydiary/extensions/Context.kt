@@ -1991,6 +1991,7 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
         preferenceMap[DIARY_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE] = diaryBackupGoogle
         preferenceMap[PHOTO_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE] = photoBackupGoogle
         preferenceMap[DIARY_LAST_BACKUP_TIMESTAMP_LOCAL] = diaryBackupLocal
+        preferenceMap[DIARY_LAST_FULL_BACKUP_TIMESTAMP_LOCAL] = fullBackupLocal
         preferenceMap[SETTING_CALENDAR_SORTING] = calendarSorting
         preferenceMap[UPDATE_SHARED_PREFERENCE] = updatePreference
         preferenceMap[HOLD_POSITION_ENTER_EDIT_SCREEN] = holdPositionEnterEditScreen
@@ -2081,6 +2082,7 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[DIARY_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE]?.let { diaryBackupGoogle = (it as? Double)?.toLong() ?: diaryBackupGoogle }
         map[PHOTO_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE]?.let { photoBackupGoogle = (it as? Double)?.toLong() ?: photoBackupGoogle }
         map[DIARY_LAST_BACKUP_TIMESTAMP_LOCAL]?.let { diaryBackupLocal = (it as? Double)?.toLong() ?: diaryBackupLocal }
+        map[DIARY_LAST_FULL_BACKUP_TIMESTAMP_LOCAL]?.let { fullBackupLocal = (it as? Double)?.toLong() ?: fullBackupLocal }
         map[SETTING_CALENDAR_SORTING]?.let { calendarSorting = (it as? Double)?.toInt() ?: calendarSorting }
         map[UPDATE_SHARED_PREFERENCE]?.let { updatePreference = it as? Boolean ?: updatePreference }
         map[HOLD_POSITION_ENTER_EDIT_SCREEN]?.let { holdPositionEnterEditScreen = it as? Boolean ?: holdPositionEnterEditScreen }

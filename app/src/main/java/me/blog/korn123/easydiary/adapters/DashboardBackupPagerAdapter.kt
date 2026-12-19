@@ -31,6 +31,7 @@ sealed class DashboardBackupCard(
 
     class Local(
         val diaryBackupMillis: Long,
+        val fullBackupMillis: Long,
     ) : DashboardBackupCard(R.layout.page_dashboard_backup_local)
 }
 
@@ -80,6 +81,7 @@ class DashboardBackupPagerAdapter(
             is DashboardBackupCard.Local ->
                 PageDashboardBackupLocalBinding.bind(itemView).run {
                     diaryBackupLocal.text = backupTime(itemView.context, data.diaryBackupMillis)
+                    fullBackupLocal.text = backupTime(itemView.context, data.fullBackupMillis)
                 }
         }
     }

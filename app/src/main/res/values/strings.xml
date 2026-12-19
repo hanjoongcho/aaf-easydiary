@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">No backup information</string>
     <string name="last_diary_backup_time">Diary last backup time:</string>
     <string name="last_photo_backup_time">Attached photo last backup time:</string>
+    <string name="last_database_backup_time">Database file backup time:</string>
+    <string name="last_full_backup_time">Full data backup time:</string>
     <string name="export_full_backup_title">[BETA] Backup full data</string>
     <string name="export_full_backup_description">Compress and back up all data related to the diary, such as the database, attached photos, postcards, fonts, etc., into a single file.\nThis is a beta feature, so it may not work properly on some devices.</string>
     <string name="diary_symbol_search_message">Select the diary symbol you want to filter.</string>

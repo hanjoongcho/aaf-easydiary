@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">Aucune information de sauvegarde</string>
     <string name="last_diary_backup_time">Dernière sauvegarde du journal :</string>
     <string name="last_photo_backup_time">Dernière sauvegarde des photos jointes :</string>
+    <string name="last_database_backup_time">Dernière sauvegarde du fichier de base de données :</string>
+    <string name="last_full_backup_time">Dernière sauvegarde intégrale des données :</string>
     <string name="export_full_backup_title">[BETA] Sauvegarde intégrale des données</string>
     <string name="export_full_backup_description">Compresser et sauvegarder dans un seul fichier toutes les données relatives au journal telles que la base de données, les photos jointes, les cartes postales, les polices, etc. Il s\'agit d\'une fonction bêta qui peut donc ne pas fonctionner correctement sur certains appareils.</string>
     <string name="diary_symbol_search_message">Sélectionner le symbole du journal que vous souhaitez filtrer.</string>

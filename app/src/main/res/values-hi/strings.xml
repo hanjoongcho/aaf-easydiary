@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">कोई बैकअप जानकारी नहीं</string>
     <string name="last_diary_backup_time">डायरी अंतिम बैकअप समय:</string>
     <string name="last_photo_backup_time">संलग्न फोटो अंतिम बैकअप समय:</string>
+    <string name="last_database_backup_time">डेटाबेस फ़ाइल अंतिम बैकअप समय:</string>
+    <string name="last_full_backup_time">पूर्ण डेटा अंतिम बैकअप समय:</string>
     <string name="export_full_backup_title">[बीटा] बैकअप पूर्ण डेटा</string>
     <string name="export_full_backup_description">डायरी से संबंधित सभी डेटा जैसे कि डेटाबेस, संलग्न फोटो, पोस्ट कार्ड, फ़ॉन्ट, आदि को एक फ़ाइल में कंप्रेस और बैक अप करें।\nयह सुविधा एक बीटा सुविधा है, इसलिए हो सकता है कि कुछ उपकरणों पर ठीक से काम न करें।</string>
     <string name="diary_symbol_search_message">उस डायरी के सिंबल को चुनें जिसे आप फ़िल्टर करना चाहते हैं।</string>

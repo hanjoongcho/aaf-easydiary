@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">Sin información de respaldo</string>
     <string name="last_diary_backup_time">Hora de la última copia de seguridad del diario:</string>
     <string name="last_photo_backup_time">Hora de la última copia de seguridad de la foto adjunta:</string>
+    <string name="last_database_backup_time">Hora de la última copia de seguridad del archivo de base de datos:</string>
+    <string name="last_full_backup_time">Hora de la última copia de seguridad de los datos completos:</string>
     <string name="export_full_backup_title">[BETA] Copia de seguridad de los datos completos</string>
     <string name="export_full_backup_description">Comprima y haga una copia de seguridad de todos los datos relacionados con el diario, como la base de datos, la foto adjunta, la tarjeta postal, la fuente, etc., en un solo archivo.\nEsta función es una función beta, por lo que es posible que no funcione correctamente en algunos dispositivos.</string>
     <string name="diary_symbol_search_message">Seleccione el símbolo del diario que desea filtrar.</string>

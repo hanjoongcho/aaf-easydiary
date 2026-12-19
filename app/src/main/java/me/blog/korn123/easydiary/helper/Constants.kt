@@ -698,6 +698,7 @@ const val LINE_SPACING_SCALE_FACTOR = "line_spacing_scale_factor"
 const val LINE_SPACING_SCALE_DEFAULT = 1.0F
 const val DIARY_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE = "diary_last_backup_time_google_drive"
 const val DIARY_LAST_BACKUP_TIMESTAMP_LOCAL = "diary_last_backup_time_local"
+const val DIARY_LAST_FULL_BACKUP_TIMESTAMP_LOCAL = "diary_last_full_backup_time_local"
 const val PHOTO_LAST_BACKUP_TIMESTAMP_GOOGLE_DRIVE = "photo_last_backup_time_google_drive"
 const val CAPTURE_CAMERA_FILE_NAME = "capture.jpg"
 const val UPDATE_SHARED_PREFERENCE = "update_shared_preference"

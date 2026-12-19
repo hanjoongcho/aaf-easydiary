@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">没有备份信息</string>
     <string name="last_diary_backup_time">日记最后备份时间:</string>
     <string name="last_photo_backup_time">附加的照片最后备份时间:</string>
+    <string name="last_database_backup_time">数据库文件最后备份时间:</string>
+    <string name="last_full_backup_time">全部数据最后备份时间:</string>
     <string name="export_full_backup_title">[BETA] 备份全部数据</string>
     <string name="export_full_backup_description">压缩和备份所有与日记相关的数据，如数据库，附加的照片，明信片，字体等到一个文件中。\n这个功能是测试版，因此在某些设备上可能无法正常工作。</string>
     <string name="diary_symbol_search_message">选择要筛选的日记符号</string>

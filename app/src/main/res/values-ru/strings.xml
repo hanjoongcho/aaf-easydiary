@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">Нет информации</string>
     <string name="last_diary_backup_time">Время последнего резервного копирования дневника:</string>
     <string name="last_photo_backup_time">Время последнего резервного копирования прикрепленных фотографий:</string>
+    <string name="last_database_backup_time">Время последнего резервного копирования файла базы данных:</string>
+    <string name="last_full_backup_time">Время последнего резервного копирования всех данных:</string>
     <string name="export_full_backup_title">[BETA] Резервное копирование всех данных</string>
     <string name="export_full_backup_description">Сжатие и сохранение всех данных, относящихся к дневнику, таких как база данных, прикрепленные фотографии, открытки, шрифты и т.д. в один файл.\nДанная функция находится в бета-разработке, поэтому она может работать некорректно на некоторых устройствах.\nМесто сохранения: /AAFactory/EasyDiary/xxx.zip</string>
     <string name="diary_symbol_search_message">Выберите символ с которым вы хотите отфильтровать записи.</string>

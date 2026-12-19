@@ -997,6 +997,8 @@
     <string name="dashboard_backup_guide_message">Nessuna informazione di backup</string>
     <string name="last_diary_backup_time">Ultimo backup del diario:</string>
     <string name="last_photo_backup_time">Ultimo backup della foto allegata:</string>
+    <string name="last_database_backup_time">Ultimo backup del file database:</string>
+    <string name="last_full_backup_time">Ultimo backup completo dei dati:</string>
     <string name="export_full_backup_title">[BETA] Backup completo</string>
     <string name="export_full_backup_description">Comprimi ed esegui il backup di tutti i dati connessi al diario in un singolo file, tra cui: database, foto allegata, cartolina, stile carattere, etc.\nQuesta funzione è in beta e potrebbe non funzionare correttamente su alcuni dispositivi.</string>
     <string name="diary_symbol_search_message">Seleziona il simbolo del diario per cui applicare il filtro.</string>
