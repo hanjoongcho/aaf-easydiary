@@ -8,9 +8,6 @@ import com.zhpan.bannerview.constants.PageStyle
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.views.FigureIndicatorView
 
-/** Page margin of a dashboard row whose cards are paged, in dp. */
-private const val DASHBOARD_ROW_PAGE_MARGIN_DP = 5F
-
 /**
  * Sets a dashboard row up the way the photo highlight banner above it pages: both neighbouring cards show at the
  * edges at 20dp each, the pages keep the pager's scale transformer, the row loops back to the first card after the
@@ -36,7 +33,7 @@ fun <T> BannerViewPager<T>.applyDashboardRowStyle(
     setCanLoop(isPaged)
     setInterval(3000)
     setScrollDuration(1000)
-    setPageMargin(if (isPaged) context.dpToPixel(DASHBOARD_ROW_PAGE_MARGIN_DP) else 0)
+    setPageMargin(0)
     setPageStyle(PageStyle.MULTI_PAGE_SCALE)
     setRevealWidth(revealWidth)
     FigureIndicatorView(context).apply {
@@ -56,12 +53,11 @@ fun <T> BannerViewPager<T>.applyDashboardRowStyle(
  *
  * `BannerViewPager` pads the ViewPager2 inside it by its page margin plus the reveal width on both sides
  * (`initRevealWidth`), so a page of a row whose cards are paged is narrower than the row by the reveal and page margin
- * of both edges. A row of a single card has neither and its page fills the whole row. The screens that keep a row as
- * tall as its tallest card measure that card at this width.
+ * (0dp) of both edges. A row of a single card has neither and its page fills the whole row. The screens that keep a
+ * row as tall as its tallest card measure that card at this width.
  */
 fun BannerViewPager<*>.dashboardPageWidth(cardCount: Int): Int {
     val isPaged = cardCount > 1
     val revealWidth = if (isPaged) resources.getDimensionPixelSize(R.dimen.dashboard_pager_reveal_width) else 0
-    val pageMargin = if (isPaged) context.dpToPixel(DASHBOARD_ROW_PAGE_MARGIN_DP) else 0
-    return width - paddingStart - paddingEnd - 2 * (revealWidth + pageMargin)
+    return width - paddingStart - paddingEnd - 2 * revealWidth
 }
