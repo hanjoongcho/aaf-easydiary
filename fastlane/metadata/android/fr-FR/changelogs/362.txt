@@ -1,0 +1,7 @@
+Panneau : filtre OR d'étiquettes, bouton Futur, clics bloqués
+Clavier : lignes masquées, Android 10- fixe, police à jour
+Synchro : ±3 mois, sans BETA, progression, résultat
+Debug : boutons et carte App Tasks rouges
+Tableau de bord : bannières comme les photos marquantes
+Tableau : copies locales séparées ; titres et dates ajustés
+Symboles : GIF animés partout

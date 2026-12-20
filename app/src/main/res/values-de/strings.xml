@@ -852,6 +852,17 @@
         Symbol-Picker über der Tastatur; FAQ auf Koreanisch/Chinesisch
     </string>
 
+    <string name="release_362">
+        v1.4.362.202612200 / 2026.12.20\n
+        Haupt-Sheet: Multi-Tag-OR-Filter, Zukunft-Taste, Tap-Schutz\n
+        Tastatur: Zeilen aus, Android 10- Sheet fest, Schrift sofort\n
+        Kalender-Sync: ±3 Monate, kein BETA, Fortschritt, Ergebnis\n
+        Debug-Modus: Menüknöpfe und App-Tasks-Karte rot\n
+        Dashboard-Banner blättern wie die Foto-Highlights\n
+        Dashboard: Sicherungszeiten getrennt; Titel und Daten passen\n
+        Eigene Symbole: animierte GIFs überall
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

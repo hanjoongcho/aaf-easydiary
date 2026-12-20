@@ -1,0 +1,7 @@
+Main sheet: multi-tag OR filter, Future toggle, no tap-through
+Keyboard: rows hide, Android 10- sheet fix, font refresh
+Calendar sync: ±3 months, no BETA, progress and result
+Debug mode: menu buttons and App Tasks text in red
+Dashboard: banners page like photo highlights
+Dashboard: backup times split; titles, dates fit
+Custom symbols: animated GIFs on every screen

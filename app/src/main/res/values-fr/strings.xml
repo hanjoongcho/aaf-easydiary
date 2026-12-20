@@ -852,6 +852,17 @@
         Sélecteur de symboles au-dessus du clavier ; FAQ en coréen/chinois
     </string>
 
+    <string name="release_362">
+        v1.4.362.202612200 / 2026.12.20\n
+        Panneau : filtre OR d\'étiquettes, bouton Futur, clics bloqués\n
+        Clavier : lignes masquées, Android 10- fixe, police à jour\n
+        Synchro : ±3 mois, sans BETA, progression, résultat\n
+        Debug : boutons et carte App Tasks rouges\n
+        Tableau de bord : bannières comme les photos marquantes\n
+        Tableau : copies locales séparées ; titres et dates ajustés\n
+        Symboles : GIF animés partout
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
