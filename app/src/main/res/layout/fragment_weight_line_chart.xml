@@ -23,9 +23,11 @@
              />
         <me.blog.korn123.easydiary.views.FixedTextView
             android:id="@+id/chartTitle"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/dashboard_title_padding"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:textSize="@dimen/basic_text_large"
             android:visibility="gone"
             app:applyGlobalColor="true"
@@ -34,6 +36,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/radio_group_chart_option"
             app:layout_constraintStart_toEndOf="@id/image_weight_symbol"
+            app:layout_constraintEnd_toStartOf="@+id/image_expend_chart"
             tools:text="Weight"
             tools:visibility="visible" />
         <androidx.appcompat.widget.AppCompatImageView
