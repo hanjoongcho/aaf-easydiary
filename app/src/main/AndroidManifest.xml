@@ -43,32 +43,45 @@
             Only one alias is enabled at a time; Context.toggleLauncher() switches which (see extensions/Context.kt).
             The target activities are not exported and hold no intent-filter: they are entered through their alias.
         -->
+        <!--
+            windowSoftInputMode="adjustResize" (SDK 29 bottom sheet keyboard fix): on API < 30 the app is not
+            edge-to-edge, so the window itself is resized above the keyboard and Compose skips imePadding
+            (MainBottomSheet.kt). Without the flag the window may pick adjustPan and the bottom sheet ends up out of
+            place over the toolbar. On API 35+ edge-to-edge ignores adjustResize and the IME inset handles the sheet
+            as before (PR #481).
+        -->
         <activity
             android:name=".activities.DiaryMainActivity"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme" />
+            android:theme="@style/SplashScreenTheme"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".activities.DiaryMainActivityEasyDiary"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme.EasyDiary" />
+            android:theme="@style/SplashScreenTheme.EasyDiary"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.DiaryMainActivityDark"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme.Dark" />
+            android:theme="@style/SplashScreenTheme.Dark"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.DiaryMainActivityGreen"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme.Green" />
+            android:theme="@style/SplashScreenTheme.Green"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.DiaryMainActivityBrown"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme.Brown" />
+            android:theme="@style/SplashScreenTheme.Brown"
+            android:windowSoftInputMode="adjustResize" />
         <!-- The debug icon has no preset colour of its own, so its entry keeps the default splash theme. -->
         <activity
             android:name=".activities.DiaryMainActivityDebug"
             android:exported="false"
-            android:theme="@style/SplashScreenTheme" />
+            android:theme="@style/SplashScreenTheme"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity-alias
             android:name=".activities.DiaryMainActivity.EasyDiary"

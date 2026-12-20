@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.presentation.components
 
+import android.os.Build
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +29,9 @@ fun BottomToolBarContainer(
             if (isAutoPadding) {
                 modifier
                     .navigationBarsPadding() // 내부적으로 Modifier.windowInsetsPadding(WindowInsets.navigationBars) 호출
-                    .imePadding() // navigationBarsPadding() 보다 우선 순위가 높음
+                    // navigationBarsPadding() 보다 우선 순위가 높음. API 30 미만은 ADJUST_RESIZE로 창 자체가
+                    // 키보드 위로 리사이즈되므로 IME 인셋을 더하지 않는다 (MainBottomSheet 참고).
+                    .then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Modifier.imePadding() else Modifier)
                     // 최소 5dp 패딩 유지
                     .padding(bottom = 5.dp)
             } else {
