@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.presentation.main.components
 
+import android.os.Build
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -48,7 +49,9 @@ fun CollapsedBottomSheetButton(
                 .onGloballyPositioned { coordinates ->
                     onHeightChanged(with(density) { coordinates.size.height.toDp() })
                 }.navigationBarsPadding()
-                .imePadding()
+                // Below API 30 the window is resized above the keyboard by ADJUST_RESIZE, so the IME inset is skipped
+                // there the same way as on the bottom sheet (MainBottomSheet).
+                .then(if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) Modifier.imePadding() else Modifier)
                 .padding(0.dp, 10.dp, 16.dp, 10.dp),
         contentAlignment = Alignment.BottomEnd,
     ) {

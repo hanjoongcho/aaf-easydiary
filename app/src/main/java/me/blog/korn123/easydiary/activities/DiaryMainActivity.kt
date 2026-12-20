@@ -498,7 +498,15 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
         // activity, so the chip and the subtitle have to pick up that colour again here.
         updateSubtitle()
-        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+        // Keep ADJUST_RESIZE explicitly: below API 30 the window is not edge-to-edge, so the IME resizes the window
+        // itself and the bottom sheet relies on that instead of imePadding (see MainBottomSheet).
+        window.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN or WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE,
+        )
+        // The ComposeView can still hold the IME inset of the screen we came back from (e.g. the keyboard was open
+        // before this screen went to the background on API < 30), which leaves the bottom sheet floating in the middle
+        // of the screen. Ask the view tree for the current insets again so the sheet is laid out against this window.
+        ViewCompat.requestApplyInsets(binding.root)
         invalidateOptionsMenu()
         applyBannerContainerMargin()
         diaryViewModel.refreshDiaries()

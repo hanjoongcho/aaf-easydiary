@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.presentation.main.components
 
 import android.content.Intent
+import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -107,6 +108,10 @@ fun MainBottomSheet(
     // While the keyboard is open it takes up much of the screen, so the rows that are no use while typing are left
     // out of the composition to give the room to the search field and the diary list (issue #480).
     val isImeVisible = WindowInsets.isImeVisible
+    // Below API 30 the window is not edge-to-edge and ADJUST_RESIZE already shrinks it above the keyboard, so adding
+    // the IME inset on top of that pushes the sheet up past the toolbar and leaves it stuck in the middle of the
+    // screen after coming back to this screen. Only API 30+ lays the sheet out over the keyboard with imePadding.
+    val applyImePadding = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
     var showMenuDialog by remember { mutableStateOf(false) }
     var showTagFilterDialog by remember { mutableStateOf(false) }
 
@@ -124,7 +129,7 @@ fun MainBottomSheet(
         Box(
             modifier =
                 Modifier
-                    .imePadding()
+                    .then(if (applyImePadding) Modifier.imePadding() else Modifier)
                     .padding(0.dp, 10.dp, 0.dp, 0.dp)
                     .shadow(
                         elevation = 15.dp,
@@ -168,10 +173,12 @@ fun MainBottomSheet(
                 modifier =
                     Modifier
                         .padding(0.dp, 10.dp, 0.dp, 5.dp)
-                        // The outer Box lifts the sheet above the keyboard with imePadding(), and the IME inset already
-                        // reaches the bottom of the screen over the navigation bar. Padding for the navigation bar as
-                        // well while the keyboard is visible would leave that much empty space between the sheet and
-                        // the keyboard, so the bar inset is kept only while the keyboard is hidden (issue #480).
+                        // On API 30+ the outer Box lifts the sheet above the keyboard with imePadding(), and the IME
+                        // inset already reaches the bottom of the screen over the navigation bar. Padding for the
+                        // navigation bar as well while the keyboard is visible would leave that much empty space
+                        // between the sheet and the keyboard, so the bar inset is kept only while the keyboard is
+                        // hidden (issue #480). Below API 30 the window is resized above the keyboard instead, so the
+                        // inset only covers the bar while the keyboard is hidden there as well.
                         .then(if (isImeVisible) Modifier else Modifier.navigationBarsPadding()),
             ) {
                 if (!isImeVisible && tags.isNotEmpty()) {
