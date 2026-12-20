@@ -113,8 +113,12 @@ fun MediumLayout(
     // the left column keeps its width only while there is a banner to put in it (issue #399).
     var enablePhotoHighlight by remember { mutableStateOf(context.config.enablePhotoHighlightInDiaryMain) }
     var photoHighlightVisible by remember { mutableStateOf(false) }
+    // The font size setting held as Compose state so the sheet and the cards already on screen take a change made in
+    // Settings → Font when this screen resumes (issue #480).
+    var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
+        fontSize = context.config.settingFontSize
     }
 
     Row(
@@ -174,6 +178,7 @@ fun MediumLayout(
                         ) {
                             LegacyDiaryItemCard(
                                 diary = diary,
+                                fontSize = fontSize,
                                 itemClickCallback = { itemClickCallback(it) },
                                 itemLongClickCallback = { itemLongClickCallback() },
                             )
@@ -225,6 +230,7 @@ fun MediumLayout(
                         title = "[Total: ${items.size}] ${stringResource(id = R.string.guide_message_2)}",
                         currentQuery = currentQuery,
                         symbolSequence = symbolSequence,
+                        fontSize = fontSize,
                         enableCardViewPolicy = enableCardViewPolicy,
                         onMicrophoneClick = onMicrophoneClick,
                         clearFilter = clearFilter,

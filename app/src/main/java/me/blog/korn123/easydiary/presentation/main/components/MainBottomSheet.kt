@@ -9,10 +9,13 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -57,6 +60,7 @@ import me.blog.korn123.easydiary.presentation.timeline.TimelineActivity
 import me.blog.korn123.easydiary.presentation.tree.TreeTimelineActivity
 import me.blog.korn123.easydiary.utils.FontUtils
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MainBottomSheet(
     title: String,
@@ -100,6 +104,9 @@ fun MainBottomSheet(
     val context = LocalContext.current
     val activity = LocalActivity.current
     val density = LocalDensity.current
+    // While the keyboard is open it takes up much of the screen, so the rows that are no use while typing are left
+    // out of the composition to give the room to the search field and the diary list (issue #480).
+    val isImeVisible = WindowInsets.isImeVisible
     var showMenuDialog by remember { mutableStateOf(false) }
     var showTagFilterDialog by remember { mutableStateOf(false) }
 
@@ -161,9 +168,13 @@ fun MainBottomSheet(
                 modifier =
                     Modifier
                         .padding(0.dp, 10.dp, 0.dp, 5.dp)
-                        .navigationBarsPadding(),
+                        // The outer Box lifts the sheet above the keyboard with imePadding(), and the IME inset already
+                        // reaches the bottom of the screen over the navigation bar. Padding for the navigation bar as
+                        // well while the keyboard is visible would leave that much empty space between the sheet and
+                        // the keyboard, so the bar inset is kept only while the keyboard is hidden (issue #480).
+                        .then(if (isImeVisible) Modifier else Modifier.navigationBarsPadding()),
             ) {
-                if (tags.isNotEmpty()) {
+                if (!isImeVisible && tags.isNotEmpty()) {
                     // 6dp of the bar's own bottom padding + 5dp here + 5dp of the button row keeps 16dp under the
                     // chips, the same 16dp the sheet's top padding and the bar's top padding leave above them.
                     TagFilterBar(
@@ -250,110 +261,112 @@ fun MainBottomSheet(
                     callbackQuery = callbackQuery,
                     clearFilter = clearFilter,
                 )
-                BottomToolBarContainer(
-                    isAutoPadding = false,
-                ) {
-                    CustomElevatedSquareButton(
-                        text = stringResource(R.string.button_new_entry),
-                        iconResourceId = R.drawable.ic_outline_list_alt_add,
-                        iconSize = 18.dp,
+                if (!isImeVisible) {
+                    BottomToolBarContainer(
+                        isAutoPadding = false,
                     ) {
-                        activity?.let {
-                            val createDiary = Intent(it, DiaryWritingActivity::class.java)
-                            TransitionHelper.startActivityWithTransition(
-                                it,
-                                createDiary,
-                            )
+                        CustomElevatedSquareButton(
+                            text = stringResource(R.string.button_new_entry),
+                            iconResourceId = R.drawable.ic_outline_list_alt_add,
+                            iconSize = 18.dp,
+                        ) {
+                            activity?.let {
+                                val createDiary = Intent(it, DiaryWritingActivity::class.java)
+                                TransitionHelper.startActivityWithTransition(
+                                    it,
+                                    createDiary,
+                                )
+                            }
                         }
-                    }
-                    CustomElevatedSquareButton(
-                        text = "TODAY",
-                        iconResourceId = R.drawable.ic_outline_today,
-                        iconSize = 18.dp,
-                    ) {
-                        onMoveToday()
-                    }
-                    CustomElevatedSquareButton(
-                        text = stringResource(R.string.button_future_diary),
-                        iconResourceId = if (disableFutureDiary) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
-                        iconSize = 18.dp,
-                        containerColor =
-                            if (disableFutureDiary) {
-                                Color(context.config.primaryColor)
-                                    .copy(alpha = 0.45f)
-                                    .compositeOver(Color(context.config.backgroundColor))
-                            } else {
-                                Color(context.config.primaryColor)
-                            },
-                    ) {
-                        onToggleFutureDiary()
-                    }
-                    CustomElevatedSquareButton(
-                        text = stringResource(R.string.button_tree_view),
-                        iconResourceId = R.drawable.ic_outline_tree,
-                        iconSize = 18.dp,
-                    ) {
-                        activity?.let {
-                            TransitionHelper.startActivityWithTransition(
-                                it,
-                                Intent(it, TreeTimelineActivity::class.java),
-                            )
+                        CustomElevatedSquareButton(
+                            text = "TODAY",
+                            iconResourceId = R.drawable.ic_outline_today,
+                            iconSize = 18.dp,
+                        ) {
+                            onMoveToday()
                         }
-                    }
-                    CustomElevatedSquareButton(
-                        text = stringResource(R.string.menu_timeline),
-                        iconResourceId = R.drawable.ic_outline_view_timeline,
-                        iconSize = 18.dp,
-                    ) {
-                        activity?.let {
-                            TransitionHelper.startActivityWithTransition(
-                                it,
-                                Intent(it, TimelineActivity::class.java),
-                            )
+                        CustomElevatedSquareButton(
+                            text = stringResource(R.string.button_future_diary),
+                            iconResourceId = if (disableFutureDiary) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
+                            iconSize = 18.dp,
+                            containerColor =
+                                if (disableFutureDiary) {
+                                    Color(context.config.primaryColor)
+                                        .copy(alpha = 0.45f)
+                                        .compositeOver(Color(context.config.backgroundColor))
+                                } else {
+                                    Color(context.config.primaryColor)
+                                },
+                        ) {
+                            onToggleFutureDiary()
                         }
-                    }
+                        CustomElevatedSquareButton(
+                            text = stringResource(R.string.button_tree_view),
+                            iconResourceId = R.drawable.ic_outline_tree,
+                            iconSize = 18.dp,
+                        ) {
+                            activity?.let {
+                                TransitionHelper.startActivityWithTransition(
+                                    it,
+                                    Intent(it, TreeTimelineActivity::class.java),
+                                )
+                            }
+                        }
+                        CustomElevatedSquareButton(
+                            text = stringResource(R.string.menu_timeline),
+                            iconResourceId = R.drawable.ic_outline_view_timeline,
+                            iconSize = 18.dp,
+                        ) {
+                            activity?.let {
+                                TransitionHelper.startActivityWithTransition(
+                                    it,
+                                    Intent(it, TimelineActivity::class.java),
+                                )
+                            }
+                        }
 
-                    if (context.config.enableDebugMode) {
-                        CustomElevatedSquareButton(
-                            iconResourceId = R.drawable.ic_bug_2,
-                            text = "Debug",
-                            iconSize = 18.dp,
-                            fontColor = debugColor,
-                            tint = debugColor,
-                        ) {
-                            activity?.let {
-                                TransitionHelper.startActivityWithTransition(
-                                    it,
-                                    Intent(it, DevActivity::class.java),
-                                )
+                        if (context.config.enableDebugMode) {
+                            CustomElevatedSquareButton(
+                                iconResourceId = R.drawable.ic_bug_2,
+                                text = "Debug",
+                                iconSize = 18.dp,
+                                fontColor = debugColor,
+                                tint = debugColor,
+                            ) {
+                                activity?.let {
+                                    TransitionHelper.startActivityWithTransition(
+                                        it,
+                                        Intent(it, DevActivity::class.java),
+                                    )
+                                }
                             }
-                        }
-                        CustomElevatedSquareButton(
-                            text = stringResource(R.string.button_quick_settings),
-                            iconResourceId = R.drawable.ic_running,
-                            iconSize = 18.dp,
-                            fontColor = debugColor,
-                            tint = debugColor,
-                        ) {
-                            activity?.let {
-                                TransitionHelper.startActivityWithTransition(
-                                    it,
-                                    Intent(it, QuickSettingsActivity::class.java),
-                                )
+                            CustomElevatedSquareButton(
+                                text = stringResource(R.string.button_quick_settings),
+                                iconResourceId = R.drawable.ic_running,
+                                iconSize = 18.dp,
+                                fontColor = debugColor,
+                                tint = debugColor,
+                            ) {
+                                activity?.let {
+                                    TransitionHelper.startActivityWithTransition(
+                                        it,
+                                        Intent(it, QuickSettingsActivity::class.java),
+                                    )
+                                }
                             }
-                        }
-                        CustomElevatedSquareButton(
-                            text = "Calendar",
-                            iconResourceId = R.drawable.ic_outline_calendar_month,
-                            iconSize = 18.dp,
-                            fontColor = debugColor,
-                            tint = debugColor,
-                        ) {
-                            activity?.let {
-                                TransitionHelper.startActivityWithTransition(
-                                    it,
-                                    Intent(it, CalendarActivity::class.java),
-                                )
+                            CustomElevatedSquareButton(
+                                text = "Calendar",
+                                iconResourceId = R.drawable.ic_outline_calendar_month,
+                                iconSize = 18.dp,
+                                fontColor = debugColor,
+                                tint = debugColor,
+                            ) {
+                                activity?.let {
+                                    TransitionHelper.startActivityWithTransition(
+                                        it,
+                                        Intent(it, CalendarActivity::class.java),
+                                    )
+                                }
                             }
                         }
                     }

@@ -84,6 +84,9 @@ private val legacyTagChipStates = WeakHashMap<ComposeView, MutableState<List<Tag
 @Composable
 fun LegacyDiaryItemCard(
     diary: DiaryDomain,
+    // Passed as the font size setting held as state by the hosting layout so a card already on screen is rebound at
+    // the new size when the setting changes (issue #480); the default reads the setting for callers without one.
+    fontSize: Float = LocalContext.current.config.settingFontSize,
     @Suppress("UNUSED_PARAMETER") itemClickCallback: (diary: DiaryDomain) -> Unit = {},
     @Suppress("UNUSED_PARAMETER") itemLongClickCallback: () -> Unit = {},
 ) {
@@ -117,7 +120,7 @@ fun LegacyDiaryItemCard(
 //                    }
                     updateTextColors(this, 0, 0)
                     updateAppViews(this)
-                    initTextSize(this)
+                    initTextSize(this, fontSize)
                     updateCardViewPolicy(this)
                     FontUtils.setFontsTypeface(context, null, this)
                 }

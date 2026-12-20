@@ -49,6 +49,7 @@ fun CustomElevatedButton(
     iconResourceId: Int? = null,
     iconSize: Dp = 24.dp,
     fontColor: Color = Color.White,
+    fontSize: Float = LocalContext.current.config.settingFontSize,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -74,7 +75,7 @@ fun CustomElevatedButton(
         }
         if (iconResourceId != null && text != null) Spacer(modifier = Modifier.width(6.dp))
         if (text != null) {
-            SimpleText(text = text, fontColor = fontColor)
+            SimpleText(text = text, fontColor = fontColor, fontSize = fontSize)
         }
     }
 }

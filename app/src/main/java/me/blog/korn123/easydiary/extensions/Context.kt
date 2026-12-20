@@ -1819,12 +1819,16 @@ fun Context.updateTextSize(
         }
 }
 
-fun Context.initTextSize(viewGroup: ViewGroup) {
+fun Context.initTextSize(
+    viewGroup: ViewGroup,
+    // A caller that holds the font size as state passes it so the views follow that state (issue #480).
+    fontSize: Float = config.settingFontSize,
+) {
     if (isNightMode()) return
 
     val cnt = viewGroup.childCount
     val defaultFontSize: Float = dpToPixelFloatValue(SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP.toFloat())
-    val settingFontSize: Float = config.settingFontSize
+    val settingFontSize: Float = fontSize
     (0 until cnt)
         .map { index -> viewGroup.getChildAt(index) }
         .forEach {
@@ -1854,7 +1858,7 @@ fun Context.initTextSize(viewGroup: ViewGroup) {
                 }
 
                 is ViewGroup -> {
-                    initTextSize(it)
+                    initTextSize(it, fontSize)
                 }
             }
         }
