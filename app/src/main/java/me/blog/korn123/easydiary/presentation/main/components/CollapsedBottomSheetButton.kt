@@ -9,12 +9,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
 
 /**
@@ -36,6 +38,7 @@ fun CollapsedBottomSheetButton(
     onExpandClick: () -> Unit,
     modifier: Modifier = Modifier,
     onHeightChanged: (Dp) -> Unit = {},
+    fontSize: Float = LocalContext.current.config.settingFontSize,
 ) {
     val density = LocalDensity.current
     Box(
@@ -53,6 +56,7 @@ fun CollapsedBottomSheetButton(
             text = stringResource(R.string.button_expand_bottom_sheet),
             iconResourceId = R.drawable.ic_keyboard_arrow_up,
             iconSize = 18.dp,
+            fontSize = fontSize,
         ) {
             onExpandClick()
         }

@@ -176,6 +176,14 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
      * brings it back in step with the setting, while Compose reads it as state and follows each tap on the toggle.
      */
     private var isDisableFutureDiary by mutableStateOf(false)
+
+    /**
+     * The font size (px) the main screen draws its bottom sheet with. Kept on the activity like
+     * [isBottomSheetCollapsed] so opening the screen seeds it from the setting and returning from Settings → Font
+     * brings the already-composed sheet (and the collapsed button when the sheet is put away) to the new size instead
+     * of leaving it at the size it was composed with (issue #480).
+     */
+    private var mainFontSize by mutableStateOf(0f)
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
 
@@ -346,6 +354,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             // The sheet opens the way the last session left it, the state being a setting of its own (issue #414).
             isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
             isDisableFutureDiary = config.disableFutureDiary
+            mainFontSize = config.settingFontSize
             setupComposeView()
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
@@ -426,6 +435,21 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         config.isMainBottomSheetCollapsed = collapsed
     }
 
+    /**
+     * Brings the font size of the main screen in step with the setting and, when it changed, rebinds the diary cards
+     * already laid out in the list so they take the new size at once (issue #480). The bottom sheet and the collapsed
+     * button read [mainFontSize] as Compose state and recompose on their own.
+     */
+    @SuppressLint("NotifyDataSetChanged")
+    private fun refreshMainFontSize() {
+        val fontSize = config.settingFontSize
+        if (fontSize == mainFontSize) return
+        mainFontSize = fontSize
+        // Each bound card applies the font size in initTextSize when it is bound, so a rebind is what puts the new
+        // size on the cards on screen without waiting for them to scroll out and back in.
+        diaryMainItemAdapter?.notifyDataSetChanged()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putSerializable(DIARY_MODE, diaryMode)
         super.onSaveInstanceState(outState)
@@ -468,6 +492,9 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         // takes the state the setting now holds each time the screen comes back (issue #414).
         isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
         isDisableFutureDiary = config.disableFutureDiary
+        // A font size changed in Settings → Font reaches this existing screen the same way as the settings above
+        // (issue #480).
+        refreshMainFontSize()
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
         // activity, so the chip and the subtitle have to pick up that colour again here.
         updateSubtitle()
@@ -1091,6 +1118,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                             title = "[Total: ${getString(R.string.diary_count_format, items.size)}] ${stringResource(id = R.string.guide_message_2)}",
                             currentQuery = currentQuery,
                             symbolSequence = currentSymbol,
+                            fontSize = mainFontSize,
                             tags = tags,
                             selectedTagIds = selectedTagIds,
                             onTagFilterClick = { tag ->
@@ -1158,6 +1186,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                     ) {
                         CollapsedBottomSheetButton(
                             onExpandClick = { updateBottomSheetCollapsed(false) },
+                            fontSize = mainFontSize,
                             onHeightChanged = { height ->
                                 // Likewise, the button keeps its bounds while it fades out to the sheet's return.
                                 // Its bounds stop at the button itself, so the last card of the list would come to
