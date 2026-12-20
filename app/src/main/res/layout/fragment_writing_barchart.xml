@@ -12,8 +12,10 @@
             android:id="@+id/chartTitle"
             android:layout_margin="@dimen/dashboard_title_padding"
             android:visibility="gone"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
             android:textSize="@dimen/basic_text_large"
             tools:visibility="visible"
             tools:text="Chart Title"
@@ -22,6 +24,7 @@
             app:applyHighLight="false"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/image_expend_chart"
             />
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/image_expend_chart"
