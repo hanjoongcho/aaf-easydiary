@@ -852,6 +852,17 @@
         Selector de símbolos encima del teclado; FAQ en coreano y chino
     </string>
 
+    <string name="release_362">
+        v1.4.362.202612200 / 2026.12.20\n
+        Panel: filtro OR de etiquetas, botón Futuro, toques bloqueados\n
+        Teclado: filas ocultas, Android 10- fijo, fuente al instante\n
+        Sincronización: ±3 meses, sin BETA, progreso y fin\n
+        Debug: botones y tarjeta App Tasks en texto rojo\n
+        Banners del panel como las fotos destacadas\n
+        Panel: copias locales separadas; títulos y fechas caben\n
+        Símbolos: GIF animados en todas partes
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

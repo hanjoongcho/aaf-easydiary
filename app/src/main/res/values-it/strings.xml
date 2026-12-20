@@ -852,6 +852,17 @@
         Selettore simboli sopra la tastiera; FAQ in coreano e cinese
     </string>
 
+    <string name="release_362">
+        v1.4.362.202612200 / 2026.12.20\n
+        Pannello: filtro OR multi-tag, pulsante Futuro, tocchi bloccati\n
+        Tastiera: righe nascoste, Android 10- fermo, font subito\n
+        Sincronizzazione: ±3 mesi, senza BETA, avanzamento, esito\n
+        Debug: pulsanti e scheda App Tasks in rosso\n
+        Banner della dashboard come le foto in evidenza\n
+        Dashboard: backup separati; titoli e date entrano\n
+        Simboli: GIF animate ovunque
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

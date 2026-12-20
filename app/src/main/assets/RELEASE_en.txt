@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.362.202612200 (date: 2026.12.20)
+  * Main sheet: multi-tag OR filter, Future toggle, no tap-through
+  * Keyboard: rows hide, Android 10- sheet fix, font refresh
+  * Calendar sync: ±3 months, no BETA, progress and result
+  * Debug mode: menu buttons and App Tasks text in red
+  * Dashboard: banners page like photo highlights
+  * Dashboard: backup times split; titles, dates fit
+  * Custom symbols: animated GIFs on every screen
+
 # Changes in 1.4.361.202612180 (date: 2026.12.18)
   * Widget: ☑/☐ Markdown tasks, date/time format, future hidden, auto refresh
   * Encrypted diary: localized notice instead of ENC2:, no count chip

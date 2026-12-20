@@ -852,6 +852,17 @@
         Symbol picker stays above keyboard; Korean/Chinese FAQ
     </string>
 
+    <string name="release_362">
+        v1.4.362.202612200 / 2026.12.20\n
+        Main sheet: multi-tag OR filter, Future toggle, no tap-through\n
+        Keyboard: rows hide, Android 10- sheet fix, font refresh\n
+        Calendar sync: ±3 months, no BETA, progress and result\n
+        Debug mode: menu buttons and App Tasks text in red\n
+        Dashboard: banners page like photo highlights\n
+        Dashboard: backup times split; titles, dates fit\n
+        Custom symbols: animated GIFs on every screen
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

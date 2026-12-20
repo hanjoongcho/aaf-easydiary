@@ -1,0 +1,7 @@
+Panel: filtro OR de etiquetas, botón Futuro, toques bloqueados
+Teclado: filas ocultas, Android 10- fijo, fuente al instante
+Sincronización: ±3 meses, sin BETA, progreso y fin
+Debug: botones y tarjeta App Tasks en texto rojo
+Banners del panel como las fotos destacadas
+Panel: copias locales separadas; títulos y fechas caben
+Símbolos: GIF animados en todas partes

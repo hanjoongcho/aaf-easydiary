@@ -1,0 +1,7 @@
+Haupt-Sheet: Multi-Tag-OR-Filter, Zukunft-Taste, Tap-Schutz
+Tastatur: Zeilen aus, Android 10- Sheet fest, Schrift sofort
+Kalender-Sync: ±3 Monate, kein BETA, Fortschritt, Ergebnis
+Debug-Modus: Menüknöpfe und App-Tasks-Karte rot
+Dashboard-Banner blättern wie die Foto-Highlights
+Dashboard: Sicherungszeiten getrennt; Titel und Daten passen
+Eigene Symbole: animierte GIFs überall

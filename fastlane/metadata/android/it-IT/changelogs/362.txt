@@ -1,0 +1,7 @@
+Pannello: filtro OR multi-tag, pulsante Futuro, tocchi bloccati
+Tastiera: righe nascoste, Android 10- fermo, font subito
+Sincronizzazione: ±3 mesi, senza BETA, avanzamento, esito
+Debug: pulsanti e scheda App Tasks in rosso
+Banner della dashboard come le foto in evidenza
+Dashboard: backup separati; titoli e date entrano
+Simboli: GIF animate ovunque
