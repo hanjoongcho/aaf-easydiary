@@ -85,31 +85,39 @@ fun RefactoringBacklog(
 ) {
     val currentContext = LocalContext.current
     val currentActivity = LocalActivity.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Refactoring Backlog")
+    val matchSelfDevelopment = search.matches("Self Development", "Self Development Repository")
+    val matchMigDiaryMain = search.matches("Mig DiaryMain", "Migrated DiaryMain screen to Jetpack Compose")
+    if (!search.hasVisibleCard) return
 
     CategoryTitleCard(title = "Refactoring Backlog", marginTop = 0)
     FlowRow(
         maxItemsInEachRow = maxItemsInEachRow,
         modifier = Modifier,
     ) {
-        SimpleCard(
-            "Self Development",
-            "Self Development Repository",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, SelfDevelopmentRepoActivity::class.java),
-            )
+        if (matchSelfDevelopment) {
+            SimpleCard(
+                "Self Development",
+                "Self Development Repository",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, SelfDevelopmentRepoActivity::class.java),
+                )
+            }
         }
-        SimpleCard(
-            "Mig DiaryMain",
-            "Migrated DiaryMain screen to Jetpack Compose",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, PresentationDiaryMainActivity::class.java),
-            )
+        if (matchMigDiaryMain) {
+            SimpleCard(
+                "Mig DiaryMain",
+                "Migrated DiaryMain screen to Jetpack Compose",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, PresentationDiaryMainActivity::class.java),
+                )
+            }
         }
     }
 }
@@ -230,12 +238,27 @@ fun SampleDiaryData(
         }
     }
 
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Sample Diary Data")
+    val matchedLocales =
+        SampleDiaryLocale.entries.filter { locale ->
+            search.matches(
+                "Sample Diary (${locale.shortName})",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries (assets/${locale.assetName}) for screenshots.",
+            )
+        }
+    val matchDeleteSampleDiary =
+        search.matches(
+            "Delete Sample Diary",
+            "Remove only the diaries a sample run wrote, recorded when they were written.",
+        )
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Sample Diary Data")
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SampleDiaryLocale.entries.forEach { locale ->
+        matchedLocales.forEach { locale ->
             SimpleCard(
                 "Sample Diary (${locale.shortName})",
                 "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries (assets/${locale.assetName}) for screenshots.",
@@ -244,12 +267,14 @@ fun SampleDiaryData(
                 requestGeneration(locale)
             }
         }
-        SimpleCard(
-            "Delete Sample Diary",
-            "Remove only the diaries a sample run wrote, recorded when they were written.",
-            modifier = modifier,
-        ) {
-            requestDeletion()
+        if (matchDeleteSampleDiary) {
+            SimpleCard(
+                "Delete Sample Diary",
+                "Remove only the diaries a sample run wrote, recorded when they were written.",
+                modifier = modifier,
+            ) {
+                requestDeletion()
+            }
         }
     }
 }
@@ -264,139 +289,179 @@ fun Etc(
 ) {
     val currentContext = LocalContext.current
     val currentActivity = LocalActivity.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Etc.")
+    val matchStatusBarDark = search.matches("StatusBar", "Dark Icons")
+    val matchStatusBarLight = search.matches("StatusBar", "Light Icons")
+    val matchCheckBuildInfo = search.matches("Check Build Info", "Device information checkable via android.os.Build package")
+    val matchActionLog = search.matches("Action Log", "Open dialog about action log")
+    val matchReviewFlow = search.matches("ReviewFlow", "Starts the review flow using com.google.android.play.core.review.ReviewManagerFactory.")
+    val matchResetFontSize = search.matches("Reset Font Size")
+    val matchCheckForceReleaseUrl =
+        search.matches(
+            "Check Force Release URL",
+            "https://raw.githubusercontent.com/AAFactory/aafactory-commons/master/data/test.json",
+        )
+    val matchInAppBrowser = search.matches("InApp Browser", "CustomTabsIntent")
+    val matchPickMultipleVisualMedia = search.matches("PickMultipleVisualMedia")
+    val matchCheckNextAlarm = search.matches("Check Next Alarm")
+    val matchNavigationBarHeight = search.matches("NavigationBar Height")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Etc.")
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "StatusBar",
-            "Dark Icons",
-            modifier = modifier,
-        ) { currentActivity?.updateStatusBarAppearance(android.graphics.Color.WHITE) }
-        SimpleCard(
-            "StatusBar",
-            "Light Icons",
-            modifier = modifier,
-        ) { currentActivity?.updateStatusBarAppearance(android.graphics.Color.BLACK) }
-        SimpleCard(
-            "Check Build Info",
-            "Device information checkable via android.os.Build package",
-            modifier = modifier,
-        ) {
-            currentContext.showAlertDialog(
-                """
-                Manufacturer: ${Build.MANUFACTURER}
-                Model: ${Build.MODEL}
-                OS: ${Build.VERSION.RELEASE}
-                SDK: ${Build.VERSION.SDK_INT}
-                """.trimIndent(),
-            )
+        if (matchStatusBarDark) {
+            SimpleCard(
+                "StatusBar",
+                "Dark Icons",
+                modifier = modifier,
+            ) { currentActivity?.updateStatusBarAppearance(android.graphics.Color.WHITE) }
         }
-        SimpleCard(
-            "Action Log",
-            "Open dialog about action log",
-            modifier = modifier,
-        ) {
-            actionLogHandler()
+        if (matchStatusBarLight) {
+            SimpleCard(
+                "StatusBar",
+                "Light Icons",
+                modifier = modifier,
+            ) { currentActivity?.updateStatusBarAppearance(android.graphics.Color.BLACK) }
         }
-        SimpleCard(
-            "ReviewFlow",
-            "Starts the review flow using com.google.android.play.core.review.ReviewManagerFactory.",
-            modifier = modifier,
-        ) { currentActivity?.startReviewFlow() }
-        SimpleCard(
-            "Reset Font Size",
-            null,
-            modifier = modifier,
-        ) {
-            currentContext.config.settingFontSize =
-                currentContext.spToPixelFloatValue(UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat())
-            currentContext.makeToast(
-                "DP:${
-                    currentContext.dpToPixelFloatValue(
-                        UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
-                    )
-                } , SP:${
-                    currentContext.spToPixelFloatValue(
-                        UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
-                    )
-                }",
-            )
-        }
-        SimpleCard(
-            "Check Force Release URL",
-            "https://raw.githubusercontent.com/AAFactory/aafactory-commons/master/data/test.json",
-            modifier = modifier,
-        ) {
-            lifecycleScope.launch(Dispatchers.IO) {
-                val url =
-                    URL("https://raw.githubusercontent.com/AAFactory/aafactory-commons/master/data/test.json")
-                val httpConn = url.openConnection() as HttpURLConnection
-                val responseCode = httpConn.responseCode
-
-                withContext(Dispatchers.Main) {
-                    currentContext.makeToast("Response Code: $responseCode")
-                }
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    val lines = httpConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readLines() }
-                    withContext(Dispatchers.Main) {
-                        currentContext.makeToast(lines[0])
-                    }
-                }
-                httpConn.disconnect()
-            }
-        }
-        SimpleCard(
-            "InApp Browser",
-            "CustomTabsIntent.Builder().setUrlBarHidingEnabled(false).build().run {\n" +
-                "                        launchUrl(\n" +
-                "                            this@BaseDevActivity,\n" +
-                "                            Uri.parse(\"https://aafactory.github.io/\"),\n" +
-                "                        )           \n" +
-                "                    }",
-            modifier = modifier,
-        ) {
-            CustomTabsIntent.Builder().setUrlBarHidingEnabled(false).build().run {
-                launchUrl(
-                    currentContext,
-                    "https://aafactory.github.io/".toUri(),
+        if (matchCheckBuildInfo) {
+            SimpleCard(
+                "Check Build Info",
+                "Device information checkable via android.os.Build package",
+                modifier = modifier,
+            ) {
+                currentContext.showAlertDialog(
+                    """
+                    Manufacturer: ${Build.MANUFACTURER}
+                    Model: ${Build.MODEL}
+                    OS: ${Build.VERSION.RELEASE}
+                    SDK: ${Build.VERSION.SDK_INT}
+                    """.trimIndent(),
                 )
             }
         }
-        SimpleCard(
-            "PickMultipleVisualMedia",
-            null,
-            modifier = modifier,
-        ) {
-            pickMediaLauncher()
-        }
-        SimpleCard(
-            "Check Next Alarm",
-            null,
-            modifier = modifier,
-        ) {
-            val alarmManager = currentContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            alarmManager.run {
-                val alarmInfo = nextAlarmClock
-                alarmInfo?.let {
-                    currentContext.makeToast(
-                        "Next: ${
-                            DateUtils.getDateTimeStringFromTimeMillis(
-                                alarmInfo.triggerTime,
-                                timeFormatMode = currentContext.storedTimeFormat(),
-                            )
-                        }",
-                    )
-                } ?: currentContext.makeToast("Next schedule does not exist.")
+        if (matchActionLog) {
+            SimpleCard(
+                "Action Log",
+                "Open dialog about action log",
+                modifier = modifier,
+            ) {
+                actionLogHandler()
             }
         }
-        SimpleCard(
-            "NavigationBar Height",
-            null,
-            modifier = modifier,
-        ) {
-            currentContext.makeToast("${currentActivity?.navigationBarHeight() ?: 0}")
+        if (matchReviewFlow) {
+            SimpleCard(
+                "ReviewFlow",
+                "Starts the review flow using com.google.android.play.core.review.ReviewManagerFactory.",
+                modifier = modifier,
+            ) { currentActivity?.startReviewFlow() }
+        }
+        if (matchResetFontSize) {
+            SimpleCard(
+                "Reset Font Size",
+                null,
+                modifier = modifier,
+            ) {
+                currentContext.config.settingFontSize =
+                    currentContext.spToPixelFloatValue(UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat())
+                currentContext.makeToast(
+                    "DP:${
+                        currentContext.dpToPixelFloatValue(
+                            UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
+                        )
+                    } , SP:${
+                        currentContext.spToPixelFloatValue(
+                            UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
+                        )
+                    }",
+                )
+            }
+        }
+        if (matchCheckForceReleaseUrl) {
+            SimpleCard(
+                "Check Force Release URL",
+                "https://raw.githubusercontent.com/AAFactory/aafactory-commons/master/data/test.json",
+                modifier = modifier,
+            ) {
+                lifecycleScope.launch(Dispatchers.IO) {
+                    val url =
+                        URL("https://raw.githubusercontent.com/AAFactory/aafactory-commons/master/data/test.json")
+                    val httpConn = url.openConnection() as HttpURLConnection
+                    val responseCode = httpConn.responseCode
+
+                    withContext(Dispatchers.Main) {
+                        currentContext.makeToast("Response Code: $responseCode")
+                    }
+                    if (responseCode == HttpURLConnection.HTTP_OK) {
+                        val lines = httpConn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readLines() }
+                        withContext(Dispatchers.Main) {
+                            currentContext.makeToast(lines[0])
+                        }
+                    }
+                    httpConn.disconnect()
+                }
+            }
+        }
+        if (matchInAppBrowser) {
+            SimpleCard(
+                "InApp Browser",
+                "CustomTabsIntent.Builder().setUrlBarHidingEnabled(false).build().run {\n" +
+                    "                        launchUrl(\n" +
+                    "                            this@BaseDevActivity,\n" +
+                    "                            Uri.parse(\"https://aafactory.github.io/\"),\n" +
+                    "                        )           \n" +
+                    "                    }",
+                modifier = modifier,
+            ) {
+                CustomTabsIntent.Builder().setUrlBarHidingEnabled(false).build().run {
+                    launchUrl(
+                        currentContext,
+                        "https://aafactory.github.io/".toUri(),
+                    )
+                }
+            }
+        }
+        if (matchPickMultipleVisualMedia) {
+            SimpleCard(
+                "PickMultipleVisualMedia",
+                null,
+                modifier = modifier,
+            ) {
+                pickMediaLauncher()
+            }
+        }
+        if (matchCheckNextAlarm) {
+            SimpleCard(
+                "Check Next Alarm",
+                null,
+                modifier = modifier,
+            ) {
+                val alarmManager = currentContext.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                alarmManager.run {
+                    val alarmInfo = nextAlarmClock
+                    alarmInfo?.let {
+                        currentContext.makeToast(
+                            "Next: ${
+                                DateUtils.getDateTimeStringFromTimeMillis(
+                                    alarmInfo.triggerTime,
+                                    timeFormatMode = currentContext.storedTimeFormat(),
+                                )
+                            }",
+                        )
+                    } ?: currentContext.makeToast("Next schedule does not exist.")
+                }
+            }
+        }
+        if (matchNavigationBarHeight) {
+            SimpleCard(
+                "NavigationBar Height",
+                null,
+                modifier = modifier,
+            ) {
+                currentContext.makeToast("${currentActivity?.navigationBarHeight() ?: 0}")
+            }
         }
     }
 }
@@ -414,86 +479,126 @@ fun ExportRealmToJson(
     onExportDDay: () -> Unit,
 ) {
     val currentActivity = LocalActivity.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Export Database To Json")
+    val matchExportDiary =
+        search.matches(
+            "export diary data",
+            "Export diary data to external storage using SAF in domain model json format.",
+        )
+    val matchExportDiaryBySymbol =
+        search.matches(
+            "export diary by symbol",
+            "Export diary data filtered by the specified symbolSequence condition.",
+        )
+    val matchExportAlarm =
+        search.matches(
+            "export alarm data",
+            "Export alarm data to external storage using SAF in domain model json format.",
+        )
+    val matchExportActionLog =
+        search.matches(
+            "export action log data",
+            "Export action log data to external storage using SAF in domain model json format.",
+        )
+    val matchExportDDay =
+        search.matches(
+            "export d-day data",
+            "Export d-day data to external storage using SAF in domain model json format.",
+        )
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Export Database To Json")
     var symbolSequenceInput by remember { mutableStateOf("0") }
-    Row(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(HORIZONTAL_PADDING.dp, 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        OutlinedTextField(
-            value = symbolSequenceInput,
-            onValueChange = { symbolSequenceInput = it },
-            label = { Text("Symbol Sequence") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+    if (matchExportDiaryBySymbol) {
+        Row(
             modifier =
                 Modifier
-                    .weight(1f)
-                    .padding(vertical = 4.dp),
-        )
-        IconButton(
-            onClick = {
-                lifecycleScope.launch {
-                    currentActivity?.openFeelingSymbolDialog(
-                        "Select Symbol Sequence",
-                        selectedSymbolSequence = symbolSequenceInput.toIntOrNull() ?: 0,
-                        diaryViewModel.getSymbolUsedCountMap(true),
-                    ) { selectedSequence: Int ->
-                        symbolSequenceInput = selectedSequence.toString()
-                    }
-                }
-            },
-            modifier = Modifier.padding(start = 4.dp),
+                    .fillMaxWidth()
+                    .padding(HORIZONTAL_PADDING.dp, 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_select_symbol),
-                contentDescription = "Select Symbol",
-                modifier = Modifier.size(32.dp),
+            OutlinedTextField(
+                value = symbolSequenceInput,
+                onValueChange = { symbolSequenceInput = it },
+                label = { Text("Symbol Sequence") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier =
+                    Modifier
+                        .weight(1f)
+                        .padding(vertical = 4.dp),
             )
+            IconButton(
+                onClick = {
+                    lifecycleScope.launch {
+                        currentActivity?.openFeelingSymbolDialog(
+                            "Select Symbol Sequence",
+                            selectedSymbolSequence = symbolSequenceInput.toIntOrNull() ?: 0,
+                            diaryViewModel.getSymbolUsedCountMap(true),
+                        ) { selectedSequence: Int ->
+                            symbolSequenceInput = selectedSequence.toString()
+                        }
+                    }
+                },
+                modifier = Modifier.padding(start = 4.dp),
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.ic_select_symbol),
+                    contentDescription = "Select Symbol",
+                    modifier = Modifier.size(32.dp),
+                )
+            }
         }
     }
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "export diary data",
-            "Export diary data to external storage using SAF in domain model json format.",
-            modifier = modifier,
-        ) {
-            onExportDiary()
+        if (matchExportDiary) {
+            SimpleCard(
+                "export diary data",
+                "Export diary data to external storage using SAF in domain model json format.",
+                modifier = modifier,
+            ) {
+                onExportDiary()
+            }
         }
-        SimpleCard(
-            "export diary by symbol",
-            "Export diary data filtered by the specified symbolSequence condition.",
-            modifier = modifier,
-        ) {
-            val seq = symbolSequenceInput.toIntOrNull() ?: 0
-            onExportDiaryBySymbol(seq)
+        if (matchExportDiaryBySymbol) {
+            SimpleCard(
+                "export diary by symbol",
+                "Export diary data filtered by the specified symbolSequence condition.",
+                modifier = modifier,
+            ) {
+                val seq = symbolSequenceInput.toIntOrNull() ?: 0
+                onExportDiaryBySymbol(seq)
+            }
         }
-        SimpleCard(
-            "export alarm data",
-            "Export alarm data to external storage using SAF in domain model json format.",
-            modifier = modifier,
-        ) {
-            onExportAlarm()
+        if (matchExportAlarm) {
+            SimpleCard(
+                "export alarm data",
+                "Export alarm data to external storage using SAF in domain model json format.",
+                modifier = modifier,
+            ) {
+                onExportAlarm()
+            }
         }
-        SimpleCard(
-            "export action log data",
-            "Export action log data to external storage using SAF in domain model json format.",
-            modifier = modifier,
-        ) {
-            onExportActionLog()
+        if (matchExportActionLog) {
+            SimpleCard(
+                "export action log data",
+                "Export action log data to external storage using SAF in domain model json format.",
+                modifier = modifier,
+            ) {
+                onExportActionLog()
+            }
         }
-        SimpleCard(
-            "export d-day data",
-            "Export d-day data to external storage using SAF in domain model json format.",
-            modifier = modifier,
-        ) {
-            onExportDDay()
+        if (matchExportDDay) {
+            SimpleCard(
+                "export d-day data",
+                "Export d-day data to external storage using SAF in domain model json format.",
+                modifier = modifier,
+            ) {
+                onExportDDay()
+            }
         }
     }
 }
@@ -504,63 +609,108 @@ fun DevModeSettings(
     maxItemsInEachRow: Int,
     viewModel: BaseDevViewModel,
 ) {
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "DevMode Settings")
+    val matchDisplayDiarySequence =
+        search.matches(
+            "Display Diary Sequence",
+            "Turning this option on will display the diary's sequence information.",
+        )
+    val matchDisplayAlarmSequence =
+        search.matches(
+            "Display Alarm Sequence",
+            "Turning this option on will display the alarm sequence information.",
+        )
+    val matchDisplayTreeStatus =
+        search.matches(
+            "Display Tree Status",
+            "Turning this option on allows you to see the status information of the tree component.",
+        )
+    val matchWeight =
+        search.matches(
+            "Weight",
+            "Turning this option on activates the unofficial Weight Chart on the dashboard.",
+        )
+    val matchDisplayTemporaryDiary =
+        search.matches(
+            "Display Temporary Diary",
+            "Turning this option on includes temporary diaries in the list for lookup.",
+        )
+    val matchFontPreviewEmoji =
+        search.matches(
+            "Font Preview Emoji",
+            "Turning this option on displays emojis together in the Font Preview Dialog.",
+        )
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "DevMode Settings")
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SwitchCard(
-            "Display Diary Sequence",
-            "Turning this option on will display the diary's sequence information.",
-            modifier = modifier,
-            viewModel.enableDebugOptionVisibleDiarySequence,
-        ) {
-            viewModel.toggleDebugOptionVisibleDiarySequence()
+        if (matchDisplayDiarySequence) {
+            SwitchCard(
+                "Display Diary Sequence",
+                "Turning this option on will display the diary's sequence information.",
+                modifier = modifier,
+                viewModel.enableDebugOptionVisibleDiarySequence,
+            ) {
+                viewModel.toggleDebugOptionVisibleDiarySequence()
+            }
         }
 
-        SwitchCard(
-            "Display Alarm Sequence",
-            "Turning this option on will display the alarm sequence information.",
-            modifier = modifier,
-            viewModel.enableDebugOptionVisibleAlarmSequence,
-        ) {
-            viewModel.toggleDebugOptionVisibleAlarmSequence()
+        if (matchDisplayAlarmSequence) {
+            SwitchCard(
+                "Display Alarm Sequence",
+                "Turning this option on will display the alarm sequence information.",
+                modifier = modifier,
+                viewModel.enableDebugOptionVisibleAlarmSequence,
+            ) {
+                viewModel.toggleDebugOptionVisibleAlarmSequence()
+            }
         }
 
-        SwitchCard(
-            "Display Tree Status",
-            "Turning this option on allows you to see the status information of the tree component.",
-            modifier = modifier,
-            viewModel.enableDebugOptionVisibleTreeStatus,
-        ) {
-            viewModel.toggleDebugOptionVisibleTreeStatus()
+        if (matchDisplayTreeStatus) {
+            SwitchCard(
+                "Display Tree Status",
+                "Turning this option on allows you to see the status information of the tree component.",
+                modifier = modifier,
+                viewModel.enableDebugOptionVisibleTreeStatus,
+            ) {
+                viewModel.toggleDebugOptionVisibleTreeStatus()
+            }
         }
 
-        SwitchCard(
-            "Weight",
-            "Turning this option on activates the unofficial Weight Chart on the dashboard.",
-            modifier = modifier,
-            viewModel.enableDebugOptionVisibleChartWeight,
-        ) {
-            viewModel.toggleDebugOptionVisibleChartWeight()
+        if (matchWeight) {
+            SwitchCard(
+                "Weight",
+                "Turning this option on activates the unofficial Weight Chart on the dashboard.",
+                modifier = modifier,
+                viewModel.enableDebugOptionVisibleChartWeight,
+            ) {
+                viewModel.toggleDebugOptionVisibleChartWeight()
+            }
         }
 
-        SwitchCard(
-            title = "Display Temporary Diary",
-            description = "Turning this option on includes temporary diaries in the list for lookup.",
-            modifier = modifier,
-            isOn = viewModel.enableDebugOptionVisibleTemporaryDiary,
-        ) {
-            viewModel.toggleDebugOptionVisibleTemporaryDiary()
+        if (matchDisplayTemporaryDiary) {
+            SwitchCard(
+                title = "Display Temporary Diary",
+                description = "Turning this option on includes temporary diaries in the list for lookup.",
+                modifier = modifier,
+                isOn = viewModel.enableDebugOptionVisibleTemporaryDiary,
+            ) {
+                viewModel.toggleDebugOptionVisibleTemporaryDiary()
+            }
         }
 
-        SwitchCard(
-            title = "Font Preview Emoji",
-            description = "Turning this option on displays emojis together in the Font Preview Dialog.",
-            modifier = modifier,
-            isOn = viewModel.enableDebugOptionVisibleFontPreviewEmoji,
-        ) {
-            viewModel.toggleDebugOptionVisibleFontPreviewEmoji()
+        if (matchFontPreviewEmoji) {
+            SwitchCard(
+                title = "Font Preview Emoji",
+                description = "Turning this option on displays emojis together in the Font Preview Dialog.",
+                modifier = modifier,
+                isOn = viewModel.enableDebugOptionVisibleFontPreviewEmoji,
+            ) {
+                viewModel.toggleDebugOptionVisibleFontPreviewEmoji()
+            }
         }
     }
 }
@@ -573,109 +723,166 @@ fun ComposeDemo(
 ) {
     val currentContext = LocalContext.current
     val currentActivity = LocalActivity.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "ComposeDemo")
+    val matchAlarmCard = search.matches("Alarm", "Google Calendar sync", "Mon, Tue, Wed, Thu, Fri")
+    val matchSwitchCardWithImage = search.matches("SwitchCardWithImage", "Description...")
+    val matchSimpleCardWithImage = search.matches("SimpleCardWithImage", "Description...")
+    val matchSymbolCard = search.matches("SymbolCard", "Symbol", viewModel.symbol.toString())
+    val matchScrollBehavior =
+        search.matches(
+            "scrollBehavior & contentPadding & contentWindowInsets",
+            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)",
+        )
+    val matchEnableEdgeToEdge =
+        search.matches(
+            "enableEdgeToEdge",
+            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
+        )
+    val matchFastScrollSimpleCard =
+        search.matches(
+            "FastScroll + LazyColumn + SimpleCard",
+            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
+        )
+    val matchFastScrollLegacyDiaryItemCard =
+        search.matches(
+            "FastScroll + LazyColumn + LegacyDiaryItemCard",
+            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
+        )
+    val matchFullSizeFastScroll =
+        search.matches(
+            "Full Size FastScroll + LazyColumn + LegacyDiaryItemCard",
+            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
+        )
+    val matchLargeTopAppBar =
+        search.matches(
+            "LargeTopAppBar & scrollBehavior",
+            "LargeTopAppBar + exitUntilCollapsedScrollBehavior",
+        )
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "ComposeDemo")
-    AlarmCard(
-        alarmTime = 7 * 60,
-        alarmDays = "Mon, Tue, Wed, Thu, Fri",
-        alarmDescription = "Google Calendar sync",
-        modifier = Modifier,
-        isOn = true,
-        checkedChangeCallback = {},
-    ) {}
+    if (matchAlarmCard) {
+        AlarmCard(
+            alarmTime = 7 * 60,
+            alarmDays = "Mon, Tue, Wed, Thu, Fri",
+            alarmDescription = "Google Calendar sync",
+            modifier = Modifier,
+            isOn = true,
+            checkedChangeCallback = {},
+        ) {}
+    }
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SwitchCardWithImage(
-            title = "SwitchCardWithImage",
-            description = "Description...",
-            modifier = modifier,
-            isOn = true,
-            imageResourceId = R.drawable.ic_select_symbol,
-        ) {}
-        SimpleCardWithImage(
-            title = "SimpleCardWithImage",
-            description = "Description...",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_select_symbol,
-        ) {}
-        SymbolCard(
-            modifier = modifier,
-            viewModel,
-        ) {
-            viewModel.plus()
+        if (matchSwitchCardWithImage) {
+            SwitchCardWithImage(
+                title = "SwitchCardWithImage",
+                description = "Description...",
+                modifier = modifier,
+                isOn = true,
+                imageResourceId = R.drawable.ic_select_symbol,
+            ) {}
         }
-        SimpleCard(
-            "scrollBehavior & contentPadding & contentWindowInsets",
-            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 1)
-                },
-            )
+        if (matchSimpleCardWithImage) {
+            SimpleCardWithImage(
+                title = "SimpleCardWithImage",
+                description = "Description...",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_select_symbol,
+            ) {}
         }
-        SimpleCard(
-            "enableEdgeToEdge",
-            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 2)
-                },
-            )
+        if (matchSymbolCard) {
+            SymbolCard(
+                modifier = modifier,
+                viewModel,
+            ) {
+                viewModel.plus()
+            }
         }
-        SimpleCard(
-            "FastScroll + LazyColumn + SimpleCard",
-            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 4)
-                },
-            )
+        if (matchScrollBehavior) {
+            SimpleCard(
+                "scrollBehavior & contentPadding & contentWindowInsets",
+                "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 1)
+                    },
+                )
+            }
         }
-        SimpleCard(
-            "FastScroll + LazyColumn + LegacyDiaryItemCard",
-            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 5)
-                },
-            )
+        if (matchEnableEdgeToEdge) {
+            SimpleCard(
+                "enableEdgeToEdge",
+                "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 2)
+                    },
+                )
+            }
         }
-        SimpleCard(
-            "Full Size FastScroll + LazyColumn + LegacyDiaryItemCard",
-            "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 6)
-                },
-            )
+        if (matchFastScrollSimpleCard) {
+            SimpleCard(
+                "FastScroll + LazyColumn + SimpleCard",
+                "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 4)
+                    },
+                )
+            }
         }
-        SimpleCard(
-            "LargeTopAppBar & scrollBehavior",
-            "LargeTopAppBar + exitUntilCollapsedScrollBehavior",
-            modifier = modifier,
-        ) {
-            TransitionHelper.startActivityWithTransition(
-                currentActivity,
-                Intent(currentContext, Demo1Activity::class.java).apply {
-                    putExtra("mode", 7)
-                },
-            )
+        if (matchFastScrollLegacyDiaryItemCard) {
+            SimpleCard(
+                "FastScroll + LazyColumn + LegacyDiaryItemCard",
+                "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Vertical)",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 5)
+                    },
+                )
+            }
+        }
+        if (matchFullSizeFastScroll) {
+            SimpleCard(
+                "Full Size FastScroll + LazyColumn + LegacyDiaryItemCard",
+                "contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 6)
+                    },
+                )
+            }
+        }
+        if (matchLargeTopAppBar) {
+            SimpleCard(
+                "LargeTopAppBar & scrollBehavior",
+                "LargeTopAppBar + exitUntilCollapsedScrollBehavior",
+                modifier = modifier,
+            ) {
+                TransitionHelper.startActivityWithTransition(
+                    currentActivity,
+                    Intent(currentContext, Demo1Activity::class.java).apply {
+                        putExtra("mode", 7)
+                    },
+                )
+            }
         }
     }
 }
@@ -691,52 +898,73 @@ fun Notification(
     onOpenOverDueNotification: () -> Unit,
     onCancelAllNotifications: () -> Unit,
 ) {
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Notification")
+    val matchNotification01 = search.matches("Notification-01", "Basic")
+    val matchNotification02 = search.matches("Notification-02", "Basic(Bitmap Icon)")
+    val matchNotification03 = search.matches("Notification-03", "CustomContentView")
+    val matchNotification04 = search.matches("Notification-04", "BigTextStyle")
+    val matchNotification05OverDue = search.matches("Notification-05", "Over-Due")
+    val matchNotification05CancelAll = search.matches("Notification-05", "Cancel All Notification")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Notification")
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "Notification-01",
-            "Basic",
-            modifier = modifier,
-        ) {
-            onCreateBasicNotification()
+        if (matchNotification01) {
+            SimpleCard(
+                "Notification-01",
+                "Basic",
+                modifier = modifier,
+            ) {
+                onCreateBasicNotification()
+            }
         }
-        SimpleCard(
-            "Notification-02",
-            "Basic(Bitmap Icon)",
-            modifier = modifier,
-        ) {
-            onCreateBitmapNotification()
+        if (matchNotification02) {
+            SimpleCard(
+                "Notification-02",
+                "Basic(Bitmap Icon)",
+                modifier = modifier,
+            ) {
+                onCreateBitmapNotification()
+            }
         }
-        SimpleCard(
-            "Notification-03",
-            "CustomContentView",
-            modifier = modifier,
-        ) {
-            onCreateCustomNotification()
+        if (matchNotification03) {
+            SimpleCard(
+                "Notification-03",
+                "CustomContentView",
+                modifier = modifier,
+            ) {
+                onCreateCustomNotification()
+            }
         }
-        SimpleCard(
-            "Notification-04",
-            "BigTextStyle",
-            modifier = modifier,
-        ) {
-            onCreateBigTextNotification()
+        if (matchNotification04) {
+            SimpleCard(
+                "Notification-04",
+                "BigTextStyle",
+                modifier = modifier,
+            ) {
+                onCreateBigTextNotification()
+            }
         }
-        SimpleCard(
-            "Notification-05",
-            "Over-Due",
-            modifier = modifier,
-        ) {
-            onOpenOverDueNotification()
+        if (matchNotification05OverDue) {
+            SimpleCard(
+                "Notification-05",
+                "Over-Due",
+                modifier = modifier,
+            ) {
+                onOpenOverDueNotification()
+            }
         }
-        SimpleCard(
-            "Notification-05",
-            "Cancel All Notification",
-            modifier = modifier,
-        ) {
-            onCancelAllNotifications()
+        if (matchNotification05CancelAll) {
+            SimpleCard(
+                "Notification-05",
+                "Cancel All Notification",
+                modifier = modifier,
+            ) {
+                onCancelAllNotifications()
+            }
         }
     }
 }
@@ -750,42 +978,60 @@ fun LocationManager(
     onUpdateGps: () -> Unit,
     onUpdateNetwork: () -> Unit,
 ) {
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Location Manager")
+    val matchLocationInfo = search.matches("Location Info", viewModel.locationInfo)
+    val matchToastMessage = search.matches("Toast Message", "Location Toast")
+    val matchLastLocation = search.matches("Location Manager", "Last-Location")
+    val matchUpdateGps = search.matches("Location Manager", "Update-GPS")
+    val matchUpdateNetwork = search.matches("Location Manager", "Update-Network")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Location Manager")
-    SimpleCard(
-        "Location Info",
-        viewModel.locationInfo,
-        modifier = Modifier.fillMaxWidth(),
-    ) {}
+    if (matchLocationInfo) {
+        SimpleCard(
+            "Location Info",
+            viewModel.locationInfo,
+            modifier = Modifier.fillMaxWidth(),
+        ) {}
+    }
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SwitchCard(
-            "Toast Message",
-            "Location Toast",
-            modifier,
-            viewModel.enableDebugOptionToastLocation,
-        ) {
-            viewModel.toggleDebugOptionToastLocation()
+        if (matchToastMessage) {
+            SwitchCard(
+                "Toast Message",
+                "Location Toast",
+                modifier,
+                viewModel.enableDebugOptionToastLocation,
+            ) {
+                viewModel.toggleDebugOptionToastLocation()
+            }
         }
-        SimpleCard(
-            "Location Manager",
-            "Last-Location",
-            modifier = modifier,
-        ) { onUpdateLocation() }
-        SimpleCard(
-            "Location Manager",
-            "Update-GPS",
-            modifier = modifier,
-        ) {
-            onUpdateGps()
+        if (matchLastLocation) {
+            SimpleCard(
+                "Location Manager",
+                "Last-Location",
+                modifier = modifier,
+            ) { onUpdateLocation() }
         }
-        SimpleCard(
-            "Location Manager",
-            "Update-Network",
-            modifier = modifier,
-        ) {
-            onUpdateNetwork()
+        if (matchUpdateGps) {
+            SimpleCard(
+                "Location Manager",
+                "Update-GPS",
+                modifier = modifier,
+            ) {
+                onUpdateGps()
+            }
+        }
+        if (matchUpdateNetwork) {
+            SimpleCard(
+                "Location Manager",
+                "Update-Network",
+                modifier = modifier,
+            ) {
+                onUpdateNetwork()
+            }
         }
     }
 }
@@ -796,41 +1042,62 @@ fun AlertDialog(
     maxItemsInEachRow: Int,
 ) {
     val currentContext = LocalContext.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Alert Dialog")
+    val matchDialogDefault = search.matches("Dialog", "Notification (DEFAULT)")
+    val matchDialogInfo = search.matches("Dialog", "Notification (INFO)")
+    val matchDialogWarning = search.matches("Dialog", "Notification (WARNING)")
+    val matchDialogError = search.matches("Dialog", "Notification (ERROR)")
+    val matchDialogSetting = search.matches("Dialog", "Notification (SETTING)")
+    val matchConfirmationInfo = search.matches("Dialog", "Confirmation (INFO)")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Alert Dialog")
     FlowRow(
         modifier = Modifier,
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "Dialog",
-            "Notification (DEFAULT)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, null, DialogMode.DEFAULT, false) }
-        SimpleCard(
-            "Dialog",
-            "Notification (INFO)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, null, DialogMode.INFO, false) }
-        SimpleCard(
-            "Dialog",
-            "Notification (WARNING)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, null, DialogMode.WARNING, false) }
-        SimpleCard(
-            "Dialog",
-            "Notification (ERROR)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, null, DialogMode.ERROR, false) }
-        SimpleCard(
-            "Dialog",
-            "Notification (SETTING)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, null, DialogMode.SETTING, false) }
-        SimpleCard(
-            "Dialog",
-            "Confirmation (INFO)",
-            modifier = modifier,
-        ) { currentContext.showAlertDialog("message", null, { _, _ -> }, DialogMode.INFO) }
+        if (matchDialogDefault) {
+            SimpleCard(
+                "Dialog",
+                "Notification (DEFAULT)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, null, DialogMode.DEFAULT, false) }
+        }
+        if (matchDialogInfo) {
+            SimpleCard(
+                "Dialog",
+                "Notification (INFO)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, null, DialogMode.INFO, false) }
+        }
+        if (matchDialogWarning) {
+            SimpleCard(
+                "Dialog",
+                "Notification (WARNING)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, null, DialogMode.WARNING, false) }
+        }
+        if (matchDialogError) {
+            SimpleCard(
+                "Dialog",
+                "Notification (ERROR)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, null, DialogMode.ERROR, false) }
+        }
+        if (matchDialogSetting) {
+            SimpleCard(
+                "Dialog",
+                "Notification (SETTING)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, null, DialogMode.SETTING, false) }
+        }
+        if (matchConfirmationInfo) {
+            SimpleCard(
+                "Dialog",
+                "Confirmation (INFO)",
+                modifier = modifier,
+            ) { currentContext.showAlertDialog("message", null, { _, _ -> }, DialogMode.INFO) }
+        }
     }
 }
 
@@ -840,6 +1107,13 @@ fun DebugToast(
     maxItemsInEachRow: Int,
 ) {
     val currentContext = LocalContext.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Debug Toast")
+    val matchAttachedPhotoToast = search.matches("Attached Photo Toast")
+    val matchNotificationInfo = search.matches("Notification Info")
+    val matchReviewFlowInfo = search.matches("ReviewFlow Info")
+    val matchPhotoHighlightUpdateTime = search.matches("Photo-Highlight Update Time")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Debug Toast")
     FlowRow(
         maxItemsInEachRow = maxItemsInEachRow,
@@ -849,60 +1123,68 @@ fun DebugToast(
                 currentContext.config.enableDebugOptionToastAttachedPhoto,
             )
         }
-        SwitchCard(
-            "Attached Photo Toast",
-            null,
-            modifier,
-            enableDebugOptionToastAttachedPhoto,
-        ) {
-            enableDebugOptionToastAttachedPhoto = enableDebugOptionToastAttachedPhoto.not()
-            currentContext.config.enableDebugOptionToastAttachedPhoto = enableDebugOptionToastAttachedPhoto
+        if (matchAttachedPhotoToast) {
+            SwitchCard(
+                "Attached Photo Toast",
+                null,
+                modifier,
+                enableDebugOptionToastAttachedPhoto,
+            ) {
+                enableDebugOptionToastAttachedPhoto = enableDebugOptionToastAttachedPhoto.not()
+                currentContext.config.enableDebugOptionToastAttachedPhoto = enableDebugOptionToastAttachedPhoto
+            }
         }
         var enableDebugOptionToastNotificationInfo by remember {
             mutableStateOf(
                 currentContext.config.enableDebugOptionToastNotificationInfo,
             )
         }
-        SwitchCard(
-            "Notification Info",
-            null,
-            modifier,
-            enableDebugOptionToastNotificationInfo,
-        ) {
-            enableDebugOptionToastNotificationInfo =
-                enableDebugOptionToastNotificationInfo.not()
-            currentContext.config.enableDebugOptionToastNotificationInfo =
-                enableDebugOptionToastNotificationInfo
+        if (matchNotificationInfo) {
+            SwitchCard(
+                "Notification Info",
+                null,
+                modifier,
+                enableDebugOptionToastNotificationInfo,
+            ) {
+                enableDebugOptionToastNotificationInfo =
+                    enableDebugOptionToastNotificationInfo.not()
+                currentContext.config.enableDebugOptionToastNotificationInfo =
+                    enableDebugOptionToastNotificationInfo
+            }
         }
         var enableDebugOptionToastReviewFlowInfo by remember {
             mutableStateOf(
                 currentContext.config.enableDebugOptionToastReviewFlowInfo,
             )
         }
-        SwitchCard(
-            "ReviewFlow Info",
-            null,
-            modifier,
-            enableDebugOptionToastReviewFlowInfo,
-        ) {
-            enableDebugOptionToastReviewFlowInfo = enableDebugOptionToastReviewFlowInfo.not()
-            currentContext.config.enableDebugOptionToastReviewFlowInfo = enableDebugOptionToastReviewFlowInfo
+        if (matchReviewFlowInfo) {
+            SwitchCard(
+                "ReviewFlow Info",
+                null,
+                modifier,
+                enableDebugOptionToastReviewFlowInfo,
+            ) {
+                enableDebugOptionToastReviewFlowInfo = enableDebugOptionToastReviewFlowInfo.not()
+                currentContext.config.enableDebugOptionToastReviewFlowInfo = enableDebugOptionToastReviewFlowInfo
+            }
         }
         var enableDebugOptionToastPhotoHighlightUpdateTime by remember {
             mutableStateOf(
                 currentContext.config.enableDebugOptionToastPhotoHighlightUpdateTime,
             )
         }
-        SwitchCard(
-            "Photo-Highlight Update Time",
-            null,
-            modifier,
-            enableDebugOptionToastPhotoHighlightUpdateTime,
-        ) {
-            enableDebugOptionToastPhotoHighlightUpdateTime =
-                enableDebugOptionToastPhotoHighlightUpdateTime.not()
-            currentContext.config.enableDebugOptionToastPhotoHighlightUpdateTime =
-                enableDebugOptionToastPhotoHighlightUpdateTime
+        if (matchPhotoHighlightUpdateTime) {
+            SwitchCard(
+                "Photo-Highlight Update Time",
+                null,
+                modifier,
+                enableDebugOptionToastPhotoHighlightUpdateTime,
+            ) {
+                enableDebugOptionToastPhotoHighlightUpdateTime =
+                    enableDebugOptionToastPhotoHighlightUpdateTime.not()
+                currentContext.config.enableDebugOptionToastPhotoHighlightUpdateTime =
+                    enableDebugOptionToastPhotoHighlightUpdateTime
+            }
         }
     }
 }
@@ -913,42 +1195,60 @@ fun CustomLauncher(
     maxItemsInEachRow: Int,
 ) {
     val currentContext = LocalContext.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Custom Launcher")
+    val matchEasyDiaryLauncher = search.matches("EasyDiary Launcher", "Basic launcher icon")
+    val matchDarkLauncher = search.matches("Dark Launcher", "Dark theme launcher icon")
+    val matchGreenLauncher = search.matches("Green Launcher", "Green theme launcher icon")
+    val matchBrownLauncher = search.matches("Brown Launcher", "Brown theme launcher icon")
+    val matchDebugLauncher = search.matches("Debug Launcher", "Debug launcher icon")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Custom Launcher", marginTop = 0)
     FlowRow(
         maxItemsInEachRow = maxItemsInEachRow,
         modifier = Modifier,
     ) {
-        SimpleCardWithImage(
-            "EasyDiary Launcher",
-            description = "Basic launcher icon",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_launcher_round,
-        ) { currentContext.toggleLauncher(Launcher.EASY_DIARY) }
+        if (matchEasyDiaryLauncher) {
+            SimpleCardWithImage(
+                "EasyDiary Launcher",
+                description = "Basic launcher icon",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_launcher_round,
+            ) { currentContext.toggleLauncher(Launcher.EASY_DIARY) }
+        }
 
-        SimpleCardWithImage(
-            "Dark Launcher",
-            "Dark theme launcher icon",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_launcher_dark_round,
-        ) { currentContext.toggleLauncher(Launcher.DARK) }
-        SimpleCardWithImage(
-            "Green Launcher",
-            "Green theme launcher icon",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_launcher_green_round,
-        ) { currentContext.toggleLauncher(Launcher.GREEN) }
-        SimpleCardWithImage(
-            "Brown Launcher",
-            "Brown theme launcher icon",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_launcher_brown_round,
-        ) { currentContext.toggleLauncher(Launcher.BROWN) }
-        SimpleCardWithImage(
-            "Debug Launcher",
-            "Debug launcher icon",
-            modifier = modifier,
-            imageResourceId = R.drawable.ic_launcher_debug_round,
-        ) { currentContext.toggleLauncher(Launcher.DEBUG) }
+        if (matchDarkLauncher) {
+            SimpleCardWithImage(
+                "Dark Launcher",
+                "Dark theme launcher icon",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_launcher_dark_round,
+            ) { currentContext.toggleLauncher(Launcher.DARK) }
+        }
+        if (matchGreenLauncher) {
+            SimpleCardWithImage(
+                "Green Launcher",
+                "Green theme launcher icon",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_launcher_green_round,
+            ) { currentContext.toggleLauncher(Launcher.GREEN) }
+        }
+        if (matchBrownLauncher) {
+            SimpleCardWithImage(
+                "Brown Launcher",
+                "Brown theme launcher icon",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_launcher_brown_round,
+            ) { currentContext.toggleLauncher(Launcher.BROWN) }
+        }
+        if (matchDebugLauncher) {
+            SimpleCardWithImage(
+                "Debug Launcher",
+                "Debug launcher icon",
+                modifier = modifier,
+                imageResourceId = R.drawable.ic_launcher_debug_round,
+            ) { currentContext.toggleLauncher(Launcher.DEBUG) }
+        }
     }
 }
 
@@ -961,6 +1261,19 @@ fun Coroutine(
     coroutineJobRef: Job?,
     onJobChanged: (Job?) -> Unit,
 ) {
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Coroutine")
+    val matchCoroutineInfo = search.matches("Coroutine Info")
+    val matchT1Start =
+        search.matches(
+            "[T1] Start",
+            "References Thread.currentThread().name every 0.5 seconds with Dispatchers.Default Scope and then updates the result in Dispatchers.Main Scope.",
+        )
+    val matchT1Stop = search.matches("[T1] Stop", "Cancels the Coroutine Job.")
+    val matchT1JobStatus = search.matches("[T1] Job Status", "Checks the status of the Coroutine Job.")
+    val matchT2Multiple = search.matches("[T2] Multiple", "Executes 3 Coroutines without waiting.")
+    val matchT3CoroutineScope = search.matches("[T3] CoroutineScope Sync or Async", "Outputs logs before and after the CoroutineScope.")
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Coroutine")
     val state = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
@@ -975,95 +1288,107 @@ fun Coroutine(
             state.animateScrollBy(Float.MAX_VALUE)
         }
     }
-    ScrollableCard(
-        "Coroutine Info",
-        viewModel.coroutine1Console,
-        Modifier
-            .fillMaxWidth(),
-        state,
-    )
+    if (matchCoroutineInfo) {
+        ScrollableCard(
+            "Coroutine Info",
+            viewModel.coroutine1Console,
+            Modifier
+                .fillMaxWidth(),
+            state,
+        )
+    }
     FlowRow(
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            title = "[T1] Start",
-            description = "References Thread.currentThread().name every 0.5 seconds with Dispatchers.Default Scope and then updates the result in Dispatchers.Main Scope.",
-            modifier = modifier,
-        ) {
-            if (coroutineJobRef?.isActive == true) {
-                updateConsole("Job has already started.")
-            } else {
-                val newJob =
-                    lifecycleScope.launch(Dispatchers.Default) {
-                        for (i in 1..50) {
-                            if (isActive) {
-                                val currentThreadName = Thread.currentThread().name
-                                withContext(Dispatchers.Main) {
-                                    updateConsole(
-                                        i.toString(),
-                                        currentThreadName,
-                                    )
+        if (matchT1Start) {
+            SimpleCard(
+                title = "[T1] Start",
+                description = "References Thread.currentThread().name every 0.5 seconds with Dispatchers.Default Scope and then updates the result in Dispatchers.Main Scope.",
+                modifier = modifier,
+            ) {
+                if (coroutineJobRef?.isActive == true) {
+                    updateConsole("Job has already started.")
+                } else {
+                    val newJob =
+                        lifecycleScope.launch(Dispatchers.Default) {
+                            for (i in 1..50) {
+                                if (isActive) {
+                                    val currentThreadName = Thread.currentThread().name
+                                    withContext(Dispatchers.Main) {
+                                        updateConsole(
+                                            i.toString(),
+                                            currentThreadName,
+                                        )
+                                    }
+                                    delay(500.milliseconds)
                                 }
-                                delay(500.milliseconds)
                             }
                         }
-                    }
-                onJobChanged(newJob)
-            }
-        }
-        SimpleCard(
-            title = "[T1] Stop",
-            description = "Cancels the Coroutine Job.",
-            modifier = modifier,
-        ) {
-            if (coroutineJobRef?.isActive == true) {
-                lifecycleScope.launch {
-                    coroutineJobRef.cancelAndJoin()
-                    onJobChanged(null)
+                    onJobChanged(newJob)
                 }
-            } else {
-                updateConsole("The job has been canceled")
             }
         }
-        SimpleCard(
-            title = "[T1] Job Status",
-            description = "Checks the status of the Coroutine Job.",
-            null,
-            modifier = modifier,
-        ) {
-            coroutineJobRef?.let {
-                updateConsole(if (it.isActive) "On" else "Off")
-            } ?: updateConsole("Coroutine is not initialized.")
+        if (matchT1Stop) {
+            SimpleCard(
+                title = "[T1] Stop",
+                description = "Cancels the Coroutine Job.",
+                modifier = modifier,
+            ) {
+                if (coroutineJobRef?.isActive == true) {
+                    lifecycleScope.launch {
+                        coroutineJobRef.cancelAndJoin()
+                        onJobChanged(null)
+                    }
+                } else {
+                    updateConsole("The job has been canceled")
+                }
+            }
         }
-        SimpleCard(
-            title = "[T2] Multiple",
-            description = "Executes 3 Coroutines without waiting.",
-            modifier = modifier,
-        ) {
-            repeat(3) {
-                lifecycleScope.launch(Dispatchers.IO) {
-                    for (i in 1..10) {
-                        val currentThreadName = Thread.currentThread().name
-                        withContext(Dispatchers.Main) {
-                            updateConsole(i.toString(), currentThreadName)
+        if (matchT1JobStatus) {
+            SimpleCard(
+                title = "[T1] Job Status",
+                description = "Checks the status of the Coroutine Job.",
+                null,
+                modifier = modifier,
+            ) {
+                coroutineJobRef?.let {
+                    updateConsole(if (it.isActive) "On" else "Off")
+                } ?: updateConsole("Coroutine is not initialized.")
+            }
+        }
+        if (matchT2Multiple) {
+            SimpleCard(
+                title = "[T2] Multiple",
+                description = "Executes 3 Coroutines without waiting.",
+                modifier = modifier,
+            ) {
+                repeat(3) {
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        for (i in 1..10) {
+                            val currentThreadName = Thread.currentThread().name
+                            withContext(Dispatchers.Main) {
+                                updateConsole(i.toString(), currentThreadName)
+                            }
+                            delay(100.milliseconds)
                         }
-                        delay(100.milliseconds)
                     }
                 }
             }
         }
-        SimpleCard(
-            "[T3] CoroutineScope Sync or Async",
-            "Outputs logs before and after the CoroutineScope.",
-            modifier = modifier,
-        ) {
-            updateConsole("scope before launch")
-            lifecycleScope.launch {
-                updateConsole("inner scope before delay")
-                delay(2000.milliseconds)
-                updateConsole("inner scope after delay")
+        if (matchT3CoroutineScope) {
+            SimpleCard(
+                "[T3] CoroutineScope Sync or Async",
+                "Outputs logs before and after the CoroutineScope.",
+                modifier = modifier,
+            ) {
+                updateConsole("scope before launch")
+                lifecycleScope.launch {
+                    updateConsole("inner scope before delay")
+                    delay(2000.milliseconds)
+                    updateConsole("inner scope after delay")
+                }
+                updateConsole("scope after launch")
             }
-            updateConsole("scope after launch")
         }
     }
 }
@@ -1074,14 +1399,24 @@ fun FingerPrint(
     maxItemsInEachRow: Int,
 ) {
     val currentActivity = LocalActivity.current
+    val search = DevSectionSearch(LocalDevSearchQuery.current, "Finger Print")
+    val matchStartListeningBiometric =
+        search.matches(
+            "StartListeningBiometric",
+            "Shows the biometric prompt to the user. The prompt survives lifecycle changes by default. To cancel authentication and dismiss the prompt, use cancelAuthentication().",
+        )
+    if (!search.hasVisibleCard) return
+
     CategoryTitleCard(title = "Finger Print")
     FlowRow(
         maxItemsInEachRow = maxItemsInEachRow,
     ) {
-        SimpleCard(
-            "StartListeningBiometric",
-            "Shows the biometric prompt to the user. The prompt survives lifecycle changes by default. To cancel authentication and dismiss the prompt, use cancelAuthentication().",
-            modifier = modifier,
-        ) { (currentActivity as? AppCompatActivity)?.let { startListeningBiometric(it) } }
+        if (matchStartListeningBiometric) {
+            SimpleCard(
+                "StartListeningBiometric",
+                "Shows the biometric prompt to the user. The prompt survives lifecycle changes by default. To cancel authentication and dismiss the prompt, use cancelAuthentication().",
+                modifier = modifier,
+            ) { (currentActivity as? AppCompatActivity)?.let { startListeningBiometric(it) } }
+        }
     }
 }
