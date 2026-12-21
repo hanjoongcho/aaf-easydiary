@@ -59,7 +59,13 @@ class LineColorPickerDialog(
                         color: Int,
                     ) {
                         val secondaryColors = getColorsForIndex(index)
-                        secondaryLineColorPicker.updateColors(secondaryColors)
+                        val secondaryIndex =
+                            if (secondaryColors.isEmpty()) {
+                                -1
+                            } else {
+                                secondaryLineColorPicker.getCurrentIndex().coerceIn(0, secondaryColors.lastIndex)
+                            }
+                        secondaryLineColorPicker.updateColors(secondaryColors, secondaryIndex)
                         colorUpdated(secondaryLineColorPicker.getCurrentColor())
                     }
                 }
