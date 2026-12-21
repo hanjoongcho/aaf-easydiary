@@ -4,20 +4,16 @@ import GoogleAuthManager
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.ContextCompat
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Alarm as AlarmDomain
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.disableScheduleWithUnreadableBackupPassword
 import me.blog.korn123.easydiary.extensions.isScreenOn
-import me.blog.korn123.easydiary.extensions.openCalendarSyncProgressNotification
-import me.blog.korn123.easydiary.extensions.openNotification
 import me.blog.korn123.easydiary.extensions.openScheduleSignInRequiredNotification
 import me.blog.korn123.easydiary.extensions.reExecuteGmsBackup
 import me.blog.korn123.easydiary.extensions.scheduleNextAlarm
+import me.blog.korn123.easydiary.services.CalendarSyncService
 import me.blog.korn123.easydiary.services.FullBackupService
 
 class AlarmWorkExecutor(
@@ -102,57 +98,17 @@ class AlarmWorkExecutor(
                         return
                     }
 
-                    // The run has something to sync from here on, so it says so at once under the schedule's own
-                    // notification id. The result notification below replaces it when the sync ends.
-                    context.openCalendarSyncProgressNotification(alarm)
-                    val calendarService =
-                        authManager.getCalendarService(
-                            context,
-                            credential,
-                        )
-                    // The result notification waits for the sync now. It used to be posted as soon as the coroutine
-                    // was started, before a single event had been read, and the count the fetch worked out was
-                    // thrown away with each page. When the run finishes - added diaries, nothing new, or the error -
-                    // openNotification still books the next run and wakes the screen, as before.
-                    applicationScope.launch {
-                        val message =
-                            try {
-                                val totalInserted =
-                                    withContext(Dispatchers.IO) {
-                                        var inserted = 0
-                                        val calendars =
-                                            calendarService
-                                                .calendarList()
-                                                .list()
-                                                .execute()
-                                                .items
-                                                .orEmpty()
-                                        for (calendar in calendars) {
-                                            inserted +=
-                                                authManager.fetchCalendarEvents(
-                                                    calendarService,
-                                                    calendar.id,
-                                                )
-                                        }
-                                        inserted
-                                    }
-                                if (totalInserted > 0) {
-                                    context.getString(
-                                        R.string.schedule_calendar_sync_complete_count,
-                                        totalInserted,
-                                    )
-                                } else {
-                                    context.getString(R.string.schedule_calendar_sync_complete_none)
-                                }
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                context.getString(
-                                    R.string.schedule_calendar_sync_failed,
-                                    e.localizedMessage?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName,
-                                )
-                            }
-                        context.openNotification(alarm, message)
+                    // The sync runs inside a foreground service. Launched here as a plain coroutine, the network
+                    // request had no foreground state behind it: once the screen went off the OS restricted the
+                    // app's network access and the connection ended with `Software caused connection abort`. The
+                    // service keeps the process foreground with this schedule's own progress notification and posts
+                    // the result with openNotification when the sync ends, which still books the next run and wakes
+                    // the screen as before. The Quick Settings card calls this method directly with a transient
+                    // alarm (id Int.MAX_VALUE, not in the database) and goes through the same service.
+                    Intent(context, CalendarSyncService::class.java).apply {
+                        putExtra(SettingConstants.ALARM_ID, alarm.alarmId)
+                        putExtra(CalendarSyncService.EXTRA_ALARM_LABEL, alarm.label)
+                        ContextCompat.startForegroundService(context, this)
                     }
                 }
 

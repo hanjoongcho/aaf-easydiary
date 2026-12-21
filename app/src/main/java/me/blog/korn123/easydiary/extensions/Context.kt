@@ -358,15 +358,18 @@ fun Context.openNotification(
 }
 
 /**
- * Shows that a Google Calendar sync has started, before it fetches anything.
+ * Builds the ongoing notification that shows a Google Calendar sync has started, before it fetches anything.
  *
  * It takes the schedule's own notification id and channel, so the result [openNotification] posts when the sync ends
  * replaces this one instead of leaving a second notification behind. It stays ongoing and shows an indeterminate
  * progress bar until then. The next run is not booked here: [openNotification] books it once when the sync is done, so
  * a run never registers its next alarm twice.
+ *
+ * The sync runs inside `CalendarSyncService` and hands this notification straight to `startForeground`, which is why
+ * the builder returns the notification instead of posting it itself.
  */
 @SuppressLint("NewApi")
-fun Context.openCalendarSyncProgressNotification(alarm: AlarmDomain) {
+fun Context.createCalendarSyncProgressNotification(alarm: AlarmDomain): Notification {
     val importance = NotificationManager.IMPORTANCE_HIGH
     val channel =
         NotificationChannel("${NOTIFICATION_CHANNEL_ID}_alarm", getString(R.string.notification_channel_name_alarm), importance)
@@ -391,7 +394,7 @@ fun Context.openCalendarSyncProgressNotification(alarm: AlarmDomain) {
             .setStyle(NotificationCompat.BigTextStyle().bigText(description))
             .setContentIntent(getAlarmNotificationIntent(alarm))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-    notificationManager.notify(alarm.alarmId, builder.build())
+    return builder.build()
 }
 
 fun Context.reExecuteGmsBackup(
