@@ -118,6 +118,9 @@ fun MediumLayout(
     var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
+        // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
+        // and leave a blank band when it is turned ON again (issue #497).
+        if (!enablePhotoHighlight) photoHighlightVisible = false
         fontSize = context.config.settingFontSize
     }
 
@@ -130,12 +133,12 @@ fun MediumLayout(
             Column(
                 modifier =
                     modifier
-                        .then(if (photoHighlightVisible) Modifier.weight(0.4f) else Modifier.width(0.dp))
+                        .then(if (enablePhotoHighlight && photoHighlightVisible) Modifier.weight(0.4f) else Modifier.width(0.dp))
                         .padding(innerPadding)
                         .fillMaxSize(),
             ) {
                 PhotoHighlightCard(
-                    isVisible = photoHighlightVisible,
+                    isVisible = enablePhotoHighlight && photoHighlightVisible,
                     onVisibilityChanged = { isVisible ->
                         photoHighlightVisible = isVisible
                     },

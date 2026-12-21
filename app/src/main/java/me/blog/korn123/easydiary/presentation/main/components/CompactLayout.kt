@@ -121,6 +121,9 @@ fun CompactLayout(
     var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
+        // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
+        // and leave a blank band when it is turned ON again (issue #497).
+        if (!enablePhotoHighlight) photoHighlightVisible = false
         fontSize = context.config.settingFontSize
     }
 
@@ -142,7 +145,7 @@ fun CompactLayout(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .height(if (photoHighlightVisible) photoHighlightScrollBehavior.currentHeight else 0.dp)
+                        .height(if (enablePhotoHighlight && photoHighlightVisible) photoHighlightScrollBehavior.currentHeight else 0.dp)
                         .graphicsLayer {
                             alpha = photoHighlightScrollBehavior.alpha
                         },
@@ -159,7 +162,7 @@ fun CompactLayout(
                             .fillMaxSize()
                             .padding(top = currentTopPadding),
                     height = 160.dp,
-                    isVisible = photoHighlightVisible,
+                    isVisible = enablePhotoHighlight && photoHighlightVisible,
                     onVisibilityChanged = { isVisible ->
                         photoHighlightVisible = isVisible
                     },
@@ -178,7 +181,7 @@ fun CompactLayout(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        top = if (photoHighlightVisible) 0.dp else statusBarTop,
+                        top = if (enablePhotoHighlight && photoHighlightVisible) 0.dp else statusBarTop,
                         bottom = bottomSheetHeight,
                     ),
             ) {
@@ -222,7 +225,7 @@ fun CompactLayout(
                     Modifier
                         .align(Alignment.TopEnd)
                         .padding(
-                            top = if (photoHighlightVisible) 0.dp else statusBarTop,
+                            top = if (enablePhotoHighlight && photoHighlightVisible) 0.dp else statusBarTop,
                             bottom = bottomBarPadding,
                         ),
                 showDebugCard = false,
@@ -359,6 +362,9 @@ fun CompactLayout2(
     var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
+        // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
+        // and leave a blank band when it is turned ON again (issue #497).
+        if (!enablePhotoHighlight) photoHighlightVisible = false
         fontSize = context.config.settingFontSize
     }
 
@@ -386,7 +392,7 @@ fun CompactLayout2(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding =
                     PaddingValues(
-                        top = if (photoHighlightVisible) 0.dp else statusBarTop,
+                        top = if (enablePhotoHighlight && photoHighlightVisible) 0.dp else statusBarTop,
                         bottom = bottomSheetHeight,
                     ),
             ) {
@@ -409,7 +415,7 @@ fun CompactLayout2(
                                         .fillMaxSize()
                                         .padding(top = currentTopPadding),
                                 height = 160.dp,
-                                isVisible = photoHighlightVisible,
+                                isVisible = enablePhotoHighlight && photoHighlightVisible,
                                 onVisibilityChanged = { isVisible ->
                                     photoHighlightVisible = isVisible
                                 },
@@ -456,7 +462,7 @@ fun CompactLayout2(
                     Modifier
                         .align(Alignment.TopEnd)
                         .padding(
-                            top = if (photoHighlightVisible) 0.dp else statusBarTop,
+                            top = if (enablePhotoHighlight && photoHighlightVisible) 0.dp else statusBarTop,
                             bottom = bottomBarPadding,
                         ),
                 showDebugCard = false,
