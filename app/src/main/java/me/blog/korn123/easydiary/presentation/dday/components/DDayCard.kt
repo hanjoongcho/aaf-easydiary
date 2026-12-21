@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.presentation.dday.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,9 +35,11 @@ import me.blog.korn123.easydiary.presentation.components.SimpleText
  * One card of the D-Day list of the dashboard.
  *
  * It is drawn as the flat inner card the dashboard is being unified on (issue #454): the reference is the day
- * segment cell of `WritingTimeChart` — an 8dp corner, the primary color at 6% alpha, no shadow and no border — with
- * a margin around it that keeps the cards of a line apart, and the same font of the app. A tap opens the dialog of
- * the fragment, which adds a D-Day for the `ADD` card and changes or deletes one for a stored card.
+ * segment cell of `WritingTimeChart` — an 8dp corner, the primary color at 6% alpha, no shadow — with a margin around
+ * it that keeps the cards of a line apart, and the same font of the app. The card can be tapped, so it carries the
+ * faint 1dp border of a clickable inner card (issue #488), which tells it apart from the information cards that
+ * cannot be tapped. A tap opens the dialog of the fragment, which adds a D-Day for the `ADD` card and changes or
+ * deletes one for a stored card.
  *
  * A stored D-Day is one line of a title, the target date under it and, at the right edge under the
  * date, one status badge: the remaining days in the color of their state — today orange, a day that has passed red, a
@@ -63,7 +66,9 @@ fun DdayCard(
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val backgroundColor = Color(config.backgroundColor)
     val textColor = Color(config.textColor)
-    val cardTint = DashboardInnerCardStyle.tint(backgroundColor, Color(config.primaryColor), textColor)
+    val primaryColor = Color(config.primaryColor)
+    val cardTint = DashboardInnerCardStyle.tint(backgroundColor, primaryColor, textColor)
+    val cardBorder = DashboardInnerCardStyle.border(backgroundColor, primaryColor, textColor)
 
     Box(
         modifier =
@@ -74,6 +79,7 @@ fun DdayCard(
                 .padding(CARD_MARGIN)
                 .clip(shape)
                 .background(cardTint)
+                .border(DashboardInnerCardStyle.BORDER_WIDTH_DP.dp, cardBorder, shape)
                 .clickable(onClick = onClick)
                 .padding(if (item.isNewItem) NEW_ITEM_CONTENT_PADDING else CARD_CONTENT_PADDING),
         // Off, the content of a card widened by its line would keep the width it asks for and stay at the start of

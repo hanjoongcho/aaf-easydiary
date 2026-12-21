@@ -1761,6 +1761,14 @@ fun Context.updateCardViewPolicy(viewGroup: ViewGroup) {
                         it.cardElevation = 0F
                     }
 
+                    // A clickable dashboard inner card carries a faint 1dp border so it is told apart from an
+                    // information card (issue #488). The cards that cannot be tapped do not set the attribute.
+                    if (it.dashboardInnerCardBorder) {
+                        it.setDashboardInnerCardBorderColor(
+                            DashboardInnerCardStyle.borderColor(config.backgroundColor, config.primaryColor, config.textColor),
+                        )
+                    }
+
                     updateCardViewPolicy(it)
                 }
 
