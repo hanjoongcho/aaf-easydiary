@@ -40,6 +40,17 @@ class PhotoHighlightFragment : Fragment() {
     private lateinit var binding: FragmentPhotoHighlightBinding
     private lateinit var bannerHistory: BannerViewPager<History>
     var togglePhotoHighlightCallback: ((isVisible: Boolean) -> Unit)? = null
+        set(value) {
+            field = value
+            // The Compose card attaches this callback in onUpdate, which can land after the first observePhotoHighlight()
+            // emission (showHistory()/initDefaultSettings()). photoHighlightState is a StateFlow that does not re-emit
+            // the same value, so a dropped invoke would leave the main screen's banner visibility stale (issue #497).
+            // context is null while the callback is assigned before attach (DiaryMainActivity, DashboardActivity);
+            // those fragments still report through their first emission.
+            if (value != null && context != null) {
+                value(isEnabledPhotoHighlight && historyItems.isNotEmpty())
+            }
+        }
 
     /** The items on screen, read by the page listeners so a list that was replaced cannot be indexed out of range. */
     private var historyItems: List<History> = emptyList()
