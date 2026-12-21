@@ -248,7 +248,9 @@
     <!-- The flat inner card of a dashboard card (issue #454): the 8dp corner, the 6% primary color tint and the
          no shadow / no border look of the day segment cells of WritingTimeChart. The tint is a stored primary color
          that cannot be written here, so it is set in code from DashboardInnerCardStyle by
-         Context.updateDashboardInnerCard when the view has dashboardInnerCard set. -->
+         Context.updateDashboardInnerCard when the view has dashboardInnerCard set. A clickable inner card adds
+         app:dashboardInnerCardBorder="true" on the view itself: Context.updateCardViewPolicy passes the faint 1dp
+         border color of DashboardInnerCardStyle and FixedCardView draws the stroke (issue #488). -->
     <style name="card_dashboard_inner_tint">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>

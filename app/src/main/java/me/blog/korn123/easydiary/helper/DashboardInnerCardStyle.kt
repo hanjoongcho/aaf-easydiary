@@ -22,13 +22,23 @@ import kotlin.math.roundToInt
  * tint does on the light presets (`#464646` -> `#4D4D4D` on Dark). A dark primary color on a light background, such
  * as Brown (`#5D4037` on `#F2ECDF`), still tints with the primary color.
  *
+ * A clickable inner card — the D-Day cards, the day segment cells of `WritingTimeChart`, the streak rule chips, the
+ * compact tag chips and the symbol filter button — carries a faint 1dp border of the same color ([BORDER_ALPHA])
+ * so it can be told apart from an information card that cannot be tapped (issue #488).
+ *
  * Both the XML inner cards (`card_dashboard_inner`, `FixedCardView.dashboardInnerCard`) and the Compose inner cards
- * (D-Day, streak rule chips, compact tag chips) read the tint from here, so every dashboard inner card has one
- * surface.
+ * (D-Day, streak rule chips, compact tag chips) read the tint and the border color from here, so every dashboard
+ * inner card has one surface.
  */
 object DashboardInnerCardStyle {
     /** `SEGMENT_CELL_TINT_ALPHA` of the reference `WritingTimeChart` cells: the flat tint of an inner card. */
     const val TINT_ALPHA = 0.06F
+
+    /** The alpha of the faint border that marks a clickable inner card (issue #488). */
+    const val BORDER_ALPHA = 0.18F
+
+    /** The width of the border of a clickable inner card, in dp. */
+    const val BORDER_WIDTH_DP = 1
 
     /** A background this dark would swallow the colors of a state badge on it and a primary tint of a dark primary. */
     const val DARK_BACKGROUND_LUMINANCE = 0.35F
@@ -39,17 +49,33 @@ object DashboardInnerCardStyle {
      */
     const val DARK_PRIMARY_LUMINANCE = 0.05F
 
-    /** The ARGB tint, alpha included, an inner card surface is painted with. */
-    fun tintColor(
+    /**
+     * The color the tint and the border are taken from: the primary color, or the text color on a dark background with
+     * a near-black primary color (the Dark preset), where the primary color would not read.
+     */
+    private fun baseColor(
         backgroundColor: Int,
         primaryColor: Int,
         textColor: Int,
     ): Int {
         val isDarkBackground = ColorUtils.calculateLuminance(backgroundColor) < DARK_BACKGROUND_LUMINANCE
         val isDarkPrimary = ColorUtils.calculateLuminance(primaryColor) < DARK_PRIMARY_LUMINANCE
-        val tintColor = if (isDarkBackground && isDarkPrimary) textColor else primaryColor
-        return ColorUtils.setAlphaComponent(tintColor, (TINT_ALPHA * 255F).roundToInt())
+        return if (isDarkBackground && isDarkPrimary) textColor else primaryColor
     }
+
+    /** The ARGB tint, alpha included, an inner card surface is painted with. */
+    fun tintColor(
+        backgroundColor: Int,
+        primaryColor: Int,
+        textColor: Int,
+    ): Int = ColorUtils.setAlphaComponent(baseColor(backgroundColor, primaryColor, textColor), (TINT_ALPHA * 255F).roundToInt())
+
+    /** The ARGB color, alpha included, of the faint border of a clickable inner card. */
+    fun borderColor(
+        backgroundColor: Int,
+        primaryColor: Int,
+        textColor: Int,
+    ): Int = ColorUtils.setAlphaComponent(baseColor(backgroundColor, primaryColor, textColor), (BORDER_ALPHA * 255F).roundToInt())
 
     /** The Compose color of [tintColor]. */
     fun tint(
@@ -57,4 +83,11 @@ object DashboardInnerCardStyle {
         primaryColor: Color,
         textColor: Color,
     ): Color = Color(tintColor(backgroundColor.toArgb(), primaryColor.toArgb(), textColor.toArgb()))
+
+    /** The Compose color of [borderColor]. */
+    fun border(
+        backgroundColor: Color,
+        primaryColor: Color,
+        textColor: Color,
+    ): Color = Color(borderColor(backgroundColor.toArgb(), primaryColor.toArgb(), textColor.toArgb()))
 }

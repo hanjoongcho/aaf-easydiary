@@ -72,6 +72,7 @@ import me.blog.korn123.easydiary.domain.model.WritingTimeStatistics
 import me.blog.korn123.easydiary.domain.model.WritingTimeSummary
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
+import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -330,7 +331,8 @@ private fun WritingTimeTallChart(
  * A tap on a segment takes the chart into that part of the day: the line holds the half hour inside the segment the
  * most entries were written in (its first half hour when the segment holds none), the summary above the line states
  * that half hour, and the segment's cell takes a border in the primary color so the two are read as one. A tap on the
- * same segment again lets it go and the chart goes back to the peak of the day.
+ * same segment again lets it go and the chart goes back to the peak of the day. The cells that are not chosen are
+ * clickable too, so they carry the faint 1dp border of a clickable inner card (issue #488).
  *
  * A cell is measured from the room the card leaves it. Two lines of the chart's font and the bar under them are what
  * it holds, so a card that is shorter than that — the 500dp dashboard card at the largest font setting, or a phone
@@ -431,6 +433,13 @@ private fun WritingSegmentCell(
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val barShape = RoundedCornerShape(SEGMENT_BAR_HEIGHT)
     val valueColor = if (isBusiest) primaryColor else textColor
+    // A clickable card carries the faint border of an inner card; the chosen cell keeps the primary color border.
+    val borderColor =
+        if (isChosen) {
+            primaryColor
+        } else {
+            DashboardInnerCardStyle.border(Color(context.config.backgroundColor), primaryColor, textColor)
+        }
     val labelText = segmentLabel(share.segment)
     val rangeText = segmentRangeLabel(share.segment)
     val countText = share.diaryCount.toString()
@@ -445,7 +454,7 @@ private fun WritingSegmentCell(
                         alpha = if (isChosen) SEGMENT_CELL_CHOSEN_TINT_ALPHA else SEGMENT_CELL_TINT_ALPHA,
                     ),
                 )
-                .then(if (isChosen) Modifier.border(SEGMENT_CHOSEN_BORDER_WIDTH, primaryColor, shape) else Modifier)
+                .border(SEGMENT_CELL_BORDER_WIDTH, borderColor, shape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = SEGMENT_CELL_HORIZONTAL_PADDING, vertical = SEGMENT_CELL_VERTICAL_PADDING),
     ) {
@@ -1206,7 +1215,7 @@ private val SEGMENT_LINE_GAP = 2.dp
 private val SEGMENT_TEXT_GAP = 4.dp
 private val SEGMENT_BAR_GAP = 4.dp
 private val SEGMENT_BAR_HEIGHT = 4.dp
-private val SEGMENT_CHOSEN_BORDER_WIDTH = 1.dp
+private val SEGMENT_CELL_BORDER_WIDTH = DashboardInnerCardStyle.BORDER_WIDTH_DP.dp
 private val PROGRESS_SIZE = 28.dp
 private val CHART_HORIZONTAL_PADDING = 12.dp
 private val CHART_VERTICAL_PADDING = 12.dp

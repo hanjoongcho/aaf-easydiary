@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -622,7 +623,8 @@ private fun TagLegendRow(
  * card the rows become chips: a tag's color, its name, its count and its share, each chip one half of the line, so
  * two of them stand in a column and ten chips need five lines instead of ten, which is what keeps the whole top ten
  * inside the card without a scroll. A chip is a tap target of its own and tints like a row when its tag is chosen,
- * and the chips still scroll if a very large font setting makes them taller than the card.
+ * and the chips still scroll if a very large font setting makes them taller than the card. A chip is clickable, so it
+ * carries the faint 1dp border of a clickable inner card (issue #488).
  */
 @Composable
 private fun CompactTagLegend(
@@ -641,6 +643,12 @@ private fun CompactTagLegend(
             Color(context.config.primaryColor),
             Color(context.config.textColor),
         )
+    val chipBorder =
+        DashboardInnerCardStyle.border(
+            Color(context.config.backgroundColor),
+            Color(context.config.primaryColor),
+            Color(context.config.textColor),
+        )
     BoxWithConstraints(modifier = modifier) {
         // A chip never takes more than half of a line, however long its tag name is: the name is shortened inside
         // the chip instead of pushing its neighbour past the card's edge, so two chips always share a line.
@@ -655,6 +663,7 @@ private fun CompactTagLegend(
                     share = share,
                     color = palette[index % palette.size],
                     chipBackground = chipBackground,
+                    chipBorder = chipBorder,
                     isChosen = index == chosenIndex,
                     labelFontSize = labelFontSize,
                     textColor = textColor,
@@ -672,6 +681,7 @@ private fun CompactTagChip(
     share: TagRankShare,
     color: Color,
     chipBackground: Color,
+    chipBorder: Color,
     isChosen: Boolean,
     labelFontSize: Float,
     textColor: Color,
@@ -685,6 +695,7 @@ private fun CompactTagChip(
                 .widthIn(max = maxWidth)
                 .clip(shape)
                 .background(if (isChosen) color.copy(alpha = CHOSEN_ROW_ALPHA) else chipBackground)
+                .border(DashboardInnerCardStyle.BORDER_WIDTH_DP.dp, chipBorder, shape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = COMPACT_CHIP_HORIZONTAL_PADDING, vertical = COMPACT_CHIP_VERTICAL_PADDING),
         verticalAlignment = Alignment.CenterVertically,

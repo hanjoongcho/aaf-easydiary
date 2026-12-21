@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.presentation.streak.components
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -161,7 +162,7 @@ fun WritingStreakCard(
     }
 }
 
-/** The two rules of the card, the selected one filled with the primary color. */
+/** The two rules of the card, the selected one filled with the primary color. The chips are selectable, so the container carries the faint 1dp border of a clickable inner card (issue #488). */
 @Composable
 private fun StreakRuleChips(
     isTwoDayRule: Boolean,
@@ -170,13 +171,19 @@ private fun StreakRuleChips(
     onRuleSelected: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
+    val backgroundColor = Color(context.config.backgroundColor)
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
 
     Row(
         modifier =
             Modifier
                 .clip(shape)
-                .background(DashboardInnerCardStyle.tint(Color(context.config.backgroundColor), primaryColor, textColor))
+                .background(DashboardInnerCardStyle.tint(backgroundColor, primaryColor, textColor))
+                .border(
+                    DashboardInnerCardStyle.BORDER_WIDTH_DP.dp,
+                    DashboardInnerCardStyle.border(backgroundColor, primaryColor, textColor),
+                    shape,
+                )
                 .padding(2.dp),
     ) {
         StreakRuleChip(

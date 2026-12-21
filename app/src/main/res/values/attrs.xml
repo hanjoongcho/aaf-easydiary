@@ -7,6 +7,7 @@
         <attr name="fixedAppcompatPadding" format="boolean" />
         <attr name="applyCardBackgroundColor" format="boolean" />
         <attr name="dashboardInnerCard" format="boolean" />
+        <attr name="dashboardInnerCardBorder" format="boolean" />
     </declare-styleable>
     <declare-styleable name="ItemCardView">
         <attr name="applyAdditionHorizontalMargin" format="boolean" />
