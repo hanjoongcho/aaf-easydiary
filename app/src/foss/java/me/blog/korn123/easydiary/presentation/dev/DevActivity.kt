@@ -11,6 +11,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -23,9 +24,11 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -77,6 +80,7 @@ class DevActivity : BaseDevActivity() {
                 val configuration = LocalConfiguration.current
                 val maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 2 else 3
                 val bottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                var devSearchQuery by rememberSaveable { mutableStateOf("") }
                 Box(modifier = Modifier.fillMaxSize()) {
                     Scaffold(
                         contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
@@ -90,118 +94,129 @@ class DevActivity : BaseDevActivity() {
                         },
                         containerColor = Color(config.screenBackgroundColor),
                         content = { innerPadding ->
-                            Box(modifier = Modifier.fillMaxSize()) {
-                                CardContainer(
-                                    modifier = Modifier.padding(innerPadding),
-                                ) {
-                                    val settingCardModifier =
+                            CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
+                                Column(
+                                    modifier =
                                         Modifier
-                                            .weight(1f)
-
-                                    RefactoringBacklog(settingCardModifier, maxItemsInEachRow)
-                                    SampleDiaryData(settingCardModifier, maxItemsInEachRow, viewModel)
-                                    ExportRealmToJson(
-                                        settingCardModifier,
-                                        maxItemsInEachRow,
-                                        diaryViewModel,
-                                        lifecycleScope,
-                                        onExportDiary = {
-                                            val fileName = "diary_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            launchJsonExport(ExportOption.DIARY, fileName)
-                                        },
-                                        onExportDiaryBySymbol = { seq ->
-                                            val fileName = "diary_export_symbol_${seq}_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            launchJsonExport(ExportOption.DIARY_WITH_SYMBOL_SEQUENCE, fileName, seq)
-                                        },
-                                        onExportAlarm = {
-                                            val fileName = "alarm_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            launchJsonExport(ExportOption.ALARM, fileName)
-                                        },
-                                        onExportActionLog = {
-                                            val fileName = "action_log_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            launchJsonExport(ExportOption.ACTION_LOG, fileName)
-                                        },
-                                        onExportDDay = {
-                                            val fileName = "d-day_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
-                                            launchJsonExport(ExportOption.D_DAY, fileName)
-                                        }
+                                            .fillMaxSize()
+                                            .padding(innerPadding),
+                                ) {
+                                    DevSearchBar(
+                                        query = devSearchQuery,
+                                        onQueryChange = { devSearchQuery = it },
                                     )
-                                    CustomLauncher(settingCardModifier, maxItemsInEachRow)
+                                    CardContainer(
+                                        modifier = Modifier.weight(1f),
+                                    ) {
+                                        val settingCardModifier =
+                                            Modifier
+                                                .weight(1f)
 
-                                    DevModeSettings(settingCardModifier, maxItemsInEachRow, viewModel)
-                                    DebugToast(settingCardModifier, maxItemsInEachRow)
+                                        RefactoringBacklog(settingCardModifier, maxItemsInEachRow)
+                                        SampleDiaryData(settingCardModifier, maxItemsInEachRow, viewModel)
+                                        ExportRealmToJson(
+                                            settingCardModifier,
+                                            maxItemsInEachRow,
+                                            diaryViewModel,
+                                            lifecycleScope,
+                                            onExportDiary = {
+                                                val fileName = "diary_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
+                                                launchJsonExport(ExportOption.DIARY, fileName)
+                                            },
+                                            onExportDiaryBySymbol = { seq ->
+                                                val fileName = "diary_export_symbol_${seq}_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
+                                                launchJsonExport(ExportOption.DIARY_WITH_SYMBOL_SEQUENCE, fileName, seq)
+                                            },
+                                            onExportAlarm = {
+                                                val fileName = "alarm_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
+                                                launchJsonExport(ExportOption.ALARM, fileName)
+                                            },
+                                            onExportActionLog = {
+                                                val fileName = "action_log_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
+                                                launchJsonExport(ExportOption.ACTION_LOG, fileName)
+                                            },
+                                            onExportDDay = {
+                                                val fileName = "d-day_export_${me.blog.korn123.easydiary.utils.DateUtils.getCurrentDateTime(me.blog.korn123.easydiary.helper.DateUtilConstants.DATE_TIME_PATTERN_WITHOUT_DASH)}.json"
+                                                launchJsonExport(ExportOption.D_DAY, fileName)
+                                            }
+                                        )
+                                        CustomLauncher(settingCardModifier, maxItemsInEachRow)
 
-                                    Etc(
-                                        settingCardModifier,
-                                        maxItemsInEachRow,
-                                        lifecycleScope,
-                                        actionLogHandler = {
-                                            lifecycleScope.launch {
-                                                val actionLogs = actionLogRepository.getAllActionLogs()
-                                                me.blog.korn123.easydiary.dialogs.ActionLogDialog(
-                                                    this@DevActivity,
-                                                    actionLogs,
-                                                ) {
-                                                    lifecycleScope.launch {
-                                                        actionLogRepository.deleteAllActionLogs()
+                                        DevModeSettings(settingCardModifier, maxItemsInEachRow, viewModel)
+                                        DebugToast(settingCardModifier, maxItemsInEachRow)
+
+                                        Etc(
+                                            settingCardModifier,
+                                            maxItemsInEachRow,
+                                            lifecycleScope,
+                                            actionLogHandler = {
+                                                lifecycleScope.launch {
+                                                    val actionLogs = actionLogRepository.getAllActionLogs()
+                                                    me.blog.korn123.easydiary.dialogs.ActionLogDialog(
+                                                        this@DevActivity,
+                                                        actionLogs,
+                                                    ) {
+                                                        lifecycleScope.launch {
+                                                            actionLogRepository.deleteAllActionLogs()
+                                                        }
                                                     }
                                                 }
+                                            },
+                                            pickMediaLauncher = {
+                                                pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                                             }
-                                        },
-                                        pickMediaLauncher = {
-                                            pickMultipleMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                                        }
-                                    )
-                                    ComposeDemo(settingCardModifier, maxItemsInEachRow, viewModel)
-                                    Notification(
-                                        settingCardModifier,
-                                        maxItemsInEachRow,
-                                        onCreateBasicNotification = { createNotificationBasic() },
-                                        onCreateBitmapNotification = { createNotificationBasicWithBitmapIcon(this@DevActivity) },
-                                        onCreateCustomNotification = { createNotificationCustomView(this@DevActivity) },
-                                        onCreateBigTextNotification = { createNotificationBigTextStyle() },
-                                        onOpenOverDueNotification = {
-                                            lifecycleScope.launch {
-                                                openOverDueNotification(
-                                                    diaryViewModel
-                                                        .findDiary(
-                                                            null,
-                                                            false,
-                                                            0,
-                                                            0,
-                                                            0,
-                                                        ).filter { item -> item.symbolSequence in 80..81 },
-                                                )
+                                        )
+                                        ComposeDemo(settingCardModifier, maxItemsInEachRow, viewModel)
+                                        Notification(
+                                            settingCardModifier,
+                                            maxItemsInEachRow,
+                                            onCreateBasicNotification = { createNotificationBasic() },
+                                            onCreateBitmapNotification = { createNotificationBasicWithBitmapIcon(this@DevActivity) },
+                                            onCreateCustomNotification = { createNotificationCustomView(this@DevActivity) },
+                                            onCreateBigTextNotification = { createNotificationBigTextStyle() },
+                                            onOpenOverDueNotification = {
+                                                lifecycleScope.launch {
+                                                    openOverDueNotification(
+                                                        diaryViewModel
+                                                            .findDiary(
+                                                                null,
+                                                                false,
+                                                                0,
+                                                                0,
+                                                                0,
+                                                            ).filter { item -> item.symbolSequence in 80..81 },
+                                                    )
+                                                }
+                                            },
+                                            onCancelAllNotifications = {
+                                                (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancelAll()
                                             }
-                                        },
-                                        onCancelAllNotifications = {
-                                            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancelAll()
-                                        }
-                                    )
-                                    AlertDialog(settingCardModifier, maxItemsInEachRow)
+                                        )
+                                        AlertDialog(settingCardModifier, maxItemsInEachRow)
 
-                                    LocationManager(
-                                        settingCardModifier,
-                                        maxItemsInEachRow,
-                                        viewModel,
-                                        onUpdateLocation = { updateLocation(viewModel) },
-                                        onUpdateGps = { updateGPSProvider() },
-                                        onUpdateNetwork = { updateNetWorkProvider() }
-                                    )
-                                    var jobState by remember { mutableStateOf<Job?>(null) }
-                                    Coroutine(
-                                        settingCardModifier,
-                                        maxItemsInEachRow,
-                                        viewModel,
-                                        lifecycleScope,
-                                        jobState,
-                                        onJobChanged = { jobState = it }
-                                    )
-                                    FingerPrint(settingCardModifier, maxItemsInEachRow)
+                                        LocationManager(
+                                            settingCardModifier,
+                                            maxItemsInEachRow,
+                                            viewModel,
+                                            onUpdateLocation = { updateLocation(viewModel) },
+                                            onUpdateGps = { updateGPSProvider() },
+                                            onUpdateNetwork = { updateNetWorkProvider() }
+                                        )
+                                        var jobState by remember { mutableStateOf<Job?>(null) }
+                                        Coroutine(
+                                            settingCardModifier,
+                                            maxItemsInEachRow,
+                                            viewModel,
+                                            lifecycleScope,
+                                            jobState,
+                                            onJobChanged = { jobState = it }
+                                        )
+                                        FingerPrint(settingCardModifier, maxItemsInEachRow)
 
-                                    Spacer(
-                                        modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding),
-                                    )
+                                        Spacer(
+                                            modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding),
+                                        )
+                                    }
                                 }
                             }
                         },
