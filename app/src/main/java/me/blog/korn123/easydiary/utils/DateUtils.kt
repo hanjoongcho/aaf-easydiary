@@ -233,30 +233,38 @@ object DateUtils {
     /**
      * 날짜 문자열을 입력받아 해당 날짜의 가장 마지막 시점(23:59:59.999)의 Epoch Millisecond(Long)로 변환합니다.
      *
+     * [DateTimeFormatter.ofPattern]은 로케일과 무관하게 ASCII 숫자(`DecimalStyle.STANDARD`)로 파싱하므로,
+     * [timeMillisToDate]가 만든 `yyyy-MM-dd` 날짜 문자열과 짝을 이룹니다. 형식이 다르거나 비-ASCII 숫자처럼
+     * 파싱할 수 없는 문자열은 형제 함수 [startOfDayTimeMillis]처럼 예외를 던지지 않고 null을 반환합니다.
+     *
      * @param dateString 변환할 날짜 문자열 (예: "2026-09-09")
      * @param pattern dateString의 날짜 포맷 패턴 (예: "yyyy-MM-dd")
      * @param zoneId 적용할 타임존 (기본값: 시스템 기본 타임존)
-     * @return 해당 날짜 23:59:59.999 시점의 Epoch 밀리초 (Long)
+     * @return 해당 날짜 23:59:59.999 시점의 Epoch 밀리초 (Long), 파싱할 수 없으면 null
      */
     fun dateToTimeMillis(
         dateString: String,
         pattern: String,
         zoneId: ZoneId = ZoneId.systemDefault(),
-    ): Long {
+    ): Long? {
         // 1. 날짜 패턴 포맷터 생성
         val formatter = DateTimeFormatter.ofPattern(pattern)
 
-        // 2. 문자열을 시간 정보가 없는 LocalDate로 파싱
-        val localDate = LocalDate.parse(dateString, formatter)
+        return try {
+            // 2. 문자열을 시간 정보가 없는 LocalDate로 파싱
+            val localDate = LocalDate.parse(dateString, formatter)
 
-        // 3. 해당 날짜의 최대 시간(23:59:59.999...)을 결합
-        val endOfDay = localDate.atTime(LocalTime.MAX)
+            // 3. 해당 날짜의 최대 시간(23:59:59.999...)을 결합
+            val endOfDay = localDate.atTime(LocalTime.MAX)
 
-        // 4. 타임존을 결합하여 Instant로 변환 후 Epoch 밀리초 추출
-        return endOfDay
-            .atZone(zoneId)
-            .toInstant()
-            .toEpochMilli()
+            // 4. 타임존을 결합하여 Instant로 변환 후 Epoch 밀리초 추출
+            endOfDay
+                .atZone(zoneId)
+                .toInstant()
+                .toEpochMilli()
+        } catch (e: DateTimeParseException) {
+            null
+        }
     }
 
     /**

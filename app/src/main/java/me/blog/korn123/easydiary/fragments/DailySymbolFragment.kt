@@ -169,7 +169,6 @@ class DailySymbolFragment : Fragment() {
     private suspend fun init365Day() {
         val cal = Calendar.getInstance()
         val dayOfMonth = SimpleDateFormat("dd", Locale.getDefault())
-        val dateFormat = SimpleDateFormat(DateUtilConstants.DATE_PATTERN_DASH, Locale.getDefault())
         cal.time = Date()
 
         // 1. Create a local list to avoid concurrent modification of the member variable
@@ -178,7 +177,9 @@ class DailySymbolFragment : Fragment() {
         for (num in 1..365) {
             localDailyList.add(
                 DailySymbolAdapter.DailySymbol(
-                    dateFormat.format(cal.time),
+                    // The day key is matched against Diary.dateString (ASCII digits from timeMillisToDate),
+                    // so it must not use SimpleDateFormat's locale digits (e.g. Arabic-Indic) here.
+                    DateUtils.timeMillisToDate(cal.timeInMillis, DateUtilConstants.DATE_PATTERN_DASH),
                     cal.get(Calendar.DAY_OF_WEEK),
                     cal.getDisplayName(Calendar.DAY_OF_WEEK, Calendar.SHORT, Locale.getDefault()) ?: String.EMPTY,
                     dayOfMonth.format(cal.time),
@@ -194,16 +195,17 @@ class DailySymbolFragment : Fragment() {
             diaryViewModel
                 .findDiary(
                     query = null,
+                    // 0 leaves that end of the range unbounded in DiaryDao when a key cannot be parsed.
                     startTimeMillis =
                         DateUtils.dateToTimeMillis(
                             startDateString,
                             DateUtilConstants.DATE_PATTERN_DASH,
-                        ),
+                        ) ?: 0L,
                     endTimeMillis =
                         DateUtils.dateToTimeMillis(
                             endDateString,
                             DateUtilConstants.DATE_PATTERN_DASH,
-                        ),
+                        ) ?: 0L,
                 ).groupBy { it.dateString }
 
         // 2. Perform the heavy mapping on the local list
