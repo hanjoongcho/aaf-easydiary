@@ -307,10 +307,7 @@ class DevActivity : BaseDevActivity() {
                     lifecycleScope.launch {
                         try {
                             authManager.checkCalendarAPI(
-                                listOf(
-                                    CalendarScopes.CALENDAR_READONLY,
-                                    CalendarScopes.CALENDAR_EVENTS_READONLY,
-                                ),
+                                listOf(CalendarScopes.CALENDAR_READONLY),
                             )
                         } catch (e: UserRecoverableAuthIOException) {
                             makeToast(e.message ?: "Drive API Error")
