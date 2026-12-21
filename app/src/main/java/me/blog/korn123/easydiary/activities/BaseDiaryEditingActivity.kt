@@ -216,6 +216,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     protected var year = calendarInstance[Calendar.YEAR]
     protected var location: LocationDomain? = null
     protected var isDiarySaved = false
+    private var locationLookupJob: Job? = null
 
     /***************************************************************************************************
      *   Draft autosave (issue #261)
@@ -285,7 +286,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 }
 
                 R.id.locationContainer -> {
-                    setLocationInfo()
+                    requestLocationInfo()
                 }
             }
         }
@@ -731,26 +732,52 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
     }
 
-    protected fun setLocationInfo() {
-        if (config.enableLocationInfo) {
-            binding.partialEditContents.run {
-                locationProgress.visibility = View.VISIBLE
-                getLastKnownLocation()?.let { knownLocation ->
-                    var locationInfo: String? = null
-                    getFromLocation(knownLocation.latitude, knownLocation.longitude, 1)?.let { address ->
-                        if (address.isNotEmpty()) {
-                            locationInfo = fullAddress(address[0])
-                            location = LocationDomain(locationInfo, knownLocation.latitude, knownLocation.longitude)
-                        }
-                    }
-                    locationLabel.text = locationInfo
-                } ?: run {
-                    makeToast(getString(R.string.location_info_error_message))
-                }
-                locationProgress.visibility = View.GONE
-            }
-            onEditorStateChanged()
+    protected fun requestLocationInfo() {
+        if (config.enableLocationInfo.not()) return
+        locationLookupJob?.cancel()
+        locationLookupJob = lifecycleScope.launch { setLocationInfo() }
+    }
+
+    protected suspend fun refreshLocationInfo() {
+        locationLookupJob?.cancel()
+        setLocationInfo()
+    }
+
+    private fun isUiAvailable(): Boolean = !isFinishing && !isDestroyed
+
+    /**
+     * Resolves the last known location to an address without blocking the main thread (issue #492). The geocoder
+     * lookup is a suspending call (IO on older APIs, the asynchronous Geocoder listener on API 33+), so a slow
+     * geocoder backend can no longer freeze the editor. The UI is touched only while the activity is still alive and
+     * a cancelled lookup leaves the progress indicator to the request that replaced it.
+     */
+    private suspend fun setLocationInfo() {
+        if (config.enableLocationInfo.not()) return
+        val knownLocation = getLastKnownLocation()
+        if (knownLocation == null) {
+            if (isUiAvailable()) makeToast(getString(R.string.location_info_error_message))
+            return
         }
+
+        if (isUiAvailable()) {
+            binding.partialEditContents.locationProgress.visibility = View.VISIBLE
+        }
+        val addressList = getFromLocation(knownLocation.latitude, knownLocation.longitude, 1)
+        if (isUiAvailable().not()) return
+        binding.partialEditContents.run {
+            locationProgress.visibility = View.GONE
+            val locationInfo = addressList?.firstOrNull()?.let { fullAddress(it) }
+            if (locationInfo != null) {
+                location = LocationDomain(locationInfo, knownLocation.latitude, knownLocation.longitude)
+                locationLabel.text = locationInfo
+                locationContainer.visibility = View.VISIBLE
+            } else if (addressList != null) {
+                // The geocoder answered without an address: clear the label as before. A null result means the
+                // lookup failed or timed out, in which case the label is left as it is.
+                locationLabel.text = locationInfo
+            }
+        }
+        onEditorStateChanged()
     }
 
     protected fun applyRemoveIndex() {
@@ -1095,13 +1122,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             diary.location?.let {
                 binding.partialEditContents.locationContainer.visibility = View.VISIBLE
                 binding.partialEditContents.locationLabel.text = it.address
-            } ?: run {
-                setLocationInfo()
-                location?.let {
-                    binding.partialEditContents.locationContainer.visibility = View.VISIBLE
-                    binding.partialEditContents.locationLabel.text = it.address
-                }
-            }
+            } ?: requestLocationInfo()
         }
     }
 
