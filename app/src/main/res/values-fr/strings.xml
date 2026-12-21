@@ -863,6 +863,17 @@
         Symboles : GIF animés partout
     </string>
 
+    <string name="release_363">
+        v1.4.363.202612220 / 2026.12.22\n
+        Photos marquantes : sans crash écran éteint ; réglage immédiat\n
+        Tableau de bord : bordure 1dp sur les cartes cliquables\n
+        Symboles : sûr avec chiffres non ASCII\n
+        Sélecteur de couleur : plus de crash avec palette plus courte\n
+        Sauvegarde Drive : refus de connexion sans crash\n
+        Synchro agenda : écran éteint ; nouvel accord géré\n
+        Lieu du journal : adresse cherchée en arrière-plan
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

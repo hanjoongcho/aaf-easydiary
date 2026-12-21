@@ -1,0 +1,7 @@
+Fotos destacadas: sin cierre al apagar pantalla; ajuste al instante
+Panel: borde tenue de 1dp en tarjetas pulsables
+Símbolos: seguro con dígitos no ASCII
+Selector de color: sin cierre con paleta más corta
+Copia en Drive: rechazar el inicio ya no cierra la app
+Sincronización: corre con pantalla apagada; nueva autorización
+Ubicación: la dirección se busca en segundo plano

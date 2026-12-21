@@ -863,6 +863,17 @@
         Simboli: GIF animate ovunque
     </string>
 
+    <string name="release_363">
+        v1.4.363.202612220 / 2026.12.22\n
+        Foto in evidenza: nessun crash a schermo spento; effetto immediato\n
+        Dashboard: bordo tenue da 1dp su schede toccabili\n
+        Simboli: sicuro con cifre non ASCII\n
+        Scegli colore: nessun crash con palette più corta\n
+        Backup Drive: rifiutare l\'accesso non chiude più l\'app\n
+        Sincro calendario: gira a schermo spento; nuovo consenso\n
+        Posizione diario: indirizzo cercato in background
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

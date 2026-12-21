@@ -1,0 +1,7 @@
+Foto-Highlights: kein Absturz bei Bildschirm aus; Einstellung sofort
+Dashboard: dünner 1dp-Rahmen für antippbare Karten
+Symbolansicht: sicher bei Nicht-ASCII-Ziffern
+Farbwahl: kein Absturz bei kürzerer Palette
+Drive-Backup: Login-Abbruch stürzt nicht mehr ab
+Kalender-Sync: läuft bei Bildschirm aus; neue Zustimmung
+Tagebuchort: Adresssuche im Hintergrund
