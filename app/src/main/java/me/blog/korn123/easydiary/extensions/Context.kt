@@ -1201,7 +1201,14 @@ fun Context.makeToast(
     message: String,
     duration: Int = Toast.LENGTH_SHORT,
 ) {
-    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    val appContext = applicationContext ?: this
+    if (Looper.myLooper() == Looper.getMainLooper()) {
+        Toast.makeText(appContext, message, duration).show()
+    } else {
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(appContext, message, duration).show()
+        }
+    }
 }
 
 fun Context.makeSnackBar(

@@ -307,7 +307,9 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                 if (isGranted) {
                     block()
                 } else {
-                    requireContext().makeToast("Permission Denied")
+                    withContext(Dispatchers.Main) {
+                        if (isAdded) requireContext().makeToast("Permission Denied")
+                    }
                     null
                 }
             }
