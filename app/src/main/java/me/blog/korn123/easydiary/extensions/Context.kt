@@ -1,7 +1,6 @@
 package me.blog.korn123.easydiary.extensions
 
 import android.Manifest
-import android.annotation.RequiresApi
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
@@ -62,6 +61,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatActivity
