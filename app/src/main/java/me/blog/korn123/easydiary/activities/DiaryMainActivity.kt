@@ -777,6 +777,11 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     }
 
     private fun setupPhotoHighlight() {
+        // Called from the onCreate coroutine after suspending repository calls, so the screen may already be
+        // finishing or have saved its state (the user left the app) by the time it runs. The banner is decorative
+        // and is added again on the next onCreate, so this transaction is allowed to be lost with the state
+        // instead of throwing IllegalStateException from commit() (issue #490).
+        if (isFinishing || isDestroyed) return
         supportFragmentManager.beginTransaction().run {
             replace(
                 R.id.layout_banner_container,
@@ -792,7 +797,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                         { isVisible: Boolean -> togglePhotoHighlight(isVisible) }
                 },
             )
-            commit()
+            commitAllowingStateLoss()
         }
     }
 
