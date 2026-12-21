@@ -130,6 +130,7 @@ open class EasyDiaryActivity :
      ***************************************************************************************************/
     fun checkWhatsNewDialog(applyFilter: Boolean = true) {
         arrayListOf<Release>().apply {
+            add(Release(363, R.string.release_363))
             add(Release(362, R.string.release_362))
             add(Release(361, R.string.release_361))
             add(Release(360, R.string.release_360))

@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.363.202612220 (date: 2026.12.22)
+  * Photo highlight: no crash on screen off; setting applies at once
+  * Dashboard: faint 1dp border on tappable cards
+  * Symbol screen: safe with non-ASCII digits
+  * Line color picker: no crash on a shorter palette
+  * Drive backup: declining sign-in no longer crashes
+  * Calendar sync: runs with the screen off; re-consent handled
+  * Diary location: address lookup runs in the background
+
 # Changes in 1.4.362.202612200 (date: 2026.12.20)
   * Main sheet: multi-tag OR filter, Future toggle, no tap-through
   * Keyboard: rows hide, Android 10- sheet fix, font refresh

@@ -863,6 +863,17 @@
         Símbolos: GIF animados en todas partes
     </string>
 
+    <string name="release_363">
+        v1.4.363.202612220 / 2026.12.22\n
+        Fotos destacadas: sin cierre al apagar pantalla; ajuste al instante\n
+        Panel: borde tenue de 1dp en tarjetas pulsables\n
+        Símbolos: seguro con dígitos no ASCII\n
+        Selector de color: sin cierre con paleta más corta\n
+        Copia en Drive: rechazar el inicio ya no cierra la app\n
+        Sincronización: corre con pantalla apagada; nueva autorización\n
+        Ubicación: la dirección se busca en segundo plano
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

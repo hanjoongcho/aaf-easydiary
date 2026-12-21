@@ -863,6 +863,17 @@
         Custom symbols: animated GIFs on every screen
     </string>
 
+    <string name="release_363">
+        v1.4.363.202612220 / 2026.12.22\n
+        Photo highlight: no crash on screen off; setting applies at once\n
+        Dashboard: faint 1dp border on tappable cards\n
+        Symbol screen: safe with non-ASCII digits\n
+        Line color picker: no crash on a shorter palette\n
+        Drive backup: declining sign-in no longer crashes\n
+        Calendar sync: runs with the screen off; re-consent handled\n
+        Diary location: address lookup runs in the background
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

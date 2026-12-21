@@ -1,0 +1,7 @@
+Photo highlight: no crash on screen off; setting applies at once
+Dashboard: faint 1dp border on tappable cards
+Symbol screen: safe with non-ASCII digits
+Line color picker: no crash on a shorter palette
+Drive backup: declining sign-in no longer crashes
+Calendar sync: runs with the screen off; re-consent handled
+Diary location: address lookup runs in the background

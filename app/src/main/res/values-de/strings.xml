@@ -863,6 +863,17 @@
         Eigene Symbole: animierte GIFs überall
     </string>
 
+    <string name="release_363">
+        v1.4.363.202612220 / 2026.12.22\n
+        Foto-Highlights: kein Absturz bei Bildschirm aus; Einstellung sofort\n
+        Dashboard: dünner 1dp-Rahmen für antippbare Karten\n
+        Symbolansicht: sicher bei Nicht-ASCII-Ziffern\n
+        Farbwahl: kein Absturz bei kürzerer Palette\n
+        Drive-Backup: Login-Abbruch stürzt nicht mehr ab\n
+        Kalender-Sync: läuft bei Bildschirm aus; neue Zustimmung\n
+        Tagebuchort: Adresssuche im Hintergrund
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

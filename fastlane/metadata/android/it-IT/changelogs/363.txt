@@ -1,0 +1,7 @@
+Foto in evidenza: nessun crash a schermo spento; effetto immediato
+Dashboard: bordo tenue da 1dp su schede toccabili
+Simboli: sicuro con cifre non ASCII
+Scegli colore: nessun crash con palette più corta
+Backup Drive: rifiutare l'accesso non chiude più l'app
+Sincro calendario: gira a schermo spento; nuovo consenso
+Posizione diario: indirizzo cercato in background

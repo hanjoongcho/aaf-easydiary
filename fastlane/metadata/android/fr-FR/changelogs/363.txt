@@ -1,0 +1,7 @@
+Photos marquantes : sans crash écran éteint ; réglage immédiat
+Tableau de bord : bordure 1dp sur les cartes cliquables
+Symboles : sûr avec chiffres non ASCII
+Sélecteur de couleur : plus de crash avec palette plus courte
+Sauvegarde Drive : refus de connexion sans crash
+Synchro agenda : écran éteint ; nouvel accord géré
+Lieu du journal : adresse cherchée en arrière-plan
