@@ -130,7 +130,30 @@ class DateUtilsTest {
             zoneId = ZoneId.of("Asia/Seoul")
         )
         assertNotNull(endOfDayMillis)
-        assertTrue(endOfDayMillis > timeMillis)
+        assertTrue(requireNotNull(endOfDayMillis) > timeMillis)
+    }
+
+    @Test
+    fun `dateToTimeMillis returns null for an unreadable date string`() {
+        val pattern = DateUtilConstants.DATE_PATTERN_DASH
+        assertNull(DateUtils.dateToTimeMillis("", pattern))
+        assertNull(DateUtils.dateToTimeMillis("   ", pattern))
+        assertNull(DateUtils.dateToTimeMillis("2023-5-27", pattern))
+        assertNull(DateUtils.dateToTimeMillis("May 27, 2023", pattern))
+        // Arabic-Indic digits written by SimpleDateFormat under a non-ASCII digit locale (issue #496).
+        assertNull(DateUtils.dateToTimeMillis("٢٠٢٣-٠٥-٢٧", pattern))
+    }
+
+    @Test
+    fun `stored date string round trips in ASCII digits under a non ASCII digit locale`() {
+        withDefaultLocale(Locale.forLanguageTag("ar-EG")) {
+            val zone = ZoneId.of("Asia/Seoul")
+            val dateString = DateUtils.timeMillisToDate(timeMillis, DateUtilConstants.DATE_PATTERN_DASH, zone)
+
+            // Diary.dateString is stored in ASCII digits, so the 365-day keys must stay ASCII too.
+            assertEquals("2018-03-04", dateString)
+            assertNotNull(DateUtils.dateToTimeMillis(dateString, DateUtilConstants.DATE_PATTERN_DASH, zone))
+        }
     }
 
     @Test
@@ -197,6 +220,23 @@ class DateUtilsTest {
             block()
         } finally {
             TimeZone.setDefault(original)
+        }
+    }
+
+    /**
+     * Runs [block] with [locale] as the default locale and always restores the previous one, so a failing
+     * assertion cannot leave the rest of the suite on a fixed locale.
+     */
+    private fun <T> withDefaultLocale(
+        locale: Locale,
+        block: () -> T,
+    ): T {
+        val original = Locale.getDefault()
+        return try {
+            Locale.setDefault(locale)
+            block()
+        } finally {
+            Locale.setDefault(original)
         }
     }
 
