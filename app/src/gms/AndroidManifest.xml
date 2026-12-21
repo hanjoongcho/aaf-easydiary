@@ -17,5 +17,8 @@
         <service
             android:name=".services.FullBackupService"
             android:foregroundServiceType="dataSync" />
+        <service
+            android:name=".services.CalendarSyncService"
+            android:foregroundServiceType="dataSync" />
     </application>
 </manifest>
