@@ -62,20 +62,32 @@ class LineColorPicker(
     ) {
         this.colors = colors
         colorsCount = colors.size
-        if (pickerWidth != 0) {
-            stripeWidth = pickerWidth / colorsCount
-        }
+        stripeWidth =
+            if (pickerWidth != 0 && colorsCount != 0) {
+                pickerWidth / colorsCount
+            } else {
+                0
+            }
 
         if (selectColorIndex != -1) {
             lastColorIndex = selectColorIndex
         }
 
+        lastColorIndex =
+            when {
+                colors.isEmpty() -> -1
+                lastColorIndex !in colors.indices -> lastColorIndex.coerceIn(0, colors.lastIndex)
+                else -> lastColorIndex
+            }
+
         initColorPicker()
         updateItemMargin(lastColorIndex, false)
     }
 
+    fun getCurrentIndex(): Int = lastColorIndex
+
     // do not remove ": Int", it causes "NoSuchMethodError" for some reason
-    fun getCurrentColor(): Int = colors[lastColorIndex]
+    fun getCurrentColor(): Int = colors.getOrNull(lastColorIndex) ?: colors.firstOrNull() ?: 0
 
     private fun initColorPicker() {
         removeAllViews()
@@ -89,6 +101,7 @@ class LineColorPicker(
     }
 
     private fun touchAt(touchX: Int) {
+        if (stripeWidth == 0 || colors.isEmpty()) return
         var colorIndex = touchX / stripeWidth
         if (context.isRTLLayout) {
             colorIndex = colors.size - colorIndex - 1
