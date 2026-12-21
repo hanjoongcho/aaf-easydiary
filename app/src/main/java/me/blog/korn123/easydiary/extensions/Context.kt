@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.extensions
 
 import android.Manifest
+import android.annotation.RequiresApi
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
@@ -99,10 +100,14 @@ import io.noties.markwon.image.ImagesPlugin
 import io.noties.markwon.linkify.LinkifyPlugin
 import io.noties.markwon.movement.MovementMethodPlugin
 import io.noties.markwon.utils.Dip
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryMainActivity
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
@@ -191,6 +196,8 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.Calendar
 import java.util.Locale
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
 import kotlin.math.ceil
 import kotlin.math.pow
 import kotlin.math.roundToInt
@@ -2374,21 +2381,72 @@ fun Context.getLastKnownLocation(): Location? {
     }
 }
 
-fun Context.getFromLocation(
+private const val GEOCODER_LOOKUP_TIMEOUT_MS = 5_000L
+
+/**
+ * Resolves the address for [latitude]/[longitude] without blocking the calling thread (issue #492).
+ *
+ * Before API 33 the platform Geocoder only exposes a blocking call that waits on a service latch, so it is run in an
+ * application-scoped job on [Dispatchers.IO]. On API 33+ the asynchronous [Geocoder.getFromLocation] listener overload
+ * is used. Either way the caller waits at most [GEOCODER_LOOKUP_TIMEOUT_MS] and is cancelled promptly if it is
+ * cancelled. Returns `null` when there is no geocoder backend, the lookup fails or it times out, and the address list
+ * the geocoder produced otherwise (possibly empty).
+ */
+suspend fun Context.getFromLocation(
     latitude: Double,
     longitude: Double,
     maxResults: Int,
 ): List<Address>? {
-//    val lat = java.lang.Double.parseDouble(String.format("%.6f", latitude))
-//    val lon = java.lang.Double.parseDouble(String.format("%.7f", longitude))
-    val addressList = arrayListOf<Address>()
-    try {
-        addressList.addAll(Geocoder(this, Locale.getDefault()).getFromLocation(latitude, longitude, maxResults)!!)
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU && !Geocoder.isPresent()) return null
+    return try {
+        val geocoder = Geocoder(applicationContext ?: this, Locale.getDefault())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            withTimeoutOrNull(GEOCODER_LOOKUP_TIMEOUT_MS) {
+                geocoder.getFromLocationAsync(latitude, longitude, maxResults)
+            }
+        } else {
+            val lookup =
+                applicationScope.async(Dispatchers.IO) {
+                    geocoder.getFromLocation(latitude, longitude, maxResults)
+                }
+            try {
+                withTimeoutOrNull(GEOCODER_LOOKUP_TIMEOUT_MS) { lookup.await() }
+            } finally {
+                lookup.cancel()
+            }
+        }
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: Exception) {
-        toast(e.message ?: "Error")
+        makeToast(e.message ?: "Error")
+        null
     }
-    return addressList
 }
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+private suspend fun Geocoder.getFromLocationAsync(
+    latitude: Double,
+    longitude: Double,
+    maxResults: Int,
+): List<Address> =
+    suspendCancellableCoroutine { continuation ->
+        getFromLocation(
+            latitude,
+            longitude,
+            maxResults,
+            object : Geocoder.GeocodeListener {
+                override fun onGeocode(addresses: MutableList<Address>) {
+                    if (continuation.isActive) continuation.resume(addresses)
+                }
+
+                override fun onError(errorMessage: String?) {
+                    if (continuation.isActive) {
+                        continuation.resumeWithException(IllegalStateException(errorMessage))
+                    }
+                }
+            },
+        )
+    }
 
 fun Context.fullAddress(address: Address): String {
     val sb = StringBuilder()

@@ -78,7 +78,7 @@ class DiaryWritingActivity : BaseDiaryEditingActivity() {
     override fun saveContents() {
         lifecycleScope.launch {
             hideSoftInputFromWindow()
-            setLocationInfo()
+            refreshLocationInfo()
             if (binding.partialEditContents.diaryContents.text.isNullOrEmpty()) {
                 binding.partialEditContents.diaryContents.requestFocus()
                 makeSnackBar(findViewById(android.R.id.content), getString(R.string.request_content_message))

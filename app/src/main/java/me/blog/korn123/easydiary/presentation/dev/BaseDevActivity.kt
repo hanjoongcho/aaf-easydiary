@@ -451,14 +451,15 @@ open class BaseDevActivity : EasyDiaryActivity() {
 
     fun updateLocation(viewModel: BaseDevViewModel) {
         fun setLocationInfo() {
-            getLastKnownLocation()?.let {
-                var info = "Longitude: ${it.longitude}\nLatitude: ${it.latitude}\n"
-                getFromLocation(it.latitude, it.longitude, 1)?.let { address ->
+            val knownLocation = getLastKnownLocation() ?: return
+            lifecycleScope.launch {
+                var info = "Longitude: ${knownLocation.longitude}\nLatitude: ${knownLocation.latitude}\n"
+                getFromLocation(knownLocation.latitude, knownLocation.longitude, 1)?.let { address ->
                     if (address.isNotEmpty()) {
                         info += fullAddress(address[0])
                     }
                 }
-                viewModel.locationInfo = info
+                if (!isFinishing && !isDestroyed) viewModel.locationInfo = info
             }
         }
         if (hasGPSPermissions()) {
