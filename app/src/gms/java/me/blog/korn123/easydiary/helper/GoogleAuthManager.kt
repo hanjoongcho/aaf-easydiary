@@ -230,14 +230,20 @@ class GoogleAuthManager(
                 selectedAccount = Account(email, AuthManager.ACCOUNT_TYPE_GOOGLE)
             }
 
+    /**
+     * Credential for reading the user's calendar list and the events on those calendars.
+     *
+     * `CALENDAR_READONLY` authorizes both `calendarList().list()` and `events().list()`;
+     * `CALENDAR_EVENTS_READONLY` alone does not authorize the calendar list. Asking for a second
+     * scope the permission flow never requested makes the first API call fail with
+     * `UserRecoverableAuthIOException` (`NeedRemoteConsent`), so keep this to the one scope the
+     * settings permission request asks the user for.
+     */
     fun getCalendarCredential(): GoogleAccountCredential? =
         getEmail()?.let {
             createGoogleAccountCredential(
                 it,
-                arrayListOf(
-                    CalendarScopes.CALENDAR_READONLY,
-                    CalendarScopes.CALENDAR_EVENTS_READONLY,
-                ),
+                arrayListOf(CalendarScopes.CALENDAR_READONLY),
             )
         }
 

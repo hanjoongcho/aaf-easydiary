@@ -41,6 +41,7 @@ import com.google.api.services.calendar.CalendarScopes
 import com.google.api.services.drive.Drive
 import com.google.api.services.drive.DriveScopes
 import kotlinx.coroutines.CancellableContinuation
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -115,15 +116,16 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
 
         googleAuthLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                requireActivity().run {
-                    pauseLock()
-                    when (it.resultCode == Activity.RESULT_OK && it.data != null) {
-                        true -> {
-                            permissionContinuation?.resume(true)
-                        }
+                val activity = activity ?: return@registerForActivityResult
+                activity.pauseLock()
+                when (it.resultCode == Activity.RESULT_OK && it.data != null) {
+                    true -> {
+                        permissionContinuation?.resume(true)
+                    }
 
-                        false -> {
-                            permissionContinuation?.resume(false)
+                    false -> {
+                        permissionContinuation?.resume(false)
+                        if (this::progressContainer.isInitialized) {
                             progressContainer.visibility = View.GONE
                         }
                     }
@@ -674,24 +676,6 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
         }
     }
 
-    private suspend fun requestCalendarPermissionEventReadOnly() {
-        runWithGmsAuth {
-            authManager.getEmail()?.let {
-                val credential: GoogleAccountCredential =
-                    authManager.createGoogleAccountCredential(
-                        it,
-                        arrayListOf(CalendarScopes.CALENDAR_EVENTS_READONLY),
-                    )
-                val calendarService: Calendar =
-                    Calendar
-                        .Builder(NetHttpTransport(), GsonFactory(), credential)
-                        .setApplicationName(getString(R.string.app_name))
-                        .build()
-                calendarService.calendarList().list().execute()
-            }
-        }
-    }
-
     private suspend fun requestCalendarPermissionCalendarReadOnly() {
         runWithGmsAuth {
             authManager.getEmail()?.let {
@@ -731,229 +715,265 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
     private lateinit var mTimeMax: DateTime
     private lateinit var mTimeMin: DateTime
 
+    /**
+     * Clears the sync progress and releases the orientation lock once the calendar sync ends, whether it finished,
+     * was cancelled or failed, without touching a view the fragment no longer owns.
+     */
+    private fun hideCalendarSyncProgress() {
+        if (!isAdded) return
+        activity?.clearHoldOrientation()
+        progressContainer.visibility = View.GONE
+        if (view != null) {
+            mBinding.syncGoogleCalendar.visibility = View.GONE
+        }
+    }
+
     // TODO: fixme elegance
     private fun syncGoogleCalendar() {
+        if (!isAdded) return
         requireActivity().holdCurrentOrientation()
         progressContainer.visibility = View.VISIBLE
         lifecycleScope.launch {
-            runCatching {
+            try {
                 authManager.getGoogleAccount()
                 requestCalendarPermissionCalendarReadOnly()
-//            requestCalendarPermissionEventReadOnly()
-                authManager.getCalendarCredential()?.let {
-                    val calendarService = authManager.getCalendarService(requireContext(), it)
+                val credential =
+                    authManager.getCalendarCredential()
+                        ?: throw IllegalStateException("Google account is not available")
+                val calendarService = authManager.getCalendarService(requireContext(), credential)
+                fetchCalendarList(calendarService)
+            } catch (e: CancellationException) {
+                hideCalendarSyncProgress()
+                throw e
+            } catch (e: Exception) {
+                hideCalendarSyncProgress()
+                if (isAdded) activity?.makeSnackBar(e.message ?: "An error occurred")
+            }
+        }
+    }
 
-                    fun fetchData(
-                        calendarId: String,
-                        nextPageToken: String?,
-                        total: Int = 0,
-                    ) {
-                        var insertCount = 0
-                        progressContainer.visibility = View.VISIBLE
-                        mBinding.syncGoogleCalendarProgress.setProgressCompat(0, false)
-                        mBinding.syncGoogleCalendar.visibility = View.VISIBLE
+    private suspend fun fetchCalendarList(calendarService: Calendar) {
+        val result =
+            runWithGmsAuth {
+                calendarService.calendarList().list().execute()
+            }
+        if (result == null) {
+            hideCalendarSyncProgress()
+            return
+        }
 
-                        lifecycleScope.launch(Dispatchers.IO) {
-                            val result =
-                                if (nextPageToken == null) {
-                                    calendarService
-                                        .events()
-                                        .list(calendarId)
-                                        .setMaxResults(2000)
-                                        .setTimeMin(mTimeMin)
-                                        .setTimeMax(mTimeMax)
-                                        .setSingleEvents(true)
-                                        .execute()
-                                } else {
-                                    calendarService
-                                        .events()
-                                        .list(calendarId)
-                                        .setPageToken(nextPageToken)
-                                        .setMaxResults(2000)
-                                        .setTimeMin(mTimeMin)
-                                        .setTimeMax(mTimeMax)
-                                        .setSingleEvents(true)
-                                        .execute()
-                                }
-                            withContext(Dispatchers.Main) {
-                                progressContainer.visibility = View.GONE
+        withContext(Dispatchers.Main) {
+            if (!isAdded || view == null) {
+                hideCalendarSyncProgress()
+                return@withContext
+            }
+            var alertDialog: AlertDialog? = null
+            val builder = AlertDialog.Builder(requireActivity())
+            builder.setNegativeButton(getString(android.R.string.cancel), null)
+            val dialogSyncGoogleCalendarBinding =
+                DialogSyncGoogleCalendarBinding.inflate(layoutInflater)
+            val calendarInfo = ArrayList<Map<String, String>>()
+            result.items.orEmpty().forEach { calendar ->
+                calendarInfo.add(
+                    mapOf(
+                        "optionTitle" to calendar.summary,
+                        "optionValue" to calendar.id,
+                    ),
+                )
+            }
+            val optionItemAdapter =
+                OptionItemAdapter(
+                    requireActivity(),
+                    R.layout.item_check_label,
+                    calendarInfo,
+                    null,
+                    null,
+                    false,
+                )
+            dialogSyncGoogleCalendarBinding.run {
+                listView.adapter = optionItemAdapter
+                listView.setOnItemClickListener { parent, view, position, id ->
+                    calendarInfo[position]["optionValue"]?.let { calendarId ->
+                        alertDialog?.dismiss()
+                        lifecycleScope.launch {
+                            try {
+                                fetchData(calendarService, calendarId, null)
+                            } catch (e: CancellationException) {
+                                hideCalendarSyncProgress()
+                                throw e
+                            } catch (e: Exception) {
+                                hideCalendarSyncProgress()
+                                if (isAdded) activity?.makeSnackBar(e.message ?: "An error occurred")
                             }
-//                        val descriptions = arrayListOf<String>()
-                            result.items.forEachIndexed { index, item ->
-                                Log.i(
-                                    AAF_TEST,
-                                    "$index ${item.start?.date} ${item.summary} ${item.start?.dateTime}",
+                        }
+                    }
+                }
+
+                val fromCalendar =
+                    getCalendarInstance(false, java.util.Calendar.MONTH, -3)
+                val toCalendar =
+                    getCalendarInstance(true, java.util.Calendar.MONTH, 3)
+                mTimeMin = DateTime(fromCalendar.timeInMillis)
+                mTimeMax = DateTime(toCalendar.timeInMillis)
+
+                mSDatePickerDialog =
+                    DatePickerDialog(
+                        requireContext(),
+                        { _, year, month, dayOfMonth ->
+                            val startMillis =
+                                EasyDiaryUtils.datePickerToTimeMillis(
+                                    dayOfMonth,
+                                    month,
+                                    year,
                                 )
-//                                descriptions.add(item.summary)
-                                withContext(Dispatchers.Main) {
-                                    insertCount +=
-                                        authManager.calendarEventToDiary(
-                                            item,
-                                            calendarId,
-                                        )
-                                    mBinding.syncGoogleCalendarProgress.setProgressCompat(
-                                        index
-                                            .div(
-                                                result.items.size.toFloat(),
-                                            ).times(100)
-                                            .toInt(),
-                                        true,
-                                    )
-                                }
-                            }
-                            if (result.nextPageToken != null) {
-                                fetchData(calendarId, result.nextPageToken, total.plus(insertCount))
-                            } else {
-                                withContext(Dispatchers.Main) {
-                                    mBinding.syncGoogleCalendar.visibility = View.GONE
-                                    requireActivity().showAlertDialog(
-                                        "${
-                                            DateUtils.getDateTimeStringFromTimeMillis(
-                                                mTimeMin.value,
-                                            )
-                                        } ~ ${DateUtils.getDateTimeStringFromTimeMillis(mTimeMax.value)} 기간에 등록된 ${
-                                            total.plus(
-                                                insertCount,
-                                            )
-                                        }건의 이벤트가 등록되었습니다.",
-                                        null,
-                                        null,
-                                    )
-                                }
-                            }
-                        }
-                    }
+                            mTimeMin = DateTime(startMillis)
+                            textSyncFromDate.text =
+                                DateUtils.getDateTimeStringFromTimeMillis(
+                                    startMillis,
+                                )
+                        },
+                        fromCalendar.get(java.util.Calendar.YEAR),
+                        fromCalendar.get(java.util.Calendar.MONTH),
+                        fromCalendar.get(java.util.Calendar.DAY_OF_MONTH),
+                    )
 
-                    fun fetchCalendarList() {
-                        var alertDialog: AlertDialog? = null
-                        lifecycleScope.launch(Dispatchers.IO) {
-                            val result = calendarService.calendarList().list().execute()
-                            withContext(Dispatchers.Main) {
-                                val builder = AlertDialog.Builder(requireActivity())
-                                builder.setNegativeButton(getString(android.R.string.cancel), null)
-                                val dialogSyncGoogleCalendarBinding =
-                                    DialogSyncGoogleCalendarBinding.inflate(layoutInflater)
-                                val calendarInfo = ArrayList<Map<String, String>>()
-                                result.items.forEach { calendar ->
-                                    calendarInfo.add(
-                                        mapOf(
-                                            "optionTitle" to calendar.summary,
-                                            "optionValue" to calendar.id,
-                                        ),
-                                    )
-                                }
-                                val optionItemAdapter =
-                                    OptionItemAdapter(
-                                        requireActivity(),
-                                        R.layout.item_check_label,
-                                        calendarInfo,
-                                        null,
-                                        null,
-                                        false,
-                                    )
-                                dialogSyncGoogleCalendarBinding.run {
-                                    listView.adapter = optionItemAdapter
-                                    listView.setOnItemClickListener { parent, view, position, id ->
-                                        calendarInfo[position]["optionValue"]?.let {
-                                            fetchData(it, null)
-                                            alertDialog?.dismiss()
-                                        }
-                                    }
+                mEDatePickerDialog =
+                    DatePickerDialog(
+                        requireContext(),
+                        { _, year, month, dayOfMonth ->
+                            val endMillis =
+                                EasyDiaryUtils.datePickerToTimeMillis(
+                                    dayOfMonth,
+                                    month,
+                                    year,
+                                    true,
+                                )
+                            mTimeMax = DateTime(endMillis)
+                            textSyncToDate.text =
+                                DateUtils.getDateTimeStringFromTimeMillis(
+                                    endMillis,
+                                )
+                        },
+                        toCalendar.get(java.util.Calendar.YEAR),
+                        toCalendar.get(java.util.Calendar.MONTH),
+                        toCalendar.get(java.util.Calendar.DAY_OF_MONTH),
+                    )
 
-                                    val fromCalendar =
-                                        getCalendarInstance(false, java.util.Calendar.MONTH, -3)
-                                    val toCalendar =
-                                        getCalendarInstance(true, java.util.Calendar.MONTH, 3)
-                                    mTimeMin = DateTime(fromCalendar.timeInMillis)
-                                    mTimeMax = DateTime(toCalendar.timeInMillis)
-
-                                    mSDatePickerDialog =
-                                        DatePickerDialog(
-                                            requireContext(),
-                                            { _, year, month, dayOfMonth ->
-                                                val startMillis =
-                                                    EasyDiaryUtils.datePickerToTimeMillis(
-                                                        dayOfMonth,
-                                                        month,
-                                                        year,
-                                                    )
-                                                mTimeMin = DateTime(startMillis)
-                                                textSyncFromDate.text =
-                                                    DateUtils.getDateTimeStringFromTimeMillis(
-                                                        startMillis,
-                                                    )
-                                            },
-                                            fromCalendar.get(java.util.Calendar.YEAR),
-                                            fromCalendar.get(java.util.Calendar.MONTH),
-                                            fromCalendar.get(java.util.Calendar.DAY_OF_MONTH),
-                                        )
-
-                                    mEDatePickerDialog =
-                                        DatePickerDialog(
-                                            requireContext(),
-                                            { _, year, month, dayOfMonth ->
-                                                val endMillis =
-                                                    EasyDiaryUtils.datePickerToTimeMillis(
-                                                        dayOfMonth,
-                                                        month,
-                                                        year,
-                                                        true,
-                                                    )
-                                                mTimeMax = DateTime(endMillis)
-                                                textSyncToDate.text =
-                                                    DateUtils.getDateTimeStringFromTimeMillis(
-                                                        endMillis,
-                                                    )
-                                            },
-                                            toCalendar.get(java.util.Calendar.YEAR),
-                                            toCalendar.get(java.util.Calendar.MONTH),
-                                            toCalendar.get(java.util.Calendar.DAY_OF_MONTH),
-                                        )
-
-                                    textSyncFromDate.run {
-                                        setOnClickListener { mSDatePickerDialog.show() }
-                                        text =
-                                            DateUtils.getDateTimeStringFromTimeMillis(fromCalendar.timeInMillis)
-                                    }
-                                    textSyncToDate.run {
-                                        setOnClickListener { mEDatePickerDialog.show() }
-                                        text =
-                                            DateUtils.getDateTimeStringFromTimeMillis(toCalendar.timeInMillis)
-                                    }
-
-                                    requireActivity().run {
-                                        FontUtils.setFontsTypeface(
-                                            requireContext(),
-                                            null,
-                                            cardSyncOptions,
-                                        )
-                                        initTextSize(cardSyncOptions)
-                                        updateTextColors(cardSyncOptions)
-                                        updateAppViews(dialogSyncGoogleCalendarBinding.root)
-                                        updateCardViewPolicy(dialogSyncGoogleCalendarBinding.root)
-                                    }
-                                }
-                                requireActivity().clearHoldOrientation()
-                                progressContainer.visibility = View.GONE
-                                alertDialog =
-                                    builder.create().apply {
-                                        requireActivity().updateAlertDialogWithIcon(
-                                            DialogMode.INFO,
-                                            this,
-                                            null,
-                                            dialogSyncGoogleCalendarBinding.root,
-                                            "Sync Google Calendar",
-                                        )
-                                    }
-                            }
-                        }
-                    }
-                    fetchCalendarList()
+                textSyncFromDate.run {
+                    setOnClickListener { mSDatePickerDialog.show() }
+                    text =
+                        DateUtils.getDateTimeStringFromTimeMillis(fromCalendar.timeInMillis)
                 }
-            }.apply {
-                onFailure { e ->
-                    requireActivity().makeSnackBar(e.message ?: "An error occurred")
+                textSyncToDate.run {
+                    setOnClickListener { mEDatePickerDialog.show() }
+                    text =
+                        DateUtils.getDateTimeStringFromTimeMillis(toCalendar.timeInMillis)
                 }
+
+                requireActivity().run {
+                    FontUtils.setFontsTypeface(
+                        requireContext(),
+                        null,
+                        cardSyncOptions,
+                    )
+                    initTextSize(cardSyncOptions)
+                    updateTextColors(cardSyncOptions)
+                    updateAppViews(dialogSyncGoogleCalendarBinding.root)
+                    updateCardViewPolicy(dialogSyncGoogleCalendarBinding.root)
+                }
+            }
+            activity?.clearHoldOrientation()
+            progressContainer.visibility = View.GONE
+            alertDialog =
+                builder.create().apply {
+                    requireActivity().updateAlertDialogWithIcon(
+                        DialogMode.INFO,
+                        this,
+                        null,
+                        dialogSyncGoogleCalendarBinding.root,
+                        "Sync Google Calendar",
+                    )
+                }
+        }
+    }
+
+    private suspend fun fetchData(
+        calendarService: Calendar,
+        calendarId: String,
+        nextPageToken: String?,
+        total: Int = 0,
+    ) {
+        var insertCount = 0
+        if (isAdded && view != null) {
+            progressContainer.visibility = View.VISIBLE
+            mBinding.syncGoogleCalendarProgress.setProgressCompat(0, false)
+            mBinding.syncGoogleCalendar.visibility = View.VISIBLE
+        }
+
+        val result =
+            runWithGmsAuth {
+                val request =
+                    calendarService
+                        .events()
+                        .list(calendarId)
+                        .setMaxResults(2000)
+                        .setTimeMin(mTimeMin)
+                        .setTimeMax(mTimeMax)
+                        .setSingleEvents(true)
+                if (nextPageToken != null) request.setPageToken(nextPageToken)
+                request.execute()
+            }
+        if (result == null) {
+            hideCalendarSyncProgress()
+            return
+        }
+
+        withContext(Dispatchers.Main) {
+            if (this@SettingsGMSBackupFragment::progressContainer.isInitialized) {
+                progressContainer.visibility = View.GONE
+            }
+            val items = result.items.orEmpty()
+            items.forEachIndexed { index, item ->
+                Log.i(
+                    AAF_TEST,
+                    "$index ${item.start?.date} ${item.summary} ${item.start?.dateTime}",
+                )
+                insertCount += authManager.calendarEventToDiary(item, calendarId)
+                if (isAdded && view != null) {
+                    mBinding.syncGoogleCalendarProgress.setProgressCompat(
+                        index
+                            .div(
+                                items.size.toFloat(),
+                            ).times(100)
+                            .toInt(),
+                        true,
+                    )
+                }
+            }
+        }
+
+        if (result.nextPageToken != null) {
+            fetchData(calendarService, calendarId, result.nextPageToken, total.plus(insertCount))
+        } else {
+            withContext(Dispatchers.Main) {
+                if (!isAdded || view == null) {
+                    hideCalendarSyncProgress()
+                    return@withContext
+                }
+                hideCalendarSyncProgress()
+                requireActivity().showAlertDialog(
+                    "${
+                        DateUtils.getDateTimeStringFromTimeMillis(
+                            mTimeMin.value,
+                        )
+                    } ~ ${DateUtils.getDateTimeStringFromTimeMillis(mTimeMax.value)} 기간에 등록된 ${
+                        total.plus(
+                            insertCount,
+                        )
+                    }건의 이벤트가 등록되었습니다.",
+                    null,
+                    null,
+                )
             }
         }
     }
