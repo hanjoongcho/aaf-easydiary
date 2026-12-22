@@ -4,8 +4,18 @@
         <item>1|Ensoleillé</item>
         <item>2|Nuages et soleil</item>
         <item>3|Pluvieux</item>
-        <item>4|Orageux</item>
         <item>5|Neige</item>
+        <item>4|Orageux</item>
+        <item>9|Moon</item>
+        <item>10|Night Rain</item>
+        <item>14|Dust</item>
+        <item>15|Dust Storm</item>
+        <item>11|Low Temperature</item>
+        <item>12|Medium Temperature</item>
+        <item>13|High Temperature</item>
+        <item>7|Umbrella</item>
+        <item>6|Rainbow</item>
+        <item>8|Stars</item>
     </string-array>
     <string-array name="tasks_item_array">
         <item>80|Todo</item>
