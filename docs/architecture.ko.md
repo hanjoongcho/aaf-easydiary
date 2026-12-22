@@ -38,7 +38,7 @@ flowchart TB
     subgraph SETS["app/src 아래 소스셋"]
         main["main<br/>345 .kt — 공통 코드와 리소스"]
         gms["gms<br/>12 .kt — Google Drive, 캘린더 동기화, 백업 서비스"]
-        gmsProdSS["gmsProd<br/>1 .kt + res — 전체 심벌 범위"]
+        gmsProdSS["gmsProd<br/>2 .kt + res — 전체 심벌 범위"]
         gmsDevSS["gmsDev<br/>1 .kt + res — 날씨와 할 일 심벌"]
         fossSS["foss<br/>6 .kt + res — FOSS 구현"]
         commonSS["weatherCommon<br/>0 .kt + res — 공유 2D 플랫 벡터 날씨 15종"]
@@ -80,7 +80,7 @@ flowchart TB
 | `main` | 345 | 공통 코드와 리소스: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`. `res/`에는 `res/layout`에 레이아웃 XML 95개(`res/layout-land`에 13개, XML 파일 전체 238개) |
 | `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt`(설정 6페이지), `extensions/ActivityFoss.kt`(무동작 리뷰 흐름), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`. `res/`에는 저장소에 커밋된 `keys.xml`; 날씨 벡터는 `weatherCommon`에서 공유 |
 | `gms` | 12 | `activities/SettingsActivity.kt`(Google Drive 포함 7페이지), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`. 매니페스트에 서비스 4개를 추가 |
-| `gmsProd` | 1 | `commons/utils/FlavorUtils.kt`(전체 심벌 매핑). `res/`에는 날씨·할 일을 뺀 7갈래 심벌 라벨을 담은 4개 로케일 `arrays_symbol.xml`, `color_picker_circle.xml`, 대시보드 백업 페이지 레이아웃 2개 |
+| `gmsProd` | 2 | `commons/utils/FlavorUtils.kt`(전체 심벌 매핑), `helper/GmsProdSymbolItems.kt`(감정·일상 심벌 항목). `res/`에는 감정·일상 라벨을 담은 13개 로케일 `strings.xml`, 날씨·할 일·감정·일상을 뺀 5갈래 심벌 라벨을 담은 4개 로케일 `arrays_symbol.xml`, `color_picker_circle.xml`, 대시보드 백업 페이지 레이아웃 2개 |
 | `gmsDev` | 1 | `commons/utils/FlavorUtils.kt`(날씨와 할 일 심벌만). `res/`에는 저장소에 커밋된 `keys.xml`; 날씨 벡터는 `weatherCommon`에서 공유 |
 | `weatherCommon` | 0 | res 전용 소스셋: 라이선스 제약 없는 2D 플랫 벡터 날씨 심벌 XML 15개(`res/drawable/`). `foss`와 `gmsDev`만 이 소스셋을 합치고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘 10개를 그대로 씁니다 |
 | `lab` | 4 | `api/models/CommitRequest.kt`, `api/models/Contents.kt`, `api/services/GitHubRepos.kt`, `extensions/ActivityLab.kt`(GitHub로 마크다운 동기화) |

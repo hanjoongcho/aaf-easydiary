@@ -38,7 +38,7 @@ flowchart TB
     subgraph SETS["Source sets under app/src"]
         main["main<br/>345 .kt — shared code and resources"]
         gms["gms<br/>12 .kt — Google Drive, calendar sync, backup services"]
-        gmsProdSS["gmsProd<br/>1 .kt + res — full symbol scope"]
+        gmsProdSS["gmsProd<br/>2 .kt + res — full symbol scope"]
         gmsDevSS["gmsDev<br/>1 .kt + res — weather and task symbols"]
         fossSS["foss<br/>6 .kt + res — FOSS implementations"]
         commonSS["weatherCommon<br/>0 .kt + res — 15 shared 2D flat vector weather symbols"]
@@ -80,7 +80,7 @@ flowchart TB
 | `main` | 345 | Shared code and resources: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`; `res/` holds 95 layout XML files in `res/layout` (13 more in `res/layout-land`; 238 XML files in total) |
 | `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt` (6 settings pages), `extensions/ActivityFoss.kt` (no-op review flow), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`; `res/` has the committed `keys.xml`; its weather vectors are shared from `weatherCommon` |
 | `gms` | 12 | `activities/SettingsActivity.kt` (7 pages, including Google Drive), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`; adds four services to the manifest |
-| `gmsProd` | 1 | `commons/utils/FlavorUtils.kt` (full symbol mapping); `res/` has `arrays_symbol.xml` for 4 locales (the seven categories other than Weather and Tasks), `color_picker_circle.xml` and two dashboard backup page layouts |
+| `gmsProd` | 2 | `commons/utils/FlavorUtils.kt` (full symbol mapping) and `helper/GmsProdSymbolItems.kt` (the Emotion and Daily symbol items); `res/` has `strings.xml` for 13 locales (Emotion and Daily labels), `arrays_symbol.xml` for 4 locales (the five categories other than Weather, Tasks, Emotion and Daily), `color_picker_circle.xml` and two dashboard backup page layouts |
 | `gmsDev` | 1 | `commons/utils/FlavorUtils.kt` (weather and task symbols only); `res/` has the committed `keys.xml`; its weather vectors are shared from `weatherCommon` |
 | `weatherCommon` | 0 | res-only source set: fifteen license-free 2D flat vector weather symbols (`res/drawable/`). Only `foss` and `gmsDev` add it; `gmsProd` and `lab` keep their existing ten Flaticon weather icons |
 | `lab` | 4 | `api/models/CommitRequest.kt`, `api/models/Contents.kt`, `api/services/GitHubRepos.kt`, `extensions/ActivityLab.kt` (markdown sync to GitHub) |

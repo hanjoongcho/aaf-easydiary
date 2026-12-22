@@ -34,7 +34,7 @@
 
 ### 심벌과 아이콘 범위
 
-심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 나머지 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다. 날씨·할 일 심벌의 라벨은 모든 플레이버가 `app/src/main/res/values*/strings.xml`의 `symbol_*` 문자열에서 `CommonSymbolItems`를 거쳐 함께 읽으므로, `foss`와 `gmsDev`에는 `arrays_symbol.xml`이 없습니다. `foss`와 `gmsDev`는 날씨 벡터 15종을 `app/src/weatherCommon/res` 소스셋에서 함께 쓰고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘을 그대로 씁니다.
+심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 나머지 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다. 날씨·할 일 심벌의 라벨은 모든 플레이버가 `app/src/main/res/values*/strings.xml`의 `symbol_*` 문자열에서 `CommonSymbolItems`를 거쳐 함께 읽고, `gmsProd`·`lab`의 감정·일상 심벌 라벨은 `app/src/gmsProd/res/values*/strings.xml`의 `symbol_emotion_*`·`symbol_daily_*` 문자열에서 `GmsProdSymbolItems`를 거쳐 읽습니다. `foss`와 `gmsDev`에는 `arrays_symbol.xml`이 없습니다. `foss`와 `gmsDev`는 날씨 벡터 15종을 `app/src/weatherCommon/res` 소스셋에서 함께 쓰고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘을 그대로 씁니다.
 
 | | `gmsProd`·`lab` | `gmsDev` | `foss` |
 | --- | --- | --- | --- |
@@ -121,10 +121,10 @@ GMS 플레이버는 `gmsDev`와 `gmsProd` 두 가지입니다. `gmsDev`는 저�
 `gmsProd`와 `lab`은 위 10개 말고도 다음이 더 필요합니다. 모두 `app/src/gmsProd/res/drawable/`에 넣습니다.
 
 * 온도 3개(`ic_temperature`, `ic_temperature_1`, `ic_temperature_2`)와 미세먼지 2개(`ic_dust`, `ic_dust_storm`) — 다섯 항목 모두 `gmsProd`·`lab`의 날씨 배열에 있고, `foss`와 `gmsDev`는 같은 다섯 항목을 `weatherCommon`의 벡터로 그립니다.
-* 이모지·기호·국기 277개 — `ic_001_happy`, `ic_243_canada`처럼 `arrays_symbol.xml`의 해당 항목 이름을 붙인 파일입니다. 원본은 `THIRDPARTY.md`에 적힌 Flaticon 팩(emoji-17, linear-color-emoticons, food-and-drink-9, landscapes-collection, daily-routine-objects-actions-3, international-flags)에서 왔습니다.
+* 이모지·기호·국기 277개 — `ic_001_happy`, `ic_243_canada`처럼 심벌 시퀀스 번호를 붙인 파일입니다. 원본은 `THIRDPARTY.md`에 적힌 Flaticon 팩(emoji-17, linear-color-emoticons, food-and-drink-9, landscapes-collection, daily-routine-objects-actions-3, international-flags)에서 왔습니다.
 * 대시보드 백업 카드(`app/src/gmsProd/res/layout/page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`)가 쓰는 `ic_drive`와 `ic_server`. 이 두 아이콘을 그리는 것은 `gmsProd`와 `lab`뿐이고, `gmsDev`·`foss`는 같은 백업 정보를 아이콘 없이 표시합니다.
 
-필요한 파일 이름은 모두 `app/src/gmsProd/java/me/blog/korn123/commons/utils/FlavorUtils.kt`의 `sequenceToSymbolResourceId()`에 있고, 어느 심벌이 어느 파일인지는 `app/src/gmsProd/res/values/arrays_symbol.xml`의 배열 이름과 순서로 맞춥니다.
+필요한 파일 이름은 모두 `app/src/gmsProd/java/me/blog/korn123/commons/utils/FlavorUtils.kt`의 `sequenceToSymbolResourceId()`에 있고, 어느 심벌이 어느 파일인지는 `app/src/gmsProd/res/values/arrays_symbol.xml`의 배열 이름과 순서, 그리고 `GmsProdSymbolItems.kt`의 감정·일상 라벨 목록과 그 `gmsProd` `strings.xml`로 맞춥니다.
 
 배포본과 똑같은 앱을 만들 것이 아니라면 여기까지 채우지 않고 `gmsDev`로 개발해도 됩니다. 구글 코드는 두 플레이버가 같습니다.
 
