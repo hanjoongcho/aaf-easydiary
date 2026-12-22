@@ -53,9 +53,13 @@
         </FrameLayout>
     </FrameLayout>
 
+    <!-- One line with an ellipsis at the end: a name longer than the cell (for example `Medium Temperature`) is
+         cut off instead of wrapping into the 80dp cell, where its second line was half hidden. -->
     <TextView
         android:id="@+id/text1"
         android:textSize="12dp"
+        android:maxLines="1"
+        android:ellipsize="end"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center" />
