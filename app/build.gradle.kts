@@ -103,10 +103,14 @@ configure<ApplicationExtension> {
         getByName("gmsDev") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/gms/java", "src/dummy/java"))
+            // Shared flat vector weather symbols (issue #511). gmsProd/lab keep their own drawables.
+            res.directories.add("src/weatherCommon/res")
         }
         getByName("foss") {
             manifest.srcFile("src/foss/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/dummy/java"))
+            // Shared flat vector weather symbols (issue #511). gmsProd/lab keep their own drawables.
+            res.directories.add("src/weatherCommon/res")
         }
         getByName("lab") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
