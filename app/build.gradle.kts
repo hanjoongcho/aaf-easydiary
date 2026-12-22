@@ -99,27 +99,25 @@ configure<ApplicationExtension> {
         getByName("gmsProd") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/gms/java", "src/dummy/java"))
-            // Shared flat vector weather symbols (issue #511): every flavor draws the same 15 weather vectors.
-            res.directories.add("src/weatherCommon/res")
+            // gmsProd keeps its existing local weather drawables (issue #511).
         }
         getByName("gmsDev") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/gms/java", "src/dummy/java"))
-            // Shared flat vector weather symbols (issue #511): every flavor draws the same 15 weather vectors.
+            // Shared flat vector weather symbols (issue #511): only foss and gmsDev share the 15 weather vectors.
             res.directories.add("src/weatherCommon/res")
         }
         getByName("foss") {
             manifest.srcFile("src/foss/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/dummy/java"))
-            // Shared flat vector weather symbols (issue #511): every flavor draws the same 15 weather vectors.
+            // Shared flat vector weather symbols (issue #511): only foss and gmsDev share the 15 weather vectors.
             res.directories.add("src/weatherCommon/res")
         }
         getByName("lab") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
             kotlin.directories.addAll(listOf("src/main/java", "src/gmsProd/java", "src/gms/java"))
             res.directories.add("src/gmsProd/res")
-            // Shared flat vector weather symbols (issue #511): every flavor draws the same 15 weather vectors.
-            res.directories.add("src/weatherCommon/res")
+            // lab keeps its existing gmsProd weather drawables (issue #511).
         }
         getByName("androidTest") {
             assets.directories.add("$projectDir/schemas")
