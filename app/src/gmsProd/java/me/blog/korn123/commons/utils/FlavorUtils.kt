@@ -678,9 +678,9 @@ object FlavorUtils {
                 *GmsProdSymbolItems.emotionItems(context).toTypedArray(),
                 *GmsProdSymbolItems.dailyItems(context).toTypedArray(),
                 *CommonSymbolItems.taskItems(context).toTypedArray(),
-                *context.resources.getStringArray(R.array.food_item_array),
-                *context.resources.getStringArray(R.array.leisure_item_array),
-                *context.resources.getStringArray(R.array.landscape_item_array),
+                *GmsProdSymbolItems.foodItems(context).toTypedArray(),
+                *GmsProdSymbolItems.leisureItems(context).toTypedArray(),
+                *GmsProdSymbolItems.landscapeItems(context).toTypedArray(),
                 *context.resources.getStringArray(R.array.symbol_item_array),
                 *context.resources.getStringArray(R.array.flag_item_array),
             )
@@ -696,7 +696,7 @@ object FlavorUtils {
         return symbolMap
     }
 
-    /** The Emotion and Daily items [GmsProdSymbolItems] builds, or `null` for a category the flavor's arrays hold. */
+    /** The Emotion, Daily, Food, Leisure and Landscape items [GmsProdSymbolItems] builds, or `null` for a category the flavor's arrays hold. */
     fun symbolItemsForArray(
         context: Context,
         resourceName: String,

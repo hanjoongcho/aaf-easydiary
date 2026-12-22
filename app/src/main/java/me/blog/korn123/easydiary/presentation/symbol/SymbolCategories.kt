@@ -32,12 +32,12 @@ data class SymbolCategoryPage(
  * and the `Recently used` page the editor builds from the symbols its diary list already carries.
  *
  * The built-in symbols of the Weather and Task tabs come from [CommonSymbolItems], whose labels are string resources
- * in the main `strings.xml` of every locale. The Emotion and Daily tabs of `gmsProd` and `lab` read the items the
- * flavor's `FlavorUtils.symbolItemsForArray` builds from the `gmsProd` `strings.xml`. The other built-in symbols come
- * from the symbol arrays of the flavor (`food_item_array` … `flag_item_array`), which are looked up by name rather
- * than through `R.array`, the way the rest of the symbol code reads them. Every tab except `Weather` gets the empty
- * symbol in front of its own items, because its list has the empty entry inside it; and the `Custom` tab holds the
- * empty symbol and nothing else until the user adds a picture.
+ * in the main `strings.xml` of every locale. The Emotion, Daily, Food, Leisure and Landscape tabs of `gmsProd` and
+ * `lab` read the items the flavor's `FlavorUtils.symbolItemsForArray` builds from the `gmsProd` `strings.xml`. The
+ * other built-in symbols come from the symbol arrays of the flavor (`symbol_item_array` and `flag_item_array`), which
+ * are looked up by name rather than through `R.array`, the way the rest of the symbol code reads them. Every tab
+ * except `Weather` gets the empty symbol in front of its own items, because its list has the empty entry inside it;
+ * and the `Custom` tab holds the empty symbol and nothing else until the user adds a picture.
  *
  * @param customSymbols every stored custom symbol in sequence order, from the repository.
  * @param usedSymbolCountMap how often each symbol is used, for the `Recently used` page; an empty map leaves the page
