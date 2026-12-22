@@ -2,7 +2,7 @@
 
 [English](build-guide.en.md) · **한국어**
 
-빌드에 관한 저장소 정본 문서로, 새로 클론한 소스에서 설치 가능한 APK까지 가는 과정을 정리했습니다. FOSS 빌드는 Android Studio만 있으면 됩니다. GMS 빌드는 아이콘을 어디까지 준비해야 하는지에 따라 두 갈래로 나뉩니다. 구글 기능을 개발하거나 확인할 때는 날씨 아이콘 10개만 넣으면 되는 `gmsDev`가 가볍고, Google Play에 배포되는 `gmsProd`는 저장소에 없는 심벌 그림까지 모두 넣어야 합니다.
+빌드에 관한 저장소 정본 문서로, 새로 클론한 소스에서 설치 가능한 APK까지 가는 과정을 정리했습니다. FOSS 빌드와 구글 기능을 개발·확인할 때 쓰는 `gmsDev` 빌드는 Android Studio만 있으면 됩니다 — `foss`와 `gmsDev`는 라이선스 문제 없는 2D 플랫 벡터 날씨 심벌 15종을 `app/src/weatherCommon/res`에서 함께 씁니다. Google Play에 배포되는 `gmsProd`와 로컬 실험용 `lab`만 저장소에 없는 Flaticon 날씨 아이콘과 심벌 그림까지 모두 넣어야 합니다.
 
 기여 규칙과 풀 리퀘스트 대상, 버전 상향 규칙은 [CONTRIBUTING.md](../CONTRIBUTING.md)에, AI 에이전트가 따르는 코딩 규칙은 [GEMINI.md](../GEMINI.md)에 있습니다.
 
@@ -26,28 +26,28 @@
 | 플레이버 | 구글 라이브러리 | 용도 |
 | --- | --- | --- |
 | `gmsProd` | 포함 | Google Play와 GitHub Releases에 배포되는 빌드. 심벌 9갈래 전부 |
-| `gmsDev` | 포함 | 구글 기능을 붙여 개발·확인할 때 쓰는 빌드. 심벌은 날씨·할일만 |
-| `foss` | 미포함 | F-Droid가 빌드하는 대상. 구글드라이브·캘린더 연동 없음, 심벌 수 적음 |
+| `gmsDev` | 포함 | 구글 기능을 붙여 개발·확인할 때 쓰는 빌드. 날씨 15·할일 4, 모두 19개 심벌 |
+| `foss` | 미포함 | F-Droid가 빌드하는 대상. 구글드라이브·캘린더 연동 없음, 날씨 15·할일 4, 모두 19개 심벌 |
 | `lab` | 포함 | 실험용. `gmsProd`의 코드와 리소스를 그대로 쓰고 배포하지 않음 |
 
 각 플레이버에 `debug`·`release` 빌드 타입이 있어 변형 이름은 `gmsProdRelease`, `fossRelease`처럼 됩니다. 릴리스 빌드는 R8(`isMinifyEnabled`)과 리소스 축소를 켜고, 결과 파일 이름은 `app-<variant>-<versionName>.apk`입니다. 버전은 `app/build.gradle.kts`의 `defaultConfig`에 있는 `versionCode`와 `versionName`에 있습니다. 두 값은 F-Droid의 `checkupdates` 봇이 읽어 가기 때문에 리터럴로 두고, 기능 풀 리퀘스트가 아니라 릴리스 때 올립니다 — [CONTRIBUTING.md](../CONTRIBUTING.md)를 보세요. F-Droid가 보여주는 버전별 "새 소식"도 같은 릴리스에서 `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`(파일마다 500자 이내)로 함께 씁니다. 형식과 로케일 목록은 [CONTRIBUTING.md](../CONTRIBUTING.md)의 F-Droid "What's New" changelogs 절에 있습니다.
 
 ### 심벌과 아이콘 범위
 
-심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다.
+심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다. `foss`와 `gmsDev`는 날씨 벡터 15종을 `app/src/weatherCommon/res` 소스셋에서 함께 쓰고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘을 그대로 씁니다.
 
 | | `gmsProd`·`lab` | `gmsDev` | `foss` |
 | --- | --- | --- | --- |
 | 심벌 갈래 | 9갈래 전부 | 날씨·할일 | 날씨·할일 |
-| 심벌 그림 | 297개 | 14개 | 9개 |
-| 저장소에 들어 있는 그림 | 5개(할일 4, `logo_google_calendar`) | 4개(할일) | 9개 |
-| 직접 넣어야 하는 그림 | 292개 | 10개 | 없음 |
+| 심벌 그림 | 297개 | 19개 | 19개 |
+| 저장소에 들어 있는 그림 | 5개(할일 4, `logo_google_calendar`) | 19개(날씨 15, 할일 4) | 19개(날씨 15, 할일 4) |
+| 직접 넣어야 하는 그림 | 292개 | 없음 | 없음 |
 
 `gmsProd`의 297개는 날씨 15(온도 3, 미세먼지 2 포함), 감정 53, 일상 43, 음식 32, 여가 37, 풍경 15, 기호 24, 국기 74, 할일 4입니다. 이 가운데 292개가 `app/src/gmsProd/res/drawable/`에 있어야 하는데, 그 폴더는 `.gitignore`의 `app/src/gmsProd/res/drawable/ic_*` 줄로 제외되어 저장소에 없습니다. 그래서 새로 클론한 소스만으로는 `gmsProd`와 `lab`을 컴파일할 수 없습니다.
 
-`gmsDev`는 같은 목록에서 Flaticon 날씨 세트 10개만 `app/src/gmsDev/res/drawable/`에 넣으면 됩니다(이 폴더도 같은 방식으로 제외됩니다). 심벌 선택기에는 날씨와 할일 갈래만 나오고, 그 뒤의 구글 코드는 `gmsProd`와 같습니다.
+`gmsDev`는 같은 목록 가운데 날씨 15개와 할일 4개, 모두 19개를 씁니다. 날씨 15개는 `app/src/weatherCommon/res/drawable/`의 라이선스 제약 없는 2D 플랫 벡터 XML이고 할일 4개는 `app/src/main/res/drawable-*dpi/`의 그림이라 저장소에 모두 들어 있으므로 직접 넣을 것은 없습니다. `app/src/gmsDev/res/values/keys.xml`도 저장소에 있어 새 클론에서 바로 빌드됩니다. 심벌 선택기에는 날씨와 할일 갈래만 나오고, 그 뒤의 구글 코드는 `gmsProd`와 같습니다. 예전에 `gmsDev`용으로 `app/src/gmsDev/res/drawable/`에 넣어 둔 아이콘 파일이 남아 있으면 지우세요 — `weatherCommon`의 같은 이름 벡터와 겹쳐 중복 리소스 오류가 납니다.
 
-`foss`는 날씨 5개와 할일 4개를 쓰고, 날씨 PNG는 저장소의 `app/src/foss/res/drawable-*dpi`에 들어 있어 준비할 것이 없습니다.
+`foss`는 날씨 15개와 할일 4개를 씁니다. 날씨 15개는 `gmsDev`와 같은 `app/src/weatherCommon/res/drawable/`의 2D 플랫 벡터 XML이고(예전 `app/src/foss/res/drawable-*dpi`에 있던 날씨 PNG 15개는 없앴습니다), 할일 4개는 `app/src/main`에 있어 준비할 것이 없습니다.
 
 ## 서명
 
@@ -75,12 +75,12 @@ APK는 `app/build/outputs/apk/foss/release/`에 생깁니다. 윈도우에서는
 이 빌드에서 예상할 것:
 
 * 구글드라이브 백업과 구글 캘린더 스케줄이 없고, 복원한 백업에서 그런 스케줄이 들어오면 꺼지고 알림이 뜹니다.
-* 이모지 심벌 배열이 `gmsProd` 리소스에 있어서, 심벌 선택기에는 날씨와 할일 갈래만 나옵니다(날씨 5개·할일 4개).
+* 이모지 심벌 배열이 `gmsProd` 리소스에 있어서, 심벌 선택기에는 날씨와 할일 갈래만 나옵니다(날씨 15개·할일 4개).
 * 스케줄 알림 문구와 화면은 같고, 구글을 타는 경로만 빠집니다.
 
 ## GMS 빌드
 
-GMS 플레이버는 `gmsDev`와 `gmsProd` 두 가지입니다. 준비할 것이 다르고, `lab`은 `gmsProd`의 코드와 리소스를 그대로 쓰므로 `gmsProd`와 같은 준비가 필요합니다.
+GMS 플레이버는 `gmsDev`와 `gmsProd` 두 가지입니다. `gmsDev`는 저장소만으로 바로 빌드되고, `gmsProd`는 아래 준비가 필요하며, `lab`은 `gmsProd`의 코드와 리소스를 그대로 쓰므로 `gmsProd`와 같은 준비가 필요합니다.
 
 ### 1. OAuth 클라이언트 ID
 
@@ -97,9 +97,9 @@ GMS 플레이버는 `gmsDev`와 `gmsProd` 두 가지입니다. 준비할 것이 
 
 `gmsDev`에는 같은 이름의 파일이 저장소에 이미 있습니다(`app/src/gmsDev/res/values/keys.xml`, 개발자가 쓰는 클라이언트 ID). 자기 인증서로 로그인까지 확인하려면 값을 자기 것으로 바꿔 쓰고, 바꾼 파일은 커밋하지 마세요.
 
-### 2. 날씨 아이콘 10개
+### 2. `gmsProd`용 날씨 아이콘 10개
 
-GMS 빌드는 Flaticon의 ["weather-set-2"](https://www.flaticon.com/packs/weather-set-2) 팩에서 온 벡터 아이콘 10개로 날씨를 그립니다. `gmsDev`는 이것만 있으면 되고, `gmsProd`도 같은 10개를 먼저 넣습니다. 팩을 내려받고 Android Studio에서 **File → New → Vector Asset**으로 SVG를 하나씩 가져오면서 리소스 디렉터리를 `gmsDev` 또는 `gmsProd`로 두고 다음 이름을 붙이세요.
+`gmsProd`와 `lab`은 Flaticon의 ["weather-set-2"](https://www.flaticon.com/packs/weather-set-2) 팩에서 온 벡터 아이콘 10개로 날씨를 그립니다. (`foss`와 `gmsDev`는 이 팩을 쓰지 않고 `weatherCommon`의 2D 플랫 벡터 15종을 씁니다.) 팩을 내려받고 Android Studio에서 **File → New → Vector Asset**으로 SVG를 하나씩 가져오면서 리소스 디렉터리를 `gmsProd`로 두고 다음 이름을 붙이세요.
 
 | SVG | 리소스 |
 | --- | --- |
@@ -114,13 +114,13 @@ GMS 빌드는 Flaticon의 ["weather-set-2"](https://www.flaticon.com/packs/weath
 | `moon-9.svg` | `ic_moon_9.xml` |
 | `bolt.svg` | `ic_bolt.xml` |
 
-이 드로어블은 git에서 제외됩니다(`app/src/gmsDev/res/drawable/ic_*`, `app/src/gmsProd/res/drawable/ic_*`). 두 플레이버를 모두 빌드하려면 같은 10개를 두 폴더에 각각 넣어야 합니다.
+이 드로어블은 git에서 제외됩니다(`app/src/gmsProd/res/drawable/ic_*`). `gmsDev`에는 이 파일들을 넣지 않습니다 — 같은 이름의 벡터가 저장소의 `app/src/weatherCommon/res`에 이미 들어 있습니다. 예전에 `gmsDev`용으로 `app/src/gmsDev/res/drawable/`에 넣어 둔 파일이 남아 있으면 지우세요. `weatherCommon`의 벡터와 겹쳐 중복 리소스 오류가 납니다.
 
 ### 3. `gmsProd`의 나머지 아이콘
 
 `gmsProd`와 `lab`은 위 10개 말고도 다음이 더 필요합니다. 모두 `app/src/gmsProd/res/drawable/`에 넣습니다.
 
-* 온도 3개(`ic_temperature`, `ic_temperature_1`, `ic_temperature_2`)와 미세먼지 2개(`ic_dust`, `ic_dust_storm`) — `gmsProd`의 날씨 배열에만 있는 다섯 항목입니다.
+* 온도 3개(`ic_temperature`, `ic_temperature_1`, `ic_temperature_2`)와 미세먼지 2개(`ic_dust`, `ic_dust_storm`) — 다섯 항목 모두 `gmsProd`·`lab`의 날씨 배열에 있고, `foss`와 `gmsDev`는 같은 다섯 항목을 `weatherCommon`의 벡터로 그립니다.
 * 이모지·기호·국기 277개 — `ic_001_happy`, `ic_243_canada`처럼 `arrays_symbol.xml`의 해당 항목 이름을 붙인 파일입니다. 원본은 `THIRDPARTY.md`에 적힌 Flaticon 팩(emoji-17, linear-color-emoticons, food-and-drink-9, landscapes-collection, daily-routine-objects-actions-3, international-flags)에서 왔습니다.
 * 대시보드 백업 카드(`app/src/gmsProd/res/layout/page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`)가 쓰는 `ic_drive`와 `ic_server`. 이 두 아이콘을 그리는 것은 `gmsProd`와 `lab`뿐이고, `gmsDev`·`foss`는 같은 백업 정보를 아이콘 없이 표시합니다.
 
@@ -175,7 +175,8 @@ Room은 스키마를 `app/schemas/me.blog.korn123.easydiary.data.local.AppDataba
 | 증상 | 원인 |
 | --- | --- |
 | GMS 빌드에서 `keys.xml`을 찾을 수 없음 | git에서 제외된 `app/src/gmsProd/res/values/keys.xml`이 없음 — 위 항목 참고 |
-| GMS 빌드에서 `ic_sunny.xml`을 찾을 수 없음 | 그 플레이버의 `res/drawable`에 날씨 아이콘 10개가 없음 |
+| `gmsProd` 빌드에서 `ic_sunny.xml`을 찾을 수 없음 | `app/src/gmsProd/res/drawable/`에 날씨 아이콘 10개가 없음(`foss`·`gmsDev`는 `weatherCommon`에 포함) |
+| `gmsDev` 빌드에서 `Duplicate resources`(`ic_sunny`) | 예전에 로컬 `app/src/gmsDev/res/drawable/`에 남긴 `ic_*` 파일이 `weatherCommon`의 벡터와 겹침 — 남은 파일 삭제 |
 | `gmsProd` 빌드에서 `ic_001_happy` 같은 심벌 그림을 찾을 수 없음 | 이모지·국기·온도 그림이 없음. `gmsProd`는 292개가 필요 — 위 항목 참고 |
 | `gmsProd` 빌드에서 `ic_drive`·`ic_server`를 찾을 수 없음 | 대시보드 레이아웃이 쓰는 아이콘 두 개가 없음 |
 | 릴리스 APK가 배포본 위에 설치되지 않음 | 서명 키가 다름(내 키), 또는 Play 빌드 위에 FOSS 빌드 |

@@ -271,7 +271,7 @@ gh release create v{versionName} \
 배포본 리소스가 저장소에 없으므로 릴리스 APK는 maintainer 기기에서 만든다. 무엇이 없는지·어떻게 준비하는지는 정본 [`docs/build-guide.ko.md`](../../../docs/build-guide.ko.md)의 "심벌과 아이콘 범위"·"GMS 빌드"·"서명" 절에 있으니 거기서 확인하고, 여기에는 릴리스 작업자가 지켜야 할 결론만 적는다.
 
 - **Google Play·GitHub Release 배포를 GitHub Actions로 자동화하지 않는다.** `gmsProdRelease`를 빌드하려면 저장소에 없는 것이 셋 필요하다: `app/src/gmsProd/res/drawable/`의 심벌 그림 292개(297개 중 저장소에 커밋된 것은 5개)와 대시보드 백업 카드 아이콘 `ic_drive`·`ic_server`, Google OAuth/Drive API 클라이언트 ID인 `app/src/gmsProd/res/values/keys.xml`, 릴리스 서명 키스토어(`local.properties`의 `storeFile`·`storePassword`). 셋 다 `.gitignore`로 제외돼 있고, 심벌 그림은 `THIRDPARTY.md`에 적힌 Flaticon 라이선스가 저장소 배포를 허용하지 않아 커밋할 수도 없다. Actions 러너에는 이 셋이 없으므로 `assembleGmsProdRelease`는 리소스 단계에서 실패한다 — 자동화 워크플로를 새로 만들지 말고 이 절의 로컬 빌드를 따른다.
-- **`FOSS Release CI`가 만든 APK를 GitHub Release 자산이나 Play 업로드본으로 쓰지 않는다.** 그 APK는 `-PciBuild=true` 빌드라 앱 ID가 `me.blog.korn123.easydiary.ci.foss`, `versionName`이 `{versionName}-ci.foss`이고 AGP 기본 디버그 키로 서명된 검증용이다. 게다가 `foss` 플레이버는 구글드라이브 백업·구글 캘린더 연동이 빠지고 심벌이 9개(날씨 5·할일 4)뿐이라 `gmsProdRelease`를 대체할 수 없다. `foss` 정식 배포는 F-Droid가 태그를 보고 직접 빌드·서명한다(6.2·6.4).
+- **`FOSS Release CI`가 만든 APK를 GitHub Release 자산이나 Play 업로드본으로 쓰지 않는다.** 그 APK는 `-PciBuild=true` 빌드라 앱 ID가 `me.blog.korn123.easydiary.ci.foss`, `versionName`이 `{versionName}-ci.foss`이고 AGP 기본 디버그 키로 서명된 검증용이다. 게다가 `foss` 플레이버는 구글드라이브 백업·구글 캘린더 연동이 빠지고 심벌이 19개(날씨 15·할일 4)뿐이라 `gmsProdRelease`를 대체할 수 없다. `foss` 정식 배포는 F-Droid가 태그를 보고 직접 빌드·서명한다(6.2·6.4).
 
 ### 6.4 F-Droid 배포 확인
 

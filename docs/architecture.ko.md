@@ -4,7 +4,7 @@
 
 이 문서는 앱의 구조 — 소스셋과 플레이버, 패키지 배치, Jetpack Compose 컴포넌트, 그리고 현재의 XML 레이아웃 ↔ Compose 혼용 상태 — 의 정본(SSOT)입니다.
 
-- **기준:** `origin/develop`의 [`e3668019a5f187d8c339126eac6461755e4ce07f`](https://github.com/hanjoongcho/aaf-easydiary/commit/e3668019a5f187d8c339126eac6461755e4ce07f) (2026-12-22, PR #509 `feat/issue-508-dev-search` 머지).
+- **기준:** `origin/develop`의 [`e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc`](https://github.com/hanjoongcho/aaf-easydiary/commit/e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc) (2026-12-22, PR #512 `feat/weather-vector-symbols-foss-gmsdev` 머지).
 - **작성 방법:** 해당 커밋의 `app/src/{main,foss,gms,gmsProd,gmsDev,lab,dummy}/java` 전체 패키지 디렉터리와 `@Composable` 선언을 직접 스캔했고, 플레이버 구성은 `app/build.gradle.kts`와 매니페스트에서 확인했습니다. 수치는 클래스가 아니라 파일(`.kt`) 기준입니다.
 - **관련 문서:** [ADR-0002 — Room 및 Repository 계층](adr/0002-use-room-and-repository-pattern.ko.md), [모델 ERD](diagrams/models/erd.md), [데이터 계층 흐름](diagrams/helper/EasyDiaryDbHelper.ko.md), [빌드 가이드](build-guide.ko.md).
 
@@ -24,7 +24,7 @@
 
 ## 1. 소스셋과 플레이버
 
-`settings.gradle.kts`는 `:app` 모듈 하나만 포함합니다. 제품 플레이버 차원은 `mode` 하나이고 `gmsProd`, `gmsDev`, `foss`, `lab` 네 가지 플레이버와 `debug`, `release` 두 빌드 타입이 있습니다. 각 플레이버는 `app/build.gradle.kts`의 `android { sourceSets { ... } }` 선언대로 자기 소스셋에 `src/main`과, 플레이버에 따라 `src/gms` / `src/dummy`를 합칩니다.
+`settings.gradle.kts`는 `:app` 모듈 하나만 포함합니다. 제품 플레이버 차원은 `mode` 하나이고 `gmsProd`, `gmsDev`, `foss`, `lab` 네 가지 플레이버와 `debug`, `release` 두 빌드 타입이 있습니다. 각 플레이버는 `app/build.gradle.kts`의 `android { sourceSets { ... } }` 선언대로 자기 소스셋에 `src/main`과, 플레이버에 따라 `src/gms` / `src/dummy`를 합칩니다. `foss`와 `gmsDev`는 거기에 더해 `src/weatherCommon/res` 소스셋의 공유 2D 플랫 벡터 날씨 심벌 15종을 합칩니다.
 
 ```mermaid
 flowchart TB
@@ -41,6 +41,7 @@ flowchart TB
         gmsProdSS["gmsProd<br/>1 .kt + res — 전체 심벌 범위"]
         gmsDevSS["gmsDev<br/>1 .kt + res — 날씨와 할 일 심벌"]
         fossSS["foss<br/>6 .kt + res — FOSS 구현"]
+        commonSS["weatherCommon<br/>0 .kt + res — 공유 2D 플랫 벡터 날씨 15종"]
         labSS["lab<br/>4 .kt — GitHub 동기화 API (Retrofit)"]
         dummy["dummy<br/>1 .kt — 마크다운 동기화 무동작 스텁"]
     end
@@ -53,10 +54,12 @@ flowchart TB
     gmsDev --> main
     gmsDev --> gms
     gmsDev --> gmsDevSS
+    gmsDev --> commonSS
     gmsDev --> dummy
 
     foss --> main
     foss --> fossSS
+    foss --> commonSS
     foss --> dummy
 
     lab --> main
@@ -68,17 +71,18 @@ flowchart TB
 | 플레이버 | Google 라이브러리 | BuildConfig | 매니페스트 | 소스셋 | 목적 |
 | --- | --- | --- | --- | --- | --- |
 | `gmsProd` | 예 | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsProd` + `dummy` | Google Play와 GitHub Releases 배포용. 아홉 개 심벌 카테고리 전체(심벌 그림은 비공개로 공급). `-PciBuild=true` 빌드는 패키지가 `.ci.gms`가 되어 릴리스 빌드와 나란히 설치 가능 |
-| `gmsDev` | 예 | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsDev` + `dummy` | Google 기능을 개발·확인하기 위한 빌드. 날씨와 할 일 심벌만 포함 |
-| `foss` | 아니오 | `IS_FOSS=true`, `IS_LAB=false` | `src/foss/AndroidManifest.xml` | `main` + `foss` + `dummy` | F-Droid 빌드. Google Drive와 캘린더 동기화 없음. 날씨와 할 일 심벌. `-PciBuild=true` 빌드는 패키지가 `.ci.foss` |
+| `gmsDev` | 예 | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsDev` + `weatherCommon` + `dummy` | Google 기능을 개발·확인하기 위한 빌드. 날씨(공유 2D 플랫 벡터 15종)와 할 일 심벌 19개 |
+| `foss` | 아니오 | `IS_FOSS=true`, `IS_LAB=false` | `src/foss/AndroidManifest.xml` | `main` + `foss` + `weatherCommon` + `dummy` | F-Droid 빌드. Google Drive와 캘린더 동기화 없음. 날씨(공유 2D 플랫 벡터 15종)와 할 일 심벌 19개. `-PciBuild=true` 빌드는 패키지가 `.ci.foss` |
 | `lab` | 예 | `IS_FOSS=false`, `IS_LAB=true` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsProd` + `lab` + `gmsProd` res | 미배포 로컬 실험용 플레이버. `gmsProd`의 코드와 리소스를 재사용하고 개발자 화면의 GitHub 동기화 API를 더함 |
 
 | 소스셋 | .kt 파일 | 내용 |
 | --- | --- | --- |
 | `main` | 345 | 공통 코드와 리소스: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`. `res/`에는 `res/layout`에 레이아웃 XML 95개(`res/layout-land`에 13개, XML 파일 전체 238개) |
-| `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt`(설정 6페이지), `extensions/ActivityFoss.kt`(무동작 리뷰 흐름), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`. `res/`에는 날씨 PNG와 5개 로케일의 `arrays_symbol.xml` |
+| `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt`(설정 6페이지), `extensions/ActivityFoss.kt`(무동작 리뷰 흐름), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`. `res/`에는 5개 로케일의 `arrays_symbol.xml`과 저장소에 커밋된 `keys.xml`; 날씨 벡터는 `weatherCommon`에서 공유 |
 | `gms` | 12 | `activities/SettingsActivity.kt`(Google Drive 포함 7페이지), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`. 매니페스트에 서비스 4개를 추가 |
 | `gmsProd` | 1 | `commons/utils/FlavorUtils.kt`(전체 심벌 매핑). `res/`에는 4개 로케일 `arrays_symbol.xml`, `color_picker_circle.xml`, 대시보드 백업 페이지 레이아웃 2개 |
-| `gmsDev` | 1 | `commons/utils/FlavorUtils.kt`(날씨와 할 일 심벌만). `res/`에는 5개 로케일 `arrays_symbol.xml` |
+| `gmsDev` | 1 | `commons/utils/FlavorUtils.kt`(날씨와 할 일 심벌만). `res/`에는 5개 로케일 `arrays_symbol.xml`과 저장소에 커밋된 `keys.xml`; 날씨 벡터는 `weatherCommon`에서 공유 |
+| `weatherCommon` | 0 | res 전용 소스셋: 라이선스 제약 없는 2D 플랫 벡터 날씨 심벌 XML 15개(`res/drawable/`). `foss`와 `gmsDev`만 이 소스셋을 합치고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘 10개를 그대로 씁니다 |
 | `lab` | 4 | `api/models/CommitRequest.kt`, `api/models/Contents.kt`, `api/services/GitHubRepos.kt`, `extensions/ActivityLab.kt`(GitHub로 마크다운 동기화) |
 | `dummy` | 1 | `extensions/ActivityDummy.kt` — `lab` 외 플레이버용 무동작 `pushMarkDown` / `syncMarkDown` |
 
@@ -522,8 +526,9 @@ flowchart TB
 
 | 항목 | 수치 |
 | --- | --- |
-| 스캔한 앱 소스셋 | 7개(`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`) |
+| 스캔한 앱 소스셋 | 8개(`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`, `weatherCommon` — res 전용으로 `.kt` 없음) |
 | 앱 소스셋 전체 패키지 디렉터리 / `.kt` 파일 | 90 / 370 |
+| 공유 날씨 벡터(`weatherCommon`) | 15 |
 | `main` 패키지 디렉터리 / `.kt` 파일 | 72 / 345 |
 | 플레이버 `.kt` 파일 | 25 (`foss` 6, `gms` 12, `gmsProd` 1, `gmsDev` 1, `lab` 4, `dummy` 1) |
 | 단위 테스트 / 계측 테스트 파일(위 표에는 미포함) | 38 (`test`) / 4 (`androidTest`) |
