@@ -4,7 +4,7 @@
 
 This document is the source of truth (SSOT) for how the app is put together: its source sets and flavors, package layout, Jetpack Compose components and the present split between XML layouts and Compose.
 
-- **Baseline:** `origin/develop` at [`e3668019a5f187d8c339126eac6461755e4ce07f`](https://github.com/hanjoongcho/aaf-easydiary/commit/e3668019a5f187d8c339126eac6461755e4ce07f) (2026-12-22, merge of PR #509 `feat/issue-508-dev-search`).
+- **Baseline:** `origin/develop` at [`e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc`](https://github.com/hanjoongcho/aaf-easydiary/commit/e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc) (2026-12-22, merge of PR #512 `feat/weather-vector-symbols-foss-gmsdev`).
 - **How it was compiled:** every package directory and every `@Composable` declaration under `app/src/{main,foss,gms,gmsProd,gmsDev,lab,dummy}/java` was scanned from that commit; flavor wiring comes from `app/build.gradle.kts` and the manifests. Counts are of files (`.kt`), not classes.
 - **Related documents:** [ADR-0002 — Room and Repository layer](adr/0002-use-room-and-repository-pattern.en.md), [Model ERD](diagrams/models/erd.md), [Data layer flow (Korean)](diagrams/helper/EasyDiaryDbHelper.ko.md), [Build guide](build-guide.en.md).
 
@@ -24,7 +24,7 @@ This document is the source of truth (SSOT) for how the app is put together: its
 
 ## 1. Source Sets and Flavors
 
-`settings.gradle.kts` includes a single module, `:app`. The product flavor dimension is `mode` with four flavors (`gmsProd`, `gmsDev`, `foss`, `lab`) and two build types (`debug`, `release`). A flavor combines its own source set with `src/main` and, depending on the flavor, `src/gms` / `src/dummy` as declared in `android { sourceSets { ... } }` of `app/build.gradle.kts`.
+`settings.gradle.kts` includes a single module, `:app`. The product flavor dimension is `mode` with four flavors (`gmsProd`, `gmsDev`, `foss`, `lab`) and two build types (`debug`, `release`). A flavor combines its own source set with `src/main` and, depending on the flavor, `src/gms` / `src/dummy` as declared in `android { sourceSets { ... } }` of `app/build.gradle.kts`. `foss` and `gmsDev` also add the `src/weatherCommon/res` source set, fifteen shared 2D flat vector weather symbols.
 
 ```mermaid
 flowchart TB
@@ -41,6 +41,7 @@ flowchart TB
         gmsProdSS["gmsProd<br/>1 .kt + res — full symbol scope"]
         gmsDevSS["gmsDev<br/>1 .kt + res — weather and task symbols"]
         fossSS["foss<br/>6 .kt + res — FOSS implementations"]
+        commonSS["weatherCommon<br/>0 .kt + res — 15 shared 2D flat vector weather symbols"]
         labSS["lab<br/>4 .kt — GitHub sync API (Retrofit)"]
         dummy["dummy<br/>1 .kt — no-op markdown sync stubs"]
     end
@@ -53,10 +54,12 @@ flowchart TB
     gmsDev --> main
     gmsDev --> gms
     gmsDev --> gmsDevSS
+    gmsDev --> commonSS
     gmsDev --> dummy
 
     foss --> main
     foss --> fossSS
+    foss --> commonSS
     foss --> dummy
 
     lab --> main
@@ -68,17 +71,18 @@ flowchart TB
 | Flavor | Google libraries | BuildConfig | Manifest | Source sets | Purpose |
 | --- | --- | --- | --- | --- | --- |
 | `gmsProd` | Yes | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsProd` + `dummy` | Published on Google Play and GitHub Releases; all nine symbol categories (the artwork is supplied privately). With `-PciBuild=true` the package becomes `.ci.gms` so it can sit beside the release build |
-| `gmsDev` | Yes | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsDev` + `dummy` | For developing and checking the Google features; weather and task symbols only |
-| `foss` | No | `IS_FOSS=true`, `IS_LAB=false` | `src/foss/AndroidManifest.xml` | `main` + `foss` + `dummy` | Built by F-Droid; no Google Drive and no calendar sync; weather and task symbols. With `-PciBuild=true` the package becomes `.ci.foss` |
+| `gmsDev` | Yes | `IS_FOSS=false`, `IS_LAB=false` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsDev` + `weatherCommon` + `dummy` | For developing and checking the Google features; weather (15 shared 2D flat vectors) and task symbols, 19 in all |
+| `foss` | No | `IS_FOSS=true`, `IS_LAB=false` | `src/foss/AndroidManifest.xml` | `main` + `foss` + `weatherCommon` + `dummy` | Built by F-Droid; no Google Drive and no calendar sync; weather (15 shared 2D flat vectors) and task symbols, 19 in all. With `-PciBuild=true` the package becomes `.ci.foss` |
 | `lab` | Yes | `IS_FOSS=false`, `IS_LAB=true` | `src/gms/AndroidManifest.xml` | `main` + `gms` + `gmsProd` + `lab` + `gmsProd` res | Local scratch flavor, not published; reuses `gmsProd`'s code and resources and adds the GitHub sync API used by the dev console |
 
 | Source set | .kt files | Contents |
 | --- | --- | --- |
 | `main` | 345 | Shared code and resources: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`; `res/` holds 95 layout XML files in `res/layout` (13 more in `res/layout-land`; 238 XML files in total) |
-| `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt` (6 settings pages), `extensions/ActivityFoss.kt` (no-op review flow), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`; `res/` has the weather PNGs and `arrays_symbol.xml` for 5 locales |
+| `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt` (6 settings pages), `extensions/ActivityFoss.kt` (no-op review flow), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`; `res/` has `arrays_symbol.xml` for 5 locales and the committed `keys.xml`; its weather vectors are shared from `weatherCommon` |
 | `gms` | 12 | `activities/SettingsActivity.kt` (7 pages, including Google Drive), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`; adds four services to the manifest |
 | `gmsProd` | 1 | `commons/utils/FlavorUtils.kt` (full symbol mapping); `res/` has `arrays_symbol.xml` for 4 locales, `color_picker_circle.xml` and two dashboard backup page layouts |
-| `gmsDev` | 1 | `commons/utils/FlavorUtils.kt` (weather and task symbols only); `res/` has `arrays_symbol.xml` for 5 locales |
+| `gmsDev` | 1 | `commons/utils/FlavorUtils.kt` (weather and task symbols only); `res/` has `arrays_symbol.xml` for 5 locales and the committed `keys.xml`; its weather vectors are shared from `weatherCommon` |
+| `weatherCommon` | 0 | res-only source set: fifteen license-free 2D flat vector weather symbols (`res/drawable/`). Only `foss` and `gmsDev` add it; `gmsProd` and `lab` keep their existing ten Flaticon weather icons |
 | `lab` | 4 | `api/models/CommitRequest.kt`, `api/models/Contents.kt`, `api/services/GitHubRepos.kt`, `extensions/ActivityLab.kt` (markdown sync to GitHub) |
 | `dummy` | 1 | `extensions/ActivityDummy.kt` — no-op `pushMarkDown` / `syncMarkDown` for flavors other than `lab` |
 
@@ -522,8 +526,9 @@ The numbers in this document come from a static scan of the baseline commit — 
 
 | Item | Count |
 | --- | --- |
-| App source sets scanned | 7 (`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`) |
+| App source sets scanned | 8 (`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`, `weatherCommon` — res only, no `.kt`) |
 | Package directories / `.kt` files across app source sets | 90 / 370 |
+| Shared weather vectors (`weatherCommon`) | 15 |
 | `main` package directories / `.kt` files | 72 / 345 |
 | Flavor `.kt` files | 25 (`foss` 6, `gms` 12, `gmsProd` 1, `gmsDev` 1, `lab` 4, `dummy` 1) |
 | Unit test / instrumented test files (not in the table above) | 38 (`test`) / 4 (`androidTest`) |

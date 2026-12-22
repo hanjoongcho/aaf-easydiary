@@ -29,7 +29,7 @@ Do you have ideas of some new cool functionalities, a bug fix or other code you 
 
 ### Before you build
 
-The `foss` flavor builds from a clean clone: `./gradlew assembleFossDebug`. Its `keys.xml`, its weather and task symbol sets and its icons are committed. The `gmsProd` and `gmsDev` flavors cannot be built from the public sources alone: `.gitignore` excludes their `res/values/keys.xml` and their `res/drawable/ic_*` icon sets (`gmsProd` also excludes its PNG assets), which the maintainer keeps private. The required JDK, Android SDK and Gradle versions and the full flavor table are in the [Build Guide](docs/build-guide.en.md).
+The `foss` and `gmsDev` flavors build from a clean clone: `./gradlew assembleFossDebug` and `./gradlew assembleGmsDevDebug`. Their `keys.xml`, their symbol sets and their icons — including the fifteen 2D flat vector weather symbols shared from `app/src/weatherCommon/res` — are committed. The `gmsProd` and `lab` flavors cannot be built from the public sources alone: `.gitignore` excludes `app/src/gmsProd/res/values/keys.xml` and the `app/src/gmsProd/res/drawable/ic_*` symbol and PNG assets, which the maintainer keeps private. The required JDK, Android SDK and Gradle versions and the full flavor table are in the [Build Guide](docs/build-guide.en.md).
 
 ### Code Quality
 

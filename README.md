@@ -203,10 +203,11 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 </details>
 
 ## How to Build
-The FOSS flavor builds out of the box, with nothing but Android Studio. The Google (GMS) flavors need an OAuth client ID and flavor-specific icon resources that are not in the repository.
+The FOSS flavor and the Google development flavor (`gmsDev`) build out of the box, with nothing but Android Studio. `foss` and `gmsDev` share the fifteen 2D flat vector weather symbols in `app/src/weatherCommon/res`; the Google Play flavor (`gmsProd`) and the local `lab` need the icon resources that are not in the repository.
 
 * FOSS (`foss`) — no extra setup: `./gradlew assembleFossRelease`
-* GMS (`gmsDev`, `gmsProd`, `lab`) — needs an OAuth client ID in `keys.xml` and the ten Flaticon weather icons; `gmsProd` also needs the symbol drawables that `.gitignore` keeps out of the repository
+* GMS development (`gmsDev`) — no extra setup: `./gradlew assembleGmsDevDebug` (the OAuth client ID in `keys.xml` and the shared weather vectors are in the repository)
+* Google Play (`gmsProd`) and `lab` — needs an OAuth client ID in `keys.xml`, the ten Flaticon weather icons and the other symbol drawables that `.gitignore` keeps out of the repository
 
 Signing keys (`local.properties`), requirements, per-flavor icon lists and build commands are in the **[Build Guide](./docs/build-guide.en.md)**.
 The rest of the documentation, including backup and lock details, is at the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.

@@ -203,10 +203,11 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 </details>
 
 ## 빌드 방법
-FOSS 플레이버는 안드로이드 스튜디오만 있으면 별도 설정 없이 바로 빌드됩니다. Google(GMS) 플레이버는 저장소에 없는 OAuth 클라이언트 ID와 플레이버별 아이콘 리소스가 필요합니다.
+FOSS 플레이버와 구글 기능 개발용 플레이버(`gmsDev`)는 안드로이드 스튜디오만 있으면 별도 설정 없이 바로 빌드됩니다. `foss`와 `gmsDev`는 `app/src/weatherCommon/res`의 2D 플랫 벡터 날씨 심벌 15종을 함께 쓰고, Google Play 플레이버(`gmsProd`)와 로컬용 `lab`은 저장소에 없는 아이콘 리소스가 필요합니다.
 
 * FOSS(`foss`) — 추가 설정 없이 `./gradlew assembleFossRelease`
-* GMS(`gmsDev`, `gmsProd`, `lab`) — `keys.xml`의 OAuth 클라이언트 ID와 Flaticon 날씨 아이콘 10개가 필요하고, `gmsProd`는 `.gitignore`로 빠져 있는 심벌 드로어블까지 채워야 합니다
+* GMS 개발(`gmsDev`) — 추가 설정 없이 `./gradlew assembleGmsDevDebug` (`keys.xml`의 OAuth 클라이언트 ID와 공유 날씨 벡터가 저장소에 들어 있습니다)
+* Google Play(`gmsProd`)와 `lab` — `keys.xml`의 OAuth 클라이언트 ID, Flaticon 날씨 아이콘 10개와 `.gitignore`로 빠져 있는 나머지 심벌 드로어블까지 채워야 합니다
 
 서명 키(`local.properties`), 준비물, 플레이버별 아이콘 목록과 빌드 명령은 **[빌드 가이드](./docs/build-guide.ko.md)** 에 정리되어 있습니다.
 백업·잠금 등 나머지 문서는 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있습니다.
