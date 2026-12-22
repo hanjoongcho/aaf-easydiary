@@ -1411,4 +1411,25 @@
     <string name="symbol_filter_picker_duplicate_guide_message">所選符號已在篩選列表中。</string>
     <string name="photo_attached_option_message">您想對這張照片做什麼？</string>
     <string name="view">檢視</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">未選擇</string>
+    <string name="symbol_weather_sunny">晴天</string>
+    <string name="symbol_weather_cloud_and_sun">晴時多雲</string>
+    <string name="symbol_weather_rain_drops">雨滴</string>
+    <string name="symbol_weather_snowing">下雪</string>
+    <string name="symbol_weather_bolt">閃電</string>
+    <string name="symbol_weather_moon">月亮</string>
+    <string name="symbol_weather_night_rain">夜雨</string>
+    <string name="symbol_weather_dust">沙塵</string>
+    <string name="symbol_weather_dust_storm">沙塵暴</string>
+    <string name="symbol_weather_temperature_l">低溫</string>
+    <string name="symbol_weather_temperature_m">中溫</string>
+    <string name="symbol_weather_temperature_h">高溫</string>
+    <string name="symbol_weather_umbrella">雨傘</string>
+    <string name="symbol_weather_rainbow">彩虹</string>
+    <string name="symbol_weather_stars">星星</string>
+    <string name="symbol_task_todo">待辦</string>
+    <string name="symbol_task_doing">進行中</string>
+    <string name="symbol_task_done">已完成</string>
+    <string name="symbol_task_cancel">已取消</string>
 </resources>

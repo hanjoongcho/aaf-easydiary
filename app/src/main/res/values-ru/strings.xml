@@ -1411,4 +1411,25 @@
     <string name="symbol_filter_picker_duplicate_guide_message">Выбранный символ уже есть в списке фильтров.</string>
     <string name="photo_attached_option_message">Что вы хотите сделать с этой фотографией?</string>
     <string name="view">Просмотр</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">Не выбрано</string>
+    <string name="symbol_weather_sunny">Солнечно</string>
+    <string name="symbol_weather_cloud_and_sun">Солнце с облаками</string>
+    <string name="symbol_weather_rain_drops">Дождь</string>
+    <string name="symbol_weather_snowing">Снег</string>
+    <string name="symbol_weather_bolt">Молния</string>
+    <string name="symbol_weather_moon">Луна</string>
+    <string name="symbol_weather_night_rain">Ночной дождь</string>
+    <string name="symbol_weather_dust">Пыль</string>
+    <string name="symbol_weather_dust_storm">Пыльная буря</string>
+    <string name="symbol_weather_temperature_l">Низкая температура</string>
+    <string name="symbol_weather_temperature_m">Средняя температура</string>
+    <string name="symbol_weather_temperature_h">Высокая температура</string>
+    <string name="symbol_weather_umbrella">Зонт</string>
+    <string name="symbol_weather_rainbow">Радуга</string>
+    <string name="symbol_weather_stars">Звёзды</string>
+    <string name="symbol_task_todo">Сделать</string>
+    <string name="symbol_task_doing">В работе</string>
+    <string name="symbol_task_done">Готово</string>
+    <string name="symbol_task_cancel">Отменено</string>
 </resources>

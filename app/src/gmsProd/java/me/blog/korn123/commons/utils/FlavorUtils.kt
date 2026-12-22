@@ -17,6 +17,7 @@ import me.blog.korn123.easydiary.helper.BUILDING_HOSPITAL
 import me.blog.korn123.easydiary.helper.BUILDING_MUSEUM
 import me.blog.korn123.easydiary.helper.BUILDING_TOWN_HALL
 import me.blog.korn123.easydiary.helper.BUILDING_TRAIN_STATION
+import me.blog.korn123.easydiary.helper.CommonSymbolItems
 import me.blog.korn123.easydiary.helper.DAILY_ACTIVITY
 import me.blog.korn123.easydiary.helper.DAILY_BUS
 import me.blog.korn123.easydiary.helper.DAILY_CANCEL
@@ -672,10 +673,10 @@ object FlavorUtils {
         val symbolMap = hashMapOf<Int, String>()
         val symbolArray =
             arrayOf(
-                *context.resources.getStringArray(R.array.weather_item_array),
+                *CommonSymbolItems.weatherItems(context).toTypedArray(),
                 *context.resources.getStringArray(R.array.emotion_item_array),
                 *context.resources.getStringArray(R.array.daily_item_array),
-                *context.resources.getStringArray(R.array.tasks_item_array),
+                *CommonSymbolItems.taskItems(context).toTypedArray(),
                 *context.resources.getStringArray(R.array.food_item_array),
                 *context.resources.getStringArray(R.array.leisure_item_array),
                 *context.resources.getStringArray(R.array.landscape_item_array),

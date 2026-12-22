@@ -1411,4 +1411,25 @@
     <string name="symbol_filter_picker_duplicate_guide_message">選択したシンボルはすでにフィルター一覧にあります。</string>
     <string name="photo_attached_option_message">この写真をどうしますか？</string>
     <string name="view">表示</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">選択しない</string>
+    <string name="symbol_weather_sunny">晴れ</string>
+    <string name="symbol_weather_cloud_and_sun">晴れ時々曇り</string>
+    <string name="symbol_weather_rain_drops">雨</string>
+    <string name="symbol_weather_snowing">雪</string>
+    <string name="symbol_weather_bolt">雷</string>
+    <string name="symbol_weather_moon">月</string>
+    <string name="symbol_weather_night_rain">夜の雨</string>
+    <string name="symbol_weather_dust">砂塵</string>
+    <string name="symbol_weather_dust_storm">砂嵐</string>
+    <string name="symbol_weather_temperature_l">低温</string>
+    <string name="symbol_weather_temperature_m">中温</string>
+    <string name="symbol_weather_temperature_h">高温</string>
+    <string name="symbol_weather_umbrella">傘</string>
+    <string name="symbol_weather_rainbow">虹</string>
+    <string name="symbol_weather_stars">星</string>
+    <string name="symbol_task_todo">やること</string>
+    <string name="symbol_task_doing">進行中</string>
+    <string name="symbol_task_done">完了</string>
+    <string name="symbol_task_cancel">キャンセル</string>
 </resources>

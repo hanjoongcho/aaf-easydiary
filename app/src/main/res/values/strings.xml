@@ -1411,4 +1411,25 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="symbol_filter_picker_duplicate_guide_message">The selected symbol already exists in the filter list.</string>
     <string name="photo_attached_option_message">What would you like to do with this photo?</string>
     <string name="view">View</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">Not selected</string>
+    <string name="symbol_weather_sunny">Sunny</string>
+    <string name="symbol_weather_cloud_and_sun">Cloud and Sun</string>
+    <string name="symbol_weather_rain_drops">Rain Drops</string>
+    <string name="symbol_weather_snowing">Snowing</string>
+    <string name="symbol_weather_bolt">Bolt</string>
+    <string name="symbol_weather_moon">Moon</string>
+    <string name="symbol_weather_night_rain">Night Rain</string>
+    <string name="symbol_weather_dust">Dust</string>
+    <string name="symbol_weather_dust_storm">Dust Storm</string>
+    <string name="symbol_weather_temperature_l">Low Temperature</string>
+    <string name="symbol_weather_temperature_m">Medium Temperature</string>
+    <string name="symbol_weather_temperature_h">High Temperature</string>
+    <string name="symbol_weather_umbrella">Umbrella</string>
+    <string name="symbol_weather_rainbow">Rainbow</string>
+    <string name="symbol_weather_stars">Stars</string>
+    <string name="symbol_task_todo">Todo</string>
+    <string name="symbol_task_doing">Doing</string>
+    <string name="symbol_task_done">Done</string>
+    <string name="symbol_task_cancel">Cancel</string>
 </resources>

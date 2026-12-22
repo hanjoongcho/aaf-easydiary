@@ -7,6 +7,7 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbol
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
 import me.blog.korn123.easydiary.extensions.getUncheckedSymbolItem
+import me.blog.korn123.easydiary.helper.CommonSymbolItems
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 
 /**
@@ -29,10 +30,12 @@ data class SymbolCategoryPage(
  * [CustomSymbolCategory], each with the built-in symbols of its array followed by the custom symbols stored under it,
  * and the `Recently used` page the editor builds from the symbols its diary list already carries.
  *
- * The built-in symbols come from the symbol arrays of the flavor (`weather_item_array` … `flag_item_array`), which
- * are looked up by name rather than through `R.array`, the way the rest of the symbol code reads them. Every tab
- * except `Weather` gets the empty symbol in front of its own items, because its array has the empty entry inside it;
- * and the `Custom` tab holds the empty symbol and nothing else until the user adds a picture.
+ * The built-in symbols of the Weather and Task tabs come from [CommonSymbolItems], whose labels are string resources
+ * in the main `strings.xml` of every locale. The other built-in symbols come from the symbol arrays of the flavor
+ * (`emotion_item_array` … `flag_item_array`), which are looked up by name rather than through `R.array`, the way the
+ * rest of the symbol code reads them. Every tab except `Weather` gets the empty symbol in front of its own items,
+ * because its list has the empty entry inside it; and the `Custom` tab holds the empty symbol and nothing else until
+ * the user adds a picture.
  *
  * @param customSymbols every stored custom symbol in sequence order, from the repository.
  * @param usedSymbolCountMap how often each symbol is used, for the `Recently used` page; an empty map leaves the page
@@ -56,10 +59,10 @@ object SymbolCategories {
     /** The resource name and the title of each tab, in the order of the pager. */
     private val CATEGORY_TABS =
         listOf(
-            Tab(CustomSymbolCategory.WEATHER, "weather_item_array", R.string.category_weather),
+            Tab(CustomSymbolCategory.WEATHER, CommonSymbolItems.WEATHER_ARRAY, R.string.category_weather),
             Tab(CustomSymbolCategory.EMOTION, "emotion_item_array", R.string.category_emotion),
             Tab(CustomSymbolCategory.DAILY, "daily_item_array", R.string.category_daily),
-            Tab(CustomSymbolCategory.TASKS, "tasks_item_array", R.string.category_tasks),
+            Tab(CustomSymbolCategory.TASKS, CommonSymbolItems.TASKS_ARRAY, R.string.category_tasks),
             Tab(CustomSymbolCategory.FOOD, "food_item_array", R.string.category_food),
             Tab(CustomSymbolCategory.LEISURE, "leisure_item_array", R.string.category_leisure),
             Tab(CustomSymbolCategory.LANDSCAPE, "landscape_item_array", R.string.category_landscape),
@@ -153,6 +156,8 @@ object SymbolCategories {
         context: Context,
         resourceName: String,
     ): List<DiarySymbol> {
+        val commonItems = CommonSymbolItems.itemsForArray(context, resourceName)
+        if (commonItems != null) return commonItems.map { DiarySymbol(it) }
         val resourceId = context.resources.getIdentifier(resourceName, "array", context.packageName)
         if (resourceId == 0) return listOf()
         return context.resources.getStringArray(resourceId).map { DiarySymbol(it) }

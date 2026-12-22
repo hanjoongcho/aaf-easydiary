@@ -1411,4 +1411,25 @@
     <string name="symbol_filter_picker_duplicate_guide_message">선택한 심벌이 이미 필터 목록에 있습니다.</string>
     <string name="photo_attached_option_message">이 사진으로 무엇을 할까요?</string>
     <string name="view">상세보기</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">선택안함</string>
+    <string name="symbol_weather_sunny">맑음</string>
+    <string name="symbol_weather_cloud_and_sun">구름과 해</string>
+    <string name="symbol_weather_rain_drops">비</string>
+    <string name="symbol_weather_snowing">눈</string>
+    <string name="symbol_weather_bolt">번개</string>
+    <string name="symbol_weather_moon">달</string>
+    <string name="symbol_weather_night_rain">밤비</string>
+    <string name="symbol_weather_dust">먼지</string>
+    <string name="symbol_weather_dust_storm">모래폭풍</string>
+    <string name="symbol_weather_temperature_l">낮은 기온</string>
+    <string name="symbol_weather_temperature_m">보통 기온</string>
+    <string name="symbol_weather_temperature_h">높은 기온</string>
+    <string name="symbol_weather_umbrella">우산</string>
+    <string name="symbol_weather_rainbow">무지개</string>
+    <string name="symbol_weather_stars">별</string>
+    <string name="symbol_task_todo">할 일</string>
+    <string name="symbol_task_doing">하는 중</string>
+    <string name="symbol_task_done">완료</string>
+    <string name="symbol_task_cancel">취소</string>
 </resources>
