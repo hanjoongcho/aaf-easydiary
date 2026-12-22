@@ -3,19 +3,27 @@
     android:height="48dp"
     android:viewportWidth="48"
     android:viewportHeight="48">
-    <path
-        android:pathData="M11.30,18.50 A6.20,6.20 0 1,0 23.70,18.50 A6.20,6.20 0 1,0 11.30,18.50 Z"
-        android:fillColor="#F59E0B"
-        />
-    <path
-        android:pathData="M9.27,23.25 L6.93,24.60 M9.27,13.75 L6.93,12.40 M17.50,9.00 L17.50,6.30 M25.73,13.75 L28.07,12.40 M25.73,23.25 L28.07,24.60 M17.50,28.00 L17.50,30.70"
-        android:strokeColor="#F59E0B"
-        android:strokeWidth="2.4"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        />
-    <path
-        android:pathData="M16.38,35.94 L36.62,35.94 C40.48,35.94 43.06,33.27 43.06,29.68 C43.06,26.28 40.58,23.70 37.17,23.43 C36.16,18.64 32.11,15.24 27.24,15.24 C21.81,15.24 17.30,19.29 16.75,24.53 C13.07,24.81 10.31,27.57 10.31,30.70 C10.31,33.73 12.98,35.94 16.38,35.94 Z"
-        android:fillColor="#94A3B8"
-        />
+    <group
+        android:pivotX="24"
+        android:pivotY="24"
+        android:scaleX="1.1497"
+        android:scaleY="1.1497"
+        android:translateX="-0.46"
+        android:translateY="3.967">
+        <path
+            android:pathData="M11.30,18.50 A6.20,6.20 0 1,0 23.70,18.50 A6.20,6.20 0 1,0 11.30,18.50 Z"
+            android:fillColor="#F59E0B"
+            />
+        <path
+            android:pathData="M9.27,23.25 L6.93,24.60 M9.27,13.75 L6.93,12.40 M17.50,9.00 L17.50,6.30 M25.73,13.75 L28.07,12.40 M25.73,23.25 L28.07,24.60 M17.50,28.00 L17.50,30.70"
+            android:strokeColor="#F59E0B"
+            android:strokeWidth="2.4"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            />
+        <path
+            android:pathData="M16.38,35.94 L36.62,35.94 C40.48,35.94 43.06,33.27 43.06,29.68 C43.06,26.28 40.58,23.70 37.17,23.43 C36.16,18.64 32.11,15.24 27.24,15.24 C21.81,15.24 17.30,19.29 16.75,24.53 C13.07,24.81 10.31,27.57 10.31,30.70 C10.31,33.73 12.98,35.94 16.38,35.94 Z"
+            android:fillColor="#94A3B8"
+            />
+    </group>
 </vector>
