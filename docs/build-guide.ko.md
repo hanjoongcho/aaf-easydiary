@@ -34,7 +34,7 @@
 
 ### 심벌과 아이콘 범위
 
-심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다. `foss`와 `gmsDev`는 날씨 벡터 15종을 `app/src/weatherCommon/res` 소스셋에서 함께 쓰고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘을 그대로 씁니다.
+심벌 그림의 범위는 플레이버마다 다릅니다. 심벌 번호를 드로어블로 바꾸는 `FlavorUtils.sequenceToSymbolResourceId()`와, 심벌 선택기의 나머지 갈래를 만드는 `res/values/arrays_symbol.xml`이 플레이버별 소스 세트에 따로 있기 때문입니다. 날씨·할 일 심벌의 라벨은 모든 플레이버가 `app/src/main/res/values*/strings.xml`의 `symbol_*` 문자열에서 `CommonSymbolItems`를 거쳐 함께 읽으므로, `foss`와 `gmsDev`에는 `arrays_symbol.xml`이 없습니다. `foss`와 `gmsDev`는 날씨 벡터 15종을 `app/src/weatherCommon/res` 소스셋에서 함께 쓰고, `gmsProd`·`lab`은 기존 Flaticon 날씨 아이콘을 그대로 씁니다.
 
 | | `gmsProd`·`lab` | `gmsDev` | `foss` |
 | --- | --- | --- | --- |

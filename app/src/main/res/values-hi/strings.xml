@@ -1411,4 +1411,25 @@
     <string name="symbol_filter_picker_duplicate_guide_message">चुना गया प्रतीक पहले से ही फ़िल्टर सूची में मौजूद है।</string>
     <string name="photo_attached_option_message">आप इस फ़ोटो के साथ क्या करना चाहेंगे?</string>
     <string name="view">देखें</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">चयनित नहीं</string>
+    <string name="symbol_weather_sunny">धूप</string>
+    <string name="symbol_weather_cloud_and_sun">बादल और धूप</string>
+    <string name="symbol_weather_rain_drops">बारिश</string>
+    <string name="symbol_weather_snowing">बर्फ़बारी</string>
+    <string name="symbol_weather_bolt">बिजली</string>
+    <string name="symbol_weather_moon">चाँद</string>
+    <string name="symbol_weather_night_rain">रात की बारिश</string>
+    <string name="symbol_weather_dust">धूल</string>
+    <string name="symbol_weather_dust_storm">धूल का तूफ़ान</string>
+    <string name="symbol_weather_temperature_l">कम तापमान</string>
+    <string name="symbol_weather_temperature_m">सामान्य तापमान</string>
+    <string name="symbol_weather_temperature_h">अधिक तापमान</string>
+    <string name="symbol_weather_umbrella">छाता</string>
+    <string name="symbol_weather_rainbow">इंद्रधनुष</string>
+    <string name="symbol_weather_stars">तारे</string>
+    <string name="symbol_task_todo">करना है</string>
+    <string name="symbol_task_doing">चल रहा है</string>
+    <string name="symbol_task_done">पूरा हुआ</string>
+    <string name="symbol_task_cancel">रद्द</string>
 </resources>

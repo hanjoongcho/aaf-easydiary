@@ -34,7 +34,7 @@ Each flavor has `debug` and `release` build types, so the variants are `gmsProdR
 
 ### Symbol and icon scope
 
-The symbol artwork differs by flavor, because the two files involved live in each flavor's source set: `FlavorUtils.sequenceToSymbolResourceId()`, which turns a symbol number into a drawable, and `res/values/arrays_symbol.xml`, which builds the categories of the symbol picker. `foss` and `gmsDev` share their fifteen weather vectors from the `app/src/weatherCommon/res` source set, while `gmsProd` and `lab` keep the existing Flaticon weather icons.
+The symbol artwork differs by flavor, because the two files involved live in each flavor's source set: `FlavorUtils.sequenceToSymbolResourceId()`, which turns a symbol number into a drawable, and `res/values/arrays_symbol.xml`, which builds the categories of the symbol picker. The labels of the Weather and Task symbols are shared by every flavor and come from the `symbol_*` strings in `app/src/main/res/values*/strings.xml` through `CommonSymbolItems`, so `foss` and `gmsDev` have no `arrays_symbol.xml` of their own. `foss` and `gmsDev` share their fifteen weather vectors from the `app/src/weatherCommon/res` source set, while `gmsProd` and `lab` keep the existing Flaticon weather icons.
 
 | | `gmsProd`, `lab` | `gmsDev` | `foss` |
 | --- | --- | --- | --- |

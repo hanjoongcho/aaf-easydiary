@@ -1411,4 +1411,25 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="symbol_filter_picker_duplicate_guide_message">El símbolo seleccionado ya existe en la lista de filtros.</string>
     <string name="photo_attached_option_message">¿Qué quieres hacer con esta foto?</string>
     <string name="view">Ver</string>
+    <!-- Diary symbol: common labels shared by every flavor (weather symbols and task symbols) -->
+    <string name="symbol_not_selected">No seleccionado</string>
+    <string name="symbol_weather_sunny">Soleado</string>
+    <string name="symbol_weather_cloud_and_sun">Nubes y sol</string>
+    <string name="symbol_weather_rain_drops">Lluvia</string>
+    <string name="symbol_weather_snowing">Nieve</string>
+    <string name="symbol_weather_bolt">Rayo</string>
+    <string name="symbol_weather_moon">Luna</string>
+    <string name="symbol_weather_night_rain">Lluvia nocturna</string>
+    <string name="symbol_weather_dust">Polvo</string>
+    <string name="symbol_weather_dust_storm">Tormenta de polvo</string>
+    <string name="symbol_weather_temperature_l">Temperatura baja</string>
+    <string name="symbol_weather_temperature_m">Temperatura media</string>
+    <string name="symbol_weather_temperature_h">Temperatura alta</string>
+    <string name="symbol_weather_umbrella">Paraguas</string>
+    <string name="symbol_weather_rainbow">Arcoíris</string>
+    <string name="symbol_weather_stars">Estrellas</string>
+    <string name="symbol_task_todo">Por hacer</string>
+    <string name="symbol_task_doing">En curso</string>
+    <string name="symbol_task_done">Hecho</string>
+    <string name="symbol_task_cancel">Cancelado</string>
 </resources>

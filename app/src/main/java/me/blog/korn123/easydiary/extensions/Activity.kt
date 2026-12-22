@@ -69,6 +69,7 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
+import me.blog.korn123.easydiary.helper.CommonSymbolItems
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
 import me.blog.korn123.easydiary.helper.EXECUTION_MODE_ACCESS_FROM_OUTSIDE
 import me.blog.korn123.easydiary.helper.FingerprintLockConstants
@@ -698,10 +699,7 @@ suspend fun Activity.openFeelingSymbolDialog(
     }
 }
 
-fun Context.getUncheckedSymbolItem(): String {
-    val resourceId = resources.getIdentifier("weather_item_array", "array", packageName)
-    return if (resourceId != 0) resources.getStringArray(resourceId)[0] else "-1|N/A"
-}
+fun Context.getUncheckedSymbolItem(): String = CommonSymbolItems.notSelectedItem(this)
 
 fun Activity.openGridSettingDialog(
     rootView: ViewGroup,
