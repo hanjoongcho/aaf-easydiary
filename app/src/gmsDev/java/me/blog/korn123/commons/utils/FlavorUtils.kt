@@ -32,6 +32,11 @@ object FlavorUtils {
             WEATHER_STARS -> R.drawable.ic_stars_2
             WEATHER_MOON -> R.drawable.ic_moon_9
             WEATHER_NIGHT_RAIN -> R.drawable.ic_night_rain
+            WEATHER_TEMPERATURE_L -> R.drawable.ic_temperature_2
+            WEATHER_TEMPERATURE_M -> R.drawable.ic_temperature_1
+            WEATHER_TEMPERATURE_H -> R.drawable.ic_temperature
+            WEATHER_DUST -> R.drawable.ic_dust
+            WEATHER_DUST_STORM -> R.drawable.ic_dust_storm
             DAILY_TODO -> R.drawable.ic_todo
             DAILY_DOING -> R.drawable.ic_doing
             DAILY_DONE -> R.drawable.ic_done
