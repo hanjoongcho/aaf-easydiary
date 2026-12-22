@@ -18,6 +18,7 @@ import me.blog.korn123.easydiary.helper.BUILDING_MUSEUM
 import me.blog.korn123.easydiary.helper.BUILDING_TOWN_HALL
 import me.blog.korn123.easydiary.helper.BUILDING_TRAIN_STATION
 import me.blog.korn123.easydiary.helper.CommonSymbolItems
+import me.blog.korn123.easydiary.helper.GmsProdSymbolItems
 import me.blog.korn123.easydiary.helper.DAILY_ACTIVITY
 import me.blog.korn123.easydiary.helper.DAILY_BUS
 import me.blog.korn123.easydiary.helper.DAILY_CANCEL
@@ -674,8 +675,8 @@ object FlavorUtils {
         val symbolArray =
             arrayOf(
                 *CommonSymbolItems.weatherItems(context).toTypedArray(),
-                *context.resources.getStringArray(R.array.emotion_item_array),
-                *context.resources.getStringArray(R.array.daily_item_array),
+                *GmsProdSymbolItems.emotionItems(context).toTypedArray(),
+                *GmsProdSymbolItems.dailyItems(context).toTypedArray(),
                 *CommonSymbolItems.taskItems(context).toTypedArray(),
                 *context.resources.getStringArray(R.array.food_item_array),
                 *context.resources.getStringArray(R.array.leisure_item_array),
@@ -694,4 +695,10 @@ object FlavorUtils {
         symbolMap.putAll(CustomSymbolCache.descriptions())
         return symbolMap
     }
+
+    /** The Emotion and Daily items [GmsProdSymbolItems] builds, or `null` for a category the flavor's arrays hold. */
+    fun symbolItemsForArray(
+        context: Context,
+        resourceName: String,
+    ): List<String>? = GmsProdSymbolItems.itemsForArray(context, resourceName)
 }

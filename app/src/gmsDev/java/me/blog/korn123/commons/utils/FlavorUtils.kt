@@ -88,4 +88,10 @@ object FlavorUtils {
         symbolMap.putAll(CustomSymbolCache.descriptions())
         return symbolMap
     }
+
+    /** This flavor has no string-resource symbol category beyond [CommonSymbolItems], so the arrays hold them all. */
+    fun symbolItemsForArray(
+        context: Context,
+        resourceName: String,
+    ): List<String>? = null
 }

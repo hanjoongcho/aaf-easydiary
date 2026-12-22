@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.presentation.symbol
 
 import android.content.Context
+import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.commons.utils.FlavorUtils.getDiarySymbolMap
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbol
@@ -31,11 +32,12 @@ data class SymbolCategoryPage(
  * and the `Recently used` page the editor builds from the symbols its diary list already carries.
  *
  * The built-in symbols of the Weather and Task tabs come from [CommonSymbolItems], whose labels are string resources
- * in the main `strings.xml` of every locale. The other built-in symbols come from the symbol arrays of the flavor
- * (`emotion_item_array` … `flag_item_array`), which are looked up by name rather than through `R.array`, the way the
- * rest of the symbol code reads them. Every tab except `Weather` gets the empty symbol in front of its own items,
- * because its list has the empty entry inside it; and the `Custom` tab holds the empty symbol and nothing else until
- * the user adds a picture.
+ * in the main `strings.xml` of every locale. The Emotion and Daily tabs of `gmsProd` and `lab` read the items the
+ * flavor's `FlavorUtils.symbolItemsForArray` builds from the `gmsProd` `strings.xml`. The other built-in symbols come
+ * from the symbol arrays of the flavor (`food_item_array` … `flag_item_array`), which are looked up by name rather
+ * than through `R.array`, the way the rest of the symbol code reads them. Every tab except `Weather` gets the empty
+ * symbol in front of its own items, because its list has the empty entry inside it; and the `Custom` tab holds the
+ * empty symbol and nothing else until the user adds a picture.
  *
  * @param customSymbols every stored custom symbol in sequence order, from the repository.
  * @param usedSymbolCountMap how often each symbol is used, for the `Recently used` page; an empty map leaves the page
@@ -158,6 +160,8 @@ object SymbolCategories {
     ): List<DiarySymbol> {
         val commonItems = CommonSymbolItems.itemsForArray(context, resourceName)
         if (commonItems != null) return commonItems.map { DiarySymbol(it) }
+        val flavorItems = FlavorUtils.symbolItemsForArray(context, resourceName)
+        if (flavorItems != null) return flavorItems.map { DiarySymbol(it) }
         val resourceId = context.resources.getIdentifier(resourceName, "array", context.packageName)
         if (resourceId == 0) return listOf()
         return context.resources.getStringArray(resourceId).map { DiarySymbol(it) }
