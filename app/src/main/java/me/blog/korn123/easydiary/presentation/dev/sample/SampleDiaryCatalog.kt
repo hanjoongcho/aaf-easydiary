@@ -71,9 +71,9 @@ enum class SampleDiaryLocale(
 /**
  * The built-in symbols a catalog may use, and the weather each weather symbol stands for.
  *
- * Only the symbols that every flavor's symbol arrays ship are listed. `app/src/foss/res/values/arrays_symbol.xml`
- * holds the weather array and the tasks array and nothing else, so a catalog written with, say, the food symbols
- * would draw an icon in the GMS build and fail to draw one in the FOSS build.
+ * Only the symbols that every flavor ships are listed: the Weather and Tasks symbols of `CommonSymbolItems`, whose
+ * labels are in the main `strings.xml`. A catalog written with, say, the food symbols would draw an icon in the GMS
+ * build and fail to draw one in the FOSS build.
  */
 object SampleDiarySymbols {
     const val SUNNY = 1

@@ -101,7 +101,7 @@ object FlavorUtils {
         return symbolMap
     }
 
-    /** This flavor has no string-resource symbol category beyond [CommonSymbolItems], so the arrays hold them all. */
+    /** This flavor ships only [CommonSymbolItems] (Weather and Tasks), so no other category name resolves here. */
     fun symbolItemsForArray(
         context: Context,
         resourceName: String,
