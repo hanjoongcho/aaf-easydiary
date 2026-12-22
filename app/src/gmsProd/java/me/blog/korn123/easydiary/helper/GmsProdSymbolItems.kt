@@ -4,12 +4,13 @@ import android.content.Context
 import me.blog.korn123.easydiary.R
 
 /**
- * The built-in symbols only `gmsProd` and `lab` offer: Emotion, Daily, Food, Leisure and Landscape (issue #514).
+ * The built-in symbols only `gmsProd` and `lab` offer: Emotion, Daily, Food, Leisure, Landscape, Symbol and Flag
+ * (issue #514).
  *
- * Their labels are string resources in the `gmsProd` `strings.xml` of every locale rather than entries of
- * `arrays_symbol.xml`, so the picker, the statistics, the PDF export and the filter picker show the same localized
- * names from one source. The other flavors do not ship these categories, which is why the resources stay out of
- * `main`.
+ * Their labels are string resources in the `gmsProd` `strings.xml` of every locale rather than entries of the old
+ * `arrays_symbol.xml` files that Phases 1 to 4 removed, so the picker, the statistics, the PDF export and the filter
+ * picker show the same localized names from one source. The other flavors do not ship these categories, which is why
+ * the resources stay out of `main`.
  *
  * An item is written as `sequence|description`, the form [me.blog.korn123.easydiary.domain.model.DiarySymbol] splits.
  * The numbers are what a diary stores, so they are fixed here and only the text after the separator changes with the
@@ -33,6 +34,12 @@ object GmsProdSymbolItems {
 
     /** The array name the Landscape tab used before its labels moved to the `gmsProd` `strings.xml`. */
     const val LANDSCAPE_ARRAY = "landscape_item_array"
+
+    /** The array name the Symbol tab used before its labels moved to the `gmsProd` `strings.xml`. */
+    const val SYMBOL_ARRAY = "symbol_item_array"
+
+    /** The array name the Flag tab used before its labels moved to the `gmsProd` `strings.xml`. */
+    const val FLAG_ARRAY = "flag_item_array"
 
     private val emotionLabels: List<Pair<Int, Int?>> =
         listOf(
@@ -234,6 +241,112 @@ object GmsProdSymbolItems {
             BUILDING_TRAIN_STATION to R.string.symbol_landscape_214,
         )
 
+    private val symbolLabels: List<Pair<Int, Int?>> =
+        listOf(
+            SYMBOL_YOUTUBE to R.string.symbol_symbol_350,
+            SYMBOL_NETFLIX to R.string.symbol_symbol_370,
+            SYMBOL_DROPBOX to R.string.symbol_symbol_351,
+            SYMBOL_ANDROID to R.string.symbol_symbol_355,
+            SYMBOL_JAVA to R.string.symbol_symbol_368,
+            SYMBOL_JAVASCRIPT to R.string.symbol_symbol_372,
+            SYMBOL_HTML5 to R.string.symbol_symbol_353,
+            SYMBOL_UBUNTU to R.string.symbol_symbol_367,
+            SYMBOL_LINUX to R.string.symbol_symbol_366,
+            SYMBOL_GIT to R.string.symbol_symbol_371,
+            SYMBOL_GITHUB to R.string.symbol_symbol_365,
+            SYMBOL_REDDIT to R.string.symbol_symbol_361,
+            SYMBOL_SNAPCHAT to R.string.symbol_symbol_354,
+            SYMBOL_LINKEDIN to R.string.symbol_symbol_356,
+            SYMBOL_FACEBOOK to R.string.symbol_symbol_359,
+            SYMBOL_TRELLO to R.string.symbol_symbol_362,
+            SYMBOL_SLIDESHARE to R.string.symbol_symbol_369,
+            SYMBOL_INSTAGRAM to R.string.symbol_symbol_358,
+            SYMBOL_PAYPAL to R.string.symbol_symbol_352,
+            SYMBOL_TWITTER to R.string.symbol_symbol_357,
+            SYMBOL_FLICKR to R.string.symbol_symbol_360,
+            SYMBOL_QUORA to R.string.symbol_symbol_363,
+            SYMBOL_LINE to R.string.symbol_symbol_364,
+            SYMBOL_GOOGLE_CALENDAR to R.string.symbol_symbol_373,
+        )
+
+    private val flagLabels: List<Pair<Int, Int?>> =
+        listOf(
+            FLAG_MAURITIUS to R.string.symbol_flag_450,
+            FLAG_AUSTRIA to R.string.symbol_flag_452,
+            FLAG_OMAN to R.string.symbol_flag_453,
+            FLAG_ETHIOPIA to R.string.symbol_flag_454,
+            FLAG_TANZANIA to R.string.symbol_flag_455,
+            FLAG_NICARAGUA to R.string.symbol_flag_456,
+            FLAG_ESTONIA to R.string.symbol_flag_457,
+            FLAG_UGANDA to R.string.symbol_flag_458,
+            FLAG_SLOVENIA to R.string.symbol_flag_459,
+            FLAG_ZIMBABWE to R.string.symbol_flag_460,
+            FLAG_SAO_TOME_AND_PRINCE to R.string.symbol_flag_461,
+            FLAG_ITALY to R.string.symbol_flag_462,
+            FLAG_WALES to R.string.symbol_flag_463,
+            FLAG_EL_SALVADOR to R.string.symbol_flag_464,
+            FLAG_NEPAL to R.string.symbol_flag_465,
+            FLAG_CHRISTMAS_ISLAND to R.string.symbol_flag_466,
+            FLAG_LEBANON to R.string.symbol_flag_467,
+            FLAG_CEUTA to R.string.symbol_flag_468,
+            FLAG_IRAQ to R.string.symbol_flag_469,
+            FLAG_COOK_ISLAND to R.string.symbol_flag_470,
+            FLAG_SYRIA to R.string.symbol_flag_471,
+            FLAG_COCOS_ISLAND to R.string.symbol_flag_472,
+            FLAG_HONDURAS to R.string.symbol_flag_473,
+            FLAG_ANGUILLA to R.string.symbol_flag_474,
+            FLAG_QATAR to R.string.symbol_flag_475,
+            FLAG_AMERICAN_SAMOA to R.string.symbol_flag_476,
+            FLAG_PUERTO_RICO to R.string.symbol_flag_477,
+            FLAG_COMOROS to R.string.symbol_flag_478,
+            FLAG_NORTH_KOREA to R.string.symbol_flag_479,
+            FLAG_CHINA to R.string.symbol_flag_483,
+            FLAG_SCOTLAND to R.string.symbol_flag_504,
+            FLAG_JAPAN to R.string.symbol_flag_512,
+            FLAG_ICELAND to R.string.symbol_flag_529,
+            FLAG_SLOVAKIA to R.string.symbol_flag_540,
+            FLAG_SOUTH_KOREA to R.string.symbol_flag_543,
+            FLAG_PAKISTAN to R.string.symbol_flag_549,
+            FLAG_CAMEROON to R.string.symbol_flag_554,
+            FLAG_HUNGARY to R.string.symbol_flag_564,
+            FLAG_MALAYSIA to R.string.symbol_flag_567,
+            FLAG_NEW_ZEALAND to R.string.symbol_flag_570,
+            FLAG_SPAIN to R.string.symbol_flag_577,
+            FLAG_CHILE to R.string.symbol_flag_580,
+            FLAG_SAUDI_ARABIA to R.string.symbol_flag_582,
+            FLAG_IRAN to R.string.symbol_flag_585,
+            FLAG_NORWAY to R.string.symbol_flag_592,
+            FLAG_UKRAINE to R.string.symbol_flag_594,
+            FLAG_CZECH_REPUBLIC to R.string.symbol_flag_598,
+            FLAG_CUBA to R.string.symbol_flag_602,
+            FLAG_SWAZILAND to R.string.symbol_flag_603,
+            FLAG_GERMANY to R.string.symbol_flag_611,
+            FLAG_BELGIUM to R.string.symbol_flag_614,
+            FLAG_MOROCCO to R.string.symbol_flag_615,
+            FLAG_GREECE to R.string.symbol_flag_619,
+            FLAG_DENMARK to R.string.symbol_flag_623,
+            FLAG_COLOMBIA to R.string.symbol_flag_626,
+            FLAG_IRELAND to R.string.symbol_flag_628,
+            FLAG_SWEDEN to R.string.symbol_flag_633,
+            FLAG_PHILIPPINES to R.string.symbol_flag_641,
+            FLAG_FRANCE to R.string.symbol_flag_644,
+            FLAG_ARGENTINA to R.string.symbol_flag_647,
+            FLAG_SWITZERLAND to R.string.symbol_flag_654,
+            FLAG_INDONESIA to R.string.symbol_flag_658,
+            FLAG_POLAND to R.string.symbol_flag_660,
+            FLAG_ENGLAND to R.string.symbol_flag_665,
+            FLAG_TURKEY to R.string.symbol_flag_667,
+            FLAG_UNITED_STATES to R.string.symbol_flag_675,
+            FLAG_AUSTRALIA to R.string.symbol_flag_683,
+            FLAG_CANADA to R.string.symbol_flag_692,
+            FLAG_INDIA to R.string.symbol_flag_695,
+            FLAG_RUSSIA to R.string.symbol_flag_697,
+            FLAG_MEXICO to R.string.symbol_flag_701,
+            FLAG_BRAZIL to R.string.symbol_flag_704,
+            FLAG_UNITED_KINGDOM to R.string.symbol_flag_709,
+            FLAG_THAILAND to R.string.symbol_flag_710,
+        )
+
     /** The Emotion items in the order of the grid. */
     fun emotionItems(context: Context): List<String> = itemsOf(context, emotionLabels)
 
@@ -249,9 +362,15 @@ object GmsProdSymbolItems {
     /** The Landscape items in the order of the grid. */
     fun landscapeItems(context: Context): List<String> = itemsOf(context, landscapeLabels)
 
+    /** The Symbol items in the order of the grid. */
+    fun symbolItems(context: Context): List<String> = itemsOf(context, symbolLabels)
+
+    /** The Flag items in the order of the grid. */
+    fun flagItems(context: Context): List<String> = itemsOf(context, flagLabels)
+
     /**
-     * The items of an Emotion, Daily, Food, Leisure or Landscape category when [resourceName] is one of the array names
-     * the picker asks for by name, or `null` when the flavor's own arrays hold the category.
+     * The items of an Emotion, Daily, Food, Leisure, Landscape, Symbol or Flag category when [resourceName] is one of
+     * the array names the picker asks for by name, or `null` for a name this flavor does not own.
      */
     fun itemsForArray(
         context: Context,
@@ -263,6 +382,8 @@ object GmsProdSymbolItems {
             FOOD_ARRAY -> foodItems(context)
             LEISURE_ARRAY -> leisureItems(context)
             LANDSCAPE_ARRAY -> landscapeItems(context)
+            SYMBOL_ARRAY -> symbolItems(context)
+            FLAG_ARRAY -> flagItems(context)
             else -> null
         }
 
