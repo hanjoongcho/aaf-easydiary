@@ -4,7 +4,7 @@ import android.content.Context
 import me.blog.korn123.easydiary.R
 
 /**
- * The built-in symbols only `gmsProd` and `lab` offer: Emotion and Daily (issue #514).
+ * The built-in symbols only `gmsProd` and `lab` offer: Emotion, Daily, Food, Leisure and Landscape (issue #514).
  *
  * Their labels are string resources in the `gmsProd` `strings.xml` of every locale rather than entries of
  * `arrays_symbol.xml`, so the picker, the statistics, the PDF export and the filter picker show the same localized
@@ -15,8 +15,8 @@ import me.blog.korn123.easydiary.R
  * The numbers are what a diary stores, so they are fixed here and only the text after the separator changes with the
  * locale. The order is the order of the grids the picker showed before the labels moved out of the arrays.
  *
- * Four entries have no label in every locale (`116`, `117`, `90` and `91`); they keep an empty description, the way
- * the arrays held them.
+ * Eleven entries have no label in every locale (`116`, `117`, `90`, `91`, `258`, `259`, `261`, `263`, `265`, `269`
+ * and `276`); they keep an empty description, the way the arrays held them.
  */
 object GmsProdSymbolItems {
     /** The array name the Emotion tab used before its labels moved to the `gmsProd` `strings.xml`. */
@@ -24,6 +24,15 @@ object GmsProdSymbolItems {
 
     /** The array name the Daily tab used before its labels moved to the `gmsProd` `strings.xml`. */
     const val DAILY_ARRAY = "daily_item_array"
+
+    /** The array name the Food tab used before its labels moved to the `gmsProd` `strings.xml`. */
+    const val FOOD_ARRAY = "food_item_array"
+
+    /** The array name the Leisure tab used before its labels moved to the `gmsProd` `strings.xml`. */
+    const val LEISURE_ARRAY = "leisure_item_array"
+
+    /** The array name the Landscape tab used before its labels moved to the `gmsProd` `strings.xml`. */
+    const val LANDSCAPE_ARRAY = "landscape_item_array"
 
     private val emotionLabels: List<Pair<Int, Int?>> =
         listOf(
@@ -129,15 +138,120 @@ object GmsProdSymbolItems {
             DAILY_NO_SMOKING to null,
         )
 
+    private val foodLabels: List<Pair<Int, Int?>> =
+        listOf(
+            FOOD_LOBSTER to R.string.symbol_food_278,
+            FOOD_FRIED_CHICKEN to R.string.symbol_food_267,
+            FOOD_CHEESE to R.string.symbol_food_279,
+            FOOD_PIZZA to R.string.symbol_food_275,
+            FOOD_BURGER to R.string.symbol_food_250,
+            FOOD_SANDWICH to R.string.symbol_food_251,
+            FOOD_STEAK to R.string.symbol_food_252,
+            FOOD_GRILL to R.string.symbol_food_274,
+            FOOD_RICE to R.string.symbol_food_266,
+            FOOD_FRIED_RICE to R.string.symbol_food_273,
+            FOOD_SOUP to R.string.symbol_food_270,
+            FOOD_SOUP02 to R.string.symbol_food_277,
+            FOOD_CURRY to R.string.symbol_food_271,
+            FOOD_NOODLES to R.string.symbol_food_272,
+            FOOD_SUSHI to R.string.symbol_food_264,
+            FOOD_PIE to R.string.symbol_food_253,
+            FOOD_CAKE to R.string.symbol_food_260,
+            FOOD_CAKE_1 to R.string.symbol_food_268,
+            FOOD_SALAD to R.string.symbol_food_256,
+            FOOD_BAGUETTE to R.string.symbol_food_257,
+            FOOD_FEEDING_BOTTLE to R.string.symbol_food_262,
+            DAILY_COFFEE to R.string.symbol_food_57,
+            FOOD_WATER to R.string.symbol_food_254,
+            FOOD_MILK to R.string.symbol_food_255,
+            FOOD_BEVERAGE07 to null,
+            FOOD_BEVERAGE03 to null,
+            FOOD_BEVERAGE04 to null,
+            FOOD_BEVERAGE05 to null,
+            FOOD_BEVERAGE01 to null,
+            FOOD_BEVERAGE06 to null,
+            FOOD_BEVERAGE02 to null,
+            DAILY_VITAMINS to R.string.symbol_food_43,
+        )
+
+    private val leisureLabels: List<Pair<Int, Int?>> =
+        listOf(
+            LEISURE_TRIP to R.string.symbol_leisure_334,
+            LEISURE_PLAYGROUND to R.string.symbol_leisure_335,
+            LEISURE_BICYCLE to R.string.symbol_leisure_330,
+            LEISURE_FRIENDS_1 to R.string.symbol_leisure_331,
+            LEISURE_FRIENDS_2 to R.string.symbol_leisure_332,
+            LEISURE_FRIENDS_3 to R.string.symbol_leisure_333,
+            LEISURE_PARTY to R.string.symbol_leisure_321,
+            DAILY_GAME_PAD to R.string.symbol_leisure_44,
+            LEISURE_PICNIC to R.string.symbol_leisure_300,
+            LEISURE_MOVIE to R.string.symbol_leisure_301,
+            LEISURE_TELEVISION to R.string.symbol_leisure_310,
+            LEISURE_VIDEO_PLAYER to R.string.symbol_leisure_320,
+            LEISURE_DOCUMENTARY to R.string.symbol_leisure_329,
+            LEISURE_HIKING to R.string.symbol_leisure_302,
+            LEISURE_READING to R.string.symbol_leisure_303,
+            LEISURE_NAP to R.string.symbol_leisure_304,
+            LEISURE_PARK to R.string.symbol_leisure_305,
+            LEISURE_FISHING to R.string.symbol_leisure_306,
+            LEISURE_FESTIVAL to R.string.symbol_leisure_307,
+            LEISURE_HAIR_SALON to R.string.symbol_leisure_308,
+            LEISURE_HAIR_SALON_1 to R.string.symbol_leisure_309,
+            LEISURE_TRAINING to R.string.symbol_leisure_328,
+            LEISURE_GOLF to R.string.symbol_leisure_326,
+            LEISURE_SPORTS_1 to R.string.symbol_leisure_323,
+            LEISURE_SPORTS_2 to R.string.symbol_leisure_324,
+            LEISURE_WALKING to R.string.symbol_leisure_327,
+            LEISURE_RUNNING to R.string.symbol_leisure_325,
+            LEISURE_STRETCHING to R.string.symbol_leisure_322,
+            LEISURE_BASEBALL to R.string.symbol_leisure_311,
+            LEISURE_BASKETBALL_M to R.string.symbol_leisure_312,
+            LEISURE_BASKETBALL_W to R.string.symbol_leisure_313,
+            LEISURE_FOOTBALL_M to R.string.symbol_leisure_314,
+            LEISURE_FOOTBALL_W to R.string.symbol_leisure_315,
+            LEISURE_SWIMMING_M to R.string.symbol_leisure_316,
+            LEISURE_SWIMMING_W to R.string.symbol_leisure_317,
+            LEISURE_TENNIS_M to R.string.symbol_leisure_318,
+            LEISURE_TENNIS_W to R.string.symbol_leisure_319,
+        )
+
+    private val landscapeLabels: List<Pair<Int, Int?>> =
+        listOf(
+            LANDSCAPE_BEACH to R.string.symbol_landscape_200,
+            LANDSCAPE_BRIDGE to R.string.symbol_landscape_201,
+            LANDSCAPE_CAPE to R.string.symbol_landscape_202,
+            LANDSCAPE_CASTLE to R.string.symbol_landscape_203,
+            LANDSCAPE_CITYSCAPE to R.string.symbol_landscape_204,
+            LANDSCAPE_DESERT to R.string.symbol_landscape_205,
+            LANDSCAPE_DESERT_1 to R.string.symbol_landscape_206,
+            LANDSCAPE_FIELDS to R.string.symbol_landscape_207,
+            LANDSCAPE_FIELDS_1 to R.string.symbol_landscape_208,
+            LANDSCAPE_FOREST to R.string.symbol_landscape_209,
+            BUILDING_APARTMENT to R.string.symbol_landscape_210,
+            BUILDING_HOSPITAL to R.string.symbol_landscape_211,
+            BUILDING_MUSEUM to R.string.symbol_landscape_212,
+            BUILDING_TOWN_HALL to R.string.symbol_landscape_213,
+            BUILDING_TRAIN_STATION to R.string.symbol_landscape_214,
+        )
+
     /** The Emotion items in the order of the grid. */
     fun emotionItems(context: Context): List<String> = itemsOf(context, emotionLabels)
 
     /** The Daily items in the order of the grid. */
     fun dailyItems(context: Context): List<String> = itemsOf(context, dailyLabels)
 
+    /** The Food items in the order of the grid. */
+    fun foodItems(context: Context): List<String> = itemsOf(context, foodLabels)
+
+    /** The Leisure items in the order of the grid. */
+    fun leisureItems(context: Context): List<String> = itemsOf(context, leisureLabels)
+
+    /** The Landscape items in the order of the grid. */
+    fun landscapeItems(context: Context): List<String> = itemsOf(context, landscapeLabels)
+
     /**
-     * The items of an Emotion or Daily category when [resourceName] is one of the array names the picker asks for by
-     * name, or `null` when the flavor's own arrays hold the category.
+     * The items of an Emotion, Daily, Food, Leisure or Landscape category when [resourceName] is one of the array names
+     * the picker asks for by name, or `null` when the flavor's own arrays hold the category.
      */
     fun itemsForArray(
         context: Context,
@@ -146,6 +260,9 @@ object GmsProdSymbolItems {
         when (resourceName) {
             EMOTION_ARRAY -> emotionItems(context)
             DAILY_ARRAY -> dailyItems(context)
+            FOOD_ARRAY -> foodItems(context)
+            LEISURE_ARRAY -> leisureItems(context)
+            LANDSCAPE_ARRAY -> landscapeItems(context)
             else -> null
         }
 
