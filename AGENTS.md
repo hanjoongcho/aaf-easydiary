@@ -20,6 +20,7 @@ Those documents sit on two levels, and only the first one is the source:
 | `README.md`, `README_ko.md` | English and Korean README: what the app is, features, previews, downloads, translation credits |
 | `CONTRIBUTING.md` | Contribution rules: `develop` as the pull-request target, the 13 locales, the version literals in `defaultConfig`, tests, bug reports |
 | `docs/build-guide.en.md`, `docs/build-guide.ko.md` | Build guide in English and Korean: requirements, the four flavors and their symbol/icon scope, signing, the FOSS and GMS build commands, tests, CI, the Room schema workflow, troubleshooting |
+| `docs/architecture.en.md`, `docs/architecture.ko.md` | Architecture and Compose component overview in English and Korean: source sets and flavors, package structure, Jetpack Compose components, XML and Compose hybrid status |
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/adr/README.en.md` and `docs/adr/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
 | `docs/faq/faq_en.md`, `docs/faq/faq_ko.md`, `docs/faq/faq_zh_rcn.md` | FAQ text in English, Korean and Simplified Chinese, which the released app reads from `master` through its `faq_url` strings |
