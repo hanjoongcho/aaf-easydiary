@@ -123,34 +123,33 @@ class SettingsActivity : BaseSettingsActivity() {
         showGooglePageIfRequested(intent)
     }
 
-    override fun manualUrl(): String =
+    /**
+     * The manual file (docs/manual/settings/<slug>.<ko|en>.md) for the page on screen, in this flavor's page order.
+     */
+    override fun manualSlug(): String =
         when (currentPosition) {
-            0 -> {
-                getString(R.string.user_manual_url_basic)
-            }
+            0 -> "basic-settings"
+            1 -> "font-settings"
+            2 -> "lock-settings"
+            3 -> "backup-and-restore-gms"
+            4 -> "backup-and-restore-device"
+            5 -> "schedule-settings"
+            else -> "application-information"
+        }
 
-            1 -> {
-                getString(R.string.user_manual_url_font)
-            }
-
-            2 -> {
-                getString(R.string.user_manual_url_lock)
-            }
-
-            3 -> {
-                getString(R.string.user_manual_url_backup_restore_google_drive)
-            }
-
-            4 -> {
-                getString(R.string.user_manual_url_backup_restore_device)
-            }
-
-            5 -> {
-                getString(R.string.user_manual_url_schedule)
-            }
-
-            else -> {
-                getString(R.string.user_manual_url_application_information)
-            }
+    /**
+     * Shown as the viewer's title and used as its cache file name, so it has to differ from every other manual
+     * page and from the FAQ / Privacy / Licenses titles in every locale. The two backup pages share their base
+     * name in several locales, so they carry the same parenthesized subtitle the toolbar shows for that page.
+     */
+    override fun manualTitle(): String =
+        when (currentPosition) {
+            0 -> getString(R.string.preferences_category_settings)
+            1 -> getString(R.string.preferences_category_font)
+            2 -> getString(R.string.preferences_category_lock)
+            3 -> "${getString(R.string.preferences_category_backup_restore)} (${getString(R.string.preferences_category_backup_restore_sub)})"
+            4 -> "${getString(R.string.preferences_category_backup_restore_device)} (${getString(R.string.preferences_category_backup_restore_device_sub)})"
+            5 -> getString(R.string.preferences_category_schedule)
+            else -> getString(R.string.preferences_category_information)
         }
 }

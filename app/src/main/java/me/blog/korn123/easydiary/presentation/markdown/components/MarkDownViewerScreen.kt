@@ -15,6 +15,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,9 +25,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import io.noties.markwon.AbstractMarkwonPlugin
 import io.noties.markwon.Markwon
+import io.noties.markwon.MarkwonConfiguration
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.ext.tables.TableTheme
+import io.noties.markwon.movement.MovementMethodPlugin
 import io.noties.markwon.utils.ColorUtils
 import io.noties.markwon.utils.Dip
 import me.blog.korn123.easydiary.R
@@ -42,9 +47,11 @@ fun MarkDownViewerScreen(
     markdownText: String,
     onRefreshClick: () -> Unit,
     onCloseClick: () -> Unit,
+    onLinkClick: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val currentOnLinkClick by rememberUpdatedState(onLinkClick)
 
     Scaffold(
         topBar = {
@@ -112,6 +119,13 @@ fun MarkDownViewerScreen(
                                         .tableBorderColor(AndroidColor.BLACK)
                                         .tableCellPadding(dip.toPx(4))
                                         .tableHeaderRowBackgroundColor(ColorUtils.applyAlpha(AndroidColor.BLUE, 80))
+                                },
+                            ).usePlugin(MovementMethodPlugin.link())
+                            .usePlugin(
+                                object : AbstractMarkwonPlugin() {
+                                    override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
+                                        builder.linkResolver { _, link -> currentOnLinkClick(link) }
+                                    }
                                 },
                             ).build()
                             .setMarkdown(textView, markdownText)

@@ -1055,6 +1055,9 @@ object MarkdownConstants {
     const val OPEN_URL_INFO = "open_url_info"
     const val OPEN_URL_DESCRIPTION = "open_url_description"
     const val FORCE_APPEND_CODE_BLOCK = "force_append_code_block"
+
+    // The settings manual lives at docs/manual/settings/<slug>.<ko|en>.md on the master branch.
+    const val SETTINGS_MANUAL_BASE_URL = "https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/docs/manual/settings"
 }
 
 object PinLockConstants {
