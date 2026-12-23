@@ -1,0 +1,7 @@
+Icono: nueva libreta minimalista de gato
+FOSS: 15 símbolos de clima vectoriales (antes 5)
+Símbolos: nombres localizados; largos con puntos suspensivos
+Manual de ajustes: vista en la app, enlaces, anclas, flecha atrás
+Toast en hilo de fondo: cierre corregido
+Editor: ver foto no respondía tras borrar (corregido)
+Selector de símbolos: cierre al salir de pantalla corregido

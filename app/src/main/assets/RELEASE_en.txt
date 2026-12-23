@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.364.202612230 (date: 2026.12.23)
+  * Launcher icon: a new minimal cat notebook
+  * FOSS: 15 flat vector weather symbols (was 5)
+  * Symbols: built-in names localized; long names with ellipsis
+  * Settings manual: in-app viewer, links, anchors, back arrow
+  * Notification toast on background thread: crash fixed
+  * Editor: photo view did nothing after deleting photos
+  * Symbol picker: crash while the screen closes fixed
+
 # Changes in 1.4.363.202612220 (date: 2026.12.22)
   * Photo highlight: no crash on screen off; setting applies at once
   * Dashboard: faint 1dp border on tappable cards
