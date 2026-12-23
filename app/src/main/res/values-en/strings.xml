@@ -874,6 +874,17 @@
         Diary location: address lookup runs in the background
     </string>
 
+    <string name="release_364">
+        v1.4.364.202612230 / 2026.12.23\n
+        Launcher icon: a new minimal cat notebook\n
+        FOSS: 15 flat vector weather symbols (was 5)\n
+        Symbols: built-in names localized; long names with ellipsis\n
+        Settings manual: in-app viewer, links, anchors, back arrow\n
+        Notification toast on background thread: crash fixed\n
+        Editor: photo view did nothing after deleting photos\n
+        Symbol picker: crash while the screen closes fixed
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
@@ -1432,4 +1443,5 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="symbol_task_doing">Doing</string>
     <string name="symbol_task_done">Done</string>
     <string name="symbol_task_cancel">Cancel</string>
+    <string name="settings_manual">Manual</string>
 </resources>

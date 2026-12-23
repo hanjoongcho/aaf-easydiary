@@ -874,6 +874,17 @@
         Tagebuchort: Adresssuche im Hintergrund
     </string>
 
+    <string name="release_364">
+        v1.4.364.202612230 / 2026.12.23\n
+        Launcher-Icon: neues minimalistisches Katzen-Notizbuch\n
+        FOSS: 15 flache Vektor-Wettersymbole statt 5\n
+        Symbole: Namen lokalisiert; lange Namen mit Auslassungspunkten\n
+        Handbuch: In-App-Ansicht, Links, Anker, Zurück-Pfeil\n
+        Toast im Hintergrund-Thread: Absturz behoben\n
+        Editor: Fotoansicht nach Löschen ohne Wirkung behoben\n
+        Symbolauswahl: Absturz beim Schließen (Bildladen) behoben
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
@@ -1432,4 +1443,5 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="symbol_task_doing">In Bearbeitung</string>
     <string name="symbol_task_done">Erledigt</string>
     <string name="symbol_task_cancel">Abgebrochen</string>
+    <string name="settings_manual">Anleitung</string>
 </resources>

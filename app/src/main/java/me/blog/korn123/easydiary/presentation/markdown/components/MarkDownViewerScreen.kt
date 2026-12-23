@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.presentation.markdown.components
 
+import android.text.Spanned
 import android.util.TypedValue
 import android.widget.TextView
 import androidx.compose.foundation.background
@@ -16,6 +17,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,9 +36,11 @@ import io.noties.markwon.ext.tables.TableTheme
 import io.noties.markwon.movement.MovementMethodPlugin
 import io.noties.markwon.utils.ColorUtils
 import io.noties.markwon.utils.Dip
+import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
+import me.blog.korn123.easydiary.presentation.markdown.MarkdownAnchor
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import android.graphics.Color as AndroidColor
 
@@ -52,12 +57,37 @@ fun MarkDownViewerScreen(
 ) {
     val context = LocalContext.current
     val currentOnLinkClick by rememberUpdatedState(onLinkClick)
+    val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+    // Keeps the TextView that draws the markdown so an in-page anchor can find its heading's line.
+    val textViewHolder = remember { arrayOfNulls<TextView>(1) }
+
+    val scrollToAnchor: (String) -> Unit = { anchorId ->
+        val textView = textViewHolder[0]
+        val layout = textView?.layout
+        val spanned = textView?.text as? Spanned
+        val offset = if (layout != null && spanned != null) MarkdownAnchor.findHeadingOffset(spanned, anchorId) else null
+        if (textView != null && layout != null && offset != null) {
+            val line = layout.getLineForOffset(offset)
+            val targetY = (textView.totalPaddingTop + layout.getLineTop(line)).coerceAtLeast(0)
+            coroutineScope.launch { scrollState.animateScrollTo(targetY) }
+        }
+    }
+
+    val handleLinkClick: (String) -> Unit = { link ->
+        val anchorId = MarkdownAnchor.anchorIdFromLink(link)
+        if (anchorId != null) {
+            scrollToAnchor(anchorId)
+        } else {
+            currentOnLinkClick(link)
+        }
+    }
 
     Scaffold(
         topBar = {
             EasyDiaryActionBar(
                 title = pageTitle,
-                useCloseIcon = true,
+                useCloseIcon = false,
                 actions = {
                     IconButton(onClick = onRefreshClick) {
                         Icon(
@@ -93,7 +123,7 @@ fun MarkDownViewerScreen(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .verticalScroll(rememberScrollState()),
+                            .verticalScroll(scrollState),
                     factory = { viewContext ->
                         TextView(viewContext).apply {
                             val paddingPx =
@@ -105,6 +135,7 @@ fun MarkDownViewerScreen(
                                     ).toInt()
                             setPadding(paddingPx, paddingPx, paddingPx, paddingPx)
                             setTextColor(context.config.textColor)
+                            textViewHolder[0] = this
                         }
                     },
                     update = { textView ->
@@ -124,7 +155,7 @@ fun MarkDownViewerScreen(
                             .usePlugin(
                                 object : AbstractMarkwonPlugin() {
                                     override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
-                                        builder.linkResolver { _, link -> currentOnLinkClick(link) }
+                                        builder.linkResolver { _, link -> handleLinkClick(link) }
                                     }
                                 },
                             ).build()

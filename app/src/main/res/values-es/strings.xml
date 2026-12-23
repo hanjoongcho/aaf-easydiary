@@ -874,6 +874,17 @@
         Ubicación: la dirección se busca en segundo plano
     </string>
 
+    <string name="release_364">
+        v1.4.364.202612230 / 2026.12.23\n
+        Icono: nueva libreta minimalista de gato\n
+        FOSS: 15 símbolos de clima vectoriales (antes 5)\n
+        Símbolos: nombres localizados; largos con puntos suspensivos\n
+        Manual de ajustes: vista en la app, enlaces, anclas, flecha atrás\n
+        Toast en hilo de fondo: cierre corregido\n
+        Editor: ver foto no respondía tras borrar (corregido)\n
+        Selector de símbolos: cierre al salir de pantalla corregido
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
@@ -1432,4 +1443,5 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="symbol_task_doing">En curso</string>
     <string name="symbol_task_done">Hecho</string>
     <string name="symbol_task_cancel">Cancelado</string>
+    <string name="settings_manual">Manual</string>
 </resources>

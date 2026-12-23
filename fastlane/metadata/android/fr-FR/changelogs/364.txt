@@ -1,0 +1,7 @@
+Icône : nouveau carnet minimaliste au chat
+FOSS : 15 symboles météo vectoriels plats (avant 5)
+Symboles : noms localisés ; longs noms avec ellipse
+Manuel : vue in-app, liens, ancres, flèche retour
+Toast en arrière-plan : crash corrigé
+Éditeur : vue photo inerte après suppression (corrigé)
+Sélecteur de symboles : crash à la fermeture corrigé

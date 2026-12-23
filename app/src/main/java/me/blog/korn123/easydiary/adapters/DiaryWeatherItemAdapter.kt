@@ -18,6 +18,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.DiarySymbol
 import me.blog.korn123.easydiary.extensions.adjustAlpha
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.presentation.symbol.SymbolCategories
 import me.blog.korn123.easydiary.utils.FontUtils
@@ -107,7 +108,13 @@ class DiaryWeatherItemAdapter(
                 textView1.text = ""
                 textView1.visibility = View.GONE
             } else {
-                FlavorUtils.initWeatherView(context, imageView1, symbol.sequence, false)
+                // The grid of the picker can be measured one last time while the screen behind the bottom sheet is
+                // being torn down, and a Glide load started with the destroyed activity throws
+                // `IllegalArgumentException: You cannot start a load for a destroyed activity` (issue #532). The
+                // picture of the symbol is not drawn for a screen that is going away.
+                if (context.canStartImageLoad()) {
+                    FlavorUtils.initWeatherView(context, imageView1, symbol.sequence, false)
+                }
                 ImageViewCompat.setImageTintList(imageView1, null)
                 textView1.text = symbol.description
                 textView1.visibility = View.VISIBLE
@@ -222,4 +229,17 @@ class DiaryWeatherItemAdapter(
          */
         private const val SYMBOL_RIPPLE_ALPHA = 0.2F
     }
+}
+
+/**
+ * Whether the screen behind this context can still start an image load.
+ *
+ * The activity is followed through any `ContextWrapper` with [findActivity]. A context that leads to no activity,
+ * such as the application context, is not tied to a screen and may load as before. An activity that is finishing or
+ * destroyed may not: Glide throws `IllegalArgumentException: You cannot start a load for a destroyed activity` for it
+ * (issue #532).
+ */
+private fun Context.canStartImageLoad(): Boolean {
+    val activity = findActivity() ?: return true
+    return !activity.isFinishing && !activity.isDestroyed
 }
