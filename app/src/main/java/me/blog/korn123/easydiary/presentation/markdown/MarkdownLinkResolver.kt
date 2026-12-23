@@ -21,13 +21,19 @@ sealed interface MarkdownLinkTarget {
     data class External(
         val url: String,
     ) : MarkdownLinkTarget
+
+    /**
+     * An in-page anchor (`#section`) that scrolls to a heading of the document already in view.
+     */
+    data class Anchor(
+        val id: String,
+    ) : MarkdownLinkTarget
 }
 
 /**
  * Resolves the links written in the settings manual and the other documents the in-app viewer shows.
  *
- * - An in-page anchor (`#section`) has no target here, so tapping the table of contents neither crashes nor
- *   leaves the app.
+ * - An in-page anchor (`#section`) targets a heading of the current document, which the viewer scrolls to.
  * - A relative path (another manual page, `../../faq/faq_ko.md`, `../../../PRIVACY_ko.md`) is resolved against
  *   the document in view. When the result is a `.md` file it opens in the viewer, titled after its file name
  *   without the extension. The title is also the cache file name, so deriving it from the file keeps each
@@ -42,7 +48,10 @@ object MarkdownLinkResolver {
         link: String,
     ): MarkdownLinkTarget? {
         val trimmed = link.trim()
-        if (trimmed.isEmpty() || trimmed.startsWith("#")) return null
+        if (trimmed.isEmpty()) return null
+        MarkdownAnchor.anchorIdFromLink(trimmed)?.let { anchorId ->
+            return MarkdownLinkTarget.Anchor(anchorId)
+        }
 
         if (isHttpUrl(trimmed)) return MarkdownLinkTarget.External(trimmed)
         // Schemes other than http(s) (mailto:, telephony, app deep links) are not part of the manual.

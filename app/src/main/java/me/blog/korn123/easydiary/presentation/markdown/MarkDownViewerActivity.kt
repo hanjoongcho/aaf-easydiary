@@ -67,7 +67,8 @@ class MarkDownViewerActivity : EasyDiaryComposeBaseActivity() {
 
     /**
      * Opens a link of the current document: a relative `.md` link in another viewer instance, an absolute
-     * `http(s)` link in the browser, and an in-page anchor or unsupported link by doing nothing.
+     * `http(s)` link in the browser, and a link that is neither (an in-page anchor or an unsupported scheme) by
+     * doing nothing. In-page anchors are scrolled inside [MarkDownViewerScreen] before it gets here.
      */
     private fun openMarkdownLink(link: String) {
         val pageUrl = markDownViewModel.uiState.value.markdownUrl
@@ -84,6 +85,8 @@ class MarkDownViewerActivity : EasyDiaryComposeBaseActivity() {
             }
 
             is MarkdownLinkTarget.External -> openWebPage(target.url)
+
+            is MarkdownLinkTarget.Anchor -> Unit
 
             null -> Unit
         }
