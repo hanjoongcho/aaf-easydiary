@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.domain.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.min
 
@@ -12,6 +13,15 @@ import kotlin.math.min
  * drawn viewport formula is compared with `cropRect` so the viewport and the stored icon cannot show different parts.
  */
 class CustomSymbolPhotoCropTest {
+    @Test
+    fun storedSymbolSize_is512AndTheCropSourceHoldsItEvenAtTheMaxZoom() {
+        assertEquals(512, CustomSymbolPhotoCrop.OUTPUT_SIZE)
+        assertEquals(2048, CustomSymbolPhotoCrop.SOURCE_MAX_SIZE)
+        // The source is read at SOURCE_MAX_SIZE, so a 4x zoomed crop still holds OUTPUT_SIZE native pixels.
+        assertEquals(CustomSymbolPhotoCrop.OUTPUT_SIZE, CustomSymbolPhotoCrop.SOURCE_MAX_SIZE / CustomSymbolPhotoCrop.MAX_ZOOM.toInt())
+        assertTrue(CustomSymbolPhotoCrop.SOURCE_MAX_SIZE / CustomSymbolPhotoCrop.MAX_ZOOM >= CustomSymbolPhotoCrop.OUTPUT_SIZE)
+    }
+
     @Test
     fun cropRect_atDefaultZoom_takesTheCenteredSquare() {
         val rect = CustomSymbolPhotoCrop.cropRect(1200, 900, SymbolPhotoCropTransform())

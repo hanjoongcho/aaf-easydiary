@@ -48,15 +48,16 @@ object CustomSymbolPhotoCrop {
     const val MAX_ZOOM: Float = 4f
 
     /** The side of the stored symbol picture in pixels, the size the repository writes. */
-    const val OUTPUT_SIZE: Int = 256
+    const val OUTPUT_SIZE: Int = 512
 
     /**
      * The longest side a picture is decoded at before it is cropped.
      *
-     * It is kept well above [OUTPUT_SIZE] so that even a 4x zoomed crop still holds enough pixels for the 256 pixel
-     * icon, while a 12MP camera photo (4032×3024) is read at about 1536×1152 instead of its full size.
+     * It is kept well above [OUTPUT_SIZE] so that even a 4x zoomed crop still holds enough pixels for the 512 pixel
+     * icon (2048 / 4 = 512), while a 12MP camera photo (4032×3024) is read at about 2048×1536 instead of its full
+     * size.
      */
-    const val SOURCE_MAX_SIZE: Int = 1536
+    const val SOURCE_MAX_SIZE: Int = 2048
 
     /** The space left on an axis is ignored as movement below this many pixels. */
     private const val NO_ROOM_EPSILON: Float = 0.5f

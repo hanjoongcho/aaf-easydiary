@@ -995,6 +995,16 @@
     <string name="custom_symbol_crop_adjust">Изменить обрезку</string>
     <string name="custom_symbol_crop_reset">Сбросить</string>
     <string name="custom_symbol_crop_apply">Применить</string>
+    <string name="photo_crop_title">Обрезать фото</string>
+    <string name="photo_crop_ratio_free">Свободно</string>
+    <string name="photo_crop_ratio_square">1:1</string>
+    <string name="photo_crop_ratio_4_3">4:3</string>
+    <string name="photo_crop_ratio_16_9">16:9</string>
+    <string name="photo_crop_reset">Сбросить</string>
+    <string name="photo_crop_apply">Применить</string>
+    <string name="photo_crop_gif_unsupported">Анимированные GIF-файлы нельзя обрезать.</string>
+    <string name="photo_crop_failed">Не удалось обрезать фото.</string>
+    <string name="photo_crop_hint">Перетаскивайте углы, чтобы изменить область.</string>
     <string name="preferences_category_backup_restore_device">Резервное Копирование и Восстановление приложения</string>
     <string name="preferences_category_backup_restore_device_sub">Память Телефона</string>
     <string name="export_realm_title">Резервное копирование дневника</string>

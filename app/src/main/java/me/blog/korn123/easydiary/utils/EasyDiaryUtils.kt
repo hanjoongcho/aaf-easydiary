@@ -119,7 +119,7 @@ object EasyDiaryUtils {
     private const val PHOTO_MAX_HEIGHT = 816
 
     /** The JPEG quality a stored diary photo is written with, the value the Compressor library was given. */
-    private const val PHOTO_QUALITY = 70
+    internal const val PHOTO_QUALITY = 70
 
     /** How often a decode that ran out of memory is retried, each time at half the resolution. */
     private const val PHOTO_DECODE_ATTEMPTS = 3
@@ -459,7 +459,7 @@ object EasyDiaryUtils {
      * and a PNG without an alpha channel comes out opaque as well, but both are stored in an ARGB config where every
      * pixel says 255 anyway.
      */
-    private fun Bitmap.hasTransparentPixel(): Boolean {
+    internal fun Bitmap.hasTransparentPixel(): Boolean {
         val row = IntArray(width)
         for (y in 0 until height) {
             getPixels(row, 0, width, 0, y, width, 1)

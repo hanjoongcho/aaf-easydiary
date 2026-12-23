@@ -610,6 +610,23 @@ const val DIARY_ATTACH_PHOTO_URIS = "diary_attach_photo_uris"
 
 /** The mime types of [DIARY_ATTACH_PHOTO_URIS], one per path, empty where a photo has none. */
 const val DIARY_ATTACH_PHOTO_MIME_TYPES = "diary_attach_photo_mime_types"
+
+/**
+ * Whether the viewer may crop the photos it was handed.
+ *
+ * Only the editor sets it: the stored entry it is editing is not written yet, so a crop has to come back to it as a
+ * new photo path. The reading screen opens the viewer without it and shows no crop action.
+ */
+const val DIARY_ATTACH_PHOTO_ALLOW_CROP = "diary_attach_photo_allow_crop"
+
+/** The positions in [DIARY_ATTACH_PHOTO_URIS] the viewer cropped, in the order they were cropped. */
+const val DIARY_ATTACH_PHOTO_CROPPED_INDEXES = "diary_attach_photo_cropped_indexes"
+
+/** The new photo paths of [DIARY_ATTACH_PHOTO_CROPPED_INDEXES], one per cropped position. */
+const val DIARY_ATTACH_PHOTO_CROPPED_URIS = "diary_attach_photo_cropped_uris"
+
+/** The mime types of [DIARY_ATTACH_PHOTO_CROPPED_URIS], one per cropped position. */
+const val DIARY_ATTACH_PHOTO_CROPPED_MIME_TYPES = "diary_attach_photo_cropped_mime_types"
 const val DIARY_ENCRYPT_PASSWORD = "diary_encrypt_password"
 const val POSTCARD_SEQUENCE = "postcard_sequence"
 
