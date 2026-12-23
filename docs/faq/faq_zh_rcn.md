@@ -262,7 +262,7 @@ Yes, please! 是的！非常欢迎！
 
 请随意分享你的想法（功能需求），提交错误或提出您认为应该添加的任何内容。
 
-该项目欢迎任何形式的贡献。只要在许可范围内，你还可以自己进一步开发。如果你的贡献满足某些特定要求，则会被合并到应用。阅读项目的 [贡献指南](https://github.com/hanjoongcho/aaf-easydiary/blob/master/CONTRIBUTING.md) 和 [wiki](https://github.com/hanjoongcho/aaf-easydiary/wiki/Contributing-and-Release)，开始你的贡献之旅。
+该项目欢迎任何形式的贡献。只要在许可范围内，你还可以自己进一步开发。如果你的贡献满足某些特定要求，则会被合并到应用。阅读项目的 [贡献指南](../../CONTRIBUTING.md) 和 [wiki](https://github.com/hanjoongcho/aaf-easydiary/wiki/Contributing-and-Release)，开始你的贡献之旅。
 
 ## 我有一些常见问题解答文档中未包含的问题，如何联系开发人员？
 

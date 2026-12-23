@@ -1,6 +1,6 @@
 # FAQ
 
-**English** · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_ko.md)
+**English** · [한국어](faq_ko.md)
 
 Short answers to the questions that come up most. Each answer links to the page that explains it in full.
 
@@ -136,7 +136,7 @@ No. There is no analytics and no account. What leaves the phone is what you send
 Only for Google Drive backup, the calendar schedule, and opening the in-app manual or privacy policy. Everything else works offline.
 
 **Where is the privacy policy?**
-[PRIVACY.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY.md) · [한국어](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY_ko.md)
+[PRIVACY.md](../../PRIVACY.md) · [한국어](../../PRIVACY_ko.md)
 
 ## Features and odds and ends
 
@@ -178,4 +178,4 @@ Yes, please. See [Contributing and Release](https://github.com/hanjoongcho/aaf-e
 
 ---
 
-**[한국어로 보기 →](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_ko.md)**
+**[한국어로 보기 →](faq_ko.md)**
