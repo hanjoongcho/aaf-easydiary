@@ -106,30 +106,30 @@ class SettingsActivity : BaseSettingsActivity() {
         showSchedulePageIfRequested(intent)
     }
 
-    override fun manualUrl(): String =
+    /**
+     * The manual file (docs/manual/settings/<slug>.<ko|en>.md) for the page on screen, in this flavor's page order.
+     */
+    override fun manualSlug(): String =
         when (currentPosition) {
-            0 -> {
-                getString(R.string.user_manual_url_basic)
-            }
+            0 -> "basic-settings"
+            1 -> "font-settings"
+            2 -> "lock-settings"
+            3 -> "backup-and-restore-device"
+            4 -> "schedule-settings"
+            else -> "application-information"
+        }
 
-            1 -> {
-                getString(R.string.user_manual_url_font)
-            }
-
-            2 -> {
-                getString(R.string.user_manual_url_lock)
-            }
-
-            3 -> {
-                getString(R.string.user_manual_url_backup_restore_device)
-            }
-
-            4 -> {
-                getString(R.string.user_manual_url_schedule)
-            }
-
-            else -> {
-                getString(R.string.user_manual_url_application_information)
-            }
+    /**
+     * Shown as the viewer's title and used as its cache file name, so it has to differ from every other manual
+     * page and from the FAQ / Privacy / Licenses titles in every locale.
+     */
+    override fun manualTitle(): String =
+        when (currentPosition) {
+            0 -> getString(R.string.preferences_category_settings)
+            1 -> getString(R.string.preferences_category_font)
+            2 -> getString(R.string.preferences_category_lock)
+            3 -> getString(R.string.preferences_category_backup_restore_device)
+            4 -> getString(R.string.preferences_category_schedule)
+            else -> getString(R.string.preferences_category_information)
         }
 }
