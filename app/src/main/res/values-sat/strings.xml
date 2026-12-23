@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱫᱚ %1$d ᱜᱚᱴᱟᱝ ᱰᱟᱭᱨᱤ ᱨᱮ ᱵᱮᱵᱷᱟᱨ ᱟᱠᱟᱱᱟ ᱾ ᱰᱟᱭᱨᱤ ᱠᱚ ᱛᱟᱦᱮᱸᱱᱟ ᱟᱨ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱝ ᱧᱮᱞᱚᱜᱼᱟ ᱾</string>
     <string name="custom_symbol_delete_unused_unnamed_message">ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱚᱪᱚᱜ ᱥᱟᱱᱟᱭᱮᱫᱟᱢ?</string>
     <string name="custom_symbol_image_failed">ᱪᱤᱛᱟᱹᱨ ᱵᱟᱝ ᱠᱷᱩᱞᱟᱹᱭ ᱞᱮᱱᱟ ᱾ ᱮᱴᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
+    <string name="custom_symbol_crop_title">ᱪᱤᱱᱦᱟᱹ ᱠᱟᱴ ᱢᱮ</string>
+    <string name="custom_symbol_crop_hint">ᱩᱪᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱰᱨᱟᱜᱽ ᱢᱮ ᱟᱨ ᱡᱩᱢ ᱞᱟᱹᱜᱤᱫ ᱯᱤᱸᱪ ᱢᱮ ᱾</string>
+    <string name="custom_symbol_crop_adjust">ᱠᱟᱴ ᱥᱟᱡᱟᱣ ᱢᱮ</string>
+    <string name="custom_symbol_crop_reset">ᱨᱤᱥᱮᱴ</string>
+    <string name="custom_symbol_crop_apply">ᱮᱯᱞᱟᱭ ᱢᱮ</string>
     <string name="preferences_category_backup_restore_device">ᱮᱯ ᱵᱮᱠᱟᱹᱯ ᱟᱨ ᱨᱤᱥᱴᱚᱨ</string>
     <string name="preferences_category_backup_restore_device_sub">ᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ</string>
     <string name="export_realm_title">ᱰᱟᱭᱨᱤ ᱵᱮᱠᱟᱹᱯ</string>

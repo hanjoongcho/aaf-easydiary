@@ -19,16 +19,19 @@ import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
 import me.blog.korn123.easydiary.domain.model.CustomSymbolMigration
 import me.blog.korn123.easydiary.domain.model.CustomSymbolMigrationItem
 import me.blog.korn123.easydiary.domain.model.CustomSymbolRules
+import me.blog.korn123.easydiary.domain.model.CustomSymbolPhotoCrop
+import me.blog.korn123.easydiary.domain.model.SymbolPhotoCropTransform
 import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.extensions.applyExifOrientation
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.cropCenter
+import me.blog.korn123.easydiary.extensions.cropToSymbolSquare
 import me.blog.korn123.easydiary.helper.SYMBOL_EASTER_EGG
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_SYMBOL_DIRECTORY
+import me.blog.korn123.easydiary.utils.CustomSymbolImageFile
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.util.UUID
 import javax.inject.Inject
@@ -84,10 +87,11 @@ class CustomSymbolRepositoryImpl
             category: String,
             description: String,
             sourceFile: File,
+            crop: SymbolPhotoCropTransform?,
         ): CustomSymbol? =
             withContext(Dispatchers.IO) {
                 val sequence = CustomSymbolRules.nextSequence(customSymbolDao.getMaxSequence())
-                val imagePath = writeSymbolImage(sourceFile, sequence) ?: return@withContext null
+                val imagePath = writeSymbolImage(sourceFile, sequence, crop) ?: return@withContext null
                 val symbol =
                     CustomSymbol(
                         sequence = sequence,
@@ -239,15 +243,21 @@ class CustomSymbolRepositoryImpl
          * on a device (issue #353). PNG keeps the transparency, and at the 256 pixel size of a symbol it stays a small
          * file.
          *
+         * @param crop the square the user chose in the crop dialog, or `null` to cut the centre square as before.
          * @return the path of the written file, relative to the application data directory, or `null` when the
          * picture cannot be read or written.
          */
         private fun writeSymbolImage(
             sourceFile: File,
             sequence: Int,
+            crop: SymbolPhotoCropTransform?,
         ): String? {
             if (!sourceFile.isFile) return null
-            return if (isGifFile(sourceFile)) writeGifSymbol(sourceFile, sequence) else writePngSymbol(sourceFile, sequence)
+            return if (CustomSymbolImageFile.isGif(sourceFile)) {
+                writeGifSymbol(sourceFile, sequence)
+            } else {
+                writePngSymbol(sourceFile, sequence, crop)
+            }
         }
 
         /** Copies the GIF at [sourceFile] byte for byte, so the frames of the animation stay in the stored symbol. */
@@ -273,8 +283,9 @@ class CustomSymbolRepositoryImpl
         private fun writePngSymbol(
             sourceFile: File,
             sequence: Int,
+            crop: SymbolPhotoCropTransform?,
         ): String? {
-            val bitmap = decodeSymbolBitmap(sourceFile) ?: return null
+            val bitmap = decodeSymbolBitmap(sourceFile, crop) ?: return null
             val target = File(symbolDirectory.apply { mkdirs() }, "${sequence}-${UUID.randomUUID()}.png")
             return try {
                 FileOutputStream(target).use { output ->
@@ -289,23 +300,6 @@ class CustomSymbolRepositoryImpl
                 bitmap.recycle()
             }
         }
-
-        /** Whether [sourceFile] starts with the `GIF87a` or `GIF89a` signature of a GIF picture. */
-        private fun isGifFile(sourceFile: File): Boolean =
-            try {
-                val header = ByteArray(GIF_HEADER_LENGTH)
-                var read = 0
-                FileInputStream(sourceFile).use { input ->
-                    while (read < header.size) {
-                        val count = input.read(header, read, header.size - read)
-                        if (count < 0) break
-                        read += count
-                    }
-                }
-                read == GIF_HEADER_LENGTH && String(header, Charsets.US_ASCII) in GIF_SIGNATURES
-            } catch (e: Exception) {
-                false
-            }
 
         /** Whether [sourceFile] holds an image the platform can decode, with dimensions of at least one pixel. */
         private fun isDecodableImage(sourceFile: File): Boolean =
@@ -329,8 +323,17 @@ class CustomSymbolRepositoryImpl
          * have to fit in memory at its full size. The EXIF orientation is applied before the crop: a picture of a phone
          * held on its side is stored with its pixels sideways and the direction in its EXIF tag, so cropping the
          * pixels as they are would cut the wrong axis and store the icon turned (#359 P3.6).
+         *
+         * [crop] is the square the user chose in the crop dialog (issue #352). It is measured in relative values, so
+         * it is applied to the upright pixels at the same place the dialog showed them whatever size the picture was
+         * read at. A picture read for a chosen crop is kept at [CustomSymbolPhotoCrop.SOURCE_MAX_SIZE] rather than at
+         * the icon size, so that even a crop zoomed in four times still holds enough pixels for the 256 pixel icon.
+         * `null` keeps the centre crop the symbols were stored with before the dialog existed.
          */
-        private fun decodeSymbolBitmap(sourceFile: File): Bitmap? {
+        private fun decodeSymbolBitmap(
+            sourceFile: File,
+            crop: SymbolPhotoCropTransform?,
+        ): Bitmap? {
             if (!sourceFile.isFile) return null
             return try {
                 val bounds =
@@ -342,17 +345,38 @@ class CustomSymbolRepositoryImpl
 
                 val options =
                     BitmapFactory.Options().apply {
-                        inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight)
+                        inSampleSize =
+                            if (crop == null) {
+                                sampleSizeFor(bounds.outWidth, bounds.outHeight)
+                            } else {
+                                // The longest side decides the sample, so a camera photo is read about a quarter
+                                // smaller and then fitted to the crop source size instead of being held whole.
+                                cropSampleSizeFor(bounds.outWidth, bounds.outHeight)
+                            }
                     }
                 val decoded = BitmapFactory.decodeFile(sourceFile.absolutePath, options) ?: return null
-                val upright = decoded.applyExifOrientation(sourceFile.absolutePath)
-                val cropped = upright.cropCenter()
-                val side = minOf(cropped.width, cropped.height, SYMBOL_IMAGE_MAX_SIZE)
-                val scaled = Bitmap.createScaledBitmap(cropped, side, side, true)
-                if (upright !== cropped) upright.recycle()
-                if (decoded !== upright) decoded.recycle()
-                if (cropped !== scaled) cropped.recycle()
-                scaled
+                var working: Bitmap = decoded
+                if (crop != null) {
+                    val bounded = scaleToFit(decoded, CustomSymbolPhotoCrop.SOURCE_MAX_SIZE)
+                    if (bounded !== decoded) {
+                        decoded.recycle()
+                        working = bounded
+                    }
+                }
+                val upright = working.applyExifOrientation(sourceFile.absolutePath)
+                if (upright !== working) working.recycle()
+                if (crop != null) {
+                    val cropped = upright.cropToSymbolSquare(crop, SYMBOL_IMAGE_MAX_SIZE)
+                    if (upright !== cropped) upright.recycle()
+                    cropped
+                } else {
+                    val cropped = upright.cropCenter()
+                    val side = minOf(cropped.width, cropped.height, SYMBOL_IMAGE_MAX_SIZE)
+                    val scaled = Bitmap.createScaledBitmap(cropped, side, side, true)
+                    if (upright !== cropped) upright.recycle()
+                    if (cropped !== scaled) cropped.recycle()
+                    scaled
+                }
             } catch (e: OutOfMemoryError) {
                 Log.w(TAG, "Failed to decode the symbol image ${sourceFile.name}: out of memory")
                 null
@@ -371,6 +395,31 @@ class CustomSymbolRepositoryImpl
                 sampleSize *= 2
             }
             return sampleSize
+        }
+
+        /** The power-of-two sample that brings the longest side of a crop source close to [CustomSymbolPhotoCrop.SOURCE_MAX_SIZE]. */
+        private fun cropSampleSizeFor(
+            width: Int,
+            height: Int,
+        ): Int {
+            var sampleSize = 1
+            while (maxOf(width, height) / (sampleSize * 2) >= CustomSymbolPhotoCrop.SOURCE_MAX_SIZE) {
+                sampleSize *= 2
+            }
+            return sampleSize
+        }
+
+        /** Scales [bitmap] down to [maxSize] on its longest side, keeping the aspect ratio, when it is larger. */
+        private fun scaleToFit(
+            bitmap: Bitmap,
+            maxSize: Int,
+        ): Bitmap {
+            val longest = maxOf(bitmap.width, bitmap.height)
+            if (maxSize <= 0 || longest <= maxSize) return bitmap
+            val scale = maxSize.toFloat() / longest
+            val width = (bitmap.width * scale).toInt().coerceAtLeast(1)
+            val height = (bitmap.height * scale).toInt().coerceAtLeast(1)
+            return Bitmap.createScaledBitmap(bitmap, width, height, true)
         }
 
         /**
@@ -418,12 +467,6 @@ class CustomSymbolRepositoryImpl
 
             /** The longest side of a stored symbol picture, in pixels. */
             const val SYMBOL_IMAGE_MAX_SIZE = 256
-
-            /** The six bytes `GIF87a` and `GIF89a` that open a GIF picture. */
-            private const val GIF_HEADER_LENGTH = 6
-
-            /** The signatures of the GIF versions Android decodes. */
-            private val GIF_SIGNATURES = setOf("GIF87a", "GIF89a")
 
             /**
              * The quality handed to the encoder. PNG is lossless and ignores it, so it is the highest value: the

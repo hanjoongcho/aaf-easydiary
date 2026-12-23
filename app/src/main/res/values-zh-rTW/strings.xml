@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">此符號已被 %1$d 則日記使用。日記會保留，只會顯示為沒有符號。</string>
     <string name="custom_symbol_delete_unused_unnamed_message">沒有日記使用此符號。要刪除嗎?</string>
     <string name="custom_symbol_image_failed">無法開啟圖片。請選擇其他圖片。</string>
+    <string name="custom_symbol_crop_title">裁切符號</string>
+    <string name="custom_symbol_crop_hint">拖曳可移動，雙指可縮放。</string>
+    <string name="custom_symbol_crop_adjust">調整裁切</string>
+    <string name="custom_symbol_crop_reset">重設</string>
+    <string name="custom_symbol_crop_apply">套用</string>
     <string name="preferences_category_backup_restore_device">備份與還原</string>
     <string name="preferences_category_backup_restore_device_sub">裝置儲存空間</string>
     <string name="export_realm_title">備份日記</string>

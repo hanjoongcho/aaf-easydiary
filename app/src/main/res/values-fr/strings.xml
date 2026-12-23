@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">Ce symbole est utilisé par %1$d entrées. Les entrées sont conservées et s\'affichent sans symbole.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Aucune entrée n\'utilise ce symbole. Voulez-vous le supprimer ?</string>
     <string name="custom_symbol_image_failed">Impossible d\'ouvrir l\'image. Choisissez une autre image.</string>
+    <string name="custom_symbol_crop_title">Recadrer le symbole</string>
+    <string name="custom_symbol_crop_hint">Faites glisser pour déplacer et pincez pour zoomer.</string>
+    <string name="custom_symbol_crop_adjust">Ajuster le recadrage</string>
+    <string name="custom_symbol_crop_reset">Réinitialiser</string>
+    <string name="custom_symbol_crop_apply">Appliquer</string>
     <string name="preferences_category_backup_restore_device">Sauvegarde et restauration de l\'application</string>
     <string name="preferences_category_backup_restore_device_sub">Espace de stockage de l\'appareil</string>
     <string name="export_realm_title">Sauvegarder le journal</string>
