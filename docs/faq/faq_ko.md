@@ -1,6 +1,6 @@
 # 자주 묻는 질문
 
-[English](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_en.md) · **한국어**
+[English](faq_en.md) · **한국어**
 
 가장 자주 나오는 질문에 짧게 답합니다. 각 답변에는 자세한 문서로 가는 링크가 있습니다.
 
@@ -136,7 +136,7 @@
 구글드라이브 백업, 캘린더 스케줄, 앱 안의 매뉴얼·개인정보 처리방침을 열 때만 필요합니다. 나머지는 오프라인에서 동작합니다.
 
 **개인정보 처리방침은 어디에 있나요?**
-[PRIVACY_ko.md](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY_ko.md) · [English](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY.md)
+[PRIVACY_ko.md](../../PRIVACY_ko.md) · [English](../../PRIVACY.md)
 
 ## 기능과 잡다한 것
 
@@ -178,4 +178,4 @@
 
 ---
 
-**[View this page in English →](https://github.com/hanjoongcho/aaf-easydiary/blob/master/docs/faq/faq_en.md)**
+**[View this page in English →](faq_en.md)**
