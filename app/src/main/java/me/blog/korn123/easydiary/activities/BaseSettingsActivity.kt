@@ -1,11 +1,10 @@
 package me.blog.korn123.easydiary.activities
 
-import android.net.Uri
+import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -14,8 +13,11 @@ import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.fragments.SettingsScheduleFragment
+import me.blog.korn123.easydiary.helper.MarkdownConstants
+import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.alarm.AlarmViewModel
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
+import me.blog.korn123.easydiary.presentation.markdown.MarkDownViewerActivity
 
 abstract class BaseSettingsActivity : EasyDiaryActivity() {
     protected lateinit var binding: ActivityBaseSettingsBinding
@@ -74,19 +76,35 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
-            R.id.openManual -> {
-                val customTabsIntent =
-                    CustomTabsIntent.Builder().setUrlBarHidingEnabled(false).build()
-                customTabsIntent.launchUrl(
-                    this@BaseSettingsActivity,
-                    Uri.parse(manualUrl()),
-                )
-            }
+            R.id.openManual -> openSettingsManual()
         }
         return super.onOptionsItemSelected(item)
     }
 
-    abstract fun manualUrl(): String
+    /**
+     * Opens the manual page for the settings page on screen in the in-app markdown viewer.
+     *
+     * The app ships one Korean and one English manual (`docs/manual/settings/<slug>.<ko|en>.md`), so every
+     * other locale falls back to English. The page title is also the cache file name in
+     * [MarkDownViewerActivity], so each page passes a title that is unique among the manual pages and does not
+     * collide with the FAQ / Privacy / Licenses pages.
+     */
+    private fun openSettingsManual() {
+        val manualLanguage = if (resources.configuration.locales[0].language == "ko") "ko" else "en"
+        val manualUrl = "${MarkdownConstants.SETTINGS_MANUAL_BASE_URL}/${manualSlug()}.$manualLanguage.md"
+        TransitionHelper.startActivityWithTransition(
+            this,
+            Intent(this, MarkDownViewerActivity::class.java).apply {
+                putExtra(MarkdownConstants.OPEN_URL_INFO, manualUrl)
+                putExtra(MarkdownConstants.OPEN_URL_DESCRIPTION, manualTitle())
+                putExtra(MarkdownConstants.FORCE_APPEND_CODE_BLOCK, false)
+            },
+        )
+    }
+
+    abstract fun manualSlug(): String
+
+    abstract fun manualTitle(): String
 
     fun updateUI() {
         super.onResume()
