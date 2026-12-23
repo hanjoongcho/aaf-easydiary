@@ -105,7 +105,6 @@ import java.io.File
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
-import java.util.Collections
 import java.util.Locale
 import java.util.UUID
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
@@ -121,7 +120,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     private lateinit var timePickerDialog: TimePickerDialog
     private lateinit var secondsPickerDialog: AlertDialog
     private val calendarInstance = Calendar.getInstance(Locale.getDefault())
-    private val removeIndexes = ArrayList<Int>()
+    private val removeIndexes: MutableSet<Int> = LinkedHashSet()
     private val locationManager by lazy { getSystemService(LOCATION_SERVICE) as LocationManager }
     private val networkLocationListener =
         object : LocationListener {
@@ -341,9 +340,11 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        applyRemoveIndex()
+        // The pending removals are not applied here: the thumbnail views still index into photoUris (see
+        // draftPhotoUris), so collapsing the list would leave their positions out of range once the user comes
+        // back to this screen. The saved list is what restoreContents() rebuilds photoUris and the views from.
         outState.run {
-            val listUriString = ArrayList(photoUris.mapNotNull { it.photoUri })
+            val listUriString = ArrayList(draftPhotoUris().mapNotNull { it.photoUri })
             putStringArrayList(LIST_URI_STRING, listUriString)
             putInt(SELECTED_YEAR, year)
             putInt(SELECTED_MONTH, month)
@@ -571,14 +572,14 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
     /**
      * The attached photos without the ones the user removed, computed without touching [photoUris] or
-     * [removeIndexes]: the views of the photo container index into [photoUris], and applying the removals on
-     * every autosave would leave those indexes behind (the removals are applied for real on save and
-     * onSaveInstanceState).
+     * [removeIndexes]. The views of the photo container index into [photoUris], so the removals are only
+     * applied to [photoUris] for real when the entry is saved (`applyRemoveIndex`); folding them in on every
+     * autosave or in onSaveInstanceState would shift the photos left and leave those view indexes behind. The
+     * draft autosave, the photo viewer and the saved instance state read this list instead.
      */
     private fun draftPhotoUris(): List<PhotoUriDomain> {
         if (removeIndexes.isEmpty()) return photoUris.toList()
-        val removedIndexes = removeIndexes.toSet()
-        return photoUris.filterIndexed { index, _ -> index !in removedIndexes }
+        return photoUris.filterIndexed { index, _ -> index !in removeIndexes }
     }
 
     /**
@@ -781,9 +782,9 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     }
 
     protected fun applyRemoveIndex() {
-        Collections.sort(removeIndexes, Collections.reverseOrder())
-        for (index in removeIndexes) {
-            photoUris.removeAt(index)
+        // Descending, so the removals do not shift the positions of the indexes still to come.
+        removeIndexes.sortedDescending().forEach { index ->
+            if (index in photoUris.indices) photoUris.removeAt(index)
         }
         removeIndexes.clear()
     }
@@ -1198,9 +1199,10 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     /**
      * Takes the attached photo at [photoIndex] out of the entry after the user confirmed it.
      *
-     * Only its view leaves the container now: the position is recorded in [removeIndexes] and the entry stays in
-     * [photoUris] until the removal is applied on save (`applyRemoveIndex`), which is what keeps the positions of the
-     * photos after it - and of an autosave that runs in between - correct.
+     * Only its view leaves the container now: the position is recorded in [removeIndexes] and the photo stays in
+     * [photoUris] until the entry is saved (`applyRemoveIndex`), which is what keeps the positions of the photos
+     * after it - and of the thumbnails that still point into [photoUris] - correct. The draft autosave, the photo
+     * viewer and the saved instance state read [draftPhotoUris], which leaves the pending removals out.
      */
     private fun confirmRemovePhoto(
         photoIndex: Int,
