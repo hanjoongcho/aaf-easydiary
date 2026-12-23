@@ -1476,16 +1476,12 @@ fun Context.getSharedPrefs() = getSharedPreferences(PREFS_KEY, Context.MODE_PRIV
 fun Context.toast(
     id: Int,
     length: Int = Toast.LENGTH_SHORT,
-) {
-    Toast.makeText(this, id, length).show()
-}
+) = makeToast(getString(id), length)
 
 fun Context.toast(
     msg: String,
     length: Int = Toast.LENGTH_SHORT,
-) {
-    Toast.makeText(this, msg, length).show()
-}
+) = makeToast(msg, length)
 
 val Context.isRTLLayout: Boolean get() = resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
 
