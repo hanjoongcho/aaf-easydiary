@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">This symbol is used by %1$d entries. Those entries stay and are shown without a symbol.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">No entry uses this symbol. Do you want to delete it?</string>
     <string name="custom_symbol_image_failed">The picture could not be opened. Please choose another picture.</string>
+    <string name="custom_symbol_crop_title">Crop symbol</string>
+    <string name="custom_symbol_crop_hint">Drag to move and pinch to zoom.</string>
+    <string name="custom_symbol_crop_adjust">Adjust crop</string>
+    <string name="custom_symbol_crop_reset">Reset</string>
+    <string name="custom_symbol_crop_apply">Apply</string>
     <string name="preferences_category_backup_restore_device">Backup and Restore</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>
     <string name="export_realm_title">Backup diary</string>

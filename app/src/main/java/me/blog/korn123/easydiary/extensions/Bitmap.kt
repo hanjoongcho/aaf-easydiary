@@ -3,6 +3,8 @@ package me.blog.korn123.easydiary.extensions
 import android.graphics.Bitmap
 import android.graphics.Matrix
 import android.media.ExifInterface
+import me.blog.korn123.easydiary.domain.model.CustomSymbolPhotoCrop
+import me.blog.korn123.easydiary.domain.model.SymbolPhotoCropTransform
 import java.io.File
 import java.io.FileOutputStream
 
@@ -73,6 +75,29 @@ fun Bitmap.applyExifOrientation(exifPath: String): Bitmap {
     }
 
     return Bitmap.createBitmap(this, 0, 0, width, height, matrix, true)
+}
+
+/**
+ * Cuts the square [transform] names out of this picture and scales it to [outputSize]×[outputSize].
+ *
+ * It is the bitmap step of the custom symbol crop (issue #352): the square is measured by
+ * [CustomSymbolPhotoCrop.cropRect], the same relative rule the crop dialog shows the picture with, so the icon the
+ * repository stores is the part the dialog showed. A picture that already is that square is returned as it is instead
+ * of being copied, and the caller still owns the original when a new bitmap is returned.
+ */
+fun Bitmap.cropToSymbolSquare(
+    transform: SymbolPhotoCropTransform,
+    outputSize: Int = CustomSymbolPhotoCrop.OUTPUT_SIZE,
+): Bitmap {
+    val rect = CustomSymbolPhotoCrop.cropRect(width, height, transform)
+    val square =
+        if (rect.size == width && rect.size == height) {
+            this
+        } else {
+            Bitmap.createBitmap(this, rect.left, rect.top, rect.size, rect.size)
+        }
+    if (outputSize <= 0 || rect.size == outputSize) return square
+    return Bitmap.createScaledBitmap(square, outputSize, outputSize, true)
 }
 
 fun Bitmap.saveBitmapToFileCache(strFilePath: String) {

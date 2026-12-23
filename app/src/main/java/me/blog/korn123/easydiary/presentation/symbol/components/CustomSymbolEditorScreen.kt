@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.presentation.symbol.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -44,6 +46,7 @@ import com.skydoves.landscapist.ImageOptions
 import com.skydoves.landscapist.glide.GlideImage
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
+import me.blog.korn123.easydiary.domain.model.SymbolPhotoCropTransform
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
@@ -65,6 +68,10 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  *
  * The name is optional (issue #353): the field is a hint of what the picker will list the symbol as, not a condition
  * of saving, so a picture the user wants on an entry can be stored without naming it.
+ *
+ * A still picture is cut by [CustomSymbolCropDialog] before the screen shows it, and the screen opens that dialog
+ * again from [onCropAdjustClick] so the square can be changed until the symbol is saved (issue #352). A GIF has no
+ * crop source and keeps its animation instead.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -77,6 +84,9 @@ fun CustomSymbolEditorScreen(
     onCancelDelete: () -> Unit,
     onConfirmDelete: () -> Unit,
     onCloseClick: () -> Unit,
+    onCropAdjustClick: () -> Unit,
+    onCropApplied: (SymbolPhotoCropTransform) -> Unit,
+    onCropCancelled: () -> Unit,
 ) {
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
@@ -120,7 +130,9 @@ fun CustomSymbolEditorScreen(
             Box(
                 modifier =
                     Modifier
-                        .padding(top = 24.dp, bottom = 16.dp)
+                        // The adjust label sits right under the preview, so the gap below the preview is smaller when it
+                        // is shown.
+                        .padding(top = 24.dp, bottom = if (uiState.cropSource != null) 8.dp else 16.dp)
                         .size(SYMBOL_PREVIEW_SIZE_DP.dp)
                         .clip(RoundedCornerShape(SYMBOL_PREVIEW_CORNER_DP.dp))
                         .background(textColor.copy(alpha = 0.08f)),
@@ -131,6 +143,8 @@ fun CustomSymbolEditorScreen(
                 when {
                     // The picture is drawn from its file so a GIF moves the way it will in the picker. Glide applies
                     // the EXIF orientation and crops the centre, the same way the repository turns the stored icon.
+                    // A still picture that was cropped has no file preview yet: the repository cuts it when it is
+                    // saved, so the screen shows the cut bitmap of the crop dialog instead.
                     !previewImagePath.isNullOrEmpty() -> {
                         GlideImage(
                             imageModel = { previewImagePath },
@@ -156,6 +170,26 @@ fun CustomSymbolEditorScreen(
                             tint = textColor.copy(alpha = 0.5f),
                         )
                     }
+                }
+            }
+
+            // A still picture keeps its crop source while the editor is open: the square can be adjusted again from
+            // here until the symbol is saved. A GIF has none and keeps its animation as it is.
+            if (uiState.cropSource != null) {
+                Box(
+                    modifier =
+                        Modifier
+                            .padding(top = 8.dp)
+                            .clip(RoundedCornerShape(CROP_ADJUST_CORNER_DP.dp))
+                            .clickable(role = Role.Button, onClick = onCropAdjustClick)
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    SimpleText(
+                        text = stringResource(R.string.custom_symbol_crop_adjust),
+                        fontColor = primaryColor,
+                        maxLines = 1,
+                    )
                 }
             }
 
@@ -244,6 +278,16 @@ fun CustomSymbolEditorScreen(
             onConfirm = onConfirmDelete,
         )
     }
+
+    val cropSource = uiState.cropSource
+    if (cropSource != null && uiState.showCropDialog) {
+        CustomSymbolCropDialog(
+            source = cropSource,
+            initialCrop = uiState.cropTransform,
+            onCancel = onCropCancelled,
+            onApply = onCropApplied,
+        )
+    }
 }
 
 /** Asks before a symbol is deleted, telling the user how many entries are drawn with it. */
@@ -306,6 +350,9 @@ private fun CustomSymbolEditorScreenPreview() {
             onCancelDelete = {},
             onConfirmDelete = {},
             onCloseClick = {},
+            onCropAdjustClick = {},
+            onCropApplied = {},
+            onCropCancelled = {},
         )
     }
 }
@@ -314,3 +361,6 @@ private fun CustomSymbolEditorScreenPreview() {
 private const val SYMBOL_PREVIEW_SIZE_DP = 120F
 private const val SYMBOL_PREVIEW_CORNER_DP = 8F
 private const val SYMBOL_PREVIEW_ICON_SIZE_DP = 40F
+
+/** The small corner of the adjust-crop label under the preview, the shape of a chip button. */
+private const val CROP_ADJUST_CORNER_DP = 6F

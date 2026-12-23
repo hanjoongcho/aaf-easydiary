@@ -17,13 +17,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
+import me.blog.korn123.easydiary.domain.model.CustomSymbolPhotoCrop
+import me.blog.korn123.easydiary.domain.model.SymbolPhotoCropTransform
 import me.blog.korn123.easydiary.domain.repository.CustomSymbolRepository
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
 import me.blog.korn123.easydiary.extensions.applyExifOrientation
+import me.blog.korn123.easydiary.extensions.cropToSymbolSquare
+import me.blog.korn123.easydiary.utils.CustomSymbolImageFile
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import java.io.File
 import java.util.UUID
 import javax.inject.Inject
+import kotlin.math.max
+import kotlin.math.roundToInt
 
 /** One tab the editor can put a symbol in, named as the symbol picker names it. */
 data class SymbolCategoryOption(
@@ -54,6 +60,11 @@ data class CustomSymbolDeleteConfirm(
  * done and it can hand the result back; [saved] carries the tab the change belongs to, so the symbol picker opens
  * that tab when the editor returns.
  *
+ * [cropSource] is the picked still picture decoded at crop source size, which the crop dialog measures and the
+ * preview is cut from, and is `null` while no still picture is picked and for a GIF, which skips the crop dialog and
+ * keeps its animated frames (issue #352). [cropTransform] is the square chosen in that dialog; [showCropDialog]
+ * opens the dialog, first right after a still picture is picked and again whenever the user asks to adjust the crop.
+ *
  * The name is optional: a symbol the user cannot name yet (a picture they just want on an entry) is stored with an
  * empty description and listed without a name, and the tiles, the charts and the export carry that empty name as it
  * is (issue #353).
@@ -67,6 +78,9 @@ data class CustomSymbolEditorUiState(
     val preview: Bitmap? = null,
     val previewImagePath: String? = null,
     val pickedImagePath: String? = null,
+    val cropSource: Bitmap? = null,
+    val cropTransform: SymbolPhotoCropTransform = SymbolPhotoCropTransform(),
+    val showCropDialog: Boolean = false,
     val imageFailed: Boolean = false,
     val saving: Boolean = false,
     val deleteConfirm: CustomSymbolDeleteConfirm? = null,
@@ -123,6 +137,9 @@ class CustomSymbolEditorViewModel
                     mode = CustomSymbolEditorMode.ADD,
                     category = CustomSymbolCategory.of(category),
                     categories = categoryOptions,
+                    cropSource = null,
+                    cropTransform = SymbolPhotoCropTransform(),
+                    showCropDialog = false,
                 )
             }
         }
@@ -166,6 +183,11 @@ class CustomSymbolEditorViewModel
          * The name field is left as it is, empty for a new symbol: a name is what the user types, and the name of the
          * file the picture came from is not one (issue #353).
          *
+         * A GIF goes the way it always has: no crop, the preview drawn from the file so its frames move, and the
+         * repository copies its bytes as they are when the symbol is saved. A still picture opens the crop dialog
+         * right away on the square that fills the icon (issue #352), and the preview is cut from the same transform
+         * the dialog starts with, so the editor behind the dialog already shows what will be saved.
+         *
          * @param uri the picture the picker returned, or `null` when the user picked nothing.
          */
         fun onImagePicked(uri: Uri?) {
@@ -179,15 +201,81 @@ class CustomSymbolEditorViewModel
                     _uiState.update { it.copy(imageFailed = true) }
                     return@launch
                 }
-                val preview = withContext(Dispatchers.IO) { decodePreview(copied) }
+                if (withContext(Dispatchers.IO) { CustomSymbolImageFile.isGif(copied) }) {
+                    val preview = withContext(Dispatchers.IO) { decodePreview(copied) }
+                    _uiState.update {
+                        it.copy(
+                            preview = preview,
+                            previewImagePath = if (preview != null) copied.absolutePath else null,
+                            pickedImagePath = copied.absolutePath,
+                            cropSource = null,
+                            cropTransform = SymbolPhotoCropTransform(),
+                            showCropDialog = false,
+                        )
+                    }
+                    return@launch
+                }
+                val source =
+                    withContext(Dispatchers.IO) {
+                        decodeBitmap(copied, CustomSymbolPhotoCrop.SOURCE_MAX_SIZE)
+                    }
+                if (source == null) {
+                    // The picture has real bounds but could not be decoded: fall back to the plain preview so the
+                    // screen can still report the picture as failed on save, as it did before the crop dialog.
+                    val preview = withContext(Dispatchers.IO) { decodePreview(copied) }
+                    _uiState.update {
+                        it.copy(
+                            preview = preview,
+                            previewImagePath = if (preview != null) copied.absolutePath else null,
+                            pickedImagePath = copied.absolutePath,
+                            cropSource = null,
+                            cropTransform = SymbolPhotoCropTransform(),
+                            showCropDialog = false,
+                        )
+                    }
+                    return@launch
+                }
+                val transform = SymbolPhotoCropTransform()
+                val croppedPreview = withContext(Dispatchers.Default) { cropPreview(source, transform) }
                 _uiState.update {
                     it.copy(
-                        preview = preview,
-                        previewImagePath = if (preview != null) copied.absolutePath else null,
+                        preview = croppedPreview,
+                        previewImagePath = null,
                         pickedImagePath = copied.absolutePath,
+                        cropSource = source,
+                        cropTransform = transform,
+                        showCropDialog = true,
                     )
                 }
             }
+        }
+
+        /** Keeps the square [transform] the crop dialog returned and cuts the preview from it. */
+        fun onCropApplied(transform: SymbolPhotoCropTransform) {
+            val source = _uiState.value.cropSource ?: return
+            val normalized = CustomSymbolPhotoCrop.normalize(transform)
+            viewModelScope.launch {
+                val preview = withContext(Dispatchers.Default) { cropPreview(source, normalized) }
+                _uiState.update {
+                    it.copy(
+                        cropTransform = normalized,
+                        preview = preview,
+                        previewImagePath = null,
+                        showCropDialog = false,
+                    )
+                }
+            }
+        }
+
+        /** Closes the crop dialog without changing the square; the picked picture stays in the editor. */
+        fun onCropCancelled() {
+            _uiState.update { it.copy(showCropDialog = false) }
+        }
+
+        /** Opens the crop dialog again for the still picture of the editor, when there is one to adjust. */
+        fun requestCropAdjust() {
+            if (_uiState.value.cropSource == null) return
+            _uiState.update { it.copy(showCropDialog = true) }
         }
 
         /**
@@ -205,7 +293,10 @@ class CustomSymbolEditorViewModel
                 when (state.mode) {
                     CustomSymbolEditorMode.ADD -> {
                         val source = state.pickedImagePath?.let { File(it) }
-                        val added = source?.let { customSymbolRepository.addCustomSymbol(state.category, name, it) }
+                        // A still picture carries the square chosen in the crop dialog; a GIF has no crop source and
+                        // keeps its bytes, so it never reaches the PNG path.
+                        val crop = state.cropSource?.let { state.cropTransform }
+                        val added = source?.let { customSymbolRepository.addCustomSymbol(state.category, name, it, crop) }
                         deletePickedImage()
                         if (added == null) {
                             _uiState.update { it.copy(saving = false, imageFailed = true) }
@@ -282,7 +373,7 @@ class CustomSymbolEditorViewModel
             val path = _uiState.value.pickedImagePath ?: return
             // The file is gone, so the screen falls back to the bitmap it already holds instead of asking Glide for a
             // path that no longer exists.
-            _uiState.update { it.copy(pickedImagePath = null, previewImagePath = null) }
+            _uiState.update { it.copy(pickedImagePath = null, previewImagePath = null, cropSource = null, showCropDialog = false) }
             try {
                 File(path).delete()
             } catch (e: Exception) {
@@ -311,19 +402,34 @@ class CustomSymbolEditorViewModel
         }
 
         /** The picture at [file] as the screen previews it, scaled down so a camera photo costs no full bitmap. */
-        private fun decodePreview(file: File): Bitmap? {
+        private fun decodePreview(file: File): Bitmap? = decodeBitmap(file, PREVIEW_MAX_SIZE)
+
+        /**
+         * Decodes [file] with its longest side at most [maxSize] and its EXIF orientation applied to the pixels.
+         *
+         * The size is only measured first (`inJustDecodeBounds`) and its return value is not looked at: on a real
+         * device `BitmapFactory` returns `null` for that call and fills only the bounds. `inSampleSize` cuts the photo
+         * to about [maxSize] first, and the remaining difference is scaled in one step so a large picture costs little
+         * memory and the result lands on the exact size the crop arithmetic expects.
+         */
+        private fun decodeBitmap(
+            file: File,
+            maxSize: Int,
+        ): Bitmap? {
             if (!file.isFile) return null
             return try {
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(file.absolutePath, bounds)
                 if (bounds.outWidth < 1 || bounds.outHeight < 1) return null
-                val options = BitmapFactory.Options().apply { inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight) }
+                val options = BitmapFactory.Options().apply { inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight, maxSize) }
                 val decoded = BitmapFactory.decodeFile(file.absolutePath, options) ?: return null
+                val fitted = scaleToFit(decoded, maxSize)
+                if (fitted !== decoded) decoded.recycle()
                 // The preview is turned the way the stored icon is: the repository applies the EXIF orientation before it
                 // crops, so a photo of a symbol taken with the phone on its side previews upright instead of sideways
                 // and showing a different crop than the one that is saved (#359 P3.6).
-                val upright = decoded.applyExifOrientation(file.absolutePath)
-                if (upright !== decoded) decoded.recycle()
+                val upright = fitted.applyExifOrientation(file.absolutePath)
+                if (upright !== fitted) fitted.recycle()
                 upright
             } catch (e: OutOfMemoryError) {
                 null
@@ -332,19 +438,44 @@ class CustomSymbolEditorViewModel
             }
         }
 
+        /** Cuts the editor preview of [source] with [transform], or `null` when the picture cannot be cut. */
+        private fun cropPreview(
+            source: Bitmap,
+            transform: SymbolPhotoCropTransform,
+        ): Bitmap? = runCatching { source.cropToSymbolSquare(transform, CROP_PREVIEW_SIZE) }.getOrNull()
+
+        /** Cuts the decode until the longest side fits in about `maxSize`, using powers of two as `inSampleSize` takes them. */
         private fun sampleSizeFor(
             width: Int,
             height: Int,
+            maxSize: Int,
         ): Int {
+            if (maxSize <= 0) return 1
             var sampleSize = 1
-            while (width / (sampleSize * 2) >= PREVIEW_MAX_SIZE && height / (sampleSize * 2) >= PREVIEW_MAX_SIZE) {
+            while (max(width, height) / (sampleSize * 2) >= maxSize) {
                 sampleSize *= 2
             }
             return sampleSize
         }
 
+        /** Scales [bitmap] down to [maxSize] on its longest side, keeping the aspect ratio, when it is larger. */
+        private fun scaleToFit(
+            bitmap: Bitmap,
+            maxSize: Int,
+        ): Bitmap {
+            val longest = max(bitmap.width, bitmap.height)
+            if (maxSize <= 0 || longest <= maxSize) return bitmap
+            val scale = maxSize.toFloat() / longest
+            val width = (bitmap.width * scale).roundToInt().coerceAtLeast(1)
+            val height = (bitmap.height * scale).roundToInt().coerceAtLeast(1)
+            return Bitmap.createScaledBitmap(bitmap, width, height, true)
+        }
+
         companion object {
-            /** The length of the longest side of the preview, in pixels. */
+            /** The length of the longest side of the preview of an edit or a GIF, in pixels. */
             private const val PREVIEW_MAX_SIZE = 512
+
+            /** The side of the editor preview cut for a still picture, larger than the stored icon for a sharp preview. */
+            private const val CROP_PREVIEW_SIZE = 512
         }
     }

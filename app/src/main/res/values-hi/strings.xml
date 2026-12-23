@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">यह प्रतीक %1$d प्रविष्टियों में उपयोग होता है। प्रविष्टियाँ बनी रहेंगी और बिना प्रतीक के दिखाई देंगी।</string>
     <string name="custom_symbol_delete_unused_unnamed_message">कोई भी प्रविष्टि इस प्रतीक का उपयोग नहीं करती। क्या आप इसे हटाना चाहते हैं?</string>
     <string name="custom_symbol_image_failed">चित्र खोला नहीं जा सका। कृपया दूसरा चित्र चुनें।</string>
+    <string name="custom_symbol_crop_title">प्रतीक क्रॉप करें</string>
+    <string name="custom_symbol_crop_hint">स्थानांतरित करने के लिए खींचें और ज़ूम करने के लिए पिंच करें।</string>
+    <string name="custom_symbol_crop_adjust">क्रॉप समायोजित करें</string>
+    <string name="custom_symbol_crop_reset">रीसेट</string>
+    <string name="custom_symbol_crop_apply">लागू करें</string>
     <string name="preferences_category_backup_restore_device">एप्लिकेशन बैकअप और पुनर्स्थापित करें</string>
     <string name="preferences_category_backup_restore_device_sub">डिवाइस स्टोरेज</string>
     <string name="export_realm_title">बैकअप डायरी</string>

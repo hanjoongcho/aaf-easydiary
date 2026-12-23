@@ -990,6 +990,11 @@
     <string name="custom_symbol_delete_used_unnamed_message">이 심벌을 사용하는 일기가 %1$d개 있습니다. 삭제해도 일기는 남고 심벌만 표시되지 않습니다.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">이 심벌을 사용하는 일기가 없습니다. 삭제할까요?</string>
     <string name="custom_symbol_image_failed">사진을 열 수 없습니다. 다른 사진을 선택해 주세요.</string>
+    <string name="custom_symbol_crop_title">심벌 자르기</string>
+    <string name="custom_symbol_crop_hint">끌어서 옮기고 두 손가락으로 확대하세요.</string>
+    <string name="custom_symbol_crop_adjust">자르기 조정</string>
+    <string name="custom_symbol_crop_reset">초기화</string>
+    <string name="custom_symbol_crop_apply">적용</string>
     <string name="preferences_category_backup_restore_device">백업 및 복구</string>
     <string name="preferences_category_backup_restore_device_sub">디바이스 저장소</string>
     <string name="export_realm_title">다이어리 백업하기</string>

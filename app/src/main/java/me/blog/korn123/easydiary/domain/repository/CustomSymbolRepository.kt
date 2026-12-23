@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.domain.repository
 
 import kotlinx.coroutines.flow.Flow
 import me.blog.korn123.easydiary.domain.model.CustomSymbol
+import me.blog.korn123.easydiary.domain.model.SymbolPhotoCropTransform
 import java.io.File
 
 /**
@@ -45,12 +46,18 @@ interface CustomSymbolRepository {
      * The picture is cropped to a square and scaled down before it is written, so a symbol costs a small file in the
      * backup rather than the full-size photo it came from. [sourceFile] itself is left as it is.
      *
+     * [crop] is the square the user chose in the crop dialog of the editor (issue #352): the picture is turned by its
+     * EXIF orientation first and then cut with these relative values, so the stored icon is the part the dialog
+     * showed. `null` keeps the earlier behaviour of cutting the centre square, which is what a GIF (whose frames are
+     * animated and are not cropped at all) and an edit that never opened the dialog get.
+     *
      * @return the stored symbol, or `null` when the picture could not be read or written.
      */
     suspend fun addCustomSymbol(
         category: String,
         description: String,
         sourceFile: File,
+        crop: SymbolPhotoCropTransform? = null,
     ): CustomSymbol?
 
     /** Changes the name or the tab of a stored symbol. The picture and the sequence stay as they are. */

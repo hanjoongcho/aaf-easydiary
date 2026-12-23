@@ -82,6 +82,9 @@ class CustomSymbolEditorActivity : EasyDiaryComposeBaseActivity() {
                     onCancelDelete = { viewModel.cancelDelete() },
                     onConfirmDelete = { viewModel.confirmDelete() },
                     onCloseClick = { finishWithoutResult() },
+                    onCropAdjustClick = { viewModel.requestCropAdjust() },
+                    onCropApplied = { crop -> viewModel.onCropApplied(crop) },
+                    onCropCancelled = { viewModel.onCropCancelled() },
                 )
             }
         }
