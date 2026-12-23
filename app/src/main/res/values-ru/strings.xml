@@ -1432,4 +1432,5 @@
     <string name="symbol_task_doing">В работе</string>
     <string name="symbol_task_done">Готово</string>
     <string name="symbol_task_cancel">Отменено</string>
+    <string name="settings_manual">Руководство</string>
 </resources>

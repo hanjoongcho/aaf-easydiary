@@ -1432,4 +1432,5 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="symbol_task_doing">En cours</string>
     <string name="symbol_task_done">Terminé</string>
     <string name="symbol_task_cancel">Annulé</string>
+    <string name="settings_manual">Manuel</string>
 </resources>

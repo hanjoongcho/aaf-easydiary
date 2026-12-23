@@ -6,6 +6,6 @@
         android:visible="true"
         android:icon="@drawable/ic_idea_w"
         android:orderInCategory="100"
-        android:title="Add Schedule"
+        android:title="@string/settings_manual"
         app:showAsAction="always" />
 </menu>
