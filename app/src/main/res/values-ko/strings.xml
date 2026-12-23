@@ -1432,4 +1432,5 @@
     <string name="symbol_task_doing">하는 중</string>
     <string name="symbol_task_done">완료</string>
     <string name="symbol_task_cancel">취소</string>
+    <string name="settings_manual">매뉴얼</string>
 </resources>

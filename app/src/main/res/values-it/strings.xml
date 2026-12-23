@@ -1432,4 +1432,5 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="symbol_task_doing">In corso</string>
     <string name="symbol_task_done">Fatto</string>
     <string name="symbol_task_cancel">Annullato</string>
+    <string name="settings_manual">Manuale</string>
 </resources>

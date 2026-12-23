@@ -1432,4 +1432,5 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="symbol_task_doing">In Bearbeitung</string>
     <string name="symbol_task_done">Erledigt</string>
     <string name="symbol_task_cancel">Abgebrochen</string>
+    <string name="settings_manual">Anleitung</string>
 </resources>

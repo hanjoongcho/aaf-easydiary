@@ -1432,4 +1432,5 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="symbol_task_doing">Doing</string>
     <string name="symbol_task_done">Done</string>
     <string name="symbol_task_cancel">Cancel</string>
+    <string name="settings_manual">Manual</string>
 </resources>

@@ -1432,4 +1432,5 @@
     <string name="symbol_task_doing">進行中</string>
     <string name="symbol_task_done">已完成</string>
     <string name="symbol_task_cancel">已取消</string>
+    <string name="settings_manual">手冊</string>
 </resources>
