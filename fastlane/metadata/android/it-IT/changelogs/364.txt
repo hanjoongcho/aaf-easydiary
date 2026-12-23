@@ -1,0 +1,7 @@
+Icona: nuovo quaderno minimalista con gatto
+FOSS: 15 simboli meteo vettoriali piatti (prima 5)
+Simboli: nomi localizzati; lunghi con puntini
+Manuale: vista in-app, link, ancore, freccia indietro
+Toast in background: crash corretto
+Editor: foto non rispondeva dopo l'eliminazione (corretto)
+Selettore simboli: crash alla chiusura corretto

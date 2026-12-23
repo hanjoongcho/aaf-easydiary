@@ -1,0 +1,7 @@
+Launcher icon: a new minimal cat notebook
+FOSS: 15 flat vector weather symbols (was 5)
+Symbols: built-in names localized; long names with ellipsis
+Settings manual: in-app viewer, links, anchors, back arrow
+Notification toast on background thread: crash fixed
+Editor: photo view did nothing after deleting photos
+Symbol picker: crash while the screen closes fixed

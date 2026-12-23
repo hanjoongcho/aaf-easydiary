@@ -874,6 +874,17 @@
         Posizione diario: indirizzo cercato in background
     </string>
 
+    <string name="release_364">
+        v1.4.364.202612230 / 2026.12.23\n
+        Icona: nuovo quaderno minimalista con gatto\n
+        FOSS: 15 simboli meteo vettoriali piatti (prima 5)\n
+        Simboli: nomi localizzati; lunghi con puntini\n
+        Manuale: vista in-app, link, ancore, freccia indietro\n
+        Toast in background: crash corretto\n
+        Editor: foto non rispondeva dopo l\'eliminazione (corretto)\n
+        Selettore simboli: crash alla chiusura corretto
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

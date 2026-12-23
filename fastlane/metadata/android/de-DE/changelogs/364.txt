@@ -1,0 +1,7 @@
+Launcher-Icon: neues minimalistisches Katzen-Notizbuch
+FOSS: 15 flache Vektor-Wettersymbole statt 5
+Symbole: Namen lokalisiert; lange Namen mit Auslassungspunkten
+Handbuch: In-App-Ansicht, Links, Anker, Zurück-Pfeil
+Toast im Hintergrund-Thread: Absturz behoben
+Editor: Fotoansicht nach Löschen ohne Wirkung behoben
+Symbolauswahl: Absturz beim Schließen (Bildladen) behoben
