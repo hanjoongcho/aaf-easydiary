@@ -24,6 +24,7 @@ Those documents sit on two levels, and only the first one is the source:
 | `docs/adr/*.md` | Architecture decision records, in English and Korean pairs; `docs/adr/README.en.md` and `docs/adr/README.ko.md` say how one is written |
 | `docs/diagrams/` | Model ERD, data-layer and activity flow diagrams |
 | `docs/faq/faq_en.md`, `docs/faq/faq_ko.md`, `docs/faq/faq_zh_rcn.md` | FAQ text in English, Korean and Simplified Chinese, which the released app reads from `master` through its `faq_url` strings |
+| `docs/manual/settings/*.md` | Settings manual in English and Korean pairs: `README.en.md` and `README.ko.md` for the Settings overview, then one page per Settings page — `basic-settings`, `font-settings`, `lock-settings`, `backup-and-restore-gms`, `backup-and-restore-device`, `schedule-settings` and `application-information`; the Settings pages of the GitHub Wiki mirror these documents |
 | `FAQs.md`, `FAQs_ko.md`, `FAQs_zh_rcn.md` | A legacy mirror of the same FAQ, kept at the repository root for the app versions up to v1.4.360 whose `faq_url` still points there; nothing is decided here that `docs/faq/` does not say |
 | `PRIVACY.md`, `PRIVACY_ko.md` | Privacy policy |
 | `THIRDPARTY.md`, `LICENSE` | Licenses, including the attribution terms of the third-party icon packs |
