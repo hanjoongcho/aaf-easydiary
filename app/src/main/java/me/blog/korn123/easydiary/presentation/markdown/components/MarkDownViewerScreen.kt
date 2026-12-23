@@ -87,7 +87,7 @@ fun MarkDownViewerScreen(
         topBar = {
             EasyDiaryActionBar(
                 title = pageTitle,
-                useCloseIcon = true,
+                useCloseIcon = false,
                 actions = {
                     IconButton(onClick = onRefreshClick) {
                         Icon(
