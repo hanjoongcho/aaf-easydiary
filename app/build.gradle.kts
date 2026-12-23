@@ -139,6 +139,11 @@ configure<ApplicationExtension> {
                 "proguard-rules.pro",
             )
             signingConfig = signingConfigs.getByName(buildSigningConfig)
+            // Play Console 의 네이티브 디버그 기호 누락 경고에 대응해
+            // 릴리스 AAB 에 네이티브 라이브러리 심벌 테이블을 함께 넣는다.
+            ndk {
+                debugSymbolLevel = "SYMBOL_TABLE"
+            }
         }
         getByName("debug") {
             isMinifyEnabled = false
