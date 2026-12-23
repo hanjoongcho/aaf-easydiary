@@ -4,7 +4,9 @@
 
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
+[![GitHub Release](https://img.shields.io/github/v/release/hanjoongcho/aaf-easydiary?label=release)](https://github.com/hanjoongcho/aaf-easydiary/releases/latest)
 [![License][licensesvg]][LICENSE]
+[![Wiki](https://img.shields.io/badge/docs-wiki-blue)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))
 
 <img src="screenshots/ic_launcher.png" >
 
