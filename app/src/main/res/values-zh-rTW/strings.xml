@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">備份與還原</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">備份附加照片</string>
-    <string name="backup_attach_photo_summary">Backup your attached photos to Google Drive. This feature may not work on some devices due to beta service.</string>
+    <string name="backup_attach_photo_summary">Backup your attached photos to Google Drive.</string>
     <string name="recover_attach_photo_title">還原附加照片</string>
-    <string name="recover_attach_photo_summary">從Google Drive還原已備份的附加照片。 由於測試版服務，此功能可能無法在某些裝置上使用。</string>
+    <string name="recover_attach_photo_summary">從Google Drive還原已備份的附加照片。</string>
     <string name="notification_msg_device_file_count">%s 備份文件數量： %d%s</string>
     <string name="notification_msg_upload_invalid">All backup target files already exist.</string>
     <string name="notification_msg_upload_progress">上傳中…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">附加照片最後備份時間:</string>
     <string name="last_database_backup_time">資料庫檔案最後備份時間:</string>
     <string name="last_full_backup_time">全部資料最後備份時間:</string>
-    <string name="export_full_backup_title">[BETA] 備份所有資料</string>
-    <string name="export_full_backup_description">Compress and back up all the data related to the diary such as database, attached photo, post card, font, etc. into one file.\nThis feature is a beta feature therefore may not work properly on some devices.</string>
+    <string name="export_full_backup_title">備份所有資料</string>
+    <string name="export_full_backup_description">Compress and back up all the data related to the diary such as database, attached photo, post card, font, etc. into one file.</string>
     <string name="diary_symbol_search_message">Select the diary symbol you want to filter.</string>
-    <string name="import_full_backup_title">[BETA] 還原所有資料</string>
-    <string name="import_full_backup_description">Decompress and recover all the data related to the diary such as database, attached photo, post card, font, etc.\nThis feature is a beta feature therefore may not work properly on some devices.</string>
+    <string name="import_full_backup_title">還原所有資料</string>
+    <string name="import_full_backup_description">Decompress and recover all the data related to the diary such as database, attached photo, post card, font, etc.</string>
     <string name="calendar_sort_ascending">遞增</string>
     <string name="calendar_sort_descending">遞減</string>
     <string name="calendar_sort_title">日曆排序選項</string>
@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">Authorization is required to use Easy Diary.</string>
     <string name="google_drive_account_information_title">Linked Google account information</string>
     <string name="schedule_backup_gms_description">Diary backup (Google Drive)\nRegistering the schedule backs up the database files and attached photos to the Google Drive according to the set day and time and provides the result of the operation as a notification message.</string>
+    <string name="schedule_calendar_sync_description">同步 Google 日曆\n使用 Google 日曆中今天前後 3 個月內的行程自動建立日記。已經同步過的行程將不會重複建立。</string>
     <string name="google_drive_account_sign_in_title">連結Google Drive帳號</string>
     <string name="google_drive_account_sign_in_description">Connect your account to Google Drive for easy diary data backup.</string>
     <string name="schedule_gms_error_title">Waiting for scheduled work</string>
@@ -1181,7 +1182,7 @@
     <string name="delete_unlinked_photo_confirm_message">您是否希望從裝置儲存空間中刪除沒有連結資訊的相片？\n即使從裝置儲存空間中刪除，這些相片也不會從 Google Drive 或裝置上的其他備份檔案中刪除。</string>
     <string name="sync_google_calendar_event_title">同步 Google 日曆</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日曆中今天前後 3 個月內的行程自動建立日記。已經同步過的行程將不會重複建立。</string>
-    <string name="quick_setting_title">[BETA] 快速設定</string>
+    <string name="quick_setting_title">快速設定</string>
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>
     <string name="button_new_entry">新增記錄</string>
     <string name="button_tree_view">樹狀檢視</string>
@@ -1356,7 +1357,7 @@
     <string name="dashboard_mode_future">未來</string>
     <string name="dashboard_mode_on_this_day">往年的今天</string>
     <string name="dashboard_mode_previous_100">之前100個</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">新增 D-Day!!!</string>
     <string name="dashboard_dday_add">新增</string>
@@ -1393,7 +1394,7 @@
     <string name="recovery_full_notification_decompressing">正在解壓縮</string>
     <string name="recovery_full_complete_title">匯入完成</string>
     <string name="recovery_full_complete_message">現在可以在「還原日記」功能中選擇還原點。</string>
-    <string name="schedule_backup_external_description">完整備份 (外部資料夾)\n註冊排程後，會依設定的日期與時間將資料庫、附加照片與整個工作目錄打包成一個 zip 檔案備份到所選資料夾。此壓縮檔與 [BETA] Backup full data 格式相同，因此可用 [BETA] Recover full data 直接還原，資料夾同步工具也能取得。</string>
+    <string name="schedule_backup_external_description">完整備份 (外部資料夾)\n註冊排程後，會依設定的日期與時間將資料庫、附加照片與整個工作目錄打包成一個 zip 檔案備份到所選資料夾。此壓縮檔與 Backup full data 格式相同，因此可用 Recover full data 直接還原，資料夾同步工具也能取得。</string>
     <string name="schedule_backup_external_complete">已在所選資料夾完成完整備份。</string>
     <string name="schedule_backup_external_folder">備份資料夾</string>
     <string name="schedule_backup_external_folder_none">尚未選擇資料夾。點一下即可選擇。</string>

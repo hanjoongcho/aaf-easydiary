@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Sicherung und Wiederherstellung von Anwendungen</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">Angehängte Fotos sichern</string>
-    <string name="backup_attach_photo_summary">Sichern Sie Ihre angehängten Fotos auf Google Drive. Diese Funktion funktioniert möglicherweise aufgrund des Betaservices auf einigen Geräten nicht.</string>
+    <string name="backup_attach_photo_summary">Sichern Sie Ihre angehängten Fotos auf Google Drive.</string>
     <string name="recover_attach_photo_title">Angehängte Fotos wiederherstellen</string>
-    <string name="recover_attach_photo_summary">Stellen Sie angehängte, auf Google Drive gesicherte Fotos wieder her. Diese Funktion funktioniert möglicherweise aufgrund des Betaservices auf einigen Geräten nicht.</string>
+    <string name="recover_attach_photo_summary">Stellen Sie angehängte, auf Google Drive gesicherte Fotos wieder her.</string>
     <string name="notification_msg_device_file_count">%s Anzahl der Sicherungsdateien: %d%s</string>
     <string name="notification_msg_upload_invalid">Alle Sicherungszieldateien sind bereits vorhanden.</string>
     <string name="notification_msg_upload_progress">Hochladen von…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Angehängtes Foto letzte Sicherungszeit:</string>
     <string name="last_database_backup_time">Datenbankdatei letzte Sicherungszeit:</string>
     <string name="last_full_backup_time">Vollständige Datensicherung letzte Sicherungszeit:</string>
-    <string name="export_full_backup_title">[BETA] Vollständige Datensicherung</string>
-    <string name="export_full_backup_description">Komprimieren und sichern Sie alle Daten im Zusammenhang mit dem Tagebuch wie Datenbank, angehängtes Foto, Postkarte, Schriftart usw. in einer Datei.\nBei dieser Funktion handelt es sich um eine Beta-Funktion, die daher auf einigen Geräten möglicherweise nicht richtig funktioniert.</string>
+    <string name="export_full_backup_title">Vollständige Datensicherung</string>
+    <string name="export_full_backup_description">Komprimieren und sichern Sie alle Daten im Zusammenhang mit dem Tagebuch wie Datenbank, angehängtes Foto, Postkarte, Schriftart usw. in einer Datei.</string>
     <string name="diary_symbol_search_message">Wählen Sie das Tagebuchsymbol, das Sie filtern möchten.</string>
-    <string name="import_full_backup_title">[BETA] Vollständige Daten wiederherstellen</string>
-    <string name="import_full_backup_description">Dekomprimieren Sie alle mit dem Tagebuch verbundenen Daten wie Datenbank, angehängtes Foto, Postkarte, Schriftart usw. und stellen Sie sie wieder her.\nBei dieser Funktion handelt es sich um eine Beta-Funktion, die daher auf einigen Geräten möglicherweise nicht richtig funktioniert.</string>
+    <string name="import_full_backup_title">Vollständige Daten wiederherstellen</string>
+    <string name="import_full_backup_description">Dekomprimieren Sie alle mit dem Tagebuch verbundenen Daten wie Datenbank, angehängtes Foto, Postkarte, Schriftart usw. und stellen Sie sie wieder her.</string>
     <string name="calendar_sort_ascending">Aufsteigend</string>
     <string name="calendar_sort_descending">Absteigend</string>
     <string name="calendar_sort_title">Kalender-Sortiermöglichkeit</string>
@@ -1100,6 +1100,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="permission_confirmation_dialog_message">Für die Verwendung von Easy Diary ist eine Autorisierung erforderlich.</string>
     <string name="google_drive_account_information_title">Verknüpfte Google-Kontoinformationen</string>
     <string name="schedule_backup_gms_description">Tagebuch-Backup (Google Drive) Durch die Registrierung des Zeitplans werden die Datenbankdateien und die angehängten Fotos auf dem Google Drive entsprechend dem festgelegten Tag und der Uhrzeit gesichert und das Ergebnis des Vorgangs als Benachrichtigung bereitgestellt.</string>
+    <string name="schedule_calendar_sync_description">Google Kalender synchronisieren\nEin Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt, die innerhalb von 3 Monaten vor und nach heute liegen. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
     <string name="google_drive_account_sign_in_title">Link Google Drive-Konto</string>
     <string name="google_drive_account_sign_in_description">Verbinden Sie Ihr Konto mit Google Drive für eine einfache Tagebuchdatensicherung.</string>
     <string name="schedule_gms_error_title">Warten auf geplante Arbeiten</string>
@@ -1181,7 +1182,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="delete_unlinked_photo_confirm_message">Möchtest du Fotos ohne Verknüpfungsinformationen aus dem Gerätespeicher löschen?\nAuch wenn sie aus dem Gerätespeicher gelöscht werden, sind sie möglicherweise noch in Google Drive oder anderen Backup-Dateien vorhanden.</string>
     <string name="sync_google_calendar_event_title">Google Kalender synchronisieren</string>
     <string name="sync_google_calendar_event_summary">Ein Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt, die innerhalb von 3 Monaten vor und nach heute liegen. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
-    <string name="quick_setting_title">[BETA] Schnell-Einstellungen</string>
+    <string name="quick_setting_title">Schnell-Einstellungen</string>
     <string name="quick_setting_summary">Wenn du diese Option aktivierst, kannst du dein Gerät schütteln, um den Schnell-Einstellungsbildschirm zu öffnen.</string>
     <string name="button_new_entry">Neuer Eintrag</string>
     <string name="button_tree_view">Baumansicht</string>
@@ -1356,7 +1357,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="dashboard_mode_future">Zukunft</string>
     <string name="dashboard_mode_on_this_day">An diesem Tag</string>
     <string name="dashboard_mode_previous_100">Letzte 100</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">Neuer D-Day!!!</string>
     <string name="dashboard_dday_add">HINZUFÜGEN</string>
@@ -1393,7 +1394,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="recovery_full_notification_decompressing">Wird entpackt</string>
     <string name="recovery_full_complete_title">Import abgeschlossen</string>
     <string name="recovery_full_complete_message">Sie können jetzt mit der Funktion „Tagebuch wiederherstellen“ einen Wiederherstellungspunkt auswählen.</string>
-    <string name="schedule_backup_external_description">Vollständiges Backup (Externer Ordner)\nSichert Datenbank, angehängte Fotos und das gesamte Arbeitsverzeichnis zum geplanten Tag und zur geplanten Zeit als eine zip-Datei in den gewählten Ordner. Das Archiv hat dasselbe Format wie [BETA] Backup full data, lässt sich also mit [BETA] Recover full data wiederherstellen, und ein Ordner-Synchronisierungswerkzeug kann es abholen.</string>
+    <string name="schedule_backup_external_description">Vollständiges Backup (Externer Ordner)\nSichert Datenbank, angehängte Fotos und das gesamte Arbeitsverzeichnis zum geplanten Tag und zur geplanten Zeit als eine zip-Datei in den gewählten Ordner. Das Archiv hat dasselbe Format wie Backup full data, lässt sich also mit Recover full data wiederherstellen, und ein Ordner-Synchronisierungswerkzeug kann es abholen.</string>
     <string name="schedule_backup_external_complete">Vollständiges Backup im gewählten Ordner abgeschlossen.</string>
     <string name="schedule_backup_external_folder">Backup-Ordner</string>
     <string name="schedule_backup_external_folder_none">Kein Ordner ausgewählt. Zum Auswählen tippen.</string>

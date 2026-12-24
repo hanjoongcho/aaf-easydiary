@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">ᱮᱯ ᱵᱮᱠᱟᱹᱯ ᱟᱨ ᱨᱤᱥᱴᱚᱨ</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">ᱞᱟᱴᱷᱟ ᱟᱠᱟᱱ ᱪᱤᱛᱟᱹᱨᱠᱚ ᱵᱮᱠᱟᱹᱯ ᱢᱮ</string>
-    <string name="backup_attach_photo_summary">Google Drive ᱨᱮ ᱟᱢᱟᱜ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱵᱮᱠᱟᱹᱯ ᱢᱮ ᱾ ᱱᱚᱶᱟ ᱯᱷᱤᱪᱚᱨ ᱫᱚ ᱛᱤᱱᱟᱹᱝ ᱜᱟᱱ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱠᱟᱢᱤᱟᱭ ᱾ </string>
+    <string name="backup_attach_photo_summary">Google Drive ᱨᱮ ᱟᱢᱟᱜ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱵᱮᱠᱟᱹᱯ ᱢᱮ ᱾</string>
     <string name="recover_attach_photo_title">ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱨᱤᱠᱟᱣᱟᱹᱨ ᱢᱮ</string>
-    <string name="recover_attach_photo_summary">Google Drive ᱨᱮ ᱵᱮᱠᱟᱹᱯ ᱠᱟᱱ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱨᱤᱠᱟᱹᱣᱟᱹᱨ ᱢᱮ ᱾ ᱵᱮᱴᱟ ᱥᱟᱹᱨᱣᱤᱥ ᱞᱟᱹᱜᱤᱫ ᱡᱷᱚᱛᱚ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱟᱭ ᱾</string>
+    <string name="recover_attach_photo_summary">Google Drive ᱨᱮ ᱵᱮᱠᱟᱹᱯ ᱠᱟᱱ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱨᱤᱠᱟᱹᱣᱟᱹᱨ ᱢᱮ ᱾</string>
     <string name="notification_msg_device_file_count">%s ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱨᱮᱭᱟᱜ ᱱᱚᱢᱵᱚᱨᱺ %d%s</string>
     <string name="notification_msg_upload_invalid">ᱡᱷᱚᱛᱚ ᱵᱮᱠᱟᱹᱯ ᱴᱟᱨᱜᱮᱴ ᱨᱮᱫᱠᱚ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱢᱮᱱᱟᱜᱼᱟ ᱾</string>
     <string name="notification_msg_upload_progress">ᱞᱟᱫᱮᱜ ᱠᱟᱱᱟ</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">ᱞᱟᱴᱷᱟ ᱤᱛᱟᱹᱨ ᱢᱟᱲᱟᱝ ᱵᱮᱠᱟᱹᱯ ᱚᱠᱛᱚᱺ</string>
     <string name="last_database_backup_time">Database file backup time:</string>
     <string name="last_full_backup_time">Full data backup time:</string>
-    <string name="export_full_backup_title">[BETA] ᱯᱩᱨᱟᱹ ᱰᱟᱴᱟ ᱵᱮᱠᱟᱹᱯ</string>
-    <string name="export_full_backup_description">ᱰᱟᱴᱟᱵᱮᱥ, ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ, ᱰᱟᱠᱼᱠᱟᱰ, ᱪᱤᱠᱤ, ᱞᱤᱠᱷᱟ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱟᱨᱦᱚᱸ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱮᱭᱟᱜ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱠᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱨᱮᱫ ᱨᱮ ᱠᱚᱢᱯᱨᱮᱥ ᱟᱨ ᱵᱮᱠᱟᱹᱯ ᱢᱮ ᱾\nᱱᱚᱶᱟ ᱯᱷᱤᱪᱚᱨ ᱫᱚ ᱵᱮᱴᱟ ᱯᱷᱤᱪᱚᱨ ᱠᱟᱱᱟ ᱟᱨ ᱛᱤᱱᱟᱝ ᱜᱟᱱ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱟᱭ ᱾</string>
+    <string name="export_full_backup_title">ᱯᱩᱨᱟᱹ ᱰᱟᱴᱟ ᱵᱮᱠᱟᱹᱯ</string>
+    <string name="export_full_backup_description">ᱰᱟᱴᱟᱵᱮᱥ, ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ, ᱰᱟᱠᱼᱠᱟᱰ, ᱪᱤᱠᱤ, ᱞᱤᱠᱷᱟ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱟᱨᱦᱚᱸ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱮᱭᱟᱜ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱠᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱨᱮᱫ ᱨᱮ ᱠᱚᱢᱯᱨᱮᱥ ᱟᱨ ᱵᱮᱠᱟᱹᱯ ᱢᱮ ᱾</string>
     <string name="diary_symbol_search_message">ᱟᱢ ᱯᱷᱤᱞᱴᱚᱨ ᱥᱮᱱᱟᱢ ᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
-    <string name="import_full_backup_title">[BETA] ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱯᱩᱨᱟᱹ ᱟᱹᱜᱩ ᱨᱩᱟᱹᱲ ᱢᱮ</string>
-    <string name="import_full_backup_description">ᱰᱟᱴᱟᱵᱮᱥ, ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ, ᱰᱟᱠᱼᱠᱟᱰ, ᱪᱤᱠᱤ, ᱞᱤᱠᱷᱟ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱟᱨᱦᱚᱸ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱮᱭᱟᱜ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱠᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱨᱮᱫ ᱨᱮ ᱰᱤᱠᱚᱢᱯᱨᱮᱥ ᱟᱨ ᱨᱤᱠᱟᱹᱣᱟᱹᱨ ᱢᱮ ᱾\nᱱᱚᱶᱟ ᱯᱷᱤᱪᱚᱨ ᱫᱚ ᱵᱮᱴᱟ ᱯᱷᱤᱪᱚᱨ ᱠᱟᱱᱟ ᱟᱨ ᱛᱤᱱᱟᱝ ᱜᱟᱱ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱠᱟᱹᱢᱤᱟᱭ ᱾</string>
+    <string name="import_full_backup_title">ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱯᱩᱨᱟᱹ ᱟᱹᱜᱩ ᱨᱩᱟᱹᱲ ᱢᱮ</string>
+    <string name="import_full_backup_description">ᱰᱟᱴᱟᱵᱮᱥ, ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ, ᱰᱟᱠᱼᱠᱟᱰ, ᱪᱤᱠᱤ, ᱞᱤᱠᱷᱟ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱟᱨᱦᱚᱸ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱮᱭᱟᱜ ᱡᱷᱚᱛᱚ ᱰᱟᱴᱟ ᱠᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱨᱮᱫ ᱨᱮ ᱰᱤᱠᱚᱢᱯᱨᱮᱥ ᱟᱨ ᱨᱤᱠᱟᱹᱣᱟᱹᱨ ᱢᱮ ᱾</string>
     <string name="calendar_sort_ascending">ᱮᱥᱮᱸᱰᱤᱝ</string>
     <string name="calendar_sort_descending">ᱰᱤᱥᱮᱸᱰᱤᱝ</string>
     <string name="calendar_sort_title">ᱠᱮᱞᱮᱸᱰᱟᱹᱨ ᱥᱚᱴ ᱚᱯᱥᱚᱱ</string>
@@ -1100,6 +1100,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="permission_confirmation_dialog_message">Easy Diary ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱷᱚᱨᱟᱭᱡᱮᱥᱚᱱ ᱫᱚᱨᱠᱟᱨ ᱾</string>
     <string name="google_drive_account_information_title">ᱡᱩᱲᱟᱹᱣ ᱟᱠᱟᱱᱟ Google ᱠᱷᱟᱛᱟ ᱵᱤᱵᱨᱚᱬ</string>
     <string name="schedule_backup_gms_description">ᱰᱟᱭᱨᱤ ᱵᱮᱠᱟᱹᱯ(Google Drive)\nᱥᱮᱰᱭᱩᱞ ᱵᱮᱠᱟᱹᱯ ᱠᱚ ᱰᱟᱴᱟᱵᱮᱥ ᱨᱮᱫ ᱟᱨ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ Google Drive ᱨᱮ ᱨᱮᱡᱤᱥᱴᱚᱨ ᱟᱭ ᱚᱠᱟ ᱫᱚ ᱥᱮᱴ ᱟᱠᱟᱱᱟ ᱫᱤᱱ ᱟᱨ ᱚᱠᱛᱚ ᱦᱤᱥᱟᱹᱵ ᱨᱮ ᱠᱟᱹᱢᱤᱟᱭ ᱟᱨ ᱛᱮᱞᱟ ᱫᱚ ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱠᱷᱚᱵᱚᱨ ᱛᱮ ᱮᱛᱞᱟᱭ ᱢᱮᱟᱭ ᱾</string>
+    <string name="schedule_calendar_sync_description">Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ\nᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱨᱮ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱓ ᱪᱟᱸᱫᱚ ᱞᱟᱦᱟ ᱟᱨ ᱓ ᱪᱟᱸᱫᱚ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱹᱭᱩᱨᱢᱤᱫ ᱟᱠᱟᱱ ᱥᱮᱰᱭᱩᱞ ᱫᱚ ᱟᱨ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
     <string name="google_drive_account_sign_in_title">Google Drive ᱠᱷᱟᱛᱟ ᱞᱤᱸᱠ ᱢᱮ</string>
     <string name="google_drive_account_sign_in_description">easy diary ᱰᱟᱴᱟ ᱵᱮᱠᱟᱹᱯ ᱞᱟᱜᱤᱫ ᱟᱢᱟᱜ Google Drive ᱠᱷᱟᱛᱟ ᱡᱩᱲᱟᱹᱣ ᱛᱟᱢ ᱾</string>
     <string name="schedule_gms_error_title">ᱥᱮᱰᱭᱩᱞ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱸᱜᱤ</string>
@@ -1181,7 +1182,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="delete_unlinked_photo_confirm_message">ᱟᱢ ᱫᱚ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱨᱮᱭᱟᱜ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱵᱟᱱ ᱞᱤᱝᱠ ᱛᱮ ᱪᱤᱛᱟᱹᱨ ᱢᱮᱴᱟᱣ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ ?\nᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱦᱚᱸ ᱢᱮᱴᱟᱣ ᱞᱮᱠᱷᱟᱱ, ᱱᱚᱣᱟ ᱫᱚ Google Drive ᱥᱮ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱮᱴᱟᱜ ᱵᱚᱠᱚᱯ ᱨᱮᱫᱽ ᱠᱷᱚᱱ ᱵᱟᱭ ᱢᱮᱴᱟᱣᱜᱼᱟ ᱾</string>
     <string name="sync_google_calendar_event_title">Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ</string>
     <string name="sync_google_calendar_event_summary">ᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱨᱮ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱓ ᱪᱟᱸᱫᱚ ᱞᱟᱦᱟ ᱟᱨ ᱓ ᱪᱟᱸᱫᱚ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱹᱭᱩᱨᱢᱤᱫ ᱟᱠᱟᱱ ᱥᱮᱰᱭᱩᱞ ᱫᱚ ᱟᱨ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
-    <string name="quick_setting_title">[BETA] Quick Settings</string>
+    <string name="quick_setting_title">Quick Settings</string>
     <string name="quick_setting_summary">ᱡᱩᱫᱤ ᱟᱢ ᱱᱚᱣᱟ ᱚᱯᱥᱚᱱ ᱮᱢ ᱪᱟᱹᱞᱩ ᱮᱫᱟ, ᱟᱢ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱩᱥᱟᱹᱨᱟ ᱥᱠᱨᱤᱱ ᱥᱟᱡᱟᱣ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱦᱤᱞᱟᱹᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾ </string>
     <string name="button_new_entry">ᱱᱚᱶᱟ ᱚᱞ ᱫᱟᱠᱷᱚᱞ</string>
     <string name="button_tree_view">ᱫᱟᱨᱮ ᱧᱮᱞ</string>
@@ -1356,7 +1357,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="dashboard_mode_future">ᱵᱷᱚᱵᱤᱥᱭᱚ</string>
     <string name="dashboard_mode_on_this_day">ᱱᱚᱶᱟ ᱢᱟᱦᱟ ᱨᱮ</string>
     <string name="dashboard_mode_previous_100">ᱢᱟᱲᱟᱝ ᱑᱐᱐</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">ᱱᱟᱶᱟ D-Day!!!</string>
     <string name="dashboard_dday_add">ᱥᱮᱞᱮᱫ</string>
@@ -1393,7 +1394,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="recovery_full_notification_decompressing">Decompressing</string>
     <string name="recovery_full_complete_title">Import complete</string>
     <string name="recovery_full_complete_message">You can now select a restore point using the Restore Diary feature.</string>
-    <string name="schedule_backup_external_description">Full backup (External folder)\nBacks up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as [BETA] Backup full data, so [BETA] Recover full data restores it, and a folder sync tool can collect it.</string>
+    <string name="schedule_backup_external_description">Full backup (External folder)\nBacks up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as Backup full data, so Recover full data restores it, and a folder sync tool can collect it.</string>
     <string name="schedule_backup_external_complete">Full backup completed in the selected folder.</string>
     <string name="schedule_backup_external_folder">Backup folder</string>
     <string name="schedule_backup_external_folder_none">No folder selected. Tap to choose one.</string>

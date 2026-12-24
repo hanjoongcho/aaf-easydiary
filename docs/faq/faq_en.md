@@ -90,7 +90,7 @@ The app's private storage is deleted, and with it the diary and the backups kept
 Not automatically. Use a backup (Google Drive, or a file in a folder your other devices can reach) and restore it on the other device. Restoring replaces the data on that device.
 
 **Which backup should I use to move to a new phone?**
-A **full data backup** (it carries photos, fonts and postcards too), then **\[BETA] Recover full data** and finally **Recover diary** on the new phone. See [Backup and Restore](https://github.com/hanjoongcho/aaf-easydiary/wiki/Backup-and-Restore).
+A **full data backup** (it carries photos, fonts and postcards too), then **Recover full data** and finally **Recover diary** on the new phone. See [Backup and Restore](https://github.com/hanjoongcho/aaf-easydiary/wiki/Backup-and-Restore).
 
 **Does the backup include my photos?**
 A full data backup does. A database backup does not — it holds the entries, not the image files.
@@ -162,7 +162,7 @@ Yes, a diary widget you add like any other.
 Yes — keyword search with highlighted matches, combined with a symbol filter (one symbol at a time) and a tag filter where you can pick several tags at once: an entry stays in the list if it carries any one of the chosen tags (OR). The tag row keeps **All** at its front and ends with a search chip that opens **All tags**, where every tag you use is listed and can be searched; a chip tapped there toggles in or out while the dialog stays open, and **All** clears them all (v1.4.360).
 
 **Does it support D-Day countdowns?**
-Yes, as cards on the dashboard (BETA), with an elapsed-days badge on the diary cards and on the reading screen if you turn it on.
+Yes, as cards on the dashboard, with an elapsed-days badge on the diary cards and on the reading screen if you turn it on.
 
 **Can I see only the unfinished tasks?**
 Yes. While an entry carries a TODO or DOING symbol, the main toolbar shows a chip with the number of them (**Incomplete Tasks: N**); tap it to read only those entries. With none, the toolbar subtitle says **No tasks in progress** (v1.4.359).

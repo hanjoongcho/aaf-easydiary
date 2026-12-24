@@ -71,15 +71,15 @@ The restore **replaces the current data** (it is not a merge): schedules are reg
 
 ### Backup attached photos
 
-*Backup your attached photos to Google Drive. This feature may not work on some devices due to beta status.*
+*Backup your attached photos to Google Drive.*
 
-Asks for the notification permission when it is off and checks the Drive photo folder, then asks **Do you want to start an attached photo backup task?** Confirming starts a foreground service with its own progress notification and closes the Settings screen. The job copies the `Photos/` folder (attached photos and sketches) and the `CustomSymbols/` folder (the pictures of your custom symbols, since v1.4.359) to Google Drive. This feature is marked beta.
+Asks for the notification permission when it is off and checks the Drive photo folder, then asks **Do you want to start an attached photo backup task?** Confirming starts a foreground service with its own progress notification and closes the Settings screen. The job copies the `Photos/` folder (attached photos and sketches) and the `CustomSymbols/` folder (the pictures of your custom symbols, since v1.4.359) to Google Drive.
 
 ### Recover attached photos
 
-*Recover attached photos backed up to Google Drive. This feature may not work on some devices due to beta status.*
+*Recover attached photos backed up to Google Drive.*
 
-Asks for the notification permission when it is off and checks the Drive folder, then asks **Do you want to start an attached photo recovery task?** Confirming starts the photo recovery foreground service and closes the Settings screen. It brings back both `Photos/` and the custom symbol pictures. This feature is marked beta.
+Asks for the notification permission when it is off and checks the Drive folder, then asks **Do you want to start an attached photo recovery task?** Confirming starts the photo recovery foreground service and closes the Settings screen. It brings back both `Photos/` and the custom symbol pictures.
 
 The symbol rows themselves come with the database, so a full restore from Google Drive is two jobs: **Recover diary** for the rows and **Recover attached photos** for the pictures.
 
@@ -94,7 +94,7 @@ Tapping the card asks for read-only access to Google Calendar, then opens the **
 
 A progress bar shows while the sync runs; when it ends, a dialog reports the date range and how many events were registered (the completion message is written in Korean in every app language). If the sync cannot start — for example because the account or permission is missing — the app shows the error in a snackbar instead.
 
-A sync can also run on a schedule — choose the Google Calendar type in [Schedule Settings](schedule-settings.en.md), or use the **Sync Google Calendar** card of the Quick Settings screen ([Basic Settings](basic-settings.en.md), **[BETA] Quick Settings**).
+A sync can also run on a schedule — choose the Google Calendar type in [Schedule Settings](schedule-settings.en.md), or use the **Sync Google Calendar** card of the Quick Settings screen ([Basic Settings](basic-settings.en.md), **Quick Settings**).
 
 ## GMS build only
 

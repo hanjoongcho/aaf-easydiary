@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Sauvegarder et restaurer l\'application</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">Sauvegarder les photos jointes</string>
-    <string name="backup_attach_photo_summary">Sauvegarder vos photos jointes sur Google Drive. Cette fonctionnalité peut ne pas fonctionner sur certains périphériques en raison du service bêta.</string>
+    <string name="backup_attach_photo_summary">Sauvegarder vos photos jointes sur Google Drive.</string>
     <string name="recover_attach_photo_title">Restaurer les photos jointes</string>
-    <string name="recover_attach_photo_summary">Restaurer les photos jointes sauvegardées sur Google Drive. Cette fonctionnalité peut ne pas fonctionner sur certains périphériques en raison du service bêta.</string>
+    <string name="recover_attach_photo_summary">Restaurer les photos jointes sauvegardées sur Google Drive.</string>
     <string name="notification_msg_device_file_count">%s Nombre de fichiers à sauvegarder: %d%s</string>
     <string name="notification_msg_upload_invalid">Tous les fichiers cibles de sauvegarde existent déjà.</string>
     <string name="notification_msg_upload_progress">Envoi…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Dernière sauvegarde des photos jointes :</string>
     <string name="last_database_backup_time">Dernière sauvegarde du fichier de base de données :</string>
     <string name="last_full_backup_time">Dernière sauvegarde intégrale des données :</string>
-    <string name="export_full_backup_title">[BETA] Sauvegarde intégrale des données</string>
-    <string name="export_full_backup_description">Compresser et sauvegarder dans un seul fichier toutes les données relatives au journal telles que la base de données, les photos jointes, les cartes postales, les polices, etc. Il s\'agit d\'une fonction bêta qui peut donc ne pas fonctionner correctement sur certains appareils.</string>
+    <string name="export_full_backup_title">Sauvegarde intégrale des données</string>
+    <string name="export_full_backup_description">Compresser et sauvegarder dans un seul fichier toutes les données relatives au journal telles que la base de données, les photos jointes, les cartes postales, les polices, etc.</string>
     <string name="diary_symbol_search_message">Sélectionner le symbole du journal que vous souhaitez filtrer.</string>
-    <string name="import_full_backup_title">[BETA] Restauration intégrale des données</string>
-    <string name="import_full_backup_description">Décompresser et récupérer toutes les données relatives au journal telles que la base de données, les photos jointes, les cartes postales, les polices, etc. Il s\'agit d\'une fonction bêta qui peut donc ne pas fonctionner correctement sur certains appareils.</string>
+    <string name="import_full_backup_title">Restauration intégrale des données</string>
+    <string name="import_full_backup_description">Décompresser et récupérer toutes les données relatives au journal telles que la base de données, les photos jointes, les cartes postales, les polices, etc.</string>
     <string name="calendar_sort_ascending">Croissant</string>
     <string name="calendar_sort_descending">Décroissant</string>
     <string name="calendar_sort_title">Option de tri du calendrier</string>
@@ -1100,6 +1100,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="permission_confirmation_dialog_message">Une autorisation est nécessaire pour utiliser Easy Diary.</string>
     <string name="google_drive_account_information_title">Informations liées au compte Google</string>
     <string name="schedule_backup_gms_description">Diary backup (Google Drive)\nRegistering the schedule backs up the database files and attached photos to the Google Drive according to the set day and time and provides the result of the operation as a notification message.</string>
+    <string name="schedule_calendar_sync_description">Synchroniser Google Agenda\nUn journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
     <string name="google_drive_account_sign_in_title">Lier le compte à Google Drive</string>
     <string name="google_drive_account_sign_in_description">Connecter votre compte à Google Drive pour une sauvegarde simplifiée des données du journal.</string>
     <string name="schedule_gms_error_title">Waiting for scheduled work</string>
@@ -1181,7 +1182,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="delete_unlinked_photo_confirm_message">Voulez-vous supprimer du stockage de l\'appareil les photos sans information de lien ?\nMême supprimées de l\'appareil, elles peuvent toujours exister sur Google Drive ou dans d\'autres sauvegardes.</string>
     <string name="sync_google_calendar_event_title">Synchroniser Google Agenda</string>
     <string name="sync_google_calendar_event_summary">Un journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
-    <string name="quick_setting_title">[BETA] Paramètres rapides</string>
+    <string name="quick_setting_title">Paramètres rapides</string>
     <string name="quick_setting_summary">Si vous activez cette option, vous pouvez secouer votre appareil pour ouvrir l\'écran des paramètres rapides.</string>
     <string name="button_new_entry">Nouvelle entrée</string>
     <string name="button_tree_view">Vue arborescente</string>
@@ -1356,7 +1357,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="dashboard_mode_future">Futur</string>
     <string name="dashboard_mode_on_this_day">Ce jour-là</string>
     <string name="dashboard_mode_previous_100">100 précédents</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">Nouveau D-Day !!!</string>
     <string name="dashboard_dday_add">AJOUTER</string>
@@ -1393,7 +1394,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="recovery_full_notification_decompressing">Décompression en cours</string>
     <string name="recovery_full_complete_title">Importation terminée</string>
     <string name="recovery_full_complete_message">Vous pouvez maintenant sélectionner un point de restauration avec la fonction « Restaurer le journal ».</string>
-    <string name="schedule_backup_external_description">Sauvegarde complète (Dossier externe)\nEnregistre la base de données, les photos jointes et tout le répertoire de travail dans un seul fichier zip, dans le dossier que vous choisissez, au jour et à l\'heure programmés. L\'archive a le même format que [BETA] Backup full data : [BETA] Recover full data la restaure, et un outil de synchronisation de dossiers peut la récupérer.</string>
+    <string name="schedule_backup_external_description">Sauvegarde complète (Dossier externe)\nEnregistre la base de données, les photos jointes et tout le répertoire de travail dans un seul fichier zip, dans le dossier que vous choisissez, au jour et à l\'heure programmés. L\'archive a le même format que Backup full data : Recover full data la restaure, et un outil de synchronisation de dossiers peut la récupérer.</string>
     <string name="schedule_backup_external_complete">Sauvegarde complète terminée dans le dossier choisi.</string>
     <string name="schedule_backup_external_folder">Dossier de sauvegarde</string>
     <string name="schedule_backup_external_folder_none">Aucun dossier sélectionné. Touchez pour en choisir un.</string>

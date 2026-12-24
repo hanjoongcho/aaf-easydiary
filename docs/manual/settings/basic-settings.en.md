@@ -23,9 +23,9 @@
 | Card | Kind | Starts at | Notes |
 | --- | --- | --- | --- |
 | **Theme** | Opens the theme screen | — | Four colors and four theme presets |
-| **Markdown Syntax** | Switch | Off | Also on the [BETA] Quick Settings screen |
+| **Markdown Syntax** | Switch | Off | Also on the Quick Settings screen |
 | **Keyboard Incognito Mode** | Switch | Off | Keyboards that support the no-learning flag |
-| **[BETA] Quick Settings** | Switch | Off | Shake the device to open it |
+| **Quick Settings** | Switch | Off | Shake the device to open it |
 | **Attached photo highlights (Main Screen)** | Switch | Off | — |
 | **Attached photo highlights (Dashboard)** | Switch | Off | — |
 | **Align the task symbol to the top** | Switch | Off | Diary list and home-screen widget |
@@ -65,7 +65,7 @@ A **Save** button appears in the top bar once you change a color. Saving applies
 
 *If you activate the Markdown Syntax option, you can enter various formats using MarkDown syntax when writing a diary.*
 
-Off at first. Turned on, the diary text is drawn with Markdown formatting: headings, bold and italic, code blocks and the rest. The switch also appears on the **[BETA] Quick Settings** screen.
+Off at first. Turned on, the diary text is drawn with Markdown formatting: headings, bold and italic, code blocks and the rest. The switch also appears on the **Quick Settings** screen.
 
 ### Keyboard Incognito Mode
 
@@ -73,7 +73,7 @@ Off at first. Turned on, the diary text is drawn with Markdown formatting: headi
 
 Off at first. Turned on, the app asks the keyboard not to learn from or personalize suggestions for the diary title and body fields (`EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING`). A keyboard that ignores the flag behaves as before.
 
-### [BETA] Quick Settings
+### Quick Settings
 
 *If you enable this option, you can shake your device to open the quick settings screen.*
 

@@ -14,8 +14,8 @@
 - [Backup diary](#backup-diary)
 - [Recover diary](#recover-diary)
 - [Delete backup file](#delete-backup-file)
-- [\[BETA\] Backup full data](#beta-backup-full-data)
-- [\[BETA\] Recover full data](#beta-recover-full-data)
+- [Backup full data](#backup-full-data)
+- [Recover full data](#recover-full-data)
 - [Backup paths compared](#backup-paths-compared)
 - [What no backup carries](#what-no-backup-carries)
 - [Android's own backup](#androids-own-backup)
@@ -27,8 +27,8 @@
 | **Backup diary** | Password dialog → destination popup | Database ZIP (without attached photos) to internal or external storage |
 | **Recover diary** | Source popup | Restores the database from a ZIP in internal or external storage |
 | **Delete backup file** | Checkbox list | Deletes the database ZIPs kept in the app's internal storage |
-| **\[BETA] Backup full data** | Password dialog → system file picker | Packs the whole working directory into one ZIP |
-| **\[BETA] Recover full data** | System file picker | Unpacks a full backup ZIP; entries come back with **Recover diary** |
+| **Backup full data** | Password dialog → system file picker | Packs the whole working directory into one ZIP |
+| **Recover full data** | System file picker | Unpacks a full backup ZIP; entries come back with **Recover diary** |
 
 ## Before a backup or a restore starts
 
@@ -66,9 +66,9 @@ Lists the database backup ZIPs kept in Easy Diary's internal storage — newest 
 
 Only the copies in the app's own internal storage are listed here. Backups you saved with **Backup to external storage**, or a full data backup saved with the file picker, are not touched by this card.
 
-## \[BETA] Backup full data
+## Backup full data
 
-*Compress and back up all data related to the diary, such as the database, attached photos, postcards, fonts, etc., into a single file. This is a beta feature, so it may not work properly on some devices.*
+*Compress and back up all data related to the diary, such as the database, attached photos, postcards, fonts, etc., into a single file.*
 
 1. The optional password dialog opens (the same as for **Backup diary**), then the system file picker with a name made from the date and time (`yyyyMMddHHmmss.zip`).
 2. The app first writes a fresh database snapshot, then compresses the whole working directory into that one ZIP in the background, with a **Full data backup** progress notification.
@@ -76,9 +76,9 @@ Only the copies in the app's own internal storage are listed here. Backups you s
 
 The archive holds the database snapshot, `Photos/`, `CustomSymbols/`, `Postcards/`, `Fonts/` and `Markdown/`.
 
-## \[BETA] Recover full data
+## Recover full data
 
-*Decompress and restore all data related to the diary, such as the database, attached photos, postcards, fonts, etc. This is a beta feature, so it may not work properly on some devices.*
+*Decompress and restore all data related to the diary, such as the database, attached photos, postcards, fonts, etc.*
 
 1. The system file picker opens for a `.zip` file.
 2. The app checks the archive first. A file that is not a full backup (a damaged archive, an unrelated ZIP, or the database-only ZIP of **Backup diary**) is refused at once with **This file is not a valid backup file.** An encrypted archive opens the **Backup password** dialog at this point.
@@ -93,9 +93,9 @@ Every backup path writes an archive; they differ in where it goes, what it carri
 | --- | --- | --- | --- | --- | --- |
 | Database backup and restore | **Backup diary** / **Recover diary** | Entries, tags, custom symbol list, schedules, D-Days and settings as a JSON file in a ZIP; no photos, symbol pictures, fonts or postcards | Internal storage (`AAFactory/EasyDiary/Backup/Database/`), or a location you pick | Optional AES-256 ZIP | Diary backup (App internal storage) |
 | Google Drive backup and restore — GMS only | **Backup diary** / **Recover diary**, **Backup attached photos** / **Recover attached photos** | Database ZIP, and separately `Photos/` and `CustomSymbols/` | Your Google Drive | Optional AES-256 ZIP on the database archive | Diary backup (Google Drive) |
-| Full data backup and restore | **\[BETA] Backup full data** / **\[BETA] Recover full data** | The whole working directory: database snapshot, `Photos/`, `CustomSymbols/`, `Postcards/`, `Fonts/`, `Markdown/` | A file you pick | Optional AES-256 ZIP | Full backup (External folder) |
+| Full data backup and restore | **Backup full data** / **Recover full data** | The whole working directory: database snapshot, `Photos/`, `CustomSymbols/`, `Postcards/`, `Fonts/`, `Markdown/` | A file you pick | Optional AES-256 ZIP | Full backup (External folder) |
 | Diary backup (App internal storage, database only) | Schedule type | The database ZIP, without attached photos | The app's internal storage | Optional AES-256 ZIP | — |
-| Full backup (External folder) | Schedule type | The same archive as **\[BETA] Backup full data** | A folder you pick | Optional AES-256 ZIP | — |
+| Full backup (External folder) | Schedule type | The same archive as **Backup full data** | A folder you pick | Optional AES-256 ZIP | — |
 
 * **Encryption** — a backup written with a password is an AES-256 encrypted ZIP (zip4j); with the field left empty it is an ordinary ZIP anyone can open. The file names and folder structure stay visible in an encrypted ZIP; only the data is encrypted. A backup password cannot be recovered.
 * **A schedule has to run without anyone to type the password**, so the app stores the schedule's password sealed with a key that lives in the Android Keystore of that phone (`ks1:<iv>:<ciphertext>`). The plain password is never written to the database.

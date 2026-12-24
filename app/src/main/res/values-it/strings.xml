@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Backup e ripristino applicazione</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">Backup foto allegate</string>
-    <string name="backup_attach_photo_summary">Esegui il backup delle foto allegate su Google Drive. Questa funzione è in beta e potrebbe non funzionare su alcuni dispositivi.</string>
+    <string name="backup_attach_photo_summary">Esegui il backup delle foto allegate su Google Drive.</string>
     <string name="recover_attach_photo_title">Ripristina foto allegate</string>
-    <string name="recover_attach_photo_summary">Ripristina le foto allegate di cui è stato eseguito un backup su Google Drive. Questa funzione è in beta e potrebbe non funzionare su alcuni dispositivi.</string>
+    <string name="recover_attach_photo_summary">Ripristina le foto allegate di cui è stato eseguito un backup su Google Drive.</string>
     <string name="notification_msg_device_file_count">%s Numero di file di backup %d%s</string>
     <string name="notification_msg_upload_invalid">File di destinazione del backup sono già esistenti.</string>
     <string name="notification_msg_upload_progress">Caricamento...</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Ultimo backup della foto allegata:</string>
     <string name="last_database_backup_time">Ultimo backup del file database:</string>
     <string name="last_full_backup_time">Ultimo backup completo dei dati:</string>
-    <string name="export_full_backup_title">[BETA] Backup completo</string>
-    <string name="export_full_backup_description">Comprimi ed esegui il backup di tutti i dati connessi al diario in un singolo file, tra cui: database, foto allegata, cartolina, stile carattere, etc.\nQuesta funzione è in beta e potrebbe non funzionare correttamente su alcuni dispositivi.</string>
+    <string name="export_full_backup_title">Backup completo</string>
+    <string name="export_full_backup_description">Comprimi ed esegui il backup di tutti i dati connessi al diario in un singolo file, tra cui: database, foto allegata, cartolina, stile carattere, etc.</string>
     <string name="diary_symbol_search_message">Seleziona il simbolo del diario per cui applicare il filtro.</string>
-    <string name="import_full_backup_title">[BETA] Ripristino completo</string>
-    <string name="import_full_backup_description">Decomprimi ed esegui il ripristino di tutti i dati connessi al diario, tra cui: database, foto allegata, cartolina, stile carattere, etc.\nQuesta funzione è in beta e potrebbe non funzionare correttamente su alcuni dispositivi.</string>
+    <string name="import_full_backup_title">Ripristino completo</string>
+    <string name="import_full_backup_description">Decomprimi ed esegui il ripristino di tutti i dati connessi al diario, tra cui: database, foto allegata, cartolina, stile carattere, etc.</string>
     <string name="calendar_sort_ascending">Crescente</string>
     <string name="calendar_sort_descending">Decrescente</string>
     <string name="calendar_sort_title">Opzioni ordinamento calendario</string>
@@ -1100,6 +1100,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="permission_confirmation_dialog_message">È richiesta l\'autorizzazione per utilizzare Easy Diary.</string>
     <string name="google_drive_account_information_title">Informazioni account Google associato</string>
     <string name="schedule_backup_gms_description">Backup del diario (Google Drive)\nPianificando questa attività verrà eseguito il backup dei file di database e delle foto allegate su Google Drive nella data e orario selezionati e verrà inviato un messaggio di notifica al termine dell\'operazione.</string>
+    <string name="schedule_calendar_sync_description">Sincronizza Google Calendar\nUn diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
     <string name="google_drive_account_sign_in_title">Collega account Google Drive</string>
     <string name="google_drive_account_sign_in_description">Collega il tuo account a Google Drive per eseguire comodamente il backup del diario.</string>
     <string name="schedule_gms_error_title">Attività pianificata in attesa</string>
@@ -1181,7 +1182,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="delete_unlinked_photo_confirm_message">Vuoi eliminare dalla memoria del dispositivo le foto che non hanno informazioni di collegamento?\nAnche se eliminate dalla memoria del dispositivo, potrebbero esistere ancora su Google Drive o in altri file di backup.</string>
     <string name="sync_google_calendar_event_title">Sincronizza Google Calendar</string>
     <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
-    <string name="quick_setting_title">[BETA] Impostazioni rapide</string>
+    <string name="quick_setting_title">Impostazioni rapide</string>
     <string name="quick_setting_summary">Se abiliti questa opzione, puoi scuotere il dispositivo per aprire la schermata delle impostazioni rapide.</string>
     <string name="button_new_entry">Nuova voce</string>
     <string name="button_tree_view">Vista a albero</string>
@@ -1356,7 +1357,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="dashboard_mode_future">Futuro</string>
     <string name="dashboard_mode_on_this_day">In questo giorno</string>
     <string name="dashboard_mode_previous_100">Ultimi 100</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">Nuovo D-Day!!!</string>
     <string name="dashboard_dday_add">AGGIUNGI</string>
@@ -1393,7 +1394,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="recovery_full_notification_decompressing">Decompressione in corso</string>
     <string name="recovery_full_complete_title">Importazione completata</string>
     <string name="recovery_full_complete_message">Ora puoi selezionare un punto di ripristino con la funzione «Ripristina diario».</string>
-    <string name="schedule_backup_external_description">Backup completo (Cartella esterna)\nSalva database, foto allegate e l\'intera directory di lavoro in un unico file zip nella cartella scelta, secondo il giorno e l\'ora programmati. L\'archivio ha lo stesso formato di [BETA] Backup full data, quindi [BETA] Recover full data lo ripristina, e uno strumento di sincronizzazione delle cartelle può prelevarlo.</string>
+    <string name="schedule_backup_external_description">Backup completo (Cartella esterna)\nSalva database, foto allegate e l\'intera directory di lavoro in un unico file zip nella cartella scelta, secondo il giorno e l\'ora programmati. L\'archivio ha lo stesso formato di Backup full data, quindi Recover full data lo ripristina, e uno strumento di sincronizzazione delle cartelle può prelevarlo.</string>
     <string name="schedule_backup_external_complete">Backup completo eseguito nella cartella scelta.</string>
     <string name="schedule_backup_external_folder">Cartella di backup</string>
     <string name="schedule_backup_external_folder_none">Nessuna cartella selezionata. Tocca per sceglierne una.</string>

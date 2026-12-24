@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Резервное копирование и Восстановление Приложения</string>
     <string name="preferences_category_backup_restore_sub">Google Диск</string>
     <string name="backup_attach_photo_title">Резервное копирование прикрепленных фотографий</string>
-    <string name="backup_attach_photo_summary">Сделайте резервную копию всех фотографий, прикрепленных к дневнику, на Google Диск. Эта функция может не работать на некоторых устройствах.</string>
+    <string name="backup_attach_photo_summary">Сделайте резервную копию всех фотографий, прикрепленных к дневнику, на Google Диск.</string>
     <string name="recover_attach_photo_title">Восстановить прикрепленные фотографии</string>
-    <string name="recover_attach_photo_summary">Восстанавливает прикрепленные фотографии сохраненные на Google Диске. Эта функция может не работать на некоторых устройствах.</string>
+    <string name="recover_attach_photo_summary">Восстанавливает прикрепленные фотографии сохраненные на Google Диске.</string>
     <string name="notification_msg_device_file_count">%s Количество файлов для резервной копии: %d%s</string>
     <string name="notification_msg_upload_invalid">Все файлы для восстановления уже существуют.</string>
     <string name="notification_msg_upload_progress">Загружается…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Время последнего резервного копирования прикрепленных фотографий:</string>
     <string name="last_database_backup_time">Время последнего резервного копирования файла базы данных:</string>
     <string name="last_full_backup_time">Время последнего резервного копирования всех данных:</string>
-    <string name="export_full_backup_title">[BETA] Резервное копирование всех данных</string>
-    <string name="export_full_backup_description">Сжатие и сохранение всех данных, относящихся к дневнику, таких как база данных, прикрепленные фотографии, открытки, шрифты и т.д. в один файл.\nДанная функция находится в бета-разработке, поэтому она может работать некорректно на некоторых устройствах.\nМесто сохранения: /AAFactory/EasyDiary/xxx.zip</string>
+    <string name="export_full_backup_title">Резервное копирование всех данных</string>
+    <string name="export_full_backup_description">Сжатие и сохранение всех данных, относящихся к дневнику, таких как база данных, прикрепленные фотографии, открытки, шрифты и т.д. в один файл.\nМесто сохранения: /AAFactory/EasyDiary/xxx.zip</string>
     <string name="diary_symbol_search_message">Выберите символ с которым вы хотите отфильтровать записи.</string>
-    <string name="import_full_backup_title">[BETA] Восстановление всех данных</string>
-    <string name="import_full_backup_description">Распаковка и восстановление всех данных, относящиеся к дневнику, такие как база данных, прикрепленные фотографии, открытки, шрифты и т.д. \nДанная функция находится в бета-разработке, поэтому она может работать некорректно на некоторых устройствах.</string>
+    <string name="import_full_backup_title">Восстановление всех данных</string>
+    <string name="import_full_backup_description">Распаковка и восстановление всех данных, относящиеся к дневнику, такие как база данных, прикрепленные фотографии, открытки, шрифты и т.д.</string>
     <string name="calendar_sort_ascending">По возрастанию</string>
     <string name="calendar_sort_descending">По убыванию</string>
     <string name="calendar_sort_title">Опция сортировки Календаря</string>
@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">Для использования Easy Diary требуется авторизация.</string>
     <string name="google_drive_account_information_title">Информация о связанной учётной записи Google</string>
     <string name="schedule_backup_gms_description">Резервное копирование дневника (Google Диск)\nПри регистрации расписания выполняется резервное копирование файлов базы данных и прикреплённых фотографий на Google Диск в соответствии с установленным днём и временем, результат операции отобразится в виде уведомления.</string>
+    <string name="schedule_calendar_sync_description">Синхронизация с Календарем Google\nДневник автоматически создается на основе событий Календаря Google за 3 месяца до и после сегодняшнего дня. Уже синхронизированные события повторно не создаются.</string>
     <string name="google_drive_account_sign_in_title">Связать учётную запись Google Диска</string>
     <string name="google_drive_account_sign_in_description">Подключите свою учётную запись к Google Диску для удобного резервного копирования данных дневника.</string>
     <string name="schedule_gms_error_title">Ожидание работы расписания</string>
@@ -1181,7 +1182,7 @@
     <string name="delete_unlinked_photo_confirm_message">Хотите удалить фотографии без информации о связи из памяти устройства?\nДаже при удалении из памяти устройства они могут оставаться на Google Диске или в других резервных копиях.</string>
     <string name="sync_google_calendar_event_title">Синхронизация с Календарем Google</string>
     <string name="sync_google_calendar_event_summary">Дневник автоматически создается на основе событий Календаря Google за 3 месяца до и после сегодняшнего дня. Уже синхронизированные события повторно не создаются.</string>
-    <string name="quick_setting_title">[BETA] Быстрые настройки</string>
+    <string name="quick_setting_title">Быстрые настройки</string>
     <string name="quick_setting_summary">Если вы включите эту опцию, вы можете встряхнуть устройство, чтобы открыть экран быстрых настроек.</string>
     <string name="button_new_entry">Новая запись</string>
     <string name="button_tree_view">Древовидный вид</string>
@@ -1356,7 +1357,7 @@
     <string name="dashboard_mode_future">Будущее</string>
     <string name="dashboard_mode_on_this_day">В этот день</string>
     <string name="dashboard_mode_previous_100">Последние 100</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">Новый D-Day!!!</string>
     <string name="dashboard_dday_add">ДОБАВИТЬ</string>
@@ -1393,7 +1394,7 @@
     <string name="recovery_full_notification_decompressing">Распаковка</string>
     <string name="recovery_full_complete_title">Импорт завершён</string>
     <string name="recovery_full_complete_message">Теперь вы можете выбрать точку восстановления с помощью функции «Восстановить Дневник».</string>
-    <string name="schedule_backup_external_description">Полная резервная копия (Внешняя папка)\nСохраняет базу данных, прикреплённые фото и весь рабочий каталог одним zip-файлом в выбранную папку в заданный день и час. Архив имеет тот же формат, что и [BETA] Backup full data, поэтому [BETA] Recover full data восстанавливает его, а инструмент синхронизации папок может его забрать.</string>
+    <string name="schedule_backup_external_description">Полная резервная копия (Внешняя папка)\nСохраняет базу данных, прикреплённые фото и весь рабочий каталог одним zip-файлом в выбранную папку в заданный день и час. Архив имеет тот же формат, что и Backup full data, поэтому Recover full data восстанавливает его, а инструмент синхронизации папок может его забрать.</string>
     <string name="schedule_backup_external_complete">Полная резервная копия сохранена в выбранной папке.</string>
     <string name="schedule_backup_external_folder">Папка резервных копий</string>
     <string name="schedule_backup_external_folder_none">Папка не выбрана. Нажмите, чтобы выбрать.</string>

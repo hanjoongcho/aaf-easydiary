@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">应用备份及还原</string>
     <string name="preferences_category_backup_restore_sub">Google Drive &amp; 日历</string>
     <string name="backup_attach_photo_title">备份附加照片</string>
-    <string name="backup_attach_photo_summary">将附件中的照片备份到Google Drive。由于测试版服务，此功能可能无法在某些设备上使用</string>
+    <string name="backup_attach_photo_summary">将附件中的照片备份到Google Drive。</string>
     <string name="recover_attach_photo_title">恢复附加照片</string>
-    <string name="recover_attach_photo_summary">恢复已备份到Google Drive的附加照片。由于测试版服务，此功能可能无法在某些设备上使用</string>
+    <string name="recover_attach_photo_summary">恢复已备份到Google Drive的附加照片。</string>
     <string name="notification_msg_device_file_count">%s 备份文件的数量: %d%s</string>
     <string name="notification_msg_upload_invalid">所有备份目标文件已经存在</string>
     <string name="notification_msg_upload_progress">备份……</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">附加的照片最后备份时间:</string>
     <string name="last_database_backup_time">数据库文件最后备份时间:</string>
     <string name="last_full_backup_time">全部数据最后备份时间:</string>
-    <string name="export_full_backup_title">[BETA] 备份全部数据</string>
-    <string name="export_full_backup_description">压缩和备份所有与日记相关的数据，如数据库，附加的照片，明信片，字体等到一个文件中。\n这个功能是测试版，因此在某些设备上可能无法正常工作。</string>
+    <string name="export_full_backup_title">备份全部数据</string>
+    <string name="export_full_backup_description">压缩和备份所有与日记相关的数据，如数据库，附加的照片，明信片，字体等到一个文件中。</string>
     <string name="diary_symbol_search_message">选择要筛选的日记符号</string>
-    <string name="import_full_backup_title">[BETA] 恢复全部数据</string>
-    <string name="import_full_backup_description">解压缩和恢复所有与日记相关的数据，如数据库，附加的照片，明信片，字体等。这个功能是测试版，因此在某些设备上可能无法正常工作。</string>
+    <string name="import_full_backup_title">恢复全部数据</string>
+    <string name="import_full_backup_description">解压缩和恢复所有与日记相关的数据，如数据库，附加的照片，明信片，字体等。</string>
     <string name="calendar_sort_ascending">升序</string>
     <string name="calendar_sort_descending">降序</string>
     <string name="calendar_sort_title">日历排序选项</string>
@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">使用Easy Diary须经授权。</string>
     <string name="google_drive_account_information_title">链接的Google帐户资料</string>
     <string name="schedule_backup_gms_description">日记备份(Google Drive)\n根据时间表设定的日期和时间，备份数据库文件和附加照片到Google Drive，并以通知消息的形式提供操作结果。</string>
+    <string name="schedule_calendar_sync_description">同步 Google 日历\n使用 Google 日历中今天前后 3 个月内的日程自动创建日记。已经同步过的日程将不会重复创建。</string>
     <string name="google_drive_account_sign_in_title">链接Google Drive帐户</string>
     <string name="google_drive_account_sign_in_description">登录您的 Google 账号，使用 Google Drive 备份和恢复日记，或使用 Google 日历活动自动创建日记。</string>
     <string name="schedule_gms_error_title">等待预定的工作</string>
@@ -1181,7 +1182,7 @@
     <string name="delete_unlinked_photo_confirm_message">您是否希望从设备存储中删除没有链接信息的照片？即使从设备存储中删除，这些照片也不会从Google Drive或设备上的单独备份文件中删除。</string>
     <string name="sync_google_calendar_event_title">同步 Google 日历</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日历中今天前后 3 个月内的日程自动创建日记。已经同步过的日程将不会重复创建。</string>
-    <string name="quick_setting_title">[BETA] 快速设置</string>
+    <string name="quick_setting_title">快速设置</string>
     <string name="quick_setting_summary">如果启用此选项，您可以摇晃设备来打开快速设置界面。</string>
     <string name="button_new_entry">新建条目</string>
     <string name="button_tree_view">树状视图</string>
@@ -1356,7 +1357,7 @@
     <string name="dashboard_mode_future">未来</string>
     <string name="dashboard_mode_on_this_day">往年的今天</string>
     <string name="dashboard_mode_previous_100">之前100个</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">新建 D-Day!!!</string>
     <string name="dashboard_dday_add">添加</string>
@@ -1393,7 +1394,7 @@
     <string name="recovery_full_notification_decompressing">正在解压</string>
     <string name="recovery_full_complete_title">导入完成</string>
     <string name="recovery_full_complete_message">现在可以在「恢复日记」功能中选择恢复点。</string>
-    <string name="schedule_backup_external_description">完整备份 (外部文件夹)\n注册计划后，将在设定的日期和时间把数据库、附件照片和整个工作目录打包为一个 zip 文件备份到所选文件夹。该压缩包与 [BETA] Backup full data 格式相同，因此可用 [BETA] Recover full data 直接还原，文件夹同步工具也可以取走。</string>
+    <string name="schedule_backup_external_description">完整备份 (外部文件夹)\n注册计划后，将在设定的日期和时间把数据库、附件照片和整个工作目录打包为一个 zip 文件备份到所选文件夹。该压缩包与 Backup full data 格式相同，因此可用 Recover full data 直接还原，文件夹同步工具也可以取走。</string>
     <string name="schedule_backup_external_complete">已在所选文件夹完成完整备份。</string>
     <string name="schedule_backup_external_folder">备份文件夹</string>
     <string name="schedule_backup_external_folder_none">尚未选择文件夹。点击即可选择。</string>
