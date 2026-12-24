@@ -162,6 +162,7 @@ fun SampleDiaryData(
                         buildString {
                             append("${seeded.inserted} sample diaries written from ${locale.assetName}")
                             append(", ${seeded.tagsCreated} tags created")
+                            if (seeded.photosAttached > 0) append(", ${seeded.photosAttached} photos attached")
                             if (seeded.removedBeforeGenerate > 0) append(", ${seeded.removedBeforeGenerate} replaced")
                             append(".")
                         },
@@ -202,7 +203,7 @@ fun SampleDiaryData(
                 return@launch
             }
             currentContext.showAlertDialog(
-                message = "$existing sample diaries written by the dev console will be removed with the tags only they use. Diaries you wrote are not touched.",
+                message = "$existing sample diaries written by the dev console will be removed with the tags only they use and the sample photos it attached. Diaries and photos you added are not touched.",
                 positiveListener = { _, _ ->
                     viewModel.loadingMessage = "Removing sample diaries..."
                     viewModel.isLoading = true
@@ -219,6 +220,7 @@ fun SampleDiaryData(
                                     buildString {
                                         append("${deleted.deletedDiaries} sample diaries removed")
                                         append(", ${deleted.removedTags} unused tags removed")
+                                        if (deleted.removedPhotos > 0) append(", ${deleted.removedPhotos} photos removed")
                                         if (deleted.keptTags > 0) append(", ${deleted.keptTags} tags kept because a diary still carries them")
                                         append(".")
                                     },
