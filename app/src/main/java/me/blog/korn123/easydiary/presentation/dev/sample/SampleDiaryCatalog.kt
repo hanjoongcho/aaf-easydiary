@@ -5,6 +5,15 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import java.time.ZonedDateTime
 import me.blog.korn123.easydiary.domain.model.TagRules
+import me.blog.korn123.easydiary.helper.AlarmConstants
+import me.blog.korn123.easydiary.helper.DAY_MINUTES
+import me.blog.korn123.easydiary.helper.FRIDAY_BIT
+import me.blog.korn123.easydiary.helper.MONDAY_BIT
+import me.blog.korn123.easydiary.helper.SATURDAY_BIT
+import me.blog.korn123.easydiary.helper.SUNDAY_BIT
+import me.blog.korn123.easydiary.helper.THURSDAY_BIT
+import me.blog.korn123.easydiary.helper.TUESDAY_BIT
+import me.blog.korn123.easydiary.helper.WEDNESDAY_BIT
 
 /**
  * One entry of a sample diary catalog, the way the JSON assets state it
@@ -58,13 +67,36 @@ data class SampleDDaySpec(
 )
 
 /**
+ * One schedule of a sample diary catalog, the way the JSON assets state it next to the diary entries.
+ *
+ * A sample schedule is stored as an ordinary `Alarm` row and shown on the schedule page like a schedule the user
+ * made, but every cataloged one is switched off ([isEnabled] is false): writing the samples never registers a live
+ * alarm or starts a backup, and the user turns on the one they want after looking at it. [days] is the day bit prefs
+ * of a schedule, Monday first (`MONDAY_BIT` to `SUNDAY_BIT`).
+ *
+ * @property timeInMinutes the time of day the schedule runs at, counted in minutes from midnight (`0` is 12:00 a.m.).
+ * @property days the day bitmask the schedule runs on.
+ * @property workMode the `AlarmConstants.WORK_MODE_*` value of the schedule.
+ * @property label the description the schedule page lists it with.
+ * @property isEnabled whether the schedule is on; always false for a sample schedule.
+ */
+data class SampleScheduleSpec(
+    val timeInMinutes: Int,
+    val days: Int,
+    val workMode: Int,
+    val label: String,
+    val isEnabled: Boolean = false,
+)
+
+/**
  * The catalogs the dev console offers, one per language the sample diaries are written in. The eleven languages are
  * the ones the Google Play store listing is localized into.
  *
  * They are assets rather than `strings.xml` resources: the sample bodies are paragraphs of prose, not a UI string
  * any screen looks up, and they are read once when the samples are generated. Every catalog holds the same
- * [SampleDiaryCatalog.ENTRY_COUNT] entries and the same six sample D-Days on the same schedule, translated into
- * its language, so switching the language keeps the charts identical.
+ * [SampleDiaryCatalog.ENTRY_COUNT] entries, the same six sample D-Days and the same
+ * [SampleDiaryCatalog.SCHEDULE_COUNT] sample schedules, translated into its language, so switching the language
+ * keeps the charts identical.
  *
  * @property assetName the file under `assets/` that holds the catalog.
  * @property displayName the language name shown in the dev console card description.
@@ -149,8 +181,8 @@ object SampleDiarySymbols {
 }
 
 /**
- * Reads the sample diary catalogs of the `lab` flavor's assets and turns them into [SampleDiarySpec]s and
- * [SampleDDaySpec]s.
+ * Reads the sample diary catalogs of the `lab` flavor's assets and turns them into [SampleDiarySpec]s,
+ * [SampleDDaySpec]s and [SampleScheduleSpec]s.
  *
  * The JSON is read field by field with `JsonParser` instead of being bound to a data class by Gson's reflection:
  * the entries reach every build, including the minified one, and a reflection bound class would need keep rules of
@@ -163,8 +195,25 @@ object SampleDiaryCatalog {
     /** How many entries every catalog holds: its thirty Leisure entries plus eight Task symbol entries. */
     const val ENTRY_COUNT = 38
 
+    /** How many sample schedules every catalog holds. */
+    const val SCHEDULE_COUNT = 3
+
     /** The catalog format this reader understands. */
     const val SUPPORTED_VERSION = 1
+
+    /** Every day bit a schedule may select: Monday through Sunday (`MONDAY_BIT` to `SUNDAY_BIT`). */
+    val ALL_DAYS_BITS: Int =
+        MONDAY_BIT or TUESDAY_BIT or WEDNESDAY_BIT or THURSDAY_BIT or FRIDAY_BIT or SATURDAY_BIT or SUNDAY_BIT
+
+    /** Every work mode a schedule may name: the `AlarmConstants.WORK_MODE_*` values. */
+    val SUPPORTED_WORK_MODES: Set<Int> =
+        setOf(
+            AlarmConstants.WORK_MODE_DIARY_WRITING,
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS,
+            AlarmConstants.WORK_MODE_DIARY_BACKUP_LOCAL,
+            AlarmConstants.WORK_MODE_CALENDAR_SCHEDULE_SYNC,
+            AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL,
+        )
 
     private const val KEY_VERSION = "version"
     private const val KEY_LOCALE = "locale"
@@ -180,6 +229,12 @@ object SampleDiaryCatalog {
     private const val KEY_ALL_DAY = "allDay"
     private const val KEY_DDAYS = "ddays"
     private const val KEY_DAYS_OFFSET = "daysOffset"
+    private const val KEY_SCHEDULES = "schedules"
+    private const val KEY_TIME_IN_MINUTES = "timeInMinutes"
+    private const val KEY_DAYS = "days"
+    private const val KEY_WORK_MODE = "workMode"
+    private const val KEY_LABEL = "label"
+    private const val KEY_IS_ENABLED = "isEnabled"
 
     /** How far a sample D-Day may sit from the generating day, in days: ten years either way. */
     private const val MAX_DAYS_OFFSET = 3650
@@ -205,6 +260,20 @@ object SampleDiaryCatalog {
     ): List<SampleDDaySpec> =
         context.assets.open(locale.assetName).bufferedReader(Charsets.UTF_8).use { reader ->
             parseDDays(reader.readText(), locale.assetName)
+        }
+
+    /**
+     * The sample schedules of [locale], read from the application assets. Call this from a worker thread.
+     *
+     * Every shipped catalog carries three sample schedules. The `schedules` array stays optional to the reader so a
+     * catalog without it lists no schedules.
+     */
+    fun loadSchedules(
+        context: Context,
+        locale: SampleDiaryLocale,
+    ): List<SampleScheduleSpec> =
+        context.assets.open(locale.assetName).bufferedReader(Charsets.UTF_8).use { reader ->
+            parseSchedules(reader.readText(), locale.assetName)
         }
 
     /**
@@ -317,6 +386,60 @@ object SampleDiaryCatalog {
             }
 
         require(specs.map { it.title }.toSet().size == specs.size) { "$source: dday titles are not unique" }
+        return specs
+    }
+
+    /**
+     * Reads the sample schedules [json] lists under `schedules`.
+     *
+     * A sample schedule is only ever stored switched off, so a catalog that asks for an enabled one is rejected here
+     * instead of registering a live alarm the moment the samples are written.
+     *
+     * @param source the name the catalog is reported by when it is malformed.
+     * @param expectedCount how many schedules the catalog must list; every shipped catalog lists [SCHEDULE_COUNT].
+     * @return the schedules in catalog order, empty when the catalog has no `schedules` array (no shipped catalog
+     * omits it).
+     * @throws IllegalArgumentException when `schedules` is present but is not an array, when a schedule misses a
+     * field or holds a value the app cannot store, when it is switched on, when labels are duplicated, or when the
+     * catalog does not list [expectedCount] schedules.
+     */
+    fun parseSchedules(
+        json: String,
+        source: String = "sample_diaries",
+        expectedCount: Int = SCHEDULE_COUNT,
+    ): List<SampleScheduleSpec> {
+        val root = JsonParser.parseString(json)
+        require(root.isJsonObject) { "$source: the catalog is not a JSON object" }
+        val schedules = root.asJsonObject.get(KEY_SCHEDULES) ?: return emptyList()
+        require(schedules.isJsonArray) { "$source: schedules is not an array" }
+
+        val specs =
+            schedules.asJsonArray.mapIndexed { index, element ->
+                val where = "$source schedule #${index + 1}"
+                require(element.isJsonObject) { "$where: not a JSON object" }
+                val entry = element.asJsonObject
+                val timeInMinutes = entry.intOrNull(KEY_TIME_IN_MINUTES) ?: throw IllegalArgumentException("$where: missing timeInMinutes")
+                val days = entry.intOrNull(KEY_DAYS) ?: throw IllegalArgumentException("$where: missing days")
+                val workMode = entry.intOrNull(KEY_WORK_MODE) ?: throw IllegalArgumentException("$where: missing workMode")
+                val label = entry.stringOrNull(KEY_LABEL)?.takeIf { it.isNotBlank() } ?: throw IllegalArgumentException("$where: missing label")
+                val isEnabled = entry.get(KEY_IS_ENABLED)?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false
+
+                require(timeInMinutes in 0 until DAY_MINUTES) { "$where: timeInMinutes $timeInMinutes is out of range" }
+                require(days != 0 && days and ALL_DAYS_BITS.inv() == 0) { "$where: days $days is not a day bitmask" }
+                require(workMode in SUPPORTED_WORK_MODES) { "$where: workMode $workMode is not a supported work mode" }
+                require(!isEnabled) { "$where: a sample schedule must stay switched off" }
+
+                SampleScheduleSpec(
+                    timeInMinutes = timeInMinutes,
+                    days = days,
+                    workMode = workMode,
+                    label = label,
+                    isEnabled = false,
+                )
+            }
+
+        require(specs.size == expectedCount) { "$source: expected $expectedCount schedules but found ${specs.size}" }
+        require(specs.map { it.label }.toSet().size == specs.size) { "$source: schedule labels are not unique" }
         return specs
     }
 

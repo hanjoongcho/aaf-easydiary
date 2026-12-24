@@ -548,5 +548,28 @@
       "title": "20km ride anniversary",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 Diary writing",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Google Drive auto backup",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 Full encrypted file backup every Saturday",
+      "isEnabled": false
+    }
   ]
 }

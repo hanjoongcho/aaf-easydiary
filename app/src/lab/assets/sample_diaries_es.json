@@ -548,5 +548,28 @@
       "title": "Aniversario de los 20 km en bici",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 Escribir en el diario",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Copia automática en Google Drive",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 Cada sábado, copia completa cifrada",
+      "isEnabled": false
+    }
   ]
 }

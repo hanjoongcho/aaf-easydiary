@@ -5,8 +5,17 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import me.blog.korn123.easydiary.domain.model.TagRules
+import me.blog.korn123.easydiary.helper.AlarmConstants
+import me.blog.korn123.easydiary.helper.FRIDAY_BIT
+import me.blog.korn123.easydiary.helper.MONDAY_BIT
+import me.blog.korn123.easydiary.helper.SATURDAY_BIT
+import me.blog.korn123.easydiary.helper.SUNDAY_BIT
+import me.blog.korn123.easydiary.helper.THURSDAY_BIT
+import me.blog.korn123.easydiary.helper.TUESDAY_BIT
+import me.blog.korn123.easydiary.helper.WEDNESDAY_BIT
 import me.blog.korn123.easydiary.utils.PhotoHighlightUtils
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -18,10 +27,11 @@ import org.junit.Test
  * compiling: a missing field, an unknown symbol or a set that no longer fills today, yesterday, the last two weeks or
  * 'On This Day' would only show up in a picture. These tests read the assets themselves, so CI fails here instead.
  *
- * All eleven catalogs hold the same thirty-eight entries and six D-Days on the same schedule, translated into their
- * language: thirty entries use the Leisure symbols (two to four each) and eight use the Task symbols (two each of
- * Todo, Doing, Done and Cancel) so the dashboard's open and closed task cards have entries to show, and the dates are
- * chosen to fill the photo highlight periods, the writing streak and 'On This Day'.
+ * All eleven catalogs hold the same thirty-eight entries, six D-Days and three schedules on the same schedule,
+ * translated into their language: thirty entries use the Leisure symbols (two to four each) and eight use the Task
+ * symbols (two each of Todo, Doing, Done and Cancel) so the dashboard's open and closed task cards have entries to
+ * show, and the dates are chosen to fill the photo highlight periods, the writing streak and 'On This Day'. The
+ * sample schedules are all switched off, so writing the samples never registers a live alarm or starts a backup.
  */
 class SampleDiaryCatalogTest {
     @Test
@@ -188,6 +198,122 @@ class SampleDiaryCatalogTest {
     }
 
     @Test
+    fun `every catalog lists the three sample schedules switched off with the expected days times and work modes`() {
+        // Monday is bit 0 … Sunday is bit 6 (MONDAY_BIT=1 … SUNDAY_BIT=64).
+        val sundayToWednesday = SUNDAY_BIT or MONDAY_BIT or TUESDAY_BIT or WEDNESDAY_BIT
+        val everyDay = MONDAY_BIT or TUESDAY_BIT or WEDNESDAY_BIT or THURSDAY_BIT or FRIDAY_BIT or SATURDAY_BIT or SUNDAY_BIT
+        val expectedDays = listOf(sundayToWednesday, everyDay, SATURDAY_BIT)
+        val expectedTimes = listOf(0, 1320, 0) // 12:00 a.m., 10:00 p.m., 12:00 a.m.
+        val expectedWorkModes =
+            listOf(
+                AlarmConstants.WORK_MODE_DIARY_WRITING,
+                AlarmConstants.WORK_MODE_DIARY_BACKUP_GMS,
+                AlarmConstants.WORK_MODE_DIARY_FULL_BACKUP_EXTERNAL,
+            )
+        assertEquals("bit constants", listOf(71, 127, 32), expectedDays)
+
+        SampleDiaryLocale.entries.forEach { locale ->
+            val schedules = schedulesOf(locale)
+            val where = locale.assetName
+            assertEquals("$where sample schedules", SampleDiaryCatalog.SCHEDULE_COUNT, schedules.size)
+            assertEquals("$where schedule days", expectedDays, schedules.map { it.days })
+            assertEquals("$where schedule times", expectedTimes, schedules.map { it.timeInMinutes })
+            assertEquals("$where schedule work modes", expectedWorkModes, schedules.map { it.workMode })
+            assertTrue("$where schedule labels are unique", schedules.map { it.label }.toSet().size == schedules.size)
+            schedules.forEachIndexed { index, spec ->
+                val at = "$where schedule #${index + 1}"
+                assertTrue("$at label", spec.label.isNotBlank())
+                assertTrue("$at timeInMinutes", spec.timeInMinutes in 0 until 1440)
+                assertTrue("$at days is a day bitmask", spec.days != 0 && spec.days and SampleDiaryCatalog.ALL_DAYS_BITS.inv() == 0)
+                assertTrue("$at workMode", spec.workMode in SampleDiaryCatalog.SUPPORTED_WORK_MODES)
+                assertFalse("$at is switched off", spec.isEnabled)
+            }
+        }
+    }
+
+    @Test
+    fun `every schedule label keeps its emoji and the non-Korean catalogs carry no Korean`() {
+        val korean = schedulesOf(SampleDiaryLocale.KOREAN).map { it.label }
+        assertEquals(
+            "Korean schedule labels",
+            listOf("📒 다이어리 쓰기", "💾 구글드라이브 자동백업", "🔐 토요일마다 전체파일 암호화해서 백업하기"),
+            korean,
+        )
+        val hangul = Regex("[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]")
+        SampleDiaryLocale.entries.forEach { locale ->
+            val labels = schedulesOf(locale).map { it.label }
+            val where = locale.assetName
+            assertTrue("$where first label emoji", labels[0].startsWith("📒 "))
+            assertTrue("$where second label emoji", labels[1].startsWith("💾 "))
+            assertTrue("$where third label emoji", labels[2].startsWith("🔐 "))
+            assertTrue("$where labels have text after the emoji", labels.all { it.substringAfter(' ').isNotBlank() })
+            if (locale == SampleDiaryLocale.KOREAN) {
+                assertTrue("$where labels are Korean", labels.all { hangul.containsMatchIn(it) })
+            } else {
+                assertFalse("$where labels carry no Korean", labels.any { hangul.containsMatchIn(it) })
+            }
+        }
+    }
+
+    @Test
+    fun `a catalog without a schedules array lists no schedules`() {
+        val withoutSchedules =
+            """
+            {
+              "version": 1,
+              "locale": "en",
+              "diaries": []
+            }
+            """.trimIndent()
+        assertTrue(SampleDiaryCatalog.parseSchedules(withoutSchedules, "without-schedules").isEmpty())
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `a sample schedule that is switched on is rejected`() {
+        SampleDiaryCatalog.parseSchedules(
+            """
+            {
+              "schedules": [
+                {"timeInMinutes": 0, "days": 71, "workMode": 0, "label": "x", "isEnabled": true}
+              ]
+            }
+            """.trimIndent(),
+            "enabled",
+            expectedCount = 1,
+        )
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `a sample schedule whose days are not a day bitmask is rejected`() {
+        SampleDiaryCatalog.parseSchedules(
+            """
+            {
+              "schedules": [
+                {"timeInMinutes": 0, "days": 128, "workMode": 0, "label": "x", "isEnabled": false}
+              ]
+            }
+            """.trimIndent(),
+            "bad-days",
+            expectedCount = 1,
+        )
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `a sample schedule with an unknown work mode is rejected`() {
+        SampleDiaryCatalog.parseSchedules(
+            """
+            {
+              "schedules": [
+                {"timeInMinutes": 0, "days": 1, "workMode": 9, "label": "x", "isEnabled": false}
+              ]
+            }
+            """.trimIndent(),
+            "bad-work-mode",
+            expectedCount = 1,
+        )
+    }
+
+    @Test
     fun `the times fill every part of the day`() {
         val buckets =
             mapOf(
@@ -314,6 +440,9 @@ class SampleDiaryCatalogTest {
 
     private fun ddaysOf(locale: SampleDiaryLocale): List<SampleDDaySpec> =
         SampleDiaryCatalog.parseDDays(asset(locale).readText(), locale.assetName)
+
+    private fun schedulesOf(locale: SampleDiaryLocale): List<SampleScheduleSpec> =
+        SampleDiaryCatalog.parseSchedules(asset(locale).readText(), locale.assetName)
 
     /**
      * The catalog file of [locale].
