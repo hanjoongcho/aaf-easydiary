@@ -2,6 +2,7 @@
     <string name="app_name">Easy Diary</string>
     <string name="app_name_ci">Easy Diary (ci.foss)</string>
     <string name="app_name_ci_gms">Easy Diary (ci.gms)</string>
+    <string name="app_name_ci_lab">Easy Diary (ci.lab)</string>
     <string name="common_create_seconds">Sekunden</string>
     <string name="request_content_message">Bitte gib deinen Inhalt ein.</string>
     <string name="guide_message">Tippe oder sprich den Titel.</string>

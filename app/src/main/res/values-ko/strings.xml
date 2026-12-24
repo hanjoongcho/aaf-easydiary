@@ -2,6 +2,7 @@
     <string name="app_name">이지 다이어리</string>
     <string name="app_name_ci">이지 다이어리 (ci.foss)</string>
     <string name="app_name_ci_gms">이지 다이어리 (ci.gms)</string>
+    <string name="app_name_ci_lab">이지 다이어리 (ci.lab)</string>
     <string name="common_create_seconds">생성 시간(초)</string>
     <string name="request_content_message">내용을 입력하세요.</string>
     <string name="guide_message">제목을 입력하거나 말하세요.</string>
