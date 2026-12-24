@@ -31,6 +31,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityOptionsCompat
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
@@ -90,7 +91,6 @@ import me.blog.korn123.easydiary.helper.SELECTED_YEAR
 import me.blog.korn123.easydiary.helper.SYMBOL_SEQUENCE
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.THUMBNAIL_BACKGROUND_ALPHA
-import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.photoviewer.PhotoViewPagerActivity
 import me.blog.korn123.easydiary.presentation.photoviewer.PhotoViewerExtras
 import me.blog.korn123.easydiary.presentation.sketchpad.SketchpadActivity
@@ -205,6 +205,18 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 result.data?.data?.toString()?.let { uriString ->
                     attachPhotos(arrayListOf(uriString), isUriString = true)
                 }
+            }
+        }
+
+    /**
+     * Receives the photos the user cropped in the full-size viewer ([openPhotoDetailView]) and puts their new paths
+     * into the entry being edited.
+     */
+    private val photoViewerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            pauseLock()
+            if (result.resultCode == RESULT_OK) {
+                applyPhotoCropResult(result.data)
             }
         }
 
@@ -1191,9 +1203,68 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         if (validIndex !in photos.indices) return
         val photoViewPager =
             Intent(this, PhotoViewPagerActivity::class.java).apply {
-                PhotoViewerExtras.putPhotos(this, photos, validIndex)
+                PhotoViewerExtras.putPhotos(this, photos, validIndex, allowCrop = true)
             }
-        TransitionHelper.startActivityWithTransition(this, photoViewPager)
+        // The viewer hands back the photos cropped there, so it is launched for a result. Its opening fade matches
+        // what TransitionHelper plays for the read-only viewer: on Android 14+ the animation travels in the launch
+        // options, below it in overridePendingTransition.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            val options =
+                ActivityOptionsCompat.makeCustomAnimation(this, android.R.anim.fade_in, android.R.anim.fade_out)
+            photoViewerLauncher.launch(photoViewPager, options)
+        } else {
+            photoViewerLauncher.launch(photoViewPager)
+            @Suppress("DEPRECATION")
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+        }
+    }
+
+    /**
+     * Applies the photos the viewer cropped to this editor.
+     *
+     * The result indexes the list the viewer was handed ([draftPhotoUris]), which skips the removals still pending, so
+     * each result position is mapped back to its index in [photoUris] before the path is replaced. The thumbnail views
+     * in the container are already in draft order (a removed photo's view left the container), so the new photo
+     * replaces the view at the result position. The viewer wrote the crop to a new file and left the original
+     * untouched, so the stored entry stays as it was until this editor is saved.
+     */
+    private fun applyPhotoCropResult(data: Intent?) {
+        val edits = PhotoViewerExtras.cropEdits(data)
+        if (edits.isEmpty()) return
+        val draftIndices = photoUris.indices.filter { it !in removeIndexes }
+        var changed = false
+        edits.forEach { (draftIndex, cropped) ->
+            val originalIndex = draftIndices.getOrNull(draftIndex) ?: return@forEach
+            val previous = photoUris[originalIndex]
+            val updated = PhotoUriDomain(cropped.photoUri, cropped.mimeType ?: previous.mimeType)
+            photoUris[originalIndex] = updated
+            replacePhotoThumbnail(draftIndex, originalIndex, updated)
+            changed = true
+        }
+        if (changed) {
+            initBottomToolbar()
+            onEditorStateChanged()
+        }
+    }
+
+    /** Swaps the thumbnail view of the photo at [draftIndex] for one drawing [photoUriDto]. */
+    private fun replacePhotoThumbnail(
+        draftIndex: Int,
+        originalIndex: Int,
+        photoUriDto: PhotoUriDomain,
+    ) {
+        binding.partialEditContents.partialEditPhotoContainer.photoContainer.run {
+            // The last child is the add-photo button; the photo views before it sit in draft order.
+            if (draftIndex !in 0 until childCount - 1) return
+            val imageView =
+                when (isLandScape()) {
+                    true -> EasyDiaryUtils.createAttachedPhotoView(this@BaseDiaryEditingActivity, photoUriDto, 0F, 0F, 0F, 3F)
+                    false -> EasyDiaryUtils.createAttachedPhotoView(this@BaseDiaryEditingActivity, photoUriDto, 0F, 0F, 3F, 0F)
+                }
+            imageView.setOnClickListener(PhotoClickListener(originalIndex))
+            removeViewAt(draftIndex)
+            addView(imageView, draftIndex)
+        }
     }
 
     /**

@@ -995,6 +995,16 @@
     <string name="custom_symbol_crop_adjust">Zuschnitt anpassen</string>
     <string name="custom_symbol_crop_reset">Zurücksetzen</string>
     <string name="custom_symbol_crop_apply">Übernehmen</string>
+    <string name="photo_crop_title">Foto zuschneiden</string>
+    <string name="photo_crop_ratio_free">Frei</string>
+    <string name="photo_crop_ratio_square">1:1</string>
+    <string name="photo_crop_ratio_4_3">4:3</string>
+    <string name="photo_crop_ratio_16_9">16:9</string>
+    <string name="photo_crop_reset">Zurücksetzen</string>
+    <string name="photo_crop_apply">Übernehmen</string>
+    <string name="photo_crop_gif_unsupported">Animierte GIFs können nicht zugeschnitten werden.</string>
+    <string name="photo_crop_failed">Das Foto konnte nicht zugeschnitten werden.</string>
+    <string name="photo_crop_hint">Ziehe die Ecken, um den Bereich anzupassen.</string>
     <string name="preferences_category_backup_restore_device">Sicherung und Wiederherstellung von Anwendungen</string>
     <string name="preferences_category_backup_restore_device_sub">Gerätespeicherung</string>
     <string name="export_realm_title">Tagebuch sichern</string>

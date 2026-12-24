@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Crop
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -28,11 +30,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.NormalizedCropRect
 import me.blog.korn123.easydiary.domain.model.PhotoUri
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.ZoomableImage
+import me.blog.korn123.easydiary.presentation.photoviewer.PhotoCropSession
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
@@ -47,6 +51,12 @@ fun PhotoViewPagerScreen(
     onShareClick: (PhotoUri) -> Unit,
     onCloseClick: () -> Unit,
     modifier: Modifier = Modifier,
+    allowCrop: Boolean = false,
+    cropSession: PhotoCropSession? = null,
+    isApplyingCrop: Boolean = false,
+    onCropClick: (Int) -> Unit = {},
+    onCropCancel: () -> Unit = {},
+    onCropApply: (NormalizedCropRect) -> Unit = {},
 ) {
     val context = LocalContext.current
     val totalCount = photoUris.size
@@ -82,6 +92,21 @@ fun PhotoViewPagerScreen(
                 title = currentTitle,
                 useCloseIcon = false,
                 actions = {
+                    if (allowCrop) {
+                        IconButton(
+                            onClick = {
+                                if (pagerState.currentPage in photoUris.indices) {
+                                    onCropClick(pagerState.currentPage)
+                                }
+                            },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Crop,
+                                contentDescription = stringResource(R.string.photo_crop_title),
+                                tint = Color.White,
+                            )
+                        }
+                    }
                     IconButton(
                         onClick = {
                             if (pagerState.currentPage in photoUris.indices) {
@@ -182,6 +207,17 @@ fun PhotoViewPagerScreen(
                 }
             }
         }
+    }
+
+    cropSession?.let { session ->
+        AttachedPhotoCropDialog(
+            source = session.preview,
+            sourceWidth = session.sourceWidth,
+            sourceHeight = session.sourceHeight,
+            isApplying = isApplyingCrop,
+            onCancel = onCropCancel,
+            onApply = onCropApply,
+        )
     }
 }
 

@@ -995,6 +995,16 @@
     <string name="custom_symbol_crop_adjust">क्रॉप समायोजित करें</string>
     <string name="custom_symbol_crop_reset">रीसेट</string>
     <string name="custom_symbol_crop_apply">लागू करें</string>
+    <string name="photo_crop_title">फ़ोटो क्रॉप करें</string>
+    <string name="photo_crop_ratio_free">मुक्त</string>
+    <string name="photo_crop_ratio_square">1:1</string>
+    <string name="photo_crop_ratio_4_3">4:3</string>
+    <string name="photo_crop_ratio_16_9">16:9</string>
+    <string name="photo_crop_reset">रीसेट</string>
+    <string name="photo_crop_apply">लागू करें</string>
+    <string name="photo_crop_gif_unsupported">एनिमेटेड GIF को क्रॉप नहीं किया जा सकता।</string>
+    <string name="photo_crop_failed">फ़ोटो क्रॉप नहीं की जा सकी।</string>
+    <string name="photo_crop_hint">क्षेत्र समायोजित करने के लिए कोनों को खींचें।</string>
     <string name="preferences_category_backup_restore_device">एप्लिकेशन बैकअप और पुनर्स्थापित करें</string>
     <string name="preferences_category_backup_restore_device_sub">डिवाइस स्टोरेज</string>
     <string name="export_realm_title">बैकअप डायरी</string>

@@ -240,7 +240,7 @@ class CustomSymbolRepositoryImpl
          * Every other picture is written as a PNG, because the picture is an icon the user picked for what it is: a
          * logo, a drawing, an emoji sticker, most often with a transparent background. JPEG has no alpha channel and
          * paints that background black on the way in, which is what a symbol added from a transparent PNG looked like
-         * on a device (issue #353). PNG keeps the transparency, and at the 256 pixel size of a symbol it stays a small
+         * on a device (issue #353). PNG keeps the transparency, and at the 512 pixel size of a symbol it stays a small
          * file.
          *
          * @param crop the square the user chose in the crop dialog, or `null` to cut the centre square as before.
@@ -327,7 +327,7 @@ class CustomSymbolRepositoryImpl
          * [crop] is the square the user chose in the crop dialog (issue #352). It is measured in relative values, so
          * it is applied to the upright pixels at the same place the dialog showed them whatever size the picture was
          * read at. A picture read for a chosen crop is kept at [CustomSymbolPhotoCrop.SOURCE_MAX_SIZE] rather than at
-         * the icon size, so that even a crop zoomed in four times still holds enough pixels for the 256 pixel icon.
+         * the icon size, so that even a crop zoomed in four times still holds enough pixels for the 512 pixel icon.
          * `null` keeps the centre crop the symbols were stored with before the dialog existed.
          */
         private fun decodeSymbolBitmap(
@@ -466,7 +466,7 @@ class CustomSymbolRepositoryImpl
             private const val TAG = "CustomSymbolRepository"
 
             /** The longest side of a stored symbol picture, in pixels. */
-            const val SYMBOL_IMAGE_MAX_SIZE = 256
+            const val SYMBOL_IMAGE_MAX_SIZE = 512
 
             /**
              * The quality handed to the encoder. PNG is lossless and ignores it, so it is the highest value: the
