@@ -19,10 +19,10 @@ import me.blog.korn123.easydiary.domain.model.TagRules
  * @property daysAgo how many days before the generating moment the entry belongs.
  * @property hour the hour of the day it was written at, in the device time zone.
  * @property minute the minute of that hour.
- * @property symbol the symbol sequence the entry is stored with. The Korean catalog uses the Leisure symbols of
+ * @property symbol the symbol sequence the entry is stored with. Every catalog uses the Leisure symbols of
  * `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335`, `44`), which the `lab` flavor draws because it inherits
- * `gmsProd`, and the Task symbols (`80`-`83`) of `CommonSymbolItems` for its eight task entries; the catalogs not
- * rewritten yet still name the weather `1`-`5` and task `80`-`83` symbols.
+ * `gmsProd`, for its thirty Leisure entries and the Task symbols (`80`-`83`) of `CommonSymbolItems` for its eight
+ * task entries.
  * @property weather the weather the entry describes, `sunny`/`partly-cloudy`/`rain`/`storm`/`snow` for a weather
  * symbol and an empty string for any other symbol. It is not stored: the screens show the symbol, and this field
  * keeps the catalog readable and lets the test check that the symbol and the weather the text talks about agree.
@@ -62,21 +62,20 @@ data class SampleDDaySpec(
  * the ones the Google Play store listing is localized into.
  *
  * They are assets rather than `strings.xml` resources: the sample bodies are paragraphs of prose, not a UI string
- * any screen looks up, and they are read once when the samples are generated.
+ * any screen looks up, and they are read once when the samples are generated. Every catalog holds the same
+ * [SampleDiaryCatalog.ENTRY_COUNT] entries and the same six sample D-Days on the same schedule, translated into
+ * its language, so switching the language keeps the charts identical.
  *
  * @property assetName the file under `assets/` that holds the catalog.
  * @property displayName the language name shown in the dev console card description.
  * @property shortName the language code shown in the dev console card title.
- * @property entryCount how many diary entries the catalog of this locale lists. The Korean catalog is the longer
- * one: the thirty Leisure entries plus eight Task symbol entries.
  */
 enum class SampleDiaryLocale(
     val assetName: String,
     val displayName: String,
     val shortName: String,
-    val entryCount: Int = SampleDiaryCatalog.ENTRY_COUNT,
 ) {
-    KOREAN("sample_diaries_ko.json", "Korean", "KO", SampleDiaryCatalog.KOREAN_ENTRY_COUNT),
+    KOREAN("sample_diaries_ko.json", "Korean", "KO"),
     ENGLISH("sample_diaries_en.json", "English", "EN"),
     JAPANESE("sample_diaries_ja.json", "Japanese", "JA"),
     CHINESE_SIMPLIFIED("sample_diaries_zh_cn.json", "Chinese (Simplified)", "ZH-CN"),
@@ -93,12 +92,11 @@ enum class SampleDiaryLocale(
  * The symbols a catalog may use, and the weather each weather symbol stands for.
  *
  * [builtInSymbols] are the symbols every flavor ships: the Weather and Tasks symbols of `CommonSymbolItems`, whose
- * labels are in the main `strings.xml`. The catalogs not rewritten yet still name the weather symbols, and the
- * Korean catalog uses the Task symbols for its eight task entries next to its Leisure entries. [leisureSymbols] are
- * the Leisure symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335` and `44`), which the `lab` flavor draws
- * because it inherits `gmsProd`. The catalogs themselves now ship in the `lab` flavor only, so a diary of a sample
- * run may use a Leisure symbol; a symbol outside both sets (for example the food symbols) is still rejected, because
- * no catalog is written for it.
+ * labels are in the main `strings.xml`. Every catalog uses the Task symbols for its eight task entries next to its
+ * thirty Leisure entries; the weather symbols are no longer named by a catalog, but the parser still accepts one.
+ * [leisureSymbols] are the Leisure symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335` and `44`), which the
+ * `lab` flavor draws because it inherits `gmsProd`. The catalogs ship in the `lab` flavor only, and a symbol outside
+ * both sets (for example the food symbols) is still rejected, because no catalog is written for it.
  */
 object SampleDiarySymbols {
     const val SUNNY = 1
@@ -162,11 +160,8 @@ object SampleDiarySymbols {
  * console reads it and `SampleDiaryCatalogTest` fails in CI, rather than writing half a set of samples.
  */
 object SampleDiaryCatalog {
-    /** How many entries the catalogs not rewritten yet hold: every locale except Korean. */
-    const val ENTRY_COUNT = 30
-
-    /** How many entries the Korean catalog holds: its thirty Leisure entries plus eight Task symbol entries. */
-    const val KOREAN_ENTRY_COUNT = 38
+    /** How many entries every catalog holds: its thirty Leisure entries plus eight Task symbol entries. */
+    const val ENTRY_COUNT = 38
 
     /** The catalog format this reader understands. */
     const val SUPPORTED_VERSION = 1
@@ -195,13 +190,13 @@ object SampleDiaryCatalog {
         locale: SampleDiaryLocale,
     ): List<SampleDiarySpec> =
         context.assets.open(locale.assetName).bufferedReader(Charsets.UTF_8).use { reader ->
-            parse(reader.readText(), locale.assetName, locale.entryCount)
+            parse(reader.readText(), locale.assetName)
         }
 
     /**
      * The sample D-Days of [locale], read from the application assets. Call this from a worker thread.
      *
-     * The `ddays` array is optional so a catalog written before D-Day samples were added still parses: a catalog
+     * Every shipped catalog carries six sample D-Days. The `ddays` array stays optional to the reader so a catalog
      * without it lists no D-Days.
      */
     fun loadDDays(
@@ -216,7 +211,7 @@ object SampleDiaryCatalog {
      * Reads [json] into the entries it lists.
      *
      * @param source the name the catalog is reported by when it is malformed.
-     * @param expectedCount how many entries the catalog must list; the Korean catalog is the longer one.
+     * @param expectedCount how many entries the catalog must list; every shipped catalog lists [ENTRY_COUNT].
      * @throws IllegalArgumentException when the catalog is not the supported format, when an entry misses a
      * required field or holds a value the app cannot store, or when it does not list [expectedCount] entries.
      */
@@ -297,7 +292,7 @@ object SampleDiaryCatalog {
      * Reads the sample D-Days [json] lists under `ddays`.
      *
      * @param source the name the catalog is reported by when it is malformed.
-     * @return the D-Days in catalog order, empty when the catalog has no `ddays` array.
+     * @return the D-Days in catalog order, empty when the catalog has no `ddays` array (no shipped catalog omits it).
      * @throws IllegalArgumentException when `ddays` is present but is not an array, when a D-Day misses a field or
      * holds a value the app cannot store, or when two D-Days share a title.
      */

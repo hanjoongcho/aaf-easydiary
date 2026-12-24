@@ -1,401 +1,552 @@
 {
   "version": 1,
   "locale": "de",
-  "description": "Katalog der Beispieldiaries, die die Dev-Konsole für „30 deutsche Beispiele schreiben“ verwendet. Die Daten sind relativ zum Zeitpunkt der Erzeugung (daysAgo), und symbol nutzt nur die eingebauten Symbole, die beide Flavors mitbringen (Wetter 1-5, Aufgaben 80-83).",
+  "description": "Katalog der Beispieldiaries und D-Days, die die Dev-Konsole (nur lab-Flavor) für „38 deutsche Beispiele schreiben“ verwendet. Die Daten sind relativ zum Zeitpunkt der Erzeugung (daysAgo / daysOffset), symbol nutzt die Leisure-Symbole des lab-Flavors (300-335, 44) für 30 Einträge und die Task-Symbole (80-83) für 8 Einträge.",
   "diaries": [
     {
-      "title": "Zehn Minuten vor dem Wecker hellwach",
-      "contents": "Meine Augen waren zehn Minuten vor dem Wecker offen, also habe ich mich einfach aus dem Bett geschoben. Das Fenster ließ kalte, klare Morgenluft herein, als hätte man sich noch einmal das Gesicht gewaschen. Ein Glas Wasser auf Ex, gestern übrig gebliebenen Kimchi-Eintopf auf Reis und zehn Minuten Dehnen. Tage, die so anfangen, laufen verdächtig gut. Beweise habe ich keine, nur ein Gefühl.",
+      "title": "3 Nächte, 4 Tage – und die Tasche ist noch nicht mal halb gepackt",
+      "contents": "## Packliste für die Reise\n- [x] Ladegerät, Powerbank, Mehrfachsteckdose\n- [x] Waschzeug und Reiseapotheke\n- [x] Kopie des Reisepasses aufs Handy gespeichert\n- [ ] Klappregenschirm (letztes Mal im Hotel liegen gelassen)\n- [ ] Nackenkissen\n\nWir sind noch nicht mal los, und ich bin schon so aufgeregt – das ist vermutlich normal. In der Karten-App habe ich schon überall gute Restaurants markiert, das Problem: Es sind mehr als zwanzig Pins. In drei Nächten schaffe ich nicht alle. Wenn ich nur eins wählen dürfte … Ich lasse erst mal alle drin und überlege vor Ort.",
       "daysAgo": 0,
-      "hour": 6,
-      "minute": 40,
-      "symbol": 1,
-      "weather": "sunny",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Die To-do-Liste für heute",
-      "contents": "## Heute\n- [x] Den gestern gepushten Branch aufräumen\n- [x] Das Skript zum Aufräumen der Logs laufen lassen\n- [ ] Den Fall Backup-Wiederherstellung noch einmal prüfen\n- [ ] Die neue Einstellung in der Doku ergänzen\n\nAlles aufzuschreiben und dann abzuhaken macht den Kopf erstaunlich weiträumig. Zwei Sachen sind übrig, und beide sind „nur mal nachschauen“-Jobs, die man am wenigsten anfangen will. Ich reiche sie an das Nachmittags-Ich weiter. Das Vormittags-Ich hat genug getan.",
-      "daysAgo": 0,
-      "hour": 9,
-      "minute": 15,
-      "symbol": 82,
-      "weather": "",
-      "tags": [
-        "Entwicklung"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Einkaufszettel, und diesmal nicht die Eier vergessen",
-      "contents": "Kühlschrank auf, Eierfach komplett leer. Ich habe mir die Liste für den Supermarktbesuch heute Nachmittag aufgeschrieben: Milch, Eier, Tofu, Äpfel, der Snack für die Kinder. Ohne Zettel bleibt genau eine Sache liegen, und letztes Mal war es ausgerechnet das Ei — gemerkt, als das Nudelwasser schon kochte. Heute kommt der Zettel mit.",
-      "daysAgo": 0,
-      "hour": 11,
-      "minute": 30,
-      "symbol": 80,
-      "weather": "",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Regenmorgen, und das Buch wird besser",
-      "contents": "Früh fing es an zu nieseln. Ich habe den Schirm genommen, wieder hingelegt und mich stattdessen ans Fenster gesetzt. Mit dem Regen im Hintergrund lesen sich dieselben Sätze gleich viel besser. Nach einer Stunde war ich gut zwanzig Seiten weiter. Ob das am Regen oder am Buch liegt, weiß ich nicht, aber ich nehme beides.",
-      "daysAgo": 1,
-      "hour": 8,
-      "minute": 10,
-      "symbol": 3,
-      "weather": "rain",
-      "tags": [
-        "Lesen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "22 Uhr, und endlich ist es ruhig",
-      "contents": "Die Kinder schlafen, das Haus ist still. Ich habe das Geschirr gemacht, den Müll runtergebracht und die Kleidung für morgen rausgelegt. Die kleinen Dinge am Abend vorher zu erledigen macht den Morgen wirklich leichter. Der Haken: Das Ich von heute Abend zahlt die Rechnung. Ganz fair.",
-      "daysAgo": 1,
-      "hour": 22,
-      "minute": 5,
-      "symbol": 81,
-      "weather": "",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Die Klotzbrücke, die zehn Sekunden hielt",
-      "contents": "Nach dem Abendessen habe ich mit den Kindern mit Bausteinen gebaut. Angesagt ist angeblich, sie nicht hochzustapeln, sondern seitlich aneinanderzureihen, also habe ich mitgemacht. Wir hatten eine Brücke fast durchs ganze Wohnzimmer, dann bin ich kurz auf ein Ende getreten und — alles weg. Das Kind hat mich eine Weile angestarrt und dann gefragt, ob wir sie noch mal bauen. Aufräumen dauerte länger als Bauen, aber es wurde deutlich mehr gelacht.",
-      "daysAgo": 2,
-      "hour": 21,
-      "minute": 40,
-      "symbol": 4,
-      "weather": "storm",
-      "tags": [
-        "Familie"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Eine Runde um den Block, genau dreißig Minuten",
-      "contents": "Endlich mal wieder morgens eine Runde durch die Nachbarschaft gelaufen. Durch den Park, bis zum Markteingang und zurück — genau dreißig Minuten. Irgendwo unterwegs hat sich ein Gedanke gelöst, der seit gestern Abend festhing. Bewegt man die Beine, bewegt sich offenbar auch der Kopf. Müssen irgendwie verbunden sein.",
-      "daysAgo": 3,
       "hour": 7,
-      "minute": 55,
-      "symbol": 1,
-      "weather": "sunny",
-      "tags": [
-        "Sport"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Drei Regeln für das Code-Review",
-      "contents": "Drei Regeln, die beim Reviewen innen an meinem Kopf kleben.\n\n**1. Erkennt man an Namen allein, was es tut?**\n**2. Welcher Zustand bleibt zurück, wenn es scheitert?**\n**3. Wird dieselbe Arbeit an zwei Stellen gemacht?**\n\n> Was nicht rückgängig gemacht werden kann, kommt immer zuletzt.\n\nMit diesen drei Zeilen im Kopf ging das Review diese Woche viel schneller. Die Regeln aufzuschreiben war schon die halbe Arbeit. Die andere Hälfte ist Kaffee.",
-      "daysAgo": 4,
-      "hour": 12,
-      "minute": 30,
-      "symbol": 82,
-      "weather": "",
-      "tags": [
-        "Entwicklung"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Wochenendplan: den Rückstau abarbeiten",
-      "contents": "Dieses Wochenende kümmere ich mich endlich um die Sachen, die ich immer auf nächste Woche schiebe: den Abstellraum, Luft in die Fahrradreifen, die Fotogalerie im Handy. Alles ist eine Sache von dreißig Minuten, und alles heißt seit etwa einem Monat „nächste Woche“. Samstagvormittag erledige ich alles auf einmal, und Samstagnachmittag mache ich gar nichts. Das ist die Belohnung.",
-      "daysAgo": 5,
-      "hour": 19,
-      "minute": 20,
-      "symbol": 83,
-      "weather": "",
-      "tags": [
-        "Alltag",
-        "Entwicklung"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Erster Schnee, und ich mit ausgeschaltetem Licht",
-      "contents": "Spät am Abend schaue ich aus dem Fenster, und es schneit ganz leise. Ich habe alle Lichter ausgemacht und eine Weile dagesehen, wie es lautlos fällt. Morgen früh sind die Straßen glatt, also gehe ich etwas früher los als sonst. Erster Schnee ist schön. Der Weg zur Arbeit danach ist eine andere Geschichte.",
-      "daysAgo": 6,
-      "hour": 23,
-      "minute": 15,
-      "symbol": 5,
-      "weather": "snow",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Endlich das Buch zugeklappt, das ich ewig mitgeschleppt habe",
-      "contents": "Endlich habe ich das Buch beendet, das ich über einen Monat mitgeschleppt hatte. Ich habe es morgens am Fenster gelesen, mit Regen auf der Scheibe, und was hängen bleibt, ist nicht das letzte Kapitel, sondern eine Entscheidung einer Figur in der Mitte. Nach dem Zuklappen öffne ich immer wieder die erste Seite. Mit bekanntem Ende liest sich das Buch ganz anders.",
-      "daysAgo": 7,
-      "hour": 8,
-      "minute": 45,
-      "symbol": 3,
-      "weather": "rain",
-      "tags": [
-        "Lesen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Mittagessen mit einer Freundin, und plötzlich zwei Stunden weg",
-      "contents": "Ich habe mich mit einer Freundin zum Mittagessen getroffen, die ich ewig nicht gesehen hatte. Wir haben nur Neuigkeiten ausgetauscht, und zack, waren zwei Stunden vorbei. Beim Abschied haben wir beschlossen, nächstes Mal die Kinder mitzubringen. Auf dem Rückweg dachte ich, wie schön es ist, dass es solche Treffen gibt, auch wenn sie selten sind.",
-      "daysAgo": 8,
-      "hour": 13,
-      "minute": 5,
-      "symbol": 2,
-      "weather": "partly-cloudy",
-      "tags": [
-        "Familie"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Zehn Stockwerke Treppe statt Aufzug",
-      "contents": "Bin am Aufzug vorbeigelaufen und die Treppe hoch. Zehn Stockwerke, einmal Pause in der Mitte, und das Gefühl, aus eigener Kraft angekommen zu sein, war gut. Jeden Tag wäre schön, aber vorerst ist es jeden zweiten Tag. Ich weiß genau, was passiert, wenn ich mir täglich etwas verspreche.",
-      "daysAgo": 9,
-      "hour": 18,
-      "minute": 35,
-      "symbol": 81,
-      "weather": "",
-      "tags": [
-        "Sport"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Frühlingsreise planen, einen Stopp gestrichen",
-      "contents": "Wir haben entschieden, wohin es im Frühling geht. Drei Unterkünfte nebeneinander verglichen und die Zugzeiten gespeichert. Auf der Karte die Route zu zeichnen zeigte, dass für einen Tag zu viel drin war, also habe ich einen Stopp gestrichen. Ein paar gute Fotospots habe ich auch markiert. Reisen planen ist ehrlich gesagt die halbe Freude. Hier sollte später noch ein Foto hin.",
-      "daysAgo": 10,
-      "hour": 9,
-      "minute": 50,
-      "symbol": 80,
-      "weather": "",
-      "tags": [
-        "Reisen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Die Schublade, die ich drei Jahre nicht geöffnet habe",
-      "contents": "Heute eine ganze Schublade ausgeräumt. Alles darin schien etwas zu sein, das ich irgendwann brauche, und das meiste war seit über drei Jahren nicht angefasst. Wegwerfen ist wohl auch eine Fertigkeit, die man üben muss. Die leere Schublade lässt das Zimmer größer wirken, auch wenn nur genau eine Schublade Platz frei geworden ist.",
-      "daysAgo": 11,
-      "hour": 22,
-      "minute": 40,
-      "symbol": 81,
-      "weather": "",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Regenabend, eine Schüssel Nudelsuppe",
-      "contents": "Der Regen hat das Abendessen entschieden: heiße Nudelsuppe. Eines der Kinder hat die Brühe ausgetrunken, die Schüssel zurückgebracht und um Nachschlag gebeten. Nichts Besonderes passiert, und trotzdem ein schöner Abend. Kaum zu glauben, dass eine Schüssel Nudeln das schafft, aber da sind wir nun mal.",
-      "daysAgo": 12,
-      "hour": 20,
-      "minute": 15,
-      "symbol": 3,
-      "weather": "rain",
-      "tags": [
-        "Familie"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Schnee auf dem Arbeitsweg, und der Unbeeilte gewinnt",
-      "contents": "Die ganze Nacht hat es geschneit, die Straße ist weiß. Zwanzig Minuten früher losgegangen, und der Bus kam natürlich trotzdem zu spät. Ich habe aufs Laufen verzichtet und bin einfach langsam gegangen und war am Ende weniger müde als sonst. Auf glattem Weg sind langsame Füße und ein langsamer Kopf wohl der richtige Gang.",
-      "daysAgo": 13,
-      "hour": 7,
-      "minute": 20,
-      "symbol": 5,
-      "weather": "snow",
-      "tags": [
-        "Sport"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Das Meer eine Stunde entfernt, und fast niemand da",
-      "contents": "Eine Stunde mit dem Auto ans Meer gefahren. Das Wintermeer ist toll, weil kaum jemand da ist. Der Wind war zu stark, um lange stehen zu bleiben, aber ich habe trotzdem viele Fotos gemacht. Am meisten bleibt nicht die Brandung, sondern die Menschen, die nebeneinander auf der Mole saßen. Nächstes Mal nehme ich einen dickeren Schal mit und bleibe länger.",
-      "daysAgo": 20,
-      "hour": 12,
-      "minute": 55,
-      "symbol": 1,
-      "weather": "sunny",
-      "tags": [
-        "Reisen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Die wöchentliche Handarbeit, endlich ein Skript",
-      "contents": "Die wöchentliche Aufgabe, die ich von Hand gemacht habe, ist jetzt ein Skript. Zwei Stunden zum Schreiben, und nach einem Monat hat es sich bezahlt gemacht. Solche kleinen Automatisierungen summieren sich, und die Tage werden ein bisschen länger. Heute habe ich die gewonnene Zeit genutzt, um früh ins Bett zu gehen, was vielleicht nicht der Sinn war.",
-      "daysAgo": 25,
-      "hour": 21,
-      "minute": 25,
-      "symbol": 82,
-      "weather": "",
-      "tags": [
-        "Entwicklung"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Ein Monat im Rückblick",
-      "contents": "## Letzter Monat\n- Gut gelaufen: die Morgenroutine zwanzig Mal durchgehalten\n- Zu kurz gekommen: zweimal Sport pro Woche war die Obergrenze\n- Nächster Monat: dreimal pro Woche, dafür kürzer\n\nAufgeschriebene Zahlen lassen sich nächsten Monat leicht vergleichen. Erst das Gute aufzuschreiben ist wichtiger als gedacht — ein Rückblick, der nur Mängel auflistet, ist kein Rückblick, sondern eine Rüge. Dieser Monat endet also mit zwei Komplimenten und einer Hausaufgabe.",
-      "daysAgo": 30,
-      "hour": 8,
-      "minute": 30,
-      "symbol": 3,
-      "weather": "rain",
-      "tags": [
-        "Lesen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Zehn Minuten vor dem Schultor gewartet",
-      "contents": "Ich bin früh zum Schultor gekommen, um mein Kind abzuholen, und stand neben der Tür. Als sie aufging, habe ich meins als Erstes aus der Menge der Kinder herausgefunden. Auf dem Heimweg haben wir zu Fuß alles erzählt bekommen, was heute passiert ist, ohne einmal Luft zu holen. Mit dem Auto hätte ich die ganze Geschichte wahrscheinlich überhört.",
-      "daysAgo": 35,
-      "hour": 16,
-      "minute": 5,
-      "symbol": 2,
-      "weather": "partly-cloudy",
-      "tags": [
-        "Familie"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Das neu eröffnete Café um die Ecke",
-      "contents": "Das Café, das neu aufgemacht hat, ausprobiert. Der Fensterplatz war gut genug, dass ich den Laptop aufgeklappt habe und zwei Stunden geblieben bin, und niemand hat komisch geguckt. Kaffee war in Ordnung, Musik nicht zu laut, ich komme wieder. Die Gasse vor dem Fenster hat mir auch gefallen, ein paar Fotos sind auch schon gemacht. Sollte ich hier später einfügen.",
-      "daysAgo": 40,
-      "hour": 13,
-      "minute": 40,
-      "symbol": 2,
-      "weather": "partly-cloudy",
-      "tags": [
-        "Alltag",
-        "Reisen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Mein Spiegelbild im letzten Zug",
-      "contents": "Die Arbeit hat sich gezogen, ich habe den letzten Zug genommen. Mein Spiegelbild in der dunklen Scheibe sah so müde aus, dass ich ihm grundlos zugelächelt habe. Wenn ich zu Hause bin: waschen und direkt ins Bett, das ist der letzte Punkt auf der Liste für heute. Der Kaffee morgen wird stärker als sonst. Vielleicht zwei Tassen.",
-      "daysAgo": 45,
-      "hour": 23,
-      "minute": 30,
-      "symbol": 81,
-      "weather": "",
-      "tags": [
-        "Alltag"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Derselbe Baum, dreimal fotografiert, drei Farben",
-      "contents": "Jemand hat gesagt, das Laub sei auf dem Höhepunkt, also bin ich in den Park. Eine Stunde gelaufen, auf eine Bank gesetzt und denselben Baum dreimal fotografiert — dreimal eine andere Farbe. Der Himmel wurde schnell grau und der Wind zog ordentlich an, aber selbst als ich vor Sonnenuntergang nach Hause hetzte, blieb mein Tempo bis zum Schluss langsam.",
-      "daysAgo": 60,
-      "hour": 17,
       "minute": 10,
-      "symbol": 4,
-      "weather": "storm",
+      "symbol": 334,
+      "weather": "",
       "tags": [
         "Reisen",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Zwei Wochen vor Abreise – und die Packliste hat schon vier Zeilen",
+      "contents": "## Vor der Abreise\n- [x] Hoteladresse in der Handykarte speichern\n- [x] Powerbank und Ladegerät an einen Platz räumen\n- [ ] Die Nachbarn bitten, die Pflanzen zu gießen\n- [ ] Das Gepäck einmal wiegen\n\nBis zur Abreise sind es noch zwei Wochen, und die Liste hat schon vier Zeilen. Letztes Mal habe ich den Schirm im Hotel vergessen und bin ordentlich nass geworden – aber diesmal macht die Liste bestimmt den Unterschied, oder? Wahrscheinlich schaue ich die Liste an und packe trotzdem nur halb. Zwei Punkte habe ich heute trotzdem abgehakt, ein bisschen Lob verdient.",
+      "daysAgo": 0,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Reisen",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "30 Minuten Morgenspaziergang – die Füße waren zuerst dran",
+      "contents": "Eigentlich wollte ich mit Kaffee anfangen, aber dann habe ich einfach die Schuhe angezogen. Eine Runde um den Park im Viertel waren genau dreißig Minuten. Mit Stöpseln in den Ohren fällt beim Gehen ein Gedanke nach dem anderen aus dem Kopf, der die ganze Nacht da herumgerollt ist. Es geht nicht ums Abnehmen, nur um frische Luft – und heute war der Wind perfekt. Ob ich es morgen wieder schaffe, weiß ich nicht, aber heute hat es geklappt.",
+      "daysAgo": 0,
+      "hour": 9,
+      "minute": 5,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Eine Runde Spiel – und plötzlich waren es drei Stunden",
+      "contents": "Ich wollte nach dem Mittagessen nur eine Runde spielen, und beim nächsten Blick war es nach drei. Anfangs hieß es noch „nur diesen Abschnitt, dann höre ich auf“, jetzt schaue ich mir schon den nächsten an. Dass Spiele die Zeit verschlucken, stimmt wohl. Immerhin habe ich ein Level geschafft, also war der Tag nicht umsonst. Morgen dann wirklich nur eine Runde.",
+      "daysAgo": 0,
+      "hour": 13,
+      "minute": 20,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Ein Monat mit einem Buch – heute endlich die letzte Seite umgeblättert",
+      "contents": "Das Buch, das seit einem Monat auf meinem Nachttisch liegt, habe ich endlich ausgelesen. Ich weiß nicht mehr, wie oft ich es zugeklappt und wieder aufgeschlagen habe, aber das letzte Kapitel hat alles wert gemacht. Nach dem Ende ist der Anfang gleich wieder spannend – das ist der Reiz an Büchern. Heute also eine kleine Errungenschaft notiert. Das nächste Buch … erst mal im Laden nach dem Cover aussuchen.",
+      "daysAgo": 1,
+      "hour": 21,
+      "minute": 30,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lesen"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Zwei Eimer Popcorn und ein Film – die perfekte Flucht",
+      "contents": "Im Lieblingskino kam ich zu spät und habe gleich zwei Eimer Popcorn gekauft. Der Film hat mich schon im Trailer gepackt, und zwei Stunden lang habe ich nur auf die Leinwand geschaut. Dass am Ende noch Popcorn übrig war, hat ein bisschen geärgert – aber die Stimmung war so leicht wie lange nicht. Bin ich der Einzige, der sogar den Kinogeruch mag?",
+      "daysAgo": 2,
+      "hour": 19,
+      "minute": 40,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "5 km in den Laufschuhen – die App merkt sich die Zeit",
+      "contents": "Ich war früh wach und habe mir kurzerhand die Laufschuhe angezogen. Auf den 5 km wollte ich zweimal gehen, aber heute sind die Füße einfach weitergelaufen. In der App: 20 Sekunden schneller als letztes Mal. Zwanzig Sekunden, winzig – und trotzdem bin ich so gut gelaunt. Morgen … morgen dehne ich erst mal die Beine und denke dann darüber nach.",
+      "daysAgo": 3,
+      "hour": 6,
+      "minute": 20,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
         "Sport"
       ],
       "allDay": false
     },
     {
-      "title": "Ein ruhiges Release ist kein schlechtes Release",
-      "contents": "Ich habe sortiert, was in die nächste Version kommt. Mehr Bugfixes als Funktionen, also wird dieses Release ruhig. Etwa zwei Änderungen, die man überhaupt merkt. Ein ruhiges Release ist kein schlechtes Release. Dass nichts schiefgeht, ist für ein Release eigentlich das Beste, was passieren kann.",
-      "daysAgo": 90,
-      "hour": 18,
-      "minute": 0,
+      "title": "Familienurlaub gebucht – und diesmal habe ich die Stornobedingungen gelesen",
+      "contents": "Endlich haben wir das Hotel für den Familienurlaub gebucht. Letztes Mal habe ich nur nach den Fotos ausgesucht und war überrascht, wie eng das Zimmer war – diesmal habe ich die Fotos in den Bewertungen genau angesehen. Bettgröße, Parkplatz, Frühstückszeiten: alles geprüft, bevor ich auf „Bezahlen“ gedrückt habe. Die Stornoregel habe ich bis zum Ende gelesen, diesmal bin ich beruhigt. Als die Bestätigungs-SMS kam, fühlte sich die Reise echt an. Jetzt bleibt nur noch Packen.",
+      "daysAgo": 3,
+      "hour": 19,
+      "minute": 5,
       "symbol": 82,
       "weather": "",
       "tags": [
-        "Entwicklung"
+        "Reisen",
+        "Familie"
       ],
       "allDay": false
     },
     {
-      "title": "Das Familienfoto, das das Kind gemacht hat",
-      "contents": "Endlich mal wieder ein Foto von uns allen gemacht. Eines der Kinder wollte unbedingt den Auslöser drücken, also habe ich ihm die Kamera gegeben statt das Stativ aufzubauen. Der Bildausschnitt ist eine Katastrophe und jedes Gesicht darauf ist voller Leben, was es besser macht. Ich drucke es aus und hänge es an die Wand. Ein windiger, grauer Nachmittag macht es irgendwie unvergesslicher.",
-      "daysAgo": 120,
-      "hour": 14,
+      "title": "Zwei ungelesene Bücher – diese Woche lese ich sie fertig",
+      "contents": "## Leseliste für diese Woche\n- [x] Erstes Buch bis Kapitel 3 lesen\n- [ ] Zweites Buch aufschlagen – erst mal das Cover ansehen\n- [ ] Danach eine Zeile als Fazit notieren\n\nDie drei Bücher vom Buchladen stapeln sich noch auf dem Schreibtisch. Sie sehen gelesen aus, aber ehrlich gesagt habe ich keins bis zum Ende geschafft. Diese Woche nehme ich mir nur zwei vor. Wenn ich sie wie Hausaufgaben aufschreibe, habe ich das Gefühl, etwas zu verlieren, wenn ich sie nicht lese. Das Problem: Hausaufgaben schiebe ich auch gern auf.",
+      "daysAgo": 4,
+      "hour": 9,
+      "minute": 10,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Lesen"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Decke raus, Lunchpaket auf – Duell mit einer Taube",
+      "contents": "Mittags habe ich die Decke ausgebreitet und Gimbap und Obst hervorgeholt. Kaum saß ich, haben sich zwei Tauben direkt neben mich gesetzt. Ich habe ihnen mit den Augen gesagt, dass es nichts gibt – aber die Taube hatte mehr Geduld als ich. Am Ende gab ich ein Stück Gimbap ab, und wir schlossen Frieden. Dass Gimbap auf einer Picknickdecke so gut schmeckt … Nächstes Mal kommt Mückenspray mit.",
+      "daysAgo": 4,
+      "hour": 12,
+      "minute": 10,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Familie",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Zweite Wanderung – das Gimbap auf dem Gipfel war das Beste",
+      "contents": "Ich habe einen Berg in der Nähe ausgesucht und bin hochgelaufen; schon am Anfang war ich außer Atem und pausierte dreimal. Oben streifte der Wind den Schweiß weg, herrlich erfrischend. Das Gimbap aus dem Rucksack war der Wahnsinn – jemand witzelte, man steige doch eigentlich nur wegen des Gimbaps auf. Der Abstieg war dann ein Kampf mit den Knien. Nächstes Mal kommen die Stöcke auf jeden Fall mit.",
+      "daysAgo": 5,
+      "hour": 8,
+      "minute": 50,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Familie"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Fahrradkette geölt – jetzt ist es still",
+      "contents": "Heute habe ich die Fahrradkette zu Ende geölt, die ich gestern nur zur Hälfte geschafft hatte. Den Rest sorgfältig eingefettet und das überschüssige Öl mit einem Tuch abgewischt. Die Hände sind wieder voller Fett, aber die Laune ist seltsam sauber. Ein paar Runden vor dem Haus gedreht – das knirschende Geräusch von gestern ist wie weggezaubert. Jetzt höre ich nur noch den Wind.",
+      "daysAgo": 5,
+      "hour": 17,
+      "minute": 30,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Mitten beim Ölen der Fahrradkette – und die Hände sind schon voller Fett",
+      "contents": "Bei jeder Fahrt knirscht die Kette, also habe ich endlich mit dem Ölen angefangen. Handschuhe angezogen, waren unbequem, wieder ausgezogen – und ab dem Moment wurden die Hände immer fetter. Die Kette Runde für Runde drehen und Öl auftragen dauert länger als gedacht. Die Hälfte ist geschafft, jetzt mache ich kurz Pause. Den Rest mache ich morgen. Allein bei dem Gedanken an die fettigen Hände morgen kribbeln die Fingerspitzen schon.",
+      "daysAgo": 6,
+      "hour": 10,
+      "minute": 5,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "20 km gefahren – der Wind hat von hinten geschoben",
+      "contents": "Nachmittags habe ich das Rad rausgeholt und bin 20 km am Fluss entlang gefahren. Hinwärts war Gegenwind und anstrengend, zurück hat der Wind von hinten geschoben. Deshalb sind Rundtouren wohl gar nicht so schlimm. Die Kette habe ich auch nachgeölt, also hatte das Fahrrad heute ebenfalls einen guten Tag. Morgen reden die Oberschenkel mit. Tut mir leid, Oberschenkel.",
+      "daysAgo": 6,
+      "hour": 17,
+      "minute": 15,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Kinder-Beobachtungstagebuch von der Parkbank",
+      "contents": "Ich habe das Kind in den Park mitgenommen und mich auf eine Bank gesetzt. Das Kind ist nicht die Rutsche hochgeklettert, sondern sie wie eine Treppe hochgegangen – und ich habe dabei satte dreißig Minuten zugeschaut. Nichts passiert, und trotzdem so ein zufriedenes Gefühl. Mit einer älteren Dame neben mir war ich mir schnell einig: „Kinder haben wirklich Energie.“ Als es dann heimgehen sollte, hat sich das Kind prompt hingelegt und wollte weiter spielen.",
+      "daysAgo": 7,
+      "hour": 16,
+      "minute": 30,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Familie",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Wanderung am Wochenende abgesagt – die Regenmeldung war schneller",
+      "contents": "Wir wollten dieses Wochenende auf einen Berg, aber die Vorhersage hat gleich morgens Regen gemeldet. Die Wanderschuhe hatte ich schon rausgeholt, am Ende habe ich mich fürs Absagen entschieden. Romantik auf einem nassen Bergpfad habe ich mir kurz überlegt – aber ausrutschen ist keine Romantik. Stattdessen habe ich zu Hause eine Tasse Tee gekocht und nach der nächsten Tour gesucht. Der Berg läuft nicht weg.",
+      "daysAgo": 7,
+      "hour": 18,
+      "minute": 40,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "300 Fotos von der letzten Zugfahrt sortieren – immer noch bei Nummer 40",
+      "contents": "## Fortschritt beim Fotosortieren\n- [x] Zuerst die verwackelten löschen\n- [x] Nur die Landschaftsbilder heraussuchen\n- [ ] Fotos mit Menschen auswählen\n- [ ] Abzüge bestellen\n\nAuf der letzten Tagesfahrt mit dem Zug habe ich stolze 300 Fotos gemacht. Zum Glück war die Hälfte verwackelt, das Löschen ging schnell. Das Problem ist die Auswahl der übrigen. Alle sehen gut aus – wegwerfen schade, behalten heißt nie fertig. Heute bin ich bei etwa 40 hängen geblieben, wie weit ich morgen komme, weiß ich nicht.",
+      "daysAgo": 8,
+      "hour": 11,
       "minute": 20,
-      "symbol": 4,
-      "weather": "storm",
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Reisen",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "15 Minuten Mittagsschlaf – waren aber keine 15 Minuten",
+      "contents": "Nach dem Essen habe ich mich kurz aufs Sofa gesetzt, und das war der Beginn der 15 Minuten Mittagsschlaf. Als ich die Augen öffnete, war eine Stunde vorbei. Kurz schlafen soll ja erfrischen, aber mein Mittagsschlaf hört nie auf das Wort „kurz“. Immerhin war es der erste richtige Mittagsschlaf seit einer Woche, also ist heute offiziell Erholungstag. Wenn ich heute Nacht nicht schlafen kann … dann ist das das Problem des morgigen Ichs.",
+      "daysAgo": 8,
+      "hour": 14,
+      "minute": 0,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Drei Stunden am Angelteich – gefangen habe ich ein Blatt",
+      "contents": "Im Morgengrauen vorbereitet und am Angelteich gesessen. Die Pose rührt sich auf dem ruhigen Wasser keinen Millimeter, und ich habe nur die Fische des Nachbarn gezählt. In drei Stunden kamen an meine Rute: ein Blatt und eine Plastiktüte. Trotzdem war der Kopf am Wasser leer. Heute reicht mir die Tatsache, dass ich angeln war. Nächstes Mal will ich unbedingt von einem großen Fang schreiben.",
+      "daysAgo": 9,
+      "hour": 10,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Spätvorstellung storniert – heute ist das Kino zu Hause",
+      "contents": "Ich hatte eine Spätvorstellung gebucht, aber nach Feierabend hat der Körper zuerst aufgegeben. Also storniert. Die Stornogebühr tat ein bisschen weh, aber um elf Uhr nachts noch ins Kino und zurück – das war die richtige Entscheidung. Dafür habe ich zu Hause Lieblingssnacks rausgeholt und irgendeinen Film laufen lassen. Spätvorstellungen sind für Tage mit überschüssiger Energie.",
+      "daysAgo": 9,
+      "hour": 22,
+      "minute": 15,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tagesausflug mit dem Zug – ein Fensterplatz genügt",
+      "contents": "Mit dem Morgenzug bin ich in eine kleine Stadt gefahren und am selben Tag zurück. Am Fenster sitzen und die Landschaft vorbeiziehen sehen – das fühlt sich nach Reise an, ohne irgendwas zu tun. Angekommen bin ich über den Markt gebummelt und lange durch die Gassen gelaufen. Das angeblich so gute Lokal hatte eine zu lange Schlange, also aufgegeben – hoffentlich waren die Nudeln nebenan besser. Obwohl ich wegen der Zugzeit gerannt bin, war ich innerlich ganz entspannt.",
+      "daysAgo": 10,
+      "hour": 8,
+      "minute": 20,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Reisen",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Abendspaziergang mit Stöpseln – eine Runde durchs Viertel",
+      "contents": "Nach dem Abendessen bin ich einmal ums Viertel gelaufen, auch für die Verdauung. Mit der Lieblings-Playlist auf den Ohren fallen mir plötzlich Schilder in Gassen auf, an denen ich sonst vorbeigehe. Zwei neue Läden sind da, da muss ich nächstes Mal rein. Dass ein Spaziergang ohne Ziel so schön ist, wusste ich nicht. Die heutige Schrittzahl bleibt ein Geheimnis.",
+      "daysAgo": 11,
+      "hour": 20,
+      "minute": 10,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Im Café lesen – 30 Seiten in zwei Stunden",
+      "contents": "Am Fenster war ein Platz frei, also habe ich statt des Laptops ein Buch rausgeholt. Zwei Stunden bei einem Kaffee, und während 30 Seiten ist der Kaffee nur um drei Schlucke geschrumpft. So steht es um meine Konzentration. Immerhin habe ich einen schönen Satz gefunden und mit Textmarker angestrichen. Manche Bücher liest man nur im Café. Zu Hause wäre es wohl wieder nichts.",
+      "daysAgo": 12,
+      "hour": 15,
+      "minute": 5,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lesen",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tag drei der 10.000-Schritte-Challenge – 10.000 ist weiter als gedacht",
+      "contents": "Tag drei der 10.000 Schritte. Für das Ziel muss ich zweimal ums Viertel, und beim zweiten Mal sind die Füße zuerst gelangweilt. Heute habe ich trotzdem genau 10.000 geschafft. Dass sich eine Zahl so weit anfühlen kann … Morgen ändere ich die Route und laufe durch einen neuen Park. Andere Landschaft, weniger Langeweile, hoffentlich.",
+      "daysAgo": 29,
+      "hour": 18,
+      "minute": 45,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Ein Buch im Reisegepäck – im Zug ganz ausgelesen",
+      "contents": "Wenn ich verreise, packe ich immer ein Buch ein, und diesmal habe ich es im Zug zu Ende gelesen. **Ein Buch für den Zug** hielt ich immer für Pflicht, und diesmal habe ich gelernt, dass auch **ein Nackenkissen** das Leben verändert.\n\n> Die Hälfte einer Reise entscheidet das Packen, die andere Hälfte das Weniger-Packen, sagt man.\n\nDank Nackenkissen wurde die Tasche leichter, und das fertige Buch habe ich auf der Rückfahrt noch einmal aufgeschlagen. Nächstes Mal vielleicht zwei.",
+      "daysAgo": 60,
+      "hour": 9,
+      "minute": 30,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Reisen",
+        "Lesen"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Drei Bücher aus dem Laden – schaffe ich die alle?",
+      "contents": "## Lese-Rückblick diesen Monat\n- Gut: ein Roman, an einem Tag durchgelesen\n- Schade: das Buch mit dem schönen Cover\n- Nächstes Ziel: am Wochenende je 30 Seiten\n\nVon den drei Büchern vom Buchladen habe ich gerade mal zwei aufgeschlagen. Gekauft fühlt sich gelesen an, deshalb kaufe ich immer weiter – geht das nur mir so? Der Anblick im Regal ist trotzdem beruhigend. Diesen Monat nehme ich mir vor, alle drei zu schaffen. Der Anfang ist immer nächste Woche.",
+      "daysAgo": 90,
+      "hour": 11,
+      "minute": 25,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lesen"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Spätvorstellung – Publikum: drei Personen, mich eingerechnet",
+      "contents": "Ich habe eine Spätvorstellung gewählt und bin ins Kino. Im Saal waren außer mir nur zwei Leute – fast wie eine Privatvorstellung. In einem stillen Saal nach Herzenslust zu lachen war sogar besser. Nach dem Film waren die Straßen leer, und auch diese Stille habe ich gemocht. Heute habe ich gelernt, dass Spätvorstellungen heimlich mein Ding sind.",
+      "daysAgo": 121,
+      "hour": 22,
+      "minute": 50,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Picknick-Ausrüstung – ich vergesse jedes Mal fünf Dinge",
+      "contents": "## Picknick-Checkliste\n- [x] Decke\n- [x] Zutaten für Gimbap\n- [x] Getränke\n- [ ] Feuchttücher (Platz 1 der Vergesslichkeiten)\n- [ ] Klappstuhl\n\nErst vor der Tür merkte ich, dass die Feuchttücher fehlen. Trotzdem ist die Hälfte des Picknick-Spaßes schon das Vorbereiten. Ich habe drei Rollen Gimbap gewickelt, zum Glück war noch was übrig. Nächstes Mal hänge ich die Liste an die Haustür. Ich werde sie trotzdem nicht ansehen und einfach gehen.",
+      "daysAgo": 151,
+      "hour": 12,
+      "minute": 40,
+      "symbol": 300,
+      "weather": "",
       "tags": [
         "Familie"
       ],
       "allDay": false
     },
     {
-      "title": "Die Spätsommer-Meeresfotos sortiert",
-      "contents": "Endlich die Fotos vom Meer am Ende des Sommers sortiert. Der Sand war so heiß, dass wir hüpfend hinüber sind, und das fühle ich noch, wenn ich die Bilder sehe. Beim Durchblättern höre ich fast die Wellen von damals. Nächsten Sommer kommen auf jeden Fall eine Decke und ein Sonnenschirm mit. Letztes Jahr habe ich das auch gesagt, zugegeben.",
-      "daysAgo": 200,
-      "hour": 20,
+      "title": "Erster Spaziergang in neuen Schuhen – Füße tun weh, Laune gut",
+      "contents": "Ich bin mit den neuen Turnschuhen zum ersten Spaziergang raus. Die Füße kennen sie noch nicht, die Ferse drückt ein bisschen. Trotzdem roch der neue Schuh gut und die Sohle klebte am Boden – also bin ich ein Stück weiter als sonst gelaufen. Nicht weit, nur eine Runde ums Viertel. Morgen kommt ein Pflaster auf die Ferse.",
+      "daysAgo": 182,
+      "hour": 7,
+      "minute": 30,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Instant-Nudeln auf dem Gipfel – dafür steigen wir wohl auf",
+      "contents": "Diesmal war der Berg etwas höher. Mit großzügigen Pausen war es besser machbar als gedacht. Oben Wasser gekocht und Instant-Nudeln gegessen – das schmeckt komplett anders als zu Hause. Ich bin mit der Familie hochgestiegen und wir haben aufeinander gewartet. Für den Abstieg waren die Stöcke wirklich Gold wert.",
+      "daysAgo": 213,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Familie"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Die Fahrradkette wieder aufziehen – ölige Hände, stolzes Herz",
+      "contents": "Das Rad machte ein komisches Geräusch, ich schaute nach – die Kette war runter. Ohne Handschuhe dran gegangen, um es mir zu beweisen, und die Finger waren überall voller Öl. Aber nach dem Aufziehen und Aufpumpen rollt es wie neu. Ein paar Runden auf dem Hof gedreht, und das Erfolgsgefühl hat sich verdoppelt. Handwäsche ist heute Pflicht.",
+      "daysAgo": 243,
+      "hour": 16,
       "minute": 50,
-      "symbol": 1,
-      "weather": "sunny",
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Auf der Parkwiese in den Himmel schauen – die beste kostenlose Meditation",
+      "contents": "Ich habe mich ohne Decke auf die Wiese im Park gelegt. Den Wolken zugesehen und die Zeit vergessen. Erstaunlich, wie ruhig man ohne einen Cent werden kann. Ein Hund neben mir hat mich eine Weile angestarrt und ist dann weitergegangen. Nächstes Mal nehme ich ein Buch mit, lese ein bisschen und schlafe ein.",
+      "daysAgo": 274,
+      "hour": 15,
+      "minute": 35,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Alltag",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Angeln im Morgengrauen – keine Fische, zwei Kaffee",
+      "contents": "Vor Sonnenaufgang aufgestanden und am Angelteich angekommen. Die Morgenluft war so kalt, dass die Hände taub wurden; erst nach zwei Kaffees fühlte ich mich wieder wie ein Mensch. Die Pose reagierte nicht, und der Nachbar holte Fisch um Fisch raus. Mit leerem Eimer zurück, aber das stille Wasser im Morgengrauen hat Eindruck hinterlassen. Nächstes Mal setze ich mich neben den Nachbarn.",
+      "daysAgo": 304,
+      "hour": 5,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Zwei Stunden Mittagsschlaf am Feiertag – besser als eine Reise",
+      "contents": "Am Feiertagsnachmittag ohne Plan habe ich die Vorhänge zugezogen und geschlafen. Nach zwei vollen Stunden aufgewacht, als hätte die Welt neu angefangen. Alle fahren in Urlaub und campen, ich hatte mit zwei Stunden Schlaf einen Tag, der keinen Neid kennt. Der späte Snack danach war unverschämt lecker. Nächster Feiertag: gebucht, bestätigt.",
+      "daysAgo": 335,
+      "hour": 14,
+      "minute": 20,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Letztes Jahr heute bin ich auch gelaufen – Aufzeichnungen lügen nicht",
+      "contents": "In der Aufzeichnung von letztem Jahr heute steht: morgens gelaufen. Wenn ein Eintrag da ist, bin ich wohl doch nicht ganz ohne Beständigkeit. Wie viele Monate dazwischen leer waren, verrät die Aufzeichnung allerdings nicht. Heute bin ich zehn Minuten später aufgestanden als damals, ziehe aber wieder die Laufschuhe an. Das Ich von vor einem Jahr und das von heute: gut gemacht, ihr zwei.",
+      "daysAgo": 365,
+      "hour": 6,
+      "minute": 50,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Die Reise von heute vor einem Jahr – das Fotoalbum wieder aufgeschlagen",
+      "contents": "Ich habe das Fotoalbum geöffnet, und da war er, der Tag vor genau einem Jahr, an dem wir losgefahren sind. Die Tasche auf dem Foto war größer als erinnert, und mein Gesicht sah aufgeregter aus als erinnert. Ich habe eine Weile darüber gelacht, was mich damals so glücklich machte, und dann kam das Gefühl zurück und ich habe allein wieder gelacht. Reisen bleibt als Erinnerung, heißt es – und das stimmt wohl. Zeit, die nächste zu planen.",
+      "daysAgo": 365,
+      "hour": 7,
+      "minute": 35,
+      "symbol": 334,
+      "weather": "",
       "tags": [
         "Reisen"
       ],
       "allDay": false
     },
     {
-      "title": "Das Projekt, das nur eine Idee war, erster Commit",
-      "contents": "Endlich mit dem Projekt angefangen, das bisher nur eine Idee war. Repository angelegt und drei Zeilen Ziele in die README geschrieben. Weil ich weiß, dass Durchhalten schwerer ist als Bauen, habe ich diesmal den Umfang klein gehalten. Den ersten Commit-Knopf zu drücken ist immer aufregend. Dritte Woche, immer noch aufgeregt.",
-      "daysAgo": 300,
-      "hour": 15,
+      "title": "Der Film von heute vor einem Jahr – ich habe bei den Credits geweint",
+      "contents": "Vor einem Jahr heute habe ich mit der Familie einen Film gesehen. Meine Wahl war etwas schwerer Stoff, und erstaunlich war, dass das Kind die ganze Zeit still saß. Als der Abspann kam, wurden meine Augen ohne Grund wässrig. Auf dem Heimweg haben wir allerlei Eindrücke ausgetauscht. Heute schreibe ich die Gefühle von damals noch einmal auf.",
+      "daysAgo": 366,
+      "hour": 20,
+      "minute": 45,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Familie",
+        "Alltag"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Das Spiel von heute vor einem Jahr – ich will schon wieder eine Runde",
+      "contents": "Ich habe einen Screenshot von einem Spiel von heute vor einem Jahr gefunden. Damals habe ich mich mit dem Kind abgewechselt, und ich erinnere mich, wie sehr es sich freute, als ich verlor. Auch jetzt bewegen sich beim Öffnen zuerst die Hände. Dass ein Spiel mit der Familie abwechselnd so die Zeit frisst, wusste ich nicht. Heute Nacht nur eine Runde … wirklich nur eine.",
+      "daysAgo": 366,
+      "hour": 23,
       "minute": 10,
-      "symbol": 80,
+      "symbol": 44,
       "weather": "",
       "tags": [
-        "Entwicklung",
-        "Lesen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Lesen, was ich vor einem Jahr heute geschrieben habe",
-      "contents": "Der Schnee hatte gerade aufgehört, da habe ich aufgeschlagen, was ich letztes Jahr um diese Zeit geschrieben habe. Dieselben Sorgen, fast Wort für Wort. Ein ganzes Jahr vorbei und ich habe mich kaum verändert, was mich zum Lachen brachte. Trotzdem bin ich froh, es aufgeschrieben zu haben. Nächstes Jahr kann ich wiederkommen und wieder lachen.",
-      "daysAgo": 365,
-      "hour": 7,
-      "minute": 35,
-      "symbol": 5,
-      "weather": "snow",
-      "tags": [
-        "Lesen"
-      ],
-      "allDay": false
-    },
-    {
-      "title": "Die Nacht im Krankenhaus letzten Winter",
-      "contents": "Letzten Winter wurde eines der Kinder krank und wir fuhren nachts ins Krankenhaus. Ich war damals zu aufgewühlt, um etwas zu schreiben, also schreibe ich es jetzt. Am nächsten Morgen hat es gefrühstückt, als wäre nichts gewesen. Ich habe beschlossen, dass ich für dieses Gesicht die ganze Nacht wach war.",
-      "daysAgo": 365,
-      "hour": 21,
-      "minute": 55,
-      "symbol": 83,
-      "weather": "",
-      "tags": [
+        "Hobby",
         "Familie"
       ],
       "allDay": false
+    }
+  ],
+  "ddays": [
+    {
+      "title": "Familienurlaub Abfahrt (Tasche halb gepackt)",
+      "daysOffset": 14
+    },
+    {
+      "title": "Vereins-Wanderung",
+      "daysOffset": 45
+    },
+    {
+      "title": "Familien-Picknicktag",
+      "daysOffset": 0
+    },
+    {
+      "title": "Tag, an dem ich der Laufgruppe beitrat",
+      "daysOffset": -30
+    },
+    {
+      "title": "Erste Wanderung",
+      "daysOffset": -100
+    },
+    {
+      "title": "20-km-Radtour-Jubiläum",
+      "daysOffset": -365
     }
   ]
 }

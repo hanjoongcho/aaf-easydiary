@@ -18,18 +18,17 @@ import org.junit.Test
  * compiling: a missing field, an unknown symbol or a set that no longer fills today, yesterday, the last two weeks or
  * 'On This Day' would only show up in a picture. These tests read the assets themselves, so CI fails here instead.
  *
- * The Korean catalog is the first one rewritten for Stage 1 of the redesign: thirty entries use Leisure symbols and
- * eight more use the Task symbols (two each of Todo, Doing, Done and Cancel) so the dashboard's open and closed task
- * cards have entries to show, and the dates are chosen to fill the photo highlight periods, the writing streak and
- * 'On This Day'. The other ten locales still hold the thirty weather/task symbol catalogs and are rewritten in Stage
- * 2, so the tests treat them as they are until then.
+ * All eleven catalogs hold the same thirty-eight entries and six D-Days on the same schedule, translated into their
+ * language: thirty entries use the Leisure symbols (two to four each) and eight use the Task symbols (two each of
+ * Todo, Doing, Done and Cancel) so the dashboard's open and closed task cards have entries to show, and the dates are
+ * chosen to fill the photo highlight periods, the writing streak and 'On This Day'.
  */
 class SampleDiaryCatalogTest {
     @Test
     fun `every catalog parses into the documented number of entries`() {
         SampleDiaryLocale.entries.forEach { locale ->
             val specs = catalogOf(locale)
-            assertEquals("${locale.assetName} entry count", locale.entryCount, specs.size)
+            assertEquals("${locale.assetName} entry count", SampleDiaryCatalog.ENTRY_COUNT, specs.size)
             assertEquals("${locale.assetName} titles are unique", specs.size, specs.map { it.title }.toSet().size)
             assertEquals("${locale.assetName} bodies are unique", specs.size, specs.map { it.contents }.toSet().size)
         }
@@ -54,32 +53,37 @@ class SampleDiaryCatalogTest {
     }
 
     @Test
-    fun `the korean catalog uses leisure symbols and the eight task entries`() {
-        val symbols = catalogOf(SampleDiaryLocale.KOREAN).map { it.symbol }
-        symbols.forEach { symbol ->
-            assertTrue(
-                "symbol $symbol is a Leisure or Task symbol",
-                SampleDiarySymbols.isLeisureSymbol(symbol) || SampleDiarySymbols.isTaskSymbol(symbol),
-            )
-        }
-        assertEquals("leisure entries", 30, symbols.count { SampleDiarySymbols.isLeisureSymbol(it) })
-        assertEquals("task entries", 8, symbols.count { SampleDiarySymbols.isTaskSymbol(it) })
+    fun `every catalog uses leisure symbols and the eight task entries`() {
+        SampleDiaryLocale.entries.forEach { locale ->
+            val symbols = catalogOf(locale).map { it.symbol }
+            val where = locale.assetName
+            symbols.forEach { symbol ->
+                assertTrue(
+                    "$where symbol $symbol is a Leisure or Task symbol",
+                    SampleDiarySymbols.isLeisureSymbol(symbol) || SampleDiarySymbols.isTaskSymbol(symbol),
+                )
+            }
+            assertEquals("$where leisure entries", 30, symbols.count { SampleDiarySymbols.isLeisureSymbol(it) })
+            assertEquals("$where task entries", 8, symbols.count { SampleDiarySymbols.isTaskSymbol(it) })
 
-        val taskUse = symbols.filter { SampleDiarySymbols.isTaskSymbol(it) }.groupingBy { it }.eachCount()
-        assertEquals("task symbols in use", SampleDiarySymbols.taskSymbols, taskUse.keys)
-        taskUse.forEach { (symbol, count) ->
-            assertEquals("task symbol $symbol is used twice", 2, count)
+            val taskUse = symbols.filter { SampleDiarySymbols.isTaskSymbol(it) }.groupingBy { it }.eachCount()
+            assertEquals("$where task symbols in use", SampleDiarySymbols.taskSymbols, taskUse.keys)
+            taskUse.forEach { (symbol, count) ->
+                assertEquals("$where task symbol $symbol is used twice", 2, count)
+            }
         }
     }
 
     @Test
-    fun `the korean task entries fill both the open and the closed task cards`() {
-        val symbols = catalogOf(SampleDiaryLocale.KOREAN).map { it.symbol }
-        val open = setOf(SampleDiarySymbols.TASK_TODO, SampleDiarySymbols.TASK_DOING)
-        val closed = setOf(SampleDiarySymbols.TASK_DONE, SampleDiarySymbols.TASK_CANCEL)
+    fun `every catalog's task entries fill both the open and the closed task cards`() {
+        SampleDiaryLocale.entries.forEach { locale ->
+            val symbols = catalogOf(locale).map { it.symbol }
+            val open = setOf(SampleDiarySymbols.TASK_TODO, SampleDiarySymbols.TASK_DOING)
+            val closed = setOf(SampleDiarySymbols.TASK_DONE, SampleDiarySymbols.TASK_CANCEL)
 
-        assertEquals("open task entries (Todo and Doing)", 4, symbols.count { it in open })
-        assertEquals("closed task entries (Done and Cancel)", 4, symbols.count { it in closed })
+            assertEquals("${locale.assetName} open task entries (Todo and Doing)", 4, symbols.count { it in open })
+            assertEquals("${locale.assetName} closed task entries (Done and Cancel)", 4, symbols.count { it in closed })
+        }
     }
 
     @Test
@@ -106,76 +110,81 @@ class SampleDiaryCatalogTest {
             assertTrue("$where has entries written yesterday", daysAgo.contains(1))
             assertTrue("$where fills the last two weeks", (0..13).count { daysAgo.contains(it) } >= 12)
             assertTrue("$where spreads over the past year", daysAgo.count { it > 45 } >= 4)
+            assertTrue("$where keeps a writing streak of twelve consecutive days", (0..12).all { daysAgo.contains(it) })
+            assertTrue("$where has a day from about a month ago", daysAgo.any { it in 28..31 })
+            assertEquals("$where has two diaries of one year ago today (365 days)", 2, daysAgo.count { it == 365 })
+            assertEquals("$where has two diaries of one year ago today (366 days)", 2, daysAgo.count { it == 366 })
+        }
+    }
 
-            when (locale) {
-                // Stage 1: the Korean catalog fills a two-week writing streak, one photo day a month back for every
-                // monthly photo highlight period and two entries for each of 365 / 366 days ago ('On This Day').
-                SampleDiaryLocale.KOREAN -> {
-                    assertTrue("$where keeps a writing streak of twelve consecutive days", (0..12).all { daysAgo.contains(it) })
-                    assertTrue("$where has a day from about a month ago", daysAgo.any { it in 28..31 })
-                    assertEquals("$where has two diaries of one year ago today (365 days)", 2, daysAgo.count { it == 365 })
-                    assertEquals("$where has two diaries of one year ago today (366 days)", 2, daysAgo.count { it == 366 })
+    @Test
+    fun `every catalog fills every photo highlight period for any generation day`() {
+        SampleDiaryLocale.entries.forEach { locale ->
+            val daysAgo = catalogOf(locale).map { it.daysAgo }
+            var today = LocalDate.of(2027, 1, 1)
+            val lastDay = LocalDate.of(2029, 12, 31)
+            while (!today.isAfter(lastDay)) {
+                val photoDays = daysAgo.map { days -> today.minusDays(days.toLong()) }.toSet()
+                val oldestDate = photoDays.minByOrNull { it.toEpochDay() }!!
+                PhotoHighlightUtils.periods(today, oldestDate).forEach { period ->
+                    assertNotNull(
+                        "${locale.assetName} $today has no photo day for the ${if (period.isYearly) "${period.yearsAgo}y" else "${period.monthsAgo}m"} highlight",
+                        PhotoHighlightUtils.nearestPhotoDay(period.targetDate, photoDays),
+                    )
                 }
+                today = today.plusDays(1)
+            }
+        }
+    }
 
-                else -> {
-                    assertTrue("$where has entries from last month", daysAgo.count { it in 20..45 } >= 4)
-                    assertEquals("$where has a diary of one year ago today, twice", 2, daysAgo.count { it == 365 })
+    @Test
+    fun `every catalog gives On This Day entries on every day of the year`() {
+        SampleDiaryLocale.entries.forEach { locale ->
+            val daysAgo = catalogOf(locale).map { it.daysAgo }
+            var today = LocalDate.of(2027, 1, 1)
+            val lastDay = LocalDate.of(2029, 12, 31)
+            while (!today.isAfter(lastDay)) {
+                // No past year has a February 29 except a leap year two or four years back, which no catalog can date.
+                if (!(today.monthValue == 2 && today.dayOfMonth == 29)) {
+                    val pastSameDay =
+                        daysAgo.count { days ->
+                            val written = today.minusDays(days.toLong())
+                            written.year < today.year && written.monthValue == today.monthValue && written.dayOfMonth == today.dayOfMonth
+                        }
+                    assertTrue("${locale.assetName} $today has $pastSameDay On This Day entries", pastSameDay >= 2)
                 }
+                today = today.plusDays(1)
             }
         }
     }
 
     @Test
-    fun `the korean catalog fills every photo highlight period for any generation day`() {
-        val daysAgo = catalogOf(SampleDiaryLocale.KOREAN).map { it.daysAgo }
-        var today = LocalDate.of(2027, 1, 1)
-        val lastDay = LocalDate.of(2029, 12, 31)
-        while (!today.isAfter(lastDay)) {
-            val photoDays = daysAgo.map { days -> today.minusDays(days.toLong()) }.toSet()
-            val oldestDate = photoDays.minByOrNull { it.toEpochDay() }!!
-            PhotoHighlightUtils.periods(today, oldestDate).forEach { period ->
-                assertNotNull(
-                    "$today has no photo day for the ${if (period.isYearly) "${period.yearsAgo}y" else "${period.monthsAgo}m"} highlight",
-                    PhotoHighlightUtils.nearestPhotoDay(period.targetDate, photoDays),
-                )
-            }
-            today = today.plusDays(1)
+    fun `every catalog lists the six sample D-Days with past, today and coming days`() {
+        val koreanOffsets = ddaysOf(SampleDiaryLocale.KOREAN).map { it.daysOffset }
+        SampleDiaryLocale.entries.forEach { locale ->
+            val ddays = ddaysOf(locale)
+            val where = locale.assetName
+            assertEquals("$where sample D-Days", 6, ddays.size)
+            assertEquals("$where sample D-Day titles are unique", ddays.size, ddays.map { it.title }.toSet().size)
+            assertTrue("$where every sample D-Day has a title", ddays.all { it.title.isNotBlank() })
+            assertTrue("$where has a past D-Day (D+)", ddays.any { it.daysOffset < 0 })
+            assertTrue("$where has a D-Day today", ddays.any { it.daysOffset == 0 })
+            assertTrue("$where has a coming D-Day (D-)", ddays.any { it.daysOffset > 0 })
+            assertEquals("$where sample D-Day daysOffset", koreanOffsets, ddays.map { it.daysOffset })
         }
-    }
-
-    @Test
-    fun `the korean catalog gives On This Day entries on every day of the year`() {
-        val daysAgo = catalogOf(SampleDiaryLocale.KOREAN).map { it.daysAgo }
-        var today = LocalDate.of(2027, 1, 1)
-        val lastDay = LocalDate.of(2029, 12, 31)
-        while (!today.isAfter(lastDay)) {
-            // No past year has a February 29 except a leap year two or four years back, which no catalog can date.
-            if (!(today.monthValue == 2 && today.dayOfMonth == 29)) {
-                val pastSameDay =
-                    daysAgo.count { days ->
-                        val written = today.minusDays(days.toLong())
-                        written.year < today.year && written.monthValue == today.monthValue && written.dayOfMonth == today.dayOfMonth
-                    }
-                assertTrue("$today has $pastSameDay On This Day entries", pastSameDay >= 2)
-            }
-            today = today.plusDays(1)
-        }
-    }
-
-    @Test
-    fun `the korean catalog lists sample D-Days with past and coming days`() {
-        val ddays = SampleDiaryCatalog.parseDDays(asset(SampleDiaryLocale.KOREAN).readText(), SampleDiaryLocale.KOREAN.assetName)
-        assertTrue("at least four sample D-Days", ddays.size >= 4)
-        assertEquals("sample D-Day titles are unique", ddays.size, ddays.map { it.title }.toSet().size)
-        assertTrue("every sample D-Day has a title", ddays.all { it.title.isNotBlank() })
-        assertTrue("has a past D-Day (D+)", ddays.any { it.daysOffset < 0 })
-        assertTrue("has a coming D-Day (D-)", ddays.any { it.daysOffset > 0 })
     }
 
     @Test
     fun `a catalog without a ddays array lists no D-Days`() {
-        val english = asset(SampleDiaryLocale.ENGLISH).readText()
-        assertTrue(SampleDiaryCatalog.parseDDays(english, SampleDiaryLocale.ENGLISH.assetName).isEmpty())
+        val withoutDDays =
+            """
+            {
+              "version": 1,
+              "locale": "en",
+              "diaries": []
+            }
+            """.trimIndent()
+        assertTrue(SampleDiaryCatalog.parseDDays(withoutDDays, "without-ddays").isEmpty())
     }
 
     @Test
@@ -203,16 +212,16 @@ class SampleDiaryCatalogTest {
         val expectedTags =
             mapOf(
                 SampleDiaryLocale.KOREAN to setOf("여행", "운동", "독서", "가족", "일상", "취미"),
-                SampleDiaryLocale.ENGLISH to setOf("Travel", "Dev", "Family", "Reading", "Workout", "Daily"),
-                SampleDiaryLocale.JAPANESE to setOf("旅行", "開発", "家族", "読書", "運動", "日常"),
-                SampleDiaryLocale.CHINESE_SIMPLIFIED to setOf("旅行", "开发", "家庭", "阅读", "运动", "日常"),
-                SampleDiaryLocale.CHINESE_TRADITIONAL to setOf("旅行", "開發", "家庭", "閱讀", "運動", "日常"),
-                SampleDiaryLocale.GERMAN to setOf("Reisen", "Entwicklung", "Familie", "Lesen", "Sport", "Alltag"),
-                SampleDiaryLocale.SPANISH to setOf("Viajes", "Desarrollo", "Familia", "Lectura", "Deporte", "Cotidiano"),
-                SampleDiaryLocale.FRENCH to setOf("Voyage", "Développement", "Famille", "Lecture", "Sport", "Quotidien"),
-                SampleDiaryLocale.HINDI to setOf("यात्रा", "विकास", "परिवार", "पढ़ना", "व्यायाम", "दैनिक"),
-                SampleDiaryLocale.ITALIAN to setOf("Viaggi", "Sviluppo", "Famiglia", "Lettura", "Sport", "Quotidiano"),
-                SampleDiaryLocale.RUSSIAN to setOf("Путешествия", "Разработка", "Семья", "Чтение", "Спорт", "Повседневность"),
+                SampleDiaryLocale.ENGLISH to setOf("Travel", "Workout", "Reading", "Family", "Daily", "Hobby"),
+                SampleDiaryLocale.JAPANESE to setOf("旅行", "運動", "読書", "家族", "日常", "趣味"),
+                SampleDiaryLocale.CHINESE_SIMPLIFIED to setOf("旅行", "运动", "阅读", "家庭", "日常", "爱好"),
+                SampleDiaryLocale.CHINESE_TRADITIONAL to setOf("旅行", "運動", "閱讀", "家庭", "日常", "愛好"),
+                SampleDiaryLocale.GERMAN to setOf("Reisen", "Sport", "Lesen", "Familie", "Alltag", "Hobby"),
+                SampleDiaryLocale.SPANISH to setOf("Viajes", "Deporte", "Lectura", "Familia", "Cotidiano", "Aficiones"),
+                SampleDiaryLocale.FRENCH to setOf("Voyage", "Sport", "Lecture", "Famille", "Quotidien", "Loisirs"),
+                SampleDiaryLocale.HINDI to setOf("यात्रा", "व्यायाम", "पढ़ना", "परिवार", "दैनिक", "शौक"),
+                SampleDiaryLocale.ITALIAN to setOf("Viaggi", "Sport", "Lettura", "Famiglia", "Quotidiano", "Hobby"),
+                SampleDiaryLocale.RUSSIAN to setOf("Путешествия", "Спорт", "Чтение", "Семья", "Повседневность", "Хобби"),
             )
         assertEquals("every locale has an expected tag set", SampleDiaryLocale.entries.toSet(), expectedTags.keys)
 
@@ -246,15 +255,15 @@ class SampleDiaryCatalogTest {
     }
 
     @Test
-    fun `every catalog not rewritten yet writes the same days so switching the language keeps the charts`() {
-        val schedule = { locale: SampleDiaryLocale -> catalogOf(locale).map { spec -> Triple(spec.daysAgo, spec.hour, spec.symbol) } }
-        val english = schedule(SampleDiaryLocale.ENGLISH)
-        // The Korean catalog was rewritten first (Stage 1); the other ten keep the old schedule until Stage 2 aligns
-        // them to the rewritten Korean catalog.
+    fun `every catalog writes the same schedule so switching the language keeps the charts`() {
+        val schedule = { locale: SampleDiaryLocale ->
+            catalogOf(locale).map { spec -> listOf(spec.daysAgo, spec.hour, spec.minute, spec.symbol, spec.weather, spec.isAllDay) }
+        }
+        val korean = schedule(SampleDiaryLocale.KOREAN)
         SampleDiaryLocale.entries
             .filter { locale -> locale != SampleDiaryLocale.KOREAN }
             .forEach { locale ->
-                assertEquals("${locale.assetName} schedule", english, schedule(locale))
+                assertEquals("${locale.assetName} schedule", korean, schedule(locale))
             }
     }
 
@@ -301,7 +310,10 @@ class SampleDiaryCatalogTest {
     }
 
     private fun catalogOf(locale: SampleDiaryLocale): List<SampleDiarySpec> =
-        SampleDiaryCatalog.parse(asset(locale).readText(), locale.assetName, locale.entryCount)
+        SampleDiaryCatalog.parse(asset(locale).readText(), locale.assetName)
+
+    private fun ddaysOf(locale: SampleDiaryLocale): List<SampleDDaySpec> =
+        SampleDiaryCatalog.parseDDays(asset(locale).readText(), locale.assetName)
 
     /**
      * The catalog file of [locale].

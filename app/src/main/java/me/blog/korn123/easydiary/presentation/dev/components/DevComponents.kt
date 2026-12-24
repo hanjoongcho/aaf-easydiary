@@ -61,6 +61,7 @@ import me.blog.korn123.easydiary.helper.UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP
 import me.blog.korn123.easydiary.presentation.dev.BaseDevViewModel
 import me.blog.korn123.easydiary.presentation.dev.Demo1Activity
 import me.blog.korn123.easydiary.presentation.dev.SelfDevelopmentRepoActivity
+import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiaryCatalog
 import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiaryLocale
 import me.blog.korn123.easydiary.presentation.dev.sample.SampleDiarySeeder
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
@@ -266,7 +267,7 @@ fun SampleDiaryData(
         SampleDiaryLocale.entries.filter { locale ->
             search.matches(
                 "Sample Diary (${locale.shortName})",
-                "Write ${locale.entryCount} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
             )
         }
     val matchDeleteSampleDiary =
@@ -284,7 +285,7 @@ fun SampleDiaryData(
         matchedLocales.forEach { locale ->
             SimpleCard(
                 "Sample Diary (${locale.shortName})",
-                "Write ${locale.entryCount} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
                 modifier = modifier,
             ) {
                 requestGeneration(locale)
