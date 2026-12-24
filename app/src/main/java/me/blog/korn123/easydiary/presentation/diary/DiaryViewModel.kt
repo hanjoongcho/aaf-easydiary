@@ -453,7 +453,9 @@ class DiaryViewModel
                         val diary = diaryMap[file.name]
                         GalleryAdapter.AttachedPhoto(file, false, diary)
                     }.sortedByDescending { item ->
-                        item.diary?.currentTimeMillis ?: 0
+                        // java.io.File has no portable creation-time API, so unlinked photos fall back
+                        // to lastModified() (for newly attached or cropped files it is their creation time).
+                        item.diary?.currentTimeMillis ?: item.file.lastModified()
                     }
             }
 
