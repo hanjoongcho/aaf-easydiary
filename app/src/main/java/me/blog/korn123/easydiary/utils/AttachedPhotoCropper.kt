@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.utils
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
 import android.media.ExifInterface
 import me.blog.korn123.easydiary.domain.model.AttachedPhotoCrop
 import me.blog.korn123.easydiary.domain.model.NormalizedCropRect
@@ -23,6 +24,10 @@ import kotlin.math.max
  * cropped, a picture whose pixels may be transparent is written as PNG when the cropped area actually has a
  * transparent pixel (so alpha survives and an opaque PNG does not bloat), and everything else is written as JPEG at
  * [EasyDiaryUtils.PHOTO_QUALITY].
+ *
+ * The manual rotation of the crop dialog (0° / 90° / 180° / 270° clockwise) is applied with the same [rotate] step
+ * to the preview shown in the dialog and to the full resolution source before the crop rectangle is measured, so the
+ * saved picture is the turned picture the user framed.
  */
 object AttachedPhotoCropper {
     /**
@@ -77,8 +82,26 @@ object AttachedPhotoCropper {
     }
 
     /**
-     * Cuts the area [crop] of [sourceFile] out of its full resolution upright decode and writes the result to the new
-     * file [destFile].
+     * Turns [bitmap] clockwise by [rotationDegrees] (a multiple of 90°, wrapped by
+     * [AttachedPhotoCrop.normalizeRotation]).
+     *
+     * A rotation of 0° returns [bitmap] itself; any other turn returns a new bitmap of the swapped width and height
+     * and leaves [bitmap] to the caller. The crop dialog turns its preview with this call and [cropAndSave] turns
+     * the full resolution source with the same call, so the preview and the saved file have the same orientation.
+     */
+    fun rotate(
+        bitmap: Bitmap,
+        rotationDegrees: Int,
+    ): Bitmap {
+        val degrees = AttachedPhotoCrop.normalizeRotation(rotationDegrees)
+        if (degrees == 0) return bitmap
+        val matrix = Matrix().apply { postRotate(degrees.toFloat()) }
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true)
+    }
+
+    /**
+     * Turns [sourceFile] upright and then clockwise by [rotationDegrees], cuts [crop] (normalized on the turned
+     * picture) out of its full resolution decode and writes the result to the new file [destFile].
      *
      * The source file is never modified: the crop is written to its own file so canceling the diary edit leaves the
      * stored entry and its original photo untouched.
@@ -91,20 +114,21 @@ object AttachedPhotoCropper {
         sourceFile: File,
         destFile: File,
         crop: NormalizedCropRect,
+        rotationDegrees: Int = 0,
     ): String {
-        val upright = decodeFullUpright(sourceFile)
+        val rotated = decodeFullUpright(sourceFile, rotationDegrees)
         try {
-            val pixelRect = AttachedPhotoCrop.toPixelRect(upright.width, upright.height, crop)
+            val pixelRect = AttachedPhotoCrop.toPixelRect(rotated.width, rotated.height, crop)
             val cropped =
-                if (pixelRect.width == upright.width && pixelRect.height == upright.height) {
-                    upright
+                if (pixelRect.width == rotated.width && pixelRect.height == rotated.height) {
+                    rotated
                 } else {
-                    Bitmap.createBitmap(upright, pixelRect.left, pixelRect.top, pixelRect.width, pixelRect.height)
+                    Bitmap.createBitmap(rotated, pixelRect.left, pixelRect.top, pixelRect.width, pixelRect.height)
                 }
             try {
                 // The alpha flag of the decode says whether the source could be transparent at all, and a JPEG
                 // decode is opaque; only then is the crop worth scanning for a transparent pixel.
-                val mayBeTransparent = upright.hasAlpha()
+                val mayBeTransparent = rotated.hasAlpha()
                 val hasTransparentPixel = mayBeTransparent && with(EasyDiaryUtils) { cropped.hasTransparentPixel() }
                 val format =
                     when {
@@ -125,18 +149,22 @@ object AttachedPhotoCropper {
                 }
                 return if (format == Bitmap.CompressFormat.PNG) MIME_TYPE_PNG else MIME_TYPE_JPEG
             } finally {
-                if (cropped !== upright) cropped.recycle()
+                if (cropped !== rotated) cropped.recycle()
             }
         } finally {
-            upright.recycle()
+            rotated.recycle()
         }
     }
 
     /**
-     * Decodes [sourceFile] at its full resolution, upright, and retries at half the resolution when the decode runs
-     * out of memory, so one very large photo cannot take the app down while leaving every other photo at full quality.
+     * Decodes [sourceFile] at its full resolution, upright and turned clockwise by [rotationDegrees], and retries at
+     * half the resolution when the decode or the rotation runs out of memory, so one very large photo cannot take the
+     * app down while leaving every other photo at full quality.
      */
-    private fun decodeFullUpright(sourceFile: File): Bitmap {
+    private fun decodeFullUpright(
+        sourceFile: File,
+        rotationDegrees: Int,
+    ): Bitmap {
         var sampleSize = 1
         var attempt = 0
         var lastOutOfMemory: OutOfMemoryError? = null
@@ -149,7 +177,16 @@ object AttachedPhotoCropper {
                         ?: throw IOException("Cannot decode ${sourceFile.name}")
                 val upright = decoded.applyExifOrientation(sourceFile.absolutePath)
                 if (upright !== decoded) decoded.recycle()
-                return upright
+                // The quarter turn allocates a second bitmap of the same size, so it shares the half-resolution retry.
+                val rotated =
+                    try {
+                        rotate(upright, rotationDegrees)
+                    } catch (e: OutOfMemoryError) {
+                        upright.recycle()
+                        throw e
+                    }
+                if (rotated !== upright) upright.recycle()
+                return rotated
             } catch (e: OutOfMemoryError) {
                 lastOutOfMemory = e
                 sampleSize *= 2

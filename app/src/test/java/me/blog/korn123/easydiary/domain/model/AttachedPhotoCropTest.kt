@@ -229,6 +229,79 @@ class AttachedPhotoCropTest {
         assertTrue(pixels.height >= 1)
     }
 
+    @Test
+    fun nextRotation_stepsThroughQuarterTurnsAndWrapsBackToZero() {
+        assertEquals(90, AttachedPhotoCrop.nextRotation(0))
+        assertEquals(180, AttachedPhotoCrop.nextRotation(90))
+        assertEquals(270, AttachedPhotoCrop.nextRotation(180))
+        assertEquals(0, AttachedPhotoCrop.nextRotation(270))
+    }
+
+    @Test
+    fun normalizeRotation_wrapsNegativeAndOutOfRangeAnglesIntoTheFourSteps() {
+        assertEquals(0, AttachedPhotoCrop.normalizeRotation(360))
+        assertEquals(270, AttachedPhotoCrop.normalizeRotation(-90))
+        assertEquals(90, AttachedPhotoCrop.normalizeRotation(450))
+    }
+
+    @Test
+    fun rotatedSize_swapsWidthAndHeightOnlyAt90And270() {
+        assertEquals(4000, AttachedPhotoCrop.rotatedWidth(4000, 3000, 0))
+        assertEquals(3000, AttachedPhotoCrop.rotatedHeight(4000, 3000, 0))
+
+        assertEquals(3000, AttachedPhotoCrop.rotatedWidth(4000, 3000, 90))
+        assertEquals(4000, AttachedPhotoCrop.rotatedHeight(4000, 3000, 90))
+
+        assertEquals(4000, AttachedPhotoCrop.rotatedWidth(4000, 3000, 180))
+        assertEquals(3000, AttachedPhotoCrop.rotatedHeight(4000, 3000, 180))
+
+        assertEquals(3000, AttachedPhotoCrop.rotatedWidth(4000, 3000, 270))
+        assertEquals(4000, AttachedPhotoCrop.rotatedHeight(4000, 3000, 270))
+    }
+
+    @Test
+    fun fitRotatedAspectRect_usesTheSwappedSizeAfterAQuarterTurn() {
+        // A 4000×3000 landscape photo turned 90° is 3000×4000: a 4:3 box spans the width and is centred vertically.
+        val rect = AttachedPhotoCrop.fitRotatedAspectRect(PhotoCropAspect.RATIO_4_3, 4000, 3000, 90)
+
+        assertEquals(1f, rect.width, 0.0001f)
+        assertEquals(0.5625f, rect.height, 0.0001f)
+        assertEquals(0f, rect.left, 0f)
+        assertEquals((1f - 0.5625f) / 2f, rect.top, 0.0001f)
+
+        val pixels = AttachedPhotoCrop.toPixelRect(3000, 4000, rect)
+        assertEquals(3000, pixels.width)
+        assertEquals(2250, pixels.height)
+        assertEquals(4f / 3f, pixels.width.toFloat() / pixels.height.toFloat(), 0.001f)
+    }
+
+    @Test
+    fun fitRotatedAspectRect_90_180_270_stayInsideTheRotatedPicture() {
+        listOf(90, 180, 270).forEach { degrees ->
+            val width = AttachedPhotoCrop.rotatedWidth(4000, 3000, degrees)
+            val height = AttachedPhotoCrop.rotatedHeight(4000, 3000, degrees)
+            val rect = AttachedPhotoCrop.fitRotatedAspectRect(PhotoCropAspect.RATIO_16_9, 4000, 3000, degrees)
+            val pixels = AttachedPhotoCrop.toPixelRect(width, height, rect)
+
+            assertTrue(pixels.left >= 0 && pixels.top >= 0)
+            assertTrue(pixels.left + pixels.width <= width && pixels.top + pixels.height <= height)
+            assertEquals(16f / 9f, pixels.width.toFloat() / pixels.height.toFloat(), 0.01f)
+        }
+    }
+
+    @Test
+    fun reset_returnsToRotationZeroAndTheWholePicture() {
+        // Four taps bring the rotation back to 0°, and 초기화 resets the picture to that same 0° default.
+        val afterFullTurn = AttachedPhotoCrop.nextRotation(270)
+        assertEquals(0, afterFullTurn)
+        assertEquals(4000, AttachedPhotoCrop.rotatedWidth(4000, 3000, afterFullTurn))
+        assertEquals(3000, AttachedPhotoCrop.rotatedHeight(4000, 3000, afterFullTurn))
+        assertEquals(
+            NormalizedCropRect(0f, 0f, 1f, 1f),
+            AttachedPhotoCrop.fitRotatedAspectRect(PhotoCropAspect.FREE, 4000, 3000, afterFullTurn),
+        )
+    }
+
     private fun assertPixelRatio(
         expected: Float,
         rect: NormalizedCropRect,

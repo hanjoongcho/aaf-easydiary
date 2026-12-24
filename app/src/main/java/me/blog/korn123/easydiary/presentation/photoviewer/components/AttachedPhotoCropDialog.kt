@@ -18,6 +18,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +44,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -59,16 +62,22 @@ import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
+import me.blog.korn123.easydiary.utils.AttachedPhotoCropper
 import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * The full-screen crop editor of an attached diary photo: 자유 · 1:1 · 4:3 · 16:9.
+ * The full-screen crop editor of an attached diary photo: 자유 · 1:1 · 4:3 · 16:9 with 90° clockwise rotation.
  *
  * [source] is the upright preview decoded for the screen ([me.blog.korn123.easydiary.utils.AttachedPhotoCropper])
  * and [sourceWidth]×[sourceHeight] the upright size of the full resolution source the crop is cut from. The crop box
  * is kept in normalized values ([NormalizedCropRect]) and computed by [AttachedPhotoCrop], the same rules the saver
  * uses, so the frame shown here is exactly the part that is written to the new photo file.
+ *
+ * The rotate button in the title bar turns the picture 90° clockwise per tap (0° → 90° → 180° → 270° → 0°). The
+ * preview is turned by [AttachedPhotoCropper.rotate], the same call [AttachedPhotoCropper.cropAndSave] applies to the
+ * full resolution decode, and the crop box is reset to the centred default of the current ratio on the rotated picture
+ * so it always stays inside it. `초기화` resets both the crop box and the rotation to 0°.
  *
  * A free box can be dragged from its corners and moved from inside; a fixed ratio box keeps its pixel aspect ratio
  * while a corner is dragged. The canvas is clipped to its bounds (`clipToBounds()`), so the image and the handles never
@@ -82,16 +91,23 @@ fun AttachedPhotoCropDialog(
     sourceHeight: Int,
     isApplying: Boolean,
     onCancel: () -> Unit,
-    onApply: (NormalizedCropRect) -> Unit,
+    onApply: (NormalizedCropRect, Int) -> Unit,
 ) {
     val context = LocalContext.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val textColor = Color(context.config.textColor)
     var aspect by remember(source) { mutableStateOf(PhotoCropAspect.FREE) }
+    var rotation by remember(source) { mutableStateOf(0) }
     var crop by remember(source) {
         mutableStateOf(AttachedPhotoCrop.fitAspectRect(PhotoCropAspect.FREE, sourceWidth, sourceHeight))
     }
+    val rotatedWidth = AttachedPhotoCrop.rotatedWidth(sourceWidth, sourceHeight, rotation)
+    val rotatedHeight = AttachedPhotoCrop.rotatedHeight(sourceWidth, sourceHeight, rotation)
+    val rotatedPreview =
+        remember(source, rotation) {
+            AttachedPhotoCropper.rotate(source, rotation)
+        }
 
     Dialog(
         onDismissRequest = { if (!isApplying) onCancel() },
@@ -106,6 +122,22 @@ fun AttachedPhotoCropDialog(
                 EasyDiaryActionBar(
                     title = stringResource(R.string.photo_crop_title),
                     useCloseIcon = true,
+                    actions = {
+                        IconButton(
+                            enabled = !isApplying,
+                            onClick = {
+                                val next = AttachedPhotoCrop.nextRotation(rotation)
+                                rotation = next
+                                crop = AttachedPhotoCrop.fitRotatedAspectRect(aspect, sourceWidth, sourceHeight, next)
+                            },
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_rotate),
+                                contentDescription = stringResource(R.string.photo_crop_rotate),
+                                tint = Color.White,
+                            )
+                        }
+                    },
                     close = { if (!isApplying) onCancel() },
                 )
             },
@@ -129,7 +161,7 @@ fun AttachedPhotoCropDialog(
                             onClick = {
                                 if (isApplying) return@FilterChip
                                 aspect = option
-                                crop = AttachedPhotoCrop.fitAspectRect(option, sourceWidth, sourceHeight)
+                                crop = AttachedPhotoCrop.fitAspectRect(option, rotatedWidth, rotatedHeight)
                             },
                             label = {
                                 SimpleText(
@@ -152,9 +184,9 @@ fun AttachedPhotoCropDialog(
                     contentAlignment = Alignment.Center,
                 ) {
                     CropCanvas(
-                        source = source,
-                        sourceWidth = sourceWidth,
-                        sourceHeight = sourceHeight,
+                        source = rotatedPreview,
+                        sourceWidth = rotatedWidth,
+                        sourceHeight = rotatedHeight,
                         crop = crop,
                         aspect = aspect,
                         onCropChange = { crop = it },
@@ -186,6 +218,7 @@ fun AttachedPhotoCropDialog(
                         text = stringResource(R.string.photo_crop_reset),
                         onClick = {
                             if (!isApplying) {
+                                rotation = 0
                                 crop = AttachedPhotoCrop.fitAspectRect(aspect, sourceWidth, sourceHeight)
                             }
                         },
@@ -194,7 +227,7 @@ fun AttachedPhotoCropDialog(
                     CustomElevatedButton(
                         text = stringResource(R.string.photo_crop_apply),
                         enabled = !isApplying,
-                        onClick = { onApply(crop) },
+                        onClick = { onApply(crop, rotation) },
                     )
                 }
             }

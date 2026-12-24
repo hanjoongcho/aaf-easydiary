@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">움직이는 GIF 사진은 자를 수 없습니다.</string>
     <string name="photo_crop_failed">사진을 자르지 못했습니다.</string>
     <string name="photo_crop_hint">모서리를 끌어 자를 영역을 조정하세요.</string>
+    <string name="photo_crop_rotate">회전</string>
     <string name="preferences_category_backup_restore_device">백업 및 복구</string>
     <string name="preferences_category_backup_restore_device_sub">디바이스 저장소</string>
     <string name="export_realm_title">다이어리 백업하기</string>

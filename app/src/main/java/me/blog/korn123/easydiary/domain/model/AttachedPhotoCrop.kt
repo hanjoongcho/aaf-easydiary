@@ -74,6 +74,35 @@ object AttachedPhotoCrop {
     /** The smallest crop box, as a share of the picture's width or height. */
     const val MIN_SIZE: Float = 0.05f
 
+    /** How far one tap of the rotate button turns the picture clockwise. */
+    const val ROTATION_STEP: Int = 90
+
+    /**
+     * Brings [rotationDegrees] into 0..359, so a negative or out-of-range angle still names one of the four
+     * quarter-turn steps (0°, 90°, 180°, 270°).
+     */
+    fun normalizeRotation(rotationDegrees: Int): Int = ((rotationDegrees % 360) + 360) % 360
+
+    /** The rotation after one more tap of the rotate button: 0° → 90° → 180° → 270° → 0°. */
+    fun nextRotation(rotationDegrees: Int): Int = (normalizeRotation(rotationDegrees) + ROTATION_STEP) % 360
+
+    /** Whether a clockwise rotation of [rotationDegrees] turns the picture on its side, swapping width and height. */
+    fun rotationSwapsAxes(rotationDegrees: Int): Boolean = normalizeRotation(rotationDegrees) % 180 != 0
+
+    /** The width of a [sourceWidth]×[sourceHeight] picture after turning it clockwise by [rotationDegrees]. */
+    fun rotatedWidth(
+        sourceWidth: Int,
+        sourceHeight: Int,
+        rotationDegrees: Int,
+    ): Int = if (rotationSwapsAxes(rotationDegrees)) sourceHeight else sourceWidth
+
+    /** The height of a [sourceWidth]×[sourceHeight] picture after turning it clockwise by [rotationDegrees]. */
+    fun rotatedHeight(
+        sourceWidth: Int,
+        sourceHeight: Int,
+        rotationDegrees: Int,
+    ): Int = if (rotationSwapsAxes(rotationDegrees)) sourceWidth else sourceHeight
+
     /**
      * Clamps [rect] inside the picture (0..1 on both axes) and keeps both sides at least [MIN_SIZE].
      *
@@ -252,6 +281,23 @@ object AttachedPhotoCrop {
             height = height,
         )
     }
+
+    /**
+     * The crop box the dialog starts on after the picture is turned by [rotationDegrees]: the centred maximal box of
+     * [aspect] measured on the rotated picture ([rotatedWidth]×[rotatedHeight]), so no part of the old box can point
+     * outside the turned picture.
+     */
+    fun fitRotatedAspectRect(
+        aspect: PhotoCropAspect,
+        sourceWidth: Int,
+        sourceHeight: Int,
+        rotationDegrees: Int,
+    ): NormalizedCropRect =
+        fitAspectRect(
+            aspect,
+            rotatedWidth(sourceWidth, sourceHeight, rotationDegrees),
+            rotatedHeight(sourceWidth, sourceHeight, rotationDegrees),
+        )
 
     /**
      * The pixels of a [sourceWidth]×[sourceHeight] picture that [rect] covers.

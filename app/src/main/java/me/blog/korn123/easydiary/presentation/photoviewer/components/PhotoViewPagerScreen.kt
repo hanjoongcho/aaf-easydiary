@@ -56,7 +56,7 @@ fun PhotoViewPagerScreen(
     isApplyingCrop: Boolean = false,
     onCropClick: (Int) -> Unit = {},
     onCropCancel: () -> Unit = {},
-    onCropApply: (NormalizedCropRect) -> Unit = {},
+    onCropApply: (NormalizedCropRect, Int) -> Unit = { _, _ -> },
 ) {
     val context = LocalContext.current
     val totalCount = photoUris.size

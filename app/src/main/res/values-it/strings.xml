@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">Le GIF animate non possono essere ritagliate.</string>
     <string name="photo_crop_failed">Impossibile ritagliare la foto.</string>
     <string name="photo_crop_hint">Trascina gli angoli per regolare l\'area.</string>
+    <string name="photo_crop_rotate">Ruota</string>
     <string name="preferences_category_backup_restore_device">Backup e ripristino applicazione</string>
     <string name="preferences_category_backup_restore_device_sub">Memoria del dispositivo</string>
     <string name="export_realm_title">Backup del diario</string>
