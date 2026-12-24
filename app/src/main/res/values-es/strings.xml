@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Copia de seguridad y restauración de aplicaciones</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">Copia de seguridad de las fotos adjuntas</string>
-    <string name="backup_attach_photo_summary">Haga una copia de seguridad de sus fotos adjuntas en Google Drive. Es posible que esta función no funcione en algunos dispositivos debido al servicio beta.</string>
+    <string name="backup_attach_photo_summary">Haga una copia de seguridad de sus fotos adjuntas en Google Drive.</string>
     <string name="recover_attach_photo_title">Recuperar fotos adjuntas</string>
-    <string name="recover_attach_photo_summary">Recupere fotos adjuntas respaldadas en Google Drive. Es posible que esta función no funcione en algunos dispositivos debido al servicio beta.</string>
+    <string name="recover_attach_photo_summary">Recupere fotos adjuntas respaldadas en Google Drive.</string>
     <string name="notification_msg_device_file_count">%s Número de archivos de respaldo: %d%s</string>
     <string name="notification_msg_upload_invalid">Todos los archivos de destino de la copia de seguridad ya existen.</string>
     <string name="notification_msg_upload_progress">Subiendo…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Hora de la última copia de seguridad de la foto adjunta:</string>
     <string name="last_database_backup_time">Hora de la última copia de seguridad del archivo de base de datos:</string>
     <string name="last_full_backup_time">Hora de la última copia de seguridad de los datos completos:</string>
-    <string name="export_full_backup_title">[BETA] Copia de seguridad de los datos completos</string>
-    <string name="export_full_backup_description">Comprima y haga una copia de seguridad de todos los datos relacionados con el diario, como la base de datos, la foto adjunta, la tarjeta postal, la fuente, etc., en un solo archivo.\nEsta función es una función beta, por lo que es posible que no funcione correctamente en algunos dispositivos.</string>
+    <string name="export_full_backup_title">Copia de seguridad de los datos completos</string>
+    <string name="export_full_backup_description">Comprima y haga una copia de seguridad de todos los datos relacionados con el diario, como la base de datos, la foto adjunta, la tarjeta postal, la fuente, etc., en un solo archivo.</string>
     <string name="diary_symbol_search_message">Seleccione el símbolo del diario que desea filtrar.</string>
-    <string name="import_full_backup_title">[BETA] Recuperar datos completos</string>
-    <string name="import_full_backup_description">Descomprime y recupera todos los datos relacionados con el diario como base de datos, foto adjunta, postal, fuente, etc.\nEsta función es una función beta, por lo que es posible que no funcione correctamente en algunos dispositivos.</string>
+    <string name="import_full_backup_title">Recuperar datos completos</string>
+    <string name="import_full_backup_description">Descomprime y recupera todos los datos relacionados con el diario como base de datos, foto adjunta, postal, fuente, etc.</string>
     <string name="calendar_sort_ascending">Ascendente</string>
     <string name="calendar_sort_descending">Descendiendo</string>
     <string name="calendar_sort_title">Opción de clasificación de calendario</string>
@@ -1182,7 +1182,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="delete_unlinked_photo_confirm_message">¿Desea eliminar del almacenamiento del dispositivo las fotos que no tienen información de enlace?\nAunque se eliminen del almacenamiento del dispositivo, es posible que sigan existiendo en Google Drive u otros archivos de copia de seguridad.</string>
     <string name="sync_google_calendar_event_title">Sincronizar Google Calendar</string>
     <string name="sync_google_calendar_event_summary">Se crea automáticamente un diario utilizando los eventos de Google Calendar dentro de los 3 meses anteriores y posteriores a hoy. Los eventos ya sincronizados no se crearán de nuevo.</string>
-    <string name="quick_setting_title">[BETA] Configuración rápida</string>
+    <string name="quick_setting_title">Configuración rápida</string>
     <string name="quick_setting_summary">Si habilita esta opción, puede agitar su dispositivo para abrir la pantalla de configuración rápida.</string>
     <string name="button_new_entry">Nueva entrada</string>
     <string name="button_tree_view">Vista de árbol</string>
@@ -1357,7 +1357,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="dashboard_mode_future">Futuro</string>
     <string name="dashboard_mode_on_this_day">En este día</string>
     <string name="dashboard_mode_previous_100">Últimos 100</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">¡Nuevo D-Day!!!</string>
     <string name="dashboard_dday_add">AÑADIR</string>
@@ -1394,7 +1394,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="recovery_full_notification_decompressing">Descomprimiendo</string>
     <string name="recovery_full_complete_title">Importación completada</string>
     <string name="recovery_full_complete_message">Ahora puedes seleccionar un punto de restauración con la función «Recuperar diario».</string>
-    <string name="schedule_backup_external_description">Copia de seguridad completa (Carpeta externa)\nGuarda la base de datos, las fotos adjuntas y todo el directorio de trabajo como un único archivo zip en la carpeta que elijas, según el día y la hora programados. El archivo tiene el mismo formato que [BETA] Backup full data, así que [BETA] Recover full data lo restaura, y una herramienta de sincronización de carpetas puede recogerlo.</string>
+    <string name="schedule_backup_external_description">Copia de seguridad completa (Carpeta externa)\nGuarda la base de datos, las fotos adjuntas y todo el directorio de trabajo como un único archivo zip en la carpeta que elijas, según el día y la hora programados. El archivo tiene el mismo formato que Backup full data, así que Recover full data lo restaura, y una herramienta de sincronización de carpetas puede recogerlo.</string>
     <string name="schedule_backup_external_complete">Copia de seguridad completa realizada en la carpeta seleccionada.</string>
     <string name="schedule_backup_external_folder">Carpeta de copia de seguridad</string>
     <string name="schedule_backup_external_folder_none">No hay ninguna carpeta seleccionada. Toca para elegir una.</string>

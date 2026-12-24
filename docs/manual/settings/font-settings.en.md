@@ -85,7 +85,7 @@ The **Boldface configuration** switch is off at first. Turned on, the app draws 
 
 ## Font settings and backups
 
-* **A full data backup** (**\[BETA] Backup full data**) — and the **Full backup (External folder)** schedule, which writes the same archive — includes the `Fonts/` folder, so the TTF fonts you added travel with everything else. After **\[BETA] Recover full data**, they are back in the font list.
+* **A full data backup** (**Backup full data**) — and the **Full backup (External folder)** schedule, which writes the same archive — includes the `Fonts/` folder, so the TTF fonts you added travel with everything else. After **Recover full data**, they are back in the font list.
 * **A database backup** and **a Google Drive backup** do not carry the font files. They do carry the font settings themselves (chosen font, size, line spacing and bold), because the settings are part of the database backup. So on a restored phone a built-in font or **Device setting font** comes back as chosen, while a TTF font you added is missing: the app draws text with the device's default font until you add the file again.
 * **Android's own backup** does not include `AAFactory/`, so it carries no added fonts either.
 

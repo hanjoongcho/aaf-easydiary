@@ -45,7 +45,7 @@ These parts exist only in the Google Play / GitHub build (GMS). The F-Droid buil
   * **Sync Google Calendar** — creates diaries from Google Calendar events within three months before and after today (v1.4.362; 30 days each way before). An event already synced is not created again.
 * **Two of the five schedule types** in [Schedule setting](schedule-settings.en.md). **Diary backup (Google Drive)** and the Google Calendar event sync are hidden in the New schedule dialog in the F-Droid build. A schedule of either type that arrives from a restored backup is switched off with a notification instead of running into nothing.
 * **The Google Play In-App Review switch** in [Basic Settings](basic-settings.en.md) is hidden in the F-Droid build.
-* **The Sync Google Calendar card in Quick Settings** — the screen that opens when the device is shaken with **[BETA] Quick Settings** on — is also GMS only.
+* **The Sync Google Calendar card in Quick Settings** — the screen that opens when the device is shaken with **Quick Settings** on — is also GMS only.
 
 ## Basic Settings
 

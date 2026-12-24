@@ -61,7 +61,7 @@ Five choices; the last two exist only in the GMS build.
 | --- | --- |
 | **Diary writing** | *Register the diary writing schedule. When the schedule is registered, a notification message is provided according to the set day and time.* |
 | **Diary backup (App internal storage, database only — no photos)** | *Backs up the database file, without attached photos, to the internal storage of the app according to the scheduled day and time, and provides the operation result as a notification message. Only Easy Diary can read it, and a folder sync tool cannot reach it.* |
-| **Full backup (External folder)** | *Backs up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as [BETA] Backup full data, so [BETA] Recover full data restores it, and a folder sync tool can collect it.* |
+| **Full backup (External folder)** | *Backs up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as Backup full data, so Recover full data restores it, and a folder sync tool can collect it.* |
 | **Diary backup (Google Drive)** — GMS only | *Backs up database files and attached photos to Google Drive according to the scheduled day and time, and provides the operation result as a notification message.* |
 | **Sync Google Calendar** — GMS only | *A diary is automatically created using schedules within 3 months before and after today in Google Calendar. Previously synchronized schedules will not be created again.* |
 

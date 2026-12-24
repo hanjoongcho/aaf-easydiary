@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">첨부사진 마지막 백업 시간:</string>
     <string name="last_database_backup_time">데이터베이스 파일 마지막 백업 시간:</string>
     <string name="last_full_backup_time">전체 데이터 마지막 백업 시간:</string>
-    <string name="export_full_backup_title">[BETA] 전체 데이터 백업</string>
-    <string name="export_full_backup_description">데이터베이스, 첨부사진, 포스트카드, 폰트 파일등 이지 다이어리와 관련된 모든 데이터를 하나의 파일로 압축하고 백업합니다.\n이 기능은 베타 기능이므로 일부 장치에서 제대로 작동하지 않을 수 있습니다.</string>
+    <string name="export_full_backup_title">전체 데이터 백업</string>
+    <string name="export_full_backup_description">데이터베이스, 첨부사진, 포스트카드, 폰트 파일등 이지 다이어리와 관련된 모든 데이터를 하나의 파일로 압축하고 백업합니다.</string>
     <string name="diary_symbol_search_message">필터링하려는 다이어리 심벌을 선택하세요.</string>
-    <string name="import_full_backup_title">[BETA] 전체 데이터 복구</string>
-    <string name="import_full_backup_description">데이터베이스, 첨부사진, 포스트카드, 폰트 파일등 이지 다이어리와 관련된 모든 데이터를 백업된 압축파일로부터 복구합니다.\n이 기능은 베타 기능이므로 일부 장치에서 제대로 작동하지 않을 수 있습니다.</string>
+    <string name="import_full_backup_title">전체 데이터 복구</string>
+    <string name="import_full_backup_description">데이터베이스, 첨부사진, 포스트카드, 폰트 파일등 이지 다이어리와 관련된 모든 데이터를 백업된 압축파일로부터 복구합니다.</string>
     <string name="calendar_sort_ascending">오름차순</string>
     <string name="calendar_sort_descending">내림차순</string>
     <string name="calendar_sort_title">캘린더 정렬 설정</string>
@@ -1182,7 +1182,7 @@
     <string name="delete_unlinked_photo_confirm_message">링크정보가 없는 사진을 디바이스 저장소에서 삭제하시겠습니까?\n디바이스 저장소에서 삭제되어도 구글드라이브 또는 디바이스에 별도로 백업된 파일에서는 삭제되지 않습니다.</string>
     <string name="sync_google_calendar_event_title">구글캘린더 동기화</string>
     <string name="sync_google_calendar_event_summary">구글캘린더의 오늘 기준 전후 3개월 일정을 바탕으로 일기가 자동으로 생성됩니다. 이미 동기화된 일정은 중복 생성되지 않습니다.</string>
-    <string name="quick_setting_title">[BETA] 빠른 설정</string>
+    <string name="quick_setting_title">빠른 설정</string>
     <string name="quick_setting_summary">이 옵션을 활성화 시키면 디바이스를 흔들어서 빠른설정 화면을 열 수 있습니다.</string>
     <string name="button_new_entry">새로운 기록</string>
     <string name="button_tree_view">트리뷰</string>
@@ -1357,7 +1357,7 @@
     <string name="dashboard_mode_future">미래</string>
     <string name="dashboard_mode_on_this_day">과거의 오늘</string>
     <string name="dashboard_mode_previous_100">이전 100개</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">새 D-Day!!!</string>
     <string name="dashboard_dday_add">추가</string>
@@ -1394,7 +1394,7 @@
     <string name="recovery_full_notification_decompressing">압축 해제 중</string>
     <string name="recovery_full_complete_title">가져오기 완료</string>
     <string name="recovery_full_complete_message">이제 다이어리 복구하기 기능에서 복원 지점을 선택할 수 있습니다.</string>
-    <string name="schedule_backup_external_description">전체 백업 (외부 폴더)\n스케줄을 등록하면 설정된 날짜와 시간에 맞춰 데이터베이스와 첨부사진, 작업 디렉터리 전체를 하나의 zip 파일로 선택한 폴더에 백업합니다. [BETA] 전체 데이터 백업과 같은 형식이라 [BETA] 전체 데이터 복구로 그대로 복원할 수 있고, 폴더 동기화 도구로도 가져갈 수 있습니다.</string>
+    <string name="schedule_backup_external_description">전체 백업 (외부 폴더)\n스케줄을 등록하면 설정된 날짜와 시간에 맞춰 데이터베이스와 첨부사진, 작업 디렉터리 전체를 하나의 zip 파일로 선택한 폴더에 백업합니다. 전체 데이터 백업과 같은 형식이라 전체 데이터 복구로 그대로 복원할 수 있고, 폴더 동기화 도구로도 가져갈 수 있습니다.</string>
     <string name="schedule_backup_external_complete">선택한 폴더에 전체 백업을 완료했습니다.</string>
     <string name="schedule_backup_external_folder">백업 폴더</string>
     <string name="schedule_backup_external_folder_none">선택한 폴더가 없습니다. 눌러서 선택하세요.</string>

@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">Backup and Restore</string>
     <string name="preferences_category_backup_restore_sub">Google Drive &amp; Calendar</string>
     <string name="backup_attach_photo_title">Backup attached photos</string>
-    <string name="backup_attach_photo_summary">Backup your attached photos to Google Drive. This feature may not work on some devices due to beta status.</string>
+    <string name="backup_attach_photo_summary">Backup your attached photos to Google Drive.</string>
     <string name="recover_attach_photo_title">Recover attached photos</string>
-    <string name="recover_attach_photo_summary">Recover attached photos backed up to Google Drive. This feature may not work on some devices due to beta status.</string>
+    <string name="recover_attach_photo_summary">Recover attached photos backed up to Google Drive.</string>
     <string name="notification_msg_device_file_count">%s Number of backup files: %d%s</string>
     <string name="notification_msg_upload_invalid">All backup target files already exist.</string>
     <string name="notification_msg_upload_progress">Uploading…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">Attached photo last backup time:</string>
     <string name="last_database_backup_time">Database file backup time:</string>
     <string name="last_full_backup_time">Full data backup time:</string>
-    <string name="export_full_backup_title">[BETA] Backup full data</string>
-    <string name="export_full_backup_description">Compress and back up all data related to the diary, such as the database, attached photos, postcards, fonts, etc., into a single file.\nThis is a beta feature, so it may not work properly on some devices.</string>
+    <string name="export_full_backup_title">Backup full data</string>
+    <string name="export_full_backup_description">Compress and back up all data related to the diary, such as the database, attached photos, postcards, fonts, etc., into a single file.</string>
     <string name="diary_symbol_search_message">Select the diary symbol you want to filter.</string>
-    <string name="import_full_backup_title">[BETA] Recover full data</string>
-    <string name="import_full_backup_description">Decompress and restore all data related to the diary, such as the database, attached photos, postcards, fonts, etc.\nThis is a beta feature, so it may not work properly on some devices.</string>
+    <string name="import_full_backup_title">Recover full data</string>
+    <string name="import_full_backup_description">Decompress and restore all data related to the diary, such as the database, attached photos, postcards, fonts, etc.</string>
     <string name="calendar_sort_ascending">Ascending</string>
     <string name="calendar_sort_descending">Descending</string>
     <string name="calendar_sort_title">Calendar sort option</string>
@@ -1182,7 +1182,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="delete_unlinked_photo_confirm_message">Do you want to delete photos that have no link information from device storage?\nEven if deleted from device storage, they may still exist in Google Drive or other backup files.</string>
     <string name="sync_google_calendar_event_title">Sync Google Calendar</string>
     <string name="sync_google_calendar_event_summary">A diary is automatically created using schedules within 3 months before and after today in Google Calendar. Previously synchronized schedules will not be created again.</string>
-    <string name="quick_setting_title">[BETA] Quick Settings</string>
+    <string name="quick_setting_title">Quick Settings</string>
     <string name="quick_setting_summary">If you enable this option, you can shake your device to open the quick settings screen.</string>
     <string name="button_new_entry">New Entry</string>
     <string name="button_tree_view">Tree View</string>
@@ -1357,7 +1357,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="dashboard_mode_future">Future</string>
     <string name="dashboard_mode_on_this_day">On This Day</string>
     <string name="dashboard_mode_previous_100">Previous 100</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">New D-Day!!!</string>
     <string name="dashboard_dday_add">ADD</string>
@@ -1394,7 +1394,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="recovery_full_notification_decompressing">Decompressing</string>
     <string name="recovery_full_complete_title">Import complete</string>
     <string name="recovery_full_complete_message">You can now select a restore point using the Restore Diary feature.</string>
-    <string name="schedule_backup_external_description">Full backup (External folder)\nBacks up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as [BETA] Backup full data, so [BETA] Recover full data restores it, and a folder sync tool can collect it.</string>
+    <string name="schedule_backup_external_description">Full backup (External folder)\nBacks up the database, the attached photos and the whole working directory as a single zip file to the folder you choose, according to the scheduled day and time. The archive is the same as Backup full data, so Recover full data restores it, and a folder sync tool can collect it.</string>
     <string name="schedule_backup_external_complete">Full backup completed in the selected folder.</string>
     <string name="schedule_backup_external_folder">Backup folder</string>
     <string name="schedule_backup_external_folder_none">No folder selected. Tap to choose one.</string>

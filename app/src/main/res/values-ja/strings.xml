@@ -904,9 +904,9 @@
     <string name="preferences_category_backup_restore">バックアップとリストア</string>
     <string name="preferences_category_backup_restore_sub">Google Drive</string>
     <string name="backup_attach_photo_title">日記の添付写真をバックアップ</string>
-    <string name="backup_attach_photo_summary">添付した写真をGoogleドライブにバックアップします。 この機能はベータ版であり、一部の端末では正常に動作しない可能性があります。</string>
+    <string name="backup_attach_photo_summary">添付した写真をGoogleドライブにバックアップします。</string>
     <string name="recover_attach_photo_title">日記の添付写真を復元</string>
-    <string name="recover_attach_photo_summary">Googleドライブにバックアップされた添付写真を復元します。この機能はベータ版であり、一部の端末では正常に動作しない可能性があります。</string>
+    <string name="recover_attach_photo_summary">Googleドライブにバックアップされた添付写真を復元します。</string>
     <string name="notification_msg_device_file_count">%s バックアップファイルの数: %d%s</string>
     <string name="notification_msg_upload_invalid">すべてのバックアップ対象ファイルはすでに存在します。</string>
     <string name="notification_msg_upload_progress">アップロード中…</string>
@@ -1050,11 +1050,11 @@
     <string name="last_photo_backup_time">添付写真の最終バックアップ時間:</string>
     <string name="last_database_backup_time">データベースファイルの最終バックアップ時間:</string>
     <string name="last_full_backup_time">全データの最終バックアップ時間:</string>
-    <string name="export_full_backup_title">[BETA] 完全なデータをバックアップする</string>
-    <string name="export_full_backup_description">データベース、添付写真、ポストカード、フォントなど、日記に関連するすべてのデータを1つのファイルに圧縮してバックアップします。\nこの機能はベータ機能であるため、一部のデバイスでは正常に機能しない場合があります。</string>
+    <string name="export_full_backup_title">完全なデータをバックアップする</string>
+    <string name="export_full_backup_description">データベース、添付写真、ポストカード、フォントなど、日記に関連するすべてのデータを1つのファイルに圧縮してバックアップします。</string>
     <string name="diary_symbol_search_message">フィルタリングするダイアリーシンボルを選択します。</string>
-    <string name="import_full_backup_title">[BETA] 完全なデータ復旧</string>
-    <string name="import_full_backup_description">データベース、添付写真、ポストカード、フォントファイルなどでダイアリーに関連するすべてのデータをバックアップされた圧縮ファイルを使用して修復します。\nこの機能はベータ機能であるため、一部のデバイスでは正常に機能しない場合があります。</string>
+    <string name="import_full_backup_title">完全なデータ復旧</string>
+    <string name="import_full_backup_description">データベース、添付写真、ポストカード、フォントファイルなどでダイアリーに関連するすべてのデータをバックアップされた圧縮ファイルを使用して修復します。</string>
     <string name="calendar_sort_ascending">昇順</string>
     <string name="calendar_sort_descending">降順</string>
     <string name="calendar_sort_title">カレンダーの並べ替えを設定</string>
@@ -1182,7 +1182,7 @@
     <string name="delete_unlinked_photo_confirm_message">リンク情報のない写真をデバイスストレージから削除しますか？\nデバイスストレージから削除されても、Googleドライブまたは個別にバックアップされたファイルからは削除されません。</string>
     <string name="sync_google_calendar_event_title">Googleカレンダーの同期</string>
     <string name="sync_google_calendar_event_summary">Googleカレンダーの今日から前後3か月間の予定をもとに、日記を自動的に作成します。すでに同期済みの予定は重複して作成されません。</string>
-    <string name="quick_setting_title">[BETA] クイック設定</string>
+    <string name="quick_setting_title">クイック設定</string>
     <string name="quick_setting_summary">このオプションを有効にすると、デバイスを振ってクイック設定画面を開くことができます。</string>
     <string name="button_new_entry">新規作成</string>
     <string name="button_tree_view">ツリービュー</string>
@@ -1357,7 +1357,7 @@
     <string name="dashboard_mode_future">未来</string>
     <string name="dashboard_mode_on_this_day">過去の同じ日</string>
     <string name="dashboard_mode_previous_100">過去100件</string>
-    <string name="dashboard_dday_title">D-Day (BETA)</string>
+    <string name="dashboard_dday_title">D-Day</string>
     <string name="dashboard_dday_flexbox_option">Flexbox</string>
     <string name="dashboard_dday_new_item">新しいD-Day!!!</string>
     <string name="dashboard_dday_add">追加</string>
@@ -1394,7 +1394,7 @@
     <string name="recovery_full_notification_decompressing">解凍中</string>
     <string name="recovery_full_complete_title">インポート完了</string>
     <string name="recovery_full_complete_message">これで「日記を復元する」機能から復元ポイントを選択できます。</string>
-    <string name="schedule_backup_external_description">フルバックアップ (外部フォルダ)\nスケジュールを登録すると、設定された日時に従ってデータベース、添付写真、作業ディレクトリ全体を 1 つの zip ファイルとして選択したフォルダにバックアップします。アーカイブは [BETA] Backup full data と同じ形式のため [BETA] Recover full data でそのまま復元でき、フォルダ同期ツールで取り出すこともできます。</string>
+    <string name="schedule_backup_external_description">フルバックアップ (外部フォルダ)\nスケジュールを登録すると、設定された日時に従ってデータベース、添付写真、作業ディレクトリ全体を 1 つの zip ファイルとして選択したフォルダにバックアップします。アーカイブは Backup full data と同じ形式のため Recover full data でそのまま復元でき、フォルダ同期ツールで取り出すこともできます。</string>
     <string name="schedule_backup_external_complete">選択したフォルダへのフルバックアップが完了しました。</string>
     <string name="schedule_backup_external_folder">バックアップフォルダ</string>
     <string name="schedule_backup_external_folder_none">フォルダが選択されていません。タップして選択してください。</string>
