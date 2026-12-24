@@ -183,10 +183,6 @@ fun AttachedPhotoCropDialog(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     EasyDiaryDialogButton(
-                        text = stringResource(R.string.cancel),
-                        onClick = { if (!isApplying) onCancel() },
-                    )
-                    EasyDiaryDialogButton(
                         text = stringResource(R.string.photo_crop_reset),
                         onClick = {
                             if (!isApplying) {
