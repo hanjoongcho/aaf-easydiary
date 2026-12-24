@@ -40,6 +40,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.Launcher
@@ -126,11 +127,15 @@ fun RefactoringBacklog(
  * The `Sample Diary Data` card: writes the sample diaries the screenshots and screen recordings are taken with, and
  * removes the ones an earlier run wrote.
  *
+ * The section is offered in the `lab` flavor only: the catalogs and sample photos are `lab` assets, and every other
+ * flavor (`foss`, `gmsDev`, `gmsProd`) renders nothing here.
+ *
  * The samples are ordinary entries of the database, so the list, the calendar, the dashboard cards and the charts
  * all show them the way they show a diary the user wrote. The seeder keeps the sequences of what it wrote, so the
  * `Delete` card removes exactly those entries and never a diary of the user: the confirm dialog says how many of
  * them are still saved before anything is touched, and an earlier run that is still saved is offered as `Append` or
- * `Replace` instead of quietly writing a second set.
+ * `Replace` instead of quietly writing a second set. The sample D-Days a run inserted are recorded and removed the
+ * same way.
  */
 @Composable
 fun SampleDiaryData(
@@ -138,6 +143,7 @@ fun SampleDiaryData(
     maxItemsInEachRow: Int,
     viewModel: BaseDevViewModel,
 ) {
+    if (!BuildConfig.IS_LAB) return
     val currentContext = LocalContext.current
     val currentActivity = LocalActivity.current
     val coroutineScope = rememberCoroutineScope()
@@ -163,6 +169,7 @@ fun SampleDiaryData(
                             append("${seeded.inserted} sample diaries written from ${locale.assetName}")
                             append(", ${seeded.tagsCreated} tags created")
                             if (seeded.photosAttached > 0) append(", ${seeded.photosAttached} photos attached")
+                            if (seeded.ddaysInserted > 0) append(", ${seeded.ddaysInserted} D-Days added")
                             if (seeded.removedBeforeGenerate > 0) append(", ${seeded.removedBeforeGenerate} replaced")
                             append(".")
                         },
@@ -176,12 +183,18 @@ fun SampleDiaryData(
     fun requestGeneration(locale: SampleDiaryLocale) {
         coroutineScope.launch {
             val existing = runCatching { withContext(Dispatchers.IO) { seeder.recordedSampleCount() } }.getOrDefault(0)
-            if (existing == 0) {
+            val existingDDays = runCatching { withContext(Dispatchers.IO) { seeder.recordedDDayCount() } }.getOrDefault(0)
+            if (existing == 0 && existingDDays == 0) {
                 generate(locale, replaceExisting = false)
                 return@launch
             }
             currentContext.showAlertDialog(
-                message = "$existing sample diaries written by an earlier run are still saved. Appending writes ${locale.assetName} beside them, replacing removes the earlier run first.",
+                message =
+                    buildString {
+                        if (existing > 0) append("$existing sample diaries written by an earlier run are still saved. ")
+                        if (existingDDays > 0) append("$existingDDays sample D-Days written by an earlier run are still saved. ")
+                        append("Appending writes ${locale.assetName} beside them, replacing removes the earlier run first.")
+                    },
                 positiveListener = { _, _ -> generate(locale, replaceExisting = false) },
                 negativeListener = { _, _ -> },
                 neutralListener = { _, _ -> generate(locale, replaceExisting = true) },
@@ -198,12 +211,20 @@ fun SampleDiaryData(
     fun requestDeletion() {
         coroutineScope.launch {
             val existing = runCatching { withContext(Dispatchers.IO) { seeder.recordedSampleCount() } }.getOrDefault(0)
-            if (existing == 0) {
+            val existingDDays = runCatching { withContext(Dispatchers.IO) { seeder.recordedDDayCount() } }.getOrDefault(0)
+            if (existing == 0 && existingDDays == 0) {
                 currentActivity?.makeToast("There are no sample diaries saved by the dev console.")
                 return@launch
             }
             currentContext.showAlertDialog(
-                message = "$existing sample diaries written by the dev console will be removed with the tags only they use and the sample photos it attached. Diaries and photos you added are not touched.",
+                message =
+                    buildString {
+                        if (existing > 0) {
+                            append("$existing sample diaries written by the dev console will be removed with the tags only they use and the sample photos it attached. ")
+                        }
+                        if (existingDDays > 0) append("$existingDDays sample D-Days written by the dev console will be removed as well. ")
+                        append("Diaries, photos and D-Days you added are not touched.")
+                    },
                 positiveListener = { _, _ ->
                     viewModel.loadingMessage = "Removing sample diaries..."
                     viewModel.isLoading = true
@@ -221,6 +242,7 @@ fun SampleDiaryData(
                                         append("${deleted.deletedDiaries} sample diaries removed")
                                         append(", ${deleted.removedTags} unused tags removed")
                                         if (deleted.removedPhotos > 0) append(", ${deleted.removedPhotos} photos removed")
+                                        if (deleted.deletedDDays > 0) append(", ${deleted.deletedDDays} D-Days removed")
                                         if (deleted.keptTags > 0) append(", ${deleted.keptTags} tags kept because a diary still carries them")
                                         append(".")
                                     },
@@ -245,13 +267,13 @@ fun SampleDiaryData(
         SampleDiaryLocale.entries.filter { locale ->
             search.matches(
                 "Sample Diary (${locale.shortName})",
-                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries (assets/${locale.assetName}) for screenshots.",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
             )
         }
     val matchDeleteSampleDiary =
         search.matches(
             "Delete Sample Diary",
-            "Remove only the diaries a sample run wrote, recorded when they were written.",
+            "Remove only the diaries, D-Days and photos a sample run wrote, recorded when they were written.",
         )
     if (!search.hasVisibleCard) return
 
@@ -263,7 +285,7 @@ fun SampleDiaryData(
         matchedLocales.forEach { locale ->
             SimpleCard(
                 "Sample Diary (${locale.shortName})",
-                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries (assets/${locale.assetName}) for screenshots.",
+                "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries and D-Days (assets/${locale.assetName}) for screenshots.",
                 modifier = modifier,
             ) {
                 requestGeneration(locale)
@@ -272,7 +294,7 @@ fun SampleDiaryData(
         if (matchDeleteSampleDiary) {
             SimpleCard(
                 "Delete Sample Diary",
-                "Remove only the diaries a sample run wrote, recorded when they were written.",
+                "Remove only the diaries, D-Days and photos a sample run wrote, recorded when they were written.",
                 modifier = modifier,
             ) {
                 requestDeletion()
