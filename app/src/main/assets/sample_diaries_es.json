@@ -4,8 +4,8 @@
   "description": "Catálogo de los diarios de ejemplo que la consola de desarrollo escribe para «Generar 30 ejemplos en español». Las fechas son relativas al momento de generación (daysAgo) y symbol usa solo los símbolos integrados que ambas variantes incluyen (clima 1-5, tareas 80-83).",
   "diaries": [
     {
-      "title": "Una rutina tranquila por la mañana",
-      "contents": "Me desperté antes de que sonara la alarma y abrí la ventana; el aire estaba frío y limpio. Bebí un vaso de agua, estiré diez minutos e hice el desayuno con lo que quedaba de la cena de ayer. Empezar el día así lo hace sentir un poco más holgado. Hoy no hay prisa: una cosa a la vez.",
+      "title": "Me desperté diez minutos antes de la alarma",
+      "contents": "Se me abrieron los ojos diez minutos antes de que sonara la alarma, así que me levanté y ya. Abrí la ventana y el aire estaba frío y limpio, como si ya me hubiera lavado la cara dos veces. Un vaso de agua de un trago, el kimchi de ayer sobre arroz y diez minutos de estiramientos. Los días que empiezan así suelen ir sospechosamente bien. No tengo pruebas, solo una sensación.",
       "daysAgo": 0,
       "hour": 6,
       "minute": 40,
@@ -17,8 +17,8 @@
       "allDay": false
     },
     {
-      "title": "La lista de tareas de hoy",
-      "contents": "## Hoy\n- [x] Ordenar la rama que subí ayer\n- [x] Ejecutar el script de rotación de registros\n- [ ] Volver a comprobar el caso de restauración de copias\n- [ ] Añadir el nuevo ajuste a la documentación\n\nEscribirlo todo me quita peso de la cabeza. Ver cómo se acumulan las marcas es un pequeño placer.",
+      "title": "La lista de hoy, sin las ganas",
+      "contents": "## Hoy\n- [x] Ordenar la rama que subí ayer\n- [x] Ejecutar el script de limpieza de registros\n- [ ] Volver a comprobar el caso de restauración de copia\n- [ ] Añadir la nueva opción a la documentación\n\nApuntar todo y luego ir tachando deja la cabeza extrañamente amplia. Quedan dos, y los dos son cosas de «solo comprobar», que son justo las más difíciles de empezar. Se los paso al yo de la tarde. El yo de la mañana ya ha hecho bastante.",
       "daysAgo": 0,
       "hour": 9,
       "minute": 15,
@@ -30,8 +30,8 @@
       "allDay": false
     },
     {
-      "title": "Lista de la compra",
-      "contents": "La nevera estaba casi vacía, así que escribí una lista para ir al mercado por la tarde. Leche, huevos, tofu, manzanas y la merienda de los niños. Si voy sin lista, siempre se queda atrás exactamente una cosa.",
+      "title": "Lista de la compra, y esta vez sin olvidar los huevos",
+      "contents": "Abrí la nevera y la huevera estaba completamente vacía. Apunté la lista para la compra de esta tarde: leche, huevos, tofu, manzanas, la merienda de los niños. Sin lista siempre se olvida exactamente una cosa, y la última vez fueron los huevos, que descubrí cuando ya hervía el agua de los fideos. Hoy la lista va conmigo.",
       "daysAgo": 0,
       "hour": 11,
       "minute": 30,
@@ -43,8 +43,8 @@
       "allDay": false
     },
     {
-      "title": "Leer en un día de lluvia",
-      "contents": "Llovía desde temprano. Cogí el paraguas, luego lo dejé y me senté junto a la ventana con el libro que estoy leyendo. Con la lluvia de fondo, las mismas frases se leen de otra manera. Pasó una hora y no me aburrí en ningún momento.",
+      "title": "Mañana de lluvia, y el libro mejora",
+      "contents": "Empezó a lloviznar temprano, cogí el paraguas, lo dejé y me senté junto a la ventana. Con la lluvia de fondo, las mismas frases se leen mucho mejor. Pasó una hora y llevaba más de veinte páginas. No sé si será la lluvia o el libro, pero me quedo con los dos.",
       "daysAgo": 1,
       "hour": 8,
       "minute": 10,
@@ -56,8 +56,8 @@
       "allDay": false
     },
     {
-      "title": "Arreglos a última hora",
-      "contents": "La casa no se quedó en silencio hasta pasadas las diez. Terminé los platos y el reciclaje, y dejé preparada la ropa de mañana. Las tareas pequeñas hechas con antelación hacen la mañana mucho más fácil.",
+      "title": "Las diez de la noche, y por fin silencio en casa",
+      "contents": "Los niños duermen y la casa está en silencio. Terminé los platos, bajé el reciclaje y saqué la ropa de mañana. Hacer las cosas pequeñas la noche antes hace la mañana bastante más ligera. La pega es que el yo de esta noche paga la cuenta. Justo, oye.",
       "daysAgo": 1,
       "hour": 22,
       "minute": 5,
@@ -69,8 +69,8 @@
       "allDay": false
     },
     {
-      "title": "Una tarde con los niños",
-      "contents": "Después de cenar construimos cosas con bloques. Parece que ahora se lleva unirlos de lado en vez de apilarlos, así que seguí la corriente. Recoger los bloques del suelo llevó más tiempo que jugar, pero fue una noche de risas.",
+      "title": "El puente de bloques que duró diez segundos",
+      "contents": "Después de cenar construí cosas con los niños. Al parecer ahora la moda es unir los bloques de lado en vez de apilarlos, así que seguí el juego. Teníamos un puente casi de punta a punta del salón cuando pisé un extremo y... todo abajo. El peque me miró un rato y luego pidió hacerlo otra vez. Recoger duró más que construir, pero reímos mucho más.",
       "daysAgo": 2,
       "hour": 21,
       "minute": 40,
@@ -82,8 +82,8 @@
       "allDay": false
     },
     {
-      "title": "Treinta minutos de paseo matutino",
-      "contents": "Di una vuelta por el barrio por primera vez en mucho tiempo. Por el parque hasta la entrada del mercado y de vuelta fueron exactamente treinta minutos. En algún punto del camino se soltó una idea que llevaba atascada desde anoche. Mover el cuerpo parece mover también la cabeza.",
+      "title": "Una vuelta al barrio, exactamente treinta minutos",
+      "contents": "Salí a caminar por el barrio por la mañana, por primera vez en mucho tiempo. El parque, hasta la entrada del mercado y vuelta: exactamente treinta minutos. Por el camino, una idea que llevaba atascada desde la noche anterior se soltó sola. Se ve que mover las piernas también mueve la cabeza. Deben de estar conectadas.",
       "daysAgo": 3,
       "hour": 7,
       "minute": 55,
@@ -95,8 +95,8 @@
       "allDay": false
     },
     {
-      "title": "Notas de revisión de código",
-      "contents": "Tres reglas a las que volvía una y otra vez durante la revisión.\n\n**1. ¿Se entiende qué hace solo por el nombre?**\n**2. ¿Qué estado queda cuando falla?**\n**3. ¿Se está haciendo el mismo trabajo en dos sitios?**\n\n> Todo lo que no se puede deshacer va al final.\n\nAnotar las reglas hizo que la revisión de esta semana fuera mucho más rápida.",
+      "title": "Tres reglas pegadas en la cabeza para la revisión",
+      "contents": "Tres reglas que llevo pegadas en la cabeza mientras reviso código.\n\n**1. ¿Se entiende lo que hace solo con el nombre?**\n**2. ¿Qué estado queda si falla?**\n**3. ¿Se está haciendo el mismo trabajo en dos sitios?**\n\n> Lo que no se puede deshacer va siempre al final.\n\nRevisando con estas tres líneas en mente, la semana fue mucho más rápida. Escribir las reglas ya era la mitad del trabajo. La otra mitad es el café.",
       "daysAgo": 4,
       "hour": 12,
       "minute": 30,
@@ -108,8 +108,8 @@
       "allDay": false
     },
     {
-      "title": "Plan del fin de semana",
-      "contents": "Este fin de semana por fin voy a resolver lo que llevo posponiendo: el trastero, hinchar las ruedas de la bici y la biblioteca de fotos. Cada cosa lleva media hora y cada una lleva un mes pasándose a la semana siguiente. Lo haré todo el sábado por la mañana y por la tarde no haré nada.",
+      "title": "Plan del fin de semana: quitarse el atraso",
+      "contents": "Este fin de semana por fin me pongo con lo que voy aplazando: el trastero, el aire en las ruedas de la bici, las fotos del móvil. Cada cosa son treinta minutos, y cada cosa lleva siendo «la semana que viene» como un mes. El sábado por la mañana lo hago todo de golpe, y el sábado por la tarde no hago nada de nada. Esa es la recompensa.",
       "daysAgo": 5,
       "hour": 19,
       "minute": 20,
@@ -122,8 +122,8 @@
       "allDay": false
     },
     {
-      "title": "La primera nieve",
-      "contents": "Tarde por la noche miré por la ventana y estaba nevando. Apagué la luz y me quedé un rato de pie viendo cómo se acumulaba sin hacer ruido. Por la mañana la carretera estará resbaladiza, así que conviene salir un poco antes de lo habitual.",
+      "title": "Primera nieve, y yo de pie con las luces apagadas",
+      "contents": "Tarde por la noche miré por la ventana y nevaba sin hacer ruido. Apagué todas las luces y me quedé ahí un rato viendo cómo se acumulaba en silencio. Mañana las calles estarán resbaladizas, así que saldré un poco antes de lo normal. La primera nieve es bonita. El trayecto al trabajo después es otra historia.",
       "daysAgo": 6,
       "hour": 23,
       "minute": 15,
@@ -135,8 +135,8 @@
       "allDay": false
     },
     {
-      "title": "Cerrar un libro",
-      "contents": "Por fin terminé el libro que llevaba más de un mes arrastrando. Lo que me queda no es el último capítulo, sino una decisión que un personaje tomó a mitad de camino. Cada vez que termino un libro acabo abriendo otra vez su primera página.",
+      "title": "Por fin cerré el libro que llevaba un mes arrastrando",
+      "contents": "Por fin terminé el libro que llevaba más de un mes arrastrando. Lo leía por la mañana junto a la ventana, con la lluvia en el cristal, y lo que se queda no es el último capítulo sino una decisión de un personaje por la mitad. Cada vez que termino un libro vuelvo a abrir la primera página. Con el final ya sabido, se lee de otra manera.",
       "daysAgo": 7,
       "hour": 8,
       "minute": 45,
@@ -148,8 +148,8 @@
       "allDay": false
     },
     {
-      "title": "Almuerzo con una amiga",
-      "contents": "Comí con una amiga a la que hacía mucho que no veía. Dos horas pasaron solo intercambiando novedades. Al despedirnos dijimos que la próxima vez deberíamos llevar a los niños. De vuelta a casa pensé que es bueno que existan estos encuentros, aunque sean pocos.",
+      "title": "Comida con una amiga, y dos horas desaparecidas",
+      "contents": "Comí con una amiga a la que llevaba mucho sin ver. Solo intercambiamos novedades y, de repente, dos horas habían volado. Al despedirnos dijimos que la próxima vez traemos a los niños. De vuelta a casa pensé que es bonito que existan estos ratos, aunque sean pocos.",
       "daysAgo": 8,
       "hour": 13,
       "minute": 5,
@@ -161,8 +161,8 @@
       "allDay": false
     },
     {
-      "title": "Veinte minutos de escaleras",
-      "contents": "Subí por la escalera en lugar de coger el ascensor. Diez pisos, un descanso a mitad de camino, y la sensación de haber llegado de verdad sin aliento fue buena. Me gustaría hacerlo todos los días, pero por ahora el plan es un día sí y otro no.",
+      "title": "Diez pisos de escaleras en vez del ascensor",
+      "contents": "Pasé del ascensor y subí por las escaleras. Diez pisos, una parada a mitad, y la sensación de haber llegado con mis propias piernas estuvo bien. Me gustaría hacerlo todos los días, pero por ahora es un día sí y otro no. Sé perfectamente lo que pasa si me prometo hacerlo a diario.",
       "daysAgo": 9,
       "hour": 18,
       "minute": 35,
@@ -174,8 +174,8 @@
       "allDay": false
     },
     {
-      "title": "Planear un viaje",
-      "contents": "Elegí adónde iremos en primavera. Comparé tres alojamientos y guardé los horarios del tren. Al dibujar la ruta en el mapa me di cuenta de que había demasiado para un día, así que quité una parada. También marqué unos cuantos sitios que merece la pena fotografiar. Ya añadiré aquí las fotos más adelante.",
+      "title": "Planificando el viaje de primavera, una parada menos",
+      "contents": "Decidimos adónde ir en primavera. Comparé tres alojamientos uno al lado del otro y guardé los horarios de tren. Al dibujar la ruta en el mapa vi que había metido demasiado en un día, así que quité una parada. También marqué unos cuantos sitios buenos para fotos. Planear el viaje es, sinceramente, la mitad de la diversión. Aquí habrá que pegar una foto más adelante.",
       "daysAgo": 10,
       "hour": 9,
       "minute": 50,
@@ -187,8 +187,8 @@
       "allDay": false
     },
     {
-      "title": "El cajón que nunca ordené",
-      "contents": "Vaciar un cajón. Todo lo que había dentro parecía algo que usaría algún día, y la mayoría no se había tocado en tres años. Practicar tirar cosas es una habilidad en sí misma. El cajón vacío hizo que la habitación entera pareciera más amplia.",
+      "title": "El cajón que no abría desde hace tres años",
+      "contents": "Hoy vacié un cajón entero. Todo lo que salía parecía algo que usaría algún día, y la mayoría no se había tocado en más de tres años. Tirar cosas también se practica, parece. El cajón vacío hace que la habitación se vea más grande, aunque lo que ha crecido de verdad es justo un cajón.",
       "daysAgo": 11,
       "hour": 22,
       "minute": 40,
@@ -200,8 +200,8 @@
       "allDay": false
     },
     {
-      "title": "Fideos en una noche de lluvia",
-      "contents": "Por la lluvia, la cena fue sopa caliente de fideos. Uno de los niños se terminó el caldo y llevó el bol de vuelta pidiendo más. Nadie hizo nada especial, y aun así fue una buena noche.",
+      "title": "Noche de lluvia, un cuenco de fideos",
+      "contents": "La lluvia decidió la cena: sopa de fideos bien caliente. Uno de los niños se terminó el caldo, llevó el cuenco de vuelta y pidió más. No pasó nada especial y aun así fue una buena noche. Cuesta creer que un cuenco de fideos haga eso, pero aquí estamos.",
       "daysAgo": 12,
       "hour": 20,
       "minute": 15,
@@ -213,8 +213,8 @@
       "allDay": false
     },
     {
-      "title": "Viaje en autobús bajo la nieve",
-      "contents": "Nevó toda la noche y la calle está blanca. Salí veinte minutos antes y el autobús llegó tarde igualmente. No tuve prisa ni corrí, y acabé menos cansado que de costumbre. Quizá en una calle resbaladiza la cabeza también debería caminar despacio.",
+      "title": "Camino al trabajo con nieve, y ganó el que no tenía prisa",
+      "contents": "Nevó toda la noche y la calle está blanca. Salí veinte minutos antes y el autobús llegó tarde igual, faltaría más. No corrí y fui despacio, y acabé menos cansado que de costumbre. En un camino resbaladizo, pies lentos y cabeza lenta parecen ser la marcha correcta.",
       "daysAgo": 13,
       "hour": 7,
       "minute": 20,
@@ -226,8 +226,8 @@
       "allDay": false
     },
     {
-      "title": "El mar a una hora",
-      "contents": "Condujimos una hora hasta la costa. El mar de invierno gusta porque hay muy poca gente. El viento era demasiado fuerte para quedarse mucho rato, pero hice muchas fotos. Lo que más recuerdo no son las olas, sino la gente sentada en el espigón. La próxima vez me abrigaré más y me sentaré más tiempo.",
+      "title": "El mar a una hora, y casi nadie",
+      "contents": "Una hora de coche hasta la costa. El mar en invierno está genial porque no hay casi nadie. El viento era demasiado fuerte para estar de pie mucho rato, pero hice un montón de fotos. Lo que más recuerdo no son las olas sino la gente sentada en fila en el espigón. La próxima vez llevo una bufanda más gorda y me quedo más tiempo.",
       "daysAgo": 20,
       "hour": 12,
       "minute": 55,
@@ -239,8 +239,8 @@
       "allDay": false
     },
     {
-      "title": "Una pequeña automatización",
-      "contents": "Convertí en un script una tarea semanal que antes hacía a mano. Escribirlo llevó dos horas y se paga solo en un mes. Las automatizaciones pequeñas así se van sumando, y los días se hacen un poco más largos.",
+      "title": "La tarea semanal que por fin es un script",
+      "contents": "Por fin convertí en script la tarea semanal que hacía a mano. Dos horas para escribirlo y en un mes ya se paga solo. Las pequeñas automatizaciones así se van sumando y los días se alargan un poco. Hoy usé el tiempo que gané para acostarme pronto, que quizá no era el objetivo.",
       "daysAgo": 25,
       "hour": 21,
       "minute": 25,
@@ -252,8 +252,8 @@
       "allDay": false
     },
     {
-      "title": "Un mes en repaso",
-      "contents": "## El mes pasado\n- Lo que fue bien: mantuve la rutina de la mañana veinte veces\n- Lo que quedó corto: dos entrenamientos por semana fue el máximo\n- El mes que viene: tres veces por semana, pero más cortos\n\nLos números por escrito son fáciles de comparar el mes siguiente. Empezar por lo que fue bien importa más de lo que pensaba. Un repaso que solo enumera lo que faltó no es un repaso, es una reprimenda.",
+      "title": "Un mes en retrospectiva",
+      "contents": "## El mes pasado\n- Lo que fue bien: mantuve la rutina de la mañana veinte veces\n- Lo que quedó corto: dos entrenamientos por semana era mi tope\n- El mes que viene: tres veces por semana, pero más cortos\n\nLos números apuntados se comparan fácil el mes siguiente. Empezar por lo que fue bien importa más de lo que pensaba: una revisión que solo enumera lo que faltó no es una revisión, es un regaño. Así que este mes cierra con dos felicitaciones y un deber.",
       "daysAgo": 30,
       "hour": 8,
       "minute": 30,
@@ -265,8 +265,8 @@
       "allDay": false
     },
     {
-      "title": "A la puerta del colegio",
-      "contents": "Llegué pronto a la puerta del colegio para recoger a mi hijo. Cuando se abrieron las puertas, la suya fue la primera cara que reconocí entre la multitud. Volvimos a casa andando mientras hablaba sin parar de todo lo que había pasado. Ir andando en vez de en coche fue la decisión correcta.",
+      "title": "Diez minutos esperando en la puerta del colegio",
+      "contents": "Llegué temprano a la puerta del colegio a recoger a mi hijo y me quedé junto a la puerta. Cuando se abrió, lo vi a él primero entre la marea de niños. Volvimos a casa andando mientras me contaba todo lo que había pasado sin tomar aire. Si hubiera venido en coche, me habría perdido toda la historia.",
       "daysAgo": 35,
       "hour": 16,
       "minute": 5,
@@ -278,8 +278,8 @@
       "allDay": false
     },
     {
-      "title": "En la nueva cafetería",
-      "contents": "Probé la cafetería que abrió cerca de casa. El asiento junto a la ventana era tan bueno que abrí el portátil y me quedé dos horas. El café estaba bien y la música no era demasiado alta, así que volveré. También me gustó el callejón de fuera, y hice una foto para añadirla aquí más adelante.",
+      "title": "La cafetería que acaba de abrir en el barrio",
+      "contents": "Probé la cafetería que acaba de abrir. El sitio junto a la ventana era bastante bueno como para abrir el portátil y quedarme dos horas sin que nadie me mirara mal. El café estaba normal, la música no era demasiado alta, así que volveré. El callejón de fuera también me gustó y saqué algunas fotos. Ya pegaré aquí una más adelante.",
       "daysAgo": 40,
       "hour": 13,
       "minute": 40,
@@ -292,8 +292,8 @@
       "allDay": false
     },
     {
-      "title": "Volver tarde a casa",
-      "contents": "El trabajo se alargó y cogí el último tren. Mi reflejo en el cristal parecía cansado, así que le sonreí sin motivo. Cuando llegue a casa me lavaré e iré directo a la cama. El café de mañana tendrá que ser un poco más cargado.",
+      "title": "Mi reflejo en el último tren",
+      "contents": "El trabajo se alargó y cogí el último tren. Mi reflejo en el cristal oscuro parecía tan cansado que le sonreí sin motivo. Al llegar a casa, lavarme y directo a la cama: es el último punto de la lista de hoy. El café de mañana será más cargado de lo normal. Puede que hagan falta dos tazas.",
       "daysAgo": 45,
       "hour": 23,
       "minute": 30,
@@ -305,8 +305,8 @@
       "allDay": false
     },
     {
-      "title": "Un paseo de otoño",
-      "contents": "Alguien me dijo que las hojas estaban en su mejor momento, así que fui al parque. Caminé alrededor de una hora, luego me senté en un banco e hice fotos. Fotografié el mismo árbol tres veces y salieron tres colores distintos. Quería volver a casa antes del atardecer, pero mi paso siguió lento todo el camino.",
+      "title": "El mismo árbol fotografiado tres veces, tres colores",
+      "contents": "Alguien dijo que las hojas estaban en su mejor momento, así que fui al parque. Caminé una hora, me senté en un banco y fotografié el mismo árbol tres veces: tres colores distintos cada vez. El cielo se puso gris enseguida y el viento sopló bastante, pero incluso corriendo para llegar a casa antes del atardecer, el paso se me quedó lento hasta el final.",
       "daysAgo": 60,
       "hour": 17,
       "minute": 10,
@@ -319,8 +319,8 @@
       "allDay": false
     },
     {
-      "title": "Preparar una publicación",
-      "contents": "Ordené lo que va en la próxima versión. Hay más correcciones de errores que funciones, así que esta versión será tranquila. Solo unas dos cosas se notarán al usar la app. Una versión tranquila no es una mala versión.",
+      "title": "Una versión tranquila no es una mala versión",
+      "contents": "Puse en orden lo que entra en la próxima versión. Hay más correcciones de fallos que funciones, así que esta versión saldrá tranquila. Unos dos cambios que la gente notará de verdad. Una versión tranquila no es una mala versión. Que no pase nada es, en realidad, lo mejor que le puede pasar a una versión.",
       "daysAgo": 90,
       "hour": 18,
       "minute": 0,
@@ -332,8 +332,8 @@
       "allDay": false
     },
     {
-      "title": "Una foto de familia",
-      "contents": "Nos hicimos una foto juntos por primera vez en mucho tiempo. Uno de los niños insistió en pulsar el disparador, así que le di la cámara en vez de montar el trípode. El encuadre es un desastre y cada cara está viva, lo que la hace mejor. Debería imprimirla y colgarla en la pared.",
+      "title": "La foto de familia que hizo el niño",
+      "contents": "Nos hicimos una foto todos juntos por primera vez en mucho tiempo. Uno de los niños insistió en pulsar el disparador, así que le di la cámara en vez de montar el trípode. El encuadre es un desastre y cada cara está llena de vida, lo que la hace mejor. La imprimiré y la colgaré en la pared. Una tarde ventosa y cubierta la hace, no sé por qué, más memorable.",
       "daysAgo": 120,
       "hour": 14,
       "minute": 20,
@@ -345,8 +345,8 @@
       "allDay": false
     },
     {
-      "title": "Mar de finales de verano",
-      "contents": "Ordené las fotos del mar de finales del verano. Me acuerdo de ir dando saltos por la arena porque quemaba demasiado para pisarla. Ver las fotos trae de vuelta el sonido de aquel día. El verano que viene llevaré esterilla y sombrilla sin falta.",
+      "title": "Ordenando las fotos del mar de final de verano",
+      "contents": "Por fin ordené las fotos del mar de final de verano. La arena quemaba tanto que cruzábamos a saltitos, y todavía lo noto con solo ver las fotos. Al pasarlas casi oigo las olas de aquel día. El verano que viene llevo esterilla y sombrilla seguro. El año pasado también lo dije, la verdad.",
       "daysAgo": 200,
       "hour": 20,
       "minute": 50,
@@ -358,8 +358,8 @@
       "allDay": false
     },
     {
-      "title": "Empezar un proyecto nuevo",
-      "contents": "Por fin empecé el proyecto que hasta ahora solo era una idea. Creé el repositorio y escribí tres líneas de objetivos en el README. Sabiendo que durar es más difícil que crear, esta vez mantuve el alcance pequeño. El primer commit siempre emociona.",
+      "title": "El proyecto que solo era una idea, primer commit",
+      "contents": "Por fin empecé el proyecto que solo era una idea. Creé el repositorio y escribí tres líneas de objetivos en el README. Como sé que durar es más difícil que hacer, esta vez mantuve el alcance pequeño. Pulsar el botón del primer commit emociona siempre. Tercera semana y sigo emocionado.",
       "daysAgo": 300,
       "hour": 15,
       "minute": 10,
@@ -372,8 +372,8 @@
       "allDay": false
     },
     {
-      "title": "Lo que escribí tal día como hoy hace un año",
-      "contents": "Leí lo que escribí por estas fechas el año pasado y encontré las mismas preocupaciones. Me hizo gracia que un año hubiera cambiado tan poco. Aun así, me alegro de haberlo escrito. El año que viene podré leerlo otra vez.",
+      "title": "Leyendo lo que escribí hoy hace un año",
+      "contents": "La nieve acababa de parar, así que abrí lo que escribí más o menos por estas fechas el año pasado. Las mismas preocupaciones, casi palabra por palabra. Pasó un año entero y no cambié tanto, lo que me hizo reír. Aun así me alegro de haberlo escrito. El año que viene podré volver y reírme otra vez.",
       "daysAgo": 365,
       "hour": 7,
       "minute": 35,
@@ -385,8 +385,8 @@
       "allDay": false
     },
     {
-      "title": "Una noche de invierno del año pasado",
-      "contents": "El invierno pasado uno de los niños se puso enfermo y fuimos al hospital de noche. Estaba demasiado alterado para escribir nada entonces, así que lo escribo ahora. A la mañana siguiente desayunó con cara de estar totalmente recuperado. Creo que esa cara fue por lo que pasé la noche en vela.",
+      "title": "La noche de hospital el invierno pasado",
+      "contents": "El invierno pasado uno de los niños se puso enfermo y fuimos al hospital de noche. Entonces estaba demasiado alterado para escribir nada, así que lo escribo ahora. A la mañana siguiente desayunó como si nada. He decidido que fue por esa cara por lo que pasé la noche en vela.",
       "daysAgo": 365,
       "hour": 21,
       "minute": 55,
