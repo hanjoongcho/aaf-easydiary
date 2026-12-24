@@ -11,11 +11,11 @@ import kotlin.random.Random
  * `lab` before any picture has been dropped into the folder, which keeps the sample seeding text-only the way it
  * used to be instead of failing on a missing folder.
  *
- * A catalog holds thirty entries and the folder usually holds fewer pictures than that, so the picker deals from a
- * shuffled deck: each entry draws the next cards of one shuffled pass over the pool, which spreads consecutive
- * entries across different pictures and keeps the photos inside a single entry distinct. Only when the pass runs
- * out does the deck shuffle again, and that time the pictures of the previous entry go to the back so two
- * neighbouring diaries do not open with the same image.
+ * A catalog holds thirty to thirty-eight entries and the folder usually holds fewer pictures than that, so the
+ * picker deals from a shuffled deck: each entry draws the next cards of one shuffled pass over the pool, which
+ * spreads consecutive entries across different pictures and keeps the photos inside a single entry distinct. Only
+ * when the pass runs out does the deck shuffle again, and that time the pictures of the previous entry go to the
+ * back so two neighbouring diaries do not open with the same image.
  *
  * Nothing here touches Android: the seeder lists the assets and copies the files, and this object decides what to
  * pick. That keeps the rules (at least [MIN_PHOTOS_PER_ENTRY] per entry when the pool allows it, no repeats inside

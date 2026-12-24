@@ -18,17 +18,18 @@ import org.junit.Test
  * compiling: a missing field, an unknown symbol or a set that no longer fills today, yesterday, the last two weeks or
  * 'On This Day' would only show up in a picture. These tests read the assets themselves, so CI fails here instead.
  *
- * The Korean catalog is the first one rewritten for Stage 1 of the redesign: all thirty entries use Leisure symbols
- * and the dates are chosen to fill the photo highlight periods, the writing streak and 'On This Day'. The other ten
- * locales still hold the weather/task symbol catalogs and are rewritten in Stage 2, so the tests treat them as they
- * are until then.
+ * The Korean catalog is the first one rewritten for Stage 1 of the redesign: thirty entries use Leisure symbols and
+ * eight more use the Task symbols (two each of Todo, Doing, Done and Cancel) so the dashboard's open and closed task
+ * cards have entries to show, and the dates are chosen to fill the photo highlight periods, the writing streak and
+ * 'On This Day'. The other ten locales still hold the thirty weather/task symbol catalogs and are rewritten in Stage
+ * 2, so the tests treat them as they are until then.
  */
 class SampleDiaryCatalogTest {
     @Test
     fun `every catalog parses into the documented number of entries`() {
         SampleDiaryLocale.entries.forEach { locale ->
             val specs = catalogOf(locale)
-            assertEquals("${locale.assetName} entry count", SampleDiaryCatalog.ENTRY_COUNT, specs.size)
+            assertEquals("${locale.assetName} entry count", locale.entryCount, specs.size)
             assertEquals("${locale.assetName} titles are unique", specs.size, specs.map { it.title }.toSet().size)
             assertEquals("${locale.assetName} bodies are unique", specs.size, specs.map { it.contents }.toSet().size)
         }
@@ -53,11 +54,32 @@ class SampleDiaryCatalogTest {
     }
 
     @Test
-    fun `the korean catalog uses only leisure symbols`() {
+    fun `the korean catalog uses leisure symbols and the eight task entries`() {
         val symbols = catalogOf(SampleDiaryLocale.KOREAN).map { it.symbol }
         symbols.forEach { symbol ->
-            assertTrue("symbol $symbol is a Leisure symbol", SampleDiarySymbols.isLeisureSymbol(symbol))
+            assertTrue(
+                "symbol $symbol is a Leisure or Task symbol",
+                SampleDiarySymbols.isLeisureSymbol(symbol) || SampleDiarySymbols.isTaskSymbol(symbol),
+            )
         }
+        assertEquals("leisure entries", 30, symbols.count { SampleDiarySymbols.isLeisureSymbol(it) })
+        assertEquals("task entries", 8, symbols.count { SampleDiarySymbols.isTaskSymbol(it) })
+
+        val taskUse = symbols.filter { SampleDiarySymbols.isTaskSymbol(it) }.groupingBy { it }.eachCount()
+        assertEquals("task symbols in use", SampleDiarySymbols.taskSymbols, taskUse.keys)
+        taskUse.forEach { (symbol, count) ->
+            assertEquals("task symbol $symbol is used twice", 2, count)
+        }
+    }
+
+    @Test
+    fun `the korean task entries fill both the open and the closed task cards`() {
+        val symbols = catalogOf(SampleDiaryLocale.KOREAN).map { it.symbol }
+        val open = setOf(SampleDiarySymbols.TASK_TODO, SampleDiarySymbols.TASK_DOING)
+        val closed = setOf(SampleDiarySymbols.TASK_DONE, SampleDiarySymbols.TASK_CANCEL)
+
+        assertEquals("open task entries (Todo and Doing)", 4, symbols.count { it in open })
+        assertEquals("closed task entries (Done and Cancel)", 4, symbols.count { it in closed })
     }
 
     @Test
@@ -278,7 +300,8 @@ class SampleDiaryCatalogTest {
         )
     }
 
-    private fun catalogOf(locale: SampleDiaryLocale): List<SampleDiarySpec> = SampleDiaryCatalog.parse(asset(locale).readText(), locale.assetName)
+    private fun catalogOf(locale: SampleDiaryLocale): List<SampleDiarySpec> =
+        SampleDiaryCatalog.parse(asset(locale).readText(), locale.assetName, locale.entryCount)
 
     /**
      * The catalog file of [locale].

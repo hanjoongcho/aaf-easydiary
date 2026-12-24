@@ -19,9 +19,10 @@ import me.blog.korn123.easydiary.domain.model.TagRules
  * @property daysAgo how many days before the generating moment the entry belongs.
  * @property hour the hour of the day it was written at, in the device time zone.
  * @property minute the minute of that hour.
- * @property symbol the symbol sequence the entry is stored with. The catalogs being rewritten use only the Leisure
- * symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335`, `44`), which the `lab` flavor draws because it inherits
- * `gmsProd`; the catalogs not rewritten yet still name the weather `1`-`5` and task `80`-`83` symbols.
+ * @property symbol the symbol sequence the entry is stored with. The Korean catalog uses the Leisure symbols of
+ * `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335`, `44`), which the `lab` flavor draws because it inherits
+ * `gmsProd`, and the Task symbols (`80`-`83`) of `CommonSymbolItems` for its eight task entries; the catalogs not
+ * rewritten yet still name the weather `1`-`5` and task `80`-`83` symbols.
  * @property weather the weather the entry describes, `sunny`/`partly-cloudy`/`rain`/`storm`/`snow` for a weather
  * symbol and an empty string for any other symbol. It is not stored: the screens show the symbol, and this field
  * keeps the catalog readable and lets the test check that the symbol and the weather the text talks about agree.
@@ -66,13 +67,16 @@ data class SampleDDaySpec(
  * @property assetName the file under `assets/` that holds the catalog.
  * @property displayName the language name shown in the dev console card description.
  * @property shortName the language code shown in the dev console card title.
+ * @property entryCount how many diary entries the catalog of this locale lists. The Korean catalog is the longer
+ * one: the thirty Leisure entries plus eight Task symbol entries.
  */
 enum class SampleDiaryLocale(
     val assetName: String,
     val displayName: String,
     val shortName: String,
+    val entryCount: Int = SampleDiaryCatalog.ENTRY_COUNT,
 ) {
-    KOREAN("sample_diaries_ko.json", "Korean", "KO"),
+    KOREAN("sample_diaries_ko.json", "Korean", "KO", SampleDiaryCatalog.KOREAN_ENTRY_COUNT),
     ENGLISH("sample_diaries_en.json", "English", "EN"),
     JAPANESE("sample_diaries_ja.json", "Japanese", "JA"),
     CHINESE_SIMPLIFIED("sample_diaries_zh_cn.json", "Chinese (Simplified)", "ZH-CN"),
@@ -89,11 +93,12 @@ enum class SampleDiaryLocale(
  * The symbols a catalog may use, and the weather each weather symbol stands for.
  *
  * [builtInSymbols] are the symbols every flavor ships: the Weather and Tasks symbols of `CommonSymbolItems`, whose
- * labels are in the main `strings.xml` (the catalogs not rewritten yet still name them). [leisureSymbols] are the
- * Leisure symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335` and `44`), which the `lab` flavor draws because
- * it inherits `gmsProd`. The catalogs themselves now ship in the `lab` flavor only, so a diary of a sample run may
- * use a Leisure symbol; a symbol outside both sets (for example the food symbols) is still rejected, because no
- * catalog is written for it.
+ * labels are in the main `strings.xml`. The catalogs not rewritten yet still name the weather symbols, and the
+ * Korean catalog uses the Task symbols for its eight task entries next to its Leisure entries. [leisureSymbols] are
+ * the Leisure symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335` and `44`), which the `lab` flavor draws
+ * because it inherits `gmsProd`. The catalogs themselves now ship in the `lab` flavor only, so a diary of a sample
+ * run may use a Leisure symbol; a symbol outside both sets (for example the food symbols) is still rejected, because
+ * no catalog is written for it.
  */
 object SampleDiarySymbols {
     const val SUNNY = 1
@@ -123,8 +128,11 @@ object SampleDiarySymbols {
             SNOW to "snow",
         )
 
+    /** Every Task symbol `CommonSymbolItems` lists (`80`-`83`): Todo, Doing, Done and Cancel. */
+    val taskSymbols: Set<Int> = setOf(TASK_TODO, TASK_DOING, TASK_DONE, TASK_CANCEL)
+
     /** Every symbol the weather and tasks arrays all flavors carry. */
-    val builtInSymbols: Set<Int> = weatherLabels.keys + setOf(TASK_TODO, TASK_DOING, TASK_DONE, TASK_CANCEL)
+    val builtInSymbols: Set<Int> = weatherLabels.keys + taskSymbols
 
     /** Every Leisure symbol `GmsProdSymbolItems.LEISURE_ARRAY` lists (`300`-`335`, `44`). */
     val leisureSymbols: Set<Int> = (LEISURE_FIRST..LEISURE_LAST).toSet() + LEISURE_GAME_PAD
@@ -137,6 +145,9 @@ object SampleDiarySymbols {
 
     /** True when [symbol] is one of the Leisure symbols `GmsProdSymbolItems.LEISURE_ARRAY` lists. */
     fun isLeisureSymbol(symbol: Int): Boolean = leisureSymbols.contains(symbol)
+
+    /** True when [symbol] is one of the Task symbols `CommonSymbolItems` lists. */
+    fun isTaskSymbol(symbol: Int): Boolean = taskSymbols.contains(symbol)
 }
 
 /**
@@ -151,8 +162,11 @@ object SampleDiarySymbols {
  * console reads it and `SampleDiaryCatalogTest` fails in CI, rather than writing half a set of samples.
  */
 object SampleDiaryCatalog {
-    /** How many entries each catalog holds. */
+    /** How many entries the catalogs not rewritten yet hold: every locale except Korean. */
     const val ENTRY_COUNT = 30
+
+    /** How many entries the Korean catalog holds: its thirty Leisure entries plus eight Task symbol entries. */
+    const val KOREAN_ENTRY_COUNT = 38
 
     /** The catalog format this reader understands. */
     const val SUPPORTED_VERSION = 1
@@ -181,7 +195,7 @@ object SampleDiaryCatalog {
         locale: SampleDiaryLocale,
     ): List<SampleDiarySpec> =
         context.assets.open(locale.assetName).bufferedReader(Charsets.UTF_8).use { reader ->
-            parse(reader.readText(), locale.assetName)
+            parse(reader.readText(), locale.assetName, locale.entryCount)
         }
 
     /**
@@ -202,12 +216,14 @@ object SampleDiaryCatalog {
      * Reads [json] into the entries it lists.
      *
      * @param source the name the catalog is reported by when it is malformed.
+     * @param expectedCount how many entries the catalog must list; the Korean catalog is the longer one.
      * @throws IllegalArgumentException when the catalog is not the supported format, when an entry misses a
-     * required field or holds a value the app cannot store, or when it does not list [ENTRY_COUNT] entries.
+     * required field or holds a value the app cannot store, or when it does not list [expectedCount] entries.
      */
     fun parse(
         json: String,
         source: String = "sample_diaries",
+        expectedCount: Int = ENTRY_COUNT,
     ): List<SampleDiarySpec> {
         val root = JsonParser.parseString(json)
         require(root.isJsonObject) { "$source: the catalog is not a JSON object" }
@@ -225,7 +241,7 @@ object SampleDiaryCatalog {
                 parseEntry(element, source, index)
             }
 
-        require(specs.size == ENTRY_COUNT) { "$source: expected $ENTRY_COUNT entries but found ${specs.size}" }
+        require(specs.size == expectedCount) { "$source: expected $expectedCount entries but found ${specs.size}" }
         require(specs.map { it.title }.toSet().size == specs.size) { "$source: entry titles are not unique" }
 
         return specs
