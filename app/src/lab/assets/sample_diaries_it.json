@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "locale": "it",
+  "description": "Catalogo delle diarie di esempio e dei D-Day che la console di sviluppo (solo variante lab) scrive per «Genera 38 esempi in italiano». Le date sono relative al momento della generazione (daysAgo / daysOffset), e symbol usa i simboli Leisure della variante lab (300-335, 44) per 30 voci e i simboli Task (80-83) per 8 voci.",
+  "diaries": [
+    {
+      "title": "Tre notti, quattro giorni: e la valigia non è nemmeno a metà",
+      "contents": "## Lista per fare la valigia\n- [x] Caricabatterie, power bank, ciabatta multipresa\n- [x] Kit lavaggio e medicine di base\n- [x] Copia del passaporto salvata sul telefono\n- [ ] Ombrello pieghevole (l'altra volta l'ho lasciato in hotel)\n- [ ] Cuscino da viaggio\n\nNon siamo ancora partiti e sono già così emozionato: sarà normale, no? Nell'app delle mappe ho già puntato tutti i ristoranti buoni, e il problema è che ci sono più di venti segnalibri. In tre notti non si fa in tempo. Se dovessi sceglierne uno solo… per ora li tengo tutti e deciderò sul posto.",
+      "daysAgo": 0,
+      "hour": 7,
+      "minute": 10,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A due settimane dalla partenza, la lista dei preparativi è già lunga",
+      "contents": "## Da fare prima di partire\n- [x] Salvare l'indirizzo dell'hotel nella mappa del telefono\n- [x] Mettere power bank e caricabatterie nello stesso posto\n- [ ] Chiedere al vicino di annaffiare le piante\n- [ ] Pesare la valigia una volta\n\nMancano due settimane alla partenza e la lista ha già quattro righe. Nell'ultimo viaggio ho lasciato l'ombrello in hotel e mi sono preso tutta la pioggia, ma questa volta scriverlo farà la differenza, giusto? Temo che guarderò la lista e farò comunque la valigia a metà. Certo, oggi ho già cancellato due voci, un po' di merito me lo merito.",
+      "daysAgo": 0,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "30 minuti di passeggiata mattutina: prima si sono offerti i piedi",
+      "contents": "Di mattina stavo per cominciare dal caffè, ma alla fine ho infilato prima le scarpe. Un giro del parco del quartiere sono esattamente trenta minuti. Con gli auricolari, mentre cammino, i piccoli pensieri che hanno girato tutta la notte nella testa cadono uno dopo l'altro. Non è per la dieta, solo per schiarirmi le idee, e oggi il vento era perfetto. Domani chissà se riuscirò, ma per oggi è fatta.",
+      "daysAgo": 0,
+      "hour": 9,
+      "minute": 5,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Non avrei mai creduto che una partita sarebbe durata tre ore",
+      "contents": "Dopo pranzo ho premuto per fare una sola partita, e alla schermata successiva l'orologio aveva già passato le tre. All'inizio avevo giurato «finisco questa zona e chiudo», e adesso sto già guardando quella dopo. Chi dice che coi giochi il tempo vola non sbaglia. Però ho superato un livello, quindi la giornata ha portato qualcosa. Domani davvero una sola partita.",
+      "daysAgo": 0,
+      "hour": 13,
+      "minute": 20,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Un mese con un libro: oggi ho finalmente chiuso l'ultima pagina",
+      "contents": "Ho finalmente finito il libro che da un mese stava sul comodino. Ho perso il conto di quante volte l'ho chiuso e riaperto, ma l'ultimo capitolo mi ha ripagato di tutto. Quando finisci, la prima pagina torna a incuriosire: è il bello dei libri. Segno il piccolo traguardo di oggi. Il prossimo… prima vado in libreria e lo scelgo dalla copertina.",
+      "daysAgo": 1,
+      "hour": 21,
+      "minute": 30,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Due secchi di popcorn e un film: fuga perfetta",
+      "contents": "Sono arrivato tardi al cinema che amo e ho comprato due secchi di popcorn insieme. Il film mi ha preso dai trailer, e per due ore non ho pensato ad altro che allo schermo. All'uscita mi è un po' dispiaciuto per il popcorn avanzato, ma l'umore era più sereno che mai. Sono l'unico a cui piace persino l'odore del cinema?",
+      "daysAgo": 2,
+      "hour": 19,
+      "minute": 40,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "5 km con le scarpe da corsa: l'app ricorda il tempo",
+      "contents": "Mi sono svegliato presto e mi sono infilato subito le scarpe da corsa. Nei 5 km ho avuto voglia di camminare due volte, ma oggi i piedi hanno continuato ad andare avanti. Guardo il record: 20 secondi in meno dell'ultima volta. Venti secondi, minuscoli, eppure che gioia. Domani… domani prima allungo le gambe e poi ci penso.",
+      "daysAgo": 3,
+      "hour": 6,
+      "minute": 20,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Hotel per la famiglia prenotato: e stavolta ho letto anche la politica di rimborso",
+      "contents": "Abbiamo finalmente prenotato l'hotel per il viaggio in famiglia. L'ultima volta avevo scelto solo dalle foto e la camera era più piccola del previsto, quindi stavolta ho controllato attentamente anche le foto nelle recensioni. Dimensioni del letto, parcheggio, orario della colazione: tutto verificato prima di premere paga. Ho letto fino in fondo anche la politica di rimborso, quindi stavolta sono tranquillo. Quando è arrivato il messaggio di conferma, il viaggio è diventato reale. Ora resta solo la valigia.",
+      "daysAgo": 3,
+      "hour": 19,
+      "minute": 5,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Due libri non letti: ho deciso di finirli questa settimana",
+      "contents": "## Lista di lettura della settimana\n- [x] Leggere il primo libro fino al capitolo 3\n- [ ] Aprire il secondo dalla copertina\n- [ ] Scrivere una riga di commento a fine lettura\n\nTre libri comprati in libreria sono ancora impilati sulla scrivania. Sembrano letti, ma in realtà non ne ho finito nemmeno uno. Questa settimana pensavo di sceglierne solo due e portarli a termine. Scritti come compiti, mi pare di perdere qualcosa se non li leggo. Il problema è che anche i compiti mi piace rimandarli.",
+      "daysAgo": 4,
+      "hour": 9,
+      "minute": 10,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tovaglia stesa e pranzo al sacco: duello di sguardi con un piccione",
+      "contents": "A mezzogiorno ho steso la coperta e tirato fuori gimbap e frutta. Ma appena seduto, due piccioni si sono accomodati proprio accanto. Con gli occhi ho detto che non avrei dato niente, e il piccione ha avuto più pazienza di me. Alla fine gli ho ceduto un pezzo di gimbap e abbiamo fatto la pace. Ma quanto è buono il gimbap sulla coperta del picnic! La prossima volta porto anche l'antizanzare.",
+      "daysAgo": 4,
+      "hour": 12,
+      "minute": 10,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Famiglia",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Seconda scarpinata — il gimbap in cima era il migliore",
+      "contents": "Ho scelto una montagna vicino a casa e sono salito; già dall'inizio ero senza fiato e mi sono fermato tre volte. In cima il vento mi ha asciugato il sudore, che freschezza. Il gimbap tirato fuori dallo zaino era squisito, e qualcuno ha scherzato che in fondo saliamo per il gimbap. In discesa è stata una lotta con le ginocchia. La prossima volta i bastoncini vengono di sicuro.",
+      "daysAgo": 5,
+      "hour": 8,
+      "minute": 50,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Catena della bici oliata: adesso è silenziosa",
+      "contents": "Oggi ho finalmente finito di oliare la catena della bici che ieri avevo fatto a metà. Ho unto bene la parte restante e asciugato l'olio in eccesso con uno straccio. Le mani sono di nuovo piene di grasso, ma l'animo è stranamente pulito. Ho fatto qualche giro davanti a casa e lo scricchiolio di ieri è svanito come per magia. Ora sento solo il vento.",
+      "daysAgo": 5,
+      "hour": 17,
+      "minute": 30,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A metà dell'oliatura della catena della bici: e le mani già piene di grasso",
+      "contents": "Ogni volta che prendo la bici la catena scricchiola, così ho finalmente iniziato a oliarla. Ho messo i guanti, erano scomodi, li ho tolti, e da quel momento le mani sono diventate sempre più unte. Far girare la catena giro dopo giro e mettere l'olio richiede più tempo del previsto. Sono a metà e sto riposando un attimo. L'altra metà domani. Solo a pensarci ho già la punta delle dita disgustata.",
+      "daysAgo": 6,
+      "hour": 10,
+      "minute": 5,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "20 km in bici: il vento spingeva da dietro",
+      "contents": "Nel pomeriggio ho preso la bici e ho percorso 20 km lungo il fiume. All'andata vento contrario e fatica, al ritorno il vento spingeva da dietro. Ecco perché andata e ritorno non sono poi così duri. Ho anche rioliato la catena, quindi oggi è stata una buona giornata anche per la bici. Domani le cosce avranno da dire. Scusa, cosce.",
+      "daysAgo": 6,
+      "hour": 17,
+      "minute": 15,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Diario di osservazione dei bambini da una panchina del parco",
+      "contents": "Ho portato il bambino al parco e io mi sono seduto su una panchina. Il bambino non saliva lo scivolo come al solito, lo saliva come una scala, e io l'ho guardato per trenta minuti buoni. Non si è fatto niente, eppure mi sentivo così soddisfatto. Con una signora seduta accanto siamo arrivati alla conclusione comune: «i bambini hanno davvero energia». Il guaio è che, quando è ora di tornare a casa, il bambino si è buttato per terra chiedendo di restare.",
+      "daysAgo": 7,
+      "hour": 16,
+      "minute": 30,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Famiglia",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Scarpinata del fine settimana annullata: la pioggia ha avvisato prima",
+      "contents": "Avevamo deciso di salire in montagna questo fine settimana, ma le previsioni hanno annunciato pioggia fin dal mattino. Avevo persino tirato fuori gli scarponi, ma alla fine ho scelto di annullare. Ho pensato al romanticismo di un sentiero sotto la pioggia, ma scivolare e cadere non è romantico. Invece mi sono fatto un tè caldo a casa e ho cercato il prossimo percorso. La montagna non va da nessuna parte.",
+      "daysAgo": 7,
+      "hour": 18,
+      "minute": 40,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Sto ordinando 300 foto dell'ultimo viaggio in treno: ancora alla 40",
+      "contents": "## Avanzamento dell'ordine delle foto\n- [x] Cancellare prima le foto mosse\n- [x] Scegliere solo i paesaggi\n- [ ] Scegliere le foto con le persone\n- [ ] Ordinare le stampe\n\nNell'ultima gita in treno di un giorno ho scattato ben 300 foto. Per fortuna metà erano mosse, quindi cancellarle è stato rapido. Il problema è scegliere tra quelle rimaste. Sembrano tutte belle: buttarle dispiace, tenerle e l'ordine non finisce più. Oggi mi sono fermato verso la 40, e domani chissà.",
+      "daysAgo": 8,
+      "hour": 11,
+      "minute": 20,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "15 minuti di pisolino dopo pranzo: che 15 minuti non sono stati",
+      "contents": "Dopo pranzo mi sono seduto un attimo sul divano, e quello è stato l'inizio del pisolino di 15 minuti. Quando ho aperto gli occhi era passata un'ora. Dicono che il pisolino rinfresca solo se è breve, ma il mio non ascolta mai la parola «breve». Però era il primo pisolino serio da una settimana, quindi oggi è ufficialmente giornata di recupero. Se stasera non dormo… sarà un problema del me di domani.",
+      "daysAgo": 8,
+      "hour": 14,
+      "minute": 0,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tre ore al laghetto di pesca: non ho preso un pesce, ma una foglia",
+      "contents": "Mi sono alzato prima dell'alba, ho preparato tutto e mi sono seduto al laghetto. Il galleggiante non si muoveva di un pelo sull'acqua calma, e io contavo i pesci del vicino. In tre ore alla mia canna sono arrivati una foglia e un sacchetto di plastica. Però stando seduto vicino all'acqua mi si è svuotata la testa. Oggi mi basta il fatto di essere andato a pescare. La prossima volta voglio scrivere di una bella preda.",
+      "daysAgo": 9,
+      "hour": 10,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Spettacolo di mezzanotte disdetto: stasera il cinema è a casa",
+      "contents": "Avevo prenotato uno spettacolo serale, ma appena uscito dal lavoro il corpo ha ceduto prima di me. Alla fine ho disdetto. La penale di disdetta ha un po' bruciato, ma pensando ad andare e tornare dal cinema alle undici di sera era la scelta giusta. Invece ho tirato fuori gli snack preferiti a casa e messo un film a caso. Lo spettacolo di mezzanotte lo lascio a una sera con energia in più.",
+      "daysAgo": 9,
+      "hour": 22,
+      "minute": 15,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Gita in treno di un giorno: basta un posto vicino al finestrino",
+      "contents": "Ho preso il treno del mattino per una cittadina e sono tornato in giornata. Seduto al finestrino a guardare il paesaggio scorrere, mi sono sentito in viaggio senza fare niente. Arrivato, ho gironzolato per il mercato e camminato un bel po' per i vicoli. Il ristorante famoso aveva una fila troppo lunga e ho rinunciato; spero che gli spaghetti della bottega accanto fossero più buoni. Anche correndo per l'orario del treno, dentro ero rilassato.",
+      "daysAgo": 10,
+      "hour": 8,
+      "minute": 20,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Passeggiata serale con gli auricolari: un giro del quartiere",
+      "contents": "Dopo cena ho fatto un giro del quartiere, anche per digerire. Con la playlist preferita, attiro l'occhio persino sulle insegne dei vicoli che di solito ignoro. Hanno aperto due negozi nuovi; la prossima volta devo entrarci. Non sapevo che una passeggiata senza meta potesse essere così bella. Il conteggio dei passi di oggi resta segreto.",
+      "daysAgo": 11,
+      "hour": 20,
+      "minute": 10,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Leggere al bar: 30 pagine in due ore",
+      "contents": "Un posto vicino alla finestra era libero, così ho tirato fuori un libro invece del portatile. Due ore con un caffè, e in 30 pagine il caffè è sceso solo di tre sorsate. Come va la mia concentrazione ultimamente. Però ho trovato una frase che mi piaceva e l'ho evidenziata. Ci sono libri che si leggono solo al bar. A casa, poi, non si legge.",
+      "daysAgo": 12,
+      "hour": 15,
+      "minute": 5,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lettura",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Giorno 3 dei 10.000 passi: 10.000 è più lontano di quanto sembri",
+      "contents": "Terzo giorno della sfida dei 10.000 passi. Per raggiungere l'obiettivo bisogna fare due giri del quartiere, e al secondo i piedi si annoiano prima di me. Però oggi ho centrato esattamente 10.000. Non pensavo che un numero potesse sembrare così lontano. Domani cambio itinerario e passo per un parco nuovo. Se cambia il paesaggio, sarà meno noioso, no?",
+      "daysAgo": 29,
+      "hour": 18,
+      "minute": 45,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Un libro nello zaino da viaggio: finito sul treno",
+      "contents": "Ogni volta che viaggio metto un libro in valigia, e stavolta l'ho finito sul treno. Ho sempre pensato che **un libro da leggere sul treno** fosse indispensabile, ma questo viaggio ho scoperto che anche **il cuscino da viaggio** ti cambia la vita.\n\n> Metà di un viaggio si decide facendo la valigia, e l'altra metà facendone meno, dicono.\n\nGrazie a lui la valigia è più leggera, e il libro finito l'ho riaperto una volta al ritorno. Al prossimo viaggio magari ne porto due.",
+      "daysAgo": 60,
+      "hour": 9,
+      "minute": 30,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viaggi",
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tre libri dalla libreria: riuscirò a leggerli tutti?",
+      "contents": "## Bilancio di lettura del mese\n- Quello che mi è piaciuto: un romanzo finito in un giorno\n- Quello che mi ha deluso: quello dalla bella copertina\n- Prossimo obiettivo: 30 pagine ogni fine settimana\n\nDei tre libri comprati in libreria ne ho aperti appena due. Comprarli dà l'impressione di averli letti, ed è per questo che continuo a comprarne — succede solo a me? Vederli allineati in libreria comunque mi rassicura. Questo mese mi impegno a leggerli tutti e tre. L'inizio è sempre la settimana prossima.",
+      "daysAgo": 90,
+      "hour": 11,
+      "minute": 25,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lettura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Spettacolo di mezzanotte con tre spettatori in sala, me compreso",
+      "contents": "Ho scelto uno spettacolo notturno e sono andato al cinema. In sala eravamo solo in tre, me compreso: quasi una sala privata. Riuscire a ridere a volontà in una sala silenziosa è stato persino meglio. All'uscita la strada era vuota, e anche quel silenzio mi è piaciuto. Oggi ho scoperto che gli spettacoli di mezzanotte sono segretamente il mio genere.",
+      "daysAgo": 121,
+      "hour": 22,
+      "minute": 50,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Cose per il picnic: ogni volta ne dimentico cinque",
+      "contents": "## Check-list del picnic\n- [x] Coperta\n- [x] Ingredienti per il gimbap\n- [x] Bevande\n- [ ] Salviettine (sempre al primo posto tra le dimenticate)\n- [ ] Sedia pieghevole\n\nSolo uscendo di casa mi sono accorto che mancavano le salviettine. In compenso, metà del divertimento del picnic è la preparazione. Ho arrotolato tre rotoli di gimbap, e per fortuna ne era rimasto da portare. La prossima volta attacco la lista vicino all'ingresso. La attacco, poi esco senza guardarla.",
+      "daysAgo": 151,
+      "hour": 12,
+      "minute": 40,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Prima passeggiata con le scarpe nuove: piedi doloranti, umore buono",
+      "contents": "Sono uscito per la prima passeggiata con le scarpe da ginnastica nuove. I piedi non si sono ancora abituati e i talloni fanno un po' male. Però mi piacevano l'odore del nuovo e la suola che si aggancia al terreno, quindi ho camminato un po' di più del solito. Non lontano, solo un giro del quartiere. Domani metterò un cerotto sui talloni.",
+      "daysAgo": 182,
+      "hour": 7,
+      "minute": 30,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Noodles istantanei in cima: forse saliamo per questo",
+      "contents": "Questa volta ho provato una montagna un po' più alta. Con pause generose è stata più fattibile del previsto. In cima ho fatto bollire l'acqua e mangiato noodles istantanei, e il gusto è completamente diverso da quelli a casa. Sono salito con la famiglia e aspettavamo i passi più lenti degli altri. In discesa i bastoncini sono stati davvero preziosi.",
+      "daysAgo": 213,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Famiglia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Rimettere la catena della bici: mani unte, cuore orgoglioso",
+      "contents": "La bici faceva uno strano rumore; ho guardato e la catena era uscita. Ci sono andato senza guanti per dimostrare che potevo, e le dita sono diventate tutte unte. Ma dopo aver rimesso la catena e gonfiato le gomme, rotola come nuova. Qualche giro di pedali nel parcheggio bici del quartiere ha raddoppiato la soddisfazione. Lavaggio a mano obbligatorio stasera.",
+      "daysAgo": 243,
+      "hour": 16,
+      "minute": 50,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Sport",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Sdraiato sull'erba del parco a guardare il cielo: la migliore meditazione gratis",
+      "contents": "Mi sono sdraiato sull'erba del parco senza nemmeno una coperta. Guardando passare le nuvole per un bel po' mi sono perso il tempo. Strano come non spendere un euro possa rendere così tranquilli. Un cane accanto mi ha fissato un po' e poi se n'è andato. La prossima volta voglio portare un libro, leggere un po' e addormentarmi.",
+      "daysAgo": 274,
+      "hour": 15,
+      "minute": 35,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Quotidiano",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Sfida di pesca all'alba: nessun pesce, due caffè",
+      "contents": "Mi sono alzato prima del sorgere del sole e sono arrivato al laghetto. L'aria dell'alba era così fredda che mi si intorpidivano le mani; solo dopo due caffè sono tornato una persona. Il galleggiante non ha reagito per niente, e il signore accanto tirava su pesci uno dopo l'altro. Sono tornato con il secchio vuoto, ma l'acqua silenziosa all'alba mi ha colpito. La prossima volta mi siedo accanto a quel signore.",
+      "daysAgo": 304,
+      "hour": 5,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Due ore di pisolino nel pomeriggio festivo: niente da invidiare a un viaggio",
+      "contents": "Un pomeriggio festivo senza programmi: ho tirato la tenda e fatto un pisolino. Dopo due ore piene mi sono alzato come se il mondo ricominciasse. Gli altri vanno in viaggio o in campeggio, e io con due ore di pisolino ho passato una giornata che non invidia nessun viaggio. Lo spuntino tardivo dopo il risveglio era buonissimo. Il prossimo festivo: prenotato, confermato.",
+      "daysAgo": 335,
+      "hour": 14,
+      "minute": 20,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Anche oggi l'anno scorso ho corso: i record non mentono",
+      "contents": "Nel registro di oggi dell'anno scorso vedo che anche quel giorno avevo corso la mattina. Se il record c'è, vuol dire che non sono proprio un uomo senza costanza. Resta che quanti mesi siano rimasti vuoti in mezzo: questo il registro non lo dice. Oggi mi sono svegliato dieci minuti più tardi di allora, ma rimetto le scarpe da corsa. Il me di un anno fa e quello di oggi: bravi tutti e due.",
+      "daysAgo": 365,
+      "hour": 6,
+      "minute": 50,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Sport"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Il viaggio di oggi un anno fa: ho riaperto l'album delle foto",
+      "contents": "Ho aperto l'album e c'era proprio il giorno esatto di un anno fa in cui partivamo per il viaggio. La borsa nella foto era più grande del ricordo, e la mia faccia più eccitata del ricordo. Ho riso un po' chiedendomi cosa mi rendesse così felice, poi è tornata la stessa emozione e ho riso da solo di nuovo. Dicono che il viaggio resti come ricordo, e a quanto pare è vero. Tocca pianificare il prossimo.",
+      "daysAgo": 365,
+      "hour": 7,
+      "minute": 35,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viaggi"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Il film visto oggi un anno fa: ho pianto ai titoli di coda",
+      "contents": "Oggi, un anno fa, ho visto un film con la famiglia. Quello che avevo scelto aveva una storia piuttosto pesante, e mi ha stupito che il bambino sia rimasto tranquillo fino alla fine. Quando sono partiti i titoli di coda mi si sono inumiditi gli occhi senza motivo. Sulla via di casa abbiamo scambiato le impressioni più varie. Oggi riscrivo le emozioni di quel giorno.",
+      "daysAgo": 366,
+      "hour": 20,
+      "minute": 45,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Famiglia",
+        "Quotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Il gioco di oggi un anno fa: voglio ancora una partita",
+      "contents": "Ho trovato uno screenshot di un gioco di oggi un anno fa. Quel giorno giocavamo a turni con il bambino, e ricordo quanto era felice quando ho perso. Anche adesso, quando apro quel gioco, la mano si muove prima della testa. Non sapevo che un gioco a turni in famiglia facesse passare il tempo così in fretta. Anche stasera una sola partita… davvero una sola.",
+      "daysAgo": 366,
+      "hour": 23,
+      "minute": 10,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Famiglia"
+      ],
+      "allDay": false
+    }
+  ],
+  "ddays": [
+    {
+      "title": "Partenza del viaggio in famiglia (valigia a metà)",
+      "daysOffset": 14
+    },
+    {
+      "title": "Uscita di scarpinata del club",
+      "daysOffset": 45
+    },
+    {
+      "title": "Giornata di picnic in famiglia",
+      "daysOffset": 0
+    },
+    {
+      "title": "Giorno in cui mi sono unito al gruppo di corsa",
+      "daysOffset": -30
+    },
+    {
+      "title": "Prima volta che ho affrontato una salita",
+      "daysOffset": -100
+    },
+    {
+      "title": "Anniversario dei 20 km in bici",
+      "daysOffset": -365
+    }
+  ]
+}

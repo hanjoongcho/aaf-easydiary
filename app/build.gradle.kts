@@ -11,7 +11,7 @@ plugins {
 
 val appCompileSdk = 37
 
-// CI(GitHub Actions 등)에서 서명 키 없이 CI용 APK(fossRelease·gmsProdRelease)를 만들기 위한 스위치.
+// CI(GitHub Actions 등)에서 서명 키 없이 CI용 APK(fossRelease·gmsProdRelease·labRelease)를 만들기 위한 스위치.
 // -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, 일반 gmsProdRelease)는 기존과 동일하다.
 val isCiBuild = providers.gradleProperty("ciBuild").orNull?.toBoolean() ?: false
 
@@ -40,6 +40,12 @@ configure<ApplicationExtension> {
     // AGP 기본 debug 서명으로 폴백한다. -PciBuild=true 가 아니면 기존과 같이 config 를 쓴다.
     val releaseKeyStoreFile = file(properties.getProperty("storeFile", "dummy.jks"))
     val buildSigningConfig = if (isCiBuild && !releaseKeyStoreFile.exists()) "debug" else "config"
+
+    // gmsProd 의 비공개 리소스(Flaticon 아이콘·keys.xml)는 git 에서 제외돼 새 클론에는 없다.
+    // lab 을 CI용(-PciBuild=true)으로 빌드할 때 비공개 리소스가 없으면 공개된 gmsDev 구성으로 컴파일한다.
+    val gmsProdDrawableCount = file("src/gmsProd/res/drawable").listFiles()?.size ?: 0
+    val labUsesPublicResources =
+        isCiBuild && (!file("src/gmsProd/res/values/keys.xml").exists() || gmsProdDrawableCount <= 1)
 
     defaultConfig {
         applicationId = "me.blog.korn123.easydiary"
@@ -92,6 +98,11 @@ configure<ApplicationExtension> {
             dimension = "mode"
             buildConfigField("Boolean", "IS_FOSS", "false")
             buildConfigField("Boolean", "IS_LAB", "true")
+            if (isCiBuild) {
+                // 기존 labRelease(me.blog.korn123.easydiary)와 나란히 설치할 수 있도록 패키지를 분리한다.
+                applicationIdSuffix = ".ci.lab"
+                versionNameSuffix = "-ci.lab"
+            }
         }
     }
 
@@ -115,9 +126,15 @@ configure<ApplicationExtension> {
         }
         getByName("lab") {
             manifest.srcFile("src/gms/AndroidManifest.xml")
-            kotlin.directories.addAll(listOf("src/main/java", "src/gmsProd/java", "src/gms/java"))
-            res.directories.add("src/gmsProd/res")
-            // lab keeps its existing gmsProd weather drawables (issue #511).
+            if (labUsesPublicResources) {
+                // 비공개 리소스가 없는 CI 클론에서는 공개된 gmsDev 구성(weatherCommon 벡터·gmsDev FlavorUtils)으로 컴파일한다.
+                kotlin.directories.addAll(listOf("src/main/java", "src/gms/java", "src/gmsDev/java"))
+                res.directories.addAll(listOf("src/weatherCommon/res", "src/gmsDev/res"))
+            } else {
+                kotlin.directories.addAll(listOf("src/main/java", "src/gmsProd/java", "src/gms/java"))
+                res.directories.add("src/gmsProd/res")
+                // lab keeps its existing gmsProd weather drawables (issue #511).
+            }
         }
         getByName("androidTest") {
             assets.directories.add("$projectDir/schemas")

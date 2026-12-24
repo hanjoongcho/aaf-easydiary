@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "locale": "es",
+  "description": "Catálogo de los diarios de ejemplo y D-Days que la consola de desarrollo (solo variante lab) escribe para «Generar 38 ejemplos en español». Las fechas son relativas al momento de generación (daysAgo / daysOffset), y symbol usa los símbolos Leisure de la variante lab (300-335, 44) en 30 entradas y los símbolos Task (80-83) en 8 entradas.",
+  "diaries": [
+    {
+      "title": "Tres noches, cuatro días: y la maleta aún no está ni a medias",
+      "contents": "## Lista para hacer la maleta\n- [x] Cargador, batería portátil, regleta\n- [x] Aseo y botiquín básico\n- [x] Copia del pasaporte guardada en el móvil\n- [ ] Paraguas plegable (la última vez lo dejé en el hotel)\n- [ ] Almohada de viaje\n\nTodavía no hemos salido y ya estoy así de emocionado; seguramente es normal. En la app de mapas ya he marcado todos los restaurantes buenos, y el problema es que hay más de veinte chinchetas. En tres noches no da tiempo a todos. Si tuviera que elegir solo uno… de momento los dejo todos y ya me lo pensaré allí.",
+      "daysAgo": 0,
+      "hour": 7,
+      "minute": 10,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A dos semanas del viaje y la lista de tareas ya es larga",
+      "contents": "## Antes de salir de viaje\n- [x] Guardar la dirección del hotel en el mapa del móvil\n- [x] Juntar la batería portátil y el cargador en un sitio\n- [ ] Pedirle al vecino que riegue las plantas\n- [ ] Pesar la maleta una vez\n\nFaltan dos semanas para salir y la lista ya tiene cuatro líneas. En el último viaje olvidé el paraguas en el hotel y me mojé entero, pero esta vez, al apuntarlo, será distinto, ¿no? Seguramente miraré la lista y aun así haré la maleta a medias. Eso sí, hoy he tachado dos cosas; algo de mérito tendré.",
+      "daysAgo": 0,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Paseo de 30 minutos por la mañana: los pies se ofrecieron primero",
+      "contents": "Por la mañana iba a empezar con el café, pero al final me puse las zapatillas primero. Una vuelta al parque del barrio fueron exactamente treinta minutos. Con los auriculares puestos, mientras ando, las pequeñas preocupaciones que llevan toda la noche dando vueltas se van cayendo una a una. No es por adelgazar, solo por despejarme, y hoy además el aire estaba perfecto. No sé si mañana podré, pero hoy lo he logrado.",
+      "daysAgo": 0,
+      "hour": 9,
+      "minute": 5,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "No creí que una partida de juego se me fuera a tres horas",
+      "contents": "Para comer apreté para jugar solo una partida, y al ver la siguiente pantalla ya eran más de las tres. Al principio juré que solo limpiaba esa zona y cerraba, y ya estoy mirando la zona siguiente. Lo de que los juegos hacen que el tiempo vuele no tiene nada de mentira. Eso sí, he superado una fase, así que algo he cosechado hoy. Mañana, de verdad, solo una partida.",
+      "daysAgo": 0,
+      "hour": 13,
+      "minute": 20,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Un mes con un libro: hoy por fin le di la última página",
+      "contents": "Por fin he acabado el libro que llevaba un mes en la mesilla. Perdí la cuenta de cuántas veces lo cerré y lo volví a abrir, pero el último capítulo le dio sentido a todo. Al terminar, dan ganas de volver a la primera página; ahí está la gracia de los libros. Anoto hoy mi pequeño logro. El siguiente… primero voy a la librería y lo elijo por la portada.",
+      "daysAgo": 1,
+      "hour": 21,
+      "minute": 30,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lectura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Dos cubos de palomitas y una película: escapada perfecta",
+      "contents": "Llegué tarde al cine favorito y compré dos cubos de palomitas de golpe. La película me atrapó desde el tráiler, y dos horas sin pensar en otra cosa que en la pantalla. Al salir lamenté un poco que sobraran palomitas, pero llevaba mucho tiempo sin tener tan buen humor. ¿Solo a mí me gusta hasta el olor del cine?",
+      "daysAgo": 2,
+      "hour": 19,
+      "minute": 40,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Aficiones",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "5 km con las zapatillas de correr: la marca la recuerda la app",
+      "contents": "Me desperté temprano y me puse las zapatillas sin darle más vueltas. En los 5 km tuve ganas de caminar dos veces, pero hoy los pies han seguido adelante. Miro el registro: 20 segundos más rápido que la última vez. ¿Por qué 20 segundos tan pequeños dan tanta alegría? Mañana… mañana primero estiraré las piernas y luego ya veremos.",
+      "daysAgo": 3,
+      "hour": 6,
+      "minute": 20,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Deporte"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Hotel para la familia reservado: y esta vez he leído la política de reembolso",
+      "contents": "Por fin hemos reservado el hotel del viaje en familia. La última vez elegí solo por las fotos y la habitación era más pequeña de lo que esperaba, así que esta vez he mirado hasta las fotos de las reseñas. Tamaño de la cama, aparcamiento, hora del desayuno: todo confirmado antes de pulsar pagar. También leí la política de reembolso hasta el final, así que ahora estoy tranquilo. Cuando llegó el mensaje de confirmación, el viaje se volvió real. Ya solo queda hacer la maleta.",
+      "daysAgo": 3,
+      "hour": 19,
+      "minute": 5,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Familia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Dos libros sin leer: he decidido terminarlos esta semana",
+      "contents": "## Lista de lectura de esta semana\n- [x] Leer el primer libro hasta el capítulo 3\n- [ ] Abrir el segundo por la portada\n- [ ] Apuntar una impresión de una línea al terminar\n\nLos tres libros que compré en la librería siguen apilados en el escritorio. Parecen leídos, pero la verdad es que no he terminado ninguno. Esta semana pensé elegir solo dos y acabarlos. Apuntarlo como tarea me hace sentir que leer es no perder algo. El problema es que las tareas también me gusta dejarlas para luego.",
+      "daysAgo": 4,
+      "hour": 9,
+      "minute": 10,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Lectura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Manta y fiambrera: un duelo de miradas con una paloma",
+      "contents": "A mediodía extendí la manta y saqué gimbap y fruta. Pero en cuanto me senté, dos palomas se instalaron justo al lado. Con los ojos les dije que no había nada para ellas, y la paloma era más paciente que yo. Al final le cedí un trozo de gimbap e hicimos las paces. ¿Cómo puede saber tan bien el gimbap sobre una manta? Para la próxima llevo repelente de mosquitos.",
+      "daysAgo": 4,
+      "hour": 12,
+      "minute": 10,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Familia",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Segunda subida al monte: el gimbap de la cima fue lo mejor",
+      "contents": "Elegí un monte cerca de casa y subí; desde el principio me quedé sin aire y paré tres veces. Al llegar a la cima el viento me barrió el sudor y daba un frescor increíble. El gimbap que saqué de la mochila estaba buenísimo, y alguien bromeó con que el motivo real de subir es el gimbap. La bajada fue una pelea con las rodillas. Para la próxima, los bastones van seguro.",
+      "daysAgo": 5,
+      "hour": 8,
+      "minute": 50,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Familia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Cadena de la bici engrasada: ahora sí va en silencio",
+      "contents": "Hoy por fin terminé de engrasar la cadena de la bici que ayer dejé a medias. Puse aceite con cuidado en la parte que faltaba y limpié el sobrante con un trapo. Tengo otra vez las manos llenas de grasa, pero el ánimo está extrañamente limpio. Di un par de vueltas delante de casa y el chirrido áspero de ayer desapareció como por arte de magia. Ahora solo oigo el viento.",
+      "daysAgo": 5,
+      "hour": 17,
+      "minute": 30,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Con la cadena de la bici a medio engrasar y las manos ya llenas de grasa",
+      "contents": "Cada vez que cojo la bici la cadena chirría, así que por fin me puse a engrasarla. Me puse los guantes, me molestaban y me los quité, y desde ese momento las manos fueron cada vez más grasientas. Girar la cadena vuelta a vuelta y echar el aceite lleva más tiempo del que pensaba. Llevo la mitad y estoy parado un rato. La otra mitad mañana. Solo de pensar en las manos grasientas de nuevo ya me dan dentera los dedos.",
+      "daysAgo": 6,
+      "hour": 10,
+      "minute": 5,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "20 km en bici: el viento empujó desde atrás",
+      "contents": "Por la tarde saqué la bici y recorrí 20 km por la ribera. A la ida había viento en contra y costaba, pero a la vuelta el viento empujaba por detrás. Por eso los viajes de ida y vuelta no son tan duros. También engrasé otra vez la cadena, así que hoy la bici también ha tenido un buen día. Mañana los muslos tendrán algo que decir. Perdón, muslos.",
+      "daysAgo": 6,
+      "hour": 17,
+      "minute": 15,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Diario de observación infantil desde un banco del parque",
+      "contents": "Llevé al pequeño al parque y yo me senté en un banco. El niño no subía el tobogán como es normal, sino que lo subía como una escalera, y yo me quedé mirándolo nada menos que treinta minutos. No le pasó nada, así que no sé por qué me llenó tanto. Con una señora mayor sentada al lado llegué a la conclusión compartida de que «los niños tienen muchísima energía». El problema es que, cuando tocó irse a casa, el niño se tumbó en el suelo pidiendo más.",
+      "daysAgo": 7,
+      "hour": 16,
+      "minute": 30,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Familia",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Excursión del fin de semana cancelada: el aviso de lluvia llegó antes",
+      "contents": "Habíamos quedado en subir al monte este fin de semana, pero el pronóstico anunció lluvia desde primera hora. Hasta había sacado las botas, pero al final me decidí por cancelar. Pensé en el romanticismo de caminar con lluvia, pero resbalar y caerse no es nada romántico. En su lugar preparé un té caliente en casa y busqué la siguiente ruta. El monte no se va a ir a ningún lado.",
+      "daysAgo": 7,
+      "hour": 18,
+      "minute": 40,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Ordenando 300 fotos del último viaje en tren: aún voy por la 40",
+      "contents": "## Progreso del orden de fotos\n- [x] Borrar primero las movidas\n- [x] Destacar solo las de paisaje\n- [ ] Elegir las fotos con gente\n- [ ] Pedir las copias\n\nEn la última excursión en tren de un día saqué nada menos que 300 fotos. Por suerte la mitad estaban movidas, así que borrarlas fue rápido. El problema es elegir entre las que quedan. Todas parecen buenas: borrar da pena y guardar significa no terminar nunca. Hoy paré hacia la número 40; mañana quién sabe.",
+      "daysAgo": 8,
+      "hour": 11,
+      "minute": 20,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Siesta de 15 minutos después de comer: que no fueron 15 minutos",
+      "contents": "Después de comer me senté un momento en el sofá, y ese fue el inicio de la siesta de 15 minutos. Al abrir los ojos había pasado una hora. Dicen que la siesta solo descansa si es corta, pero la mía nunca escucha la palabra «corta». Aun así, era la primera siesta en serio en una semana, así que hoy queda declarado día de recuperación. Si luego no duermo… será problema de mi yo de mañana.",
+      "daysAgo": 8,
+      "hour": 14,
+      "minute": 0,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tres horas en el pescadero: lo que saqué no fue un pez, fue una hoja",
+      "contents": "Me levanté antes del amanecer, preparé todo y me senté en el pescadero. El flotador no se movía ni un pelo en el agua quieta, y yo me dediqué a contar los peces del de al lado. En tres horas a mi caña solo llegaron una hoja y una bolsa de plástico. Aun así, sentado junto al agua se me vació la cabeza. Hoy me basta con el hecho de haber ido a pescar. Para la próxima quiero escribir de verdad sobre una buena captura.",
+      "daysAgo": 9,
+      "hour": 10,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Entrada de cine de madrugada cancelada: hoy el cine está en casa",
+      "contents": "Había reservado una sesión de noche, pero al salir del trabajo el cuerpo se rindió antes. Al final cancelé. Los gastos de cancelación dolieron un poco, pero ir al cine a las once de la noche e ir y volver no tenía sentido. En su lugar saqué mis aperitivos favoritos en casa y puse cualquier película. Las sesiones de madrugada quedan para cuando me sobre energía.",
+      "daysAgo": 9,
+      "hour": 22,
+      "minute": 15,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Aficiones",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Viaje en tren de un día: con un asiento junto a la ventanilla basta",
+      "contents": "Cogí el tren de la mañana y fui a una ciudad pequeña, ida y vuelta en el día. Sentado junto a la ventanilla viendo pasar el paisaje, me sentí de viaje sin hacer nada. Al llegar paseé por el mercado y caminé bastante por los callejones. El restaurante del que tanto se hablaba tenía una cola larguísima y lo dejé pasar; ojalá los fideos de la tienda de al lado estuvieran más ricos. Aunque corrí por el horario del tren, por dentro estaba tranquilo.",
+      "daysAgo": 10,
+      "hour": 8,
+      "minute": 20,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Paseo nocturno con auriculares: una vuelta al barrio",
+      "contents": "Después de cenar di una vuelta al barrio también para la digestión. Con mi lista de canciones favoritas puesta, hasta los carteles de los callejones en los que nunca me fijo me llaman la atención. Han abierto dos tiendas nuevas, la próxima tengo que entrar. No sabía que un paseo sin objetivo podía sentar tan bien. Los pasos de hoy me los guardo en secreto.",
+      "daysAgo": 11,
+      "hour": 20,
+      "minute": 10,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Leer en una cafetería: 30 páginas en dos horas",
+      "contents": "Había una mesa libre junto a la ventana, así que saqué un libro en vez del portátil. Estuve dos horas con un café, y en 30 páginas el café solo bajó tres sorbos. Así anda mi concentración últimamente. Aun así encontré una frase que me gustó y la subrayé con fluorescente. Hay libros que solo se leen en una cafetería. En casa, ya no.",
+      "daysAgo": 12,
+      "hour": 15,
+      "minute": 5,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lectura",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Día tres de los 10.000 pasos: 10.000 es más lejos de lo que parece",
+      "contents": "Tercer día del reto de los 10.000 pasos. Para llegar a la meta hay que darle dos vueltas al barrio, y a la segunda los pies se aburren antes que yo. Aun así hoy llegué exactamente a 10.000. No sabía que un número podía sentirse tan lejos. Mañana cambiaré el camino y pasaré por un parque nuevo. Si cambia el paisaje, el paseo se hará menos pesado, ¿no?",
+      "daysAgo": 29,
+      "hour": 18,
+      "minute": 45,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Un libro en la mochila de viaje: lo acabé en el tren",
+      "contents": "Cada vez que viajo meto un libro en la maleta, y esta vez lo terminé en el tren. Siempre pensé que **un libro para el tren** era imprescindible, pero este viaje descubrí que **la almohada de viaje** también te cambia la vida.\n\n> Dicen que la mitad de un viaje se decide haciendo la maleta, y la otra mitad, metiendo menos cosas.\n\nGracias a eso la maleta pesó menos, y en la vuelta volví a abrir el libro que ya había leído. Para el próximo viaje igual llevo dos.",
+      "daysAgo": 60,
+      "hour": 9,
+      "minute": 30,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viajes",
+        "Lectura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tres libros de la librería: ¿lograré leerlos todos?",
+      "contents": "## Resumen de lecturas del mes\n- El que me gustó: una novela que acabé en un día\n- El que me decepcionó: el de la portada bonita\n- Próxima meta: 30 páginas cada fin de semana\n\nDe los tres libros que compré en la librería apenas he abierto dos. Comprarlos da la sensación de haberlos leído, y por eso sigo comprando; ¿solo me pasa a mí? Aun así, verlos colocados en la estantería tranquiliza. Este mes me propongo leer los tres. El comienzo siempre es la semana que viene.",
+      "daysAgo": 90,
+      "hour": 11,
+      "minute": 25,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Lectura"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Sesión de madrugada con tres personas en la sala, yo incluido",
+      "contents": "Elegí una sesión de noche y fui al cine. Entré a la sala y solo éramos tres contando conmigo, casi como tenerla en exclusiva. Poder reírme a gusto en una sala silenciosa fue incluso mejor. Al salir del cine la calle estaba vacía, y ese silencio también me gustó bastante. Hoy he descubierto que las sesiones de madrugada son secretamente lo mío.",
+      "daysAgo": 121,
+      "hour": 22,
+      "minute": 50,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Aficiones",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Cosas del pícnic: cada vez se me olvidan cinco",
+      "contents": "## Lista del pícnic\n- [x] Manta\n- [x] Ingredientes del gimbap\n- [x] Bebidas\n- [ ] Toallitas húmedas (siempre lo primero que se olvida)\n- [ ] Silla plegable\n\nYa saliendo de casa me di cuenta de que no llevaba las toallitas. Aun así, la mitad de la diversión está en preparar el pícnic. Enrollé tres tiras de gimbap, y por suerte sobró algo para llevar. Para la próxima dejaré la lista pegada en la entrada. Aunque la pegue, saldré sin mirarla.",
+      "daysAgo": 151,
+      "hour": 12,
+      "minute": 40,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Familia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Primer paseo con zapatillas nuevas: pies doloridos, ánimo contento",
+      "contents": "Salí a pasear por primera vez con las deportivas nuevas. Los pies todavía no están hechos a ellas y los talones duelen un poco. Aun así me gustaba el olor a nuevo y cómo agarraba la suela, así que caminé un poco más de lo normal. Nada largo, solo una vuelta al barrio. Mañana tendré que ponerme una tirita en los talones.",
+      "daysAgo": 182,
+      "hour": 7,
+      "minute": 30,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Deporte"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Fideos instantáneos en la cima: parece que subimos por esto",
+      "contents": "Esta vez probé un monte un poco más alto. Con descansos generosos resultó más llevadero de lo esperado. En la cima herví agua y comí noodles instantáneos, y el sabor es absolutamente distinto al de casa. Subí con la familia y fuimos esperando los pasos más lentos de cada uno. Al bajar, los bastones fueron de gran ayuda.",
+      "daysAgo": 213,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Familia"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Poner de nuevo la cadena de la bici: manos manchadas, pecho orgulloso",
+      "contents": "La bici hacía un ruido raro; miré y la cadena se había salido. Me lancé sin guantes para probar de qué era capaz, y acabé con los dedos llenos de grasa. Pero tras volver a poner la cadena y hinchar las ruedas, rueda como nueva. Dar unas vueltas de pedal en el aparcamiento de bicis del barrio duplicó la satisfacción. Lavar la ropa a mano hoy es obligatorio.",
+      "daysAgo": 243,
+      "hour": 16,
+      "minute": 50,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Deporte",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tumbado en el césped mirando el cielo: la mejor meditación gratuita",
+      "contents": "Me tumbé en el césped del parque sin siquiera una manta. Estuve un buen rato viendo pasar las nubes y sin saber cómo se me pasó el tiempo. Es curioso cómo sin gastar un euro la cabeza puede quedar tan tranquila. Un perro de al lado me miró fijamente un rato y se fue. Para la próxima quiero llevar un libro, leer un poco y dormirme.",
+      "daysAgo": 274,
+      "hour": 15,
+      "minute": 35,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Cotidiano",
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Reto de pesca al alba: ni un pez, dos cafés",
+      "contents": "Me levanté antes de que saliera el sol y llegué al pescadero. El aire del alba era tan frío que se me entumecieron las manos; solo después de dos cafés volví a ser persona. El flotador no reaccionaba en absoluto, y el señor de al lado sacaba pez tras pez. Volví con el cubo vacío, pero el agua silenciosa al amanecer impresionaba bastante. Para la próxima me pongo al lado de ese señor.",
+      "daysAgo": 304,
+      "hour": 5,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Aficiones"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Siesta de dos horas en un festivo: sin nada que envidiar a un viaje",
+      "contents": "Una tarde de festivo sin planes: corrí la cortina y eché una siesta. Tras dos horas enteras me levanté como si el mundo empezara de nuevo. Los demás se van de viaje o de acampada y yo, con dos horas de siesta, tuve un día al que no envidio ningún viaje. El aperitivo tardío de después estaba buenísimo. El próximo festivo: reservado y confirmado.",
+      "daysAgo": 335,
+      "hour": 14,
+      "minute": 20,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Tal día como hoy, el año pasado, también corrí: los registros no mienten",
+      "contents": "En el registro de hoy de hace un año aparece que también salí a correr por la mañana. Al verlo pienso que no seré alguien sin constancia del todo. Eso sí, cuántos meses hubo en blanco en medio: eso el registro no lo dice. Hoy me desperté diez minutos más tarde que entonces, pero me vuelvo a poner las zapatillas. El yo de hace un año y el de hoy se merecen un aplauso.",
+      "daysAgo": 365,
+      "hour": 6,
+      "minute": 50,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Deporte"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "El viaje de hoy hace un año: volví a abrir el álbum de fotos",
+      "contents": "Abrí el álbum y ahí estaba el día exacto de hace un año en que salimos de viaje. La mochila de la foto era más grande de lo que creía y mi cara se veía más ilusionada de lo que recordaba. Me reí un rato al ver lo feliz que estaba sin acordarme por qué, y luego volvió el mismo sentimiento y me reí otra vez solo. Dicen que un viaje queda en recuerdos, y parece que es verdad. Tocará planear el siguiente.",
+      "daysAgo": 365,
+      "hour": 7,
+      "minute": 35,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Viajes"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "La película de hoy hace un año: lloré con los créditos",
+      "contents": "Tal día como hoy el año pasado vi una película con la familia. La que elegí tenía una historia algo dura, y me sorprendió que el niño aguantara quieto hasta el final. Cuando subieron los créditos se me humedecieron los ojos sin razón. De vuelta a casa compartimos impresiones de todo tipo. Hoy vuelvo a escribir lo que sentí ese día.",
+      "daysAgo": 366,
+      "hour": 20,
+      "minute": 45,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Familia",
+        "Cotidiano"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "El juego de hoy hace un año: todavía quiero una partida más",
+      "contents": "Encontré una captura de pantalla de un juego de hoy hace un año. Ese día jugábamos por turnos el niño y yo, y recuerdo la ilusión con que celebró cuando perdí. Ahora mismo, al abrir el juego, la mano se mueve antes que la cabeza. No sabía que un juego por turnos en familia podía pasar tan rápido el tiempo. Esta noche también una partida… de verdad solo una.",
+      "daysAgo": 366,
+      "hour": 23,
+      "minute": 10,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Aficiones",
+        "Familia"
+      ],
+      "allDay": false
+    }
+  ],
+  "ddays": [
+    {
+      "title": "Salida del viaje familiar (maleta a medias)",
+      "daysOffset": 14
+    },
+    {
+      "title": "Quedada de senderismo del club",
+      "daysOffset": 45
+    },
+    {
+      "title": "Día de pícnic en familia",
+      "daysOffset": 0
+    },
+    {
+      "title": "Día en que me uní al club de running",
+      "daysOffset": -30
+    },
+    {
+      "title": "Primera vez que subí al monte",
+      "daysOffset": -100
+    },
+    {
+      "title": "Aniversario de los 20 km en bici",
+      "daysOffset": -365
+    }
+  ]
+}

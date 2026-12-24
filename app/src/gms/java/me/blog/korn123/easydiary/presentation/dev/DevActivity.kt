@@ -135,7 +135,10 @@ class DevActivity : BaseDevActivity() {
                                                 .weight(1f)
 
                                         RefactoringBacklog(settingCardModifier, maxItemsInEachRow)
-                                        SampleDiaryData(settingCardModifier, maxItemsInEachRow, viewModel)
+                                        // The sample diary catalogs and photos are lab assets: no other flavor offers them.
+                                        if (BuildConfig.IS_LAB) {
+                                            SampleDiaryData(settingCardModifier, maxItemsInEachRow, viewModel)
+                                        }
                                         ExportRealmToJson(
                                             settingCardModifier,
                                             maxItemsInEachRow,

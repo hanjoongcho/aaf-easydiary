@@ -7,7 +7,8 @@ import java.time.ZonedDateTime
 import me.blog.korn123.easydiary.domain.model.TagRules
 
 /**
- * One entry of a sample diary catalog, the way the JSON assets state it (`assets/sample_diaries_*.json`).
+ * One entry of a sample diary catalog, the way the JSON assets state it
+ * (`app/src/lab/assets/sample_diaries_*.json`, shipped by the `lab` flavor only).
  *
  * The catalog says *when* an entry was written relative to the moment the samples are generated ([daysAgo],
  * [hour], [minute]) instead of naming a date, so a catalog never goes stale: generating it again next month still
@@ -18,11 +19,13 @@ import me.blog.korn123.easydiary.domain.model.TagRules
  * @property daysAgo how many days before the generating moment the entry belongs.
  * @property hour the hour of the day it was written at, in the device time zone.
  * @property minute the minute of that hour.
- * @property symbol the built-in symbol sequence the entry is stored with. The catalogs use only the symbols every
- * flavor ships (weather `1`-`5` and tasks `80`-`83`), so the icons draw in the FOSS build as well as in the GMS one.
+ * @property symbol the symbol sequence the entry is stored with. Every catalog uses the Leisure symbols of
+ * `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335`, `44`), which the `lab` flavor draws because it inherits
+ * `gmsProd`, for its thirty Leisure entries and the Task symbols (`80`-`83`) of `CommonSymbolItems` for its eight
+ * task entries.
  * @property weather the weather the entry describes, `sunny`/`partly-cloudy`/`rain`/`storm`/`snow` for a weather
- * symbol and an empty string for a task symbol. It is not stored: the screens show the symbol, and this field keeps
- * the catalog readable and lets the test check that the symbol and the weather the text talks about agree.
+ * symbol and an empty string for any other symbol. It is not stored: the screens show the symbol, and this field
+ * keeps the catalog readable and lets the test check that the symbol and the weather the text talks about agree.
  * @property tags the tag names the entry carries, cleaned by [TagRules] when it is written like any other tag.
  * @property isAllDay whether the entry is an 'All day' diary, which keeps its date instead of deriving it from the
  * written moment.
@@ -40,11 +43,28 @@ data class SampleDiarySpec(
 )
 
 /**
+ * One D-Day of a sample diary catalog, the way the JSON assets state it next to the diary entries.
+ *
+ * The target day is named relative to the day the samples are generated ([daysOffset]) instead of a date, so the
+ * D-Day cards of the dashboard show a mix of past (`D+`) and coming (`D-`) days whenever the catalog is generated.
+ *
+ * @property title the title the D-Day card is shown with.
+ * @property daysOffset how many days from the generating day the target day lies: negative for a past day (`D+`),
+ * positive for a coming day (`D-`), zero for the generating day itself (`D-Day`).
+ */
+data class SampleDDaySpec(
+    val title: String,
+    val daysOffset: Int,
+)
+
+/**
  * The catalogs the dev console offers, one per language the sample diaries are written in. The eleven languages are
  * the ones the Google Play store listing is localized into.
  *
  * They are assets rather than `strings.xml` resources: the sample bodies are paragraphs of prose, not a UI string
- * any screen looks up, and they are read once when the samples are generated.
+ * any screen looks up, and they are read once when the samples are generated. Every catalog holds the same
+ * [SampleDiaryCatalog.ENTRY_COUNT] entries and the same six sample D-Days on the same schedule, translated into
+ * its language, so switching the language keeps the charts identical.
  *
  * @property assetName the file under `assets/` that holds the catalog.
  * @property displayName the language name shown in the dev console card description.
@@ -69,11 +89,14 @@ enum class SampleDiaryLocale(
 }
 
 /**
- * The built-in symbols a catalog may use, and the weather each weather symbol stands for.
+ * The symbols a catalog may use, and the weather each weather symbol stands for.
  *
- * Only the symbols that every flavor ships are listed: the Weather and Tasks symbols of `CommonSymbolItems`, whose
- * labels are in the main `strings.xml`. A catalog written with, say, the food symbols would draw an icon in the GMS
- * build and fail to draw one in the FOSS build.
+ * [builtInSymbols] are the symbols every flavor ships: the Weather and Tasks symbols of `CommonSymbolItems`, whose
+ * labels are in the main `strings.xml`. Every catalog uses the Task symbols for its eight task entries next to its
+ * thirty Leisure entries; the weather symbols are no longer named by a catalog, but the parser still accepts one.
+ * [leisureSymbols] are the Leisure symbols of `GmsProdSymbolItems.LEISURE_ARRAY` (`300`-`335` and `44`), which the
+ * `lab` flavor draws because it inherits `gmsProd`. The catalogs ship in the `lab` flavor only, and a symbol outside
+ * both sets (for example the food symbols) is still rejected, because no catalog is written for it.
  */
 object SampleDiarySymbols {
     const val SUNNY = 1
@@ -86,6 +109,13 @@ object SampleDiarySymbols {
     const val TASK_DONE = 82
     const val TASK_CANCEL = 83
 
+    /** The Leisure tab sequence of the game pad icon, `DAILY_GAME_PAD` in `GmsProdSymbolItems.LEISURE_ARRAY`. */
+    const val LEISURE_GAME_PAD = 44
+
+    /** The first and last Leisure sequence: the grid runs from `LEISURE_PICNIC` (300) to `LEISURE_PLAYGROUND` (335). */
+    const val LEISURE_FIRST = 300
+    const val LEISURE_LAST = 335
+
     /** The weather of each weather symbol, as a catalog writes it in its `weather` field. */
     val weatherLabels: Map<Int, String> =
         mapOf(
@@ -96,15 +126,31 @@ object SampleDiarySymbols {
             SNOW to "snow",
         )
 
-    /** Every symbol a catalog may name, i.e. the weather and tasks arrays all flavors carry. */
-    val builtInSymbols: Set<Int> = weatherLabels.keys + setOf(TASK_TODO, TASK_DOING, TASK_DONE, TASK_CANCEL)
+    /** Every Task symbol `CommonSymbolItems` lists (`80`-`83`): Todo, Doing, Done and Cancel. */
+    val taskSymbols: Set<Int> = setOf(TASK_TODO, TASK_DOING, TASK_DONE, TASK_CANCEL)
+
+    /** Every symbol the weather and tasks arrays all flavors carry. */
+    val builtInSymbols: Set<Int> = weatherLabels.keys + taskSymbols
+
+    /** Every Leisure symbol `GmsProdSymbolItems.LEISURE_ARRAY` lists (`300`-`335`, `44`). */
+    val leisureSymbols: Set<Int> = (LEISURE_FIRST..LEISURE_LAST).toSet() + LEISURE_GAME_PAD
+
+    /** Every symbol a catalog may name: the built-in symbols plus the Leisure symbols the `lab` flavor draws. */
+    val supportedSymbols: Set<Int> = builtInSymbols + leisureSymbols
 
     /** True when [symbol] is a weather symbol, the ones a `weather` label belongs to. */
     fun isWeatherSymbol(symbol: Int): Boolean = weatherLabels.containsKey(symbol)
+
+    /** True when [symbol] is one of the Leisure symbols `GmsProdSymbolItems.LEISURE_ARRAY` lists. */
+    fun isLeisureSymbol(symbol: Int): Boolean = leisureSymbols.contains(symbol)
+
+    /** True when [symbol] is one of the Task symbols `CommonSymbolItems` lists. */
+    fun isTaskSymbol(symbol: Int): Boolean = taskSymbols.contains(symbol)
 }
 
 /**
- * Reads the sample diary catalogs of `assets/` and turns them into [SampleDiarySpec]s.
+ * Reads the sample diary catalogs of the `lab` flavor's assets and turns them into [SampleDiarySpec]s and
+ * [SampleDDaySpec]s.
  *
  * The JSON is read field by field with `JsonParser` instead of being bound to a data class by Gson's reflection:
  * the entries reach every build, including the minified one, and a reflection bound class would need keep rules of
@@ -114,8 +160,8 @@ object SampleDiarySymbols {
  * console reads it and `SampleDiaryCatalogTest` fails in CI, rather than writing half a set of samples.
  */
 object SampleDiaryCatalog {
-    /** How many entries each catalog holds. */
-    const val ENTRY_COUNT = 30
+    /** How many entries every catalog holds: its thirty Leisure entries plus eight Task symbol entries. */
+    const val ENTRY_COUNT = 38
 
     /** The catalog format this reader understands. */
     const val SUPPORTED_VERSION = 1
@@ -132,6 +178,11 @@ object SampleDiaryCatalog {
     private const val KEY_WEATHER = "weather"
     private const val KEY_TAGS = "tags"
     private const val KEY_ALL_DAY = "allDay"
+    private const val KEY_DDAYS = "ddays"
+    private const val KEY_DAYS_OFFSET = "daysOffset"
+
+    /** How far a sample D-Day may sit from the generating day, in days: ten years either way. */
+    private const val MAX_DAYS_OFFSET = 3650
 
     /** The catalog of [locale], read from the application assets. Call this from a worker thread. */
     fun load(
@@ -143,15 +194,31 @@ object SampleDiaryCatalog {
         }
 
     /**
+     * The sample D-Days of [locale], read from the application assets. Call this from a worker thread.
+     *
+     * Every shipped catalog carries six sample D-Days. The `ddays` array stays optional to the reader so a catalog
+     * without it lists no D-Days.
+     */
+    fun loadDDays(
+        context: Context,
+        locale: SampleDiaryLocale,
+    ): List<SampleDDaySpec> =
+        context.assets.open(locale.assetName).bufferedReader(Charsets.UTF_8).use { reader ->
+            parseDDays(reader.readText(), locale.assetName)
+        }
+
+    /**
      * Reads [json] into the entries it lists.
      *
      * @param source the name the catalog is reported by when it is malformed.
+     * @param expectedCount how many entries the catalog must list; every shipped catalog lists [ENTRY_COUNT].
      * @throws IllegalArgumentException when the catalog is not the supported format, when an entry misses a
-     * required field or holds a value the app cannot store, or when it does not list [ENTRY_COUNT] entries.
+     * required field or holds a value the app cannot store, or when it does not list [expectedCount] entries.
      */
     fun parse(
         json: String,
         source: String = "sample_diaries",
+        expectedCount: Int = ENTRY_COUNT,
     ): List<SampleDiarySpec> {
         val root = JsonParser.parseString(json)
         require(root.isJsonObject) { "$source: the catalog is not a JSON object" }
@@ -169,7 +236,7 @@ object SampleDiaryCatalog {
                 parseEntry(element, source, index)
             }
 
-        require(specs.size == ENTRY_COUNT) { "$source: expected $ENTRY_COUNT entries but found ${specs.size}" }
+        require(specs.size == expectedCount) { "$source: expected $expectedCount entries but found ${specs.size}" }
         require(specs.map { it.title }.toSet().size == specs.size) { "$source: entry titles are not unique" }
 
         return specs
@@ -198,7 +265,7 @@ object SampleDiaryCatalog {
         require(daysAgo >= 0) { "$where: daysAgo must not be negative" }
         require(hour in 0..23) { "$where: hour $hour is out of range" }
         require(minute in 0..59) { "$where: minute $minute is out of range" }
-        require(symbol in SampleDiarySymbols.builtInSymbols) { "$where: symbol $symbol is not a built-in symbol" }
+        require(symbol in SampleDiarySymbols.supportedSymbols) { "$where: symbol $symbol is not a supported symbol" }
         require(SampleDiarySymbols.weatherLabels[symbol].orEmpty() == weather) {
             "$where: symbol $symbol is not the weather '$weather'"
         }
@@ -219,6 +286,38 @@ object SampleDiaryCatalog {
             tags = tagNames,
             isAllDay = entry.get(KEY_ALL_DAY)?.takeIf { it.isJsonPrimitive }?.asBoolean ?: false,
         )
+    }
+
+    /**
+     * Reads the sample D-Days [json] lists under `ddays`.
+     *
+     * @param source the name the catalog is reported by when it is malformed.
+     * @return the D-Days in catalog order, empty when the catalog has no `ddays` array (no shipped catalog omits it).
+     * @throws IllegalArgumentException when `ddays` is present but is not an array, when a D-Day misses a field or
+     * holds a value the app cannot store, or when two D-Days share a title.
+     */
+    fun parseDDays(
+        json: String,
+        source: String = "sample_diaries",
+    ): List<SampleDDaySpec> {
+        val root = JsonParser.parseString(json)
+        require(root.isJsonObject) { "$source: the catalog is not a JSON object" }
+        val ddays = root.asJsonObject.get(KEY_DDAYS) ?: return emptyList()
+        require(ddays.isJsonArray) { "$source: ddays is not an array" }
+
+        val specs =
+            ddays.asJsonArray.mapIndexed { index, element ->
+                val where = "$source dday #${index + 1}"
+                require(element.isJsonObject) { "$where: not a JSON object" }
+                val entry = element.asJsonObject
+                val title = entry.stringOrNull(KEY_TITLE)?.takeIf { it.isNotBlank() } ?: throw IllegalArgumentException("$where: missing title")
+                val daysOffset = entry.intOrNull(KEY_DAYS_OFFSET) ?: throw IllegalArgumentException("$where: missing daysOffset")
+                require(daysOffset in -MAX_DAYS_OFFSET..MAX_DAYS_OFFSET) { "$where: daysOffset $daysOffset is out of range" }
+                SampleDDaySpec(title = title, daysOffset = daysOffset)
+            }
+
+        require(specs.map { it.title }.toSet().size == specs.size) { "$source: dday titles are not unique" }
+        return specs
     }
 
     /**

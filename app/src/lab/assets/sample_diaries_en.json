@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "locale": "en",
+  "description": "Catalog of the sample diaries and D-Days the lab-flavor dev console writes for 'Generate 38 English samples'. Dates are relative to the moment of generation (daysAgo / daysOffset), and symbol uses the lab flavor's Leisure symbols (300-335, 44) for 30 entries and the Task symbols (80-83) for 8 entries.",
+  "diaries": [
+    {
+      "title": "3 nights, 4 days — and the bag's not even half packed",
+      "contents": "## Trip packing checklist\n- [x] Charger, power bank, power strip\n- [x] Toiletries and basic meds\n- [x] Passport copy saved on my phone\n- [ ] Foldable umbrella (left it at the hotel last time)\n- [ ] Neck pillow\n\nWe haven't even left yet and I'm already this excited — pretty sure that's normal. I've already dropped pins on every good restaurant in the map app, and the problem is there are more than twenty of them. Can't hit them all in three nights. If I had to pick just one… I'll keep them all for now and agonize over it when I get there.",
+      "daysAgo": 0,
+      "hour": 7,
+      "minute": 10,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Two weeks to go, and the travel prep list is already long",
+      "contents": "## Before we leave\n- [x] Save the hotel address in my phone's map\n- [x] Keep the power bank and charger in one place\n- [ ] Ask the neighbor to water the plants\n- [ ] Weigh the bag once\n\nTwo weeks out and the list is already four lines long. Last trip I left my umbrella at the hotel and got rained on properly, but this time writing it down should make a difference, right? Knowing me, I'll look at the list and still pack only half the bag. Still, I crossed two off today, so I deserve a little credit.",
+      "daysAgo": 0,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A 30-minute morning walk, my feet volunteered first",
+      "contents": "In the morning I was going to start with coffee, then just put my shoes on instead. One loop around the neighborhood park turned out to be exactly thirty minutes. With earphones in and legs moving, all those little worries that had been rolling around my head all night drop off one by one. It's not about dieting, just clearing my head, and today the breeze was perfect. Not sure I'll manage it tomorrow, but for today, I did it.",
+      "daysAgo": 0,
+      "hour": 9,
+      "minute": 5,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "One round of the game turned into three hours",
+      "contents": "I pressed play meaning to do exactly one round after lunch, and the next thing I knew the clock was past three. I distinctly promised myself 'just clear this section and I'll quit,' and now I'm staring at the section after it. Whoever said games make time fly wasn't wrong. Still, I cleared a stage, so today counts for something. Tomorrow it's really just one round. For real.",
+      "daysAgo": 0,
+      "hour": 13,
+      "minute": 20,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A month-long book — I finally closed the last page today",
+      "contents": "I finally finished the book that's been sitting on my nightstand for a month. I lost count of how many times I closed it and opened it again, but the last chapter made the whole read worth it. There's a special charm in finishing a book and immediately wanting to read the first page again. Logging today's small achievement. Next book… I'll go to the bookstore and pick it by its cover first.",
+      "daysAgo": 1,
+      "hour": 21,
+      "minute": 30,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Reading"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Two buckets of popcorn and one movie: the perfect escape",
+      "contents": "I got to my favorite theater late and bought two buckets of popcorn at once. The film had me hooked from the trailers, and for two hours I didn't think about anything else — just the screen. Leaving with popcorn left over was a tiny regret, but my mood was lighter than it's been in ages. Is it just me who likes even the smell of a movie theater?",
+      "daysAgo": 2,
+      "hour": 19,
+      "minute": 40,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "5km in my running shoes, and the app remembers the record",
+      "contents": "I woke up early, so I put my running shoes on before I could think about it. Halfway through the 5k I wanted to walk twice, but today my feet just kept going. Checked the record: 20 seconds faster than last time. Such a tiny 20 seconds, so why does it feel this good? Tomorrow… tomorrow I'll stretch my legs first and decide after that.",
+      "daysAgo": 3,
+      "hour": 6,
+      "minute": 20,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Workout"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Family trip hotel booked — and this time I read the refund policy",
+      "contents": "We finally booked the hotel for the family trip. Last time I picked a place from the photos alone and was shocked by how small the room was, so this time I checked the review photos carefully. Bed size, parking, breakfast hours — all confirmed before pressing pay. I even read the refund policy to the end, so this time I'm at ease. Once the booking confirmation text came through, the trip felt real. Now all that's left is packing.",
+      "daysAgo": 3,
+      "hour": 19,
+      "minute": 5,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Family"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Two unread books — I've decided to finish them this week",
+      "contents": "## This week's reading list\n- [x] Read the first book up to chapter 3\n- [ ] Open the second book — start with the cover\n- [ ] Write a one-line review when I'm done\n\nThree books I bought at the bookstore are still piled on my desk. They look read, but honestly I haven't finished a single one. This week I'm picking just two to finish. Writing them down like homework makes me feel like I'd be losing out by not reading them. The trouble is, I also like putting off homework.",
+      "daysAgo": 4,
+      "hour": 9,
+      "minute": 10,
+      "symbol": 80,
+      "weather": "",
+      "tags": [
+        "Reading"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Picnic mat and a lunchbox: the chicken game with a pigeon",
+      "contents": "At lunch I spread out the mat and pulled out gimbap and fruit. But the moment I sat down, two pigeons took the spot right beside me. I told them with my eyes that I wasn't sharing a crumb, and the pigeon turned out to have more patience than me. In the end I surrendered a piece of gimbap and we made peace. Who knew gimbap tasted this good on a picnic mat? Next time I'm bringing mosquito repellent too.",
+      "daysAgo": 4,
+      "hour": 12,
+      "minute": 10,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Family",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Second hike — the gimbap on the summit was the best part",
+      "contents": "I picked a mountain near home and went up, and from the first stretch I was out of breath and stopped three times. At the top the wind swept across my sweat, and it couldn't have felt more refreshing. The gimbap from my backpack was honey-sweet, and someone joked that gimbap must be the real reason we climb. The way down was a battle with my knees, though. Next time the hiking poles are coming with me, no question.",
+      "daysAgo": 5,
+      "hour": 8,
+      "minute": 50,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Family"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Bike chain oiled and done — and now it runs quiet",
+      "contents": "Today I finally finished oiling the bike chain that I'd only half done yesterday. I greased the remaining stretch carefully and wiped off the excess with a cloth. My hands are covered in grease again, but for some reason my mood is clean. I rolled the bike a few laps out front and yesterday's stiff grinding sound had vanished as if it never existed. Now I only hear the wind.",
+      "daysAgo": 5,
+      "hour": 17,
+      "minute": 30,
+      "symbol": 82,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Midway through oiling the bike chain, and my hands are already a mess",
+      "contents": "Every time I rode the bike the chain made a stiff grinding noise, so I finally started oiling it. I put gloves on, took them off because they were uncomfortable, and from that moment my hands got greasier and greasier. Turning the chain one loop at a time and applying oil takes longer than I expected. I'm halfway done and taking a short break. I'll finish the other half tomorrow. Just thinking about my hands getting greasy again makes my fingertips feel gross already.",
+      "daysAgo": 6,
+      "hour": 10,
+      "minute": 5,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "20km ride, and the wind pushed from behind",
+      "contents": "In the afternoon I took the bike out and rode 20km along the river. The way out was a headwind and rough, but on the way back the wind pushed me from behind. I guess that's why round trips aren't as bad as they look. I also oiled the chain again, so today the bike had a good day too. Tomorrow my thighs will have something to say about it. Sorry, thighs.",
+      "daysAgo": 6,
+      "hour": 17,
+      "minute": 15,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Kid-watching diary from a park bench",
+      "contents": "I took the kid to the park and sat on a bench. The kid wasn't climbing the slide the usual way — they were going up it like a staircase, and I watched that for a solid thirty minutes. Nothing bad happened, so why did it feel so satisfying? An older lady sitting next to me and I bonded over 'kids really run on pure energy.' Then, right when it was time to go home, the kid lay flat on the ground and demanded more playtime.",
+      "daysAgo": 7,
+      "hour": 16,
+      "minute": 30,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Family",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Weekend hike canceled — the rain forecast got there first",
+      "contents": "We'd planned to hike this weekend, but the forecast delivered rain news first thing in the morning. I'd even dug out my hiking boots, but in the end I made up my mind to cancel. I did consider the romance of walking a mountain path in the rain, but slipping on a wet slope isn't romance. Instead I brewed a cup of hot tea at home and looked up the next hiking course. The mountain isn't going anywhere.",
+      "daysAgo": 7,
+      "hour": 18,
+      "minute": 40,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Sorting 300 photos from the last train trip — still at number 40",
+      "contents": "## Photo sorting progress\n- [x] Delete the blurry ones first\n- [x] Pick out the landscape shots\n- [ ] Choose the photos with people in them\n- [ ] Order prints\n\nI took a whopping 300 photos on last time's day-trip by train. Luckily half of them were blurry, so deleting took no time at all. The trouble is choosing from what's left. They all look good — throwing any away feels like a waste, and keeping them means the sorting never ends. I stopped around 40 today, and I have no idea how far I'll get tomorrow.",
+      "daysAgo": 8,
+      "hour": 11,
+      "minute": 20,
+      "symbol": 81,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A 15-minute nap after lunch — which was not actually 15 minutes",
+      "contents": "After lunch I sat down on the sofa for a second, and that was the start of my 15-minute nap. When I opened my eyes, an hour had gone by. They say naps only refresh you if they're short, but my naps never listen to the word 'short.' Still, that was my first proper nap in a week, so today is officially a recovery day. If I can't sleep tonight… well, that's tomorrow's problem.",
+      "daysAgo": 8,
+      "hour": 14,
+      "minute": 0,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Three hours at the fishing spot, and what I caught was a leaf",
+      "contents": "I got up before dawn, got ready, and sat down at the fishing spot. My float didn't move a hair on the calm water, and I just counted the fish the guy next to me was pulling in. In three hours, all that came to my rod was a single leaf and a plastic bag. Still, just sitting by the water emptied my head. Today I'm satisfied with the fact that I went fishing. Next time I want to write about a big catch, no excuses.",
+      "daysAgo": 9,
+      "hour": 10,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Late-night movie booking canceled — tonight the cinema is at home",
+      "contents": "I booked a late-night showing in advance, but by the time I got off work my body gave up first. So I canceled the booking. The cancellation fee stung a little, but thinking about heading out to the theater at eleven at night, it was the right call. Instead I pulled out my favorite snacks at home and put on whatever movie was on. Late-night cinema can wait for a day when I have energy to spare.",
+      "daysAgo": 9,
+      "hour": 22,
+      "minute": 15,
+      "symbol": 83,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Day trip by train — all you need is a window seat",
+      "contents": "I took the morning train to a small town and came back the same day. Sitting by the window watching the scenery slide past, I felt like a traveler without doing a thing. Once I arrived I wandered the market and walked the back alleys for a good while. I gave up on the famous restaurant with the long line, but the noodles at the shop next door were better anyway — I'd like to think so. Even running for the train on time, I felt relaxed.",
+      "daysAgo": 10,
+      "hour": 8,
+      "minute": 20,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Evening walk, earphones in, one loop around the neighborhood",
+      "contents": "After dinner I walked one loop around the neighborhood to help things settle. With my favorite playlist on, even the alley signs I usually walk right past caught my eye. Two new shops had opened, and I should drop into one next time. I didn't know a walk with no goal could feel this good. I'll keep today's step count a secret.",
+      "daysAgo": 11,
+      "hour": 20,
+      "minute": 10,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Reading at a café: 30 pages in two hours",
+      "contents": "A window seat was free, so I pulled out a book instead of my laptop. I sat for two hours over a single coffee, and through 30 pages the coffee only went down three sips. That's the state of my focus these days. Still, I found one line I loved and highlighted it. Some books only get read in cafés. At home I'd probably never open it, though.",
+      "daysAgo": 12,
+      "hour": 15,
+      "minute": 5,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Reading",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Day three of 10,000 steps — and 10,000 is farther than it sounds",
+      "contents": "Day three of the 10,000-step challenge. To hit the target I have to loop the neighborhood twice, and by the second lap my feet get bored before I do. Still, today I hit exactly 10,000. I didn't expect a number to feel this far away. Tomorrow I'll change the route and walk past a new park. A different view should make it less dull, right?",
+      "daysAgo": 29,
+      "hour": 18,
+      "minute": 45,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "One book in the travel bag, finished on the train",
+      "contents": "I always pack one book when I travel, and this time I finished it on the train. I've always thought **one good book for the train** was essential, but this trip I learned that **a neck pillow** changes your life too.\n\n> Half of a trip is decided by how you pack, and the other half by packing less, they say.\n\nThanks to that the bag got lighter, and on the way home I opened the finished book one more time. Next trip I might bring two.",
+      "daysAgo": 60,
+      "hour": 9,
+      "minute": 30,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Travel",
+        "Reading"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Three books from the bookstore — can I actually finish them?",
+      "contents": "## This month's reading recap\n- Favorite: a novel I finished in a single day\n- Disappointing: the one with the prettiest cover\n- Next goal: 30 pages every weekend\n\nOf the three books I bought at the bookstore, I've barely cracked open two. Buying them feels like having read them, which is why I keep buying — is that just me? Still, seeing them lined up on the shelf is oddly comforting. This month I'm setting a goal to finish all three. The start is always next week.",
+      "daysAgo": 90,
+      "hour": 11,
+      "minute": 25,
+      "symbol": 303,
+      "weather": "",
+      "tags": [
+        "Reading"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Late-night movie with three people in the audience, me included",
+      "contents": "I picked a late-night showing and went to the theater. There were only three of us in the screening room, including me, so it felt like a private rental. Being able to laugh out loud in a quiet theater was actually great. When the movie ended the streets were empty, and I quite liked that stillness too. Today I learned that late-night movies are quietly my thing.",
+      "daysAgo": 121,
+      "hour": 22,
+      "minute": 50,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Picnic supplies — I forget five things every single time",
+      "contents": "## Picnic checklist\n- [x] Picnic mat\n- [x] Gimbap ingredients\n- [x] Drinks\n- [ ] Wet wipes (always the number one thing forgotten)\n- [ ] Folding chair\n\nIt wasn't until I'd left the house that I realized I'd forgotten the wet wipes. Still, half the fun of a picnic is the getting-ready part. I rolled three lines of gimbap, and luckily there were leftovers to bring. Next time I'm hanging the checklist by the front door. I'll walk right past it without looking, of course.",
+      "daysAgo": 151,
+      "hour": 12,
+      "minute": 40,
+      "symbol": 300,
+      "weather": "",
+      "tags": [
+        "Family"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "First walk in new shoes — my feet hurt, my mood doesn't",
+      "contents": "I went out for a first walk in my new sneakers. My feet aren't used to them yet, so my heels hurt a little. Still, I liked the smell of new shoes and the way the soles gripped the ground, so I walked a bit farther than usual. Not far, just one loop around the neighborhood. Tomorrow I'm putting a bandage on those heels.",
+      "daysAgo": 182,
+      "hour": 7,
+      "minute": 30,
+      "symbol": 327,
+      "weather": "",
+      "tags": [
+        "Workout"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Cup noodles on the summit — maybe that's the real reason we climb",
+      "contents": "This time I tried a slightly higher mountain. Taking generous breaks along the way made it more manageable than I expected. Boiling water at the top and eating cup noodles — the taste is completely different from eating them at home. I hiked with family and we waited for each other's slower steps. On the way down, the hiking poles earned every bit of my gratitude.",
+      "daysAgo": 213,
+      "hour": 8,
+      "minute": 15,
+      "symbol": 302,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Family"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Putting the bike chain back on: greasy hands, proud heart",
+      "contents": "The bike was making a strange noise, so I took a look and the chain had come off. I went at it without gloves to prove I could, and my fingers ended up covered in grease. But once the chain was back on and the tires pumped up, the bike rolled like new. Rolling a few laps in the neighborhood bike lot doubled the satisfaction. Hand laundry is mandatory tonight.",
+      "daysAgo": 243,
+      "hour": 16,
+      "minute": 50,
+      "symbol": 330,
+      "weather": "",
+      "tags": [
+        "Workout",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Lying on the park grass looking at the sky: the best free meditation",
+      "contents": "I lay down on the park lawn without even a mat. I watched the clouds drift by for a long while and lost track of time. It's amazing how a completely free moment like that can make me feel so at ease. A dog next to me stared for a good while and then walked off. Next time I want to bring a book, read a little, and fall asleep.",
+      "daysAgo": 274,
+      "hour": 15,
+      "minute": 35,
+      "symbol": 305,
+      "weather": "",
+      "tags": [
+        "Daily",
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Dawn fishing attempt: no fish, two cups of coffee",
+      "contents": "I got up before sunrise and arrived at the fishing spot. The dawn air was so cold my hands went numb; only after two cups of coffee did I feel human again. My float didn't move at all, and the guy next to me kept reeling in fish after fish. I went home with an empty bucket, but the quiet water at dawn left quite an impression. Next time I'm sitting next to that guy.",
+      "daysAgo": 304,
+      "hour": 5,
+      "minute": 40,
+      "symbol": 306,
+      "weather": "",
+      "tags": [
+        "Hobby"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "A two-hour holiday afternoon nap — better than a trip",
+      "contents": "On a holiday afternoon with nothing planned, I drew the curtain and took a nap. After two solid hours I woke up feeling like the world had restarted. Everyone else goes traveling and camping, and I had a day with a two-hour nap that envied no trip. The late snack after waking up tasted unreasonably good. Next holiday: booked, confirmed.",
+      "daysAgo": 335,
+      "hour": 14,
+      "minute": 20,
+      "symbol": 304,
+      "weather": "",
+      "tags": [
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "I ran on this day last year too — records don't lie",
+      "contents": "I checked last year's entry for today and I'd gone for a morning run that day as well. Seeing the record there makes me think I'm not completely lacking in consistency. Though how many months were blank in between — that the record doesn't mention. Today I woke up ten minutes later than back then, but I'm lacing up again. Last year's me and today's me both did well.",
+      "daysAgo": 365,
+      "hour": 6,
+      "minute": 50,
+      "symbol": 325,
+      "weather": "",
+      "tags": [
+        "Workout"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "The trip from a year ago today — I opened the photo album again",
+      "contents": "I opened the photo album and there it was, the exact day a year ago when we set off on a trip. The bag in the photo was bigger than I remembered, and my face looked more excited than I remembered. I laughed for a while at whatever had made me so happy, and then the same feeling welled up and I laughed alone again. They say trips stay with you as memories, and I guess that's true. Time to plan the next one.",
+      "daysAgo": 365,
+      "hour": 7,
+      "minute": 35,
+      "symbol": 334,
+      "weather": "",
+      "tags": [
+        "Travel"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "The movie I watched a year ago today — I cried at the credits",
+      "contents": "A year ago today I watched a movie with the family. The one I picked had a somewhat heavy story, and it was amazing that the kid sat quietly through the whole thing. When the end credits rolled, my eyes stung without warning. On the way out we shared all kinds of thoughts about the film. Writing down that day's feelings again today.",
+      "daysAgo": 366,
+      "hour": 20,
+      "minute": 45,
+      "symbol": 301,
+      "weather": "",
+      "tags": [
+        "Family",
+        "Daily"
+      ],
+      "allDay": false
+    },
+    {
+      "title": "Last year's game today — I still want one more round",
+      "contents": "I found a screenshot of a game from this day last year. That day I took turns playing with the kid, and I remember how thrilled the kid was when I lost. Even now, whenever I open that game, my hands move before my head does. I didn't know a turn-taking game with family could eat up time like that. Tonight too, just one round… really, just one.",
+      "daysAgo": 366,
+      "hour": 23,
+      "minute": 10,
+      "symbol": 44,
+      "weather": "",
+      "tags": [
+        "Hobby",
+        "Family"
+      ],
+      "allDay": false
+    }
+  ],
+  "ddays": [
+    {
+      "title": "Family trip departs (bag half packed)",
+      "daysOffset": 14
+    },
+    {
+      "title": "Club hiking meetup",
+      "daysOffset": 45
+    },
+    {
+      "title": "Family picnic day",
+      "daysOffset": 0
+    },
+    {
+      "title": "Day I joined the running crew",
+      "daysOffset": -30
+    },
+    {
+      "title": "First time trying a hike",
+      "daysOffset": -100
+    },
+    {
+      "title": "20km ride anniversary",
+      "daysOffset": -365
+    }
+  ]
+}
