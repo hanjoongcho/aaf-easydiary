@@ -1100,6 +1100,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="permission_confirmation_dialog_message">Authorization is required to use Easy Diary.</string>
     <string name="google_drive_account_information_title">Linked Google account information</string>
     <string name="schedule_backup_gms_description">Diary backup (Google Drive)\nBacks up database files and attached photos to Google Drive according to the scheduled day and time, and provides the operation result as a notification message.</string>
+    <string name="schedule_calendar_sync_description">Sync Google Calendar\nA diary is automatically created using schedules within 3 months before and after today in Google Calendar. Previously synchronized schedules will not be created again.</string>
     <string name="google_drive_account_sign_in_title">Sign in with Google</string>
     <string name="google_drive_account_sign_in_description">Sign in to your Google account to back up and restore your diary using Google Drive or automatically create a diary using Google Calendar events.</string>
     <string name="schedule_gms_error_title">Waiting for scheduled work</string>

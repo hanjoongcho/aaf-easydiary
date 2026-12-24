@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">Для использования Easy Diary требуется авторизация.</string>
     <string name="google_drive_account_information_title">Информация о связанной учётной записи Google</string>
     <string name="schedule_backup_gms_description">Резервное копирование дневника (Google Диск)\nПри регистрации расписания выполняется резервное копирование файлов базы данных и прикреплённых фотографий на Google Диск в соответствии с установленным днём и временем, результат операции отобразится в виде уведомления.</string>
+    <string name="schedule_calendar_sync_description">Синхронизация с Календарем Google\nДневник автоматически создается на основе событий Календаря Google за 3 месяца до и после сегодняшнего дня. Уже синхронизированные события повторно не создаются.</string>
     <string name="google_drive_account_sign_in_title">Связать учётную запись Google Диска</string>
     <string name="google_drive_account_sign_in_description">Подключите свою учётную запись к Google Диску для удобного резервного копирования данных дневника.</string>
     <string name="schedule_gms_error_title">Ожидание работы расписания</string>

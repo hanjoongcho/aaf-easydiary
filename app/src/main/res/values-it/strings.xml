@@ -1100,6 +1100,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="permission_confirmation_dialog_message">È richiesta l\'autorizzazione per utilizzare Easy Diary.</string>
     <string name="google_drive_account_information_title">Informazioni account Google associato</string>
     <string name="schedule_backup_gms_description">Backup del diario (Google Drive)\nPianificando questa attività verrà eseguito il backup dei file di database e delle foto allegate su Google Drive nella data e orario selezionati e verrà inviato un messaggio di notifica al termine dell\'operazione.</string>
+    <string name="schedule_calendar_sync_description">Sincronizza Google Calendar\nUn diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
     <string name="google_drive_account_sign_in_title">Collega account Google Drive</string>
     <string name="google_drive_account_sign_in_description">Collega il tuo account a Google Drive per eseguire comodamente il backup del diario.</string>
     <string name="schedule_gms_error_title">Attività pianificata in attesa</string>

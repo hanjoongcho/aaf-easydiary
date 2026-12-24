@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">使用Easy Diary须经授权。</string>
     <string name="google_drive_account_information_title">链接的Google帐户资料</string>
     <string name="schedule_backup_gms_description">日记备份(Google Drive)\n根据时间表设定的日期和时间，备份数据库文件和附加照片到Google Drive，并以通知消息的形式提供操作结果。</string>
+    <string name="schedule_calendar_sync_description">同步 Google 日历\n使用 Google 日历中今天前后 3 个月内的日程自动创建日记。已经同步过的日程将不会重复创建。</string>
     <string name="google_drive_account_sign_in_title">链接Google Drive帐户</string>
     <string name="google_drive_account_sign_in_description">登录您的 Google 账号，使用 Google Drive 备份和恢复日记，或使用 Google 日历活动自动创建日记。</string>
     <string name="schedule_gms_error_title">等待预定的工作</string>

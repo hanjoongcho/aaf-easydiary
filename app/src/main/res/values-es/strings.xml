@@ -1100,6 +1100,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="permission_confirmation_dialog_message">Se requiere autorización para usar Easy Diary.</string>
     <string name="google_drive_account_information_title">Información de la cuenta de Google vinculada</string>
     <string name="schedule_backup_gms_description">Copia de seguridad del diario (Google Drive)\nEl registro de la programación hace una copia de seguridad de los archivos de la base de datos y las fotos adjuntas en Google Drive de acuerdo con el día y la hora establecidos y proporciona el resultado de la operación como un mensaje de notificación.</string>
+    <string name="schedule_calendar_sync_description">Sincronizar Google Calendar\nSe crea automáticamente un diario utilizando los eventos de Google Calendar dentro de los 3 meses anteriores y posteriores a hoy. Los eventos ya sincronizados no se crearán de nuevo.</string>
     <string name="google_drive_account_sign_in_title">Vincular cuenta de Google Drive</string>
     <string name="google_drive_account_sign_in_description">Conecte su cuenta a Google Drive para una fácil copia de seguridad de los datos del diario.</string>
     <string name="schedule_gms_error_title">Esperando trabajo programado</string>

@@ -1100,6 +1100,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="permission_confirmation_dialog_message">Une autorisation est nécessaire pour utiliser Easy Diary.</string>
     <string name="google_drive_account_information_title">Informations liées au compte Google</string>
     <string name="schedule_backup_gms_description">Diary backup (Google Drive)\nRegistering the schedule backs up the database files and attached photos to the Google Drive according to the set day and time and provides the result of the operation as a notification message.</string>
+    <string name="schedule_calendar_sync_description">Synchroniser Google Agenda\nUn journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
     <string name="google_drive_account_sign_in_title">Lier le compte à Google Drive</string>
     <string name="google_drive_account_sign_in_description">Connecter votre compte à Google Drive pour une sauvegarde simplifiée des données du journal.</string>
     <string name="schedule_gms_error_title">Waiting for scheduled work</string>

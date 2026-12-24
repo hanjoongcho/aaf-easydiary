@@ -1100,6 +1100,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="permission_confirmation_dialog_message">Für die Verwendung von Easy Diary ist eine Autorisierung erforderlich.</string>
     <string name="google_drive_account_information_title">Verknüpfte Google-Kontoinformationen</string>
     <string name="schedule_backup_gms_description">Tagebuch-Backup (Google Drive) Durch die Registrierung des Zeitplans werden die Datenbankdateien und die angehängten Fotos auf dem Google Drive entsprechend dem festgelegten Tag und der Uhrzeit gesichert und das Ergebnis des Vorgangs als Benachrichtigung bereitgestellt.</string>
+    <string name="schedule_calendar_sync_description">Google Kalender synchronisieren\nEin Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt, die innerhalb von 3 Monaten vor und nach heute liegen. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
     <string name="google_drive_account_sign_in_title">Link Google Drive-Konto</string>
     <string name="google_drive_account_sign_in_description">Verbinden Sie Ihr Konto mit Google Drive für eine einfache Tagebuchdatensicherung.</string>
     <string name="schedule_gms_error_title">Warten auf geplante Arbeiten</string>

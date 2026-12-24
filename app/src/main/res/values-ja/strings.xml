@@ -1100,6 +1100,7 @@
     <string name="permission_confirmation_dialog_message">Easy Diaryを使用するには認証が必要です。</string>
     <string name="google_drive_account_information_title">Googleのドライブ連動アカウント情報</string>
     <string name="schedule_backup_gms_description">ダイアリーのバックアップ (Google Drive)\nスケジュールを登録すると、設定された日付と時間に合わせて、添付された写真とデータベースファイルをGoogleドライブにバックアップし、作業結果を通知メッセージで提供します。</string>
+    <string name="schedule_calendar_sync_description">Googleカレンダーの同期\nGoogleカレンダーの今日から前後3か月間の予定をもとに、日記を自動的に作成します。すでに同期済みの予定は重複して作成されません。</string>
     <string name="google_drive_account_sign_in_title">Googleアカウントのリンク</string>
     <string name="google_drive_account_sign_in_description">Google アカウントにサインインして、Google ドライブを使用して日記をバックアップおよび復元したり、Google カレンダーのイベントを使用して日記を自動的に作成したりできます。</string>
     <string name="schedule_gms_error_title">スケジュール作業待機中</string>

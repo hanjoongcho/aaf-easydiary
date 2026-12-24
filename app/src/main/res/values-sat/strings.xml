@@ -1100,6 +1100,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="permission_confirmation_dialog_message">Easy Diary ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱷᱚᱨᱟᱭᱡᱮᱥᱚᱱ ᱫᱚᱨᱠᱟᱨ ᱾</string>
     <string name="google_drive_account_information_title">ᱡᱩᱲᱟᱹᱣ ᱟᱠᱟᱱᱟ Google ᱠᱷᱟᱛᱟ ᱵᱤᱵᱨᱚᱬ</string>
     <string name="schedule_backup_gms_description">ᱰᱟᱭᱨᱤ ᱵᱮᱠᱟᱹᱯ(Google Drive)\nᱥᱮᱰᱭᱩᱞ ᱵᱮᱠᱟᱹᱯ ᱠᱚ ᱰᱟᱴᱟᱵᱮᱥ ᱨᱮᱫ ᱟᱨ ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨ ᱠᱚ Google Drive ᱨᱮ ᱨᱮᱡᱤᱥᱴᱚᱨ ᱟᱭ ᱚᱠᱟ ᱫᱚ ᱥᱮᱴ ᱟᱠᱟᱱᱟ ᱫᱤᱱ ᱟᱨ ᱚᱠᱛᱚ ᱦᱤᱥᱟᱹᱵ ᱨᱮ ᱠᱟᱹᱢᱤᱟᱭ ᱟᱨ ᱛᱮᱞᱟ ᱫᱚ ᱱᱚᱴᱤᱯᱷᱤᱠᱮᱥᱚᱱ ᱠᱷᱚᱵᱚᱨ ᱛᱮ ᱮᱛᱞᱟᱭ ᱢᱮᱟᱭ ᱾</string>
+    <string name="schedule_calendar_sync_description">Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ\nᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱨᱮ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱓ ᱪᱟᱸᱫᱚ ᱞᱟᱦᱟ ᱟᱨ ᱓ ᱪᱟᱸᱫᱚ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱹᱭᱩᱨᱢᱤᱫ ᱟᱠᱟᱱ ᱥᱮᱰᱭᱩᱞ ᱫᱚ ᱟᱨ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
     <string name="google_drive_account_sign_in_title">Google Drive ᱠᱷᱟᱛᱟ ᱞᱤᱸᱠ ᱢᱮ</string>
     <string name="google_drive_account_sign_in_description">easy diary ᱰᱟᱴᱟ ᱵᱮᱠᱟᱹᱯ ᱞᱟᱜᱤᱫ ᱟᱢᱟᱜ Google Drive ᱠᱷᱟᱛᱟ ᱡᱩᱲᱟᱹᱣ ᱛᱟᱢ ᱾</string>
     <string name="schedule_gms_error_title">ᱥᱮᱰᱭᱩᱞ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱸᱜᱤ</string>
