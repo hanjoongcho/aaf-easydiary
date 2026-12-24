@@ -14,6 +14,7 @@ import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.adapters.GalleryAdapter
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.repository.DiaryRepository
+import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -58,6 +59,8 @@ class GalleryViewPagerViewModel @Inject constructor(
             val photoDirectory =
                 File(EasyDiaryUtils.getApplicationDataDirectory(getApplication()) + DIARY_PHOTO_DIRECTORY)
             val files = photoDirectory.listFiles() ?: return@withContext emptyList()
+            // Keep the same filter as GalleryActivity so pager positions match the gallery grid.
+            val includeUnlinked = getApplication<Application>().config.visibleUnlinkedPhotos
 
             val diaryMap = mutableMapOf<String, Diary>()
             diaryRepository
@@ -79,8 +82,11 @@ class GalleryViewPagerViewModel @Inject constructor(
                     val diary = diaryMap[file.name]
                     GalleryAdapter.AttachedPhoto(file, false, diary)
                 }
+                .filter { item -> includeUnlinked || item.diary != null }
                 .sortedByDescending { item ->
-                    item.diary?.currentTimeMillis ?: 0
+                    // Same fallback as DiaryViewModel: java.io.File exposes no creation time,
+                    // so unlinked photos are ordered by lastModified().
+                    item.diary?.currentTimeMillis ?: item.file.lastModified()
                 }
         }
 }
