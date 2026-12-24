@@ -548,5 +548,28 @@
       "title": "20公里騎行紀念日",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 寫日記",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Google Drive 自動備份",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 每週六將全部檔案加密備份",
+      "isEnabled": false
+    }
   ]
 }

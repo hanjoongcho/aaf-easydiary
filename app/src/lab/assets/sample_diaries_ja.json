@@ -548,5 +548,28 @@
       "title": "20kmライド記念日",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 日記を書く",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Google Drive 自動バックアップ",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 毎週土曜日に全ファイルを暗号化してバックアップ",
+      "isEnabled": false
+    }
   ]
 }

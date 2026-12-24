@@ -9,10 +9,13 @@ import java.util.UUID
 import kotlin.random.Random
 import kotlinx.coroutines.flow.first
 import me.blog.korn123.easydiary.BuildConfig
+import me.blog.korn123.easydiary.domain.model.Alarm
 import me.blog.korn123.easydiary.domain.model.DDay
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.domain.model.PhotoUri
 import me.blog.korn123.easydiary.domain.model.Tag
+import me.blog.korn123.easydiary.extensions.alarmRepository
+import me.blog.korn123.easydiary.extensions.cancelAlarmClock
 import me.blog.korn123.easydiary.extensions.dDayRepository
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.getSharedPrefs
@@ -48,6 +51,13 @@ import me.blog.korn123.easydiary.utils.EasyDiaryUtils
  * seeding inserted are recorded too ([KEY_SAMPLE_DDAY_IDS]) and [deleteSamples] removes only those, so a D-Day the
  * user made is never touched.
  *
+ * The same goes for the sample schedules ([SampleScheduleSpec]) the catalog lists: [generate] inserts them as ordinary
+ * `Alarm` rows, switched off, under the smallest ids no stored alarm uses (the slot the schedule page gives a new
+ * schedule), so a sample schedule never replaces a schedule the user saved. Because every one of them is off, writing
+ * the samples registers no live alarm and starts no backup. The ids the seeding inserted are recorded
+ * ([KEY_SAMPLE_ALARM_IDS]), and [deleteSamples] cancels and removes only those rows, so a schedule the user made is
+ * never touched.
+ *
  * Call the methods from a worker thread: they read the assets and write the database.
  *
  * The record lives in the app preferences, so wiping the settings forgets which entries came from a sample run. The
@@ -64,6 +74,7 @@ class SampleDiarySeeder(
         val removedBeforeGenerate: Int,
         val photosAttached: Int = 0,
         val ddaysInserted: Int = 0,
+        val schedulesInserted: Int = 0,
     )
 
     /** What [deleteSamples] removed. */
@@ -73,6 +84,7 @@ class SampleDiarySeeder(
         val keptTags: Int,
         val removedPhotos: Int = 0,
         val deletedDDays: Int = 0,
+        val deletedAlarms: Int = 0,
     )
 
     /** The number of entries an earlier run wrote that are still in the database. */
@@ -82,6 +94,12 @@ class SampleDiarySeeder(
     suspend fun recordedDDayCount(): Int {
         val storedIds = context.dDayRepository.getAllDDays().map { it.id }.toSet()
         return recordedDDayIds().count { id -> id in storedIds }
+    }
+
+    /** The number of schedules an earlier run wrote that are still in the database. */
+    suspend fun recordedAlarmCount(): Int {
+        val storedIds = context.alarmRepository.getAllAlarms().map { it.alarmId }.toSet()
+        return recordedAlarmIds().count { id -> id in storedIds }
     }
 
     /**
@@ -103,6 +121,7 @@ class SampleDiarySeeder(
         val removed = if (replaceExisting) deleteSamples().deletedDiaries else 0
         val specs = SampleDiaryCatalog.load(context, locale)
         val ddaySpecs = SampleDiaryCatalog.loadDDays(context, locale)
+        val scheduleSpecs = SampleDiaryCatalog.loadSchedules(context, locale)
         val tagIdsBefore = context.tagRepository.getAllTags().map { it.tagId }.toSet()
         val now = ZonedDateTime.now()
         val photoSelections =
@@ -116,9 +135,11 @@ class SampleDiarySeeder(
                 spec.title to now.toLocalDate().plusDays(spec.daysOffset.toLong()).atStartOfDay(now.zone).toInstant().toEpochMilli()
             }
         val ddayIdsBefore = context.dDayRepository.getAllDDays().map { it.id }.toSet()
+        val alarmIds = nextFreeAlarmIds(context.alarmRepository.getAllAlarms().map { it.alarmId }.toSet(), scheduleSpecs.size)
 
         val writtenIds = mutableListOf<Long>()
         val writtenPhotos = mutableListOf<String>()
+        val writtenAlarmIds = mutableListOf<Int>()
         try {
             specs.forEachIndexed { index, spec ->
                 val photos = mutableListOf<PhotoUri>()
@@ -143,11 +164,29 @@ class SampleDiarySeeder(
             ddayTargets.forEach { (title, targetTimeStamp) ->
                 context.dDayRepository.insertDDay(DDay(targetTimeStamp = targetTimeStamp, title = title))
             }
+            // Every cataloged schedule is switched off (parseSchedules rejects an enabled one), so writing them
+            // registers no live alarm and starts no backup. The schedule page shows them as they are.
+            scheduleSpecs.zip(alarmIds).forEach { (spec, alarmId) ->
+                context.alarmRepository.insertAlarm(
+                    Alarm(
+                        alarmId = alarmId,
+                        timeInMinutes = spec.timeInMinutes,
+                        days = spec.days,
+                        isEnabled = spec.isEnabled,
+                        label = spec.label,
+                        workMode = spec.workMode,
+                    ),
+                )
+                writtenAlarmIds += alarmId
+            }
         } catch (e: Exception) {
             // The copies and D-Days of this run are not on the record yet, so remove them before the failure is reported.
             writtenPhotos.forEach { fileName -> deleteSamplePhotoFile(fileName) }
             runCatching {
                 writtenDDays(ddayIdsBefore, ddayTargets).forEach { dDay -> context.dDayRepository.deleteDDayById(dDay.id) }
+            }
+            runCatching {
+                writtenAlarmIds.forEach { alarmId -> context.alarmRepository.deleteAlarmById(alarmId) }
             }
             throw e
         }
@@ -164,6 +203,7 @@ class SampleDiarySeeder(
             tagIds = recordedTagIds() + createdTagIds,
             photoFiles = recordedPhotoFiles() + writtenPhotos,
             dDayIds = recordedDDayIds() + writtenDDayIds,
+            alarmIds = recordedAlarmIds() + writtenAlarmIds,
         )
 
         return SeedResult(
@@ -172,6 +212,7 @@ class SampleDiarySeeder(
             removedBeforeGenerate = removed,
             photosAttached = writtenPhotos.size,
             ddaysInserted = writtenDDayIds.size,
+            schedulesInserted = writtenAlarmIds.size,
         )
     }
 
@@ -235,12 +276,30 @@ class SampleDiarySeeder(
                 .map { it.id }
                 .filter { id -> id in recordedDDayIds }
 
+        // A sample schedule the user switched on has a registered alarm clock behind it; cancel it before the row
+        // goes, so the system is not left with an alarm that points at a schedule that no longer exists.
+        val recordedAlarmIds = recordedAlarmIds()
+        var deletedAlarms = 0
+        context.alarmRepository.getAllAlarms().forEach { alarm ->
+            if (alarm.alarmId in recordedAlarmIds) {
+                runCatching { context.cancelAlarmClock(alarm) }
+                context.alarmRepository.deleteAlarmById(alarm.alarmId)
+                deletedAlarms++
+            }
+        }
+        val keptAlarmIds =
+            context.alarmRepository
+                .getAllAlarms()
+                .map { it.alarmId }
+                .filter { id -> id in recordedAlarmIds }
+
         // Only what could not be removed stays on the record, so a later press still removes it.
         recordSamples(
             diaryIds = recordedDiaryIds.filter { id -> context.diaryRepository.getDiaryById(id) != null },
             tagIds = recordedTagIds.filter { id -> tagUseCount[id]?.let { it > 0 } ?: false },
             photoFiles = keptPhotoFiles,
             dDayIds = keptDDayIds,
+            alarmIds = keptAlarmIds,
         )
         return DeleteResult(
             deletedDiaries = deleted,
@@ -248,6 +307,7 @@ class SampleDiarySeeder(
             keptTags = keptTags,
             removedPhotos = removedPhotos,
             deletedDDays = deletedDDays,
+            deletedAlarms = deletedAlarms,
         )
     }
 
@@ -256,6 +316,27 @@ class SampleDiarySeeder(
     private fun recordedTagIds(): List<Long> = readIds(KEY_SAMPLE_TAG_IDS)
 
     private fun recordedDDayIds(): List<Int> = readIds(KEY_SAMPLE_DDAY_IDS).map { id -> id.toInt() }
+
+    private fun recordedAlarmIds(): List<Int> = readIds(KEY_SAMPLE_ALARM_IDS).map { id -> id.toInt() }
+
+    /**
+     * The ids [count] sample schedules are stored with: the smallest positive ids no stored alarm uses, the same slot
+     * the schedule page gives a new schedule. A sample schedule therefore never takes the id of a schedule the user
+     * saved, and the schedule page lists the samples after the schedules already there.
+     */
+    private fun nextFreeAlarmIds(
+        usedIds: Set<Int>,
+        count: Int,
+    ): List<Int> {
+        val used = usedIds.toMutableSet()
+        val ids = mutableListOf<Int>()
+        var candidate = 1
+        while (ids.size < count) {
+            if (used.add(candidate)) ids += candidate
+            candidate++
+        }
+        return ids
+    }
 
     private fun recordedPhotoFiles(): List<String> =
         context
@@ -350,12 +431,14 @@ class SampleDiarySeeder(
         tagIds: List<Long>,
         photoFiles: List<String>,
         dDayIds: List<Int>,
+        alarmIds: List<Int>,
     ) {
         context.getSharedPrefs().edit {
             putString(KEY_SAMPLE_DIARY_IDS, diaryIds.distinct().joinToString(SEPARATOR))
             putString(KEY_SAMPLE_TAG_IDS, tagIds.distinct().joinToString(SEPARATOR))
             putString(KEY_SAMPLE_PHOTO_FILES, photoFiles.distinct().joinToString(SEPARATOR))
             putString(KEY_SAMPLE_DDAY_IDS, dDayIds.distinct().joinToString(SEPARATOR))
+            putString(KEY_SAMPLE_ALARM_IDS, alarmIds.distinct().joinToString(SEPARATOR))
         }
     }
 
@@ -371,6 +454,9 @@ class SampleDiarySeeder(
 
         /** The preference that holds the ids of the D-Day rows the sample seeding inserted. */
         const val KEY_SAMPLE_DDAY_IDS = "setting_dev_sample_dday_ids"
+
+        /** The preference that holds the ids of the schedule rows the sample seeding inserted. */
+        const val KEY_SAMPLE_ALARM_IDS = "setting_dev_sample_alarm_ids"
 
         /** The asset folder the `lab` flavor ships the sample photos in. */
         const val SAMPLE_PHOTO_ASSET_DIRECTORY = "sample_photos"

@@ -548,5 +548,28 @@
       "title": "Годовщина 20-километровой поездки",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 Запись в дневник",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Автобэкап (Google Диск)",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 По субботам — полный зашифрованный бэкап",
+      "isEnabled": false
+    }
   ]
 }

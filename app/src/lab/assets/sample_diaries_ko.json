@@ -548,5 +548,28 @@
       "title": "20km 라이딩 기념일",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 다이어리 쓰기",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 구글드라이브 자동백업",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 토요일마다 전체파일 암호화해서 백업하기",
+      "isEnabled": false
+    }
   ]
 }

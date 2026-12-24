@@ -548,5 +548,28 @@
       "title": "20 किमी राइड की सालगिरह",
       "daysOffset": -365
     }
+  ],
+  "schedules": [
+    {
+      "timeInMinutes": 0,
+      "days": 71,
+      "workMode": 0,
+      "label": "📒 डायरी लिखना",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 1320,
+      "days": 127,
+      "workMode": 1,
+      "label": "💾 Google ड्राइव ऑटो बैकअप",
+      "isEnabled": false
+    },
+    {
+      "timeInMinutes": 0,
+      "days": 32,
+      "workMode": 4,
+      "label": "🔐 हर शनिवार सभी फ़ाइलें एन्क्रिप्ट कर बैकअप",
+      "isEnabled": false
+    }
   ]
 }
