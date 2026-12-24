@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">Animierte GIFs können nicht zugeschnitten werden.</string>
     <string name="photo_crop_failed">Das Foto konnte nicht zugeschnitten werden.</string>
     <string name="photo_crop_hint">Ziehe die Ecken, um den Bereich anzupassen.</string>
+    <string name="photo_crop_rotate">Drehen</string>
     <string name="preferences_category_backup_restore_device">Sicherung und Wiederherstellung von Anwendungen</string>
     <string name="preferences_category_backup_restore_device_sub">Gerätespeicherung</string>
     <string name="export_realm_title">Tagebuch sichern</string>

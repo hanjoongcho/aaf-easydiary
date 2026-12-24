@@ -68,8 +68,8 @@ class PhotoViewPagerActivity : EasyDiaryComposeBaseActivity() {
                     onCropCancel = {
                         photoViewPagerViewModel.cancelCrop()
                     },
-                    onCropApply = { crop ->
-                        photoViewPagerViewModel.applyCrop(crop) { success ->
+                    onCropApply = { crop, rotationDegrees ->
+                        photoViewPagerViewModel.applyCrop(crop, rotationDegrees) { success ->
                             if (!success) makeToast(getString(R.string.photo_crop_failed))
                         }
                     },

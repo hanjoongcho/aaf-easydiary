@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">Animated GIFs cannot be cropped.</string>
     <string name="photo_crop_failed">Could not crop the photo.</string>
     <string name="photo_crop_hint">Drag the corners to adjust the crop area.</string>
+    <string name="photo_crop_rotate">Rotate</string>
     <string name="preferences_category_backup_restore_device">Backup and Restore</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>
     <string name="export_realm_title">Backup diary</string>

@@ -163,8 +163,9 @@ class PhotoViewPagerViewModel
         }
 
         /**
-         * Cuts [crop] out of the full resolution photo of the open crop session, writes it to a new diary photo file
-         * and shows it in the viewer right away.
+         * Turns the full resolution photo of the open crop session clockwise by [rotationDegrees], cuts [crop]
+         * (normalized on the turned picture) out of it, writes the result to a new diary photo file and shows it in
+         * the viewer right away.
          *
          * The original file is left untouched: canceling the diary edit never loses the photo. The new path replaces
          * the photo in [PhotoViewPagerUiState.photoUris] so the viewer shows the cropped picture at once, and
@@ -174,6 +175,7 @@ class PhotoViewPagerViewModel
          */
         fun applyCrop(
             crop: NormalizedCropRect,
+            rotationDegrees: Int,
             onResult: (Boolean) -> Unit,
         ) {
             val state = _uiState.value
@@ -194,7 +196,7 @@ class PhotoViewPagerViewModel
                 val saved =
                     withContext(Dispatchers.IO) {
                         try {
-                            val mimeType = AttachedPhotoCropper.cropAndSave(sourceFile, destFile, crop)
+                            val mimeType = AttachedPhotoCropper.cropAndSave(sourceFile, destFile, crop, rotationDegrees)
                             PhotoUri(photoUri = FILE_URI_PREFIX + destFile.absolutePath, mimeType = mimeType)
                         } catch (e: kotlinx.coroutines.CancellationException) {
                             destFile.delete()

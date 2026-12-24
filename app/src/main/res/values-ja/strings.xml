@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">アニメーション GIF は切り抜けません。</string>
     <string name="photo_crop_failed">写真を切り抜けませんでした。</string>
     <string name="photo_crop_hint">角をドラッグして範囲を調整してください。</string>
+    <string name="photo_crop_rotate">回転</string>
     <string name="preferences_category_backup_restore_device">バックアップとリストア</string>
     <string name="preferences_category_backup_restore_device_sub">Device Storage</string>
     <string name="export_realm_title">日記をバックアップする</string>

@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">Анимированные GIF-файлы нельзя обрезать.</string>
     <string name="photo_crop_failed">Не удалось обрезать фото.</string>
     <string name="photo_crop_hint">Перетаскивайте углы, чтобы изменить область.</string>
+    <string name="photo_crop_rotate">Повернуть</string>
     <string name="preferences_category_backup_restore_device">Резервное Копирование и Восстановление приложения</string>
     <string name="preferences_category_backup_restore_device_sub">Память Телефона</string>
     <string name="export_realm_title">Резервное копирование дневника</string>

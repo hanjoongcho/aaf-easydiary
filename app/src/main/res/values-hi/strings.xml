@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">एनिमेटेड GIF को क्रॉप नहीं किया जा सकता।</string>
     <string name="photo_crop_failed">फ़ोटो क्रॉप नहीं की जा सकी।</string>
     <string name="photo_crop_hint">क्षेत्र समायोजित करने के लिए कोनों को खींचें।</string>
+    <string name="photo_crop_rotate">घुमाएँ</string>
     <string name="preferences_category_backup_restore_device">एप्लिकेशन बैकअप और पुनर्स्थापित करें</string>
     <string name="preferences_category_backup_restore_device_sub">डिवाइस स्टोरेज</string>
     <string name="export_realm_title">बैकअप डायरी</string>

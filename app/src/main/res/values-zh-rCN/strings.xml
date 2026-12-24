@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">动态 GIF 无法裁剪。</string>
     <string name="photo_crop_failed">无法裁剪照片。</string>
     <string name="photo_crop_hint">拖动角点调整裁剪区域。</string>
+    <string name="photo_crop_rotate">旋转</string>
     <string name="preferences_category_backup_restore_device">应用备份及还原</string>
     <string name="preferences_category_backup_restore_device_sub">设备储存</string>
     <string name="export_realm_title">备份日记</string>

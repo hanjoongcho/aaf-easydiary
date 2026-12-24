@@ -1005,6 +1005,7 @@
     <string name="photo_crop_gif_unsupported">Los GIF animados no se pueden recortar.</string>
     <string name="photo_crop_failed">No se pudo recortar la foto.</string>
     <string name="photo_crop_hint">Arrastra las esquinas para ajustar el área.</string>
+    <string name="photo_crop_rotate">Girar</string>
     <string name="preferences_category_backup_restore_device">Copia de seguridad y restauración de aplicaciones</string>
     <string name="preferences_category_backup_restore_device_sub">Almacenamiento del dispositivo</string>
     <string name="export_realm_title">Diario de respaldo</string>

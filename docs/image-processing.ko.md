@@ -2,7 +2,7 @@
 
 **한국어** · [English](image-processing.en.md)
 
-이 문서는 앱이 사진을 처리하는 방식 — **커스텀 심벌**로 저장하는 이미지와 **첨부 일기 사진**(첨부 시점과 편집기 보기 화면의 자르기) — 의 정본(SSOT)입니다. 각 경로가 따르는 크기, 샘플링, EXIF 방향, 포맷, 비파괴 규칙과 그 규칙을 소유한 소스 파일을 함께 기록합니다.
+이 문서는 앱이 사진을 처리하는 방식 — **커스텀 심벌**로 저장하는 이미지와 **첨부 일기 사진**(첨부 시점, 자르기, 90° 회전) — 의 정본(SSOT)입니다. 각 경로가 따르는 크기, 샘플링, EXIF 방향, 포맷, 비파괴 규칙과 그 규칙을 소유한 소스 파일을 함께 기록합니다.
 
 ## 목차
 
@@ -49,11 +49,12 @@
 | 규칙 | 값 |
 | --- | --- |
 | 자르기 버튼이 나오는 곳 | 편집기의 전체 화면 보기(`BaseDiaryEditingActivity.openPhotoDetailView()`)가 `PhotoViewerExtras.putPhotos(..., allowCrop = true)`(`DIARY_ATTACH_PHOTO_ALLOW_CROP`)로 `PhotoViewPagerActivity`를 엽니다. `PhotoViewPagerScreen`은 `allowCrop`이 참일 때만 상단 앱 바에 자르기 아이콘(`Icons.Default.Crop`)을 보여 줍니다. `DiaryReadingActivity`에서 여는 읽기 전용 보기는 이 플래그를 세우지 않아 자르기 동작이 없습니다. |
-| 비율 모드 | `AttachedPhotoCrop.kt`의 `PhotoCropAspect`: **자유(`FREE`)**, **1:1(`SQUARE`)**, **4:3(`RATIO_4_3`)**, **16:9(`RATIO_16_9`)**. 자유는 네 모서리를 끌어 크기를 바꾸고 상자 안을 끌어 옮기며, 고정 비율은 반대쪽 모서리를 고정한 채 픽셀 비율을 지키며 모서리를 끕니다. `초기화`는 현재 모드의 가운데 최대 상자로 되돌리고, `취소`는 사진을 바꾸지 않고 닫으며, `적용`은 자른 결과를 저장합니다. |
-| 자르기 계산 | Android 의존성이 없는 순수 Kotlin `AttachedPhotoCrop`(`domain/model/AttachedPhotoCrop.kt`): 정규화 사각형(가로·세로 0..1), `clamp()`(0..1 안, 양쪽 변 최소 `MIN_SIZE = 0.05`), `fitAspectRect()`(가운데 최대 상자), `translate()`, `resizeFree()`, `resizeAspectLocked()`(비율은 `normalizedRatio() = 픽셀 비율 × sourceHeight / sourceWidth`), `toPixelRect()`(반올림하고 그림 안 1px 이상으로 제한). 단위 테스트: `app/src/test/java/me/blog/korn123/easydiary/domain/model/AttachedPhotoCropTest.kt`. |
+| 비율 모드 | `AttachedPhotoCrop.kt`의 `PhotoCropAspect`: **자유(`FREE`)**, **1:1(`SQUARE`)**, **4:3(`RATIO_4_3`)**, **16:9(`RATIO_16_9`)**. 자유는 네 모서리를 끌어 크기를 바꾸고 상자 안을 끌어 옮기며, 고정 비율은 반대쪽 모서리를 고정한 채 픽셀 비율을 지키며 모서리를 끕니다. `초기화`는 현재 모드의 가운데 최대 상자와 회전 0°로 되돌리고, `취소`는 사진을 바꾸지 않고 닫으며, `적용`은 자른 결과를 저장합니다. |
+| 90° 회전 | 자르기 대화상자 제목 바의 회전 아이콘(`ic_rotate`)이 탭할 때마다 사진을 **시계 방향 90°**씩 돌립니다(`0° → 90° → 180° → 270° → 0°`, `AttachedPhotoCrop.nextRotation()`). 회전할 때마다 자르기 상자는 돌아간 사진의 현재 비율 가운데 기본 상자로 초기화되어(`AttachedPhotoCrop.fitRotatedAspectRect()`) 항상 그림 안에 남습니다. 미리보기는 `AttachedPhotoCropper.rotate()`로 돌리고, `cropAndSave()`는 전체 해상도 바로 선 디코드를 같은 호출로 돌린 뒤 그 사진에서 `toPixelRect()`를 잽니다. `rotatedWidth()` / `rotatedHeight()`는 90°/270°에서만 가로·세로를 맞바꿉니다. | `AttachedPhotoCropDialog.kt`, `AttachedPhotoCrop.kt`, `AttachedPhotoCropper.kt` |
+| 자르기 계산 | Android 의존성이 없는 순수 Kotlin `AttachedPhotoCrop`(`domain/model/AttachedPhotoCrop.kt`): 정규화 사각형(가로·세로 0..1), `clamp()`(0..1 안, 양쪽 변 최소 `MIN_SIZE = 0.05`), `fitAspectRect()`(가운데 최대 상자), `fitRotatedAspectRect()`, `translate()`, `resizeFree()`, `resizeAspectLocked()`(비율은 `normalizedRatio() = 픽셀 비율 × sourceHeight / sourceWidth`), `toPixelRect()`(반올림하고 그림 안 1px 이상으로 제한), 그리고 회전 규칙 `normalizeRotation()`, `nextRotation()`, `rotationSwapsAxes()`, `rotatedWidth()`, `rotatedHeight()`. 단위 테스트: `app/src/test/java/me/blog/korn123/easydiary/domain/model/AttachedPhotoCropTest.kt`. |
 | 캔버스 클리핑 | 자르기 캔버스는 대화상자 안에서 항상 `.clipToBounds()`를 적용해, 사진·테두리·모서리 괄호가 제목 바, 비율 칩, 동작 행 위로 그려지지 않습니다(`AttachedPhotoCropDialog.kt`). |
-| 미리보기 | `AttachedPhotoCropper.decodePreviewUpright()`가 저장된 사진을 바로 선 채(EXIF 적용) 긴 변이 `PREVIEW_MAX_SIZE = 2048` 이하로 디코드해 대화상자에 그리기만 합니다. 비율 계산에는 `readUprightSize()`가 주는 원본 바로 선 크기를 씁니다. |
-| 저장 해상도 | **자른 영역의 전체 해상도** — 256/512로 줄이지 않습니다. `AttachedPhotoCropper.cropAndSave()`가 원본을 바로 선 채 `inSampleSize = 1`로 디코드하고 `AttachedPhotoCrop.toPixelRect(width, height, crop)`로 잘라 냅니다. `OutOfMemoryError`일 때만 해상도를 절반으로 낮춰 `FULL_DECODE_ATTEMPTS = 3`번까지 다시 시도하며, 비율과 같은 정규화 자르기 영역을 유지합니다. |
+| 미리보기 | `AttachedPhotoCropper.decodePreviewUpright()`가 저장된 사진을 바로 선 채(EXIF 적용) 긴 변이 `PREVIEW_MAX_SIZE = 2048` 이하로 디코드해 대화상자에 그리기만 합니다. 비율 계산에는 `readUprightSize()`가 주는 원본 바로 선 크기를 씁니다. 대화상자는 `AttachedPhotoCropper.rotate(source, rotationDegrees)`로 미리보기를 돌리고 돌아간 크기에서 자르기 상자를 재므로 미리보기와 저장 결과가 같습니다. |
+| 저장 해상도 | **자른 영역의 전체 해상도** — 256/512로 줄이지 않습니다. `AttachedPhotoCropper.cropAndSave()`가 원본을 바로 선 채 `inSampleSize = 1`로 디코드하고, 고른 90° 단계만큼 `AttachedPhotoCropper.rotate()`로 시계 방향 회전한 뒤(사분 회전도 절반 해상도 재시도를 함께 씁니다) 그 비트맵에서 `AttachedPhotoCrop.toPixelRect(width, height, crop)`로 잘라 냅니다. `OutOfMemoryError`일 때만 해상도를 절반으로 낮춰 `FULL_DECODE_ATTEMPTS = 3`번까지 다시 시도하며, 비율과 같은 정규화 자르기 영역을 유지합니다. |
 | EXIF 방향 | 바로 선 디코드가 자르기 전에 `Bitmap.applyExifOrientation`을 적용하므로, 잘린 결과가 미리보기와 같고 새로 첨부한 사진과 같은 방향을 가집니다. |
 | 포맷 | 첨부 시점과 같은 규칙: 전체 디코드가 `hasAlpha()`이고 잘린 비트맵에 `hasTransparentPixel()`이 참이면 PNG, 아니면 JPEG `EasyDiaryUtils.PHOTO_QUALITY`(`70`). `cropAndSave()`는 쓴 파일의 MIME 타입(`image/png` 또는 `image/jpeg`)을 돌려줍니다. |
 | GIF | `mimeType`이 `image/gif`이거나 파일이 `GIF87a`/`GIF89a`로 시작하면(`AttachedPhotoCropper.isGif` → `CustomSymbolImageFile.isGif`) **토스트로 막고**(`photo_crop_gif_unsupported`) 자르기 대화상자를 열지 않아 움직임을 지킵니다. |
