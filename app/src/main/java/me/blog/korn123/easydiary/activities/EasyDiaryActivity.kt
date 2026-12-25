@@ -11,7 +11,6 @@ import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.dialogs.Release
-import me.blog.korn123.easydiary.extensions.applyHorizontalInsets
 import me.blog.korn123.easydiary.extensions.applyPolicyForRecentApps
 import me.blog.korn123.easydiary.extensions.checkWhatsNew
 import me.blog.korn123.easydiary.extensions.config
@@ -60,18 +59,6 @@ open class EasyDiaryActivity :
                 }
             },
         )
-    }
-
-    /**
-     * This function is called when the activity gains or loses focus.
-     *
-     * Every screen handles its own system bar insets in both orientations (issue #547): only the launcher main screen
-     * re-applies its horizontal insets here, which depend on the landscape navigation bar at the side. A type check
-     * rather than a name check, so every subclass of the main screen matches.
-     */
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        if (this is DiaryMainActivity) applyHorizontalInsets()
     }
 
     override fun onResume() {

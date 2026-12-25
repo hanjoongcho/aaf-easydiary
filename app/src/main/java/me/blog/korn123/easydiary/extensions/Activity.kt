@@ -171,42 +171,6 @@ fun Activity.getDefaultDisplay(): Point {
 }
 
 /**
- * Handles horizontal system window insets.
- * For Material ActionBars using XML layouts, the ActionBar UI might be obscured by system bars in landscape mode,
- * which cannot be handled at the XML level, so it must be handled programmatically.
- */
-fun Activity.applyHorizontalInsets() {
-    if (isVanillaIceCreamPlus() && isLandScape()) {
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main_holder)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val layoutParams = v.layoutParams
-            if (layoutParams is ViewGroup.MarginLayoutParams) {
-                layoutParams.rightMargin = systemBars.right
-                layoutParams.leftMargin = systemBars.left
-                v.layoutParams = layoutParams
-            }
-            insets
-        }
-        ViewCompat.requestApplyInsets(findViewById(R.id.main_holder))
-
-        val dashboardContainer = findViewById<View>(R.id.dashboard_container)
-        if (dashboardContainer == null) {
-            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.app_bar)) { v, insets ->
-                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-                val layoutParams = v.layoutParams
-                if (layoutParams is ViewGroup.MarginLayoutParams) {
-                    layoutParams.rightMargin = systemBars.right
-                    layoutParams.leftMargin = systemBars.left
-                    v.layoutParams = layoutParams
-                }
-                insets
-            }
-            ViewCompat.requestApplyInsets(findViewById(R.id.app_bar))
-        }
-    }
-}
-
-/**
  * Installs the single window insets listener an edge-to-edge view takes, applying whichever of the horizontal padding
  * ([applyHorizontalSystemBarInsets]), the horizontal margins ([applyHorizontalSystemBarMargins]) and the bottom
  * margin ([applyBottomNavigationInsets]) the screen asked for on the same view. One listener per view, so two of
@@ -214,7 +178,9 @@ fun Activity.applyHorizontalInsets() {
  *
  * Each value the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
  * visibility change) does not stack the system bar a second time. The horizontal insets are consumed from the
- * insets handed to the children only when the view takes them as padding.
+ * insets handed to the children when the view takes them as padding or as margins: in either case the view itself
+ * already sits inside the horizontal safe area, so its children (a Compose `navigationBarsPadding()` inside a
+ * ComposeView included) must not apply the side bar again.
  */
 private fun View.ensureEdgeToEdgeInsetsListener() {
     if (getTag(R.id.edge_to_edge_insets_listener) != null) return
@@ -254,7 +220,7 @@ private fun View.ensureEdgeToEdgeInsetsListener() {
             }
             v.layoutParams = layoutParams
         }
-        if (padsHorizontally) insets.inset(bars.left, 0, bars.right, 0) else insets
+        if (padsHorizontally || marginsHorizontally) insets.inset(bars.left, 0, bars.right, 0) else insets
     }
 }
 
@@ -377,7 +343,8 @@ fun View.applyHorizontalSystemBarInsets() {
 /**
  * Keeps an overlay view with no background of its own (a floating button in a corner of the screen) inside the
  * horizontal safe area by adding the horizontal insets to its left/right margins. Can be combined with
- * [applyBottomNavigationInsets] on the same view.
+ * [applyBottomNavigationInsets] on the same view. The applied insets are consumed from the insets handed to the
+ * children, so a ComposeView inside it does not pad for the side bar a second time through `navigationBarsPadding()`.
  */
 fun View.applyHorizontalSystemBarMargins() {
     setTag(R.id.edge_to_edge_horizontal_margin, true)

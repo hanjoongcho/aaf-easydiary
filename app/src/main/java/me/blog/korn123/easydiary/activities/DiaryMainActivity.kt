@@ -23,7 +23,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
-import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.PopupWindow
 import androidx.activity.result.contract.ActivityResultContracts
@@ -72,7 +71,10 @@ import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.CustomTypefaceSpan
 import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyFontToMenuItem
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
@@ -326,6 +328,17 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
+        // System bar insets for the main screen (issue #547). The app bar keeps its primary background full-bleed
+        // behind the status bar and, in landscape, behind the display cutout and the side navigation bar while the
+        // toolbar content moves inward. main_holder carries the screen background color, so its horizontal padding
+        // keeps that color full-bleed behind them while the list and the banner stay inside the safe area. The
+        // ComposeView of the bottom sheet and the collapsed button takes the horizontal insets as margins so the
+        // sheet stays between the cutout and the navigation bar. The app bar listener is installed here once; it must
+        // not be replaced in onResume.
+        binding.appBar.applyAppBarSystemBarInsets()
+        binding.mainHolder.applyHorizontalSystemBarInsets()
+        binding.composeView.applyHorizontalSystemBarMargins()
+
         supportActionBar?.run {
             setDisplayShowTitleEnabled(true)
         }
@@ -524,14 +537,6 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         }
 
         binding.composeView.visibility = View.VISIBLE
-
-        if (isVanillaIceCreamPlus()) {
-            ViewCompat.setOnApplyWindowInsetsListener(binding.appBar) { v, insets ->
-                val statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars())
-                v.updatePadding(top = statusBars.top)
-                insets
-            }
-        }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -818,11 +823,15 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                     val historyWidth = (point.x / 2.5).toInt()
                     binding.layoutBannerContainer.layoutParams.width = historyWidth
 
-                    // 1. Android 15(Vanilla Ice Cream) 이상일 때만 좌우 인셋 합산
+                    // 1. Android 15(Vanilla Ice Cream) 이상일 때만 좌우 인셋 합산. 시스템 바(가로 3버튼 내비게이션의
+                    //    측면 바)와 디스플레이 컷아웃을 함께 읽어 main_holder 의 좌우 패딩과 compose_view 의 좌우
+                    //    마진과 같은 값을 뺀다.
                     val horizontalInsets =
                         if (isVanillaIceCreamPlus()) {
                             val insets =
-                                window.decorView.rootWindowInsets?.getInsets(WindowInsets.Type.systemBars())
+                                ViewCompat.getRootWindowInsets(binding.root)?.getInsets(
+                                    WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+                                )
                             (insets?.left ?: 0) + (insets?.right ?: 0)
                         } else {
                             0
@@ -843,6 +852,9 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                     layoutBannerContainer.visibility = View.GONE
                     if (isLandScape()) {
                         diaryListView.layoutParams.width = RecyclerView.LayoutParams.MATCH_PARENT
+                        // The sheet got the narrowed width while the banner was shown; give it back its wrap_content
+                        // width so it fills the safe area between compose_view's horizontal margins again.
+                        composeView.layoutParams.width = ViewGroup.LayoutParams.WRAP_CONTENT
                     }
                 }
             }
