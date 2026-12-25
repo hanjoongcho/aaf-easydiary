@@ -1202,13 +1202,15 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                     updateCardViewPolicy(it)
                 }
             }
-            // The diary page is the card that carries the diary background color, so the system bar insets go on the
+            // The diary page is the card that carries the diary background color, so the horizontal insets go on the
             // card itself (its content padding, as CardView ignores setPadding): the color then stays full-bleed behind
-            // the display cutout and the side navigation bar in landscape, and behind the translucent navigation bar
-            // in portrait, while the diary text moves inward. main_holder stays edge to edge so the card reaches the
-            // bottom of the window.
+            // the display cutout and the side navigation bar in landscape while the diary text moves inward.
+            // The bottom navigation padding goes on the scroll view instead (with clipToPadding="false"): the card
+            // keeps its color full-bleed behind the translucent navigation bar, and the diary contents scroll under
+            // the bar and stop above it at the end, the way DiaryMainActivity's list does, instead of being clipped
+            // above a solid-looking strip. main_holder stays edge to edge so the card reaches the bottom of the window.
             binding.diaryCard.applyHorizontalSystemBarInsets()
-            binding.diaryCard.applyBottomNavigationPadding()
+            binding.scrollDiaryContents.applyBottomNavigationPadding()
 
             initBottomContainer()
             setFontsTypeface()
