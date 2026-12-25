@@ -50,7 +50,7 @@ import me.blog.korn123.easydiary.databinding.ActivityBaseDiaryEditingBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyBottomImeInsets
+import me.blog.korn123.easydiary.extensions.applyBottomImePadding
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyTextCursorColor
@@ -333,15 +333,20 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         // In portrait the blocks are stacked and span the full width, so both take both sides. In RTL the row mirrors,
         // which puts the toolbar strip at the physical right edge.
         // The photo strip sits between them and needs no inset of its own.
-        val rtlInLandscape = isLandScape() && isRTLLayout
-        binding.partialEditContents.partialBottomToolbar.root.applyHorizontalSystemBarInsets(
-            applyLeft = !rtlInLandscape,
-            applyRight = rtlInLandscape,
-        )
-        binding.partialEditContents.editCard.applyHorizontalSystemBarInsets(
-            applyLeft = rtlInLandscape,
-            applyRight = !rtlInLandscape,
-        )
+        if (isLandScape()) {
+            val rtlInLandscape = isRTLLayout
+            binding.partialEditContents.partialBottomToolbar.root.applyHorizontalSystemBarInsets(
+                applyLeft = !rtlInLandscape,
+                applyRight = rtlInLandscape,
+            )
+            binding.partialEditContents.editCard.applyHorizontalSystemBarInsets(
+                applyLeft = rtlInLandscape,
+                applyRight = !rtlInLandscape,
+            )
+        } else {
+            binding.partialEditContents.partialBottomToolbar.root.applyHorizontalSystemBarInsets()
+            binding.partialEditContents.editCard.applyHorizontalSystemBarInsets()
+        }
         changeDrawableIconColor(Color.WHITE, R.drawable.ic_calendar_4_w)
 
         if (config.enableLocationInfo &&
@@ -361,7 +366,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
             // In landscape the transparent editor root runs to the bottom edge and each colored block takes the
             // navigation bar inset as bottom padding, so its background stays full-bleed behind the gesture
-            // navigation bar. Giving the bottom margin to the root (as portrait does) lifted the brown toolbar
+            // navigation bar. Giving the bottom margin to the root lifted the brown toolbar
             // strip and the cream editing card too, leaving the white window background showing as a strip under
             // the bar. The toolbar strip's brown background continues behind the bar and its bottom photo button
             // stays above it; the editing body scrolls beneath the bar (contentsContainer has
@@ -373,9 +378,14 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             binding.partialEditContents.partialEditPhotoContainer.photoContainerScrollView
                 .applyBottomNavigationPadding()
         } else {
-            // Keeps the editor above the keyboard and the navigation bar in portrait: on Android 15+ edge-to-edge the
-            // window is no longer resized for the keyboard.
-            applyBottomImeInsets(binding.partialEditContents.root)
+            // Keeps the editor content above the keyboard and the gesture navigation bar in portrait. On Android 15+
+            // edge-to-edge the window is no longer resized for the keyboard. A bottom margin on the transparent
+            // partial_edit_contents root instead lifted the cream editing card above the gesture bar and left the
+            // white window background showing as a strip across the bottom edge; the bottom content padding of
+            // editCard keeps the card's cream background full-bleed behind the bar while its content (the editing
+            // body and the location and length pills) stops above the bar and above the keyboard when it opens.
+            // The bottom inset shares editCard's insets listener with the horizontal padding above.
+            binding.partialEditContents.editCard.applyBottomImePadding()
         }
         applyKeyboardIncognitoPolicy()
 

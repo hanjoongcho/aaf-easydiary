@@ -16,6 +16,7 @@
     <item type="id" name="edge_to_edge_horizontal_margin" />
     <item type="id" name="edge_to_edge_bottom_margin" />
     <item type="id" name="edge_to_edge_bottom_padding" />
+    <item type="id" name="edge_to_edge_bottom_ime_padding" />
     <item type="id" name="edge_to_edge_insets_listener" />
     <!-- Key for the keyed tag that holds the ComposeViews whose insets a view applies from its own listener -->
     <item type="id" name="edge_to_edge_inset_targets" />

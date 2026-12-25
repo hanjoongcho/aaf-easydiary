@@ -115,6 +115,9 @@ class DashboardActivity : EasyDiaryActivity() {
                         }
                     togglePhotoHighlightCallback = { isVisible: Boolean ->
                         binding.photoHighlight.visibility = if (isVisible) View.VISIBLE else View.GONE
+                        // In landscape on Android 15+ the banner and the dashboard cards share the screen width, so
+                        // which edge each pane touches changes with the banner's visibility (issue #547).
+                        if (isVanillaIceCreamPlus() && isLandScape()) applyLandscapePaneInsets()
                         isHighLightCallbackDone = true
                         hideProgressContainer()
                     }
@@ -386,12 +389,11 @@ class DashboardActivity : EasyDiaryActivity() {
             } else {
                 // Landscape: the app bar is shown at the top and the two panes reach the bottom of the screen. The app
                 // bar takes the status bar and the horizontal insets as padding (its primary color stays full-bleed
-                // behind the cutout and the side navigation bar), and each pane takes the horizontal inset and the
-                // bottom navigation bar inset as padding, so the screen background stays full-bleed behind the bar
-                // while the charts stop above it.
+                // behind the cutout and the side navigation bar), and each pane takes the horizontal inset of the side
+                // it touches and the bottom navigation bar inset as padding, so the screen background stays full-bleed
+                // behind the bar while the charts stop above it.
                 binding.appBar.applyAppBarSystemBarInsets()
-                binding.dashboardContainer.applyHorizontalSystemBarInsets()
-                binding.photoHighlight.applyHorizontalSystemBarInsets()
+                applyLandscapePaneInsets()
                 binding.dashboardContainer.applyBottomNavigationPadding()
                 binding.photoHighlight.applyBottomNavigationPadding()
             }
@@ -411,6 +413,25 @@ class DashboardActivity : EasyDiaryActivity() {
                     layoutParams = tempLayoutParams
                 }
             }
+        }
+    }
+
+    /**
+     * Gives the landscape dashboard panes the horizontal system bar inset of the screen edge each touches.
+     *
+     * The photo highlight banner sits at the left edge and the dashboard cards at the right edge, so giving both the
+     * left and the right inset would add the right side bar (or cutout) to the seam inside the banner and the left
+     * cutout (or side bar) to the seam inside the cards. While the banner is visible each pane takes only its own edge;
+     * with the banner gone the dashboard spans the full width and takes both edges. In RTL the row mirrors, which puts
+     * the banner at the physical right edge. Called again whenever the banner is shown or hidden so no inset from the
+     * other arrangement stays behind.
+     */
+    private fun applyLandscapePaneInsets() {
+        if (binding.photoHighlight.visibility == View.VISIBLE) {
+            binding.photoHighlight.applyHorizontalSystemBarInsets(applyLeft = !isRTLLayout, applyRight = isRTLLayout)
+            binding.dashboardContainer.applyHorizontalSystemBarInsets(applyLeft = isRTLLayout, applyRight = !isRTLLayout)
+        } else {
+            binding.dashboardContainer.applyHorizontalSystemBarInsets(applyLeft = true, applyRight = true)
         }
     }
 
