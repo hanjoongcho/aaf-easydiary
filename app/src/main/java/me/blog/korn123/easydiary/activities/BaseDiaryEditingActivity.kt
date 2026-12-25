@@ -51,6 +51,7 @@ import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomImeInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyTextCursorColor
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
@@ -358,11 +359,24 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
         if (isLandScape()) {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+            // In landscape the transparent editor root runs to the bottom edge and each colored block takes the
+            // navigation bar inset as bottom padding, so its background stays full-bleed behind the gesture
+            // navigation bar. Giving the bottom margin to the root (as portrait does) lifted the brown toolbar
+            // strip and the cream editing card too, leaving the white window background showing as a strip under
+            // the bar. The toolbar strip's brown background continues behind the bar and its bottom photo button
+            // stays above it; the editing body scrolls beneath the bar (contentsContainer has
+            // clipToPadding="false") and stops above it at the end, over the cream card that reaches the bottom
+            // edge. The photo strip between them has no background of its own, so the padding only keeps its
+            // buttons above the bar.
+            binding.partialEditContents.partialBottomToolbar.root.applyBottomNavigationPadding()
+            binding.partialEditContents.contentsContainer.applyBottomNavigationPadding()
+            binding.partialEditContents.partialEditPhotoContainer.photoContainerScrollView
+                .applyBottomNavigationPadding()
+        } else {
+            // Keeps the editor above the keyboard and the navigation bar in portrait: on Android 15+ edge-to-edge the
+            // window is no longer resized for the keyboard.
+            applyBottomImeInsets(binding.partialEditContents.root)
         }
-
-        // Keeps the editor above the keyboard (portrait) and the navigation bar (both orientations): on Android 15+
-        // edge-to-edge the window is no longer resized for the keyboard.
-        applyBottomImeInsets(binding.partialEditContents.root)
         applyKeyboardIncognitoPolicy()
 
         onBackPressedDispatcher.addCallback(
