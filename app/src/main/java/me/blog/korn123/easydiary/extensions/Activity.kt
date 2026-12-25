@@ -40,9 +40,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.AbstractComposeView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -171,22 +173,40 @@ fun Activity.getDefaultDisplay(): Point {
 }
 
 /**
+ * A ComposeView cannot keep a window insets listener of its own. Compose (from 1.9, the ComposeView of every Compose
+ * screen here) registers its own insets listener (`androidx.compose.ui.layout.InsetsListener`, the source of the
+ * `WindowInsets` values and animations of the composition) on the ComposeView when the AndroidComposeView inside it
+ * attaches, which replaces any listener set on the ComposeView beforehand, and clears it again when that view detaches.
+ * The margins a ComposeView takes ([applyBottomNavigationInsets], [applyHorizontalSystemBarMargins]) are therefore
+ * applied by a listener on the view that holds it, which stays in the window's insets dispatch without competing with
+ * Compose for the ComposeView's listener slot.
+ */
+private fun View.insetsHost(): View = if (this is AbstractComposeView) (parent as? View) ?: this else this
+
+/**
  * Installs the single window insets listener an edge-to-edge view takes, applying whichever of the horizontal padding
  * ([applyHorizontalSystemBarInsets]), the horizontal margins ([applyHorizontalSystemBarMargins]) and the bottom
  * margin ([applyBottomNavigationInsets]) the screen asked for on the same view. One listener per view, so two of
  * them can sit on the same view instead of the last call replacing the first.
  *
+ * The view is also the host of the ComposeViews under it that take margins ([insetsHost]): that listener reads the
+ * insets of the host and gives each of them their margins, because a listener on the ComposeView itself is replaced
+ * by Compose.
+ *
  * Each value the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
  * visibility change) does not stack the system bar a second time. The horizontal insets are consumed from the
  * insets handed to the children when the view takes them as padding or as margins: in either case the view itself
  * already sits inside the horizontal safe area, so its children (a Compose `navigationBarsPadding()` inside a
- * ComposeView included) must not apply the side bar again.
+ * ComposeView included) must not apply the side bar again. A hosted ComposeView is the exception: the host consumes
+ * nothing, so the siblings keep their insets and the Compose composition keeps its own insets; the screen consumes
+ * the horizontal bar inside its composition where the content pads for the navigation bar as well.
  */
 private fun View.ensureEdgeToEdgeInsetsListener() {
     if (getTag(R.id.edge_to_edge_insets_listener) != null) return
     setTag(R.id.edge_to_edge_insets_listener, true)
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bars = insets.edgeToEdgeInsets()
+        val bottomBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
         val padsHorizontally = v.getTag(R.id.edge_to_edge_horizontal_padding) != null
         if (padsHorizontally) {
             val baseLeft =
@@ -199,29 +219,61 @@ private fun View.ensureEdgeToEdgeInsetsListener() {
         }
         val marginsHorizontally = v.getTag(R.id.edge_to_edge_horizontal_margin) != null
         val marginsBottom = v.getTag(R.id.edge_to_edge_bottom_margin) != null
-        val layoutParams = v.layoutParams
-        if ((marginsHorizontally || marginsBottom) && layoutParams is ViewGroup.MarginLayoutParams) {
-            if (marginsHorizontally) {
-                val baseLeftMargin =
-                    (v.getTag(R.id.base_left_margin) as? Int)
-                        ?: layoutParams.leftMargin.also { v.setTag(R.id.base_left_margin, it) }
-                val baseRightMargin =
-                    (v.getTag(R.id.base_right_margin) as? Int)
-                        ?: layoutParams.rightMargin.also { v.setTag(R.id.base_right_margin, it) }
-                layoutParams.leftMargin = baseLeftMargin + bars.left
-                layoutParams.rightMargin = baseRightMargin + bars.right
+        if (marginsHorizontally || marginsBottom) {
+            v.applyInsetsMargins(bars, bottomBar, marginsHorizontally, marginsBottom)
+        }
+        (v.getTag(R.id.edge_to_edge_inset_targets) as? List<*>)?.forEach { target ->
+            if (target is View) {
+                target.applyInsetsMargins(
+                    bars,
+                    bottomBar,
+                    target.getTag(R.id.edge_to_edge_horizontal_margin) != null,
+                    target.getTag(R.id.edge_to_edge_bottom_margin) != null,
+                )
             }
-            if (marginsBottom) {
-                val baseBottomMargin =
-                    (v.getTag(R.id.base_bottom_margin) as? Int)
-                        ?: layoutParams.bottomMargin.also { v.setTag(R.id.base_bottom_margin, it) }
-                layoutParams.bottomMargin =
-                    baseBottomMargin + insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            }
-            v.layoutParams = layoutParams
         }
         if (padsHorizontally || marginsHorizontally) insets.inset(bars.left, 0, bars.right, 0) else insets
     }
+}
+
+/**
+ * Adds the horizontal system bar insets to the view's left/right margins and the bottom navigation bar inset to its
+ * bottom margin, as far as the view asked for them. The margin the layout itself asks for is remembered in a keyed
+ * tag, so a later dispatch does not stack the inset a second time.
+ */
+private fun View.applyInsetsMargins(bars: Insets, bottomBar: Int, horizontal: Boolean, bottom: Boolean) {
+    if (!(horizontal || bottom)) return
+    val params = layoutParams
+    if (params !is ViewGroup.MarginLayoutParams) return
+    if (horizontal) {
+        val baseLeftMargin =
+            (getTag(R.id.base_left_margin) as? Int)
+                ?: params.leftMargin.also { setTag(R.id.base_left_margin, it) }
+        val baseRightMargin =
+            (getTag(R.id.base_right_margin) as? Int)
+                ?: params.rightMargin.also { setTag(R.id.base_right_margin, it) }
+        params.leftMargin = baseLeftMargin + bars.left
+        params.rightMargin = baseRightMargin + bars.right
+    }
+    if (bottom) {
+        val baseBottomMargin =
+            (getTag(R.id.base_bottom_margin) as? Int)
+                ?: params.bottomMargin.also { setTag(R.id.base_bottom_margin, it) }
+        params.bottomMargin = baseBottomMargin + bottomBar
+    }
+    layoutParams = params
+}
+
+/**
+ * Has this view apply the margins of [target] from its own insets listener. Used for the ComposeViews, whose own
+ * listener Compose replaces ([insetsHost]).
+ */
+@Suppress("UNCHECKED_CAST")
+private fun View.registerInsetTarget(target: View) {
+    val targets =
+        getTag(R.id.edge_to_edge_inset_targets) as? MutableList<View>
+            ?: mutableListOf<View>().also { setTag(R.id.edge_to_edge_inset_targets, it) }
+    if (target !in targets) targets.add(target)
 }
 
 /**
@@ -248,11 +300,16 @@ private fun View.updateHorizontalInsetPadding(left: Int, right: Int) {
  * The margin the layout itself asks for is kept: the inset is added to it, and the value read before the first
  * dispatch is remembered in a keyed tag, so an inset dispatched again (resize, rotation, bar visibility change)
  * does not stack the system bar a second time.
+ *
+ * A ComposeView takes the margin through its host's listener ([insetsHost]): Compose replaces the listener of the
+ * ComposeView itself, so a listener set there would never run.
  */
 fun Activity.applyBottomNavigationInsets(view: View) {
     view.setTag(R.id.edge_to_edge_bottom_margin, true)
-    view.ensureEdgeToEdgeInsetsListener()
-    ViewCompat.requestApplyInsets(view)
+    val host = view.insetsHost()
+    if (host !== view) host.registerInsetTarget(view)
+    host.ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(host)
 }
 
 /**
@@ -345,11 +402,17 @@ fun View.applyHorizontalSystemBarInsets() {
  * horizontal safe area by adding the horizontal insets to its left/right margins. Can be combined with
  * [applyBottomNavigationInsets] on the same view. The applied insets are consumed from the insets handed to the
  * children, so a ComposeView inside it does not pad for the side bar a second time through `navigationBarsPadding()`.
+ *
+ * A ComposeView takes the margins through its host's listener ([insetsHost]): Compose registers its own insets
+ * listener on the ComposeView when the composition attaches, replacing any listener set there beforehand, so a
+ * listener set on the ComposeView itself would never run.
  */
 fun View.applyHorizontalSystemBarMargins() {
     setTag(R.id.edge_to_edge_horizontal_margin, true)
-    ensureEdgeToEdgeInsetsListener()
-    ViewCompat.requestApplyInsets(this)
+    val host = insetsHost()
+    if (host !== this) host.registerInsetTarget(this)
+    host.ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(host)
 }
 
 /**

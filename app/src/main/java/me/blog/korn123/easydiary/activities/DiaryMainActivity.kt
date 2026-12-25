@@ -33,7 +33,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -333,8 +338,9 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         // toolbar content moves inward. main_holder carries the screen background color, so its horizontal padding
         // keeps that color full-bleed behind them while the list and the banner stay inside the safe area. The
         // ComposeView of the bottom sheet and the collapsed button takes the horizontal insets as margins so the
-        // sheet stays between the cutout and the navigation bar. The app bar listener is installed here once; it must
-        // not be replaced in onResume.
+        // sheet stays between the cutout and the navigation bar; the margins are applied from the CoordinatorLayout's
+        // insets listener because Compose replaces the insets listener of the ComposeView itself when it attaches.
+        // The app bar listener is installed here once; it must not be replaced in onResume.
         binding.appBar.applyAppBarSystemBarInsets()
         binding.mainHolder.applyHorizontalSystemBarInsets()
         binding.composeView.applyHorizontalSystemBarMargins()
@@ -1129,7 +1135,16 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
 
             AppTheme {
                 Box(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            // The ComposeView sits inside the horizontal safe area through its view margins
+                            // (applyHorizontalSystemBarMargins -> the listener on the CoordinatorLayout, since Compose
+                            // keeps its own insets listener on the ComposeView). Compose still receives the full
+                            // window insets, so the side navigation bar of landscape 3-button navigation is consumed
+                            // here: the sheet's and the collapsed button's navigationBarsPadding() then keeps only
+                            // the bottom bar instead of padding for the side bar a second time.
+                            .consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal)),
                     contentAlignment = Alignment.BottomEnd,
                 ) {
                     // The sheet and the button of its collapsed state change places with a transition instead of
