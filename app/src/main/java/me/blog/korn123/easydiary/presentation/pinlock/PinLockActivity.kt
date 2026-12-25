@@ -15,9 +15,7 @@ import me.blog.korn123.easydiary.activities.BaseSimpleActivity
 import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockActivity
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.hideSystemBars
 import me.blog.korn123.easydiary.extensions.holdCurrentOrientation
-import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.FingerprintLockConstants
@@ -34,8 +32,6 @@ class PinLockActivity : BaseSimpleActivity() {
 
         val activityMode = intent.getStringExtra(PinLockConstants.LAUNCHING_MODE)
         pinLockViewModel.initActivityMode(activityMode)
-
-//        if (isLandScape()) hideSystemBars()
 
         onBackPressedDispatcher.addCallback(
             this,

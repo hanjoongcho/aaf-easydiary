@@ -12,6 +12,9 @@ import me.blog.korn123.easydiary.chart.ChartBase
 import me.blog.korn123.easydiary.databinding.ActivityStatisticsBinding
 import me.blog.korn123.easydiary.databinding.PopupMenuStatisticsBinding
 import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -39,6 +42,11 @@ class StatisticsActivity : ChartBase() {
         binding = ActivityStatisticsBinding.inflate(layoutInflater)
         popupMenuBinding = PopupMenuStatisticsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.appBarLayout.applyAppBarSystemBarInsets()
+        // main_holder carries the screen background color, so its padding keeps that color full-bleed behind the
+        // cutout, the side navigation bar and the bottom navigation bar while the charts stay inward.
+        binding.mainHolder.applyHorizontalSystemBarInsets()
+        binding.mainHolder.applyBottomNavigationPadding()
         setSupportActionBar(binding.toolbar)
         setupActionBar()
         displayDefaultChart()

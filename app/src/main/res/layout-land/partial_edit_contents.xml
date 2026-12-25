@@ -17,6 +17,7 @@
             android:layout_weight="1"
             android:layout_height="match_parent">
             <me.blog.korn123.easydiary.views.FixedCardView
+                android:id="@+id/editCard"
                 app:fixedAppcompatPadding="false"
                 app:applyCardBackgroundColor="true"
                 app:cardCornerRadius="0dp"
@@ -34,6 +35,7 @@
                         <ScrollView
                             android:id="@+id/contentsContainer"
                             android:fillViewport="true"
+                            android:clipToPadding="false"
                             android:layout_width="match_parent"
                             android:layout_weight="1"
                             android:layout_height="0dp">

@@ -16,7 +16,6 @@ import android.graphics.Color
 import android.graphics.Point
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.Build
 import android.os.Looper
 import android.provider.Settings
 import android.util.TypedValue
@@ -25,8 +24,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.view.Window
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
@@ -35,17 +32,24 @@ import android.widget.GridView
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.AbstractComposeView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
@@ -169,38 +173,172 @@ fun Activity.getDefaultDisplay(): Point {
 }
 
 /**
- * Handles horizontal system window insets.
- * For Material ActionBars using XML layouts, the ActionBar UI might be obscured by system bars in landscape mode,
- * which cannot be handled at the XML level, so it must be handled programmatically.
+ * A ComposeView cannot keep a window insets listener of its own. Compose (from 1.9, the ComposeView of every Compose
+ * screen here) registers its own insets listener (`androidx.compose.ui.layout.InsetsListener`, the source of the
+ * `WindowInsets` values and animations of the composition) on the ComposeView when the AndroidComposeView inside it
+ * attaches, which replaces any listener set on the ComposeView beforehand, and clears it again when that view detaches.
+ * The margins a ComposeView takes ([applyBottomNavigationInsets], [applyHorizontalSystemBarMargins]) are therefore
+ * applied by a listener on the view that holds it, which stays in the window's insets dispatch without competing with
+ * Compose for the ComposeView's listener slot.
  */
-fun Activity.applyHorizontalInsets() {
-    if (isVanillaIceCreamPlus() && isLandScape()) {
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main_holder)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val layoutParams = v.layoutParams
-            if (layoutParams is ViewGroup.MarginLayoutParams) {
-                layoutParams.rightMargin = systemBars.right
-                layoutParams.leftMargin = systemBars.left
-                v.layoutParams = layoutParams
+private fun View.insetsHost(): View = if (this is AbstractComposeView) (parent as? View) ?: this else this
+
+/**
+ * Installs the single window insets listener an edge-to-edge view takes, applying whichever of the horizontal padding
+ * ([applyHorizontalSystemBarInsets]), the horizontal margins ([applyHorizontalSystemBarMargins]), the bottom
+ * margin ([applyBottomNavigationInsets]) and the bottom padding ([applyBottomNavigationPadding]) the screen asked
+ * for on the same view. One listener per view, so two of them can sit on the same view instead of the last call
+ * replacing the first.
+ *
+ * The view is also the host of the ComposeViews under it that take margins ([insetsHost]): that listener reads the
+ * insets of the host and gives each of them their margins, because a listener on the ComposeView itself is replaced
+ * by Compose.
+ *
+ * Each value the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
+ * visibility change) does not stack the system bar a second time. The horizontal insets are consumed from the
+ * insets handed to the children when the view takes them as padding or as margins: in either case the view itself
+ * already sits inside the horizontal safe area, so its children (a Compose `navigationBarsPadding()` inside a
+ * ComposeView included) must not apply the side bar again. A view that takes only one side of the horizontal insets
+ * as padding (`applyHorizontalSystemBarInsets(applyLeft = false / applyRight = false)`) consumes only that side, so
+ * the other side stays available to its children. A hosted ComposeView is the exception: the host consumes nothing,
+ * so the siblings keep their insets and the Compose composition keeps its own insets; the screen consumes the
+ * horizontal bar inside its composition where the content pads for the navigation bar as well. The bottom inset is
+ * consumed the same way when the view takes it as bottom padding: its content is already above the navigation bar,
+ * so a ComposeView inside must not pad for the bar a second time.
+ */
+private fun View.ensureEdgeToEdgeInsetsListener() {
+    if (getTag(R.id.edge_to_edge_insets_listener) != null) return
+    setTag(R.id.edge_to_edge_insets_listener, true)
+    ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
+        val bars = insets.edgeToEdgeInsets()
+        val bottomBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
+        val padsLeft = v.getTag(R.id.edge_to_edge_horizontal_padding_left) != null
+        val padsRight = v.getTag(R.id.edge_to_edge_horizontal_padding_right) != null
+        val padsBottom = v.getTag(R.id.edge_to_edge_bottom_padding) != null
+        if (padsLeft || padsRight || padsBottom) {
+            val left =
+                if (padsLeft) {
+                    val baseLeft =
+                        (v.getTag(R.id.base_padding_left) as? Int)
+                            ?: v.startPaddingForInset().also { v.setTag(R.id.base_padding_left, it) }
+                    baseLeft + bars.left
+                } else {
+                    null
+                }
+            val right =
+                if (padsRight) {
+                    val baseRight =
+                        (v.getTag(R.id.base_padding_right) as? Int)
+                            ?: v.endPaddingForInset().also { v.setTag(R.id.base_padding_right, it) }
+                    baseRight + bars.right
+                } else {
+                    null
+                }
+            val bottom =
+                if (padsBottom) {
+                    val baseBottom =
+                        (v.getTag(R.id.base_padding_bottom) as? Int)
+                            ?: v.bottomPaddingForInset().also { v.setTag(R.id.base_padding_bottom, it) }
+                    baseBottom + bottomBar
+                } else {
+                    null
+                }
+            v.updateInsetPadding(left = left, right = right, bottom = bottom)
+        }
+        val marginsHorizontally = v.getTag(R.id.edge_to_edge_horizontal_margin) != null
+        val marginsBottom = v.getTag(R.id.edge_to_edge_bottom_margin) != null
+        if (marginsHorizontally || marginsBottom) {
+            v.applyInsetsMargins(bars, bottomBar, marginsHorizontally, marginsBottom)
+        }
+        (v.getTag(R.id.edge_to_edge_inset_targets) as? List<*>)?.forEach { target ->
+            if (target is View) {
+                target.applyInsetsMargins(
+                    bars,
+                    bottomBar,
+                    target.getTag(R.id.edge_to_edge_horizontal_margin) != null,
+                    target.getTag(R.id.edge_to_edge_bottom_margin) != null,
+                )
             }
+        }
+        val consumeLeft = padsLeft || marginsHorizontally
+        val consumeRight = padsRight || marginsHorizontally
+        if (consumeLeft || consumeRight || padsBottom) {
+            insets.inset(
+                if (consumeLeft) bars.left else 0,
+                0,
+                if (consumeRight) bars.right else 0,
+                if (padsBottom) bottomBar else 0,
+            )
+        } else {
             insets
         }
-        ViewCompat.requestApplyInsets(findViewById(R.id.main_holder))
+    }
+}
 
-        val dashboardContainer = findViewById<View>(R.id.dashboard_container)
-        if (dashboardContainer == null) {
-            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.app_bar)) { v, insets ->
-                val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-                val layoutParams = v.layoutParams
-                if (layoutParams is ViewGroup.MarginLayoutParams) {
-                    layoutParams.rightMargin = systemBars.right
-                    layoutParams.leftMargin = systemBars.left
-                    v.layoutParams = layoutParams
-                }
-                insets
-            }
-            ViewCompat.requestApplyInsets(findViewById(R.id.app_bar))
-        }
+/**
+ * Adds the horizontal system bar insets to the view's left/right margins and the bottom navigation bar inset to its
+ * bottom margin, as far as the view asked for them. The margin the layout itself asks for is remembered in a keyed
+ * tag, so a later dispatch does not stack the inset a second time.
+ */
+private fun View.applyInsetsMargins(bars: Insets, bottomBar: Int, horizontal: Boolean, bottom: Boolean) {
+    if (!(horizontal || bottom)) return
+    val params = layoutParams
+    if (params !is ViewGroup.MarginLayoutParams) return
+    if (horizontal) {
+        val baseLeftMargin =
+            (getTag(R.id.base_left_margin) as? Int)
+                ?: params.leftMargin.also { setTag(R.id.base_left_margin, it) }
+        val baseRightMargin =
+            (getTag(R.id.base_right_margin) as? Int)
+                ?: params.rightMargin.also { setTag(R.id.base_right_margin, it) }
+        params.leftMargin = baseLeftMargin + bars.left
+        params.rightMargin = baseRightMargin + bars.right
+    }
+    if (bottom) {
+        val baseBottomMargin =
+            (getTag(R.id.base_bottom_margin) as? Int)
+                ?: params.bottomMargin.also { setTag(R.id.base_bottom_margin, it) }
+        params.bottomMargin = baseBottomMargin + bottomBar
+    }
+    layoutParams = params
+}
+
+/**
+ * Has this view apply the margins of [target] from its own insets listener. Used for the ComposeViews, whose own
+ * listener Compose replaces ([insetsHost]).
+ */
+@Suppress("UNCHECKED_CAST")
+private fun View.registerInsetTarget(target: View) {
+    val targets =
+        getTag(R.id.edge_to_edge_inset_targets) as? MutableList<View>
+            ?: mutableListOf<View>().also { setTag(R.id.edge_to_edge_inset_targets, it) }
+    if (target !in targets) targets.add(target)
+}
+
+/**
+ * The horizontal padding an edge-to-edge view starts from. A CardView draws its background behind its content padding
+ * and ignores `setPadding()`, so for a card the content padding is where the inset belongs.
+ */
+private fun View.startPaddingForInset(): Int = if (this is CardView) contentPaddingLeft else paddingLeft
+
+private fun View.endPaddingForInset(): Int = if (this is CardView) contentPaddingRight else paddingRight
+
+private fun View.bottomPaddingForInset(): Int = if (this is CardView) contentPaddingBottom else paddingBottom
+
+private fun View.updateInsetPadding(left: Int? = null, right: Int? = null, bottom: Int? = null) {
+    if (this is CardView) {
+        setContentPadding(
+            left ?: contentPaddingLeft,
+            contentPaddingTop,
+            right ?: contentPaddingRight,
+            bottom ?: contentPaddingBottom,
+        )
+    } else {
+        updatePadding(
+            left = left ?: paddingLeft,
+            right = right ?: paddingRight,
+            bottom = bottom ?: paddingBottom,
+        )
     }
 }
 
@@ -212,62 +350,169 @@ fun Activity.applyHorizontalInsets() {
  * The margin the layout itself asks for is kept: the inset is added to it, and the value read before the first
  * dispatch is remembered in a keyed tag, so an inset dispatched again (resize, rotation, bar visibility change)
  * does not stack the system bar a second time.
+ *
+ * A ComposeView takes the margin through its host's listener ([insetsHost]): Compose replaces the listener of the
+ * ComposeView itself, so a listener set there would never run.
  */
 fun Activity.applyBottomNavigationInsets(view: View) {
-    ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-        val systemBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars())
-        val layoutParams = v.layoutParams
-        if (layoutParams is ViewGroup.MarginLayoutParams) {
-            val baseBottomMargin = (v.getTag(R.id.base_bottom_margin) as? Int) ?: layoutParams.bottomMargin
-            v.setTag(R.id.base_bottom_margin, baseBottomMargin)
-            layoutParams.bottomMargin = baseBottomMargin + systemBars.bottom
-            v.layoutParams = layoutParams
-        }
-        insets
-    }
-    ViewCompat.requestApplyInsets(view)
+    view.setTag(R.id.edge_to_edge_bottom_margin, true)
+    val host = view.insetsHost()
+    if (host !== view) host.registerInsetTarget(view)
+    host.ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(host)
 }
 
 /**
- * Applies IME inset for SDK 35+.
- * The IME area appears at the bottom of the screen when the keyboard is raised,
- * and this adjusts the bottom margin of the given view by the height of that area.
- * This feature only applies in portrait mode and is not applied in landscape mode.
+ * Adds the navigation bar height to the view's bottom padding (or to the bottom content padding of a CardView, which
+ * ignores `setPadding()`) on Android 15+ edge-to-edge. Give this to a content container that carries a background
+ * color (the screen background of `main_holder`, a colored card): its background is drawn across its padding, so the
+ * color stays full-bleed behind the translucent navigation bar while the content stops above the bar. Unlike
+ * [applyBottomNavigationInsets], which moves the view itself up with a margin and leaves the window background
+ * showing as a flat strip behind the bar, the color the screen already shows continues behind the bar.
+ *
+ * The bottom padding the layout itself asks for is kept: the inset is added to it, and the value read before the
+ * first dispatch is remembered in a keyed tag, so an inset dispatched again (resize, rotation, bar visibility
+ * change) does not stack the system bar a second time. Can be combined with [applyHorizontalSystemBarInsets] on the
+ * same view. The applied bottom inset is consumed from the insets handed to the children: the content already sits
+ * above the bar, so a ComposeView inside must not pad for the bar a second time with `navigationBarsPadding()`.
+ */
+fun View.applyBottomNavigationPadding() {
+    setTag(R.id.edge_to_edge_bottom_padding, true)
+    ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(this)
+}
+
+/**
+ * Keeps the given view above the keyboard and the navigation bar on Android 15+ edge-to-edge, where the window is no
+ * longer resized for the keyboard (`adjustResize` is ignored). In portrait the bottom margin takes whichever of the
+ * keyboard and the navigation bar is taller, so the view sits above the navigation bar while the keyboard is closed
+ * and above the keyboard when it opens; in landscape only the navigation bar is kept clear. Below Android 15 the
+ * window fits the system windows and resizes for the keyboard itself, so nothing is added.
+ *
+ * The margin the layout itself asks for is kept in a keyed tag, so an inset dispatched again does not stack the
+ * system bar a second time.
  */
 fun Activity.applyBottomImeInsets(view: View) {
-    if (isVanillaIceCreamPlus() && !isLandScape()) {
+    if (isVanillaIceCreamPlus()) {
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val bottom =
+                maxOf(
+                    insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom,
+                    if (isLandScape()) 0 else insets.getInsets(WindowInsetsCompat.Type.ime()).bottom,
+                )
             val layoutParams = v.layoutParams
             if (layoutParams is ViewGroup.MarginLayoutParams) {
-                layoutParams.bottomMargin = ime.bottom
+                val baseBottomMargin = (v.getTag(R.id.base_bottom_margin) as? Int) ?: layoutParams.bottomMargin
+                v.setTag(R.id.base_bottom_margin, baseBottomMargin)
+                layoutParams.bottomMargin = baseBottomMargin + bottom
                 v.layoutParams = layoutParams
             }
             insets
         }
+        ViewCompat.requestApplyInsets(view)
     }
 }
 
 /**
- * Forcefully hides system bars in landscape mode for SDK 35+.
+ * The insets an edge-to-edge screen keeps its content clear of: the system bars (status bar, navigation bar and, in
+ * landscape with 3 button navigation, the bar at one side of the screen) and the display cutout.
  */
-fun Activity.hideSystemBarsVanillaIceCreamPlusIsLandScape() {
-    if (isVanillaIceCreamPlus() && isLandScape()) {
-        // From version 15, the system bar area is forcibly extended
-        // In landscape mode, the position of the navigation bar varies depending on system settings
-        // Buttons: Right side of the screen
-        // Gesture navigation: Bottom of the screen
-        // When the navigation bar is transparently (forcibly) placed on the right side,
-        // there is no way to properly handle the Material ActionBar area
-        hideSystemBars()
-    }
+private fun WindowInsetsCompat.edgeToEdgeInsets() =
+    getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+
+/**
+ * Turns on edge-to-edge drawing on Android 15 and up, where the app targets a recent SDK and the system draws every
+ * window edge to edge anyway. Below Android 15 the window keeps fitting the system windows - and the
+ * `window.statusBarColor` / `window.navigationBarColor` calls keep the bar colors of those releases - so the
+ * appearance of older devices is left untouched.
+ *
+ * The icon colors of the bars are taken from the attributes of the current theme, which is what the framework applied
+ * before this call existed, so a screen does not get its bar icons recolored by adopting edge to edge. Screens that
+ * set their own appearance follow up with [applyFullScreenStatusBarTheme], [updateStatusBarAppearance] or
+ * [updateNavigationBarAppearance].
+ */
+fun Activity.enableEdgeToEdgeCompat() {
+    if (!isVanillaIceCreamPlus()) return
+    val componentActivity = this as? ComponentActivity ?: return
+    val typedValue = TypedValue()
+    val lightStatusBarIcons =
+        theme.resolveAttribute(android.R.attr.windowLightStatusBar, typedValue, true) && typedValue.data != 0
+    val lightNavigationBarIcons =
+        theme.resolveAttribute(android.R.attr.windowLightNavigationBar, typedValue, true) && typedValue.data != 0
+    componentActivity.enableEdgeToEdge(
+        statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { !lightStatusBarIcons },
+        navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { !lightNavigationBarIcons },
+    )
 }
 
-fun Activity.hideSystemBars() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-        window.insetsController?.hide(WindowInsets.Type.systemBars())
-        window.insetsController?.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+/**
+ * Keeps the content of an edge-to-edge screen between the display cutout and the navigation bar at the side of the
+ * screen in landscape (3 button navigation places the bar at one side), by adding the horizontal insets to the view's
+ * left/right padding. The view's own background is drawn across its padding, so give this to the view that carries a
+ * screen's background color (content container, card): the color then stays full-bleed behind the cutout and the side
+ * bar while the content moves inward. Padding an uncolored root layout would leave the window background showing as a
+ * white strip instead.
+ *
+ * Only the horizontal insets are taken here: the status bar is handled by the app bar ([applyAppBarSystemBarInsets])
+ * or the screen itself, and the bottom by [applyBottomNavigationInsets], [applyBottomNavigationPadding] or
+ * [applyBottomImeInsets], so a bar is never added twice. The applied insets are consumed from the insets handed to
+ * the children.
+ *
+ * The padding the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
+ * visibility change) does not stack the system bar a second time. Can be combined with [applyBottomNavigationInsets]
+ * or [applyBottomNavigationPadding] on the same view.
+ *
+ * [applyLeft] and [applyRight] let a layout of horizontal siblings give each screen edge to the block that touches
+ * it: in landscape the blocks of the diary editor sit side by side, one at the left edge and one at the right edge,
+ * and giving both the left and the right inset would add the cutout or the side navigation bar to the inner seam
+ * between them as well. The sides not taken here are left unconsumed for the children.
+ */
+fun View.applyHorizontalSystemBarInsets(applyLeft: Boolean = true, applyRight: Boolean = true) {
+    if (applyLeft) setTag(R.id.edge_to_edge_horizontal_padding_left, true)
+    if (applyRight) setTag(R.id.edge_to_edge_horizontal_padding_right, true)
+    ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(this)
+}
+
+/**
+ * Keeps an overlay view with no background of its own (a floating button in a corner of the screen) inside the
+ * horizontal safe area by adding the horizontal insets to its left/right margins. Can be combined with
+ * [applyBottomNavigationInsets] on the same view. The applied insets are consumed from the insets handed to the
+ * children, so a ComposeView inside it does not pad for the side bar a second time through `navigationBarsPadding()`.
+ *
+ * A ComposeView takes the margins through its host's listener ([insetsHost]): Compose registers its own insets
+ * listener on the ComposeView when the composition attaches, replacing any listener set there beforehand, so a
+ * listener set on the ComposeView itself would never run.
+ */
+fun View.applyHorizontalSystemBarMargins() {
+    setTag(R.id.edge_to_edge_horizontal_margin, true)
+    val host = insetsHost()
+    if (host !== this) host.registerInsetTarget(this)
+    host.ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(host)
+}
+
+/**
+ * Lets an app bar extend its background behind the status bar and, in landscape, behind the display cutout and the
+ * navigation bar at the side of the screen, and keeps its content clear of them by adding the insets to the app bar's
+ * padding. An AppBarLayout carries `?attr/colorPrimary` as its background, which is drawn across its padding, so the
+ * bar stays full-bleed behind the cutout while the toolbar and its title move inward. It replaces
+ * `android:fitsSystemWindows="true"`, so the app bar and the screen's own inset handling do not contend for the same
+ * inset.
+ *
+ * The applied insets are consumed from the insets handed to the children, as `fitsSystemWindows` did, so a
+ * [CollapsingToolbarLayout] inside the app bar does not add the status bar height a second time to its title.
+ */
+fun View.applyAppBarSystemBarInsets() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
+        val bars = insets.edgeToEdgeInsets()
+        val baseLeft = (v.getTag(R.id.base_padding_left) as? Int) ?: v.paddingLeft.also { v.setTag(R.id.base_padding_left, it) }
+        val baseTop = (v.getTag(R.id.base_padding_top) as? Int) ?: v.paddingTop.also { v.setTag(R.id.base_padding_top, it) }
+        val baseRight = (v.getTag(R.id.base_padding_right) as? Int) ?: v.paddingRight.also { v.setTag(R.id.base_padding_right, it) }
+        v.updatePadding(left = baseLeft + bars.left, top = baseTop + bars.top, right = baseRight + bars.right)
+        insets.inset(bars.left, bars.top, bars.right, 0)
     }
+    ViewCompat.requestApplyInsets(this)
 }
 
 /**

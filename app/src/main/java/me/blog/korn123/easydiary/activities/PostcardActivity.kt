@@ -28,6 +28,10 @@ import me.blog.korn123.easydiary.dialogs.ColorPickerDialog
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.actionBarHeight
 import me.blog.korn123.easydiary.extensions.applicationScope
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -65,6 +69,16 @@ class PostcardActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityPostcardBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.appBarLayout.applyAppBarSystemBarInsets()
+        // The font size strip carries the primary color, so it takes the horizontal inset as padding: its color stays
+        // full-bleed behind the cutout and the side navigation bar while the slider stays inward. The postcard page is
+        // narrowed with margins instead of padded, because the exported postcard is drawn from this ScrollView and
+        // padding inside it would be captured into the exported image.
+        binding.seekBarContainer.applyHorizontalSystemBarInsets()
+        binding.scrollPostcard.applyHorizontalSystemBarMargins()
+        // main_holder carries the screen background color, so its bottom padding keeps that color full-bleed behind the
+        // navigation bar; the postcard page itself (scroll_postcard, the export target) is left untouched.
+        binding.mainHolder.applyBottomNavigationPadding()
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.run {

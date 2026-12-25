@@ -95,6 +95,9 @@ class Demo1Activity : EasyDiaryComposeBaseActivity() {
 
         super.onCreate(savedInstanceState)
         val mode = intent.getIntExtra("mode", 1)
+        // The full screen sample (mode 2) was the one calling enableEdgeToEdge() from its composition; the window is
+        // set up once here instead (issue #547).
+        if (mode == 2) enableEdgeToEdge()
         setContent {
             when (mode) {
                 1 -> {
@@ -230,7 +233,6 @@ class Demo1Activity : EasyDiaryComposeBaseActivity() {
             }
 
         AppTheme {
-            enableEdgeToEdge()
             applyFullScreenStatusBarTheme()
             updateNavigationBarAppearance()
             Scaffold(

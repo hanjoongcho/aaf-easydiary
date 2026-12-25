@@ -25,7 +25,12 @@ import me.blog.korn123.easydiary.databinding.DialogSettingGalleryBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.adjustAlpha
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
@@ -54,6 +59,14 @@ class GalleryActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGalleryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.appBar.applyAppBarSystemBarInsets()
+        // main_holder carries the screen background color, so its padding keeps the color full-bleed behind the cutout,
+        // the side navigation bar and the bottom navigation bar while the grid stays inward; the floating button takes
+        // the insets as margins to stay inside the safe area.
+        binding.mainHolder.applyHorizontalSystemBarInsets()
+        binding.mainHolder.applyBottomNavigationPadding()
+        applyBottomNavigationInsets(binding.composeView)
+        binding.composeView.applyHorizontalSystemBarMargins()
         setSupportActionBar(binding.toolbar)
         FontUtils.getTypeface(this, config.settingFontName)?.let {
             binding.toolbarLayout.setCollapsedTitleTypeface(it)

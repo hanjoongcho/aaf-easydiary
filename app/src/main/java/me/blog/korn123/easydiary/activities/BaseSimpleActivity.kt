@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.graphics.drawable.toDrawable
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.enableEdgeToEdgeCompat
 import me.blog.korn123.easydiary.extensions.getPermissionString
 import me.blog.korn123.easydiary.extensions.getThemeId
 import me.blog.korn123.easydiary.extensions.hasPermission
@@ -67,6 +68,11 @@ open class BaseSimpleActivity : AppCompatActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        // The common edge-to-edge entry point (issue #547): Android 15+ draws the window edge to edge for every
+        // activity of the app, so every screen gets its system bar insets handled from this one place. Below Android
+        // 15 this is a no-op and the window keeps fitting the system windows as before.
+        enableEdgeToEdgeCompat()
     }
 
     override fun onResume() {

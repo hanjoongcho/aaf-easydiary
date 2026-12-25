@@ -11,11 +11,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.dialogs.Release
-import me.blog.korn123.easydiary.extensions.applyHorizontalInsets
 import me.blog.korn123.easydiary.extensions.applyPolicyForRecentApps
 import me.blog.korn123.easydiary.extensions.checkWhatsNew
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.hideSystemBarsVanillaIceCreamPlusIsLandScape
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isNightMode
 import me.blog.korn123.easydiary.extensions.pauseLock
@@ -61,22 +59,6 @@ open class EasyDiaryActivity :
                 }
             },
         )
-    }
-
-    /**
-     * This function is called when the activity gains or loses focus.
-     */
-    override fun onWindowFocusChanged(hasFocus: Boolean) {
-        super.onWindowFocusChanged(hasFocus)
-        when {
-            // An activity that handles edge to edge itself: the main screen (the launcher preset subclasses included)
-            // and the dashboard. A type check rather than a name check, so every subclass of the main screen matches.
-            this is DiaryMainActivity || this is DashboardActivity -> applyHorizontalInsets()
-            // DevActivity holds a ComposeView of its own, so it is left out of the forced handling below.
-            this::class.java.simpleName == "DevActivity" -> Unit
-            // An activity that does not handle edge to edge yet: hide the system bars for it.
-            else -> hideSystemBarsVanillaIceCreamPlusIsLandScape()
-        }
     }
 
     override fun onResume() {

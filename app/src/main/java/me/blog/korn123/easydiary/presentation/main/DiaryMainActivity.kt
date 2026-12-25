@@ -65,6 +65,9 @@ class DiaryMainActivity : EasyDiaryComposeBaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(getThemeId())
         super.onCreate(savedInstanceState)
+        // Called once as the window is created rather than from the composition, where a recomposition could call it
+        // again (issue #547).
+        enableEdgeToEdge()
 
         setContent {
             val currentQuery: String by diaryViewModel.query.collectAsState()
@@ -84,7 +87,6 @@ class DiaryMainActivity : EasyDiaryComposeBaseActivity() {
             }
 
             AppTheme {
-                enableEdgeToEdge()
                 applyFullScreenStatusBarTheme()
                 updateNavigationBarAppearance()
                 Scaffold(
