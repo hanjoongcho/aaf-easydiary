@@ -31,6 +31,7 @@ Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애
 * [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
 * [자주 묻는 질문](./docs/faq/faq_ko.md) — 가장 자주 나오는 질문에 짧게 답한 문서
 * [빌드 가이드](./docs/build-guide.ko.md) — 준비물, 네 가지 플레이버, 서명, 빌드·테스트·Room 스키마 절차
+* [안드로이드 버전 히스토리](./docs/android-version-history.ko.md) — Android 1.0부터 17까지의 버전 표와 API 레벨별 Easy Diary 대응
 * [ADR 및 다이어그램 가이드](./docs/adr/README.ko.md) — 아키텍처 결정과 다이어그램 기록 방식
 
 ## 스타 히스토리

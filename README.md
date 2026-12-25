@@ -31,6 +31,7 @@ For the latest features and more detailed explanations, see the **[Wiki Home](ht
 * [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
 * [FAQ](./docs/faq/faq_en.md) — short answers to the questions that come up most
 * [Build Guide](./docs/build-guide.en.md) — requirements, the four flavors, signing, and the build, test and Room schema steps
+* [Android Version History](./docs/android-version-history.en.md) — every Android release from 1.0 to 17 and how Easy Diary handles each API level
 * [ADR and Diagram Guide](./docs/adr/README.en.md) — how architecture decisions and diagrams are recorded
 
 ## Star History
