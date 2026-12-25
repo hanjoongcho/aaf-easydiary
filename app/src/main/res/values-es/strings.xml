@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">Establece el tamaño de la miniatura de la foto adjunta al diario. El tamaño establecido solo se aplica a la pantalla de creación y modificación del diario, no a la pantalla de búsqueda.</string>
     <string name="release_notes_title">Notas de lanzamiento</string>
     <string name="release_notes_summary">Compruebe si hay nuevas funciones por versión de lanzamiento.</string>
+    <string name="release_notes_auto_show_title">Mostrar notas de la versión tras actualizar</string>
+    <string name="release_notes_auto_show_summary">Muestra automáticamente las notas de la versión nuevas al actualizar la aplicación. Las notas de la versión se pueden seguir abriendo manualmente en cualquier momento.</string>
     <string name="attached_photo_count">%d Fotos adjuntas</string>
     <string name="all_day">todo el día</string>
     <string name="bold_style_option_title">Configuración en negrita</string>

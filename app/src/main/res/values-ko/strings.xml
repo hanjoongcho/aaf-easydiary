@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">다이어리에 첨부된 사진의 섬네일 이미지 크기를 설정합니다. 설정된 크기는 다이어리 작성, 수정 화면에만 적용되며 검색 화면에는 적용되지 않습니다.</string>
     <string name="release_notes_title">릴리즈 노트</string>
     <string name="release_notes_summary">버전별 새로운 기능을 확인합니다.</string>
+    <string name="release_notes_auto_show_title">업데이트 후 릴리즈 노트 표시</string>
+    <string name="release_notes_auto_show_summary">앱을 업데이트하면 새 릴리즈 노트를 자동으로 표시합니다. 끄더라도 릴리즈 노트는 언제든 직접 열어 볼 수 있습니다.</string>
     <string name="attached_photo_count">첨부된 사진 %d장</string>
     <string name="all_day">하루 종일</string>
     <string name="bold_style_option_title">볼드체 설정</string>

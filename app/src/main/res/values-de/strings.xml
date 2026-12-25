@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">Legt die Miniaturbildgröße des an das Tagebuch angehängten Fotos fest. Die eingestellte Größe gilt nur für den Erstellungs- und Änderungsbildschirm des Tagebuchs, nicht für den Suchbildschirm.</string>
     <string name="release_notes_title">Anmerkungen zur Veröffentlichung</string>
     <string name="release_notes_summary">Suche nach neuen Funktionen nach Release-Version.</string>
+    <string name="release_notes_auto_show_title">Versionshinweise nach Update anzeigen</string>
+    <string name="release_notes_auto_show_summary">Neue Versionshinweise nach einem App-Update automatisch anzeigen. Die Versionshinweise lassen sich jederzeit weiterhin manuell öffnen.</string>
     <string name="attached_photo_count">%d Angehängte Fotos</string>
     <string name="all_day">Ganztägig</string>
     <string name="bold_style_option_title">Fettschrift-Konfiguration</string>

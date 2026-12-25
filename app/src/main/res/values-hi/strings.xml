@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">डायरी से जुड़े फोटो के थंबनेल आकार को सेट करता है। सेट आकार केवल डायरी निर्माण और संशोधन स्क्रीन पर लागू होता है, खोज स्क्रीन पर नहीं।</string>
     <string name="release_notes_title">रिलीज नोट्स</string>
     <string name="release_notes_summary">रिलीज़ संस्करण द्वारा नई सुविधाओं के लिए जाँच करें।</string>
+    <string name="release_notes_auto_show_title">अपडेट के बाद रिलीज़ नोट्स दिखाएँ</string>
+    <string name="release_notes_auto_show_summary">ऐप अपडेट होने पर नए रिलीज़ नोट्स स्वचालित रूप से दिखेंगे। रिलीज़ नोट्स को किसी भी समय मैन्युअल रूप से भी खोला जा सकता है।</string>
     <string name="attached_photo_count">%d संलग्न तस्वीरें</string>
     <string name="all_day">पूरे दिन</string>
     <string name="bold_style_option_title">बोल्डफेस कॉन्फ़िगरेशन</string>

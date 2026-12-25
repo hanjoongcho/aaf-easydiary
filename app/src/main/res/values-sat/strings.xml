@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱞᱟᱴᱷᱟ ᱛᱷᱟᱸᱵᱽᱱᱮᱞ ᱢᱟᱯ ᱨᱮᱭᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱠᱚ ᱥᱮᱴ ᱟᱭ ᱾ ᱥᱮᱴ ᱢᱟᱯ ᱫᱚ ᱰᱟᱭᱨᱤ ᱛᱮᱭᱟᱨ ᱡᱷᱚᱜ ᱟᱨ ᱥᱟᱯᱲᱟᱣᱮᱱ ᱥᱠᱨᱤᱱ ᱨᱮ ᱥᱮᱴ ᱜᱟᱱᱚᱜᱼᱟ, ᱥᱮᱸᱫᱽᱨᱟ ᱥᱠᱨᱤᱱ ᱨᱮ ᱫᱚ ᱵᱟᱭ ᱜᱟᱱᱚᱜᱼᱟ ᱾</string>
     <string name="release_notes_title">ᱚᱲᱟᱜ ᱱᱚᱴᱠᱚ</string>
     <string name="release_notes_summary">ᱚᱲᱚᱠ ᱵᱽᱷᱟᱹᱨᱥᱚᱱ ᱛᱮ ᱱᱟᱶᱟ ᱯᱷᱤᱪᱚᱨ ᱠᱚ ᱧᱮᱞ ᱵᱤᱲᱟᱹᱣ ᱢᱮ ᱾</string>
+    <string name="release_notes_auto_show_title">ᱚᱲᱟᱜ ᱱᱚᱴᱠᱚ ᱟᱡ ᱛᱮ ᱫᱮᱠᱷᱟᱣ</string>
+    <string name="release_notes_auto_show_summary">ᱮᱯ ᱱᱟᱶᱟ ᱵᱷᱟᱹᱨᱥᱟᱱ ᱛᱮ ᱟᱯᱰᱮᱴ ᱮᱱ ᱛᱟᱭᱚᱢ ᱱᱟᱶᱟ ᱚᱲᱟᱜ ᱱᱚᱴᱠᱚ ᱟᱡ ᱛᱮ ᱫᱮᱠᱷᱟᱣᱜᱼᱟ ᱾ ᱱᱚᱶᱟ ᱵᱚᱸᱫ ᱛᱟᱦᱮᱸᱡ ᱨᱮ ᱦᱚᱸ ᱚᱲᱟᱜ ᱱᱚᱴᱠᱚ ᱫᱚᱢᱮ ᱛᱤ ᱛᱮ ᱡᱷᱤᱡᱽ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ ᱾</string>
     <string name="attached_photo_count">%d ᱞᱟᱴᱷᱟ ᱪᱤᱛᱟᱹᱨᱠᱚ</string>
     <string name="all_day">ᱡᱷᱚᱛᱚ ᱫᱤᱱ</string>
     <string name="bold_style_option_title">ᱵᱚᱞᱼᱰ ᱯᱷᱮᱥ ᱠᱚᱱᱯᱷᱤᱜᱽᱭᱩᱨᱮᱥᱚᱱ</string>
