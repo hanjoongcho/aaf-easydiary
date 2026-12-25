@@ -15,7 +15,7 @@ val appCompileSdk = 37
 // -PciBuild=true 일 때만 동작하며, 그 외 빌드(F-Droid fossRelease, 로컬 labRelease, 일반 gmsProdRelease)는 기존과 동일하다.
 val isCiBuild = providers.gradleProperty("ciBuild").orNull?.toBoolean() ?: false
 
-// Dev Console 및 내보내기 메타데이터(META)에 표시할 짧은 커밋 해시.
+// Dev Console 및 내보내기 메타데이터(META)에 표시할 짧은 커밋 해시와 커밋 제목.
 // .git 이 없는 소스 타르볼(F-Droid) 빌드나 git 실행이 실패하면 "unknown" 으로 대체한다.
 val gitCommitHash =
     runCatching {
@@ -24,6 +24,19 @@ val gitCommitHash =
             isIgnoreExitValue = true
         }.standardOutput.asText.get()
     }.getOrNull().orEmpty().trim().ifEmpty { "unknown" }
+
+// BuildConfig 문자열 리터럴에 넣을 수 있도록 역슬래시·큰따옴표를 이스케이프하고 줄바꿈은 공백으로 바꾼다.
+val gitCommitTitle =
+    runCatching {
+        providers.exec {
+            commandLine("git", "log", "-1", "--format=%s")
+            isIgnoreExitValue = true
+        }.standardOutput.asText.get()
+    }.getOrNull().orEmpty().trim().ifEmpty { "unknown" }
+        .replace("\\", "\\\\")
+        .replace("\"", "\\\"")
+        .replace("\r", "")
+        .replace("\n", " ")
 
 // AGP 9.0+ / 10.0+ 대응을 위한 ApplicationExtension 적용
 configure<ApplicationExtension> {
@@ -66,6 +79,7 @@ configure<ApplicationExtension> {
         versionCode = 365
         versionName = "1.4.365.202612xx0"
         buildConfigField("String", "GIT_COMMIT_HASH", "\"$gitCommitHash\"")
+        buildConfigField("String", "GIT_COMMIT_TITLE", "\"$gitCommitTitle\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // 앱 이름은 매니페스트가 `${appLabel}` 로 받는다. 기본값은 기존과 같은 `@string/app_name` 이고,
         // CI 빌드(-PciBuild=true)에서만 아래 foss·gmsProd·lab 플레이버가 접미사를 붙인 이름으로 바꾼다.

@@ -569,6 +569,7 @@ object EasyDiaryUtils {
             "BuildConfig.VERSION_CODE" to BuildConfig.VERSION_CODE,
             "BuildConfig.VERSION_NAME" to BuildConfig.VERSION_NAME,
             "BuildConfig.GIT_COMMIT_HASH" to BuildConfig.GIT_COMMIT_HASH,
+            "BuildConfig.GIT_COMMIT_TITLE" to BuildConfig.GIT_COMMIT_TITLE,
             "Build.MANUFACTURER" to Build.MANUFACTURER,
             "Build.MODEL" to Build.MODEL,
             "Build.VERSION.RELEASE" to Build.VERSION.RELEASE,
