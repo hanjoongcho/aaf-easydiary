@@ -322,12 +322,12 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         binding = ActivityBaseDiaryEditingBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.appBarLayout.applyAppBarSystemBarInsets()
-        // Each colored block of the editor carries its own background color, so each takes the horizontal inset itself
-        // (padding on a block's background stays full-bleed behind the cutout/side bar): the toolbar strip, the photo
-        // strip and the card the diary is written in. The card takes it as content padding (CardView ignores
-        // setPadding), so the diary background color reaches the screen edge.
+        // In landscape the editor lays its colored blocks out side by side: the toolbar strip at the left edge and the
+        // editor card at the right edge, with the photo strip between them. The two edge blocks take the horizontal
+        // inset themselves (padding on the toolbar strip's primary background and the card's content padding), so
+        // their backgrounds stay full-bleed behind the cutout/side navigation bar while their content stays inward.
+        // The photo strip sits between them and needs no inset of its own.
         binding.partialEditContents.partialBottomToolbar.root.applyHorizontalSystemBarInsets()
-        binding.partialEditContents.partialEditPhotoContainer.root.applyHorizontalSystemBarInsets()
         binding.partialEditContents.editCard.applyHorizontalSystemBarInsets()
         changeDrawableIconColor(Color.WHITE, R.drawable.ic_calendar_4_w)
 
