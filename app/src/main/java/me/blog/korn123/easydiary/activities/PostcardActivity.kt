@@ -28,7 +28,10 @@ import me.blog.korn123.easydiary.dialogs.ColorPickerDialog
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.actionBarHeight
 import me.blog.korn123.easydiary.extensions.applicationScope
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
@@ -65,6 +68,9 @@ class PostcardActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityPostcardBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyHorizontalSystemBarInsets()
+        binding.appBarLayout.applyStatusBarTopPadding()
+        applyBottomNavigationInsets(binding.mainHolder)
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.run {

@@ -383,6 +383,13 @@ class DashboardActivity : EasyDiaryActivity() {
                     }
                     insets
                 }
+            } else {
+                // Landscape: the app bar is shown at the top and the two panes reach the bottom of the screen. The
+                // horizontal insets are taken by [applyHorizontalInsets] on the root; the app bar keeps its content
+                // below the status bar and both panes end above the navigation bar.
+                binding.appBar.applyStatusBarTopPadding()
+                applyBottomNavigationInsets(binding.dashboardContainer)
+                applyBottomNavigationInsets(binding.photoHighlight)
             }
         } else {
             if (!isLandScape()) {

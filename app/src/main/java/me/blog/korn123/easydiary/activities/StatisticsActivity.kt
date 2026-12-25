@@ -12,6 +12,9 @@ import me.blog.korn123.easydiary.chart.ChartBase
 import me.blog.korn123.easydiary.databinding.ActivityStatisticsBinding
 import me.blog.korn123.easydiary.databinding.PopupMenuStatisticsBinding
 import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -39,6 +42,9 @@ class StatisticsActivity : ChartBase() {
         binding = ActivityStatisticsBinding.inflate(layoutInflater)
         popupMenuBinding = PopupMenuStatisticsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyHorizontalSystemBarInsets()
+        binding.appBarLayout.applyStatusBarTopPadding()
+        applyBottomNavigationInsets(binding.mainHolder)
         setSupportActionBar(binding.toolbar)
         setupActionBar()
         displayDefaultChart()

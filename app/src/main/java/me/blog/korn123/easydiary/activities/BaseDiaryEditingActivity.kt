@@ -50,6 +50,8 @@ import me.blog.korn123.easydiary.databinding.ActivityBaseDiaryEditingBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyBottomImeInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.applyTextCursorColor
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.checkPermission
@@ -319,6 +321,8 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBaseDiaryEditingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyHorizontalSystemBarInsets()
+        binding.appBarLayout.applyStatusBarTopPadding()
         changeDrawableIconColor(Color.WHITE, R.drawable.ic_calendar_4_w)
 
         if (config.enableLocationInfo &&
@@ -338,6 +342,8 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         }
 
+        // Keeps the editor above the keyboard (portrait) and the navigation bar (both orientations): on Android 15+
+        // edge-to-edge the window is no longer resized for the keyboard.
         applyBottomImeInsets(binding.partialEditContents.root)
         applyKeyboardIncognitoPolicy()
 

@@ -25,7 +25,10 @@ import me.blog.korn123.easydiary.databinding.DialogSettingGalleryBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.adjustAlpha
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
@@ -54,6 +57,10 @@ class GalleryActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityGalleryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyHorizontalSystemBarInsets()
+        binding.appBar.applyStatusBarTopPadding()
+        applyBottomNavigationInsets(binding.mainHolder)
+        applyBottomNavigationInsets(binding.composeView)
         setSupportActionBar(binding.toolbar)
         FontUtils.getTypeface(this, config.settingFontName)?.let {
             binding.toolbarLayout.setCollapsedTitleTypeface(it)

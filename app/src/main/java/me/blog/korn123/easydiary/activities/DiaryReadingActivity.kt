@@ -67,7 +67,10 @@ import me.blog.korn123.easydiary.databinding.PopupMenuReadBinding
 import me.blog.korn123.easydiary.domain.model.DiaryPdfSnapshot
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.EMPTY
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.clearHoldOrientation
 import me.blog.korn123.easydiary.extensions.config
@@ -268,6 +271,9 @@ class DiaryReadingActivity : EasyDiaryActivity() {
         binding =
             ActivityDiaryReadingBinding.inflate(layoutInflater).apply {
                 setContentView(root)
+                root.applyHorizontalSystemBarInsets()
+                appBarLayout.applyStatusBarTopPadding()
+                applyBottomNavigationInsets(mainHolder)
                 setSupportActionBar(toolbar)
                 supportActionBar?.run {
                     title = String.EMPTY

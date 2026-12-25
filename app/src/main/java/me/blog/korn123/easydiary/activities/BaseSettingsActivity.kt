@@ -12,6 +12,8 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
+import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.fragments.SettingsScheduleFragment
 import me.blog.korn123.easydiary.helper.MarkdownConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
@@ -30,6 +32,10 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBaseSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.root.applyHorizontalSystemBarInsets()
+        binding.appBarLayout.applyStatusBarTopPadding()
+        applyBottomNavigationInsets(binding.mainHolder)
+        applyBottomNavigationInsets(binding.buttonAddSchedule)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.run {
             setTitle(R.string.preferences_category_settings)

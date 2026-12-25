@@ -16,7 +16,6 @@ import android.graphics.Color
 import android.graphics.Point
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
-import android.os.Build
 import android.os.Looper
 import android.provider.Settings
 import android.util.TypedValue
@@ -25,8 +24,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
 import android.view.Window
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
@@ -35,6 +32,9 @@ import android.widget.GridView
 import android.widget.ImageView
 import android.widget.ListView
 import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.ActivityResultLauncher
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -46,6 +46,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager2.widget.ViewPager2
@@ -229,45 +230,105 @@ fun Activity.applyBottomNavigationInsets(view: View) {
 }
 
 /**
- * Applies IME inset for SDK 35+.
- * The IME area appears at the bottom of the screen when the keyboard is raised,
- * and this adjusts the bottom margin of the given view by the height of that area.
- * This feature only applies in portrait mode and is not applied in landscape mode.
+ * Keeps the given view above the keyboard and the navigation bar on Android 15+ edge-to-edge, where the window is no
+ * longer resized for the keyboard (`adjustResize` is ignored). In portrait the bottom margin takes whichever of the
+ * keyboard and the navigation bar is taller, so the view sits above the navigation bar while the keyboard is closed
+ * and above the keyboard when it opens; in landscape only the navigation bar is kept clear. Below Android 15 the
+ * window fits the system windows and resizes for the keyboard itself, so nothing is added.
+ *
+ * The margin the layout itself asks for is kept in a keyed tag, so an inset dispatched again does not stack the
+ * system bar a second time.
  */
 fun Activity.applyBottomImeInsets(view: View) {
-    if (isVanillaIceCreamPlus() && !isLandScape()) {
+    if (isVanillaIceCreamPlus()) {
         ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            val bottom =
+                maxOf(
+                    insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom,
+                    if (isLandScape()) 0 else insets.getInsets(WindowInsetsCompat.Type.ime()).bottom,
+                )
             val layoutParams = v.layoutParams
             if (layoutParams is ViewGroup.MarginLayoutParams) {
-                layoutParams.bottomMargin = ime.bottom
+                val baseBottomMargin = (v.getTag(R.id.base_bottom_margin) as? Int) ?: layoutParams.bottomMargin
+                v.setTag(R.id.base_bottom_margin, baseBottomMargin)
+                layoutParams.bottomMargin = baseBottomMargin + bottom
                 v.layoutParams = layoutParams
             }
             insets
         }
+        ViewCompat.requestApplyInsets(view)
     }
 }
 
 /**
- * Forcefully hides system bars in landscape mode for SDK 35+.
+ * The insets an edge-to-edge screen keeps its content clear of: the system bars (status bar, navigation bar and, in
+ * landscape with 3 button navigation, the bar at one side of the screen) and the display cutout.
  */
-fun Activity.hideSystemBarsVanillaIceCreamPlusIsLandScape() {
-    if (isVanillaIceCreamPlus() && isLandScape()) {
-        // From version 15, the system bar area is forcibly extended
-        // In landscape mode, the position of the navigation bar varies depending on system settings
-        // Buttons: Right side of the screen
-        // Gesture navigation: Bottom of the screen
-        // When the navigation bar is transparently (forcibly) placed on the right side,
-        // there is no way to properly handle the Material ActionBar area
-        hideSystemBars()
-    }
+private fun WindowInsetsCompat.edgeToEdgeInsets() =
+    getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+
+/**
+ * Turns on edge-to-edge drawing on Android 15 and up, where the app targets a recent SDK and the system draws every
+ * window edge to edge anyway. Below Android 15 the window keeps fitting the system windows - and the
+ * `window.statusBarColor` / `window.navigationBarColor` calls keep the bar colors of those releases - so the
+ * appearance of older devices is left untouched.
+ *
+ * The icon colors of the bars are taken from the attributes of the current theme, which is what the framework applied
+ * before this call existed, so a screen does not get its bar icons recolored by adopting edge to edge. Screens that
+ * set their own appearance follow up with [applyFullScreenStatusBarTheme], [updateStatusBarAppearance] or
+ * [updateNavigationBarAppearance].
+ */
+fun Activity.enableEdgeToEdgeCompat() {
+    if (!isVanillaIceCreamPlus()) return
+    val componentActivity = this as? ComponentActivity ?: return
+    val typedValue = TypedValue()
+    val lightStatusBarIcons =
+        theme.resolveAttribute(android.R.attr.windowLightStatusBar, typedValue, true) && typedValue.data != 0
+    val lightNavigationBarIcons =
+        theme.resolveAttribute(android.R.attr.windowLightNavigationBar, typedValue, true) && typedValue.data != 0
+    componentActivity.enableEdgeToEdge(
+        statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { !lightStatusBarIcons },
+        navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { !lightNavigationBarIcons },
+    )
 }
 
-fun Activity.hideSystemBars() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-        window.insetsController?.hide(WindowInsets.Type.systemBars())
-        window.insetsController?.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+/**
+ * Keeps the root of an edge-to-edge screen between the display cutout and the navigation bar at the side of the
+ * screen in landscape (3 button navigation places the bar at one side). Only the horizontal insets are taken here as
+ * padding: the status bar is handled by the app bar ([applyStatusBarTopPadding]) or the screen itself, and the bottom
+ * by [applyBottomNavigationInsets] or [applyBottomImeInsets], so a bar is never added twice.
+ *
+ * The padding the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
+ * visibility change) does not stack the system bar a second time.
+ */
+fun View.applyHorizontalSystemBarInsets() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
+        val bars = insets.edgeToEdgeInsets()
+        val baseLeft = (v.getTag(R.id.base_padding_left) as? Int) ?: v.paddingLeft.also { v.setTag(R.id.base_padding_left, it) }
+        val baseRight = (v.getTag(R.id.base_padding_right) as? Int) ?: v.paddingRight.also { v.setTag(R.id.base_padding_right, it) }
+        v.updatePadding(left = baseLeft + bars.left, right = baseRight + bars.right)
+        insets.inset(bars.left, 0, bars.right, 0)
     }
+    ViewCompat.requestApplyInsets(this)
+}
+
+/**
+ * Lets an app bar (or any view that heads a screen with the status bar color behind it) extend its background behind
+ * the status bar and keeps its content below the status bar by adding the inset to the top padding of the view. It
+ * replaces `android:fitsSystemWindows="true"`, so the app bar and the screen's own inset handling do not contend for
+ * the same inset.
+ *
+ * The applied inset is consumed from the insets handed to the children, as `fitsSystemWindows` did, so a
+ * [CollapsingToolbarLayout] inside the app bar does not add the status bar height a second time to its title.
+ */
+fun View.applyStatusBarTopPadding() {
+    ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
+        val bars = insets.edgeToEdgeInsets()
+        val baseTop = (v.getTag(R.id.base_padding_top) as? Int) ?: v.paddingTop.also { v.setTag(R.id.base_padding_top, it) }
+        v.updatePadding(top = baseTop + bars.top)
+        insets.inset(0, bars.top, 0, 0)
+    }
+    ViewCompat.requestApplyInsets(this)
 }
 
 /**

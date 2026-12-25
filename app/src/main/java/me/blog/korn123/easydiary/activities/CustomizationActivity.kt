@@ -41,6 +41,8 @@ class CustomizationActivity : BaseSimpleActivity() {
         activityCustomizationBinding = ActivityCustomizationBinding.inflate(layoutInflater)
         activityCustomizationBinding.run {
             setContentView(this.root)
+            root.applyHorizontalSystemBarInsets()
+            applyBottomNavigationInsets(mainHolder)
 
             setSupportActionBar(toolbar)
             supportActionBar?.run {
