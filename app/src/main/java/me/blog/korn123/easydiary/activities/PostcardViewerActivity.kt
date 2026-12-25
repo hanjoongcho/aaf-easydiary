@@ -16,10 +16,11 @@ import me.blog.korn123.easydiary.adapters.PostcardAdapter
 import me.blog.korn123.easydiary.databinding.ActivityPostcardViewerBinding
 import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.adjustAlpha
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
@@ -43,10 +44,14 @@ class PostcardViewerActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityPostcardViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.applyHorizontalSystemBarInsets()
-        binding.appBar.applyStatusBarTopPadding()
+        binding.appBar.applyAppBarSystemBarInsets()
+        // main_holder carries the screen background color, so its horizontal padding keeps the color full-bleed behind
+        // the cutout and the side navigation bar while the grid stays inward; the floating button takes the inset as
+        // margins to stay inside the safe area.
+        binding.mainHolder.applyHorizontalSystemBarInsets()
         applyBottomNavigationInsets(binding.mainHolder)
         applyBottomNavigationInsets(binding.composeView)
+        binding.composeView.applyHorizontalSystemBarMargins()
         setSupportActionBar(binding.toolbar)
         FontUtils.getTypeface(this, config.settingFontName)?.let {
             binding.toolbarLayout.setCollapsedTitleTypeface(it)

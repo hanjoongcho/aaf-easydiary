@@ -20,6 +20,7 @@
             layout="@layout/partial_edit_photo_container" />
 
         <me.blog.korn123.easydiary.views.FixedCardView
+            android:id="@+id/editCard"
             style="@style/AppCard"
             app:contentPaddingTop="0dp"
             android:layout_height="0dp"

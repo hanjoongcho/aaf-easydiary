@@ -11,9 +11,10 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
+import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.fragments.SettingsScheduleFragment
 import me.blog.korn123.easydiary.helper.MarkdownConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
@@ -32,10 +33,13 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBaseSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.applyHorizontalSystemBarInsets()
-        binding.appBarLayout.applyStatusBarTopPadding()
+        binding.appBarLayout.applyAppBarSystemBarInsets()
+        // main_holder carries the screen background color, so its horizontal padding keeps that color full-bleed behind
+        // the cutout and the side navigation bar while the pager pages stay inward.
+        binding.mainHolder.applyHorizontalSystemBarInsets()
         applyBottomNavigationInsets(binding.mainHolder)
         applyBottomNavigationInsets(binding.buttonAddSchedule)
+        binding.buttonAddSchedule.applyHorizontalSystemBarMargins()
         setSupportActionBar(binding.toolbar)
         supportActionBar?.run {
             setTitle(R.string.preferences_category_settings)

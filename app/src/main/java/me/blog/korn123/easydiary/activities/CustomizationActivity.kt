@@ -41,7 +41,11 @@ class CustomizationActivity : BaseSimpleActivity() {
         activityCustomizationBinding = ActivityCustomizationBinding.inflate(layoutInflater)
         activityCustomizationBinding.run {
             setContentView(this.root)
-            root.applyHorizontalSystemBarInsets()
+            // The status bar strip is the colored dummyStatusBar above the app bar, so the app bar only takes the
+            // horizontal inset; main_holder carries the screen background color, which stays full-bleed behind the
+            // cutout and the side navigation bar while the card stays inward.
+            appBarLayout.applyHorizontalSystemBarInsets()
+            mainHolder.applyHorizontalSystemBarInsets()
             applyBottomNavigationInsets(mainHolder)
 
             setSupportActionBar(toolbar)

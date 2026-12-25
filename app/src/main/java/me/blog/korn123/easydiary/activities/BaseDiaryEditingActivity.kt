@@ -49,9 +49,9 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ActivityBaseDiaryEditingBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applicationScope
+import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomImeInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyStatusBarTopPadding
 import me.blog.korn123.easydiary.extensions.applyTextCursorColor
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.checkPermission
@@ -321,8 +321,14 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityBaseDiaryEditingBinding.inflate(layoutInflater)
         setContentView(binding.root)
-        binding.root.applyHorizontalSystemBarInsets()
-        binding.appBarLayout.applyStatusBarTopPadding()
+        binding.appBarLayout.applyAppBarSystemBarInsets()
+        // Each colored block of the editor carries its own background color, so each takes the horizontal inset itself
+        // (padding on a block's background stays full-bleed behind the cutout/side bar): the toolbar strip, the photo
+        // strip and the card the diary is written in. The card takes it as content padding (CardView ignores
+        // setPadding), so the diary background color reaches the screen edge.
+        binding.partialEditContents.partialBottomToolbar.root.applyHorizontalSystemBarInsets()
+        binding.partialEditContents.partialEditPhotoContainer.root.applyHorizontalSystemBarInsets()
+        binding.partialEditContents.editCard.applyHorizontalSystemBarInsets()
         changeDrawableIconColor(Color.WHITE, R.drawable.ic_calendar_4_w)
 
         if (config.enableLocationInfo &&

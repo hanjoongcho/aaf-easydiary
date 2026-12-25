@@ -65,14 +65,13 @@ open class EasyDiaryActivity :
     /**
      * This function is called when the activity gains or loses focus.
      *
-     * Every screen handles its own system bar insets in both orientations (issue #547), so nothing is hidden or added
-     * here for the screens that do not list themselves: only the launcher main screen (the preset subclasses included)
-     * and the dashboard re-apply their horizontal insets, which depend on the landscape navigation bar at the side.
-     * A type check rather than a name check, so every subclass of the main screen matches.
+     * Every screen handles its own system bar insets in both orientations (issue #547): only the launcher main screen
+     * re-applies its horizontal insets here, which depend on the landscape navigation bar at the side. A type check
+     * rather than a name check, so every subclass of the main screen matches.
      */
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (this is DiaryMainActivity || this is DashboardActivity) applyHorizontalInsets()
+        if (this is DiaryMainActivity) applyHorizontalInsets()
     }
 
     override fun onResume() {

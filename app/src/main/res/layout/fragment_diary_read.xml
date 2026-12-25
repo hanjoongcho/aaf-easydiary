@@ -8,6 +8,7 @@
         android:orientation="vertical">
 
         <me.blog.korn123.easydiary.views.FixedCardView
+            android:id="@+id/diaryCard"
             style="@style/AppCard"
             android:layout_height="match_parent"
             android:layout_margin="0dp"
