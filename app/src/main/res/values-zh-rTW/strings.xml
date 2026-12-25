@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">Sets the thumbnail size of the photo attached to the diary. The set size only applies to the diary creation and modification screen, not to the search screen.</string>
     <string name="release_notes_title">發行紀錄</string>
     <string name="release_notes_summary">按發行版本查看新功能</string>
+    <string name="release_notes_auto_show_title">更新後顯示發行紀錄</string>
+    <string name="release_notes_auto_show_summary">應用程式更新後自動顯示新的發行紀錄。即使關閉，也可以隨時手動開啟發行紀錄。</string>
     <string name="attached_photo_count">%d Attached Photos</string>
     <string name="all_day">全天</string>
     <string name="bold_style_option_title">粗體字設定</string>

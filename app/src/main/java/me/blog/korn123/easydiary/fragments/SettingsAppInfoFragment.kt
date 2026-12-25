@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontFamily
@@ -33,6 +36,7 @@ import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.markdown.MarkDownViewerActivity
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
+import me.blog.korn123.easydiary.presentation.settings.components.SwitchCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 
 class SettingsAppInfoFragment : Fragment() {
@@ -148,6 +152,23 @@ class SettingsAppInfoFragment : Fragment() {
                                 putExtra(MarkdownConstants.FORCE_APPEND_CODE_BLOCK, false)
                             },
                         )
+                    }
+
+                    var enableReleaseNotesAfterUpdate by remember { mutableStateOf(!requireContext().config.avoidWhatsNew) }
+                    SwitchCard(
+                        title = getString(R.string.release_notes_auto_show_title),
+                        description = getString(R.string.release_notes_auto_show_summary),
+                        modifier = settingCardModifier,
+                        isOn = enableReleaseNotesAfterUpdate,
+                        enableCardViewPolicy = enableCardViewPolicy,
+                        fontSize = fontSize,
+                        fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
+                    ) {
+                        requireActivity().run {
+                            enableReleaseNotesAfterUpdate = enableReleaseNotesAfterUpdate.not()
+                            config.avoidWhatsNew = !enableReleaseNotesAfterUpdate
+                        }
                     }
 
                     SimpleCard(

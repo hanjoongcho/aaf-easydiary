@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">Устанавливает размер миниатюры фотографии, прикрепленной к дневнику. Заданный размер применяется только к экрану создания и изменения дневника, но не к экрану поиска.</string>
     <string name="release_notes_title">Примечания к выпуску</string>
     <string name="release_notes_summary">Проверить наличие новых функций по версии выпуска.</string>
+    <string name="release_notes_auto_show_title">Показывать примечания к выпуску после обновления</string>
+    <string name="release_notes_auto_show_summary">Автоматически показывать новые примечания к выпуску после обновления приложения. Примечания к выпуску всегда можно открыть вручную.</string>
     <string name="attached_photo_count">%d Приложенные Фотографии</string>
     <string name="all_day">Весь день</string>
     <string name="bold_style_option_title">Сделать текст жирным</string>

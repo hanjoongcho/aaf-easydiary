@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">设置附在日记上照片的缩略图大小。设置的大小只适用于日记创建和修改界面，而不是搜索界面。</string>
     <string name="release_notes_title">发行说明</string>
     <string name="release_notes_summary">按发布版本检查新特性</string>
+    <string name="release_notes_auto_show_title">更新后显示发行说明</string>
+    <string name="release_notes_auto_show_summary">应用更新后自动显示新的发行说明。即使关闭，也可以随时手动打开发行说明。</string>
     <string name="attached_photo_count">%d 附图</string>
     <string name="all_day">全天</string>
     <string name="bold_style_option_title">黑体字配置</string>

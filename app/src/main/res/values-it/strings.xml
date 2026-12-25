@@ -897,6 +897,8 @@
     <string name="thumbnail_setting_summary">Imposta le dimensioni dell\'anteprima della foto allegata. Questa impostazione si applica solo alla schermata di creazione e modifica e non alla schermata di ricerca.</string>
     <string name="release_notes_title">Note di rilascio</string>
     <string name="release_notes_summary">Scopri le nuove funzionalità di ogni versione.</string>
+    <string name="release_notes_auto_show_title">Mostra note di rilascio dopo l'aggiornamento</string>
+    <string name="release_notes_auto_show_summary">Mostra automaticamente le nuove note di rilascio quando l'app viene aggiornata. Le note di rilascio restano apribili manualmente in qualsiasi momento.</string>
     <string name="attached_photo_count">%d foto allegate</string>
     <string name="all_day">Giorno intero</string>
     <string name="bold_style_option_title">Grassetto</string>

@@ -78,6 +78,11 @@ class Config(
         get() = prefs.getInt(LAST_VERSION, 0)
         set(lastVersion) = prefs.edit { putInt(LAST_VERSION, lastVersion) }
 
+    /**
+     * Whether the release notes dialog is skipped after an app update. Toggled by the switch card above
+     * Release Notes in Application Info; [me.blog.korn123.easydiary.extensions.checkWhatsNew] checks it only
+     * for the automatic popup, so opening Release Notes manually still works while it is set.
+     */
     var avoidWhatsNew: Boolean
         get() = prefs.getBoolean(AVOID_WHATS_NEW, false)
         set(avoidWhatsNew) = prefs.edit { putBoolean(AVOID_WHATS_NEW, avoidWhatsNew) }
