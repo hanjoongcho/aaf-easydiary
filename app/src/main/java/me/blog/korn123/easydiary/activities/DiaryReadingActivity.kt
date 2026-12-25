@@ -68,7 +68,7 @@ import me.blog.korn123.easydiary.domain.model.DiaryPdfSnapshot
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
@@ -272,7 +272,6 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             ActivityDiaryReadingBinding.inflate(layoutInflater).apply {
                 setContentView(root)
                 appBarLayout.applyAppBarSystemBarInsets()
-                applyBottomNavigationInsets(mainHolder)
                 setSupportActionBar(toolbar)
                 supportActionBar?.run {
                     title = String.EMPTY
@@ -1203,10 +1202,13 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                     updateCardViewPolicy(it)
                 }
             }
-            // The diary page is the card that carries the diary background color, so the horizontal inset goes on the
+            // The diary page is the card that carries the diary background color, so the system bar insets go on the
             // card itself (its content padding, as CardView ignores setPadding): the color then stays full-bleed behind
-            // the display cutout and the side navigation bar in landscape while the diary text moves inward.
+            // the display cutout and the side navigation bar in landscape, and behind the translucent navigation bar
+            // in portrait, while the diary text moves inward. main_holder stays edge to edge so the card reaches the
+            // bottom of the window.
             binding.diaryCard.applyHorizontalSystemBarInsets()
+            binding.diaryCard.applyBottomNavigationPadding()
 
             initBottomContainer()
             setFontsTypeface()

@@ -185,9 +185,10 @@ private fun View.insetsHost(): View = if (this is AbstractComposeView) (parent a
 
 /**
  * Installs the single window insets listener an edge-to-edge view takes, applying whichever of the horizontal padding
- * ([applyHorizontalSystemBarInsets]), the horizontal margins ([applyHorizontalSystemBarMargins]) and the bottom
- * margin ([applyBottomNavigationInsets]) the screen asked for on the same view. One listener per view, so two of
- * them can sit on the same view instead of the last call replacing the first.
+ * ([applyHorizontalSystemBarInsets]), the horizontal margins ([applyHorizontalSystemBarMargins]), the bottom
+ * margin ([applyBottomNavigationInsets]) and the bottom padding ([applyBottomNavigationPadding]) the screen asked
+ * for on the same view. One listener per view, so two of them can sit on the same view instead of the last call
+ * replacing the first.
  *
  * The view is also the host of the ComposeViews under it that take margins ([insetsHost]): that listener reads the
  * insets of the host and gives each of them their margins, because a listener on the ComposeView itself is replaced
@@ -199,7 +200,9 @@ private fun View.insetsHost(): View = if (this is AbstractComposeView) (parent a
  * already sits inside the horizontal safe area, so its children (a Compose `navigationBarsPadding()` inside a
  * ComposeView included) must not apply the side bar again. A hosted ComposeView is the exception: the host consumes
  * nothing, so the siblings keep their insets and the Compose composition keeps its own insets; the screen consumes
- * the horizontal bar inside its composition where the content pads for the navigation bar as well.
+ * the horizontal bar inside its composition where the content pads for the navigation bar as well. The bottom inset
+ * is consumed the same way when the view takes it as bottom padding: its content is already above the navigation
+ * bar, so a ComposeView inside must not pad for the bar a second time.
  */
 private fun View.ensureEdgeToEdgeInsetsListener() {
     if (getTag(R.id.edge_to_edge_insets_listener) != null) return
@@ -208,14 +211,36 @@ private fun View.ensureEdgeToEdgeInsetsListener() {
         val bars = insets.edgeToEdgeInsets()
         val bottomBar = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
         val padsHorizontally = v.getTag(R.id.edge_to_edge_horizontal_padding) != null
-        if (padsHorizontally) {
-            val baseLeft =
-                (v.getTag(R.id.base_padding_left) as? Int)
-                    ?: v.startPaddingForInset().also { v.setTag(R.id.base_padding_left, it) }
-            val baseRight =
-                (v.getTag(R.id.base_padding_right) as? Int)
-                    ?: v.endPaddingForInset().also { v.setTag(R.id.base_padding_right, it) }
-            v.updateHorizontalInsetPadding(baseLeft + bars.left, baseRight + bars.right)
+        val padsBottom = v.getTag(R.id.edge_to_edge_bottom_padding) != null
+        if (padsHorizontally || padsBottom) {
+            val left =
+                if (padsHorizontally) {
+                    val baseLeft =
+                        (v.getTag(R.id.base_padding_left) as? Int)
+                            ?: v.startPaddingForInset().also { v.setTag(R.id.base_padding_left, it) }
+                    baseLeft + bars.left
+                } else {
+                    null
+                }
+            val right =
+                if (padsHorizontally) {
+                    val baseRight =
+                        (v.getTag(R.id.base_padding_right) as? Int)
+                            ?: v.endPaddingForInset().also { v.setTag(R.id.base_padding_right, it) }
+                    baseRight + bars.right
+                } else {
+                    null
+                }
+            val bottom =
+                if (padsBottom) {
+                    val baseBottom =
+                        (v.getTag(R.id.base_padding_bottom) as? Int)
+                            ?: v.bottomPaddingForInset().also { v.setTag(R.id.base_padding_bottom, it) }
+                    baseBottom + bottomBar
+                } else {
+                    null
+                }
+            v.updateInsetPadding(left = left, right = right, bottom = bottom)
         }
         val marginsHorizontally = v.getTag(R.id.edge_to_edge_horizontal_margin) != null
         val marginsBottom = v.getTag(R.id.edge_to_edge_bottom_margin) != null
@@ -232,7 +257,11 @@ private fun View.ensureEdgeToEdgeInsetsListener() {
                 )
             }
         }
-        if (padsHorizontally || marginsHorizontally) insets.inset(bars.left, 0, bars.right, 0) else insets
+        if (padsHorizontally || padsBottom || marginsHorizontally) {
+            insets.inset(bars.left, 0, bars.right, if (padsBottom) bottomBar else 0)
+        } else {
+            insets
+        }
     }
 }
 
@@ -284,11 +313,22 @@ private fun View.startPaddingForInset(): Int = if (this is CardView) contentPadd
 
 private fun View.endPaddingForInset(): Int = if (this is CardView) contentPaddingRight else paddingRight
 
-private fun View.updateHorizontalInsetPadding(left: Int, right: Int) {
+private fun View.bottomPaddingForInset(): Int = if (this is CardView) contentPaddingBottom else paddingBottom
+
+private fun View.updateInsetPadding(left: Int? = null, right: Int? = null, bottom: Int? = null) {
     if (this is CardView) {
-        setContentPadding(left, contentPaddingTop, right, contentPaddingBottom)
+        setContentPadding(
+            left ?: contentPaddingLeft,
+            contentPaddingTop,
+            right ?: contentPaddingRight,
+            bottom ?: contentPaddingBottom,
+        )
     } else {
-        updatePadding(left = left, right = right)
+        updatePadding(
+            left = left ?: paddingLeft,
+            right = right ?: paddingRight,
+            bottom = bottom ?: paddingBottom,
+        )
     }
 }
 
@@ -310,6 +350,26 @@ fun Activity.applyBottomNavigationInsets(view: View) {
     if (host !== view) host.registerInsetTarget(view)
     host.ensureEdgeToEdgeInsetsListener()
     ViewCompat.requestApplyInsets(host)
+}
+
+/**
+ * Adds the navigation bar height to the view's bottom padding (or to the bottom content padding of a CardView, which
+ * ignores `setPadding()`) on Android 15+ edge-to-edge. Give this to a content container that carries a background
+ * color (the screen background of `main_holder`, a colored card): its background is drawn across its padding, so the
+ * color stays full-bleed behind the translucent navigation bar while the content stops above the bar. Unlike
+ * [applyBottomNavigationInsets], which moves the view itself up with a margin and leaves the window background
+ * showing as a flat strip behind the bar, the color the screen already shows continues behind the bar.
+ *
+ * The bottom padding the layout itself asks for is kept: the inset is added to it, and the value read before the
+ * first dispatch is remembered in a keyed tag, so an inset dispatched again (resize, rotation, bar visibility
+ * change) does not stack the system bar a second time. Can be combined with [applyHorizontalSystemBarInsets] on the
+ * same view. The applied bottom inset is consumed from the insets handed to the children: the content already sits
+ * above the bar, so a ComposeView inside must not pad for the bar a second time with `navigationBarsPadding()`.
+ */
+fun View.applyBottomNavigationPadding() {
+    setTag(R.id.edge_to_edge_bottom_padding, true)
+    ensureEdgeToEdgeInsetsListener()
+    ViewCompat.requestApplyInsets(this)
 }
 
 /**
@@ -384,12 +444,13 @@ fun Activity.enableEdgeToEdgeCompat() {
  * white strip instead.
  *
  * Only the horizontal insets are taken here: the status bar is handled by the app bar ([applyAppBarSystemBarInsets])
- * or the screen itself, and the bottom by [applyBottomNavigationInsets] or [applyBottomImeInsets], so a bar is never
- * added twice. The applied insets are consumed from the insets handed to the children.
+ * or the screen itself, and the bottom by [applyBottomNavigationInsets], [applyBottomNavigationPadding] or
+ * [applyBottomImeInsets], so a bar is never added twice. The applied insets are consumed from the insets handed to
+ * the children.
  *
  * The padding the layout itself asks for is kept in a keyed tag, so an inset dispatched again (resize, rotation, bar
  * visibility change) does not stack the system bar a second time. Can be combined with [applyBottomNavigationInsets]
- * on the same view.
+ * or [applyBottomNavigationPadding] on the same view.
  */
 fun View.applyHorizontalSystemBarInsets() {
     setTag(R.id.edge_to_edge_horizontal_padding, true)

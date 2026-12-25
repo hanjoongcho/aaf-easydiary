@@ -18,6 +18,7 @@ import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.extensions.adjustAlpha
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
@@ -45,11 +46,11 @@ class PostcardViewerActivity : EasyDiaryActivity() {
         binding = ActivityPostcardViewerBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.appBar.applyAppBarSystemBarInsets()
-        // main_holder carries the screen background color, so its horizontal padding keeps the color full-bleed behind
-        // the cutout and the side navigation bar while the grid stays inward; the floating button takes the inset as
-        // margins to stay inside the safe area.
+        // main_holder carries the screen background color, so its padding keeps the color full-bleed behind the cutout,
+        // the side navigation bar and the bottom navigation bar while the grid stays inward; the floating button takes
+        // the insets as margins to stay inside the safe area.
         binding.mainHolder.applyHorizontalSystemBarInsets()
-        applyBottomNavigationInsets(binding.mainHolder)
+        binding.mainHolder.applyBottomNavigationPadding()
         applyBottomNavigationInsets(binding.composeView)
         binding.composeView.applyHorizontalSystemBarMargins()
         setSupportActionBar(binding.toolbar)

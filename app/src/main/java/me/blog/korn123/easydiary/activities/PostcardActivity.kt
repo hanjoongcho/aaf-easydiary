@@ -29,7 +29,7 @@ import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.actionBarHeight
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
-import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
@@ -76,7 +76,9 @@ class PostcardActivity : EasyDiaryActivity() {
         // padding inside it would be captured into the exported image.
         binding.seekBarContainer.applyHorizontalSystemBarInsets()
         binding.scrollPostcard.applyHorizontalSystemBarMargins()
-        applyBottomNavigationInsets(binding.mainHolder)
+        // main_holder carries the screen background color, so its bottom padding keeps that color full-bleed behind the
+        // navigation bar; the postcard page itself (scroll_postcard, the export target) is left untouched.
+        binding.mainHolder.applyBottomNavigationPadding()
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.run {

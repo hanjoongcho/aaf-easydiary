@@ -13,6 +13,7 @@ import me.blog.korn123.easydiary.adapters.DotIndicatorPager2Adapter
 import me.blog.korn123.easydiary.databinding.ActivityBaseSettingsBinding
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationInsets
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.fragments.SettingsScheduleFragment
@@ -34,10 +35,11 @@ abstract class BaseSettingsActivity : EasyDiaryActivity() {
         binding = ActivityBaseSettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.appBarLayout.applyAppBarSystemBarInsets()
-        // main_holder carries the screen background color, so its horizontal padding keeps that color full-bleed behind
-        // the cutout and the side navigation bar while the pager pages stay inward.
+        // main_holder carries the screen background color, so its padding keeps that color full-bleed behind the cutout,
+        // the side navigation bar and the bottom navigation bar while the pager pages stay inward; the floating button
+        // and the dots indicator take the bottom inset as margins to stay above the bar.
         binding.mainHolder.applyHorizontalSystemBarInsets()
-        applyBottomNavigationInsets(binding.mainHolder)
+        binding.mainHolder.applyBottomNavigationPadding()
         applyBottomNavigationInsets(binding.buttonAddSchedule)
         binding.buttonAddSchedule.applyHorizontalSystemBarMargins()
         setSupportActionBar(binding.toolbar)

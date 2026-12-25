@@ -6,6 +6,7 @@
     <item type="id" name="base_padding_left" />
     <item type="id" name="base_padding_top" />
     <item type="id" name="base_padding_right" />
+    <item type="id" name="base_padding_bottom" />
     <!-- Keys for the keyed tags that remember a view's own left/right margin before a system bar inset is added to it -->
     <item type="id" name="base_left_margin" />
     <item type="id" name="base_right_margin" />
@@ -13,6 +14,7 @@
     <item type="id" name="edge_to_edge_horizontal_padding" />
     <item type="id" name="edge_to_edge_horizontal_margin" />
     <item type="id" name="edge_to_edge_bottom_margin" />
+    <item type="id" name="edge_to_edge_bottom_padding" />
     <item type="id" name="edge_to_edge_insets_listener" />
     <!-- Key for the keyed tag that holds the ComposeViews whose insets a view applies from its own listener -->
     <item type="id" name="edge_to_edge_inset_targets" />
