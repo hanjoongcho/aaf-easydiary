@@ -368,6 +368,8 @@ fun Etc(
                     Model: ${Build.MODEL}
                     OS: ${Build.VERSION.RELEASE}
                     SDK: ${Build.VERSION.SDK_INT}
+                    Version: v${BuildConfig.VERSION_NAME}_${BuildConfig.FLAVOR}_${BuildConfig.BUILD_TYPE} (${BuildConfig.VERSION_CODE})
+                    Commit: ${BuildConfig.GIT_COMMIT_HASH}
                     """.trimIndent(),
                 )
             }
