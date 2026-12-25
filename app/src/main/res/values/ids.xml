@@ -11,7 +11,8 @@
     <item type="id" name="base_left_margin" />
     <item type="id" name="base_right_margin" />
     <!-- Keys for the keyed tags that mark which system bar inset a view takes and that its listener is installed -->
-    <item type="id" name="edge_to_edge_horizontal_padding" />
+    <item type="id" name="edge_to_edge_horizontal_padding_left" />
+    <item type="id" name="edge_to_edge_horizontal_padding_right" />
     <item type="id" name="edge_to_edge_horizontal_margin" />
     <item type="id" name="edge_to_edge_bottom_margin" />
     <item type="id" name="edge_to_edge_bottom_padding" />
