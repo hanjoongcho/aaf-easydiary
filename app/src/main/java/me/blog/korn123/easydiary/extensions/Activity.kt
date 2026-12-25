@@ -300,10 +300,14 @@ fun Activity.updateStatusBarAppearance(checkColor: Int = config.primaryColor) {
 }
 
 fun Activity.updateNavigationBarAppearance(checkColor: Int = config.primaryColor) {
-    val color =
-        if (isColorLight(checkColor)) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black
-
-    window.navigationBarColor = color.toArgb()
+    if (isBelowVanillaIceCream()) {
+        // The navigation bar color is deprecated from API 35, where the system draws the bar edge to edge and ignores
+        // the color, so it is only set below that version.
+        val color =
+            if (isColorLight(checkColor)) androidx.compose.ui.graphics.Color.White else androidx.compose.ui.graphics.Color.Black
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = color.toArgb()
+    }
 
     WindowCompat.getInsetsController(window, window.decorView).apply {
         isAppearanceLightNavigationBars = isColorLight(checkColor)
@@ -813,7 +817,12 @@ fun Activity.postcardViewerSpanCount(): Int = if (isLandScape()) config.postcard
 fun Activity.getStatusBarColor(color: Int) = if (config.enableStatusBarDarkenColor) color.darkenColor() else color
 
 fun Activity.updateStatusBarColor(color: Int) {
-    window.statusBarColor = getStatusBarColor(color)
+    if (isBelowVanillaIceCream()) {
+        // The status bar color is deprecated from API 35, where the system draws the bar edge to edge and ignores
+        // the color, so it is only set below that version.
+        @Suppress("DEPRECATION")
+        window.statusBarColor = getStatusBarColor(color)
+    }
 
     // Since status bar control cannot be done directly on SDK 35+, a dummy view is used.
     if (isVanillaIceCreamPlus()) findViewById<View>(R.id.dummyStatusBar)?.setBackgroundColor(getStatusBarColor(color))
