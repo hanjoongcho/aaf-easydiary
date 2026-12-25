@@ -898,7 +898,7 @@
     <string name="release_notes_title">Notes de version</string>
     <string name="release_notes_summary">Vérifier les nouvelles fonctionnalités par version.</string>
     <string name="release_notes_auto_show_title">Afficher les notes de version après la mise à jour</string>
-    <string name="release_notes_auto_show_summary">Afficher automatiquement les nouvelles notes de version après la mise à jour de l'application. Les notes de version restent accessibles manuellement à tout moment.</string>
+    <string name="release_notes_auto_show_summary">Afficher automatiquement les nouvelles notes de version après la mise à jour de l\'application. Les notes de version restent accessibles manuellement à tout moment.</string>
     <string name="attached_photo_count">%d Photos jointes</string>
     <string name="all_day">Toute la journée</string>
     <string name="bold_style_option_title">Configuration en gras</string>
