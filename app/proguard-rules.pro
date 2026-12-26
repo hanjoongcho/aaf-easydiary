@@ -41,28 +41,33 @@
 -keep enum me.blog.korn123.easydiary.enums.DiaryMode { *; }
 -keep enum me.blog.korn123.easydiary.domain.model.WeightChartMode { *; }
 
--dontwarn me.blog.korn123.easydiary.**
+# Google API client
+## 1. 리플렉션·제네릭·중첩 클래스 메타데이터 유지
+-keepattributes Signature,RuntimeVisibleAnnotations,AnnotationDefault,InnerClasses,EnclosingMethod
 
-# Guava is not declared directly any more; it still arrives through google-http-client,
-# which the Drive/Calendar REST clients use.
--keep class com.google.common.** { *; }
--dontwarn com.google.common.**
+## 2. @Key 어노테이션 및 필드명 유지 (JSON 키 매핑 보존)
+-keep class com.google.api.client.util.Key
+-keepclassmembers class * {
+    @com.google.api.client.util.Key <fields>;
+}
 
--keep class com.google.api.** { *; }
--dontwarn com.google.api.**
-
-# For BannerViewPager
--keep class androidx.recyclerview.widget.**{*;}
--keep class androidx.viewpager2.widget.**{*;}
+## 3. GenericJson 기반 모델(Drive 등) 및 GoogleJsonError 계열 클래스·기본 생성자 유지
+-keep class com.google.api.client.json.GenericJson { *; }
+-keep class * extends com.google.api.client.json.GenericJson {
+    <init>();
+}
+-keep class com.google.api.client.googleapis.json.** {
+    <init>();
+    @com.google.api.client.util.Key <fields>;
+}
 
 -keepattributes Signature
 -keepattributes Annotation
 
-# OkHttp/Okio come with Retrofit, which only the `lab` flavor uses.
--keep class okhttp3.** { *; }
--keep interface okhttp3.** { *; }
+# OkHttp/Okio & Retrofit dontwarns (consumer rules handle keep rules)
 -dontwarn okhttp3.**
 -dontwarn okio.**
+-dontwarn retrofit2.**
 -dontwarn java.lang.management.**
 -dontwarn junit.**
 
@@ -79,7 +84,7 @@
 
 # google-http-client (gmsProd/gmsDev/lab only - the foss flavor does not include it) pulls
 # org.apache.httpcomponents:httpclient:4.5.14. Its SSL and auth helpers reference JDK-only
-# packages that Android does not ship, so a minified gms/lab build stops with
+# packages that Android Does not ship, so a minified gms/lab build stops with
 # "Missing classes detected while running R8":
 #   javax.naming.*        (LDAP name parsing in org.apache.http.conn.ssl.DefaultHostnameVerifier)
 #   org.ietf.jgss.*        (Kerberos/SPNEGO in org.apache.http.impl.auth.GGSSchemeBase)
@@ -91,12 +96,6 @@
 -dontwarn javax.naming.**
 -dontwarn org.ietf.jgss.**
 -dontwarn org.apache.commons.logging.**
-
--keep class retrofit2.** { *; }
--dontwarn retrofit2.**
-
-# Keep generic signatures for Gson TypeToken
--keepattributes Signature
 
 # Keep Gson TypeToken
 -keep class com.google.gson.reflect.TypeToken { *; }
