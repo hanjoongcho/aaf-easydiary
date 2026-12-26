@@ -1,5 +1,46 @@
 #noinspection ShrinkerUnresolvedReference
--keep class me.blog.korn123.easydiary.** { *; }
+
+# --- App package: narrow keep rules (issue #549, phase 1) ---------------------------------
+# Only the places where R8 shrinking, optimization or obfuscation would break code that reads names at
+# runtime are kept. Manifest components, custom views named in layout XML and WorkManager Workers are
+# covered by the rules AGP, AAPT2 and the libraries bring themselves; Room keeps its generated
+# RoomDatabase subclasses through room-runtime's consumer rule. Library keep rules further down this
+# file are left for phase 2.
+
+# Gson / JSON serialization (the code base has no @SerializedName, so field names are the JSON keys).
+# Written and read by generateRoomDataMap / importRoomData (extensions/Context.kt), the settings backup
+# (Config.customSymbolPaths, Context.preferenceToJsonString / jsonStringToPreference), the dev JSON export
+# (BaseDevActivity.performJsonExport) and CustomSymbolBackup.plan.
+-keep class me.blog.korn123.easydiary.domain.model.Diary { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.PhotoUri { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.Location { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.Tag { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.DiaryTagLink { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.Alarm { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.DDay { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.ActionLog { <fields>; }
+-keep class me.blog.korn123.easydiary.domain.model.CustomSymbol { <fields>; }
+
+# Retrofit + Gson request/response DTOs of the `lab` flavor only (api/services/GitHubRepos.kt, extensions/ActivityLab.kt).
+-keep class me.blog.korn123.easydiary.api.models.** { <fields>; }
+
+# Enums whose constant names are persisted as strings and looked up again by name.
+# ActionLogKey: Room column action_logs.key (data/local/mapper/RoomMapper.kt:224) and the ACTION_LOG section
+#   of the database export JSON, read back with ActionLogKey.fromString (enums/ActionLogKey.kt:13).
+# DateTimeFormat: SharedPreferences setting_datetime_format, read with DateTimeFormat.valueOf
+#   (extensions/Context.kt:2878).
+# TimeFormatMode: SharedPreferences setting_time_format, read with TimeFormatMode.fromName
+#   (extensions/Context.kt:2880).
+-keep enum me.blog.korn123.easydiary.enums.ActionLogKey { *; }
+-keep enum me.blog.korn123.easydiary.enums.DateTimeFormat { *; }
+-keep enum me.blog.korn123.easydiary.enums.TimeFormatMode { *; }
+
+# Enums whose name is written into saved instance state and read back after process death or an app update.
+# DiaryMode: putSerializable / getSerializable (activities/DiaryMainActivity.kt:473, 771).
+# WeightChartMode: mode.name string (activities/DashboardActivity.kt:225, 331; fragments/WeightLineChartFragment.kt:105, 113).
+-keep enum me.blog.korn123.easydiary.enums.DiaryMode { *; }
+-keep enum me.blog.korn123.easydiary.domain.model.WeightChartMode { *; }
+
 -dontwarn me.blog.korn123.easydiary.**
 
 # Guava is not declared directly any more; it still arrives through google-http-client,
@@ -61,5 +102,4 @@
 -keep class com.google.gson.reflect.TypeToken { *; }
 -keep class * extends com.google.gson.reflect.TypeToken
 
-# Keep your data classes used with Gson
--keep class me.blog.korn123.easydiary.models.** { *; }
+# App data classes serialized with Gson are kept by exact class name in the app section at the top of this file.
