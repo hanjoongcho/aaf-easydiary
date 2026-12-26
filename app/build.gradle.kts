@@ -318,6 +318,7 @@ dependencies {
     implementation(libs.io.noties.markwon.core)
     implementation(libs.io.noties.markwon.ext.tables)
     implementation(libs.io.noties.markwon.image)
+    implementation(libs.io.noties.markwon.image.glide)
     implementation(libs.io.noties.markwon.html)
     implementation(libs.io.noties.markwon.ext.strikethrough)
     implementation(libs.io.noties.markwon.linkify)
