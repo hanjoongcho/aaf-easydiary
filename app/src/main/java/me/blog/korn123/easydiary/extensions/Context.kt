@@ -24,6 +24,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.PorterDuff
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.location.Address
 import android.location.Geocoder
@@ -80,6 +81,10 @@ import androidx.core.location.LocationManagerCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.view.updateLayoutParams
 import androidx.preference.PreferenceManager
+import com.bumptech.glide.Glide
+import com.bumptech.glide.RequestBuilder
+import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
+import com.bumptech.glide.request.target.Target
 import com.google.android.material.snackbar.Snackbar
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -96,7 +101,8 @@ import io.noties.markwon.ext.strikethrough.StrikethroughPlugin
 import io.noties.markwon.ext.tables.TablePlugin
 import io.noties.markwon.ext.tables.TableTheme
 import io.noties.markwon.html.HtmlPlugin
-import io.noties.markwon.image.ImagesPlugin
+import io.noties.markwon.image.AsyncDrawable
+import io.noties.markwon.image.glide.GlideImagesPlugin
 import io.noties.markwon.linkify.LinkifyPlugin
 import io.noties.markwon.movement.MovementMethodPlugin
 import io.noties.markwon.utils.Dip
@@ -2581,6 +2587,40 @@ fun Context.getPermissionString(id: Int) =
 
 fun Context.dp(px: Float): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, px, resources.displayMetrics).toInt()
 
+/**
+ * Loads Markdown images through Glide instead of Markwon's built-in image plugin, whose network scheme
+ * handler downloads and decodes with `BitmapFactory.decodeStream` on every render without caching or
+ * downsampling. Glide reuses the image loader the app already ships, keeps the decoded image in its
+ * memory/disk cache, and cancels the request when Markwon detaches the [AsyncDrawable] (for example
+ * when a list card is recycled or the screen closes).
+ *
+ * Images are decoded at most as wide as the screen, the widest a TextView can draw; Markwon already
+ * scales wider images down to the TextView width. `Target.SIZE_ORIGINAL` keeps the full height so a
+ * tall image keeps its aspect ratio and stays sharp when scrolled. `CENTER_INSIDE` never upscales a
+ * small image, and `dontTransform` keeps the decoded bitmap's own bounds for Markwon's span layout.
+ *
+ * The RequestManager comes from the application context so a late load or cancellation cannot throw
+ * `IllegalArgumentException: You cannot start a load for a destroyed activity` (issue #532).
+ */
+private fun Context.createMarkdownImagesPlugin(contentsView: TextView): GlideImagesPlugin {
+    val requestManager = Glide.with(applicationContext)
+    val maxWidth = contentsView.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
+    return GlideImagesPlugin.create(
+        object : GlideImagesPlugin.GlideStore {
+            override fun load(drawable: AsyncDrawable): RequestBuilder<Drawable> =
+                requestManager
+                    .load(drawable.destination)
+                    .override(maxWidth, Target.SIZE_ORIGINAL)
+                    .downsample(DownsampleStrategy.CENTER_INSIDE)
+                    .dontTransform()
+
+            override fun cancel(target: Target<*>) {
+                requestManager.clear(target)
+            }
+        },
+    )
+}
+
 fun Context.applyMarkDownPolicy(
     contentsView: TextView,
     contents: String,
@@ -2655,6 +2695,7 @@ fun Context.applyMarkDownPolicy(
                         .tableOddRowBackgroundColor(config.backgroundColor)
                 }
             val strikeoutPlugin = StrikethroughPlugin.create()
+            val imagesPlugin = createMarkdownImagesPlugin(contentsView)
 
             when (isRecyclerItem) {
                 true -> {
@@ -2662,7 +2703,7 @@ fun Context.applyMarkDownPolicy(
                         .builder(this)
                         .usePlugin(MovementMethodPlugin.none())
                         .usePlugin(codeBlockTheme)
-                        .usePlugin(ImagesPlugin.create())
+                        .usePlugin(imagesPlugin)
                         .usePlugin(HtmlPlugin.create())
                         .usePlugin(tablePlugin)
                         .usePlugin(strikeoutPlugin)
@@ -2681,7 +2722,7 @@ fun Context.applyMarkDownPolicy(
                     Markwon
                         .builder(this)
                         .usePlugin(codeBlockTheme)
-                        .usePlugin(ImagesPlugin.create())
+                        .usePlugin(imagesPlugin)
                         .usePlugin(HtmlPlugin.create())
                         .usePlugin(tablePlugin)
                         .usePlugin(strikeoutPlugin)

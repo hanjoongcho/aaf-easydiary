@@ -111,6 +111,7 @@ net-lingala-zip4j = { group = "net.lingala.zip4j", name = "zip4j", version.ref =
 io-noties-markwon-core = { group = "io.noties.markwon", name = "core", version.ref = "markwon" }
 io-noties-markwon-ext-tables = { group = "io.noties.markwon", name = "ext-tables", version.ref = "markwon" }
 io-noties-markwon-image = { group = "io.noties.markwon", name = "image", version.ref = "markwon" }
+io-noties-markwon-image-glide = { group = "io.noties.markwon", name = "image-glide", version.ref = "markwon" }
 io-noties-markwon-html = { group = "io.noties.markwon", name = "html", version.ref = "markwon" }
 io-noties-markwon-ext-strikethrough = { group = "io.noties.markwon", name = "ext-strikethrough", version.ref = "markwon" }
 io-noties-markwon-linkify = { group = "io.noties.markwon", name = "linkify", version.ref = "markwon" }
