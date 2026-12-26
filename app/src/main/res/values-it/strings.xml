@@ -20,7 +20,7 @@
     <string name="sample_diary_3">Ci sono solo due giorni all\'anno in cui non puoi fare niente: uno si chiama ieri, l\'altro si chiama domani, perciò oggi è il giorno giusto per amare, credere, fare e, principalmente, vivere. - Dalai Lama</string>
     <string name="sample_diary_4">Tra vent\'anni sarai più dispiaciuto per le cose che non hai fatto che per quelle che hai fatto. Quindi sciogli gli ormeggi, naviga lontano dal porto sicuro. Cattura i venti dell\'opportunità nelle tue vele. Esplora. Sogna. Scopri. - Mark Twain</string>
     <string name="delete_confirm">Eliminare?</string>
-    <string name="back_pressed_confirm">Tocca il pulsante \'OK\' per tornare alla schermata precedente senza salvare il diario corrente.</string>
+    <string name="back_pressed_confirm">Hai modifiche non salvate. Vuoi salvare prima di uscire?</string>
     <string name="rate_app">Valuta l\'app</string>
     <string name="guide_message_3">Autorizzazione insufficiente per la funzione richiesta.</string>
     <string name="restore_diary">Ripristina diario</string>
@@ -1232,6 +1232,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="screen_background_color">Colore sfondo schermo</string>
     <string name="text_color">Colore del testo</string>
     <string name="save">Salva</string>
+    <string name="dont_save">Non salvare</string>
     <string name="monday_letter">L</string>
     <string name="tuesday_letter">M</string>
     <string name="wednesday_letter">M</string>

@@ -20,7 +20,7 @@
     <string name="sample_diary_3">あなたが指導者として最も聞く必要があるのが悪いニュースである.\n良いニュースは、明日も良いですが、悪いニュースは、明日はさらに悪化う.\nこれがたとえ事実が胸が痛いのに、いつも厳しい質問をして事実を言うことは安全理由だ.\n- エリック・シュミットグーグル会長, ‘Googleはどのように働く？’</string>
     <string name="sample_diary_4">制約が創造性を閉じ込めるのではなく、制約を克服するために、創造性が発揮される.\nすべての偉大な作品や創造的な解決策は、時間的な制約、物理的な制約、資源の制約がすごく多かったものだった。\n何にせよ困難制約された環境で、創造性が生まれたりする.\n- ギムボンジン代表, ‘ベミンらしさ’</string>
     <string name="delete_confirm">削除しますか？</string>
-    <string name="back_pressed_confirm">\'確認\'ボタンを押すと、現在の日記を保存せずに前の画面に移動します。</string>
+    <string name="back_pressed_confirm">保存されていない変更があります。保存してから終了しますか？</string>
     <string name="rate_app">アプリを評価する</string>
     <string name="guide_message_3">リクエスト操作の権限がありません。</string>
     <string name="restore_diary">日記を復元する</string>
@@ -1232,6 +1232,7 @@
     <string name="screen_background_color">画面の背景色</string>
     <string name="text_color">文字色</string>
     <string name="save">保存</string>
+    <string name="dont_save">保存しない</string>
     <string name="monday_letter">月</string>
     <string name="tuesday_letter">火</string>
     <string name="wednesday_letter">水</string>

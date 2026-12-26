@@ -20,7 +20,7 @@
     <string name="sample_diary_3">Son las malas noticias las que más necesitas escuchar como líder. \nLas buenas noticias son buenas mañana, pero las malas noticias serán peores mañana. \nEsto se debe a que incluso si los hechos son desgarradores, es por eso que es seguro decirlo. \n- Eric Schmidt, Presidente de google, \"¿Cómo funciona Google?\"</string>
     <string name="sample_diary_4">Las limitaciones no son una barrera para la creatividad, pero la creatividad se utiliza para superarlas. \nTodas las grandes obras o soluciones creativas son aquellas que tienen muchas limitaciones de tiempo, limitaciones físicas y limitaciones de recursos. La creatividad nace en un entorno restringido. \n- Representante Kim Bong-Jin</string>
     <string name="delete_confirm">¿Estás seguro de que quieres eliminar?</string>
-    <string name="back_pressed_confirm">Haga clic en el botón \'OK \' para ir a la pantalla anterior sin guardar el diario actual.</string>
+    <string name="back_pressed_confirm">Tienes cambios sin guardar. ¿Quieres guardar antes de salir?</string>
     <string name="rate_app">Calificar aplicacion</string>
     <string name="guide_message_3">Permiso insuficiente para la función de solicitud.</string>
     <string name="restore_diary">Recuperar diario</string>
@@ -1232,6 +1232,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="screen_background_color">Color de fondo de pantalla</string>
     <string name="text_color">Color de texto</string>
     <string name="save">Guardar</string>
+    <string name="dont_save">No guardar</string>
     <string name="monday_letter">L</string>
     <string name="tuesday_letter">M</string>
     <string name="wednesday_letter">X</string>

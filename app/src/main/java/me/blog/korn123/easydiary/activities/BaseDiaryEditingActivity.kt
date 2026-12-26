@@ -523,6 +523,14 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
     }
 
+    /**
+     * Asks before leaving the editor without saving (issue #557).
+     *
+     * The buttons are passed in the order Android draws them: the neutral one on the left (`Save`), the negative
+     * one in the middle (`Cancel`) and the positive one on the right (`Don't save`). `Save` runs the same [saveContents]
+     * as the toolbar button, so content validation, photo removals, draft cleanup, encryption and the finishing
+     * behaviour stay in one place.
+     */
     private fun confirmFinish() {
         showAlertDialog(
             getString(R.string.back_pressed_confirm),
@@ -534,7 +542,13 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 }
             },
             { _, _ -> },
+            { _, _ -> saveContents() },
             DialogMode.INFO,
+            true,
+            null,
+            getString(R.string.dont_save),
+            getString(R.string.cancel),
+            getString(R.string.save),
         )
     }
 

@@ -21,7 +21,7 @@
     <string name="sample_diary_3">ᱱᱚᱶᱟ ᱠᱷᱟᱨᱟᱯ ᱠᱟᱛᱷᱟ ᱠᱟᱱᱟ ᱡᱮ ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱤᱰᱟᱹᱨ ᱠᱷᱚᱱ ᱮᱢ ᱡᱤᱱᱤᱥ ᱮᱢ ᱟᱸᱡᱚᱢ ᱮᱫᱼᱟ ᱾\nᱵᱮᱥ ᱠᱷᱚᱵᱚᱨ ᱫᱚ ᱵᱮᱥ ᱜᱟᱯᱟ, ᱠᱷᱟᱨᱟᱯ ᱠᱷᱚᱵᱚᱨ ᱫᱚ ᱠᱷᱟᱨᱟᱯ ᱜᱟᱯᱟ ᱾\nᱪᱚᱫᱟᱜ ᱥᱮ ᱡᱩᱫᱤ ᱠᱟᱛᱷᱟ ᱠᱚ ᱠᱷᱟᱨᱟᱯ ᱮ ᱛᱟᱦᱮᱸᱱ ᱛᱩᱞᱩᱡ, ᱱᱚᱶᱟ ᱠᱷᱟᱛᱤᱨ ᱱᱚᱶᱟ ᱢᱮᱱ ᱨᱮ ᱵᱮᱥ ᱟ\n- Eric Schmidt, Google ᱨᱤᱱᱤᱡ ᱯᱨᱮᱥᱤᱰᱮᱸᱴ, \"How does Google work?\"</string>
     <string name="sample_diary_4">ᱠᱚᱱᱥᱴᱨᱮᱱᱥ ᱫᱚ ᱠᱨᱤᱮᱴᱤᱵᱷᱤᱴᱭ ᱨᱮᱭᱟᱜ ᱵᱟᱹᱰ ᱵᱟᱝ ᱠᱟᱱᱟ, ᱦᱮᱞᱮ ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱠᱚ ᱦᱚᱴᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱮᱵᱷᱟᱨᱚᱜ ᱠᱟᱱᱟ ᱾ \nᱡᱷᱚᱛᱚ ᱢᱟᱨᱟᱝ ᱠᱟᱹᱢᱤ ᱠᱚ ᱟᱭᱢᱟ ᱵᱟᱫᱷᱟ ᱛᱮ ᱠᱚᱨᱟᱣ ᱠᱟᱱᱟ, ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱡᱟᱭᱜᱟ ᱨᱮ ᱛᱮᱭᱟᱨ ᱟᱠᱱᱟ C\n- ᱨᱤᱯᱨᱮᱡᱮᱱᱴᱮᱴᱤᱵᱷ Kim Bong-Jin</string>
     <string name="delete_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟᱛᱮ ᱢᱮᱴᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
-    <string name="back_pressed_confirm">ᱱᱤᱛᱚᱜᱼᱟᱜ ᱰᱟᱭᱨᱤ ᱵᱤᱱᱟᱹ ᱥᱟᱸᱪᱟᱣ ᱠᱟᱛᱮ ᱢᱟᱲᱟᱝ ᱥᱠᱨᱤᱱ ᱛᱮ ᱪᱟᱞᱟᱜ ᱞᱟᱹᱜᱤᱫ \'ᱴᱷᱤᱠ\' ᱨᱮ ᱚᱛᱟᱭ ᱢᱮ ᱾</string>
+    <string name="back_pressed_confirm">ᱟᱢᱟᱜ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱠᱚ ᱢᱮᱱᱟᱜᱼᱟ ᱾ ᱪᱟᱞᱟᱜ ᱞᱟᱦᱟ ᱥᱟᱧᱪᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="rate_app">ᱮᱯ ᱨᱮᱴ ᱢᱮ</string>
     <string name="guide_message_3">ᱱᱮᱦᱚᱨ ᱟᱠᱟᱱ ᱯᱷᱤᱪᱟᱨ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱫᱮᱨ ᱯᱟᱹᱨᱢᱤᱥᱟᱱ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾</string>
     <string name="restore_diary">ᱰᱟᱭᱨᱤ ᱨᱤᱠᱟᱹᱣᱟᱹᱨ ᱢᱮ</string>
@@ -1232,6 +1232,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="screen_background_color">Screen background color</string>
     <string name="text_color">Text color</string>
     <string name="save">ᱥᱟᱧᱪᱟᱣ</string>
+    <string name="dont_save">ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ</string>
     <string name="monday_letter">M</string>
     <string name="tuesday_letter">T</string>
     <string name="wednesday_letter">W</string>

@@ -20,7 +20,7 @@
     <string name="sample_diary_3">यह बुरी खबर है जो आपको एक नेता के रूप में सबसे ज्यादा सुनने की जरूरत है। &lt; \ n अच्छी खबर कल अच्छी है, लेकिन बुरी खबर कल और भी बुरी होगी। \ n यह इसलिए है क्योंकि भले ही तथ्य हृदयविदारक हों, इसीलिए यह कहना सुरक्षित है। \ n- एरिक श्मिट, गूगल के अध्यक्ष, \ &quot;Google कैसे काम करता है?&quot;</string>
     <string name="sample_diary_4">बाधाएं रचनात्मकता के लिए बाधा नहीं हैं, लेकिन बाधाओं को दूर करने के लिए रचनात्मकता का उपयोग किया जाता है। &lt; \ n सभी महान कार्य या रचनात्मक समाधान वे होते हैं जिनमें बहुत समय की कमी, शारीरिक बाधाएँ और अन्य बाधाएँ होती हैं। &lt;। रचनात्मकता एक विवश वातावरण में पैदा होती है। &lt; \ n- प्रतिनिधि किम बोंग-जिन</string>
     <string name="delete_confirm">क्या आप पक्का इसे हटाना चाहते हैं?</string>
-    <string name="back_pressed_confirm">वर्तमान डायरी को सहेजे बिना पिछली स्क्रीन पर जाने के लिए \'ओके\' बटन पर क्लिक करें।</string>
+    <string name="back_pressed_confirm">आपके पास सहेजे नहीं गए बदलाव हैं। क्या आप बाहर निकलने से पहले सहेजना चाहते हैं?</string>
     <string name="rate_app">एप्लिकेशन का मूल्यांकन करें</string>
     <string name="guide_message_3">अनुरोध सुविधा के लिए अपर्याप्त अनुमति।</string>
     <string name="restore_diary">डायरी बरामद</string>
@@ -1232,6 +1232,7 @@
     <string name="screen_background_color">स्क्रीन पृष्ठभूमि रंग</string>
     <string name="text_color">पाठ का रंग</string>
     <string name="save">सहेजें</string>
+    <string name="dont_save">सहेजें नहीं</string>
     <string name="monday_letter">सो</string>
     <string name="tuesday_letter">मं</string>
     <string name="wednesday_letter">बु</string>

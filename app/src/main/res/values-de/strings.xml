@@ -20,7 +20,7 @@
     <string name="sample_diary_3">Es sind die schlechten Nachrichten, die Sie am meisten als Anführer hören müssen. Die guten Nachrichten sind morgen gut, aber die schlechten Nachrichten werden morgen schlechter sein. Deshalb ist es sicher, immer schwierige Fragen zu stellen und die Wahrheit zu sagen, auch wenn die Fakten herzzerreißend sind. - Eric Schmidt, Vorsitzender von Google, sagt: \"Wie funktioniert Google?\"</string>
     <string name="sample_diary_4">Beschränkungen haben keine Kreativität, aber Kreativität wird ausgeübt, um Beschränkungen zu überwinden. Jede großartige Arbeit oder kreative Lösung war eine Menge Zeitbeschränkungen, physische Einschränkungen und Ressourcenbeschränkungen. Was auch immer es ist, Kreativität wird in einer schwierigen und eingeschränkten Umgebung geboren. - 김봉진 대표, ‘배민다움’에서</string>
     <string name="delete_confirm">Bist du sicher, dass du dies löschen willst?</string>
-    <string name="back_pressed_confirm">Klicke auf OK, um zur vorherigen Ansicht zu wechseln ohne zu speichern.</string>
+    <string name="back_pressed_confirm">Es gibt ungespeicherte Änderungen. Möchten Sie vor dem Verlassen speichern?</string>
     <string name="rate_app">App bewerten</string>
     <string name="guide_message_3">Fehlende Berechtigung für das angeforderte Feature.</string>
     <string name="restore_diary">Tagebuch wiederherstellen</string>
@@ -1232,6 +1232,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="screen_background_color">Bildschirm-Hintergrundfarbe</string>
     <string name="text_color">Textfarbe</string>
     <string name="save">Speichern</string>
+    <string name="dont_save">Nicht speichern</string>
     <string name="monday_letter">M</string>
     <string name="tuesday_letter">D</string>
     <string name="wednesday_letter">M</string>

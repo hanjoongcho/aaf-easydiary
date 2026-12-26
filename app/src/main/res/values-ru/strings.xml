@@ -20,7 +20,7 @@
     <string name="sample_diary_3">Для сотрудников должно быть безопасно задавать на встречах трудные вопросы и приносить дурные вести. \nКак раз хорошие вести не испортятся, если сообщить их завтра, а вот плохие могут стать еще хуже. \n- Эрик Шмидт, Директор Google, \"Как работает Google\"</string>
     <string name="sample_diary_4">Ограничения не являются препятствием для творчества, но творчество используется для преодоления ограничений. \nВсе великие работы или творческие решения – это те, которые имеют много временных ограничений, физических ограничений и ограничений ресурсов. Творчество рождается в ограниченной среде. \n- Представитель Ким Бон-Джина</string>
     <string name="delete_confirm">Вы уверены, что хотите удалить эту запись?</string>
-    <string name="back_pressed_confirm">Нажмите \'OK\', чтобы перейти в предыдущий экран, не сохраняя текущую запись.</string>
+    <string name="back_pressed_confirm">Есть несохранённые изменения. Сохранить перед выходом?</string>
     <string name="rate_app">Оценить приложение</string>
     <string name="guide_message_3">Недостаточно прав для запрашиваемой функции.</string>
     <string name="restore_diary">Восстановить Дневник</string>
@@ -1232,6 +1232,7 @@
     <string name="screen_background_color">Цвет фона экрана</string>
     <string name="text_color">Цвет текста</string>
     <string name="save">Сохранить</string>
+    <string name="dont_save">Не сохранять</string>
     <string name="monday_letter">П</string>
     <string name="tuesday_letter">В</string>
     <string name="wednesday_letter">С</string>
