@@ -43,6 +43,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.zIndex
@@ -51,9 +52,11 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.blog.korn123.commons.utils.FlavorUtils
+import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
 import me.blog.korn123.easydiary.activities.DiaryWritingActivity
+import me.blog.korn123.easydiary.extensions.MarkDownSyncResult
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.syncMarkDown
@@ -92,6 +95,7 @@ fun TreeContent(
     val activity = LocalActivity.current
     val density = LocalDensity.current
     val config = context.config
+    val isLabBuild = BuildConfig.IS_LAB
 
     val bottomPadding =
         if (isVanillaIceCreamPlus()) {
@@ -105,6 +109,7 @@ fun TreeContent(
     var visibleSubTitle by remember { mutableStateOf(true) }
     var stretchCard by remember { mutableStateOf(true) }
     var isLoading by remember { mutableStateOf(false) }
+    var syncResult by remember { mutableStateOf<MarkDownSyncResult?>(null) }
 
     var bottomToolbarHeight by remember { mutableStateOf(0.dp) }
     var topToolbarHeight by remember { mutableStateOf(0.dp) }
@@ -220,15 +225,24 @@ fun TreeContent(
                                     folderOnClick,
                                 )
                             },
-                            onLongClick = {
-                                if (!node.isFile) {
-                                    isLoading = true
-                                    (activity as ComponentActivity).syncMarkDown(null, node.fullPath) {
-                                        isLoading = false
-                                        fetchDiary()
+                            onLongClick =
+                                if (isLabBuild && !node.isFile) {
+                                    {
+                                        val componentActivity = activity as? ComponentActivity
+                                        if (componentActivity != null && !isLoading) {
+                                            isLoading = true
+                                            componentActivity.syncMarkDown(null, node.fullPath) { result ->
+                                                coroutineScope.launch {
+                                                    isLoading = false
+                                                    syncResult = result
+                                                    fetchDiary()
+                                                }
+                                            }
+                                        }
                                     }
-                                }
-                            },
+                                } else {
+                                    null
+                                },
                         )
                     }
                 }
@@ -314,6 +328,10 @@ fun TreeContent(
                 }
             },
         )
+
+        syncResult?.let { result ->
+            MarkDownSyncResultDialog(result = result, onDismiss = { syncResult = null })
+        }
     }
 }
 
@@ -409,7 +427,7 @@ fun TreeCard(
     stretchCard: Boolean,
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val config = context.config
@@ -697,3 +715,54 @@ private fun getIndexBySequence(
     treeData: List<Pair<FileNode, Int>>,
     sequence: Long,
 ): Int = treeData.indexOfFirst { it.first.sequence == sequence }
+
+/**
+ * Summary dialog shown in the lab build after a long-press markdown sync ends, so the GitHub API result
+ * (status, created/updated/unchanged/skipped/failed counts and failed request reasons) can be read at once.
+ */
+@Composable
+private fun MarkDownSyncResultDialog(
+    result: MarkDownSyncResult,
+    onDismiss: () -> Unit,
+) {
+    EasyDiaryAlertDialog(
+        onDismissRequest = onDismiss,
+        title = "Markdown Sync",
+        titleIconResId = R.drawable.ic_easydiary,
+        buttons = {
+            EasyDiaryDialogButton(text = stringResource(R.string.ok), onClick = onDismiss)
+        },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            SimpleText(text = "Path: ${result.targetPath}")
+            SimpleText(
+                text = "Status: ${result.status.name.replace('_', ' ')}",
+                fontWeight = FontWeight.Bold,
+            )
+            if (result.status != MarkDownSyncResult.Status.TOKEN_MISSING) {
+                SimpleText(
+                    text =
+                        "Created ${result.createdCount} · Updated ${result.updatedCount} · " +
+                            "Unchanged ${result.unchangedCount} · Skipped ${result.skippedCount} · " +
+                            "Failed ${result.failedCount}",
+                )
+            }
+            if (result.errors.isNotEmpty()) {
+                SimpleText(
+                    modifier = Modifier.padding(top = 4.dp),
+                    text = "Errors",
+                    fontWeight = FontWeight.Bold,
+                )
+                result.errors.take(MAX_SYNC_ERROR_LINES).forEach { error ->
+                    SimpleText(text = "• $error", alpha = 0.8f)
+                }
+                val remainingErrorCount = result.errors.size - MAX_SYNC_ERROR_LINES
+                if (remainingErrorCount > 0) {
+                    SimpleText(text = "… and $remainingErrorCount more", alpha = 0.8f)
+                }
+            }
+        }
+    }
+}
+
+private const val MAX_SYNC_ERROR_LINES = 5
