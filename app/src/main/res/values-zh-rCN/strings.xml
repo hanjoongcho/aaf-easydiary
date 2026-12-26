@@ -20,7 +20,7 @@
     <string name="sample_diary_3">作为一个领导者，你最需要听到的是坏消息。\n好消息到明天还是好的，但坏消息到明天会更糟。\n尽管事实令人心碎，但仍可以这么说。\n——谷歌总裁埃里克·施密特。\n《谷歌是如何运营的？》</string>
     <string name="sample_diary_4">约束不是创造力的障碍，而是通过创造力克服约束。\n所有伟大的作品或创造性的解决方案都是受到时间，物理和资源的限制的。创造力是在有限的环境中诞生的。\n——金凤瑾</string>
     <string name="delete_confirm">你确定删除吗？</string>
-    <string name="back_pressed_confirm">点击 \'确定\' 按钮将退出并且不保存当前日记。</string>
+    <string name="back_pressed_confirm">有尚未保存的更改。要在离开前保存吗？</string>
     <string name="rate_app">给个评分吧</string>
     <string name="guide_message_3">对请求功能的权限不足。</string>
     <string name="restore_diary">恢复日记</string>
@@ -1232,6 +1232,7 @@
     <string name="screen_background_color">屏幕背景颜色</string>
     <string name="text_color">文本颜色</string>
     <string name="save">保存</string>
+    <string name="dont_save">不保存</string>
     <string name="monday_letter">一</string>
     <string name="tuesday_letter">二</string>
     <string name="wednesday_letter">三</string>

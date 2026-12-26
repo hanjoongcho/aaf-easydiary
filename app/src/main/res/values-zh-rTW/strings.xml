@@ -20,7 +20,7 @@
     <string name="sample_diary_3">作為一個領導者，你需要聽到的是壞消息。 因為好消息到明天還是好消息，但是壞消息到明天可能變得更糟糕。 這就是為什麼即使事實令人心碎，說出來依然安全。 — 艾立克·史密特，Google總裁，《Google模式：挑戰瘋狂變化世界的經營思維與工作邏輯》</string>
     <string name="sample_diary_4">限制不是創造力的阻礙，創造力是用來克服限制的。 所有傑作或有創意的方案都有很多時間限制、物理限制、以及資源限制。 創造力是在充滿限制的環境中誕生的。 — 金奉珍</string>
     <string name="delete_confirm">您確定要刪除嗎？</string>
-    <string name="back_pressed_confirm">點選 \'OK\' 按鈕回到上一個畫面並放棄儲存目前日記。</string>
+    <string name="back_pressed_confirm">有尚未儲存的變更。要在離開前儲存嗎？</string>
     <string name="rate_app">為我們評分</string>
     <string name="guide_message_3">對要求的功能權限不足</string>
     <string name="restore_diary">還原日記</string>
@@ -1232,6 +1232,7 @@
     <string name="screen_background_color">螢幕背景顏色</string>
     <string name="text_color">文字顏色</string> <!-- wait, let's fix text color for traditional chinese: 文字顏色 -->
     <string name="save">儲存</string>
+    <string name="dont_save">不儲存</string>
     <string name="monday_letter">一</string>
     <string name="tuesday_letter">二</string>
     <string name="wednesday_letter">三</string>

@@ -20,7 +20,7 @@
     <string name="sample_diary_3">It is the bad news that you need to hear most as a leader. \nThe good news is good tomorrow, but the bad news will be worse tomorrow. \nThis is because even if the facts are heartbreaking, That\'s why it\'s safe to say. \n- Eric Schmidt, President of Google, \"How does Google work?\"</string>
     <string name="sample_diary_4">Constraints are not a barrier to creativity, but creativity is used to overcome constraints. \nAll great works or creative solutions are those that have a lot of time constraints, physical constraints, and resource constraints. Creativity is born in a constrained environment. \n- Representative Kim Bong-Jin</string>
     <string name="delete_confirm">Are you sure you want to delete?</string>
-    <string name="back_pressed_confirm">Click the \'OK\' button to go to the previous screen without saving the current diary.</string>
+    <string name="back_pressed_confirm">You have unsaved changes. Would you like to save before leaving?</string>
     <string name="rate_app">Rate App</string>
     <string name="guide_message_3">Insufficient permission for the requested feature.</string>
     <string name="restore_diary">Recover diary</string>
@@ -1232,6 +1232,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="screen_background_color">Screen background color</string>
     <string name="text_color">Text color</string>
     <string name="save">Save</string>
+    <string name="dont_save">Don\'t save</string>
     <string name="monday_letter">M</string>
     <string name="tuesday_letter">T</string>
     <string name="wednesday_letter">W</string>

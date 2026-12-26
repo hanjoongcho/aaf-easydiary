@@ -20,7 +20,7 @@
     <string name="sample_diary_3">C\'est la mauvaise nouvelle que vous devez le plus entendre en tant que leader. \nLa bonne nouvelle est bonne demain, mais la mauvaise nouvelle sera pire demain. \nC\'est parce que même si les faits sont déchirants, on peut dire que c\'est sans risque. \nEric Schmidt, président de Google, "Comment fonctionne Google ?"</string>
     <string name="sample_diary_4">Les contraintes ne sont pas un obstacle à la créativité, mais la créativité est utilisée pour surmonter les contraintes. \nTous les grands travaux ou solutions créatives sont ceux qui ont beaucoup de contraintes de temps, de contraintes physiques et de ressources. La créativité naît dans un environnement contraint. \n- Représentant Kim Bong-Jin</string>
     <string name="delete_confirm">Êtes-vous sûr de vouloir supprimer ?</string>
-    <string name="back_pressed_confirm">Cliquer sur le bouton \'OK\' pour revenir à l\'écran précédent sans enregistrer le journal actuel.</string>
+    <string name="back_pressed_confirm">Vous avez des modifications non enregistrées. Voulez-vous enregistrer avant de quitter ?</string>
     <string name="rate_app">NOter l\'application</string>
     <string name="guide_message_3">Autorisation insuffisante pour la fonction demandée.</string>
     <string name="restore_diary">Restaurer le journal</string>
@@ -1232,6 +1232,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="screen_background_color">Couleur d\'arrière-plan de l\'écran</string>
     <string name="text_color">Couleur du texte</string>
     <string name="save">Enregistrer</string>
+    <string name="dont_save">Ne pas enregistrer</string>
     <string name="monday_letter">L</string>
     <string name="tuesday_letter">M</string>
     <string name="wednesday_letter">M</string>
