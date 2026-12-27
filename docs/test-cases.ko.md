@@ -4,9 +4,9 @@
 
 이 문서는 Easy Diary의 실기기(디바이스·에뮬레이터) 테스트 케이스와 2단계 `androidTest` 자동화 로드맵의 정본(SSOT)입니다. 릴리스·R8 규칙 변경 직전에 약 10분 동안 돌리는 핵심 스모크 케이스와, 기능 영역별 전체 회귀 케이스를 같은 번호 체계로 정리합니다. 이 문서의 테스트 케이스 ID(`TC-SMOKE-01`, `TC-MAIN-01` 등)는 이슈·PR·테스트 보고에서 그대로 인용합니다.
 
-- **기준:** `origin/develop`의 [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) (2026-12-26, PR #565 머지).
+- **기준:** `origin/develop`의 [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) (2026-12-26, PR #565 머지). `androidTest` 현황과 4.1절은 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)를 포함합니다.
 - **같이 보는 문서:** [빌드 가이드](build-guide.ko.md), [아키텍처 및 Compose 컴포넌트 개요](architecture.ko.md), [이미지 처리 규칙](image-processing.ko.md), [설정 매뉴얼](manual/settings/README.ko.md), [기여 규칙](../CONTRIBUTING.md).
-- **테스트 케이스 합계:** 97개 — `AUTO` 5 · `PARTIAL` 42 · `MANUAL` 50.
+- **테스트 케이스 합계:** 97개 — `AUTO` 5 · `PARTIAL` 51 · `MANUAL` 41.
 
 ## 목차
 
@@ -49,8 +49,10 @@ CLASS=me.blog.korn123.easydiary.activities.DiaryMainActivityTest
 ```
 
 - 클래스 하나만 실행하는 예시입니다. 메서드까지 지정하려면 `$CLASS#mainScreen_startsAndStaysOpen`처럼 `#` 뒤에 메서드 이름을 붙입니다.
-- 같은 방법으로 `FontUtilsTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`를 하나씩 돌릴 수 있습니다.
+- 같은 방법으로 `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest`, `DiaryCrudTest` 8개 클래스를 하나씩 돌릴 수 있습니다.
 - GMS 소스셋이 합쳐지는 변형에서 같은 테스트를 돌리려면 `:app:connectedGmsDevDebugAndroidTest`를 씁니다.
+- 계측 테스트는 연결된 기기에 설치된 앱의 사용자 데이터 위에서 돕니다. `DiaryCrudTest`는 만든 일기·초안을 고유 제목 `ANDROIDTEST-DIARY-<uuid>`로 찾아 `@After`에서 지우고, 테스트가 바꾼 SharedPreferences 키는 `testutil/PrefGuard.kt`로 원래 값(키가 없던 상태 포함)으로 되돌립니다. 사용자가 새 일기 초안을 아직 갖고 있으면 새 일기 쓰기 화면을 여는 `DiaryCrudTest` 5개 테스트는 `assumeTrue`로 건너뜁니다(초안을 복원하거나 취소한 뒤 다시 실행하면 모두 실행됩니다). `BackupRestoreRoundTripTest`는 `generateRoomDataMap()`만 읽는 읽기 전용이라 데이터를 바꾸지 않습니다.
+- 테스트 도중 프로세스가 죽으면 제목에 `ANDROIDTEST-DIARY-`가 붙은 일기·초안이 남을 수 있으니, 그때는 일기 목록에서 찾아 지웁니다.
 
 JVM 단위 테스트 실행(기기 없음):
 
@@ -60,14 +62,19 @@ JVM 단위 테스트 실행(기기 없음):
 
 ### 1.3 기존 자동 테스트 현황
 
-2026-12-26 `origin/develop`(`8bca6f59c`)의 실제 파일을 기준으로 셉니다. 테스트 개수는 `@Test` 메서드 수입니다.
+`origin/develop`(`8bca6f59c`)에 PR #569(`8e1473b14`)의 `androidTest`를 더한 실제 파일을 기준으로 셉니다. 테스트 개수는 `@Test` 메서드 수입니다.
 
-**`app/src/androidTest` — 4개 파일, 15개 테스트**
+**`app/src/androidTest` — 9개 파일(테스트 클래스 8개 + 헬퍼 1개), 36개 테스트**
 
 - `app/src/androidTest/java/me/blog/korn123/commons/utils/FontUtilsTest.kt` — `FontUtilsTest` (2개): `NanumPen.ttf`의 로케일별 표시 이름과 모르는 글꼴(`consola.ttf`)의 이름 처리.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryCrudTest.kt` — `DiaryCrudTest` (6개): 이탈 확인 팝업 문구와 `저장`/`취소`/`저장 안 함` 3라벨·한 줄 LTR일 때 버튼 순서, `취소` 뒤 편집 유지, `저장` 뒤 일기 저장·초안 삭제, `저장 안 함` 뒤 종료와 `onPause` 초안 생성, 빈 본문 `저장` 차단, 재진입 복구 팝업과 `취소` 초안 삭제, `DiaryEditingActivity` 편집 저장. 기기 사용자 데이터 위에서 돕니다.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryMainActivityTest.kt` — `DiaryMainActivityTest` (1개): `DiaryMainActivity`가 `RESUMED` 상태로 열리고 열려 있는 동안 종료되지 않는지 확인하는 스모크 테스트.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/extensions/MarkdownImageLoaderTest.kt` — `MarkdownImageLoaderTest` (4개): 마크다운 OFF의 평문 출력, 굵게·링크·로컬 1×1 PNG 이미지 렌더, 실패한 이미지 요청 무예외, 이미지 요청이 진행 중일 때 `PostcardActivity` 종료 무크래시.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/helper/ZipHelperDecompressTest.kt` — `ZipHelperDecompressTest` (4개): 작업 디렉터리 아래 정상 상대 경로 추출, `../` 경로 탈출 거부, 절대 경로 엔트리 거부, 작업 루트 밖을 가리키는 기존 부모 심벌릭 링크 거부.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/settings/SettingEnumRestoreTest.kt` — `SettingEnumRestoreTest` (6개): `ActionLogKey`·`DateTimeFormat`·`TimeFormatMode`·`DiaryMode`·`WeightChartMode`의 저장 이름과 기본값, 설정 복원·`Bundle` 직렬화·저장 상태 문자열 조회, 설정 백업 JSON 왕복.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/storage/BackupRestoreRoundTripTest.kt` — `BackupRestoreRoundTripTest` (5개): `generateRoomDataMap()`이 내보내는 9개 섹션과 읽기 전용 동작, 기기 export를 `importRoomData()`와 같은 JSON 단계로 되읽기, 구버전 고정 픽스처의 9개 모델 필드 이름, 9개 모델의 export→import JSON 왕복, Room 매퍼. `importRoomData()`는 기기 데이터를 바꾸므로 호출하지 않습니다.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/StoragePermissionRemovalTest.kt` — `StoragePermissionRemovalTest` (8개): 매니페스트에 저장소 권한 없음, FileProvider가 앱 데이터 디렉터리의 포스트카드·첨부사진·스케치패드 파일을 서빙, 공유 저장소 루트 없음, 저장소 권한 없이 앱 데이터 디렉터리 생성·읽기·쓰기·삭제, 위치·알림 권한 헬퍼, `PostcardActivity` 무권한 시작.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/testutil/PrefGuard.kt` — `PrefGuard` (0개): 테스트가 바꾼 SharedPreferences 한 키를 원래 값(키가 없던 상태 포함)으로 되돌리는 헬퍼. 테스트 클래스가 아닙니다.
 
 **`app/src/test` — 42개 파일, 438개 테스트**
 
@@ -82,8 +89,8 @@ JVM 단위 테스트 실행(기기 없음):
 
 ### 1.4 구분 기준 (`AUTO` · `PARTIAL` · `MANUAL`)
 
-- **`AUTO`** — 기존 자동 테스트(`androidTest` 또는 JVM 단위 테스트)가 이 항목을 사람 손 없이 끝까지 확인합니다. 이 문서에서는 기존 `androidTest` 4개 클래스가 그대로 검증하는 5개 항목이 해당합니다.
-- **`PARTIAL`** — 계산·정책·직렬화·포맷 같은 로직은 기존 단위 테스트가 덮지만, 화면·시스템 UI·실기기 동작은 사람이 확인해야 합니다. 또는 2단계 로드맵에서 자동화할 1순위 후보입니다.
+- **`AUTO`** — 기존 자동 테스트(`androidTest` 또는 JVM 단위 테스트)가 이 항목을 사람 손 없이 끝까지 확인합니다. 이 문서에서는 `TC-SMOKE-01`, `TC-SET-02`, `TC-BAK-09`, `TC-APP-03`(이상 `androidTest`)과 `TC-FLAVOR-06`(JVM) 5개 항목이 해당합니다.
+- **`PARTIAL`** — 계산·정책·직렬화·포맷 같은 로직은 기존 단위 테스트가 덮지만, 화면·시스템 UI·실기기 동작은 사람이 확인해야 합니다. `androidTest`가 항목의 일부만 덮는 경우에는 어디까지 자동으로 확인하는지와 남은 수동 범위를 함께 적습니다.
 - **`MANUAL`** — 자동화가 어렵거나 최종 판단이 사람에게 남는 항목입니다. 외부 OAuth(Google 로그인), 지문 등 생체 인증, 시스템 사진 선택기·파일 선택기(SAF)·카메라, 홈 화면 위젯 실배치, 알림 창과 시스템 설정(정확한 알람·알림 권한), Android 15+ edge-to-edge 시각 확인, R8 릴리스 빌드 스모크가 여기에 속합니다.
 
 ## 2. 핵심 스모크 TC
@@ -105,23 +112,25 @@ JVM 단위 테스트 실행(기기 없음):
 
 ### 2.2 일기 작성·이탈·임시저장
 
-- **TC-SMOKE-03 · 일기 작성·읽기·수정·삭제 왕복** — `MANUAL`
+- **TC-SMOKE-03 · 일기 작성·읽기·수정·삭제 왕복** — `PARTIAL`
   - 사전 조건: 일기가 1건 이상 있는 상태(사진이 있는 일기 포함).
   - 절차: 새 일기를 쓰고 저장한 뒤 메인 목록에서 엽니다. 제목·본문을 고쳐 저장하고, 다시 열어 확인한 뒤 삭제합니다.
   - 기대: 저장한 일기가 목록 맨 위에 보이고 읽기 화면에 제목·본문·심벌·날짜가 표시됩니다. 수정 저장이 반영되고, 삭제 후 목록과 홈 화면 위젯에서 사라집니다. 각 단계에서 크래시가 없습니다.
+  - 관련 테스트: `DiaryCrudTest` (`leaveDialog_save_storesDiaryAndClearsDraft`, `editingActivity_editAndSave_storesTheEditedEntry` — 저장·수정을 DB에서 확인하는 데까지; 목록·읽기 화면 표시, 삭제, 위젯 갱신은 수동).
 
 - **TC-SMOKE-04 · 편집 이탈 확인 3버튼과 `onPause` 임시저장** — `PARTIAL`
   - 사전 조건: `fossDebug` 빌드, 일기 쓰기 화면.
   - 절차: 제목·본문을 입력한 뒤 뒤로 가기와 툴바의 `X`를 각각 눌러 확인 팝업을 띄웁니다. `저장`·`취소`·`저장 안 함`을 하나씩 확인합니다. 이어서 내용을 더 입력하고 홈 버튼(`onPause`)으로 나갔다가 다시 일기 쓰기를 엽니다.
   - 기대: 팝업 문구는 `저장하지 않은 변경 사항이 있습니다. 저장하고 나갈까요?`이고 버튼은 왼쪽부터 `저장` / `취소` / `저장 안 함`입니다(영문: `Save` / `Cancel` / `Don't save`). `저장`은 툴바 저장과 같은 `saveContents()` 흐름(빈 내용 차단, 사진 제거 반영, 초안 정리, 종료)을 타고, `취소`는 편집 화면에 남으며, `저장 안 함`은 저장 없이 나갑니다. `onPause`에서는 편집 상태가 바뀐 경우에만 초안이 쓰여 다음 진입에 복구를 묻습니다. (PR #561)
-  - 관련 테스트: `DiaryDraftAutoSaveTest` (더티 체크·자동저장 정책).
+  - 관련 테스트: `DiaryCrudTest` (`leaveDialog_showsMessageAndThreeButtons_cancelStaysInEditor`, `leaveDialog_dontSave_finishesWithoutDiaryAndOffersDraftNextTime`, `leaveDialog_save_storesDiaryAndClearsDraft`, `leaveDialog_saveWithEmptyContents_staysInEditor`), `DiaryDraftAutoSaveTest` (더티 체크·자동저장 정책). 팝업은 뒤로 가기 콜백으로만 열고(툴바 `X`는 수동), 사진 제거·홈 버튼 `onPause` 경로는 수동입니다.
 
 ### 2.3 마크다운 이미지
 
-- **TC-SMOKE-05 · 마크다운 이미지 로딩·404·로딩 중 이탈 무크래시** — `MANUAL`
+- **TC-SMOKE-05 · 마크다운 이미지 로딩·404·로딩 중 이탈 무크래시** — `PARTIAL`
   - 사전 조건: 설정 → 기본 설정에서 `마크다운 문법`을 켠 상태, 네트워크 연결.
   - 절차: 일기 본문에 원격 이미지 URL을 넣은 마크다운(작은 JPG, 큰 PNG, 같은 URL 반복, 존재하지 않는 404 URL)을 저장하고 읽기 화면과 목록 카드에서 확인합니다. 이미지가 로딩 중일 때 뒤로 가기로 화면을 나갑니다.
   - 기대: 작은 JPG·큰 PNG가 보이고 큰 PNG는 화면 폭에 맞춰 다운샘플링되며 비율이 유지됩니다. 같은 URL은 캐시로 빠르게 다시 표시됩니다. 404 URL은 빈 결과로 안전하게 끝나고 크래시가 없습니다. 로딩 중 화면을 나가도 `You cannot start a load for a destroyed activity` 같은 크래시가 없습니다. (PR #563, Markwon `image-glide` + Glide `RequestManager`)
+  - 관련 테스트: `MarkdownImageLoaderTest` (4개: 마크다운 OFF 평문, 굵게·링크·로컬 1×1 PNG 렌더, 실패한 이미지 요청 무예외, 요청 진행 중 `PostcardActivity` 종료 무크래시). 실제 HTTPS 404·큰 PNG 다운샘플·캐시 재사용은 수동입니다.
 
 ### 2.4 백업·복원 왕복과 R8
 
@@ -129,19 +138,19 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: v1.4.364 이하 빌드에 일기(사진·위치·심벌·태그·일기 연결 포함), 스케줄, D-Day, 커스텀 심벌, 행동 로그, 설정을 넣은 상태. 그 데이터로 만든 데이터베이스 백업 ZIP(평문과 비밀번호 암호화)을 준비합니다.
   - 절차: 최신 릴리스 빌드를 설치하고 `다이어리 복구하기`로 구버전 백업을 복원합니다. 평문과 암호화 파일을 각각 복원하고, 복원 뒤 일기·태그·일기 연결·커스텀 심벌·스케줄·D-Day·행동 로그·설정이 살아 있는지 엽니다.
   - 기대: 모든 항목이 복원되고 앱이 재시작된 뒤에도 유지됩니다. Gson으로 직렬화하는 모델(`Diary`, `PhotoUri`, `Location`, `Tag`, `DiaryTagLink`, `Alarm`, `DDay`, `ActionLog`, `CustomSymbol`)의 필드 이름이 유지되어 필드가 사라지거나 기본값으로 바뀌지 않습니다. (PR #562의 R8 keep 규칙 범위)
-  - 관련 테스트: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - 관련 테스트: `BackupRestoreRoundTripTest` (5개: 9개 섹션·9개 모델 필드 이름·JSON 왕복), `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`. 실제 백업 ZIP의 평문·암호화 복원 왕복은 수동입니다.
 
 - **TC-SMOKE-07 · 신버전 백업 → 신버전 복원 왕복과 JSON 상태** — `PARTIAL`
   - 사전 조건: 최신 릴리스 빌드. 테마·날짜/시간 형식·커스텀 심벌·태그·일기가 들어 있는 상태.
   - 절차: 데이터베이스 백업을 평문과 비밀번호 암호화로 각각 만들고 복원합니다. 커스텀 심벌이 등록된 상태에서 설정 백업→복원을 하고 앱을 재시작합니다. 개발자 콘솔의 JSON 내보내기(`DIARY`·`ACTION_LOG`·`ALARM`·`D_DAY`) 파일도 확인합니다.
   - 기대: 왕복 뒤 데이터가 같고, 커스텀 심벌의 `sequence`·`category`·`description`·`imagePath`·`createdAt`이 유지됩니다. `customSymbolPaths` SharedPreferences JSON이 복원되어 재시작 뒤에도 커스텀 심벌 아이콘이 읽기 화면에 보입니다. JSON 키의 대소문자와 필드명이 이전 버전과 같습니다.
-  - 관련 테스트: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - 관련 테스트: `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest.preferenceBackupJson_roundTripsTheStoredEnumSettings` (설정 JSON 왕복), `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`. 실제 복원 교체·재시작 뒤 유지 확인은 수동입니다.
 
 - **TC-SMOKE-08 · 문자열 저장 enum 설정·화면 상태 복원** — `PARTIAL`
   - 사전 조건: 최신 빌드. `Weight 차트 모드`는 개발자 콘솔에서 가중치 차트 표시 옵션을 켠 상태(`setting_debug_option_visible_chart_weight`).
   - 절차: 설정에서 `날짜 표시형식`과 `시간 표시형식`을 바꿉니다. 대시보드의 가중치 차트에서 `ENTRY` ↔ `MONTHLY`를 바꾼 뒤 화면을 회전하거나 백그라운드로 보냈다 돌아옵니다. 메인 화면에서 항목을 길게 눌러 삭제 선택 모드(`DiaryMode.DELETE`)에 들어간 뒤 같은 방식으로 회전·복귀합니다. 백업을 복원한 뒤 행동 로그(`ActionLogKey`)가 유지되는지도 봅니다.
   - 기대: 날짜·시간 형식이 목록·읽기 화면에 반영되고 재시작 뒤에도 유지됩니다. 가중치 차트 모드와 삭제 선택 모드가 회전·복귀 뒤에도 초기값으로 돌아가지 않습니다. 행동 로그의 `key`는 문자열 이름으로 복원되어 `UNDEFINED`로 바뀌지 않습니다. (R8에서 `DateTimeFormat`·`TimeFormatMode`·`WeightChartMode`·`DiaryMode`·`ActionLogKey`를 keep)
-  - 관련 테스트: `WeightStatisticsTest`, `DateUtilsTest`, `WeightChartMathTest`.
+  - 관련 테스트: `SettingEnumRestoreTest` (6개: enum 저장 이름·prefs 복원·백업 JSON 왕복), `WeightStatisticsTest`, `DateUtilsTest`, `WeightChartMathTest`. 화면 회전·복귀 뒤 모드 유지 확인은 수동입니다.
 
 ### 2.5 Android 15+ edge-to-edge 인셋
 
@@ -176,7 +185,7 @@ JVM 단위 테스트 실행(기기 없음):
 
 ## 3. 전체 회귀 TC
 
-기능 영역별 전체 회귀 테스트 케이스입니다. `AUTO`·`PARTIAL`·`MANUAL` 구분은 1.4절 기준을 따르고, "관련 테스트"에는 이 항목을 덮는 기존 자동 테스트만 적습니다.
+기능 영역별 전체 회귀 테스트 케이스입니다. `AUTO`·`PARTIAL`·`MANUAL` 구분은 1.4절 기준을 따르고, "관련 테스트"에는 이 항목을 덮는 기존 자동 테스트만 적습니다. 일부만 덮는 항목은 어디까지 자동으로 확인하는지와 남은 수동 범위를 괄호로 적습니다.
 
 ### 3.1 메인 목록·검색·필터·정렬·다중 선택
 
@@ -219,10 +228,11 @@ JVM 단위 테스트 실행(기기 없음):
   - 절차: 바텀시트의 접기 버튼을 누르고 앱을 나갔다 돌아옵니다. 플로팅 버튼으로 다시 엽니다. `맨 위로`·`맨 아래로` 버튼, 마이크(음성 입력), 옵션 메뉴(엽서, 갤러리, 대시보드, 통계, 설정, 그리드)를 각각 사용합니다. 키보드를 올린 상태(API 30 이상)도 봅니다.
   - 기대: 접힌 상태가 저장되어 돌아왔을 때 유지되고, 다시 열 수 있습니다. 맨 위/맨 아래 이동이 동작합니다. 음성 입력 결과가 검색창에 들어가고 인식기가 없으면 안내가 뜹니다. 옵션 메뉴 항목이 각 화면을 엽니다. 키보드가 올라오면 시트가 키보드 위로 올라오고 불필요한 행이 줄어듭니다. (이슈 #414, #480)
 
-- **TC-MAIN-08 · 다중 선택·전체 선택·삭제** — `MANUAL`
+- **TC-MAIN-08 · 다중 선택·전체 선택·삭제** — `PARTIAL`
   - 사전 조건: 일기 3건 이상.
   - 절차: 일기를 길게 눌러 선택 모드로 들어갑니다. 일부만 선택해 `전체 선택`을 누르고, 다시 일부를 해제합니다. 툴바의 삭제를 눌러 확인 대화상자를 보고, 취소한 뒤 다시 삭제를 확인합니다. 선택 모드에서 화면을 회전합니다.
   - 기대: 선택 모드에서 체크박스와 삭제 툴바가 나타나고, `전체 선택`이 전체를 토글합니다. 아무것도 선택하지 않고 삭제하면 `선택된 항목이 없습니다` 안내가 뜹니다. 확인하면 선택한 일기가 삭제되고 위젯이 한 번 갱신됩니다. 회전 뒤에도 선택 모드(`DiaryMode.DELETE`)가 유지됩니다.
+  - 관련 테스트: `SettingEnumRestoreTest.diaryMode_keepsPersistedNamesAndSurvivesBundleSerialization` (`DiaryMode` 이름과 `Bundle` 직렬화만; 선택 모드 UI·삭제·회전은 수동).
 
 - **TC-MAIN-09 · 다중 선택 복제** — `MANUAL`
   - 사전 조건: 일기 2건 이상.
@@ -241,32 +251,36 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: 설정 → 기본 설정에서 `종일(All day) 기본 설정`, `본문 글자수 세기`, `경과 일수`를 켜고 끄며 확인할 상태.
   - 절차: 일기 쓰기를 열고 제목·본문을 입력합니다. 날짜 선택기·시간 선택기·초 선택기로 시각을 바꿉니다. `종일`을 켰다 끄고, 저장합니다. 저장 뒤 메인 화면과 방금 쓴 일기를 봅니다.
   - 기대: 입력한 제목·본문·심벌·날짜·시간이 저장되고, 종일을 켜면 시간이 00:00:00으로 맞춰지며 시간·초 선택이 숨습니다. `종일(All day) 기본 설정`은 새 일기에만 적용됩니다. 저장 뒤 메인 목록이 새 일기로 스크롤되고, 글자수·경과 일수 표시가 설정대로 보입니다. 날짜·시간 표시 형식은 설정을 따릅니다.
-  - 관련 테스트: `DiaryAllDayTest`, `DiaryAllDayTimeZoneTest`, `DateUtilsTest`.
+  - 관련 테스트: `DiaryCrudTest.leaveDialog_save_storesDiaryAndClearsDraft` (제목·본문 저장까지), `DiaryAllDayTest`, `DiaryAllDayTimeZoneTest`, `DateUtilsTest`. 날짜·시간·종일 선택기 동작은 수동입니다.
 
-- **TC-EDIT-02 · 일기 수정 저장** — `MANUAL`
+- **TC-EDIT-02 · 일기 수정 저장** — `PARTIAL`
   - 사전 조건: 사진이 있는 일기 1건.
   - 절차: 읽기 화면에서 편집을 열어 제목·본문·심벌·날짜·시간을 고치고 사진 하나를 지운 뒤 저장합니다. 읽기 화면과 메인 목록에서 다시 확인합니다.
   - 기대: 수정 내용이 반영되고 사진 제거가 인덱스까지 맞게 적용됩니다. 저장 뒤 편집 화면이 닫히고 위젯이 갱신됩니다. 암호화 일기는 저장할 때 다시 암호화됩니다(TC-EDIT-15).
+  - 관련 테스트: `DiaryCrudTest.editingActivity_editAndSave_storesTheEditedEntry` (제목·본문 수정 저장을 DB에서 확인하는 데까지; 사진 제거·심벌·날짜·시간·암호화 재암호화·위젯 갱신은 수동).
 
-- **TC-EDIT-03 · 빈 본문 저장 차단** — `MANUAL`
+- **TC-EDIT-03 · 빈 본문 저장 차단** — `PARTIAL`
   - 사전 조건: 일기 쓰기 화면.
   - 절차: 제목만 넣고 본문을 비운 채 툴바 저장과 이탈 확인 팝업의 `저장`을 각각 누릅니다.
   - 기대: 본문으로 포커스가 이동하고 `request_content_message` 스낵바가 뜨며, 저장되지 않고 편집 화면에 남습니다.
+  - 관련 테스트: `DiaryCrudTest.leaveDialog_saveWithEmptyContents_staysInEditor` (팝업 `저장`의 빈 본문 차단; 툴바 저장·스낵바·본문 포커스 이동은 수동).
 
-- **TC-EDIT-04 · 이탈 확인 팝업 3버튼** — `MANUAL`
+- **TC-EDIT-04 · 이탈 확인 팝업 3버튼** — `PARTIAL`
   - 사전 조건: 일기 쓰기 또는 일기 편집 화면에서 내용을 바꾼 상태.
   - 절차: 뒤로 가기와 툴바 `X`로 확인 팝업을 띄우고 `저장`·`취소`·`저장 안 함`을 각각 누릅니다. 위젯의 글쓰기처럼 앱 밖에서 들어온 편집 화면에서도 `저장 안 함`을 확인합니다.
   - 기대: 버튼 순서와 라벨은 `저장` / `취소` / `저장 안 함`(영문 `Save` / `Cancel` / `Don't save`)입니다. `저장`은 저장 흐름을 타고(빈 내용이면 TC-EDIT-03처럼 머뭄), `취소`는 편집에 남고, `저장 안 함`은 저장 없이 나갑니다. 앱 밖에서 들어온 경우에는 메인을 새 태스크로 엽니다. 팝업 타이틀 아이콘은 TC-SMOKE-12를 따릅니다. (PR #561)
+  - 관련 테스트: `DiaryCrudTest` (`leaveDialog_showsMessageAndThreeButtons_cancelStaysInEditor`, `leaveDialog_save_storesDiaryAndClearsDraft`, `leaveDialog_dontSave_finishesWithoutDiaryAndOffersDraftNextTime`, `leaveDialog_saveWithEmptyContents_staysInEditor`, `editingActivity_editAndSave_storesTheEditedEntry` — 뒤로 가기 팝업의 문구·3라벨·순서와 세 버튼 뒤 상태까지; 툴바 `X`·앱 밖 진입·타이틀 아이콘은 수동).
 
 - **TC-EDIT-05 · 마크다운 미리보기·뷰어·링크·앵커** — `MANUAL`
   - 사전 조건: `마크다운 문법`을 켠 상태(스위치는 기본 설정과 빠른 설정에 있음).
   - 절차: 제목·굵게·기울임·코드 블록·할 일 목록(`- [x]`), 외부 URL, 일기 링크(`easydiary://diary/N`)를 마크다운으로 씁니다. 미리보기와 읽기 화면, 목록 카드에서 렌더링을 봅니다. FAQ·설정 매뉴얼·라이선스 화면의 마크다운 뷰어에서 문서 안의 링크와 같은 문서 안 앵커를 눌러 봅니다. 마크다운 문법을 끄고 같은 일기를 봅니다.
   - 기대: 마크다운이 읽기 화면·뷰어에 렌더링되고, 할 일 목록은 체크박스로 그려집니다. 링크는 해당 URL·일기·문서 앵커로 이동하고, 끄면 원문이 그대로 보입니다.
 
-- **TC-EDIT-06 · 마크다운 이미지 캐시·다운샘플·목록 카드** — `MANUAL`
+- **TC-EDIT-06 · 마크다운 이미지 캐시·다운샘플·목록 카드** — `PARTIAL`
   - 사전 조건: TC-SMOKE-05와 같은 마크다운 일기, 네트워크.
   - 절차: 같은 이미지 URL이 여러 번 들어간 일기를 목록과 읽기에서 여러 번 열고 스크롤합니다. 큰 이미지가 있는 일기를 빠르게 스크롤하며 메모리 현상을 봅니다.
   - 기대: 같은 URL은 Glide 메모리·디스크 캐시로 빠르게 다시 표시됩니다. 화면보다 넓은 이미지는 화면 폭에 맞춰 다운샘플링되고 작은 이미지는 확대되지 않습니다. 목록 카드의 원격 이미지는 기존처럼 표시되고, 스크롤 시 버벅임·메모리 급증이 없습니다. (PR #563)
+  - 관련 테스트: `MarkdownImageLoaderTest` (4개: 마크다운 이미지 파싱·실패한 요청 무예외·로딩 중 종료 무크래시; Glide 캐시·다운샘플·목록 카드는 수동).
 
 - **TC-EDIT-07 · 심벌 선택기와 플레이버별 심벌 범위** — `MANUAL`
   - 사전 조건: 플레이버별 빌드(`gmsProd`·`lab` / `foss`·`gmsDev`).
@@ -333,15 +347,17 @@ JVM 단위 테스트 실행(기기 없음):
   - 기대: 편집 상태가 바뀐 경우에만 디바운스(`DiaryAutoSavePolicy.DEBOUNCE_MILLIS`)·주기(`INTERVAL_MILLIS`)·`onPause` 시점에 초안이 저장됩니다. 열기만 하고 나가면 초안을 쓰지 않습니다. 초안 저장이 실패해도 편집기는 중단되지 않습니다.
   - 관련 테스트: `DiaryDraftAutoSaveTest`.
 
-- **TC-DRAFT-02 · 초안 복구 팝업** — `MANUAL`
+- **TC-DRAFT-02 · 초안 복구 팝업** — `PARTIAL`
   - 사전 조건: TC-DRAFT-01로 초안이 남은 상태.
   - 절차: 일기 쓰기(또는 같은 일기 편집)를 다시 엽니다. 팝업에서 `복원`을 한 번, 다시 초안을 만든 뒤 `취소`를 한 번 누릅니다. 취소 뒤 다시 편집 화면을 엽니다.
   - 기대: 초안이 있으면 복구 팝업(`load_auto_save_diary_title`)이 뜹니다. 복원하면 초안의 제목·본문·심벌·날짜·사진·위치가 편집 화면에 올라오고 그 상태가 새 기준선이 됩니다. 취소하면 그 초안이 삭제되어 다음 방문에는 팝업이 뜨지 않습니다. (이슈 #261)
+  - 관련 테스트: `DiaryCrudTest.draftRecoveryDialog_afterDontSave_offersDraftAndCancelDiscardsIt` (`저장 안 함` 뒤 재진입 팝업과 `취소` 초안 삭제까지; `복원`으로 초안을 편집 화면에 올리는 동작은 수동).
 
-- **TC-DRAFT-03 · 저장·이탈 뒤 초안 정리** — `MANUAL`
+- **TC-DRAFT-03 · 저장·이탈 뒤 초안 정리** — `PARTIAL`
   - 사전 조건: 초안이 남은 편집 화면.
   - 절차: 초안을 복원한 뒤 저장합니다. 다시 초안을 만든 상태에서 `저장 안 함`으로 나가고, 다시 편집 화면을 엽니다.
   - 기대: 저장하면 초안이 삭제되고 이후 복구 팝업이 뜨지 않습니다. `저장 안 함`으로 나가면 이탈 시 `onPause`가 초안을 남겨 다음 진입에 복구 팝업이 뜨고, 그 팝업에서 취소해야 초안이 사라집니다.
+  - 관련 테스트: `DiaryCrudTest` (`leaveDialog_save_storesDiaryAndClearsDraft`, `draftRecoveryDialog_afterDontSave_offersDraftAndCancelDiscardsIt`; 복원한 초안을 저장하는 경로는 수동).
 
 ### 3.4 캘린더·타임라인·대시보드·통계
 
@@ -430,7 +446,7 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: 개발자 콘솔에서 가중치 차트 표시를 켠 상태. 체중 심벌 일기의 제목에 숫자가 들어가야 합니다(`70.5`, `체중 70.5kg` 등).
   - 절차: 대시보드 가중치 카드에서 `ENTRY`와 `MONTHLY`를 바꿔 봅니다. 채우기 표시를 바꾸고, 화면을 회전하거나 백그라운드로 보냈다 돌아옵니다. 숫자가 없는 제목·체중 심벌이 아닌 일기도 섞어 봅니다.
   - 기대: 제목의 숫자를 체중으로 읽어 점·월별 점으로 그리고, 숫자가 없거나 체중 심벌이 아닌 일기는 제외합니다. 모드와 채우기 옵션이 회전·복귀 뒤에도 유지됩니다. 차트 축·눈금이 글자 크기와 가로·세로 폭에 맞게 계산됩니다.
-  - 관련 테스트: `WeightStatisticsTest`, `WeightChartMathTest`.
+  - 관련 테스트: `WeightStatisticsTest`, `WeightChartMathTest`, `SettingEnumRestoreTest.weightChartMode_keepsPersistedNamesAndRestoresFromSavedStateString` (모드 이름·저장 상태 문자열만; 화면 회전·차트 동작은 수동).
 
 - **TC-STAT-05 · 차트 전환 메뉴와 단일 차트 진입** — `MANUAL`
   - 사전 조건: 통계 화면.
@@ -443,7 +459,7 @@ JVM 단위 테스트 실행(기기 없음):
 
 - **TC-SET-01 · 기본 설정 카드 전체** — `PARTIAL`
   - 사전 조건: 설정 → 기본 설정, GMS 빌드와 FOSS 빌드.
-  - 절차: 테마변경, 마크다운 문법, 키보드 시크릿 모드, 빠른 설정, 첨부사진 하이라이트(메인·대시보드), 태스크 심벌 최상단 정렬, 기한 지난 태스크 알림, 태그 관리, 위치정보 표시, 다국어 설정, 섬네일 크기(40~200dp, 10dp 단위), 날짜 표시형식(6종), 종일 기본 설정, 시간 표시형식(기본값/12시간제/24시간제), 다이어리 콘텐츠 요약과 최대 라인수(1~20), 카드뷰 디자인 최적화, 영문 대소문자 구분, 캘린더 시작 요일, 캘린더 정렬, 본문 글자수 세기, 경과 일수, 스크롤 위치 설정, 구글플레이 인앱 리뷰(GMS 전용) 카드를 차례로 바꿉니다.
+  - 절차: 테마변경, 마크다운 문법, 키보드 시크릿 모드, 빠른 설정, 첨부사진 하이라이트(메인·대시보드), 태스크 심벌 최상단 정렬, 기한 지난 태스크 알림, 태그 관리, 위치정보 표시, 다국어 설정, 섬네일 크기(40\~200dp, 10dp 단위), 날짜 표시형식(6종), 종일 기본 설정, 시간 표시형식(기본값/12시간제/24시간제), 다이어리 콘텐츠 요약과 최대 라인수(1\~20), 카드뷰 디자인 최적화, 영문 대소문자 구분, 캘린더 시작 요일, 캘린더 정렬, 본문 글자수 세기, 경과 일수, 스크롤 위치 설정, 구글플레이 인앱 리뷰(GMS 전용) 카드를 차례로 바꿉니다.
   - 기대: 대부분의 카드는 바꾸는 즉시 저장되고, 날짜·시간 카드는 지금 형식의 미리보기가 보입니다. `최대 라인수`는 콘텐츠 요약이 켜졌을 때만 보입니다. `구글플레이 인앱 리뷰` 스위치는 FOSS 빌드에서 숨겨집니다. 날짜·시간 표시 변경이 목록·읽기 화면·위젯에 반영됩니다.
   - 관련 테스트: `DateUtilsTest`.
 
@@ -538,7 +554,7 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: 설정 → 백업 및 복구(디바이스 저장소).
   - 절차: `다이어리 백업하기`를 눌러 비밀번호 대화상자에서 (1) 두 칸을 비우고 `계속`, (2) 같은 비밀번호를 두 번 입력, (3) 서로 다른 비밀번호를 입력해 봅니다. `내부 저장소에 백업`을 고릅니다. 취소도 해 봅니다.
   - 기대: 비운 경우 평범한 ZIP, 같은 비밀번호면 AES-256 ZIP이 앱 내부 `AAFactory/EasyDiary/Backup/Database/`에 `easy_diary.db_<yyyyMMdd_HHmmss>.zip`으로 만들어지고 `Operation completed.` 안내가 뜹니다. 두 값이 다르면 `비밀번호가 일치하지 않습니다.`가 뜨고 쓰지 않으며, 취소해도 쓰지 않습니다.
-  - 관련 테스트: `ZipCentralDirectoryTest`.
+  - 관련 테스트: `ZipCentralDirectoryTest`, `BackupRestoreRoundTripTest.generateRoomDataMap_exportsEveryBackupSectionWithoutChangingStoredData` (내보내는 9개 섹션 확인; ZIP 생성·암호화는 수동).
 
 - **TC-BAK-02 · 데이터베이스 백업(외부 저장소 SAF)** — `MANUAL`
   - 사전 조건: 시스템 파일 선택기(SAF).
@@ -549,7 +565,7 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: TC-BAK-01·02로 만든 백업과, 백업에 없는 새 일기.
   - 절차: `다이어리 복구하기`에서 `내부 저장소에서 복원` 목록을 열고 최신순인지 봅니다. 외부 저장소에서 복원을 골라 파일을 고릅니다. 암호화 파일에는 빈 비밀번호·틀린 비밀번호·맞는 비밀번호를, 잘못된 파일에는 임의 ZIP을 넣어 봅니다.
   - 기대: 암호화 ZIP은 비밀번호를 묻고 틀이면 `비밀번호가 올바르지 않습니다. 다시 시도하세요.`, 비우면 `이 백업 파일의 비밀번호를 입력하세요.`가 나오며, 백업이 아닌 파일은 `올바른 백업 파일이 아닙니다.`로 거부됩니다. 복원은 현재 데이터를 합치지 않고 교체하며, 스케줄 재등록·언어 적용·앱 새로 고침을 수행합니다.
-  - 관련 테스트: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`.
+  - 관련 테스트: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `BackupRestoreRoundTripTest.onDeviceExport_readsBackThroughTheImportRoomDataJsonSteps` (import JSON 단계로 되읽기; 실제 교체 복원·비밀번호 검증은 수동).
 
 - **TC-BAK-04 · 전체 데이터 백업** — `MANUAL`
   - 사전 조건: 사진·커스텀 심벌·포스트카드·폰트 파일이 있는 작업 디렉터리.
@@ -560,7 +576,7 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: TC-BAK-04의 전체 백업(평문·암호화)과, 데이터베이스 전용 ZIP·손상된 ZIP.
   - 절차: `전체 데이터 복구`에서 각 파일을 고릅니다. 복구 완료 알림 뒤 `다이어리 복구하기`로 그 안의 데이터베이스 스냅샷을 선택합니다. 악의적인 ZIP 엔트리(`../`, 절대 경로, 작업 루트 밖 심벌릭 링크)도 함께 검증합니다.
   - 기대: 잘못된 ZIP은 `올바른 백업 파일이 아닙니다.`로 거부합니다. 암호화 ZIP은 비밀번호를 묻고, 올바른 전체 백업은 작업 디렉터리에 풀린 뒤 `가져오기 완료 — 이제 다이어리 복구하기 기능에서 복원 지점을 선택할 수 있습니다.` 알림이 뜹니다. 경로 탈출·절대 경로·루트 밖 링크 엔트리는 작업 루트 밖에 파일을 만들지 않습니다.
-  - 관련 테스트: `ZipHelperDecompressTest`, `ZipCentralDirectoryTest`.
+  - 관련 테스트: `ZipHelperDecompressTest`, `ZipCentralDirectoryTest`, `BackupRestoreRoundTripTest` (내보내기 JSON 왕복; 전체 백업 ZIP 복구는 수동).
 
 - **TC-BAK-06 · 백업 파일 목록·삭제** — `MANUAL`
   - 사전 조건: 내부 저장소에 데이터베이스 백업 2개 이상.
@@ -577,7 +593,7 @@ JVM 단위 테스트 실행(기기 없음):
   - 사전 조건: 백업 직후 새 일기를 쓰고 설정을 바꾼 상태.
   - 절차: 데이터베이스 백업을 복원합니다. 백업 이후에 쓴 일기·새 태그·새 D-Day·스케줄·행동 로그·설정을 봅니다. 커스텀 심벌이 등록된 상태에서 설정 백업→복원 뒤 앱을 재시작합니다.
   - 기대: 복원은 병합이 아니라 교체입니다 — 백업에 있는 `DIARY`·`TAGS`·`DIARY_TAG_CROSS_REF`·`CUSTOM_SYMBOL`·`ALARM`·`D_DAY`·`ACTION_LOG`·`PREFERENCE`를 지우고 다시 씁니다. 백업 이후에 쓴 일기는 사라집니다. 잠금 설정은 복원되지 않고(TC-LOCK-03), 커스텀 심벌 경로 JSON은 복원되어 재시작 뒤에도 아이콘이 보입니다.
-  - 관련 테스트: `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - 관련 테스트: `BackupRestoreRoundTripTest` (`onDeviceExport_readsBackThroughTheImportRoomDataJsonSteps`, `modelObjects_roundTripThroughTheExportAndImportJsonFormat`, `modelMappers_preserveFieldsThroughRoomEntities` — JSON 단계·필드 보존까지; `importRoomData()` 교체 실행은 수동), `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
 
 - **TC-BAK-09 · ZIP 추출 경로 탈출 차단** — `AUTO`
   - 사전 조건: `fossDebug` 빌드, 기기 또는 에뮬레이터.
@@ -672,27 +688,26 @@ JVM 단위 테스트 실행(기기 없음):
 
 ## 4. 2단계 자동화 우선순위 로드맵
 
-지금의 `androidTest`는 4개 클래스 15개 테스트로 앱 실행 스모크·글꼴 이름·ZIP 경로 안전성·저장소 권한 제거만 덮습니다. 2단계에서는 회귀 위험이 크고 사람 손이 많이 드는 흐름부터 계측 테스트로 옮깁니다.
+지금의 `androidTest`는 8개 클래스 36개 테스트(테스트용 헬퍼 `PrefGuard`를 포함해 9개 파일)로 앱 실행 스모크·글꼴 이름·ZIP 경로 안전성·저장소 권한 제거에 더해, 우선순위 1 네 항목(일기 CRUD와 이탈 확인 팝업, Room·Gson 백업/복원 왕복, 문자열 저장 enum 복원, 마크다운 이미지 로더 무크래시)을 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)에서 계측 테스트로 덮습니다. 이 절에는 구현한 테스트와 남은 수동 범위를, 4.2절에는 다음 확장 후보를 적습니다.
 
-### 4.1 바로 자동화할 핵심 후보(우선순위 1)
+### 4.1 구현한 우선순위 1 `androidTest`(PR #569)
 
-- **일기 CRUD와 이탈 확인 팝업** — 대상: TC-SMOKE-03, TC-SMOKE-04, TC-EDIT-01, TC-EDIT-02, TC-EDIT-04, TC-DRAFT-01, TC-DRAFT-03, TC-MAIN-08.
-  - `DiaryMainActivityTest`를 확장하거나 새 `DiaryCrudTest`를 만듭니다. Room에 테스트용 일기를 준비하거나 빈 DB에서 시작해, 일기 쓰기 → 저장 → 목록 표시 → 수정 → 삭제를 계측으로 확인합니다.
-  - 이탈 확인 팝업의 세 버튼 라벨(`저장` / `취소` / `저장 안 함`)과 각 버튼 뒤 상태(저장 여부·화면 유지·종료)를 확인하고, `onPause` 뒤 초안 테이블에 행이 생기는지와 저장하면 사라지는지까지 봅니다.
-  - 가짜 계정·시스템 UI가 필요 없으므로 기기·에뮬레이터에서 안정적으로 돌릴 수 있습니다.
+- **일기 CRUD와 이탈 확인 팝업** — 대상: TC-SMOKE-03, TC-SMOKE-04, TC-EDIT-01, TC-EDIT-02, TC-EDIT-03, TC-EDIT-04, TC-DRAFT-02, TC-DRAFT-03. `DiaryCrudTest` (6개 `@Test`)
+  - `DiaryWritingActivity`에서 뒤로 가기로 여는 팝업의 문구(`back_pressed_confirm`)와 `저장`/`취소`/`저장 안 함` 3라벨, 한 줄 LTR일 때 왼쪽→오른쪽 버튼 순서를 확인하고, `취소` 뒤 편집 유지, `저장` 뒤 일기 저장과 초안 삭제, `저장 안 함` 뒤 종료와 `onPause` 초안 생성, 빈 본문 `저장` 차단, 재진입 복구 팝업(`load_auto_save_diary_title`)과 `취소` 초안 삭제, `DiaryEditingActivity` 편집 저장을 확인합니다.
+  - 남은 수동 범위: 툴바 `X` 경로(`confirmFinish()`를 공유하지만 계측은 뒤로 가기 콜백으로만 팝업을 엶), 앱 밖(위젯)에서 들어온 편집 화면, 사진 제거·심벌·날짜·시간 편집, 읽기 화면·메인 목록 표시·다시 열기·삭제·위젯 갱신.
+  - 데이터 안전: 기기에 설치된 앱의 사용자 데이터 위에서 돕니다. 모든 행은 고유 제목 `ANDROIDTEST-DIARY-<uuid>`로 만들고 `@After`에서 제목 조회로 일기·초안을 지우며(닫히는 편집기가 `applicationScope`로 늦게 쓰는 초안까지 300ms 기다린 뒤 두 번 정리), 바꾼 설정(`setting_location_info`, `previous_activity`, `aaf_lock_prefs`의 `aaf_pin_lock_pause_millis`)은 `PrefGuard`로 원래 값으로 되돌립니다. 사용자가 새 일기 초안(`originDiaryId = -1`)을 아직 갖고 있으면 새 일기 쓰기 화면을 여는 5개 테스트는 `assumeTrue`로 건너뜁니다. 프로세스가 도중에 죽으면 제목에 `ANDROIDTEST-DIARY-`가 붙은 일기·초안이 남을 수 있습니다.
 
-- **Room·Gson 백업/복원 왕복** — 대상: TC-SMOKE-06, TC-SMOKE-07, TC-BAK-01, TC-BAK-03, TC-BAK-05, TC-BAK-08.
-  - 새 `BackupRestoreRoundTripTest`: 데이터베이스를 채운 뒤 데이터베이스 백업 JSON을 만들고, 비운 뒤 복원해 행과 필드(`Diary`·`PhotoUri`·`Location`·`Tag`·`DiaryTagLink`·`Alarm`·`DDay`·`ActionLog`·`CustomSymbol`)를 비교합니다. 평문 ZIP과 AES-256 ZIP을 모두 왕복합니다.
-  - `app/src/androidTest/assets/schemas`를 쓰는 기존 설정처럼, 구버전 형식의 고정 JSON 픽스처를 자산에 두고 복원 결과를 비교해 Gson 필드 이름 회귀(R8 keep 누락)를 잡습니다.
-  - ZIP 압축 해제의 경로 안전성은 이미 `ZipHelperDecompressTest`가 덮으므로, 이 테스트는 데이터 내용과 교체(replace) 의미에 집중합니다.
+- **Room·Gson 백업/복원 왕복** — 대상: TC-SMOKE-06, TC-SMOKE-07, TC-BAK-01, TC-BAK-03, TC-BAK-05, TC-BAK-08. `BackupRestoreRoundTripTest` (5개 `@Test`)
+  - `generateRoomDataMap()`이 내보내는 9개 섹션(`PREFERENCE`·`META`·`ACTION_LOG`·`ALARM`·`D_DAY`·`DIARY`·`TAGS`·`DIARY_TAG_CROSS_REF`·`CUSTOM_SYMBOL`)과 읽기 전후 일기 동일성, 기기 export를 `importRoomData()`와 같은 JSON 단계(맵 TypeToken → 섹션별 `gson.toJson` → 모델 TypeToken)로 되읽어 7개 목록과 `CustomSymbolBackup.plan`의 `Replace` 판정, 고정 JSON 픽스처의 9개 모델(`Diary`·`PhotoUri`·`Location`·`Tag`·`DiaryTagLink`·`Alarm`·`DDay`·`ActionLog`·`CustomSymbol`) 필드 이름, 9개 모델의 export→import JSON 왕복, `toEntity()`/`toDomain()` Room 매퍼와 `ActionLogKey` 6개 값의 `key.name` 저장을 확인합니다.
+  - 데이터 안전: `importRoomData()`는 기기를 데이터베이스째 바꾸고 알람 예약도 취소·재등록하므로 호출하지 않습니다. `generateRoomDataMap()`만 읽고 import의 JSON 단계를 재현합니다. 평문·AES-256 ZIP 왕복, 실제 복원 교체, APK의 R8 `mapping.txt` 확인은 수동으로 남습니다(TC-BAK-03, TC-SMOKE-13).
 
-- **문자열 저장 enum 설정과 화면 상태 복원** — 대상: TC-SMOKE-08, TC-STAT-04, TC-MAIN-08.
-  - 새 `SettingEnumRestoreTest`: `DateTimeFormat`, `TimeFormatMode`, `WeightChartMode`, `DiaryMode`, `ActionLogKey`를 이름 문자열로 저장·읽기 왕복하고, 알 수 없는 이름이면 기본값(`SYSTEM_DEFAULT`, `UNDEFINED` 등)으로 돌아가는지 확인합니다.
-  - 화면 상태는 `ActivityScenario.recreate()`로 화면 회전을 흉내 내 `DiaryMode.DELETE`와 Weight 차트 모드가 유지되는지 확인합니다. R8 릴리스는 여전히 수동(TC-SMOKE-13)이지만, keep 규칙이 빠졌을 때 이름이 사라지는 상황을 JVM/계측 테스트로 먼저 막습니다.
+- **문자열 저장 enum 설정과 화면 상태 복원** — 대상: TC-SMOKE-08, TC-STAT-04, TC-MAIN-08. `SettingEnumRestoreTest` (6개 `@Test`)
+  - `ActionLogKey`(6)·`DateTimeFormat`(6)·`TimeFormatMode`(3)·`DiaryMode`(`READ`·`DELETE`)·`WeightChartMode`(`ENTRY`·`MONTHLY`)의 저장 이름 고정과 이름 왕복, 알 수 없는 값의 기본값(`UNDEFINED`·`SYSTEM_DEFAULT`) 처리, `setting_datetime_format`·`setting_time_format` 저장→복원, `DiaryMode`의 `Bundle` 직렬화 왕복, `WeightChartMode`의 저장 상태 문자열 조회, `preferenceToJsonString()`/`jsonStringToPreference`의 설정 JSON 왕복을 확인합니다.
+  - 데이터 안전: 바꾼 SharedPreferences 두 키(`setting_datetime_format`, `setting_time_format`)는 `PrefGuard`로 원래 값으로 되돌립니다. `ActivityScenario.recreate()`로 화면 회전을 흉내 내 `DiaryMode.DELETE`와 가중치 차트 모드 화면 복원을 확인하는 일은 메인·대시보드 화면 전체를 다시 띄워야 해서 수동으로 남습니다. R8 릴리스에서 이름이 사라지는지 보는 일도 여전히 수동(TC-SMOKE-13)입니다.
 
-- **마크다운 이미지 로더 무크래시** — 대상: TC-SMOKE-05, TC-EDIT-06.
-  - 새 `MarkdownImageLoaderTest`: 로컬 HTTP 서버(또는 가짜 로더)로 200 이미지·404 응답을 흉내 내 Markwon 뷰를 만들고, 404에서 예외 없이 빈 결과가 되는지, 로딩 중 Activity를 `finish()`해도 크래시가 나지 않는지 확인합니다.
-  - Glide의 `RequestManager`가 application context를 쓰는지 검증하는 단위 테스트와 함께 두면 PR #563·#532 회귀를 자동으로 막을 수 있습니다.
+- **마크다운 이미지 로더 무크래시** — 대상: TC-SMOKE-05, TC-EDIT-06. `MarkdownImageLoaderTest` (4개 `@Test`)
+  - 공개 진입점 `applyMarkDownPolicy`(Markwon + Glide 이미지 플러그인)로 마크다운 OFF의 평문 출력, 굵게·링크·로컬 1×1 PNG 이미지 렌더, 닫힌 루프백 포트(`https://127.0.0.1:1`)·미지원 스킴(`ftp://`)의 실패 요청 무예외, 로컬 TCP 서버(`ServerSocket`)가 TLS 핸드셰이크를 붙잡은 채 이미지 요청이 진행 중일 때 `PostcardActivity`를 닫아도 메인 스레드 예외가 없는지(이슈 #532·PR #563)를 확인합니다.
+  - 남은 수동 범위: 앱은 평문 HTTP가 차단되어 있어(매니페스트에 `usesCleartextTraffic` 없음) 로컬 404 서버 대신 닫힌 포트·미지원 스킴으로 실패 경로를 확인하므로, 실제 HTTPS 404·큰 PNG 다운샘플·Glide 캐시 재사용·목록 카드의 원격 이미지는 수동입니다. 테스트는 루프백·로컬 파일만 쓰고 외부 네트워크가 필요 없으며, 바꿔 둔 `setting_enable_markdown`은 `PrefGuard`로 되돌립니다.
 
 ### 4.2 이어서 확장할 후보(우선순위 2)
 
@@ -714,7 +729,7 @@ JVM 단위 테스트 실행(기기 없음):
 
 ### 4.4 운영 규칙
 
-- 새 `androidTest`를 추가하면 이 문서의 해당 TC 구분을 `MANUAL`/`PARTIAL`에서 `AUTO`로 올리고 "관련 테스트"에 클래스·메서드를 적습니다.
+- 새 `androidTest`를 추가하면 이 문서의 해당 TC 구분과 "관련 테스트"를 실제 커버리지에 맞춥니다 — 항목의 기대 결과를 모두 자동으로 확인하면 `AUTO`, 일부만 덮으면 남은 수동 범위를 적고 `PARTIAL`로 두며, 클래스·메서드를 적습니다.
 - 자동화가 실패하기 쉬운 시스템 UI(권한 창, 지문 창, 파일 선택기)는 의도적으로 `MANUAL`로 남기고, 자동 테스트는 `AUTO`·`PARTIAL` 범위 안에서 안정적으로 돌아가는 것만 담습니다.
 - 릴리스·R8 규칙을 바꿀 때는 2절의 스모크 TC를 먼저 돌리고, 결과를 PR 본문에 TC ID로 남깁니다.
 

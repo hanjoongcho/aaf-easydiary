@@ -4,9 +4,9 @@
 
 This document is the source of truth (SSOT) for Easy Diary's device (phone, tablet and emulator) test cases and the phase 2 `androidTest` automation roadmap. It lists the core smoke cases to run in about ten minutes right before a release or an R8 rule change, and the full regression cases by feature area, under one identifier scheme. The test case IDs (`TC-SMOKE-01`, `TC-MAIN-01`, …) are cited as written in issues, pull requests and test reports.
 
-- **Baseline:** [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) on `origin/develop` (2026-12-26, PR #565 merged).
+- **Baseline:** [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) on `origin/develop` (2026-12-26, PR #565 merged). The `androidTest` inventory and section 4.1 include PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`).
 - **Read together with:** [Build Guide](build-guide.en.md), [Architecture and Compose component overview](architecture.en.md), [Image Processing Rules](image-processing.en.md), [Settings manual](manual/settings/README.en.md), [Contributing rules](../CONTRIBUTING.md).
-- **Test case total:** 97 — `AUTO` 5 · `PARTIAL` 42 · `MANUAL` 50.
+- **Test case total:** 97 — `AUTO` 5 · `PARTIAL` 51 · `MANUAL` 41.
 
 ## Contents
 
@@ -49,8 +49,10 @@ CLASS=me.blog.korn123.easydiary.activities.DiaryMainActivityTest
 ```
 
 - This example runs a single class. To narrow it to one method, append `#mainScreen_startsAndStaysOpen` after the class name (`$CLASS#methodName`).
-- Run `FontUtilsTest`, `ZipHelperDecompressTest` and `StoragePermissionRemovalTest` one at a time the same way.
+- Run `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest` and `DiaryCrudTest` one at a time the same way — eight classes in all.
 - To run the same tests on a variant that includes the GMS sources, use `:app:connectedGmsDevDebugAndroidTest`.
+- The instrumentation tests run on the installed app with the device's own user data. `DiaryCrudTest` gives every diary and draft it creates a unique title `ANDROIDTEST-DIARY-<uuid>` and deletes them in `@After`, and `testutil/PrefGuard.kt` puts every SharedPreferences key a test changed back to its original value (including a key that was not stored). While the user still has an unsaved draft for a new diary, the five `DiaryCrudTest` tests that open the new diary writer are skipped with `assumeTrue` (they all run again after the draft is restored or discarded). `BackupRestoreRoundTripTest` only reads with `generateRoomDataMap()` and changes no data.
+- If the process dies during a test, a diary or draft titled `ANDROIDTEST-DIARY-…` can be left behind; delete it from the diary list.
 
 Run the JVM unit tests (no device):
 
@@ -60,14 +62,19 @@ Run the JVM unit tests (no device):
 
 ### 1.3 Existing automated tests
 
-Counted from the actual files on 2026-12-26 `origin/develop` (`8bca6f59c`). A test count is the number of `@Test` methods.
+Counted from the actual files on `origin/develop` (`8bca6f59c`) plus the `androidTest` changes of PR #569 (`8e1473b14`). A test count is the number of `@Test` methods.
 
-**`app/src/androidTest` — 4 files, 15 tests**
+**`app/src/androidTest` — 9 files (8 test classes and 1 helper), 36 tests**
 
 - `app/src/androidTest/java/me/blog/korn123/commons/utils/FontUtilsTest.kt` — `FontUtilsTest` (2): the localized display name of `NanumPen.ttf` and the name handling of an unknown font (`consola.ttf`).
+- `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryCrudTest.kt` — `DiaryCrudTest` (6): the leave confirmation message, the `Save`/`Cancel`/`Don't save` labels and their order when drawn in one LTR row; `Cancel` stays in the editor; `Save` stores the diary and clears the draft; `Don't save` finishes and `onPause` writes the draft; an empty body is blocked on `Save`; the restore popup on re-entry and `Cancel` discarding the draft; editing and saving through `DiaryEditingActivity`. Runs on the device's user data.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryMainActivityTest.kt` — `DiaryMainActivityTest` (1): the smoke test that `DiaryMainActivity` opens in the `RESUMED` state and stays open while it is showing.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/extensions/MarkdownImageLoaderTest.kt` — `MarkdownImageLoaderTest` (4): plain text with Markdown off; bold, a link and a local 1×1 PNG image rendered; failed image requests throw nothing; closing `PostcardActivity` while an image request is in flight does not crash.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/helper/ZipHelperDecompressTest.kt` — `ZipHelperDecompressTest` (4): a normal nested relative entry is extracted under the working directory; a `../` traversal entry is rejected; an absolute-path entry is rejected; an entry whose existing parent symbolic link points outside the working root is rejected.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/settings/SettingEnumRestoreTest.kt` — `SettingEnumRestoreTest` (6): the stored names and defaults of `ActionLogKey`, `DateTimeFormat`, `TimeFormatMode`, `DiaryMode` and `WeightChartMode`; settings restore, `Bundle` serialization and saved-state string lookup; the settings backup JSON round trip.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/storage/BackupRestoreRoundTripTest.kt` — `BackupRestoreRoundTripTest` (5): the nine sections `generateRoomDataMap()` exports and its read-only behaviour; reading the device export back through the JSON steps of `importRoomData()`; a fixed legacy fixture read by field name for the nine models; the export-to-import JSON round trip of the nine models; the Room mappers. It never calls `importRoomData()`, which would replace the device's data.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/StoragePermissionRemovalTest.kt` — `StoragePermissionRemovalTest` (8): the manifest requests no storage permission; FileProvider serves postcard, attached photo and sketchpad files under the app data directory; no shared-storage root exists; app data directories are created, read, written and deleted without the storage permission; the location and notification permission helpers agree with the platform; `PostcardActivity` starts without the permission.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/testutil/PrefGuard.kt` — `PrefGuard` (0): a helper that puts one SharedPreferences key a test changed back to its original value, including a missing key. Not a test class.
 
 **`app/src/test` — 42 files, 438 tests**
 
@@ -82,8 +89,8 @@ Counted from the actual files on 2026-12-26 `origin/develop` (`8bca6f59c`). A te
 
 ### 1.4 Mode criteria (`AUTO` · `PARTIAL` · `MANUAL`)
 
-- **`AUTO`** — an existing automated test (`androidTest` or a JVM unit test) verifies the whole item without a human hand. In this document the four existing `androidTest` classes cover five such items directly.
-- **`PARTIAL`** — existing unit tests cover the logic (calculation, policy, serialization, formatting), but a person still checks the screen, system UI or real-device behaviour. Items that are priority 1 candidates in the phase 2 roadmap also fall here.
+- **`AUTO`** — an existing automated test (`androidTest` or a JVM unit test) verifies the whole item without a human hand. In this document five items qualify: `TC-SMOKE-01`, `TC-SET-02`, `TC-BAK-09` and `TC-APP-03` (`androidTest`) and `TC-FLAVOR-06` (JVM).
+- **`PARTIAL`** — existing unit tests cover the logic (calculation, policy, serialization, formatting), but a person still checks the screen, system UI or real-device behaviour. When an `androidTest` covers only part of an item, the text states how far it goes and what stays manual.
 - **`MANUAL`** — automation is hard or human judgment remains: external OAuth (Google sign-in), biometric authentication such as fingerprints, the system photo picker, the system file picker (SAF), the camera, placing a widget on the home screen, the notification shade and system settings (exact alarm and notification permissions), visual confirmation of Android 15+ edge-to-edge, and the R8 release build smoke test.
 
 ## 2. Core smoke test cases
@@ -105,23 +112,25 @@ Thirteen items for about ten minutes of checking right before a release or an R8
 
 ### 2.2 Diary writing, leaving and draft saving
 
-- **TC-SMOKE-03 · Diary create, read, edit and delete round trip** — `MANUAL`
+- **TC-SMOKE-03 · Diary create, read, edit and delete round trip** — `PARTIAL`
   - Preconditions: at least one diary, including one with photos.
   - Steps: write and save a new diary, open it from the main list, change its title and contents and save, reopen to confirm, then delete it.
   - Expected: the saved diary is at the top of the list and its reading screen shows the title, contents, symbol and date. The edit is stored, and after deletion the diary disappears from the list and from the home screen widget. No step crashes.
+  - Related tests: `DiaryCrudTest` (`leaveDialog_save_storesDiaryAndClearsDraft`, `editingActivity_editAndSave_storesTheEditedEntry` — store and edit confirmed in the database only; list and reading screen display, deletion and widget refresh stay manual).
 
 - **TC-SMOKE-04 · Three-button leave confirmation and `onPause` draft save** — `PARTIAL`
   - Preconditions: `fossDebug` build, diary writing screen.
   - Steps: type a title and contents, then trigger the confirmation popup with the back button and with the toolbar `X`. Check `Save`, `Cancel` and `Don't save` one by one. Then type more, leave with the Home button (`onPause`) and open diary writing again.
   - Expected: the message reads `You have unsaved changes. Would you like to save before leaving?` and the buttons from the left are `Save` / `Cancel` / `Don't save` (Korean: `저장` / `취소` / `저장 안 함`). `Save` runs the same `saveContents()` flow as the toolbar save (empty-content check, photo removals, draft cleanup, finishing); `Cancel` stays in the editor; `Don't save` leaves without saving. `onPause` writes a draft only when the editor state changed, so the next visit offers to restore it. (PR #561)
-  - Related tests: `DiaryDraftAutoSaveTest` (dirty check and autosave policy).
+  - Related tests: `DiaryCrudTest` (`leaveDialog_showsMessageAndThreeButtons_cancelStaysInEditor`, `leaveDialog_dontSave_finishesWithoutDiaryAndOffersDraftNextTime`, `leaveDialog_save_storesDiaryAndClearsDraft`, `leaveDialog_saveWithEmptyContents_staysInEditor`), `DiaryDraftAutoSaveTest` (dirty check and autosave policy). The test opens the popup only through the back callback (the toolbar `X` stays manual), and photo removal and the Home button `onPause` path stay manual.
 
 ### 2.3 Markdown images
 
-- **TC-SMOKE-05 · Markdown image loading, 404 and leaving while loading without a crash** — `MANUAL`
+- **TC-SMOKE-05 · Markdown image loading, 404 and leaving while loading without a crash** — `PARTIAL`
   - Preconditions: `Markdown` turned on in Settings → Basic settings, network connection.
   - Steps: put remote image URLs in a diary body as Markdown (a small JPG, a large PNG, a repeated URL and a non-existent 404 URL), save, and check the reading screen and list card. Leave with the back button while an image is loading.
   - Expected: the small JPG and large PNG show up, and the large PNG is downsampled to the screen width while keeping its aspect ratio. A repeated URL shows again quickly from cache. The 404 URL ends safely with an empty result and no crash. Leaving while loading raises no crash such as `You cannot start a load for a destroyed activity`. (PR #563, Markwon `image-glide` with Glide `RequestManager`)
+  - Related tests: `MarkdownImageLoaderTest` (4: plain text with Markdown off, bold/link/local 1×1 PNG rendered, failed image requests throw nothing, no crash when `PostcardActivity` closes with a request in flight). Real HTTPS 404, large PNG downsampling and cache reuse stay manual.
 
 ### 2.4 Backup and restore round trips and R8
 
@@ -129,19 +138,19 @@ Thirteen items for about ten minutes of checking right before a release or an R8
   - Preconditions: a v1.4.364 or earlier build holding diaries (with photos, location, symbol, tags and diary links), schedules, D-Day, custom symbols, action logs and settings. Prepare database backup ZIPs made from that data, both plain and password-encrypted.
   - Steps: install the latest release build, restore the old-version backup through `Restore diary`, once plain and once encrypted, then open diaries, tags, diary links, custom symbols, schedules, D-Day, action logs and settings.
   - Expected: all items are restored and survive an app restart. The fields of the Gson-serialized models (`Diary`, `PhotoUri`, `Location`, `Tag`, `DiaryTagLink`, `Alarm`, `DDay`, `ActionLog`, `CustomSymbol`) keep their names, so no field disappears or falls back to a default. (The R8 keep scope of PR #562)
-  - Related tests: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - Related tests: `BackupRestoreRoundTripTest` (5: nine sections, nine model field names, JSON round trip), `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`. The plain and encrypted ZIP restore round trip stays manual.
 
 - **TC-SMOKE-07 · New-version backup → new-version restore round trip and JSON state** — `PARTIAL`
   - Preconditions: the latest release build, with a theme, date/time formats, custom symbols, tags and diaries.
   - Steps: take a database backup both plain and password-encrypted and restore each. With a custom symbol registered, back up and restore settings, then restart the app. Also inspect the developer console's JSON exports (`DIARY`, `ACTION_LOG`, `ALARM`, `D_DAY`).
   - Expected: the data matches after the round trip, and the custom symbol's `sequence`, `category`, `description`, `imagePath` and `createdAt` are preserved. The `customSymbolPaths` SharedPreferences JSON is restored so custom symbol icons show on the reading screen after a restart. JSON keys keep their previous case and field names.
-  - Related tests: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - Related tests: `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest.preferenceBackupJson_roundTripsTheStoredEnumSettings` (settings JSON round trip), `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`. The actual replace restore and persistence across a restart stay manual.
 
 - **TC-SMOKE-08 · String-stored enum settings and screen state restore** — `PARTIAL`
   - Preconditions: the latest build; for the weight chart mode, the developer console option that shows the weight chart (`setting_debug_option_visible_chart_weight`) is on.
   - Steps: change `Date display format` and `Time display format` in Settings. Switch the dashboard weight chart between `ENTRY` and `MONTHLY`, then rotate the screen or background and return. Long-press an item on the main screen to enter delete selection mode (`DiaryMode.DELETE`) and rotate or background/return the same way. After restoring a backup, also check that the action log (`ActionLogKey`) survives.
   - Expected: the date and time formats apply to the list and reading screen and survive a restart. The weight chart mode and delete selection mode do not reset to defaults after rotation or return. Action log `key` values restore by string name and do not turn into `UNDEFINED`. (R8 keeps `DateTimeFormat`, `TimeFormatMode`, `WeightChartMode`, `DiaryMode` and `ActionLogKey`.)
-  - Related tests: `WeightStatisticsTest`, `DateUtilsTest`, `WeightChartMathTest`.
+  - Related tests: `SettingEnumRestoreTest` (6: stored enum names, preferences restore, backup JSON round trip), `WeightStatisticsTest`, `DateUtilsTest`, `WeightChartMathTest`. Keeping the mode across rotation and return stays manual.
 
 ### 2.5 Android 15+ edge-to-edge insets
 
@@ -176,7 +185,7 @@ Thirteen items for about ten minutes of checking right before a release or an R8
 
 ## 3. Full regression test cases
 
-Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follow the criteria in 1.4, and "Related tests" lists only existing automated tests that cover the item.
+Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follow the criteria in 1.4, and "Related tests" lists only existing automated tests that cover the item. When a test covers only part of an item, the entry states how far it goes and what stays manual.
 
 ### 3.1 Main list, search, filter, sorting and multiple selection
 
@@ -219,10 +228,11 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Steps: tap the bottom sheet's collapse button, leave the app and come back, then reopen with the floating button. Use the `Move to top` and `Move to bottom` buttons, the microphone (voice input) and the option menu (postcard, gallery, dashboard, statistics, settings, grid). Also check with the keyboard open (API 30+).
   - Expected: the collapsed state is saved and kept on return and the sheet can be reopened. Top/bottom moves work. Voice input puts the result into the search field and shows a notice when no recognizer exists. Each option menu item opens its screen. With the keyboard open the sheet rises above it and unnecessary rows shrink. (Issues #414, #480)
 
-- **TC-MAIN-08 · Multiple selection, select all and delete** — `MANUAL`
+- **TC-MAIN-08 · Multiple selection, select all and delete** — `PARTIAL`
   - Preconditions: at least three diaries.
   - Steps: long-press a diary to enter selection mode. Select a few, tap `Check all`, then deselect some. Tap delete in the toolbar to see the confirmation dialog, cancel, then confirm delete. Rotate in selection mode.
   - Expected: selection checkboxes and the delete toolbar appear, and `Check all` toggles everything. Deleting with nothing selected shows `There are no selected items.` Confirming deletes the selected diaries and updates the widget once. Selection mode (`DiaryMode.DELETE`) survives rotation.
+  - Related tests: `SettingEnumRestoreTest.diaryMode_keepsPersistedNamesAndSurvivesBundleSerialization` (`DiaryMode` names and `Bundle` serialization only; selection mode UI, deletion and rotation stay manual).
 
 - **TC-MAIN-09 · Multiple selection duplicate** — `MANUAL`
   - Preconditions: at least two diaries.
@@ -241,32 +251,36 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: Settings → Basic settings, with `All day by default`, `Count characters` and `Elapsed days` turned on and off as needed.
   - Steps: open diary writing and type a title and contents. Change the time with the date picker, time picker and seconds picker. Toggle `All day` on and off and save. After saving, check the main screen and the new diary.
   - Expected: the title, contents, symbol, date and time are saved; turning all-day on sets 00:00:00 and hides the time and seconds pickers. `All day by default` applies only to new diaries. After saving the main list scrolls to the new diary, and character count and elapsed days follow their settings. Date and time display follow the settings.
-  - Related tests: `DiaryAllDayTest`, `DiaryAllDayTimeZoneTest`, `DateUtilsTest`.
+  - Related tests: `DiaryCrudTest.leaveDialog_save_storesDiaryAndClearsDraft` (title and contents saved), `DiaryAllDayTest`, `DiaryAllDayTimeZoneTest`, `DateUtilsTest`. The date, time and all-day pickers stay manual.
 
-- **TC-EDIT-02 · Edit and save a diary** — `MANUAL`
+- **TC-EDIT-02 · Edit and save a diary** — `PARTIAL`
   - Preconditions: one diary with photos.
   - Steps: open edit from the reading screen, change title, contents, symbol, date and time, remove one photo and save. Check the reading screen and main list again.
   - Expected: the edits apply and photo removal respects view indexes. The editor closes after saving and the widget updates. An encrypted diary is encrypted again on save (TC-EDIT-15).
+  - Related tests: `DiaryCrudTest.editingActivity_editAndSave_storesTheEditedEntry` (title and contents edit confirmed in the database only; photo removal, symbol, date and time, re-encryption and widget refresh stay manual).
 
-- **TC-EDIT-03 · Empty body save is blocked** — `MANUAL`
+- **TC-EDIT-03 · Empty body save is blocked** — `PARTIAL`
   - Preconditions: the diary writing screen.
   - Steps: enter only a title, leave the body empty, and tap the toolbar save and the `Save` button of the leave confirmation popup.
   - Expected: focus moves to the body, a `request_content_message` snackbar appears, and nothing is saved while the editor stays open.
+  - Related tests: `DiaryCrudTest.leaveDialog_saveWithEmptyContents_staysInEditor` (empty body blocked on the popup `Save`; toolbar save, snackbar and focus move stay manual).
 
-- **TC-EDIT-04 · Three-button leave confirmation popup** — `MANUAL`
+- **TC-EDIT-04 · Three-button leave confirmation popup** — `PARTIAL`
   - Preconditions: a changed diary writing or editing screen.
   - Steps: bring up the confirmation popup with the back button and the toolbar `X`, and tap `Save`, `Cancel` and `Don't save` one by one. Also check `Don't save` when the editor was reached from outside the app, such as the widget's write button.
   - Expected: button order and labels are `Save` / `Cancel` / `Don't save` (Korean: `저장` / `취소` / `저장 안 함`). `Save` runs the save flow (staying open on an empty body as in TC-EDIT-03), `Cancel` stays in the editor, and `Don't save` leaves without saving. When entered from outside the app, leaving opens the main screen in a new task. The popup title icon follows TC-SMOKE-12. (PR #561)
+  - Related tests: `DiaryCrudTest` (`leaveDialog_showsMessageAndThreeButtons_cancelStaysInEditor`, `leaveDialog_save_storesDiaryAndClearsDraft`, `leaveDialog_dontSave_finishesWithoutDiaryAndOffersDraftNextTime`, `leaveDialog_saveWithEmptyContents_staysInEditor`, `editingActivity_editAndSave_storesTheEditedEntry` — popup message, three labels and order through the back popup, and the state after each button; toolbar `X`, entry from outside the app and the title icon stay manual).
 
 - **TC-EDIT-05 · Markdown preview, viewer, links and anchors** — `MANUAL`
   - Preconditions: `Markdown` turned on (the switch is in Basic settings and Quick settings).
   - Steps: write Markdown with headings, bold, italics, a code block, a task list (`- [x]`), an external URL and a diary link (`easydiary://diary/N`). Check rendering in preview, the reading screen and the list card. In the Markdown viewer for FAQ, the settings manual and licences, follow a link and an in-page anchor. Turn Markdown off and view the same diary.
   - Expected: Markdown renders on the reading screen and in the viewer, and task lists draw as checkboxes. Links go to the URL, diary or document anchor, and turning Markdown off shows the raw text.
 
-- **TC-EDIT-06 · Markdown image cache, downsampling and list cards** — `MANUAL`
+- **TC-EDIT-06 · Markdown image cache, downsampling and list cards** — `PARTIAL`
   - Preconditions: the same Markdown diary as TC-SMOKE-05, with network.
   - Steps: open a diary with the same image URL repeated several times from the list and the reading screen repeatedly, and scroll. Scroll quickly past a diary with a large image and watch memory behaviour.
   - Expected: the same URL shows again quickly from Glide's memory and disk cache. Images wider than the screen are downsampled to the screen width and smaller images are not upscaled. Remote images on list cards still show, with no stutter or memory spike while scrolling. (PR #563)
+  - Related tests: `MarkdownImageLoaderTest` (4: markdown image parsing, failed requests throwing nothing, no crash when closing while loading; Glide cache, downsampling and list cards stay manual).
 
 - **TC-EDIT-07 · Symbol picker and per-flavor symbol scope** — `MANUAL`
   - Preconditions: builds of each flavor (`gmsProd`/`lab` and `foss`/`gmsDev`).
@@ -333,15 +347,17 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Expected: only when the editor state changed is a draft written at the debounce (`DiaryAutoSavePolicy.DEBOUNCE_MILLIS`), the periodic interval (`INTERVAL_MILLIS`) and `onPause`. Merely opening and leaving writes no draft. A failed draft write never interrupts the editor.
   - Related tests: `DiaryDraftAutoSaveTest`.
 
-- **TC-DRAFT-02 · Draft restore popup** — `MANUAL`
+- **TC-DRAFT-02 · Draft restore popup** — `PARTIAL`
   - Preconditions: a draft left by TC-DRAFT-01.
   - Steps: open diary writing (or editing of the same diary) again. Tap `Restore` in the popup once; then make another draft and tap `Cancel` once. Open the editor again after cancelling.
   - Expected: when a draft exists the restore popup (`load_auto_save_diary_title`) appears. Restoring puts the draft's title, contents, symbol, date, photos and location on the editor and makes that state the new baseline. Cancelling deletes that draft so the popup does not return on the next visit. (Issue #261)
+  - Related tests: `DiaryCrudTest.draftRecoveryDialog_afterDontSave_offersDraftAndCancelDiscardsIt` (the re-entry popup after `Don't save` and `Cancel` discarding the draft; restoring the draft onto the editor stays manual).
 
-- **TC-DRAFT-03 · Draft cleanup after save and leaving** — `MANUAL`
+- **TC-DRAFT-03 · Draft cleanup after save and leaving** — `PARTIAL`
   - Preconditions: an editor screen with a draft.
   - Steps: restore the draft and save. Make another draft, leave with `Don't save`, then open the editor again.
   - Expected: saving deletes the draft and no restore popup appears afterwards. Leaving with `Don't save` lets `onPause` keep the draft, so the next visit offers to restore it, and only cancelling in that popup deletes it.
+  - Related tests: `DiaryCrudTest` (`leaveDialog_save_storesDiaryAndClearsDraft`, `draftRecoveryDialog_afterDontSave_offersDraftAndCancelDiscardsIt`; saving a restored draft stays manual).
 
 ### 3.4 Calendar, timeline, dashboard and statistics
 
@@ -430,7 +446,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: the weight chart option turned on in the developer console. The title of a weight-symbol diary must contain a number (`70.5`, `체중 70.5kg`, and so on).
   - Steps: switch the dashboard weight card between `ENTRY` and `MONTHLY`. Change the fill option, then rotate or background and return. Also mix in titles without numbers and diaries that are not weight symbols.
   - Expected: the number in the title is read as the weight and drawn as points or monthly points, while entries without a number or without the weight symbol are left out. Mode and fill survive rotation and return. Axis and ticks are calculated for the font size and portrait/landscape width.
-  - Related tests: `WeightStatisticsTest`, `WeightChartMathTest`.
+  - Related tests: `WeightStatisticsTest`, `WeightChartMathTest`, `SettingEnumRestoreTest.weightChartMode_keepsPersistedNamesAndRestoresFromSavedStateString` (mode names and saved-state string only; rotation and chart behaviour stay manual).
 
 - **TC-STAT-05 · Chart switching menu and single-chart entry** — `MANUAL`
   - Preconditions: the statistics screen.
@@ -538,7 +554,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: Settings → Backup and restore (device storage).
   - Steps: tap `Back up diary` and try the password dialog (1) with both fields empty and `Continue`, (2) with the same password entered twice, (3) with two different passwords. Choose `Back up to internal storage`. Also cancel.
   - Expected: empty produces a plain ZIP and matching passwords an AES-256 ZIP in the app's `AAFactory/EasyDiary/Backup/Database/` named `easy_diary.db_<yyyyMMdd_HHmmss>.zip`, with an `Operation completed.` notice. Two different values show `Passwords do not match.` and write nothing; cancelling writes nothing.
-  - Related tests: `ZipCentralDirectoryTest`.
+  - Related tests: `ZipCentralDirectoryTest`, `BackupRestoreRoundTripTest.generateRoomDataMap_exportsEveryBackupSectionWithoutChangingStoredData` (the nine exported sections; ZIP creation and encryption stay manual).
 
 - **TC-BAK-02 · Database backup (external storage, SAF)** — `MANUAL`
   - Preconditions: the system file picker (SAF).
@@ -549,7 +565,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: backups from TC-BAK-01 and TC-BAK-02, and a new diary not in the backup.
   - Steps: in `Restore diary`, open the `Restore from internal storage` list and check it is newest first. Choose restore from external storage and pick a file. For encrypted files try an empty password, a wrong password and the right one; for invalid files try an arbitrary ZIP.
   - Expected: an encrypted ZIP asks for a password; a wrong one shows `The password is incorrect. Please try again.`, an empty one `Please enter the password for this backup file.`, and a non-backup file is rejected with `This is not a valid backup file.` Restore replaces rather than merges current data, re-registers schedules, applies the language and refreshes the app.
-  - Related tests: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`.
+  - Related tests: `ZipCentralDirectoryTest`, `ZipHelperDecompressTest`, `BackupRestoreRoundTripTest.onDeviceExport_readsBackThroughTheImportRoomDataJsonSteps` (reading back through the import JSON steps; the actual replace restore and password checks stay manual).
 
 - **TC-BAK-04 · Full data backup** — `MANUAL`
   - Preconditions: a working directory with photos, custom symbols, postcards and font files.
@@ -560,7 +576,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: full backups from TC-BAK-04 (plain and encrypted), a database-only ZIP and a damaged ZIP.
   - Steps: choose each file in `Full data recovery`. After the completion notification, pick the database snapshot inside with `Restore diary`. Also check hostile ZIP entries (`../`, absolute paths, symbolic links outside the working root).
   - Expected: an invalid ZIP is rejected with `This is not a valid backup file.` An encrypted ZIP asks for a password; a valid full backup extracts into the working directory and notifies `Import complete — you can now choose a restore point in Restore diary.` Path traversal, absolute and outside-root link entries never create files outside the working root.
-  - Related tests: `ZipHelperDecompressTest`, `ZipCentralDirectoryTest`.
+  - Related tests: `ZipHelperDecompressTest`, `ZipCentralDirectoryTest`, `BackupRestoreRoundTripTest` (export JSON round trip; restoring a full backup ZIP stays manual).
 
 - **TC-BAK-06 · Backup file list and deletion** — `MANUAL`
   - Preconditions: two or more database backups in internal storage.
@@ -577,7 +593,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
   - Preconditions: a new diary and changed settings since the backup.
   - Steps: restore the database backup. Check diaries written after the backup, new tags, D-Day, schedules, action logs and settings. With a custom symbol registered, back up and restore settings, then restart the app.
   - Expected: restore replaces rather than merges: it clears and rewrites `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`, `CUSTOM_SYMBOL`, `ALARM`, `D_DAY`, `ACTION_LOG` and `PREFERENCE` from the backup, so diaries written after the backup disappear. Lock settings are not restored (TC-LOCK-03), and the custom symbol path JSON is restored so icons still show after a restart.
-  - Related tests: `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
+  - Related tests: `BackupRestoreRoundTripTest` (`onDeviceExport_readsBackThroughTheImportRoomDataJsonSteps`, `modelObjects_roundTripThroughTheExportAndImportJsonFormat`, `modelMappers_preserveFieldsThroughRoomEntities` — the JSON steps and field preservation; actually running the `importRoomData()` replacement stays manual), `DiaryBackupTagTest`, `CustomSymbolBackupTest`, `AlarmBackupPasswordCipherTest`.
 
 - **TC-BAK-09 · ZIP extraction path traversal blocked** — `AUTO`
   - Preconditions: `fossDebug` build, device or emulator.
@@ -672,27 +688,26 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
 
 ## 4. Phase 2 automation priority roadmap
 
-Today's `androidTest` is 4 classes and 15 tests covering the app launch smoke test, font names, ZIP path safety and storage permission removal. Phase 2 moves the flows with the highest regression risk and the most manual effort into instrumentation tests first.
+Today's `androidTest` is 8 classes and 36 tests (9 files including the `PrefGuard` helper): the app launch smoke test, font names, ZIP path safety and storage permission removal, plus the four priority 1 items (diary CRUD and the leave dialog, Room/Gson backup and restore round trips, string-stored enum restore, and the Markdown image loader) implemented as instrumentation tests in PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`). This section records what is implemented and what stays manual; section 4.2 lists the next candidates.
 
-### 4.1 Priority 1 candidates to automate right away
+### 4.1 Priority 1 `androidTest` suites implemented (PR #569)
 
-- **Diary CRUD and the leave confirmation popup** — items: TC-SMOKE-03, TC-SMOKE-04, TC-EDIT-01, TC-EDIT-02, TC-EDIT-04, TC-DRAFT-01, TC-DRAFT-03, TC-MAIN-08.
-  - Extend `DiaryMainActivityTest` or add a `DiaryCrudTest`. Prepare test diaries in Room (or start from an empty database) and verify diary write → save → list → edit → delete through instrumentation.
-  - Check the three leave confirmation labels (`Save`, `Cancel`, `Don't save`) and the state after each button (saved or not, screen kept or finished), plus a draft row appearing after `onPause` and disappearing after save.
-  - No fake account or system UI is needed, so this runs reliably on a device or emulator.
+- **Diary CRUD and the leave confirmation popup** — items: TC-SMOKE-03, TC-SMOKE-04, TC-EDIT-01, TC-EDIT-02, TC-EDIT-03, TC-EDIT-04, TC-DRAFT-02, TC-DRAFT-03. `DiaryCrudTest` (6 `@Test` methods)
+  - Opens the leave popup from `DiaryWritingActivity` with the back callback and checks the message (`back_pressed_confirm`), the `Save`/`Cancel`/`Don't save` labels and their left-to-right order in a single LTR row; `Cancel` keeps the editor, `Save` stores the diary and clears the draft, `Don't save` finishes and `onPause` writes the draft, an empty body is blocked on `Save`, re-entry offers the restore popup (`load_auto_save_diary_title`) and `Cancel` discards the draft, and `DiaryEditingActivity` saves an edit.
+  - Manual remainder: the toolbar `X` path (it shares `confirmFinish()`, but the test opens the popup only through the back callback), the editor entered from outside the app (the widget), photo removal and symbol, date and time editing, and the reading screen, main list, reopening, deletion and widget refresh.
+  - Data safety: runs on the user data of the app installed on the device. Every row uses the unique title `ANDROIDTEST-DIARY-<uuid>` and is deleted in `@After` by title lookup, waiting 300 ms and cleaning twice so a draft the closing editor writes late on `applicationScope` is removed too; the changed settings (`setting_location_info`, `previous_activity`, `aaf_pin_lock_pause_millis` in `aaf_lock_prefs`) are put back by `PrefGuard`. While the user still has a new-diary draft (`originDiaryId = -1`), the five tests that open the new diary writer are skipped with `assumeTrue`. If the process dies mid-test, a diary or draft titled `ANDROIDTEST-DIARY-…` can remain.
 
-- **Room and Gson backup/restore round trip** — items: TC-SMOKE-06, TC-SMOKE-07, TC-BAK-01, TC-BAK-03, TC-BAK-05, TC-BAK-08.
-  - Add a `BackupRestoreRoundTripTest`: fill the database, build the database backup JSON, wipe and restore it, and compare rows and fields (`Diary`, `PhotoUri`, `Location`, `Tag`, `DiaryTagLink`, `Alarm`, `DDay`, `ActionLog`, `CustomSymbol`). Round-trip both a plain ZIP and an AES-256 ZIP.
-  - As the existing asset setup uses `app/src/androidTest/assets/schemas`, keep a fixed legacy-format JSON fixture under assets and compare the restored result to catch Gson field-name regressions from missing R8 keep rules.
-  - Path safety of ZIP extraction is already covered by `ZipHelperDecompressTest`, so this test focuses on data contents and the replace semantics.
+- **Room and Gson backup/restore round trip** — items: TC-SMOKE-06, TC-SMOKE-07, TC-BAK-01, TC-BAK-03, TC-BAK-05, TC-BAK-08. `BackupRestoreRoundTripTest` (5 `@Test` methods)
+  - Checks the nine sections `generateRoomDataMap()` exports (`PREFERENCE`, `META`, `ACTION_LOG`, `ALARM`, `D_DAY`, `DIARY`, `TAGS`, `DIARY_TAG_CROSS_REF`, `CUSTOM_SYMBOL`) and that reading leaves stored diaries unchanged; reads the device export back through the same JSON steps `importRoomData()` runs (map TypeToken → `gson.toJson` per section → model TypeToken) and compares seven lists and the `Replace` decision of `CustomSymbolBackup.plan`; reads a fixed JSON fixture by field name for the nine models (`Diary`, `PhotoUri`, `Location`, `Tag`, `DiaryTagLink`, `Alarm`, `DDay`, `ActionLog`, `CustomSymbol`); round-trips the nine models through the export/import JSON format; and checks the `toEntity()`/`toDomain()` Room mappers and the stored `key.name` of the six `ActionLogKey` values.
+  - Data safety: `importRoomData()` replaces the whole database and cancels and reschedules alarms, so it is never called; the test only reads with `generateRoomDataMap()` and reproduces the JSON steps of the import. Plain and AES-256 ZIP round trips, the actual replace restore and the APK's R8 `mapping.txt` check stay manual (TC-BAK-03, TC-SMOKE-13).
 
-- **String-stored enum settings and screen state restore** — items: TC-SMOKE-08, TC-STAT-04, TC-MAIN-08.
-  - Add a `SettingEnumRestoreTest` that round-trips `DateTimeFormat`, `TimeFormatMode`, `WeightChartMode`, `DiaryMode` and `ActionLogKey` by name string and checks that an unknown name falls back to the default (`SYSTEM_DEFAULT`, `UNDEFINED`, etc.).
-  - Simulate rotation with `ActivityScenario.recreate()` to check that `DiaryMode.DELETE` and the weight chart mode survive. The R8 release itself stays manual (TC-SMOKE-13), but missing keep rules that would erase names get caught earlier by a JVM or instrumentation test.
+- **String-stored enum settings and screen state restore** — items: TC-SMOKE-08, TC-STAT-04, TC-MAIN-08. `SettingEnumRestoreTest` (6 `@Test` methods)
+  - Pins the stored names of `ActionLogKey` (6), `DateTimeFormat` (6), `TimeFormatMode` (3), `DiaryMode` (`READ`, `DELETE`) and `WeightChartMode` (`ENTRY`, `MONTHLY`) and round-trips them by name; checks the fallback for unknown values (`UNDEFINED`, `SYSTEM_DEFAULT`); stores and restores `setting_datetime_format` and `setting_time_format`; checks the `Bundle` serialization round trip of `DiaryMode`, the saved-state string lookup of `WeightChartMode`, and the settings JSON round trip through `preferenceToJsonString()` and `jsonStringToPreference`.
+  - Data safety: the two SharedPreferences keys the tests change (`setting_datetime_format`, `setting_time_format`) are put back to their original values by `PrefGuard`. Checking the actual screen restore of `DiaryMode.DELETE` and the weight chart mode with `ActivityScenario.recreate()` needs the whole main and dashboard screens to come up again, so it stays manual. Seeing the names disappear in an R8 release stays manual too (TC-SMOKE-13).
 
-- **Markdown image loader no-crash** — items: TC-SMOKE-05, TC-EDIT-06.
-  - Add a `MarkdownImageLoaderTest`: use a local HTTP server (or a fake loader) to serve a 200 image and a 404 response, build a Markwon view, and check that 404 ends with an empty result and no exception, and that calling `finish()` during loading does not crash.
-  - Pair it with a unit test that checks the Glide `RequestManager` uses the application context, and the PR #563 and #532 regressions are guarded automatically.
+- **Markdown image loader no-crash** — items: TC-SMOKE-05, TC-EDIT-06. `MarkdownImageLoaderTest` (4 `@Test` methods)
+  - Through the public entry point `applyMarkDownPolicy` (Markwon with the Glide image plugin) it checks plain text with Markdown off, bold, a link and a local 1×1 PNG image rendered, failed requests to a closed loopback port (`https://127.0.0.1:1`) and an unsupported scheme (`ftp://`) throwing nothing, and closing `PostcardActivity` while a local TCP server (`ServerSocket`) holds the TLS handshake of an in-flight image request raising no main-thread exception (issue #532, PR #563).
+  - Manual remainder: the app blocks cleartext HTTP (no `usesCleartextTraffic` in the manifest), so the failure path uses a closed port and an unsupported scheme instead of a local 404 server; a real HTTPS 404, large PNG downsampling, Glide cache reuse and remote images on list cards stay manual. The tests use only loopback and local files with no external network, and `setting_enable_markdown` is put back by `PrefGuard`.
 
 ### 4.2 Candidates to extend next (priority 2)
 
@@ -714,7 +729,7 @@ Today's `androidTest` is 4 classes and 15 tests covering the app launch smoke te
 
 ### 4.4 Operating rules
 
-- When a new `androidTest` is added, raise the matching TC in this document from `MANUAL` or `PARTIAL` to `AUTO` and list the class and method under "Related tests".
+- When a new `androidTest` is added, update the matching TC's mode and "Related tests" to match real coverage: `AUTO` when the test verifies every expected result of the item, `PARTIAL` with the remaining manual scope stated when it covers only part, and list the class and method.
 - System UI that makes automation flaky (permission dialogs, fingerprint prompts, file pickers) is deliberately kept `MANUAL`, and automated tests only include what runs reliably within `AUTO` and `PARTIAL`.
 - When changing a release build or an R8 rule, run the smoke cases in section 2 first and record the result in the pull request body by TC ID.
 
