@@ -125,7 +125,6 @@ fun MainBottomSheet(
         var isFocused by remember { mutableStateOf(false) }
         val isHighlighted = isFocused || currentQuery.isNotEmpty()
         val contentColor = if (isHighlighted) Color.White else Color(context.config.textColor)
-        val debugColor = Color.Red
         Box(
             modifier =
                 Modifier
@@ -337,8 +336,7 @@ fun MainBottomSheet(
                                 iconResourceId = R.drawable.ic_bug_2,
                                 text = "Debug",
                                 iconSize = 18.dp,
-                                fontColor = debugColor,
-                                tint = debugColor,
+                                badgeText = "DEV",
                             ) {
                                 activity?.let {
                                     TransitionHelper.startActivityWithTransition(
@@ -351,8 +349,7 @@ fun MainBottomSheet(
                                 text = stringResource(R.string.button_quick_settings),
                                 iconResourceId = R.drawable.ic_running,
                                 iconSize = 18.dp,
-                                fontColor = debugColor,
-                                tint = debugColor,
+                                badgeText = "DEV",
                             ) {
                                 activity?.let {
                                     TransitionHelper.startActivityWithTransition(
@@ -365,8 +362,7 @@ fun MainBottomSheet(
                                 text = "Calendar",
                                 iconResourceId = R.drawable.ic_outline_calendar_month,
                                 iconSize = 18.dp,
-                                fontColor = debugColor,
-                                tint = debugColor,
+                                badgeText = "DEV",
                             ) {
                                 activity?.let {
                                     TransitionHelper.startActivityWithTransition(

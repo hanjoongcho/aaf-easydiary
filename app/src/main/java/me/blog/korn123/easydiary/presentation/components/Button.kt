@@ -90,31 +90,49 @@ fun CustomElevatedSquareButton(
     enabled: Boolean = true,
     tint: Color = Color.White,
     containerColor: Color = Color(LocalContext.current.config.primaryColor),
+    /** A small corner label such as "DEV" that marks a button shown only with the debug console. */
+    badgeText: String? = null,
     onClick: () -> Unit,
 ) {
-    ElevatedButton(
-        modifier = Modifier.defaultMinSize(76.dp),
-        onClick = onClick,
-        colors =
-            ButtonDefaults.elevatedButtonColors(
-                containerColor = containerColor, // 배경색
-                contentColor = fontColor, // 텍스트/아이콘 색
-                disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, // 비활성화 배경색
-                disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant, // 비활성화 텍스트색
-            ),
-        contentPadding = PaddingValues(12.dp, 12.dp),
-        shape = RoundedCornerShape(12.dp),
-        enabled = enabled,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(
-                modifier = Modifier.size(iconSize).padding(iconPadding),
-                painter = painterResource(id = iconResourceId),
-                contentDescription = text,
-                tint = tint,
+    Box {
+        ElevatedButton(
+            modifier = Modifier.defaultMinSize(76.dp),
+            onClick = onClick,
+            colors =
+                ButtonDefaults.elevatedButtonColors(
+                    containerColor = containerColor, // 배경색
+                    contentColor = fontColor, // 텍스트/아이콘 색
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, // 비활성화 배경색
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant, // 비활성화 텍스트색
+                ),
+            contentPadding = PaddingValues(12.dp, 12.dp),
+            shape = RoundedCornerShape(12.dp),
+            enabled = enabled,
+        ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    modifier = Modifier.size(iconSize).padding(iconPadding),
+                    painter = painterResource(id = iconResourceId),
+                    contentDescription = text,
+                    tint = tint,
+                )
+                Spacer(modifier = Modifier.height(5.dp))
+                SimpleText(text = text, fontColor = fontColor, fontSize = 10.dp.dpToPx())
+            }
+        }
+        if (badgeText != null) {
+            SimpleText(
+                modifier =
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 4.dp, end = 4.dp)
+                        .background(fontColor.copy(alpha = 0.18f), RoundedCornerShape(3.dp))
+                        .padding(horizontal = 3.dp, vertical = 1.dp),
+                text = badgeText,
+                alpha = 0.9f,
+                fontColor = fontColor,
+                fontSize = 7.dp.dpToPx(),
             )
-            Spacer(modifier = Modifier.height(5.dp))
-            SimpleText(text = text, fontColor = fontColor, fontSize = 10.dp.dpToPx())
         }
     }
 }

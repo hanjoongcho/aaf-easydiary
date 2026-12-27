@@ -136,7 +136,7 @@
                         style="@style/image_popup_menu_icon" />
                     <me.blog.korn123.easydiary.views.FixedTextView
                         style="@style/text_popup_menu_item"
-                        android:text="Find Word" />
+                        android:text="Find Word (DEV)" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
                 <androidx.appcompat.widget.LinearLayoutCompat
                     style="@style/linear_popup_menu_item"
@@ -149,7 +149,7 @@
                         style="@style/image_popup_menu_icon" />
                     <me.blog.korn123.easydiary.views.FixedTextView
                         style="@style/text_popup_menu_item"
-                        android:text="Push" />
+                        android:text="Push (DEV)" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </LinearLayout>
         </me.blog.korn123.easydiary.views.MaxHeightScrollView>
