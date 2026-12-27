@@ -16,7 +16,7 @@ This document is the source of truth (SSOT) for two things: the public Android p
   - [1.3 Why the Support Floor Moved Up](#13-why-the-support-floor-moved-up)
 - [2. Android Version History](#2-android-version-history)
 - [3. Easy Diary by API Level](#3-easy-diary-by-api-level)
-  - [3.1 API 26~28 (Android 8.0~9)](#31-api-2628-android-809)
+  - [3.1 API 26\~28 (Android 8.0\~9)](#31-api-2628-android-809)
   - [3.2 API 29 (Android 10)](#32-api-29-android-10)
   - [3.3 API 30 (Android 11)](#33-api-30-android-11)
   - [3.4 API 31 (Android 12)](#34-api-31-android-12)
@@ -74,10 +74,10 @@ The current build installs only on **Android 8.0 (API 26) and later**. The suppo
 - **2017-03-21** — `70f9b2d87` · 0.10.0 · minSdk 15 · dropped: — (API 15+ supported)
 - **2017-12-18** — `417fd448c` · 1.3.12 · minSdk 16 · dropped: Android 4.0.3 (API 15)
 - **2020-06-17** — `4195a9314` · 1.4.134 · minSdk 17 · dropped: Android 4.1 (API 16)
-- **2020-07-11** — `05e1fc0aa` · 1.4.139 · minSdk 19 · dropped: Android 4.2~4.3 (API 17~18)
-- **2024-04-13** — `39e2028c4` · 1.4.307 · minSdk 21 · dropped: Android 4.4~4.4W (API 19~20)
-- **2026-01-21** — `7406f86bc` · 1.4.341 · minSdk 23 · dropped: Android 5.0~5.1 (API 21~22)
-- **2026-07-25** — `a7d4d45b4` · 1.4.347 · minSdk **26** · dropped: Android 6.0~7.1 (API 23~25)
+- **2020-07-11** — `05e1fc0aa` · 1.4.139 · minSdk 19 · dropped: Android 4.2\~4.3 (API 17\~18)
+- **2024-04-13** — `39e2028c4` · 1.4.307 · minSdk 21 · dropped: Android 4.4\~4.4W (API 19\~20)
+- **2026-01-21** — `7406f86bc` · 1.4.341 · minSdk 23 · dropped: Android 5.0\~5.1 (API 21\~22)
+- **2026-07-25** — `a7d4d45b4` · 1.4.347 · minSdk **26** · dropped: Android 6.0\~7.1 (API 23\~25)
 
 The app version in each item is the commit's `versionName`. minSdk 26 first shipped in release **v1.4.351** (2026-09-30); the release before it still supported minSdk 23.
 
@@ -145,7 +145,7 @@ From Android 10 on, Google uses only the number publicly, without a marketing de
 
 API-level branches and handling verified in the `origin/develop` source (baseline commit `5799ef296`). Code paths in each item are relative to the repository root.
 
-### 3.1 API 26~28 (Android 8.0~9)
+### 3.1 API 26\~28 (Android 8.0\~9)
 
 The current minimum support generation. With `minSdk 26`, no version branch for API 26 and below remains.
 
