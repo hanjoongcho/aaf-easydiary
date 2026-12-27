@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.flexbox.FlexDirection
 import com.google.android.flexbox.FlexWrap
 import com.google.android.flexbox.FlexboxLayoutManager
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,6 +57,7 @@ import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.PostcardPhotoUtils
 import java.io.File
 
+@AndroidEntryPoint
 class PostcardActivity : EasyDiaryActivity() {
     private lateinit var binding: ActivityPostcardBinding
     private lateinit var savedDiaryCardPath: String

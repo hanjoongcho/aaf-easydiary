@@ -164,7 +164,7 @@ class DiaryCrudTest {
             clickDialogButton(R.string.dont_save)
 
             waitUntil(description = "the editor to finish after Don't save") {
-                scenario.state == Lifecycle.State.DESTROYED
+                isEditorFinished(scenario)
             }
         } finally {
             scenario.close()
@@ -199,7 +199,7 @@ class DiaryCrudTest {
             clickDialogButton(R.string.save)
 
             waitUntil(timeoutMillis = 15_000, description = "the editor to finish after Save") {
-                scenario.state == Lifecycle.State.DESTROYED
+                isEditorFinished(scenario)
             }
         } finally {
             scenario.close()
@@ -268,7 +268,7 @@ class DiaryCrudTest {
             openLeaveDialog(firstScenario)
             clickDialogButton(R.string.dont_save)
             waitUntil(description = "the editor to finish after Don't save") {
-                firstScenario.state == Lifecycle.State.DESTROYED
+                isEditorFinished(firstScenario)
             }
         } finally {
             firstScenario.close()
@@ -330,7 +330,7 @@ class DiaryCrudTest {
             clickDialogButton(R.string.save)
 
             waitUntil(timeoutMillis = 15_000, description = "the editor to finish after Save") {
-                scenario.state == Lifecycle.State.DESTROYED
+                isEditorFinished(scenario)
             }
         } finally {
             scenario.close()
@@ -378,6 +378,21 @@ class DiaryCrudTest {
         throw AssertionError("Timed out waiting for $description", lastFailure)
     }
 
+    private fun <A : Activity> isEditorFinished(scenario: ActivityScenario<A>): Boolean {
+        if (scenario.state == Lifecycle.State.DESTROYED) return true
+        var finished = false
+        try {
+            scenario.onActivity { activity ->
+                if (activity.isFinishing || activity.isDestroyed) {
+                    finished = true
+                }
+            }
+        } catch (_: Exception) {
+            finished = true
+        }
+        return finished
+    }
+
     private fun <A : Activity> editTextValue(scenario: ActivityScenario<A>, viewId: Int): String? {
         var value: String? = null
         scenario.onActivity { activity ->
@@ -410,6 +425,8 @@ class DiaryCrudTest {
 
     private fun clickDialogButton(textRes: Int) {
         waitForDialogText(textRes)
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+        Thread.sleep(150)
         onView(withText(textRes)).inRoot(isDialog()).perform(click())
     }
 

@@ -12,6 +12,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import me.blog.korn123.easydiary.activities.PostcardActivity
 import me.blog.korn123.easydiary.extensions.checkPermission
+import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getPermissionString
 import me.blog.korn123.easydiary.extensions.getUriForFile
 import me.blog.korn123.easydiary.extensions.hasPermission
@@ -49,6 +50,7 @@ class StoragePermissionRemovalTest {
     @Before
     fun setUp() {
         context = InstrumentationRegistry.getInstrumentation().targetContext
+        context.config.updatePreference = false
     }
 
     @After
