@@ -102,3 +102,33 @@
 -keep class * extends com.google.gson.reflect.TypeToken
 
 # App data classes serialized with Gson are kept by exact class name in the app section at the top of this file.
+
+# For BannerViewPager 3.5.17 (setScrollDuration -> ReflectLayoutManager / ScrollDurationManger reflection)
+# The library swaps the ViewPager2 layout manager by reflection, so R8 must keep the exact names of these
+# members. This is a narrow keep instead of the old androidx.recyclerview.widget.** / androidx.viewpager2.widget.** rules.
+#   ReflectLayoutManager: RecyclerView$LayoutManager.mRecyclerView,
+#     ViewPager2.mLayoutManager / mPageTransformerAdapter / mScrollEventAdapter,
+#     PageTransformerAdapter.mLayoutManager, ScrollEventAdapter.mLayoutManager
+#   ScrollDurationManger: mParent.getClass().getDeclaredMethod("calculateExtraLayoutSpace", State, int[]).
+#     mParent is ViewPager2$LinearLayoutManagerImpl; recyclerview 1.3.1 declares calculateExtraLayoutSpace on
+#     LinearLayoutManager (and ViewPager2 overrides it in LinearLayoutManagerImpl), not on RecyclerView$LayoutManager.
+-keepclassmembers class androidx.recyclerview.widget.RecyclerView$LayoutManager {
+    androidx.recyclerview.widget.RecyclerView mRecyclerView;
+}
+-keepclassmembers class androidx.viewpager2.widget.ViewPager2 {
+    androidx.recyclerview.widget.LinearLayoutManager mLayoutManager;
+    androidx.viewpager2.widget.PageTransformerAdapter mPageTransformerAdapter;
+    androidx.viewpager2.widget.ScrollEventAdapter mScrollEventAdapter;
+}
+-keepclassmembers class androidx.viewpager2.widget.PageTransformerAdapter {
+    androidx.recyclerview.widget.LinearLayoutManager mLayoutManager;
+}
+-keepclassmembers class androidx.viewpager2.widget.ScrollEventAdapter {
+    androidx.recyclerview.widget.LinearLayoutManager mLayoutManager;
+}
+-keepclassmembers class androidx.viewpager2.widget.ViewPager2$LinearLayoutManagerImpl {
+    void calculateExtraLayoutSpace(androidx.recyclerview.widget.RecyclerView$State, int[]);
+}
+-keepclassmembers class androidx.recyclerview.widget.LinearLayoutManager {
+    void calculateExtraLayoutSpace(androidx.recyclerview.widget.RecyclerView$State, int[]);
+}
