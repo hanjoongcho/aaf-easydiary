@@ -42,8 +42,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isNotEmpty
@@ -1045,11 +1043,11 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                     if (isLabFlavor()) {
                         push.visibility = View.VISIBLE
                         push.setOnClickListener(itemClickListener)
-                        updateDrawableColorInnerCardView(imgPush, Color.Red.toArgb())
+                        updateDrawableColorInnerCardView(imgPush)
 
                         find.visibility = View.VISIBLE
                         find.setOnClickListener(itemClickListener)
-                        updateDrawableColorInnerCardView(imgFind, Color.Red.toArgb())
+                        updateDrawableColorInnerCardView(imgFind)
                     }
                 }
             }

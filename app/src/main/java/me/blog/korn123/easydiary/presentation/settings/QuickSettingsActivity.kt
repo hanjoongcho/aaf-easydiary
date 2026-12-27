@@ -214,10 +214,9 @@ class QuickSettingsActivity : EasyDiaryComposeBaseActivity() {
             if (config.enableDebugMode) {
                 item {
                     SimpleCard(
-                        "App Tasks",
+                        "App Tasks (DEV)",
                         "현재 앱 태스크에 쌓여있는 액티비티를 체크합니다.",
                         modifier = settingCardModifier,
-                        fontColor = Color.Red,
                     )
                     {
                         val activityManager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
