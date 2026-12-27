@@ -58,6 +58,9 @@ class PhotoHighlightFragment : Fragment() {
     /** The page listeners are registered once for the lifetime of this view, not once per emission. */
     private var pageCallbacksRegistered = false
 
+    /** The banner already holds [historyItems]; re-creating it for the same items would reset the page to 0 on resume. */
+    private var isBannerCreated = false
+
     // Use viewModels() to scoping ViewModel for diary operations
     private val diaryViewModel: DiaryViewModel by viewModels()
 
@@ -105,6 +108,7 @@ class PhotoHighlightFragment : Fragment() {
     private fun setupHistory() {
         // A new banner view starts without listeners, whatever an earlier view of this fragment registered.
         pageCallbacksRegistered = false
+        isBannerCreated = false
         bannerHistory =
             (binding.bannerHistory as BannerViewPager<History>).apply {
                 registerLifecycleObserver(lifecycle)
@@ -149,9 +153,11 @@ class PhotoHighlightFragment : Fragment() {
     }
 
     private fun showHistory(items: List<History>) {
+        val isSameItems = isBannerCreated && historyItems == items
         historyItems = items
         togglePhotoHighlightCallback?.invoke(true)
         binding.layoutBannerContainer.visibility = View.VISIBLE
+        if (isSameItems) return
         bannerHistory.run {
             if (!pageCallbacksRegistered) {
                 // A page that is no longer in the list — the banner was refreshed while it was showing — opens
@@ -178,11 +184,13 @@ class PhotoHighlightFragment : Fragment() {
             }
             create(items)
         }
+        isBannerCreated = true
         binding.textDescription.text = items.first().historyTag
     }
 
     private fun initDefaultSettings() {
         historyItems = emptyList()
+        isBannerCreated = false
         togglePhotoHighlightCallback?.invoke(false)
         binding.run {
             layoutBannerContainer.visibility = View.GONE
