@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,7 +33,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -50,7 +48,11 @@ import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
  * One tag of an entry (issue #270).
  *
  * One chip is drawn the same way on every screen that shows tags: a flat rounded rectangle of `card_radius` (8dp)
- * with a 12sp label. An unselected chip follows the dashboard inner card policy of issues #454 and #488 through
+ * with a 12sp label. The label is drawn with [SimpleText] so it takes the font the writer chose in the settings;
+ * its size stays the fixed 12sp of the chip rather than the body text size setting, and its line height stays the
+ * font size whatever the body line spacing is set to, so the chip keeps its compact one-line height.
+ *
+ * An unselected chip follows the dashboard inner card policy of issues #454 and #488 through
  * [DashboardInnerCardStyle]: the primary color at 6% alpha as the background (the text color tint on the Dark
  * preset) and no elevation. A chip that applies a filter ([onClick] given) is a clickable inner card: it carries the
  * faint 1dp border at 18% alpha and a ripple. A read-only chip (no [onClick]) is only a label: it draws no border
@@ -77,6 +79,7 @@ fun TagChip(
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val textColor = Color(context.config.textColor)
+    val fontSize = with(LocalDensity.current) { TAG_CHIP_FONT_SIZE_SP.sp.toPx() }
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val readOnlyInteractionSource = remember { MutableInteractionSource() }
     val chipBackground =
@@ -118,12 +121,12 @@ fun TagChip(
                 .then(clickModifier)
                 .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
-        Text(
+        SimpleText(
             text = if (showMarker) TagRules.label(name) else name,
-            color = if (selected) Color.White else textColor,
-            fontSize = 12.sp,
+            fontSize = fontSize,
+            fontColor = if (selected) Color.White else textColor,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            lineSpacingScaleFactor = 1F,
         )
     }
 }
@@ -288,6 +291,9 @@ private fun TagFilterAllChip(
         )
     }
 }
+
+/** The label of a tag chip: a fixed 12sp, the compact size of a chip rather than the body text size setting. */
+private const val TAG_CHIP_FONT_SIZE_SP = 12F
 
 /** The room between two chips, and between the last chip and the search chip. */
 private val TAG_FILTER_BAR_CHIP_SPACING = 6.dp

@@ -659,7 +659,7 @@ private fun CompactTagLegend(
             verticalArrangement = Arrangement.spacedBy(COMPACT_CHIP_SPACING),
         ) {
             shares.forEachIndexed { index, share ->
-                CompactTagChip(
+                ChartLegendTagChip(
                     share = share,
                     color = palette[index % palette.size],
                     chipBackground = chipBackground,
@@ -677,7 +677,7 @@ private fun CompactTagLegend(
 
 /** One tag of the compact legend: its color, its name, its count and its share of the top ten on a small chip. */
 @Composable
-private fun CompactTagChip(
+private fun ChartLegendTagChip(
     share: TagRankShare,
     color: Color,
     chipBackground: Color,
