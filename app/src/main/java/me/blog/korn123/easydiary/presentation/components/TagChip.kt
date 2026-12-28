@@ -176,7 +176,7 @@ fun TagChip(
                 .clip(shape)
                 .background(chipBackground)
                 .then(clickModifier)
-                .padding(horizontal = 8.dp, vertical = 3.dp),
+                .padding(horizontal = 8.dp, vertical = 4.dp),
     ) {
         SimpleText(
             text = if (showMarker) TagRules.label(name) else name,
@@ -375,12 +375,12 @@ private val TAG_FILTER_BAR_HORIZONTAL_PADDING = 20.dp
 private val TAG_FILTER_BAR_VERTICAL_PADDING = 6.dp
 
 /**
- * The search chip takes a 16dp icon with 3dp above and below it, the padding of a tag chip around its label,
+ * The search chip takes a 16dp icon with 4dp above and below it, the padding of a tag chip around its label,
  * inside the height a chip of the row measured ([TagFilterAllChip]'s `height`), so both chips stand the same height
  * in the one-line row whatever the font size.
  */
 private val TAG_FILTER_ALL_CHIP_ICON_SIZE = 16.dp
-private val TAG_FILTER_ALL_CHIP_VERTICAL_PADDING = 3.dp
+private val TAG_FILTER_ALL_CHIP_VERTICAL_PADDING = 4.dp
 private val TAG_FILTER_ALL_CHIP_HORIZONTAL_PADDING = 6.dp
 
 @Preview(showBackground = true)
