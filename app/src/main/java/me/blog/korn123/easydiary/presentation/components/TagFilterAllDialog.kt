@@ -27,8 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -38,6 +40,7 @@ import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagRules
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
  * Every tag of the filter row at once (issue #270).
@@ -64,6 +67,9 @@ import me.blog.korn123.easydiary.presentation.theme.AppTheme
  * @param onTagFilterClick The tag whose chip was tapped, to be toggled in or out of the selection, or null for the
  * 'All' chip, which clears every selected tag. The dialog does not close itself after this call.
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the close button.
+ * @param fontFamily The font family the chips are drawn with; the default is the font chosen in Settings, and the
+ * host passes its own state so a change reaches the open dialog at once.
+ * @param fontSize The global font size setting in pixels, which the chips scale as [TagChip] does.
  */
 @Composable
 fun TagFilterAllDialog(
@@ -71,6 +77,13 @@ fun TagFilterAllDialog(
     selectedTagIds: Set<Long>,
     onTagFilterClick: (Tag?) -> Unit,
     onDismissRequest: () -> Unit,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
+    fontSize: Float = LocalContext.current.config.settingFontSize,
 ) {
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
@@ -172,12 +185,16 @@ fun TagFilterAllDialog(
                     selected = selectedTagIds.isEmpty(),
                     showMarker = false,
                     onClick = { onTagFilterClick(null) },
+                    fontFamily = fontFamily,
+                    fontSize = fontSize,
                 )
                 matchingTags.forEach { tag ->
                     TagChip(
                         name = tag.name,
                         selected = tag.tagId in selectedTagIds,
                         onClick = { onTagFilterClick(tag) },
+                        fontFamily = fontFamily,
+                        fontSize = fontSize,
                     )
                 }
             }

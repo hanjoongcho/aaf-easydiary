@@ -42,8 +42,11 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,6 +63,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
@@ -88,6 +93,7 @@ import me.blog.korn123.easydiary.presentation.main.components.LegacyDiaryItemCar
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+import me.blog.korn123.easydiary.utils.FontUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
@@ -339,6 +345,14 @@ internal fun SelectedDateEventsSection(
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
+    // The font setting held as Compose state so the tag, location and character-count chips of a card already on
+    // screen take a font changed in Settings when this screen resumes (issue #480).
+    var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        fontSize = context.config.settingFontSize
+        fontFamily = FontUtils.getComposeFontFamily(context)
+    }
     if (events.isEmpty()) {
         SimpleCard(
             title = stringResource(R.string.guide_message_4),
@@ -384,6 +398,8 @@ internal fun SelectedDateEventsSection(
                     ) {
                         LegacyDiaryItemCard(
                             diary = event,
+                            fontSize = fontSize,
+                            fontFamily = fontFamily,
                             itemClickCallback = {
                                 TransitionHelper.startActivityWithTransition(
                                     activity,

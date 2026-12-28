@@ -42,6 +42,7 @@ import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.THUMBNAIL_BACKGROUND_ALPHA
 import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.components.TagChipFontState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -61,6 +62,12 @@ class DiaryDashboardItemAdapter(
      * new list in the state instead of rebuilding the composition.
      */
     private val tagChipStates = WeakHashMap<ComposeView, MutableState<List<TagDomain>>>()
+
+    /**
+     * The font each page view's chip row draws with, kept as Compose state: a page view is composed once, so its
+     * rebind writes the current setting here and the chips already on screen follow a font change (issue #480).
+     */
+    private val tagChipFontStates = WeakHashMap<ComposeView, TagChipFontState>()
 
     override fun bindData(
         holder: BaseViewHolder<DiaryDomain>,
@@ -217,10 +224,16 @@ class DiaryDashboardItemAdapter(
     ) {
         val tagViews = binding.tagViews
         tagViews.visibility = if (diary.tags.isEmpty()) View.GONE else View.VISIBLE
+        val tagChipFontState =
+            tagChipFontStates[tagViews] ?: TagChipFontState().also { state ->
+                tagChipFontStates[tagViews] = state
+            }
         val tagChipState = tagChipStates[tagViews] ?: mutableStateOf<List<TagDomain>>(emptyList()).also { state ->
             tagViews.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             tagViews.setContent {
                 AppTheme {
+                    val chipFontFamily = tagChipFontState.fontFamily
+                    val chipFontSize = tagChipFontState.fontSize
                     FlowRow(
                         modifier =
                             Modifier
@@ -233,7 +246,11 @@ class DiaryDashboardItemAdapter(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         state.value.forEach { tag ->
-                            TagChip(name = tag.name)
+                            TagChip(
+                                name = tag.name,
+                                fontFamily = chipFontFamily,
+                                fontSize = chipFontSize,
+                            )
                         }
                     }
                 }
@@ -242,6 +259,7 @@ class DiaryDashboardItemAdapter(
             state
         }
         tagChipState.value = diary.tags.toList()
+        tagChipFontState.update(activity)
     }
 
     override fun getLayoutId(viewType: Int): Int = R.layout.item_diary_dashboard

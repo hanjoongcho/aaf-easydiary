@@ -1871,7 +1871,8 @@ fun Context.initTextSize(
                     if (it.text == getString(R.string.dashboard_title)) return
                     when (it.id) {
                         R.id.contentsLength, R.id.locationLabel -> {
-                            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize * 0.7F)
+                            // The same 85% ratio Compose `TagChip` applies, so every chip label matches.
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize * CHIP_FONT_SIZE_RATIO)
                         }
 
                         R.id.symbolTextArrow -> {}

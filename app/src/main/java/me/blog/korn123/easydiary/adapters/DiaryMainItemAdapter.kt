@@ -44,6 +44,7 @@ import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.components.TagChipFontState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -156,11 +157,19 @@ class DiaryMainItemAdapter(
          */
         private val tagChipState = mutableStateOf<List<TagDomain>>(emptyList())
 
+        /**
+         * The font of this holder's chip row, kept as Compose state: [bindTags] writes the current setting on every
+         * bind, so a font style or size changed in Settings reaches the chips of a recycled holder (issue #480).
+         */
+        private val tagChipFontState = TagChipFontState()
+
         init {
             itemDiaryMainBinding.tagViews.run {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     AppTheme {
+                        val chipFontFamily = tagChipFontState.fontFamily
+                        val chipFontSize = tagChipFontState.fontSize
                         FlowRow(
                             modifier =
                                 Modifier
@@ -176,6 +185,8 @@ class DiaryMainItemAdapter(
                                 TagChip(
                                     name = tag.name,
                                     onClick = { adapter.itemTagClickCallback(tag) },
+                                    fontFamily = chipFontFamily,
+                                    fontSize = chipFontSize,
                                 )
                             }
                         }
@@ -395,6 +406,7 @@ class DiaryMainItemAdapter(
         private fun bindTags(diary: DiaryDomain) {
             itemDiaryMainBinding.tagViews.visibility = if (diary.tags.isEmpty()) View.GONE else View.VISIBLE
             tagChipState.value = diary.tags.toList()
+            tagChipFontState.update(activity)
         }
 
         fun bindCheckbox(diary: DiaryDomain) {

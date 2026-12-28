@@ -111,6 +111,7 @@ import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.helper.TreeConstants.IS_TREE_TIMELINE_LAUNCH_MODE_DEFAULT
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
 import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.components.TagChipFontState
 import me.blog.korn123.easydiary.presentation.diary.DiaryReadViewModel
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.presentation.diary.LinkedDiaryViewModel
@@ -1167,6 +1168,9 @@ class DiaryReadingActivity : EasyDiaryActivity() {
         /** The tags of the entry shown, drawn as chips below the contents (issue #270). */
         private var tagsState by mutableStateOf<List<TagDomain>>(emptyList())
 
+        /** The font the tag chips draw with, refreshed on resume so a font changed in Settings reaches them at once. */
+        private val tagChipFontState = TagChipFontState()
+
         private var linkedDiaryViewModel: LinkedDiaryViewModel = LinkedDiaryViewModel()
         private val diaryViewModel: DiaryViewModel by viewModels()
 
@@ -1182,6 +1186,11 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                 if (viewModel.isShowContentsCounting.value) View.VISIBLE else View.GONE
             rootView = binding.mainHolder
             return rootView
+        }
+
+        override fun onResume() {
+            super.onResume()
+            tagChipFontState.update(requireContext())
         }
 
         override fun onViewCreated(
@@ -1217,6 +1226,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
 
             binding.composeView.setContent {
                 AppTheme {
+                    val chipFontFamily = tagChipFontState.fontFamily
+                    val chipFontSize = tagChipFontState.fontSize
                     Column(
                         modifier =
                             Modifier
@@ -1238,6 +1249,8 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                                     TagChip(
                                         name = tag.name,
                                         onClick = { filterMainByTag(tag.tagId) },
+                                        fontFamily = chipFontFamily,
+                                        fontSize = chipFontSize,
                                     )
                                 }
                             }
@@ -1584,6 +1597,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
 
         private fun setFontsSize() {
             requireContext().initTextSize(rootView)
+            tagChipFontState.update(requireContext())
         }
 
         fun encryptData(inputPass: String) {

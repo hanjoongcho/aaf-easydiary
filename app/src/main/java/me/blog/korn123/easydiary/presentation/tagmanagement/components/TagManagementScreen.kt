@@ -31,7 +31,9 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -48,6 +50,7 @@ import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottom
 import me.blog.korn123.easydiary.presentation.tagmanagement.TagManagementAlert
 import me.blog.korn123.easydiary.presentation.tagmanagement.TagManagementUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
  * The tag manager the settings open (issue #270).
@@ -72,6 +75,13 @@ fun TagManagementScreen(
     onConfirmMerge: () -> Unit,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
+    fontSize: Float = LocalContext.current.config.settingFontSize,
 ) {
     val context = LocalContext.current
     val primaryColor = Color(context.config.primaryColor)
@@ -135,6 +145,8 @@ fun TagManagementScreen(
                                     textColor = textColor,
                                     onRenameClick = { onStartEditing(tagWithCount.tag) },
                                     onDeleteClick = { onDeleteClick(tagWithCount) },
+                                    fontFamily = fontFamily,
+                                    fontSize = fontSize,
                                 )
                             }
                         }
@@ -301,6 +313,8 @@ private fun TagRow(
     textColor: Color,
     onRenameClick: () -> Unit,
     onDeleteClick: () -> Unit,
+    fontFamily: FontFamily?,
+    fontSize: Float,
 ) {
     Row(
         modifier =
@@ -310,7 +324,11 @@ private fun TagRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(modifier = Modifier.weight(1f)) {
-            TagChip(name = tagWithCount.tag.name)
+            TagChip(
+                name = tagWithCount.tag.name,
+                fontFamily = fontFamily,
+                fontSize = fontSize,
+            )
         }
         SimpleText(
             text = stringResource(R.string.tag_management_diary_count, tagWithCount.diaryCount),

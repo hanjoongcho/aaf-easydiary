@@ -47,6 +47,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.core.app.ActivityCompat
 import androidx.core.graphics.ColorUtils
@@ -191,6 +192,15 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
      * of leaving it at the size it was composed with (issue #480).
      */
     private var mainFontSize by mutableStateOf(0f)
+
+    /**
+     * The font family the main screen draws its bottom sheet and the tag chips of its cards with, held the same
+     * way as [mainFontSize] so a font style changed in Settings reaches the chips already on screen (issue #480).
+     */
+    private var mainFontFamily by mutableStateOf<FontFamily?>(null)
+
+    /** The name of the font in [mainFontFamily], kept to tell a real font change from a resume with the same font. */
+    private var mainFontName: String? = null
     private var pendingPdfSnapshots: List<DiaryPdfSnapshot> = emptyList()
     private var pendingPdfIncludePhotos = false
 
@@ -374,6 +384,8 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
             isDisableFutureDiary = config.disableFutureDiary
             mainFontSize = config.settingFontSize
+            mainFontFamily = FontUtils.getComposeFontFamily(this@DiaryMainActivity)
+            mainFontName = config.settingFontName
             setupComposeView()
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
@@ -455,17 +467,28 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     }
 
     /**
-     * Brings the font size of the main screen in step with the setting and, when it changed, rebinds the diary cards
-     * already laid out in the list so they take the new size at once (issue #480). The bottom sheet and the collapsed
-     * button read [mainFontSize] as Compose state and recompose on their own.
+     * Brings the font size and style of the main screen in step with the setting and, when either changed, rebinds
+     * the diary cards already laid out in the list so they take the new font at once (issue #480). The bottom sheet
+     * and the collapsed button read [mainFontSize] as Compose state and recompose on their own; each card's tag
+     * chip row reads its `TagChipFontState` written on the rebind.
      */
     @SuppressLint("NotifyDataSetChanged")
-    private fun refreshMainFontSize() {
+    private fun refreshMainFont() {
+        var changed = false
         val fontSize = config.settingFontSize
-        if (fontSize == mainFontSize) return
-        mainFontSize = fontSize
-        // Each bound card applies the font size in initTextSize when it is bound, so a rebind is what puts the new
-        // size on the cards on screen without waiting for them to scroll out and back in.
+        if (fontSize != mainFontSize) {
+            mainFontSize = fontSize
+            changed = true
+        }
+        val fontName = config.settingFontName
+        if (fontName != mainFontName) {
+            mainFontName = fontName
+            mainFontFamily = FontUtils.getComposeFontFamily(this)
+            changed = true
+        }
+        if (!changed) return
+        // Each bound card applies the font size in initTextSize and the typeface in FontUtils when it is bound, so a
+        // rebind is what puts the new font on the cards on screen without waiting for them to scroll out and back in.
         diaryMainItemAdapter?.notifyDataSetChanged()
     }
 
@@ -513,7 +536,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
         isDisableFutureDiary = config.disableFutureDiary
         // A font size changed in Settings → Font reaches this existing screen the same way as the settings above
         // (issue #480).
-        refreshMainFontSize()
+        refreshMainFont()
         // The toolbar is repainted with the primary colour of the current theme in onResume of the base
         // activity, so the chip and the subtitle have to pick up that colour again here.
         updateSubtitle()
@@ -1159,6 +1182,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                             currentQuery = currentQuery,
                             symbolSequence = currentSymbol,
                             fontSize = mainFontSize,
+                            fontFamily = mainFontFamily,
                             tags = tags,
                             selectedTagIds = selectedTagIds,
                             onTagFilterClick = { tag ->

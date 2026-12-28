@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.presentation.components
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,25 +33,71 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagRules
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.CHIP_FONT_SIZE_RATIO
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.utils.FontUtils
+
+/**
+ * The font a row of [TagChip]s is drawn with, held as Compose state by a host that sets the content of its
+ * `ComposeView` once — a recycled diary card of the main list or the dashboard, and the Compose main card. The host
+ * calls [update] on every bind, so a font style or size changed in Settings reaches the chips already on screen
+ * without rebuilding the composition. The Compose screens hold [fontFamily] and [fontSize] as their own state and
+ * pass them to [TagChip] directly (issue #480).
+ */
+class TagChipFontState {
+    /** The font family of the setting; null draws the device font. */
+    var fontFamily by mutableStateOf<FontFamily?>(null)
+        private set
+
+    /** The global font size setting in pixels; [TagChip] scales it by [CHIP_FONT_SIZE_RATIO]. */
+    var fontSize by mutableStateOf(0F)
+        private set
+
+    private var fontName: String? = null
+
+    /**
+     * Reads the current font setting into the state. A bind with the same font writes nothing, so a recycled card
+     * showing the same font does not recompose its chip row.
+     */
+    fun update(context: Context) {
+        val settingFontName = context.config.settingFontName
+        if (fontName != settingFontName) {
+            fontName = settingFontName
+            fontFamily = FontUtils.getComposeFontFamily(context)
+        }
+        val settingFontSize = context.config.settingFontSize
+        if (fontSize != settingFontSize) fontSize = settingFontSize
+    }
+
+    /** Puts values already held as state by a Compose host into the state. */
+    fun update(
+        fontFamily: FontFamily?,
+        fontSize: Float,
+    ) {
+        if (this.fontFamily != fontFamily) this.fontFamily = fontFamily
+        if (this.fontSize != fontSize) this.fontSize = fontSize
+    }
+}
 
 /**
  * One tag of an entry (issue #270).
  *
  * One chip is drawn the same way on every screen that shows tags: a flat rounded rectangle of `card_radius` (8dp)
- * with a 12sp label. The label is drawn with [SimpleText] so it takes the font the writer chose in the settings;
- * its size stays the fixed 12sp of the chip rather than the body text size setting, and its line height stays the
- * font size whatever the body line spacing is set to, so the chip keeps its compact one-line height.
+ * with a label at 85% of the global font size setting ([CHIP_FONT_SIZE_RATIO]). The label is drawn with [SimpleText]
+ * so it takes the font the writer chose in the settings; [fontFamily] and [fontSize] are parameters so a screen that
+ * holds the setting as state passes it down and the chips follow at once, and the line height stays the font size
+ * whatever the body line spacing is set to, so the chip keeps its compact one-line height.
  *
  * An unselected chip follows the dashboard inner card policy of issues #454 and #488 through
  * [DashboardInnerCardStyle]: the primary color at 6% alpha as the background (the text color tint on the Dark
@@ -66,6 +113,9 @@ import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
  *
  * @param onClick The action a tap applies (a tag filter toggle); null (the default) makes the chip a read-only
  * label without border or ripple.
+ * @param fontFamily The font family of the label; the default is the font chosen in Settings, and a host that
+ * holds the setting as state passes it so a change reaches the chip at once.
+ * @param fontSize The global font size setting in pixels; the label is drawn at [CHIP_FONT_SIZE_RATIO] of it.
  */
 @Composable
 fun TagChip(
@@ -74,12 +124,19 @@ fun TagChip(
     selected: Boolean = false,
     showMarker: Boolean = true,
     onClick: (() -> Unit)? = null,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
+    fontSize: Float = LocalContext.current.config.settingFontSize,
 ) {
     val context = LocalContext.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val textColor = Color(context.config.textColor)
-    val fontSize = with(LocalDensity.current) { TAG_CHIP_FONT_SIZE_SP.sp.toPx() }
+    val chipFontSize = fontSize * CHIP_FONT_SIZE_RATIO
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val readOnlyInteractionSource = remember { MutableInteractionSource() }
     val chipBackground =
@@ -123,8 +180,9 @@ fun TagChip(
     ) {
         SimpleText(
             text = if (showMarker) TagRules.label(name) else name,
-            fontSize = fontSize,
+            fontSize = chipFontSize,
             fontColor = if (selected) Color.White else textColor,
+            fontFamily = fontFamily,
             maxLines = 1,
             lineSpacingScaleFactor = 1F,
         )
@@ -157,6 +215,13 @@ fun TagFilterBar(
     modifier: Modifier = Modifier,
     onTagSelected: (Tag?) -> Unit = {},
     onShowAllTagsClick: (() -> Unit)? = null,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
+    fontSize: Float = LocalContext.current.config.settingFontSize,
 ) {
     if (tags.isEmpty()) return
 
@@ -214,6 +279,8 @@ fun TagFilterBar(
                         if (chipHeight != coordinates.size.height) chipHeight = coordinates.size.height
                     },
             onClick = { onTagSelected(null) },
+            fontFamily = fontFamily,
+            fontSize = fontSize,
         )
 
         LazyRow(
@@ -235,6 +302,8 @@ fun TagFilterBar(
                     name = tag.name,
                     selected = tag.tagId in selectedTagIds,
                     onClick = { onTagSelected(tag) },
+                    fontFamily = fontFamily,
+                    fontSize = fontSize,
                 )
             }
         }
@@ -292,9 +361,6 @@ private fun TagFilterAllChip(
     }
 }
 
-/** The label of a tag chip: a fixed 12sp, the compact size of a chip rather than the body text size setting. */
-private const val TAG_CHIP_FONT_SIZE_SP = 12F
-
 /** The room between two chips, and between the last chip and the search chip. */
 private val TAG_FILTER_BAR_CHIP_SPACING = 6.dp
 
@@ -309,7 +375,7 @@ private val TAG_FILTER_BAR_HORIZONTAL_PADDING = 20.dp
 private val TAG_FILTER_BAR_VERTICAL_PADDING = 6.dp
 
 /**
- * The search chip takes a 16dp icon with 3dp above and below it, the padding of a tag chip around its 12sp label,
+ * The search chip takes a 16dp icon with 3dp above and below it, the padding of a tag chip around its label,
  * inside the height a chip of the row measured ([TagFilterAllChip]'s `height`), so both chips stand the same height
  * in the one-line row whatever the font size.
  */
