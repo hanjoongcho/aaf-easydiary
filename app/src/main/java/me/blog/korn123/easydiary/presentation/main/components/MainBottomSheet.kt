@@ -195,6 +195,8 @@ fun MainBottomSheet(
                                 .padding(0.dp, 0.dp, 0.dp, 5.dp),
                         onTagSelected = onTagFilterClick,
                         onShowAllTagsClick = { showTagFilterDialog = true },
+                        fontFamily = fontFamily,
+                        fontSize = fontSize,
                     )
                 }
 
@@ -206,6 +208,8 @@ fun MainBottomSheet(
                         selectedTagIds = selectedTagIds,
                         onTagFilterClick = onTagFilterClick,
                         onDismissRequest = { showTagFilterDialog = false },
+                        fontFamily = fontFamily,
+                        fontSize = fontSize,
                     )
                 }
 

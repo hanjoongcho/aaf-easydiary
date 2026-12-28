@@ -29,7 +29,6 @@ import me.blog.korn123.easydiary.databinding.ItemDiaryMainBinding
 import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryRepository
@@ -44,6 +43,7 @@ import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.components.TagChipFontState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -156,11 +156,19 @@ class DiaryMainItemAdapter(
          */
         private val tagChipState = mutableStateOf<List<TagDomain>>(emptyList())
 
+        /**
+         * The font of this holder's chip row, kept as Compose state: [bindTags] writes the current setting on every
+         * bind, so a font style or size changed in Settings reaches the chips of a recycled holder (issue #480).
+         */
+        private val tagChipFontState = TagChipFontState()
+
         init {
             itemDiaryMainBinding.tagViews.run {
                 setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
                 setContent {
                     AppTheme {
+                        val chipFontFamily = tagChipFontState.fontFamily
+                        val chipFontSize = tagChipFontState.fontSize
                         FlowRow(
                             modifier =
                                 Modifier
@@ -176,6 +184,8 @@ class DiaryMainItemAdapter(
                                 TagChip(
                                     name = tag.name,
                                     onClick = { adapter.itemTagClickCallback(tag) },
+                                    fontFamily = chipFontFamily,
+                                    fontSize = chipFontSize,
                                 )
                             }
                         }
@@ -197,12 +207,17 @@ class DiaryMainItemAdapter(
                 }
 
                 activity.run {
-                    root.run {
+                    // The click and long-click live on the card itself, which holds the `?attr/selectableItemBackground`
+                    // foreground, so the ripple is drawn inside its rounded corners (issue #572). With the listener on
+                    // the root (`item_holder`), the pressed state never reached the child card's foreground ripple.
+                    diaryCard.run {
                         setOnClickListener { itemClickCallback.invoke(diary) }
                         setOnLongClickListener {
                             itemLongClickCallback()
                             true
                         }
+                    }
+                    root.run {
                         updateTextColors(this, 0, 0)
                         updateAppViews(this)
                         initTextSize(this)
@@ -212,8 +227,6 @@ class DiaryMainItemAdapter(
 
                     if (config.enableLocationInfo) {
                         diary.location?.let {
-                            changeDrawableIconColor(config.primaryColor, R.drawable.ic_map_marker_2)
-//                        locationLabel.setTextColor(config.textColor)
 //                        locationContainer.background = getLabelBackground()
 
                             locationLabel.text = it.address
@@ -227,7 +240,6 @@ class DiaryMainItemAdapter(
 
                     if (config.enableCountCharacters && !diary.previewIsEncrypted) {
                         contentsLength.run {
-//                        setTextColor(config.textColor)
 //                        background = getLabelBackground()
 
                             text =
@@ -390,6 +402,7 @@ class DiaryMainItemAdapter(
         private fun bindTags(diary: DiaryDomain) {
             itemDiaryMainBinding.tagViews.visibility = if (diary.tags.isEmpty()) View.GONE else View.VISIBLE
             tagChipState.value = diary.tags.toList()
+            tagChipFontState.update(activity)
         }
 
         fun bindCheckbox(diary: DiaryDomain) {

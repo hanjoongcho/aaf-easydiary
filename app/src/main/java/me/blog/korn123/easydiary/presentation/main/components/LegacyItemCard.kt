@@ -29,7 +29,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -45,7 +47,6 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ItemDiaryMainMigBinding
 import me.blog.korn123.easydiary.databinding.ItemDiarySubBinding
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -66,6 +67,7 @@ import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
 import me.blog.korn123.easydiary.presentation.components.TagChip
+import me.blog.korn123.easydiary.presentation.components.TagChipFontState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -82,12 +84,22 @@ import me.blog.korn123.easydiary.domain.model.Tag as TagDomain
  */
 private val legacyTagChipStates = WeakHashMap<ComposeView, MutableState<List<TagDomain>>>()
 
+/** The font each card's chip row draws with, kept as Compose state for the same reason as [legacyTagChipStates]. */
+private val legacyTagChipFontStates = WeakHashMap<ComposeView, TagChipFontState>()
+
 @Composable
 fun LegacyDiaryItemCard(
     diary: DiaryDomain,
     // Passed as the font size setting held as state by the hosting layout so a card already on screen is rebound at
     // the new size when the setting changes (issue #480); the default reads the setting for callers without one.
     fontSize: Float = LocalContext.current.config.settingFontSize,
+    // Passed the same way, so a font style changed in Settings reaches the chip row of this card's AndroidView.
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
     @Suppress("UNUSED_PARAMETER") itemClickCallback: (diary: DiaryDomain) -> Unit = {},
     @Suppress("UNUSED_PARAMETER") itemLongClickCallback: () -> Unit = {},
 ) {
@@ -128,11 +140,6 @@ fun LegacyDiaryItemCard(
 
                 if (config.enableLocationInfo) {
                     diary.location?.let {
-                        changeDrawableIconColor(
-                            config.primaryColor,
-                            R.drawable.ic_map_marker_2,
-                        )
-
                         binding.locationLabel.text = it.address
                         binding.locationContainer.visibility = View.VISIBLE
                     } ?: run {
@@ -297,7 +304,7 @@ fun LegacyDiaryItemCard(
                         binding.photoViews.addView(cardView)
                     }
                 }
-                binding.bindTags(diary)
+                binding.bindTags(diary, fontFamily, fontSize)
                 binding.textContents.maxLines =
                     when (config.enableContentsSummary) {
                         true -> config.summaryMaxLines
@@ -315,14 +322,24 @@ fun LegacyDiaryItemCard(
  * only holds the tap that lands on it, the same way [me.blog.korn123.easydiary.adapters.DiaryDashboardItemAdapter]
  * draws it.
  */
-private fun ItemDiaryMainMigBinding.bindTags(diary: DiaryDomain) {
+private fun ItemDiaryMainMigBinding.bindTags(
+    diary: DiaryDomain,
+    fontFamily: FontFamily?,
+    fontSize: Float,
+) {
     val tagViews = tagViews
     tagViews.visibility = if (diary.tags.isEmpty()) View.GONE else View.VISIBLE
+    val tagChipFontState =
+        legacyTagChipFontStates[tagViews] ?: TagChipFontState().also { state ->
+            legacyTagChipFontStates[tagViews] = state
+        }
     val tagChipState =
         legacyTagChipStates[tagViews] ?: mutableStateOf<List<TagDomain>>(emptyList()).also { state ->
             tagViews.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             tagViews.setContent {
                 AppTheme {
+                    val chipFontFamily = tagChipFontState.fontFamily
+                    val chipFontSize = tagChipFontState.fontSize
                     FlowRow(
                         modifier =
                             Modifier
@@ -335,7 +352,11 @@ private fun ItemDiaryMainMigBinding.bindTags(diary: DiaryDomain) {
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         state.value.forEach { tag ->
-                            TagChip(name = tag.name)
+                            TagChip(
+                                name = tag.name,
+                                fontFamily = chipFontFamily,
+                                fontSize = chipFontSize,
+                            )
                         }
                     }
                 }
@@ -343,6 +364,7 @@ private fun ItemDiaryMainMigBinding.bindTags(diary: DiaryDomain) {
             legacyTagChipStates[tagViews] = state
             state
         }
+    tagChipFontState.update(fontFamily, fontSize)
     tagChipState.value = diary.tags.toList()
 }
 

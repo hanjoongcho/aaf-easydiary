@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
@@ -53,7 +54,7 @@ fun AlarmPermissionWarningCard(
         colors = CardDefaults.cardColors(Color(LocalContext.current.config.backgroundColor)),
         modifier =
             modifier.padding(HORIZONTAL_PADDING.dp, VERTICAL_PADDING.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
     ) {
         Column(
             modifier = Modifier.padding(start = 15.dp, top = 15.dp, end = 15.dp, bottom = 3.dp),

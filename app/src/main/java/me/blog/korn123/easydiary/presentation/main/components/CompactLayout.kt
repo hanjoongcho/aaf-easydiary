@@ -50,11 +50,13 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
 import me.blog.korn123.easydiary.presentation.components.FastScroll
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+import me.blog.korn123.easydiary.utils.FontUtils
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
@@ -119,12 +121,16 @@ fun CompactLayout(
     // The font size setting held as Compose state so the sheet and the cards already on screen take a change made in
     // Settings → Font when this screen resumes (issue #480).
     var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    // The font style is held as Compose state the same way, so a font style or size changed in Settings → Font
+    // reaches the tag chips of the sheet and the cards already on screen when this screen resumes (issue #480).
+    var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
         // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
         // and leave a blank band when it is turned ON again (issue #497).
         if (!enablePhotoHighlight) photoHighlightVisible = false
         fontSize = context.config.settingFontSize
+        fontFamily = FontUtils.getComposeFontFamily(context)
     }
 
     var bottomSheetHeight by remember { mutableStateOf(0.dp) }
@@ -204,11 +210,12 @@ fun CompactLayout(
                                 onClick = { itemClickCallback(diary) },
                                 onLongClick = { itemLongClickCallback() },
                             ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
                     ) {
                         LegacyDiaryItemCard(
                             diary = diary,
                             fontSize = fontSize,
+                            fontFamily = fontFamily,
                             itemClickCallback = { itemClickCallback(it) },
                             itemLongClickCallback = { itemLongClickCallback() },
                         )
@@ -257,6 +264,7 @@ fun CompactLayout(
                     currentQuery = currentQuery,
                     symbolSequence = symbolSequence,
                     fontSize = fontSize,
+                    fontFamily = fontFamily,
                     enableCardViewPolicy = enableCardViewPolicy,
                     onMicrophoneClick = onMicrophoneClick,
                     clearFilter = clearFilter,
@@ -360,12 +368,16 @@ fun CompactLayout2(
     // The font size setting held as Compose state so the sheet and the cards already on screen take a change made in
     // Settings → Font when this screen resumes (issue #480).
     var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    // The font style is held as Compose state the same way, so a font style or size changed in Settings → Font
+    // reaches the tag chips of the sheet and the cards already on screen when this screen resumes (issue #480).
+    var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         enablePhotoHighlight = context.config.enablePhotoHighlightInDiaryMain
         // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
         // and leave a blank band when it is turned ON again (issue #497).
         if (!enablePhotoHighlight) photoHighlightVisible = false
         fontSize = context.config.settingFontSize
+        fontFamily = FontUtils.getComposeFontFamily(context)
     }
 
     var bottomSheetHeight by remember { mutableStateOf(0.dp) }
@@ -441,11 +453,12 @@ fun CompactLayout2(
                                 onClick = { itemClickCallback(diary) },
                                 onLongClick = { itemLongClickCallback() },
                             ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
                     ) {
                         LegacyDiaryItemCard(
                             diary = diary,
                             fontSize = fontSize,
+                            fontFamily = fontFamily,
                             itemClickCallback = { itemClickCallback(it) },
                             itemLongClickCallback = { itemLongClickCallback() },
                         )
@@ -494,6 +507,7 @@ fun CompactLayout2(
                     currentQuery = currentQuery,
                     symbolSequence = symbolSequence,
                     fontSize = fontSize,
+                    fontFamily = fontFamily,
                     enableCardViewPolicy = enableCardViewPolicy,
                     onMicrophoneClick = onMicrophoneClick,
                     clearFilter = clearFilter,

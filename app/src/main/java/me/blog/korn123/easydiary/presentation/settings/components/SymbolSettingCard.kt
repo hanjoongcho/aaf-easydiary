@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -55,7 +56,7 @@ fun SymbolCard(
             } else {
                 modifier.padding(1.dp, 1.dp)
             },
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
         onClick = {
             callback.invoke()
         },

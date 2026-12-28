@@ -636,6 +636,13 @@ const val THUMBNAIL_BACKGROUND_ALPHA = 170
 const val SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP = 20
 const val UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP = 15
 const val CHART_LABEL_FONT_SIZE_DEFAULT_DP = 11F
+
+/**
+ * The font size of a chip label (tag chips, the location chip and the character-count chip) as a ratio of the
+ * global font size setting (`config.settingFontSize`). Compose `TagChip` and the XML chips in
+ * `Context.initTextSize` both read this constant, so the chips stay at the same scale in every screen.
+ */
+const val CHIP_FONT_SIZE_RATIO = 0.85F
 const val THUMBNAIL_SIZE_DEFAULT_DP = 50
 const val DEFAULT_CALENDAR_FONT_SCALE = -1F
 
@@ -819,6 +826,13 @@ object ComposeConstants {
     const val VERTICAL_PADDING = 5F
     const val HORIZONTAL_PADDING = 5F
     const val ROUNDED_CORNER_SHAPE_SIZE = 8F
+
+    /**
+     * The elevation of an outer card, in dp. It matches the 2dp that the XML card policy
+     * (`Context.updateCardViewPolicy`, issue #572) gives an `ItemCardView` / `CardView`, so a Compose card and an XML
+     * diary card sit at the same depth instead of reusing the 8dp corner radius (`ROUNDED_CORNER_SHAPE_SIZE`).
+     */
+    const val CARD_ELEVATION_DP = 2F
 }
 
 object SettingConstants {
