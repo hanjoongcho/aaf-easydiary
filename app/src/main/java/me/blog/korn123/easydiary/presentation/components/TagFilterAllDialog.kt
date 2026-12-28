@@ -155,11 +155,12 @@ fun TagFilterAllDialog(
                     .fillMaxWidth()
                     .heightIn(max = TAG_GRID_MAX_HEIGHT_DP.dp)
                     .verticalScroll(rememberScrollState())
-                    // The room for the chip shadow has to be inside the scrolling viewport, not around it: the
-                    // scroll clips its content at its own bounds, so a padding placed before it is cut off with
-                    // the shadow. Inside, the first and last line of chips keep [CHIP_SHADOW_ROOM_DP] on every
-                    // side and the shadow around them is drawn whole, whether the list is one line or many.
-                    .padding(CHIP_SHADOW_ROOM_DP.dp),
+                    // The inset has to be inside the scrolling viewport, not around it: the scroll clips its
+                    // content at its own bounds. Inside, the first and last line of chips keep [CHIP_GRID_INSET_DP]
+                    // on every side, whether the list is one line or many. The inset was twice the 2dp chip shadow
+                    // that the inner card policy removed (issue #572), and is kept so the chip spacing stays the
+                    // same.
+                    .padding(CHIP_GRID_INSET_DP.dp),
         ) {
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -202,11 +203,11 @@ private const val TAG_GRID_MAX_HEIGHT_DP = 240
 private const val CHIP_SPACING_DP = 6
 
 /**
- * The 2dp shadow of a chip is drawn outside its box and would be clipped at the edge of the scroll area, so the
- * grid keeps twice that on every side inside the viewport: one line of chips shows its shadow whole as well as a
- * list that fills the grid.
+ * The inset around the grid of chips inside the scrolling viewport. It was twice the 2dp shadow of a chip, which
+ * the inner card policy removed (issue #572), and is kept so the first and last line of chips stay off the clipped
+ * edge of the scroll area.
  */
-private const val CHIP_SHADOW_ROOM_DP = 4
+private const val CHIP_GRID_INSET_DP = 4
 
 /**
  * The height of the search field, the one `SearchQueryInput` of the timeline filter panel is drawn at. Material's

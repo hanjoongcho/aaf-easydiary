@@ -1,7 +1,6 @@
 package me.blog.korn123.easydiary.presentation.settings.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -71,11 +70,7 @@ fun SwitchCard(
                     VERTICAL_PADDING.dp,
                 )
             } else {
-                modifier
-                    .padding(1.dp, 1.dp)
-                    .clickable {
-                        callback.invoke()
-                    }
+                modifier.padding(1.dp, 1.dp)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
         onClick = {
@@ -163,11 +158,7 @@ fun SwitchCardWithImage(
                     VERTICAL_PADDING.dp,
                 )
             } else {
-                modifier
-                    .padding(1.dp, 1.dp)
-                    .clickable {
-                        callback.invoke()
-                    }
+                modifier.padding(1.dp, 1.dp)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
         onClick = {
@@ -257,11 +248,7 @@ fun SwitchCardTodo(
                     VERTICAL_PADDING.dp,
                 )
             } else {
-                modifier
-                    .padding(1.dp, 1.dp)
-                    .clickable {
-                        callback.invoke()
-                    }
+                modifier.padding(1.dp, 1.dp)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
         onClick = {

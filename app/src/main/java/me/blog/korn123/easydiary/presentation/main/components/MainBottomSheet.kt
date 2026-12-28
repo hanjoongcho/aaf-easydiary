@@ -114,6 +114,15 @@ fun MainBottomSheet(
     val applyImePadding = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
     var showMenuDialog by remember { mutableStateOf(false) }
     var showTagFilterDialog by remember { mutableStateOf(false) }
+    // One shape for the sheet's shadow, background and border: the top corners carry the sheet radius (8dp) and
+    // the bottom stays square where the sheet meets the screen edge (issue #572).
+    val sheetShape =
+        RoundedCornerShape(
+            topStart = ROUNDED_CORNER_SHAPE_SIZE.dp,
+            topEnd = ROUNDED_CORNER_SHAPE_SIZE.dp,
+            bottomStart = 0.dp,
+            bottomEnd = 0.dp,
+        )
 
     MainOptionDialog(
         showDialog = showMenuDialog,
@@ -132,7 +141,7 @@ fun MainBottomSheet(
                     .padding(0.dp, 10.dp, 0.dp, 0.dp)
                     .shadow(
                         elevation = 15.dp,
-                        shape = RoundedCornerShape(15.dp),
+                        shape = sheetShape,
                         clip = false,
                     ).background(
                         color =
@@ -143,19 +152,13 @@ fun MainBottomSheet(
                                     context.config.backgroundColor,
                                 )
                             },
-                        shape =
-                            RoundedCornerShape(
-                                ROUNDED_CORNER_SHAPE_SIZE.dp,
-                                ROUNDED_CORNER_SHAPE_SIZE.dp,
-                                0.dp,
-                                0.dp,
-                            ),
+                        shape = sheetShape,
                     ).border(
                         1.dp,
                         Color(
                             context.config.primaryColor,
                         ),
-                        shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        shape = sheetShape,
                     ).clickable(
                         // Swallows taps on the sheet's own background so they do not pass through the ComposeView to the
                         // diary card of the RecyclerView behind it. Buttons, chips, the search input and the scrollers

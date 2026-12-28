@@ -225,8 +225,9 @@ class DiaryDashboardItemAdapter(
                         modifier =
                             Modifier
                                 .fillMaxWidth()
-                                // Room for the 2dp shadow of a chip, so the chips of the first and last column
-                                // and of the last row keep their shadow inside the ComposeView (issue #270).
+                                // A 2dp inset keeps the chips off the ComposeView edge. It used to be the room for
+                                // the 2dp chip shadow, which the inner card policy removed (issue #572), and is
+                                // kept as breathing room so the chip spacing stays the same (issue #270).
                                 .padding(horizontal = 2.dp, vertical = 2.dp),
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
