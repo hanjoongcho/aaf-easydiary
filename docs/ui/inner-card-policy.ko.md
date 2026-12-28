@@ -30,7 +30,7 @@
 
 - 대시보드 내부 카드(이슈 #454·#488)
 - 상세보기의 연결 일기 이너카드 `LegacyDiarySubItemCard`
-- 태그 칩 `TagChip`, `TagFilterAllChip`, `CompactTagChip`
+- 태그 칩 `TagChip`, `TagFilterAllChip`, `ChartLegendTagChip`
 - 메인 목록·상세보기·편집 화면·대시보드 일기 카드의 위치 정보 칩과 글자수 칩
 - 일일 심벌 필터 버튼처럼 카드 안에 놓이는 아이콘 이너카드
 - 설정 카드 안의 알람 태그(`AlarmCard`)
@@ -83,8 +83,8 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 
 기본 정책과 다른 모양을 쓰는 선택 상태는 아래 두 가지뿐이고, 각각 이유가 있어 예외로 둡니다.
 
-- **`CompactTagChip` — 대시보드 태그 Top 10 차트 (`presentation/statistics/components/TagTopTenChart.kt:680-730`):** 선택한 태그 칩은 **태그 색 16% 틴트** — `color.copy(alpha = CHOSEN_ROW_ALPHA)`, `CHOSEN_ROW_ALPHA = 0.16F` — 를 쓰고, 보더는 선택 여부와 관계없이 `1dp` 18%(`DashboardInnerCardStyle.border(...)`)를 유지합니다. 글자색은 `textColor` 그대로이고, 선택한 칩만 태그 이름이 SemiBold, 퍼센트 알파가 1F가 됩니다. 차트의 도넛 조각·범례와 같은 시리즈 색을 칩에도 칠해 어느 태그를 골랐는지 도넛에서 칩까지 따라갈 수 있게 하는 예외입니다. 통계 화면의 전체 범례 `TagLegendRow`(`TagTopTenChart.kt:567-617`)도 같은 `CHOSEN_ROW_ALPHA`를 써서, 선택한 행만 태그 색 16% 틴트(비선택은 투명)로 칠합니다.
-- **`TagChip` — 태그 필터 칩 (`presentation/components/TagChip.kt:69-129`):** 선택한 칩은 배경 `primaryColor` solid, 글자 `Color.White`, 보더 `Color.Transparent`(1dp 투명 보더로 높이를 비선택 칩과 맞춥니다)입니다. 활성 필터는 "지금 이 태그로 거르는 중"을 한 덩어리 고대비 칩으로 보여 주고, 비선택 6% 틴트와 확실히 구분합니다. 비선택 보더 색(18%)을 선택 칩에도 그리면 Dark 프리셋(primary `#000000`)에서 검은 칩 둘레에 회색 테두리가 생겨 이중 보더처럼 보이므로 선택일 때는 보더를 그리지 않습니다. `TagFilterBar`의 'All' 칩과 `TagFilterAllDialog`의 태그 칩도 같은 `TagChip`이라 같은 모양입니다.
+- **`ChartLegendTagChip` — 대시보드 태그 Top 10 차트 (`presentation/statistics/components/TagTopTenChart.kt:680-730`):** 선택한 태그 칩은 **태그 색 16% 틴트** — `color.copy(alpha = CHOSEN_ROW_ALPHA)`, `CHOSEN_ROW_ALPHA = 0.16F` — 를 쓰고, 보더는 선택 여부와 관계없이 `1dp` 18%(`DashboardInnerCardStyle.border(...)`)를 유지합니다. 글자색은 `textColor` 그대로이고, 선택한 칩만 태그 이름이 SemiBold, 퍼센트 알파가 1F가 됩니다. 차트의 도넛 조각·범례와 같은 시리즈 색을 칩에도 칠해 어느 태그를 골랐는지 도넛에서 칩까지 따라갈 수 있게 하는 예외입니다. 통계 화면의 전체 범례 `TagLegendRow`(`TagTopTenChart.kt:567-617`)도 같은 `CHOSEN_ROW_ALPHA`를 써서, 선택한 행만 태그 색 16% 틴트(비선택은 투명)로 칠합니다.
+- **`TagChip` — 태그 필터 칩 (`presentation/components/TagChip.kt:71-132`):** 선택한 칩은 배경 `primaryColor` solid, 글자 `Color.White`, 보더 `Color.Transparent`(1dp 투명 보더로 높이를 비선택 칩과 맞춥니다)입니다. 활성 필터는 "지금 이 태그로 거르는 중"을 한 덩어리 고대비 칩으로 보여 주고, 비선택 6% 틴트와 확실히 구분합니다. 비선택 보더 색(18%)을 선택 칩에도 그리면 Dark 프리셋(primary `#000000`)에서 검은 칩 둘레에 회색 테두리가 생겨 이중 보더처럼 보이므로 선택일 때는 보더를 그리지 않습니다. `TagFilterBar`의 'All' 칩과 `TagFilterAllDialog`의 태그 칩도 같은 `TagChip`이라 같은 모양입니다.
 
 ### 3.3 범위 밖 참고: CalendarContent
 
@@ -94,7 +94,7 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 
 - **선택된 필터 `TagChip`:** 배경 `primaryColor` solid, 글자 흰색, 보더 `Color.Transparent`. 활성 필터는 "지금 이 태그로 거르는 중"을 한 덩어리 고대비 칩으로 보여 주고, 비선택 6% 틴트와 확실히 구분합니다. 비선택 보더 색을 선택 칩에도 그리면 Dark 프리셋(primary `#000000`)에서는 검은 칩 둘레에 18% 회색 테두리가 생겨 이중 보더처럼 보이므로 선택일 때는 보더를 그리지 않습니다. `TagFilterBar`의 'All' 칩도 `TagChip`이라 필터가 없을 때 같은 선택 모양입니다. (선택 상태 규칙은 [3.2](#32-예외-케이스))
 - **`TagFilterAllChip`:** 선택 상태가 없는 아이콘 전용 검색 칩이라 항상 비선택 표면(6% 틴트 + 1dp 18% 보더 + 잘린 리플)에 `primaryColor` 아이콘을 씁니다. 태그 칩과 같은 모서리·높이를 갖습니다.
-- **`CompactTagChip` (대시보드 태그 Top 10 차트):** 선택된 태그는 태그 색 16% 틴트(`CHOSEN_ROW_ALPHA = 0.16F`)를 씁니다. 차트 범례와 연결된 예외이고, 보더는 선택 여부와 관계없이 1dp 18%입니다. (선택 상태 규칙은 [3.2](#32-예외-케이스))
+- **`ChartLegendTagChip` (대시보드 태그 Top 10 차트):** 선택된 태그는 태그 색 16% 틴트(`CHOSEN_ROW_ALPHA = 0.16F`)를 씁니다. 차트 범례와 연결된 예외이고, 보더는 선택 여부와 관계없이 1dp 18%입니다. (선택 상태 규칙은 [3.2](#32-예외-케이스))
 - **읽기 전용 `TagChip`:** `onClick`을 생략(기본값 `null`)하면 보더·리플 없는 읽기 전용 라벨이 되고, 탭 삼킴만 남습니다. 호출부는 `onClick`을 넘기거나 생략하는 것만으로 클릭 가능한 필터 칩과 읽기 전용 라벨이 갈립니다.
 
 ## 5. XML 적용 규칙
@@ -115,7 +115,7 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 | `TagChip` — 필터 칩(`onClick` 있음) | `presentation/components/TagChip.kt` | 클릭 | 비선택: 6% 틴트 + 1dp 18% 보더 + 잘린 리플 / 선택: primary solid + 흰 글자 + 보더 없음 ([3.2](#32-예외-케이스)) |
 | `TagChip` — 읽기 전용(`onClick` 생략) | `presentation/components/TagChip.kt` | 읽기 전용 | 6% 틴트, 보더·리플 없음, 탭 삼킴 |
 | `TagFilterAllChip` | `presentation/components/TagChip.kt` | 클릭(전체 태그 검색 다이얼로그) | 6% 틴트 + 1dp 18% 보더 + 잘린 리플, `primaryColor` 아이콘 |
-| `CompactTagChip` | `presentation/statistics/components/TagTopTenChart.kt` | 클릭(태그 선택) | 비선택: 6% 틴트 + 1dp 18% 보더 + 리플 / 선택: 태그 색 16% 틴트 ([3.2](#32-예외-케이스)) |
+| `ChartLegendTagChip` | `presentation/statistics/components/TagTopTenChart.kt` | 클릭(태그 선택) | 비선택: 6% 틴트 + 1dp 18% 보더 + 리플 / 선택: 태그 색 16% 틴트 ([3.2](#32-예외-케이스)) |
 | `AlarmCard` 알람 태그 | `presentation/settings/components/AlarmSettingCard.kt` | 정보 전용(부모 `AlarmCard`가 클릭 대상) | 6% 틴트(`DashboardInnerCardStyle.tint`), 8dp 모서리, `clip → background → padding(5.dp)`, 보더·그림자·리플 없음, 글자 `config.textColor` 11sp (PR #574) |
 
 호출부:
@@ -124,7 +124,7 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 - 읽기 전용 칩: `LegacyItemCard`(Compose 메인 카드), `DiaryDashboardItemAdapter.bindTags`(대시보드 일기 카드), `TagManagementScreen`(태그 관리 행)
 - 알람 태그: `AlarmAdapter`, `SettingsScheduleFragment`, `DevComponents`의 `AlarmCard(alarmTag = ...)` 호출부
 
-이미 이 규칙으로 그려지고 있던 대시보드 내부 카드(이슈 #454·#488, PR #573에서 변경 없음): `DDayCard`, `WritingTimeChart`의 요일 구간 셀(선택 셀은 [3.1](#31-기본-정책-writingtimechart)), `StreakRuleChips`, `CompactTagChip`, 일일 심벌 필터 버튼(`fragment_daily_symbol.xml`, `layout-land/fragment_daily_symbol.xml`), 백업 기록 카드(`page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`, `gmsProd` 포함), 심벌 랭킹 카드(`fragment_dashboard_rank.xml`), 일일 심벌 칩(`partial_daily_symbol.xml`), 대시보드 일기 카드의 위치/글자수 칩(`item_diary_dashboard.xml`).
+이미 이 규칙으로 그려지고 있던 대시보드 내부 카드(이슈 #454·#488, PR #573에서 변경 없음): `DDayCard`, `WritingTimeChart`의 요일 구간 셀(선택 셀은 [3.1](#31-기본-정책-writingtimechart)), `StreakRuleChips`, `ChartLegendTagChip`, 일일 심벌 필터 버튼(`fragment_daily_symbol.xml`, `layout-land/fragment_daily_symbol.xml`), 백업 기록 카드(`page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`, `gmsProd` 포함), 심벌 랭킹 카드(`fragment_dashboard_rank.xml`), 일일 심벌 칩(`partial_daily_symbol.xml`), 대시보드 일기 카드의 위치/글자수 칩(`item_diary_dashboard.xml`).
 
 ### 6.2 XML 레이아웃
 
@@ -149,6 +149,5 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 이 문서는 카드 안쪽 컴포넌트의 기본 규칙(A안), 선택 상태 강조 규칙([3장](#3-선택-상태-강조-규칙)), PR #574에서 끝난 후속 정리를 확정했습니다. 남은 항목은 이슈 [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572)에서 이어서 다룹니다.
 
 - 바깥 카드 그림자·리플 통일 — 메인 목록 XML `2dp`(`enableCardViewPolicy`, 루트 리스너 ↔ 자식 리플 불일치) vs Compose `CompactLayout`·`MediumLayout` `8dp` 카드
-- `TagChip` ↔ `CompactTagChip` 통합 가능 여부와 `TagChip` 글꼴을 `SimpleText`로 맞추기(현재 Material `Text` 12sp 고정)
 - `CustomCircleIconButton`의 흰 리플 대비 — 밝은 primary 프리셋에서 리플 대비가 낮음
 - 나머지 카드 내부 컴포넌트의 규칙 확정과 적용

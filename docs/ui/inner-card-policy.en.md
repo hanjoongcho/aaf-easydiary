@@ -30,7 +30,7 @@ Applies to components placed inside a card that have a small surface of their ow
 
 - Dashboard inner cards (issues #454 and #488)
 - The linked diary inner card `LegacyDiarySubItemCard` in the reading screen
-- Tag chips `TagChip`, `TagFilterAllChip`, `CompactTagChip`
+- Tag chips `TagChip`, `TagFilterAllChip`, `ChartLegendTagChip`
 - Location and character-count chips of the main list, reading screen, editor and dashboard diary card
 - Icon inner cards placed inside a card, such as the daily symbol filter button
 - The alarm tag inside a setting card (`AlarmCard`)
@@ -83,8 +83,8 @@ The default policy is the shape of the day segment cell `WritingSegmentCell` (`p
 
 Only the two selected states below differ from the default policy, and each stays an exception for a reason.
 
-- **`CompactTagChip` — dashboard Tags Top 10 chart (`presentation/statistics/components/TagTopTenChart.kt:680-730`):** the chosen tag chip takes a **16% tint of the tag color** — `color.copy(alpha = CHOSEN_ROW_ALPHA)`, `CHOSEN_ROW_ALPHA = 0.16F` — and keeps its 1dp 18% border (`DashboardInnerCardStyle.border(...)`) whether chosen or not. The text color stays `textColor`; only the chosen chip sets its tag name to SemiBold and its percent alpha to 1F. This is the exception tied to the chart: the chip takes the slice and legend series color so the reader can trace a chosen tag from the ring to the chip. The full-width legend `TagLegendRow` (`TagTopTenChart.kt:567-617`) on the statistics screen shares `CHOSEN_ROW_ALPHA`, tinting only the chosen row with its tag color at 16% (unselected rows stay transparent).
-- **`TagChip` — tag filter chip (`presentation/components/TagChip.kt:69-129`):** the selected chip is `primaryColor` solid with `Color.White` text and a `Color.Transparent` border (a 1dp transparent border keeps its height level with an unselected chip). An active filter shows "filtering by this tag right now" as one solid, high-contrast chip, clearly apart from the 6% unselected chip. Drawing the unselected border color (18%) on the selected chip would put a gray ring around the black chip on the Dark preset (primary `#000000`), looking like a double border, so the selected chip draws no border. The 'All' chip of `TagFilterBar` and the tag chips of `TagFilterAllDialog` are the same `TagChip`, so they share this look.
+- **`ChartLegendTagChip` — dashboard Tags Top 10 chart (`presentation/statistics/components/TagTopTenChart.kt:680-730`):** the chosen tag chip takes a **16% tint of the tag color** — `color.copy(alpha = CHOSEN_ROW_ALPHA)`, `CHOSEN_ROW_ALPHA = 0.16F` — and keeps its 1dp 18% border (`DashboardInnerCardStyle.border(...)`) whether chosen or not. The text color stays `textColor`; only the chosen chip sets its tag name to SemiBold and its percent alpha to 1F. This is the exception tied to the chart: the chip takes the slice and legend series color so the reader can trace a chosen tag from the ring to the chip. The full-width legend `TagLegendRow` (`TagTopTenChart.kt:567-617`) on the statistics screen shares `CHOSEN_ROW_ALPHA`, tinting only the chosen row with its tag color at 16% (unselected rows stay transparent).
+- **`TagChip` — tag filter chip (`presentation/components/TagChip.kt:71-132`):** the selected chip is `primaryColor` solid with `Color.White` text and a `Color.Transparent` border (a 1dp transparent border keeps its height level with an unselected chip). An active filter shows "filtering by this tag right now" as one solid, high-contrast chip, clearly apart from the 6% unselected chip. Drawing the unselected border color (18%) on the selected chip would put a gray ring around the black chip on the Dark preset (primary `#000000`), looking like a double border, so the selected chip draws no border. The 'All' chip of `TagFilterBar` and the tag chips of `TagFilterAllDialog` are the same `TagChip`, so they share this look.
 
 ### 3.3 Out-of-scope note: CalendarContent
 
@@ -94,7 +94,7 @@ The date cell `CalendarContent.DayContent` (`presentation/calendar/CalendarConte
 
 - **Selected filter `TagChip`:** background `primaryColor` solid, white text, border `Color.Transparent`. An active filter shows "filtering by this tag right now" as one solid, high-contrast chip, clearly apart from the 6% unselected chip. Drawing the unselected border on the selected chip would put an 18% gray ring around the black chip on the Dark preset (primary `#000000`), looking like a double border, so the selected chip draws no border. The 'All' chip of `TagFilterBar` is also a `TagChip`, so it takes the same selected look while no filter is active. (Selected-state rule in [3.2](#32-explicit-exceptions))
 - **`TagFilterAllChip`:** an icon-only search chip with no selected state, so it always takes the unselected surface (6% tint + 1dp 18% border + clipped ripple) with a `primaryColor` icon. It shares the corner radius and height of the tag chips.
-- **`CompactTagChip` (dashboard Tags Top 10 chart):** the chosen tag takes a 16% tint of its tag color (`CHOSEN_ROW_ALPHA = 0.16F`). This is an exception tied to the chart legend; the border stays 1dp at 18% whether chosen or not. (Selected-state rule in [3.2](#32-explicit-exceptions))
+- **`ChartLegendTagChip` (dashboard Tags Top 10 chart):** the chosen tag takes a 16% tint of its tag color (`CHOSEN_ROW_ALPHA = 0.16F`). This is an exception tied to the chart legend; the border stays 1dp at 18% whether chosen or not. (Selected-state rule in [3.2](#32-explicit-exceptions))
 - **Read-only `TagChip`:** omitting `onClick` (default `null`) makes the chip a read-only label with no border and no ripple that only swallows the tap. Call sites choose between a clickable filter chip and a read-only label just by passing `onClick` or leaving it out.
 
 ## 5. XML implementation rules
@@ -115,7 +115,7 @@ The date cell `CalendarContent.DayContent` (`presentation/calendar/CalendarConte
 | `TagChip` — filter chip (`onClick` given) | `presentation/components/TagChip.kt` | Yes | Unselected: 6% tint + 1dp 18% border + clipped ripple / Selected: primary solid + white text + no border ([3.2](#32-explicit-exceptions)) |
 | `TagChip` — read-only (`onClick` omitted) | `presentation/components/TagChip.kt` | No | 6% tint, no border, no ripple, swallows the tap |
 | `TagFilterAllChip` | `presentation/components/TagChip.kt` | Yes (opens the all-tags search dialog) | 6% tint + 1dp 18% border + clipped ripple, `primaryColor` icon |
-| `CompactTagChip` | `presentation/statistics/components/TagTopTenChart.kt` | Yes (chooses a tag) | Unselected: 6% tint + 1dp 18% border + ripple / Chosen: 16% tint of the tag color ([3.2](#32-explicit-exceptions)) |
+| `ChartLegendTagChip` | `presentation/statistics/components/TagTopTenChart.kt` | Yes (chooses a tag) | Unselected: 6% tint + 1dp 18% border + ripple / Chosen: 16% tint of the tag color ([3.2](#32-explicit-exceptions)) |
 | `AlarmCard` alarm tag | `presentation/settings/components/AlarmSettingCard.kt` | Information-only (the parent `AlarmCard` takes the tap) | 6% tint (`DashboardInnerCardStyle.tint`), 8dp corner, `clip → background → padding(5.dp)`, no border, shadow or ripple, text `config.textColor` 11sp (PR #574) |
 
 Call sites:
@@ -124,7 +124,7 @@ Call sites:
 - Read-only chips: `LegacyItemCard` (Compose main card), `DiaryDashboardItemAdapter.bindTags` (dashboard diary card), `TagManagementScreen` (tag management row)
 - Alarm tag: the `AlarmCard(alarmTag = ...)` call sites in `AlarmAdapter`, `SettingsScheduleFragment` and `DevComponents`
 
-Dashboard inner cards already drawn by this rule (issues #454 and #488, unchanged in PR #573): `DDayCard`, the day-segment cells of `WritingTimeChart` (selected cell in [3.1](#31-default-policy-writingtimechart)), `StreakRuleChips`, `CompactTagChip`, the daily symbol filter button (`fragment_daily_symbol.xml`, `layout-land/fragment_daily_symbol.xml`), the backup history cards (`page_dashboard_backup_drive.xml`, `page_dashboard_backup_local.xml`, including `gmsProd`), the symbol ranking cards (`fragment_dashboard_rank.xml`), the daily symbol chips (`partial_daily_symbol.xml`), and the location/character-count chips of the dashboard diary card (`item_diary_dashboard.xml`).
+Dashboard inner cards already drawn by this rule (issues #454 and #488, unchanged in PR #573): `DDayCard`, the day-segment cells of `WritingTimeChart` (selected cell in [3.1](#31-default-policy-writingtimechart)), `StreakRuleChips`, `ChartLegendTagChip`, the daily symbol filter button (`fragment_daily_symbol.xml`, `layout-land/fragment_daily_symbol.xml`), the backup history cards (`page_dashboard_backup_drive.xml`, `page_dashboard_backup_local.xml`, including `gmsProd`), the symbol ranking cards (`fragment_dashboard_rank.xml`), the daily symbol chips (`partial_daily_symbol.xml`), and the location/character-count chips of the dashboard diary card (`item_diary_dashboard.xml`).
 
 ### 6.2 XML layouts
 
@@ -149,6 +149,5 @@ Dashboard inner cards already drawn by this rule (issues #454 and #488, unchange
 This document settles the base rules (option A) for components inside a card, the selected-state emphasis rules ([section 3](#3-selected-state-emphasis-rules)), and the follow-ups completed in PR #574. What remains is tracked in issue [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572):
 
 - Unifying outer-card elevation and ripple — main list XML `2dp` (`enableCardViewPolicy`, root listener ↔ child ripple mismatch) vs Compose `CompactLayout` and `MediumLayout` `8dp` cards
-- Whether `TagChip` and `CompactTagChip` can be merged, and moving `TagChip` onto `SimpleText` (it currently uses Material `Text` fixed at 12sp)
 - `CustomCircleIconButton` white ripple contrast — low contrast on light primary presets
 - Settling and applying the rules for the remaining components inside cards
