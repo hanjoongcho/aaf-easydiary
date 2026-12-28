@@ -6,7 +6,7 @@
 
 - **기준 커밋:** PR #573 head `074abfb24` (`chore/linked-diary-inner-card-dashboard-policy`)
 - **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
-- **같이 보는 문서:** [아키텍처](architecture.ko.md), [이슈 #572 현황 조사](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
+- **같이 보는 문서:** [아키텍처](../architecture.ko.md), [이슈 #572 현황 조사](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
 
 ## 목차
 

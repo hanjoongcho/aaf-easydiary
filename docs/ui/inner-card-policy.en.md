@@ -6,7 +6,7 @@ This document is the single source of truth (SSOT) for the UI rules of component
 
 - **Baseline:** PR #573 head `074abfb24` (`chore/linked-diary-inner-card-dashboard-policy`)
 - **Definition files:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/res/values/styles.xml` (`card_dashboard_inner_tint`, `card_dashboard_inner`), `app/src/main/res/values/attrs.xml` (`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml` (`dashboard_card_radius_inner`)
-- **Read together with:** [Architecture](architecture.en.md), [issue #572 audit](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
+- **Read together with:** [Architecture](../architecture.en.md), [issue #572 audit](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
 
 ## Contents
 
