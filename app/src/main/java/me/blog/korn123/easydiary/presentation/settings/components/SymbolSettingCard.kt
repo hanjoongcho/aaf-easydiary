@@ -1,7 +1,6 @@
 package me.blog.korn123.easydiary.presentation.settings.components
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -48,19 +47,18 @@ fun SymbolCard(
         shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
         colors = CardDefaults.cardColors(Color(LocalContext.current.config.backgroundColor)),
         modifier =
-            (
-                if (LocalContext.current.config.enableCardViewPolicy) {
-                    modifier.padding(
-                        HORIZONTAL_PADDING.dp,
-                        HORIZONTAL_PADDING.dp,
-                    )
-                } else {
-                    modifier.padding(1.dp, 1.dp)
-                }
-            ).clickable {
-                callback.invoke()
+            if (LocalContext.current.config.enableCardViewPolicy) {
+                modifier.padding(
+                    HORIZONTAL_PADDING.dp,
+                    HORIZONTAL_PADDING.dp,
+                )
+            } else {
+                modifier.padding(1.dp, 1.dp)
             },
         elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        onClick = {
+            callback.invoke()
+        },
     ) {
         Row(
             modifier = Modifier.padding(15.dp),

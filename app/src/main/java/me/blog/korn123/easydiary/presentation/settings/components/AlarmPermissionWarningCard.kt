@@ -11,7 +11,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -53,9 +52,8 @@ fun AlarmPermissionWarningCard(
         shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
         colors = CardDefaults.cardColors(Color(LocalContext.current.config.backgroundColor)),
         modifier =
-            modifier
-                .padding(HORIZONTAL_PADDING.dp, VERTICAL_PADDING.dp)
-                .shadow(3.dp, RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)),
+            modifier.padding(HORIZONTAL_PADDING.dp, VERTICAL_PADDING.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
     ) {
         Column(
             modifier = Modifier.padding(start = 15.dp, top = 15.dp, end = 15.dp, bottom = 3.dp),
