@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.Flow
 import me.blog.korn123.easydiary.data.local.entity.DiaryEntity
 import me.blog.korn123.easydiary.data.local.entity.DiaryTagCrossRefEntity
 import me.blog.korn123.easydiary.data.local.entity.PhotoUriEntity
+import me.blog.korn123.easydiary.data.local.relations.DiaryCalendarRow
 import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 
 @Dao
@@ -79,6 +80,26 @@ interface DiaryDao {
         tagIds: List<Long> = emptyList(),
         filterByTag: Boolean = false,
     ): Flow<List<DiaryWithPhotos>>
+
+    /**
+     * The entries of the calendar grid between [startTimeMillis] and [endTimeMillis], without their photos and tags.
+     *
+     * Only the columns the grid draws are read. The full-screen calendar needs the photo relations for the selected
+     * date's cards, and reads them through [observeDiariesByDateString]; the dashboard calendar shows no cards, so
+     * its grid uses this query instead of the relation-loading [getDiariesWithPhotosFlow].
+     */
+    @Query(
+        """
+        SELECT diaryId, currentTimeMillis, title, contents, dateString, symbolSequence, isEncrypt, isHoliday
+        FROM diaries
+        WHERE currentTimeMillis >= :startTimeMillis AND currentTimeMillis <= :endTimeMillis
+        ORDER BY currentTimeMillis DESC
+        """,
+    )
+    fun observeDiaryCalendarRows(
+        startTimeMillis: Long,
+        endTimeMillis: Long,
+    ): Flow<List<DiaryCalendarRow>>
 
     @Transaction
     @Query("SELECT * FROM diaries WHERE diaryId = :id")

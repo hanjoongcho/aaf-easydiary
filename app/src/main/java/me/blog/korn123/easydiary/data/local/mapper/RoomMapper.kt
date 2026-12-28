@@ -9,6 +9,7 @@ import me.blog.korn123.easydiary.data.local.entity.DiaryTagCrossRefEntity
 import me.blog.korn123.easydiary.data.local.entity.LocationEntity
 import me.blog.korn123.easydiary.data.local.entity.PhotoUriEntity
 import me.blog.korn123.easydiary.data.local.entity.TagEntity
+import me.blog.korn123.easydiary.data.local.relations.DiaryCalendarRow
 import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 import me.blog.korn123.easydiary.data.local.relations.TagWithCountRow
 import me.blog.korn123.easydiary.domain.model.ActionLog
@@ -103,6 +104,18 @@ fun DiaryEntity.toDomain(
         isHoliday = this.isHoliday,
         photoUris = photoUris,
         tags = tags,
+    )
+
+fun DiaryCalendarRow.toDomain(): Diary =
+    Diary(
+        diaryId = this.diaryId,
+        currentTimeMillis = this.currentTimeMillis,
+        title = this.title ?: String.EMPTY,
+        contents = this.contents ?: String.EMPTY,
+        dateString = this.dateString,
+        symbolSequence = this.symbolSequence,
+        isEncrypt = this.isEncrypt,
+        isHoliday = this.isHoliday,
     )
 
 fun DiaryWithPhotos.toDomain(): Diary =

@@ -2,7 +2,6 @@ package me.blog.korn123.easydiary.presentation.calendar
 
 import android.app.DatePickerDialog
 import android.content.Intent
-import android.widget.ImageView
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -57,19 +56,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
 import com.kizitonwose.calendar.core.CalendarDay
 import com.kizitonwose.calendar.core.DayPosition
-import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.DiaryReadingActivity
 import me.blog.korn123.easydiary.activities.DiaryWritingActivity
@@ -89,6 +87,7 @@ import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.CustomCircleIconButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
+import me.blog.korn123.easydiary.presentation.components.SymbolIcon
 import me.blog.korn123.easydiary.presentation.main.components.LegacyDiaryItemCard
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -173,6 +172,24 @@ fun CalendarContent(
     val selection = calendarViewModel.selection
     val eventsMap = calendarViewModel.eventsMap
 
+    // The settings and today are read once here instead of once per day cell and per diary row (a month used to
+    // re-read context.config and the font for every visible label). They are refreshed when the screen resumes so
+    // a font or theme changed in Settings still reaches the grid.
+    val density = LocalDensity.current
+    val fontSizePx = with(density) { 10.sp.toPx() }
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
+    var textColor by remember { mutableStateOf(Color(context.config.textColor)) }
+    var backgroundColor by remember { mutableStateOf(Color(context.config.backgroundColor)) }
+    var lineSpacingScaleFactor by remember { mutableStateOf(context.config.lineSpacingScaleFactor) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        today = LocalDate.now()
+        fontFamily = FontUtils.getComposeFontFamily(context)
+        textColor = Color(context.config.textColor)
+        backgroundColor = Color(context.config.backgroundColor)
+        lineSpacingScaleFactor = context.config.lineSpacingScaleFactor
+    }
+
     val daysOfWeek =
         remember {
             when (context.config.calendarStartDay) {
@@ -227,8 +244,8 @@ fun CalendarContent(
     val visibleMonth = state.firstVisibleMonth.yearMonth
     val pendingScrollMonth = calendarViewModel.pendingScrollMonth
 
-    LaunchedEffect(visibleMonth) {
-        calendarViewModel.observeEventsForMonth(visibleMonth)
+    LaunchedEffect(visibleMonth, enableScroll) {
+        calendarViewModel.observeEventsForMonth(visibleMonth, includeDiaryDetails = enableScroll)
     }
 
     // rememberCalendarState keys its saved state on startMonth/endMonth, so widening the range
@@ -298,17 +315,25 @@ fun CalendarContent(
                 )
             }
 
-            key(selection) {
+            // The dashboard calendar never changes its selection, so its calendar composition stays put; the
+            // full-screen calendar keeps the selection key that redraws the selected-day border.
+            key(if (enableScroll) selection else Unit) {
                 HorizontalCalendar(
-                    modifier = Modifier.background(Color(context.config.backgroundColor)).padding(horizontal = 4.dp),
+                    modifier = Modifier.background(backgroundColor).padding(horizontal = 4.dp),
                     state = state,
                     dayContent = { day ->
                         val events = eventsMap[day.date] ?: emptyList()
                         DayContent(
                             day = day,
-                            isSelected = selection == day.date,
+                            isSelected = enableScroll && selection == day.date,
                             events = events,
                             enableScroll = enableScroll,
+                            today = today,
+                            fontFamily = fontFamily,
+                            textColor = textColor,
+                            backgroundColor = backgroundColor,
+                            lineSpacingScaleFactor = lineSpacingScaleFactor,
+                            fontSizePx = fontSizePx,
                         ) { clicked ->
                             if (enableScroll) {
                                 calendarViewModel.setSelectedDate(clicked)
@@ -524,12 +549,17 @@ fun DayContent(
     isSelected: Boolean,
     events: List<Diary>,
     enableScroll: Boolean,
+    today: LocalDate,
+    fontFamily: FontFamily?,
+    textColor: Color,
+    backgroundColor: Color,
+    lineSpacingScaleFactor: Float,
+    fontSizePx: Float,
     onClick: (LocalDate) -> Unit,
 ) {
     val isCurrentMonth = day.position == DayPosition.MonthDate
     val displayEvents = events.take(3)
     val context = LocalContext.current
-    val backgroundColor = Color(context.config.backgroundColor)
 
     Box(
         modifier =
@@ -566,13 +596,13 @@ fun DayContent(
                     modifier = Modifier.align(Alignment.Center),
                     contentAlignment = Alignment.Center,
                 ) {
-                    val isToday = day.date == LocalDate.now()
+                    val isToday = day.date == today
                     val dayColor =
                         when {
                             events.any { it.isHoliday } -> sundayColor(backgroundColor)
                             day.date.dayOfWeek == DayOfWeek.SUNDAY -> sundayColor(backgroundColor)
                             day.date.dayOfWeek == DayOfWeek.SATURDAY -> saturdayColor(backgroundColor)
-                            else -> Color(context.config.textColor)
+                            else -> textColor
                         }
                     Box(
                         modifier =
@@ -617,6 +647,7 @@ fun DayContent(
 
             if (displayEvents.isNotEmpty()) {
                 displayEvents.forEach { diary ->
+                    val summaryLabel = remember(diary) { EasyDiaryUtils.summaryDiaryLabel(context, diary) }
                     Box(
                         modifier =
                             Modifier
@@ -626,18 +657,32 @@ fun DayContent(
                                 .padding(horizontal = 1.dp, vertical = 2.dp),
                         contentAlignment = Alignment.CenterStart,
                     ) {
-                        val density = LocalDensity.current
-                        val pxValue = with(density) { 10.sp.toPx() }
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            AndroidView(
+                            // A diary without a symbol (0) keeps its width but draws nothing, as the old
+                            // initWeatherView hid its view for flags below 1.
+                            Box(
                                 modifier = Modifier.size(10.dp),
-                                factory = { ctx -> ImageView(ctx) },
-                                update = { FlavorUtils.initWeatherView(it.context, it, diary.symbolSequence) },
-                            )
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (diary.symbolSequence >= 1) {
+                                    SymbolIcon(
+                                        symbolSequence = diary.symbolSequence,
+                                        symbolSize = 10.dp,
+                                        contentDescription = null,
+                                    )
+                                }
+                            }
                             Spacer(modifier = Modifier.width(2.dp))
-                            SimpleText(text = EasyDiaryUtils.summaryDiaryLabel(context, diary), maxLines = 1, fontSize = pxValue)
+                            SimpleText(
+                                text = summaryLabel,
+                                maxLines = 1,
+                                fontSize = fontSizePx,
+                                fontColor = textColor,
+                                fontFamily = fontFamily,
+                                lineSpacingScaleFactor = lineSpacingScaleFactor,
+                            )
                         }
                     }
                 }

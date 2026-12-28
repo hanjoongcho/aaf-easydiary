@@ -6,6 +6,7 @@ import me.blog.korn123.easydiary.data.local.dao.DiaryDao
 import me.blog.korn123.easydiary.data.local.entity.DiaryEntity
 import me.blog.korn123.easydiary.data.local.entity.PhotoUriEntity
 import me.blog.korn123.easydiary.data.local.mapper.toDomain
+import me.blog.korn123.easydiary.data.local.relations.DiaryCalendarRow
 import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 import me.blog.korn123.easydiary.domain.model.Diary
 import javax.inject.Inject
@@ -50,6 +51,11 @@ class DiaryLocalDataSourceImpl
                 tagIds,
                 filterByTag = tagIds.isNotEmpty(),
             )
+
+        override fun observeDiaryCalendarRows(
+            startTimeMillis: Long,
+            endTimeMillis: Long,
+        ): Flow<List<DiaryCalendarRow>> = diaryDao.observeDiaryCalendarRows(startTimeMillis, endTimeMillis)
 
         override fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?> = diaryDao.getDiaryWithPhotosById(id)
 

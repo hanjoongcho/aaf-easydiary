@@ -3,6 +3,7 @@ package me.blog.korn123.easydiary.data.datasource
 import kotlinx.coroutines.flow.Flow
 import me.blog.korn123.easydiary.data.local.entity.DiaryEntity
 import me.blog.korn123.easydiary.data.local.entity.PhotoUriEntity
+import me.blog.korn123.easydiary.data.local.relations.DiaryCalendarRow
 import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 import me.blog.korn123.easydiary.domain.model.Diary
 import javax.inject.Qualifier
@@ -25,6 +26,11 @@ interface DiaryDataSource {
         symbolSequence: Int = 0,
         tagIds: List<Long> = emptyList(),
     ): List<DiaryWithPhotos>
+
+    fun observeDiaryCalendarRows(
+        startTimeMillis: Long,
+        endTimeMillis: Long,
+    ): Flow<List<DiaryCalendarRow>>
 
     fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?>
 

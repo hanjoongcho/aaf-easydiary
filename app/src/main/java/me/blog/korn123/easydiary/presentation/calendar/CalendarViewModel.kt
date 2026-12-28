@@ -8,8 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.domain.model.Diary
@@ -29,9 +31,9 @@ class CalendarViewModel
         private val diaryRepository: DiaryRepository,
     ) : AndroidViewModel(application) {
         val currentMonth: YearMonth = YearMonth.now()
-        var startMonth by mutableStateOf(currentMonth.minusYears(2))
+        var startMonth by mutableStateOf(currentMonth.minusYears(INITIAL_RANGE_YEARS))
             private set
-        var endMonth by mutableStateOf(currentMonth.plusYears(2))
+        var endMonth by mutableStateOf(currentMonth.plusYears(INITIAL_RANGE_YEARS))
             private set
 
         /**
@@ -57,6 +59,7 @@ class CalendarViewModel
             private set
 
         private var currentObservingMonth: YearMonth? = null
+        private var currentObservingWithDetails: Boolean? = null
         private var observeEventsJob: Job? = null
 
         fun setSelectedDate(date: LocalDate?) {
@@ -89,9 +92,21 @@ class CalendarViewModel
             pendingScrollMonth = null
         }
 
-        fun observeEventsForMonth(visibleMonth: YearMonth) {
-            if (currentObservingMonth == visibleMonth) return
+        /**
+         * Observes the entries of the range around [visibleMonth].
+         *
+         * The full-screen calendar passes [includeDiaryDetails] = true because its selected-date cards draw photos
+         * and tag chips. The dashboard calendar passes false: its grid draws only symbols and labels, so it reads the
+         * lighter [DiaryRepository.observeDiariesForCalendar] query and skips the photo and tag relation queries on
+         * every swipe.
+         */
+        fun observeEventsForMonth(
+            visibleMonth: YearMonth,
+            includeDiaryDetails: Boolean = true,
+        ) {
+            if (currentObservingMonth == visibleMonth && currentObservingWithDetails == includeDiaryDetails) return
             currentObservingMonth = visibleMonth
+            currentObservingWithDetails = includeDiaryDetails
 
             var rangeChanged = false
             if (!visibleMonth.isAfter(startMonth.plusMonths(3))) {
@@ -120,14 +135,24 @@ class CalendarViewModel
             val startMillis = startDate.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
             val endMillis = endDate.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() + 86400000L
 
+            val diaryFlow =
+                if (includeDiaryDetails) {
+                    diaryRepository.observeDiariesWithPhotos(
+                        startTimeMillis = startMillis,
+                        endTimeMillis = endMillis,
+                    )
+                } else {
+                    diaryRepository.observeDiariesForCalendar(
+                        startTimeMillis = startMillis,
+                        endTimeMillis = endMillis,
+                    )
+                }
+
             observeEventsJob =
                 viewModelScope.launch {
                     try {
-                        diaryRepository
-                            .observeDiariesWithPhotos(
-                                startTimeMillis = startMillis,
-                                endTimeMillis = endMillis,
-                            ).map { allDiariesInRange ->
+                        diaryFlow
+                            .map { allDiariesInRange ->
                                 val groupedMap =
                                     if (sortAsc) {
                                         allDiariesInRange.sortedBy { it.currentTimeMillis }
@@ -146,7 +171,8 @@ class CalendarViewModel
                                     }
                                 }
                                 resultMap
-                            }.collectLatest { newMap ->
+                            }.flowOn(Dispatchers.Default)
+                            .collectLatest { newMap ->
                                 eventsMap = newMap
                                 isLoading = false
                             }
@@ -157,5 +183,17 @@ class CalendarViewModel
                         isLoading = false
                     }
                 }
+        }
+
+        private companion object {
+            /**
+             * The months the calendar covers on each side of the current month when it opens.
+             *
+             * `rememberCalendarState` rebuilds the whole calendar when its range changes, so a two-year range
+             * rebuilt the grid while the user was swiping close to an edge. Twenty years of months is only a list of
+             * month keys (pager pages are built lazily), and the edge expansion in [jumpToMonth] and
+             * [observeEventsForMonth] stays as the fallback for further jumps.
+             */
+            const val INITIAL_RANGE_YEARS = 20L
         }
     }
