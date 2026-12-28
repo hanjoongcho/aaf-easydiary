@@ -206,9 +206,10 @@ class DiaryDashboardItemAdapter(
     /**
      * Draws the `#tag` chips of the card under the photos and above the location and contents length chips,
      * the same place and style the main list uses (issue #270). The row is gone while the entry carries no tag,
-     * so a card without tags keeps the height it always had. The chips are labels here: the dashboard has no tag
-     * filter to apply, so a chip keeps the default action of [TagChip] and only holds the tap that lands on it,
-     * while a tap anywhere else on the page still opens the entry through the pager's page click listener.
+     * so a card without tags keeps the height it always had. The chips are read-only labels here (`onClick` is not
+     * given, so they draw no border and no ripple): the dashboard has no tag filter to apply, so a chip only holds
+     * the tap that lands on it, while a tap anywhere else on the page still opens the entry through the pager's
+     * page click listener.
      */
     private fun bindTags(
         binding: ItemDiaryDashboardBinding,

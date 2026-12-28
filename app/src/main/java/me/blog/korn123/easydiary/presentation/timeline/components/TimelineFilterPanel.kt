@@ -2,7 +2,8 @@ package me.blog.korn123.easydiary.presentation.timeline.components
 
 import android.content.res.Configuration
 import android.widget.ImageView
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -21,8 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -33,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalConfiguration
@@ -49,6 +49,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 
@@ -68,19 +69,31 @@ fun TimelineFilterPanel(
 ) {
     val context = LocalContext.current
     val primaryColor = Color(context.config.primaryColor)
+    val backgroundColor = Color(context.config.backgroundColor)
     val textColor = Color(context.config.textColor)
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    // The panel hangs under the action bar with its top edge flush against it, so it mirrors the main bottom
+    // sheet: the same themed background, 1dp primary border, 8dp corner radius and 15dp shadow, with the rounded
+    // corners on the edge that meets the screen content (the bottom) instead of the top.
+    val shape = RoundedCornerShape(bottomStart = ROUNDED_CORNER_SHAPE_SIZE.dp, bottomEnd = ROUNDED_CORNER_SHAPE_SIZE.dp)
 
-    Card(
+    Box(
         modifier =
             modifier
                 .fillMaxWidth()
-                .padding(0.dp),
-        shape = RoundedCornerShape(bottomStart = 8.dp, bottomEnd = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        border = BorderStroke(1.dp, primaryColor),
+                .shadow(
+                    elevation = 15.dp,
+                    shape = shape,
+                    clip = false,
+                ).background(
+                    color = backgroundColor,
+                    shape = shape,
+                ).border(
+                    1.dp,
+                    primaryColor,
+                    shape = shape,
+                ),
     ) {
         Column(
             modifier =
@@ -276,7 +289,8 @@ private fun StartDateInput(
     ) {
         SimpleText(
             text = startDateText.ifEmpty { stringResource(id = R.string.filter_start_date_hint) },
-            fontColor = if (startDateText.isEmpty()) Color.Gray else textColor,
+            alpha = if (startDateText.isEmpty()) 0.6f else 1.0f,
+            fontColor = textColor,
             modifier = Modifier.weight(1f),
         )
         IconButton(
@@ -309,7 +323,8 @@ private fun EndDateInput(
     ) {
         SimpleText(
             text = endDateText.ifEmpty { stringResource(id = R.string.filter_end_date_hint) },
-            fontColor = if (endDateText.isEmpty()) Color.Gray else textColor,
+            alpha = if (endDateText.isEmpty()) 0.6f else 1.0f,
+            fontColor = textColor,
             modifier = Modifier.weight(1f),
         )
         IconButton(
@@ -352,7 +367,8 @@ private fun SearchQueryInput(
                 placeholder = {
                     SimpleText(
                         text = stringResource(id = R.string.filter_search_word_hint),
-                        fontColor = if (queryText.isEmpty()) Color.Gray else textColor,
+                        alpha = if (queryText.isEmpty()) 0.6f else 1.0f,
+                        fontColor = textColor,
                     )
                 },
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
@@ -364,7 +380,7 @@ private fun SearchQueryInput(
                         colors =
                             OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = primaryColor,
-                                unfocusedBorderColor = Color.LightGray,
+                                unfocusedBorderColor = textColor.copy(alpha = 0.4f),
                             ),
                     )
                 },
