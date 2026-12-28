@@ -64,7 +64,7 @@ Easy Diary declares the permissions listed below in its Android manifest. Normal
 
 #### ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION (dangerous)
 * Allows an app to access precise or approximate location.
-* If the user activates the "Location information display" option, these permissions are required to acquire the address information of the place where the diary is written. The app reads the device's location (GPS or network) and sends its coordinates to the device's geocoding service (the Google Play services geocoder in the Google Play build) to look up the street address. The returned address and the coordinates are saved with the entry on the device; the developer receives neither. If the user backs up to Google Drive, the entry's location is included in the user's own backup.
+* If the user activates the "Location information display" option, these permissions are required to acquire the address information of the place where the diary is written. The app reads the device's location (GPS or network) and sends its coordinates to the Google Play services geocoder to look up the street address. The returned address and the coordinates are saved with the entry on the device; the developer receives neither. If the user backs up to Google Drive, the entry's location is included in the user's own backup.
 
 #### Permissions the app does not request
 * **Storage.** The app reads and writes its own private storage, and reaches anything else only through the system photo picker, the system file picker or the folder picker, which hand back access to just the file or folder the user chose. A legacy `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` request that older versions declared for Android 12 and lower was removed in v1.4.358, so the app asks for no storage permission on any Android version.
@@ -74,7 +74,7 @@ Easy Diary declares the permissions listed below in its Android manifest. Normal
 
 ### ☑️ Information Collection And Use
 In order to provide more advanced functions, Easy Diary may request permission to allow the software to operate normally, and use the acquired permission to access the storage of the device or acquire location information.
-The information obtained in this way may be stored on the user's device storage along with the content created by the user, but is not viewed by the developer or transmitted to a separate server. The exception is the location coordinates, which the app sends to the device's geocoding service to look up the address when the user has turned on "Location information display" (see the location permission section above); the returned address is saved on the device and the developer receives nothing.
+The information obtained in this way may be stored on the user's device storage along with the content created by the user, but is not viewed by the developer or transmitted to a separate server. The exception is the location coordinates, which the app sends to the Google Play services geocoder to look up the address when the user has turned on "Location information display"; the returned address is saved on the device and the developer receives nothing.
 Even if the user connects the user's personal Google Drive through Google's OAuth authentication and stores the diary data in the personal Google Drive, the developer cannot view the information.  
 Easy Diary contains no analytics, advertising or crash-reporting library, and no account is created on any server operated by the developer.
 
@@ -86,7 +86,7 @@ __Privacy__
 * Developers do not collect personally identifiable data while using the software.
 
 __Location__  
-* If the user activates the option to use location information, the location information is saved together with the written content when writing the diary. To look up the address, the app sends the coordinates to the device's geocoding service (see the location permission section above); the address returned is saved with the entry.
+* If the user activates the option to use location information, the location information is saved together with the written content when writing the diary. To look up the address, the app sends the coordinates to the Google Play services geocoder; the address returned is saved with the entry.
 
 __Use of network data__  
 * Easy Diary does not use data by default, but does use data in the following cases:
@@ -96,7 +96,7 @@ __Use of network data__
   4. When users share diary postcards or a diary link
   5. When the user reads the manual, frequently asked questions, privacy policy, etc.
   6. When the user opens the store page or writes an in-app review
-  7. When the user has turned on "Location information display", to look up the address of the place where the diary is written (the coordinates are sent to the device's geocoding service; the Google Play build uses the Google Play services geocoder)
+  7. When the user has turned on "Location information display", to look up the address of the place where the diary is written (the coordinates are sent to the Google Play services geocoder)
 
 __Use of device data__  
 * The diary database, attached photos, sketches, postcards, fonts and settings are stored in the application's own private storage. Only Easy Diary can read them, and they are deleted when the application is uninstalled.
