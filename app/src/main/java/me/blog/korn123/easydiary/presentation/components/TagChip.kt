@@ -3,6 +3,7 @@ package me.blog.korn123.easydiary.presentation.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,12 +52,18 @@ import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
  * One chip is drawn the same way on every screen that shows tags: a flat rounded rectangle of `card_radius` (8dp)
  * with a 12sp label. An unselected chip follows the dashboard inner card policy of issues #454 and #488 through
  * [DashboardInnerCardStyle]: the primary color at 6% alpha as the background (the text color tint on the Dark
- * preset), a faint 1dp border at 18% alpha (the clickable inner card marker), and no elevation. The active filter
+ * preset) and no elevation. A chip that applies a filter ([onClick] given) is a clickable inner card: it carries the
+ * faint 1dp border at 18% alpha and a ripple. A read-only chip (no [onClick]) is only a label: it draws no border
+ * and no ripple, and still holds the tap that lands on it so the tap does not fall through to the card behind it
+ * (the dashboard diary card opens the entry through the page click listener of the pager). The active filter
  * takes no tint: it is filled with the primary color and white text, as before, with no border so the selected state
  * stays one solid, high-contrast chip in every theme.
  *
  * A chip is a label, not an edit control: the tags of an entry are picked in the tag picker the reading screen
  * opens, so no screen draws a chip that removes itself (issue #270).
+ *
+ * @param onClick The action a tap applies (a tag filter toggle); null (the default) makes the chip a read-only
+ * label without border or ripple.
  */
 @Composable
 fun TagChip(
@@ -64,34 +71,51 @@ fun TagChip(
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     showMarker: Boolean = true,
-    onClick: () -> Unit = {},
+    onClick: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val textColor = Color(context.config.textColor)
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
+    val readOnlyInteractionSource = remember { MutableInteractionSource() }
     val chipBackground =
         if (selected) {
             primaryColor
         } else {
             DashboardInnerCardStyle.tint(backgroundColor, primaryColor, textColor)
         }
-    // The selected chip is already one solid primary pill, so it draws no border: the faint border color would
-    // blend into the fill on the light presets but show as a light ring around the black chip of the Dark preset.
+    // Only a clickable filter chip carries the faint border of a clickable inner card (issue #488): a read-only
+    // label draws none, and the selected chip is already one solid primary pill, so it draws no border either: the
+    // faint border color would blend into the fill on the light presets but show as a light ring around the black
+    // chip of the Dark preset.
     val chipBorder =
         if (selected) {
             Color.Transparent
         } else {
             DashboardInnerCardStyle.border(backgroundColor, primaryColor, textColor)
         }
+    val clickModifier =
+        if (onClick != null) {
+            Modifier
+                .border(DashboardInnerCardStyle.BORDER_WIDTH_DP.dp, chipBorder, shape)
+                .clickable { onClick() }
+        } else {
+            // A read-only chip is a label that still has to swallow the tap that lands on it: without a pointer
+            // handler on the chip the tap would reach the card behind it (the dashboard diary card opens the entry
+            // through the page click listener of the pager). indication = null drops the ripple.
+            Modifier.clickable(
+                interactionSource = readOnlyInteractionSource,
+                indication = null,
+                onClick = {},
+            )
+        }
     Box(
         modifier =
             modifier
                 .clip(shape)
                 .background(chipBackground)
-                .border(DashboardInnerCardStyle.BORDER_WIDTH_DP.dp, chipBorder, shape)
-                .clickable { onClick() }
+                .then(clickModifier)
                 .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
         Text(
