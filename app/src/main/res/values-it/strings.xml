@@ -886,6 +886,17 @@
         Selettore simboli: crash alla chiusura corretto
     </string>
 
+    <string name="release_365">
+        v1.4.365.202612290 / 2026.12.29\n
+        Foto: ritaglia e ruota; ritaglio simbolo, 512px\n
+        Editor: Salva all\'uscita; galleria apre la foto toccata\n
+        Android 15+: edge-to-edge e margini barre di sistema\n
+        Impostazioni: interruttore novità; etichette BETA rimosse\n
+        Card e chip: stile interno e font dei chip unificati\n
+        Più veloce: immagini Markdown, calendario, build R8\n
+        Ripristino: avvisi di pianificazione mantenuti
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

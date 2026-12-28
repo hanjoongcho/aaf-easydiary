@@ -886,6 +886,17 @@
         Symbol picker: crash while the screen closes fixed
     </string>
 
+    <string name="release_365">
+        v1.4.365.202612290 / 2026.12.29\n
+        Photos: crop &amp; rotate attached photos; symbol crop, 512px\n
+        Editor: Save on leave; gallery opens tapped photo\n
+        Android 15+: edge-to-edge &amp; system bar insets\n
+        Settings: auto release notes toggle; BETA labels gone\n
+        Cards &amp; chips: unified inner-card style, chip fonts\n
+        Faster: Markdown images, calendar swipe, R8 build\n
+        Restore: schedule notices stay after restore
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

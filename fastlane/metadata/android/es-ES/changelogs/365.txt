@@ -1,0 +1,7 @@
+Fotos: recortar y girar; recorte de símbolo, 512px
+Editor: Guardar al salir; galería abre la foto tocada
+Android 15+: borde a borde y márgenes de barras
+Ajustes: interruptor de novedades; sin etiquetas BETA
+Tarjetas y chips: estilo interior y fuente unificados
+Más rápido: imágenes Markdown, calendario, build R8
+Restaurar: avisos de horarios permanecen tras restaurar

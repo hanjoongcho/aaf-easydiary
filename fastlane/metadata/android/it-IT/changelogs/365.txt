@@ -1,0 +1,7 @@
+Foto: ritaglia e ruota; ritaglio simbolo, 512px
+Editor: Salva all'uscita; galleria apre la foto toccata
+Android 15+: edge-to-edge e margini barre di sistema
+Impostazioni: interruttore novità; etichette BETA rimosse
+Card e chip: stile interno e font dei chip unificati
+Più veloce: immagini Markdown, calendario, build R8
+Ripristino: avvisi di pianificazione mantenuti

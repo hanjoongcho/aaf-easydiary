@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.365.202612290 (date: 2026.12.29)
+  * Photos: crop & rotate attached photos; symbol crop, 512px
+  * Editor: Save on leave; gallery opens tapped photo
+  * Android 15+: edge-to-edge & system bar insets
+  * Settings: auto release notes toggle; BETA labels gone
+  * Cards & chips: unified inner-card style, chip fonts
+  * Faster: Markdown images, calendar swipe, R8 build
+  * Restore: schedule notices stay after restore
+
 # Changes in 1.4.364.202612230 (date: 2026.12.23)
   * Launcher icon: a new minimal cat notebook
   * FOSS: 15 flat vector weather symbols (was 5)
