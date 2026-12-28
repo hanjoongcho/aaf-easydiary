@@ -8,8 +8,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,12 +20,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
@@ -45,12 +47,10 @@ import me.blog.korn123.easydiary.databinding.ItemDiarySubBinding
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.darkenColor
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.extensions.initTextSize
-import me.blog.korn123.easydiary.extensions.innerCardDarkenFactor
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
@@ -62,6 +62,7 @@ import me.blog.korn123.easydiary.fragments.PhotoHighlightFragment
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
+import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.helper.PHOTO_CORNER_RADIUS_SCALE_FACTOR_NORMAL
 import me.blog.korn123.easydiary.helper.PhotoHighlightConstants
 import me.blog.korn123.easydiary.presentation.components.TagChip
@@ -344,6 +345,15 @@ private fun ItemDiaryMainMigBinding.bindTags(diary: DiaryDomain) {
     tagChipState.value = diary.tags.toList()
 }
 
+/**
+ * The inner card of a linked diary in the reading screen (issue #572). Its only caller is `DiaryReadingActivity`,
+ * which draws the parent and child linked diaries with it; the main list uses [LegacyDiaryItemCard] instead.
+ *
+ * The card follows the dashboard inner card policy of issues #454 and #488 through [DashboardInnerCardStyle]: an 8dp
+ * corner, the primary color at 6% alpha as the flat background (the text color tint on the Dark preset), a faint
+ * 1dp border at 18% alpha because the card can be tapped, and no elevation. The ripple of the tap and the long
+ * press (unlink) is clipped to the rounded shape.
+ */
 @Composable
 fun LegacyDiarySubItemCard(
     diary: DiaryDomain,
@@ -351,26 +361,24 @@ fun LegacyDiarySubItemCard(
     itemLongClickCallback: () -> Unit,
 ) {
     val context = LocalContext.current
+    val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
+    val backgroundColor = Color(context.config.backgroundColor)
+    val textColor = Color(context.config.textColor)
+    val primaryColor = Color(context.config.primaryColor)
+    val cardTint = DashboardInnerCardStyle.tint(backgroundColor, primaryColor, textColor)
+    val cardBorder = DashboardInnerCardStyle.border(backgroundColor, primaryColor, textColor)
 
-    Card(
-        shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
-        colors = CardDefaults.cardColors(Color(context.config.backgroundColor.darkenColor(context.innerCardDarkenFactor()))),
+    Box(
         modifier =
             Modifier
                 .padding(HORIZONTAL_PADDING.dp, VERTICAL_PADDING.dp)
-//                .border(
-//                    1.dp,
-//                    Color(
-//                        context.config.backgroundColor
-//                            .darkenColor(16),
-//                    ).copy(1.0f),
-//                    shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
-//                )
+                .clip(shape)
+                .background(cardTint)
+                .border(DashboardInnerCardStyle.BORDER_WIDTH_DP.dp, cardBorder, shape)
                 .combinedClickable(
                     onClick = { itemClickCallback(diary) },
                     onLongClick = itemLongClickCallback,
                 ),
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
     ) {
         AndroidView(
             modifier =
