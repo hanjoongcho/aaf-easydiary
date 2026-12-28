@@ -1,8 +1,8 @@
 ## Easy Diary Privacy policy [(한국어)](https://github.com/hanjoongcho/aaf-easydiary/blob/master/PRIVACY_ko.md)
 ![](https://raw.githubusercontent.com/hanjoongcho/aaf-easydiary/master/app/src/main/res/mipmap-xxhdpi/ic_launcher.png)
 
-v2026.12.03-01   
-This document describes Easy Diary v1.4.358 and later.
+v2026.12.29-01<br>
+This document describes Easy Diary v1.4.365 and later.
 
 The Awesome Application Factory ("AAF"), which develops and distributes Easy Diary, is not a for-profit corporation or sole proprietorship.
 It aims to develop and distribute applications by mashup of open source libraries so that users can use convenient applications free of charge and without advertisements.
@@ -64,7 +64,7 @@ Easy Diary declares the permissions listed below in its Android manifest. Normal
 
 #### ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION (dangerous)
 * Allows an app to access precise or approximate location.
-* If the user activates the "Location information display" option, these permissions are required to acquire the address information of the place where the diary is written. The location is saved with the entry and is not sent anywhere.
+* If the user activates the "Location information display" option, these permissions are required to acquire the address information of the place where the diary is written. The app reads the device's location (GPS or network) and sends its coordinates to the device's geocoding service (the Google Play services geocoder in the Google Play build) to look up the street address. The returned address and the coordinates are saved with the entry on the device; the developer receives neither. If the user backs up to Google Drive, the entry's location is included in the user's own backup.
 
 #### Permissions the app does not request
 * **Storage.** The app reads and writes its own private storage, and reaches anything else only through the system photo picker, the system file picker or the folder picker, which hand back access to just the file or folder the user chose. A legacy `READ_EXTERNAL_STORAGE`/`WRITE_EXTERNAL_STORAGE` request that older versions declared for Android 12 and lower was removed in v1.4.358, so the app asks for no storage permission on any Android version.
@@ -74,7 +74,7 @@ Easy Diary declares the permissions listed below in its Android manifest. Normal
 
 ### ☑️ Information Collection And Use
 In order to provide more advanced functions, Easy Diary may request permission to allow the software to operate normally, and use the acquired permission to access the storage of the device or acquire location information.
-The information obtained in this way may be stored on the user's device storage along with the content created by the user, but is not viewed by the developer or transmitted to a separate server.
+The information obtained in this way may be stored on the user's device storage along with the content created by the user, but is not viewed by the developer or transmitted to a separate server. The exception is the location coordinates, which the app sends to the device's geocoding service to look up the address when the user has turned on "Location information display" (see the location permission section above); the returned address is saved on the device and the developer receives nothing.
 Even if the user connects the user's personal Google Drive through Google's OAuth authentication and stores the diary data in the personal Google Drive, the developer cannot view the information.  
 Easy Diary contains no analytics, advertising or crash-reporting library, and no account is created on any server operated by the developer.
 
@@ -86,7 +86,7 @@ __Privacy__
 * Developers do not collect personally identifiable data while using the software.
 
 __Location__  
-* If the user activates the option to use location information, the location information is saved together with the written content when writing the diary.
+* If the user activates the option to use location information, the location information is saved together with the written content when writing the diary. To look up the address, the app sends the coordinates to the device's geocoding service (see the location permission section above); the address returned is saved with the entry.
 
 __Use of network data__  
 * Easy Diary does not use data by default, but does use data in the following cases:
@@ -96,6 +96,7 @@ __Use of network data__
   4. When users share diary postcards or a diary link
   5. When the user reads the manual, frequently asked questions, privacy policy, etc.
   6. When the user opens the store page or writes an in-app review
+  7. When the user has turned on "Location information display", to look up the address of the place where the diary is written (the coordinates are sent to the device's geocoding service; the Google Play build uses the Google Play services geocoder)
 
 __Use of device data__  
 * The diary database, attached photos, sketches, postcards, fonts and settings are stored in the application's own private storage. Only Easy Diary can read them, and they are deleted when the application is uninstalled.
@@ -111,6 +112,16 @@ Easy Diary offers several ways to keep a copy of the data, and they differ in wh
 * **Google Drive backup (Google Play build only).** The database backup and the attached photos are uploaded to a folder in the user's own Google Drive. The F-Droid build has no Google integration and offers no Google Drive backup.
 * **Scheduled backup.** A schedule can write a database backup, a Google Drive backup or a full backup archive to an external folder the user picked. The password of that schedule is stored sealed with a key in the Android Keystore. If the sealed password can no longer be opened on the device, the schedule does not fall back to an unencrypted archive: it skips the run, turns itself off and posts a notification.
 * **Android's own backup.** The application allows the Android platform backup defined in `res/xml/data_extraction_rules.xml`. On Android 12 and later, the database, shared preferences (except the lock settings file) and files are included in the Google cloud backup and in device-to-device transfer, subject to the platform's per-app quota. On Android 11 and earlier the application opts out of this backup. The PIN and fingerprint lock settings are excluded in every case, so a restored device starts without an app lock.
+
+### ☑️ Data Deletion
+
+Easy Diary keeps the user's data on the device and, if the user chooses, in the user's own Google Drive. No data is stored on a server operated by the developer.
+
+* **On the device.** Deleting an entry in the app also deletes the address and coordinates saved with that entry. Backup files can be deleted in the app or, when the user saved them in a folder, in that folder. Uninstalling the app removes all of its data on the device. A copy kept by Android's own backup can be removed in the Android backup settings.
+* **Location permission.** Turning off "Location information display" in the app stops location collection, and the location permission can be revoked at any time in Android's system settings (Settings → Apps → Easy Diary → Permissions). Revoking the permission does not delete locations already saved in entries.
+* **Google Drive (Google Play build).** Backup files and attached photos uploaded to the user's own Google Drive can be deleted in Google Drive, and the app's access can be removed in the user's Google account settings. The developer cannot access or delete these files.
+
+For deletion requests or questions, email hanjoongcho@gmail.com or open an issue at https://github.com/hanjoongcho/aaf-easydiary/issues/new.
 
 ### ☑️ Security Of Data
 
