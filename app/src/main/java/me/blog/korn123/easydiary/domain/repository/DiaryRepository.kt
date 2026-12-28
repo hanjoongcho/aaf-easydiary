@@ -47,6 +47,17 @@ interface DiaryRepository {
         tagIds: Set<Long> = emptySet(),
     ): Flow<List<Diary>>
 
+    /**
+     * The calendar grid entries between [startTimeMillis] and [endTimeMillis] without their photos or tags.
+     *
+     * The dashboard calendar draws only each day's symbol and summary label, so it reads this lighter flow instead
+     * of [observeDiariesWithPhotos]. Photos and tags are filled in for a single date by [observeDiariesByDateString].
+     */
+    fun observeDiariesForCalendar(
+        startTimeMillis: Long,
+        endTimeMillis: Long,
+    ): Flow<List<Diary>>
+
     fun observeDiaryWithPhotosById(id: Long): Flow<Diary?>
 
     fun observeDiaryWithPhotosByPhotoUri(photoUriString: String): Flow<Diary?>

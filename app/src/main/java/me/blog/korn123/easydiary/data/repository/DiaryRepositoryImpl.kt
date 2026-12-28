@@ -57,6 +57,14 @@ class DiaryRepositoryImpl
                     entities.map { it.toDomain() }
                 }
 
+        override fun observeDiariesForCalendar(
+            startTimeMillis: Long,
+            endTimeMillis: Long,
+        ): Flow<List<Diary>> =
+            dataSource
+                .observeDiaryCalendarRows(startTimeMillis, endTimeMillis)
+                .map { rows -> rows.map { it.toDomain() } }
+
         override fun observeDiaryWithPhotosById(id: Long): Flow<Diary?> = dataSource.getDiaryWithPhotosById(id).map { it?.toDomain() }
 
         override fun observeDiaryWithPhotosByPhotoUri(photoUriString: String): Flow<Diary?> = dataSource.getDiaryWithPhotosByPhotoUri(photoUriString).map { it?.toDomain() }

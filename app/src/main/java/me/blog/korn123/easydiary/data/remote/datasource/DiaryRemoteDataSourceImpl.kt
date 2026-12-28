@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.flowOf
 import me.blog.korn123.easydiary.data.datasource.DiaryDataSource
 import me.blog.korn123.easydiary.data.local.entity.DiaryEntity
 import me.blog.korn123.easydiary.data.local.entity.PhotoUriEntity
+import me.blog.korn123.easydiary.data.local.relations.DiaryCalendarRow
 import me.blog.korn123.easydiary.data.local.relations.DiaryWithPhotos
 import me.blog.korn123.easydiary.domain.model.Diary
 import javax.inject.Inject
@@ -29,6 +30,11 @@ class DiaryRemoteDataSourceImpl
             symbolSequence: Int,
             tagIds: List<Long>,
         ): List<DiaryWithPhotos> = emptyList()
+
+        override fun observeDiaryCalendarRows(
+            startTimeMillis: Long,
+            endTimeMillis: Long,
+        ): Flow<List<DiaryCalendarRow>> = flowOf(emptyList())
 
         override fun getDiaryWithPhotosById(id: Long): Flow<DiaryWithPhotos?> = flowOf(null)
 
