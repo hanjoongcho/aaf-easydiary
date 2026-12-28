@@ -2,10 +2,10 @@
 
 [English](inner-card-policy.en.md) · **한국어**
 
-이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했고, PR #575에서 바깥 카드 그림자 `2dp`·XML 메인·타임라인 리플·`CustomCircleIconButton` 리플 대비·칩 글꼴 규칙(전역 글자 크기의 85%·즉시 반영)을 정리했습니다.
+이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했고, PR #575에서 바깥 카드 그림자 `2dp`·XML 메인·타임라인 리플·`CustomCircleIconButton` 리플 대비·칩 글꼴 규칙(전역 글자 크기의 85%·즉시 반영)·칩 색상 `config.textColor` 통일을 정리했습니다.
 
 - **기준 커밋:** `develop` @ `13fff63d1` (PR #573·PR #574 머지 이후)
-- **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/java/me/blog/korn123/easydiary/helper/Constants.kt`(`CHIP_FONT_SIZE_RATIO = 0.85F`), `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
+- **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/java/me/blog/korn123/easydiary/helper/Constants.kt`(`CHIP_FONT_SIZE_RATIO = 0.85F`), `app/src/main/java/me/blog/korn123/easydiary/extensions/Context.kt`(`updateTextColors()`의 칩 색상 처리), `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
 - **같이 보는 문서:** [아키텍처](../architecture.ko.md), [이슈 #572 현황 조사](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
 
 ## 목차
@@ -22,6 +22,7 @@
   - [6.1 Compose 컴포넌트](#61-compose-컴포넌트)
   - [6.2 XML 레이아웃](#62-xml-레이아웃)
   - [6.3 칩 글꼴: 전역 글자 크기의 85%와 즉시 반영](#63-칩-글꼴-전역-글자-크기의-85와-즉시-반영)
+  - [6.4 칩 색상: textColor 통일](#64-칩-색상-textcolor-통일)
 - [7. 관련 컨테이너: TimelineFilterPanel](#7-관련-컨테이너-timelinefilterpanel)
 - [8. 범위 밖 후속 작업](#8-범위-밖-후속-작업)
 
@@ -149,6 +150,14 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 - **글꼴 스타일 즉시 반영 — Compose:** `TagChip`은 `fontFamily`·`fontSize` 파라미터를 받습니다(기본값은 `SimpleText`처럼 현재 설정을 읽음). `TagFilterBar`·`TagFilterAllDialog`·`TagManagementScreen`은 이 값을 그대로 내려 주고, `MainBottomSheet`는 받은 `fontFamily`·`fontSize`를 `TagFilterBar`·`TagFilterAllDialog`에 넘깁니다. `CompactLayout`·`MediumLayout`·`CalendarContent`의 `SelectedDateEventsSection`은 `fontFamily`·`fontSize`를 Compose 상태로 들고 `ON_RESUME`에 다시 읽어, 설정에서 글꼴을 바꾸고 돌아오면 `MainBottomSheet`·`LegacyDiaryItemCard`와 그 안의 `TagChip`이 함께 다시 그려집니다. 한 번만 `setContent`를 호출하는 카드 ComposeView(`DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `LegacyItemCard.bindTags`)는 `TagChipFontState`를 Compose 상태로 두고 바인드마다 `update()`해서 재사용된 카드의 칩도 같은 글꼴로 다시 그려집니다. 레거시 메인 `DiaryMainActivity`는 `mainFontFamily`·`mainFontSize` 상태를 `onResume`의 `refreshMainFont()`에서 갱신하고, 글꼴 이름이나 크기가 바뀌면 어댑터를 다시 바인드합니다. 상세보기 `DiaryReadingActivity`의 `PlaceholderFragment`는 `onResume`과 `setFontsSize()`에서 `TagChipFontState`를 갱신합니다.
 - **글꼴 스타일 즉시 반영 — XML:** `Context.initTextSize()`는 글자 크기만 바꾸므로, 글꼴 스타일은 각 화면이 `FontUtils.setFontsTypeface()`로 XML 칩까지 적용합니다 — 레거시 메인 `DiaryMainItemAdapter.bindTo()`, 대시보드 `DiaryDashboardItemAdapter.bindData()`, `LegacyDiaryItemCard`의 `AndroidView` 갱신, 그리고 상세보기·편집 화면은 `EasyDiaryActivity.onResume()`이 화면 전체에 적용합니다.
 
+### 6.4 칩 색상: textColor 통일
+
+태그 칩(`TagChip`)과 위치 정보 칩(`locationLabel`·`locationSymbol` 핀 아이콘), 글자수 칩(`contentsLength`)은 모두 `config.textColor`를 씁니다.
+
+- **XML 칩:** 위치 정보 칩과 글자수 칩의 `TextView`는 `MyTextView`·`FixedTextView`가 아닌 일반 `TextView`라서 `Context.updateTextColors()`의 색상 순회가 건너뛰었고, 레이아웃에 박혀 있던 `android:textColor="?attr/colorPrimary"`가 그대로 보였습니다. 이제 `updateTextColors()`가 `R.id.locationLabel`·`R.id.contentsLength`에 계산된 `textColor`를 `setTextColor`하고, `R.id.locationSymbol` `ImageView`에는 같은 색으로 `SRC_IN` 컬러 필터를 겁니다. `tmpTextColor`를 넘기는 `CustomizationActivity` 색상 미리보기에서도 같은 값을 씁니다.
+- **커버리지:** 6개 칩 레이아웃(`item_diary_main.xml`, `item_diary_main_mig.xml`, `item_diary_dashboard.xml`, `fragment_diary_read.xml`, `partial_edit_contents.xml`, `layout-land/partial_edit_contents.xml`)에서 `android:textColor="?attr/colorPrimary"`를 뺐고, 색은 각 화면이 `updateTextColors()`를 부르는 시점(메인·대시보드·`LegacyDiaryItemCard` 바인드, 상세보기 `onViewCreated()`, 편집 `EasyDiaryActivity.onResume()`)에 정해집니다.
+- **핀 아이콘:** `ic_map_marker_2`는 흰색 비트맵 드로어블이고, 예전 `changeDrawableIconColor(config.primaryColor, R.drawable.ic_map_marker_2)` 호출은 그 자리에서 불러온 드로어블 인스턴스에 필터를 걸고 버리는 코드라 `locationSymbol` `ImageView`에는 적용되지 않았습니다(자원 캐시의 `BitmapDrawable` 상수 상태를 건드릴 여지만 있었습니다). 이 호출들을 지우고 `locationSymbol` `ImageView`의 컬러 필터로 `config.textColor`를 입힙니다.
+
 ## 7. 관련 컨테이너: TimelineFilterPanel
 
 `TimelineFilterPanel`(`presentation/timeline/components/TimelineFilterPanel.kt`)은 카드가 아니라 타임라인 화면의 액션 바 아래에 붙는 필터 패널 컨테이너라서 이너카드 규칙의 대상이 아닙니다. PR #573에서는 이 패널을 `MainBottomSheet`와 같은 테마 토큰으로 맞췄습니다: 배경 `Color(context.config.backgroundColor)`, 1dp `primaryColor` 보더, 15dp 그림자, 8dp 하단 모서리(`ROUNDED_CORNER_SHAPE_SIZE`), placeholder `textColor` 60%, 비활성 필드 보더 `textColor` 40%. 액션 바 아래에 위쪽이 붙는 패널이라 `MainBottomSheet`를 위아래로 뒤집어 하단 모서리만 8dp로 두었고, 같은 Compose 트리에 있어 뒤쪽 RecyclerView 카드가 없으므로 탭 삼킴 clickable은 붙이지 않았습니다. PR #574에서 `MainBottomSheet`가 상단 `8dp`·하단 `0dp`의 단일 `sheetShape`로 그림자·배경·보더를 통일했으므로 이 패널은 그 모양을 위아래로 뒤집은 짝이 됩니다.
@@ -163,6 +172,7 @@ PR #575에서 정리한 항목:
 - **XML 메인·타임라인 카드 리플 정상화** — 메인 목록 `item_diary_main.xml`의 `ItemCardView`와 타임라인 `item_timeline.xml`의 일기 카드에 `diary_card` id를 주고, 클릭·롱클릭 리스너를 바깥 루트(`item_holder`)에서 `?attr/selectableItemBackground` 리플을 가진 카드 자체로 옮겼습니다. 카드를 누르면 8dp 라운드 안쪽에 리플이 그려집니다. 타임라인의 날짜 헤더와 타임라인 선은 리플 없이 기존처럼 루트 리스너로 일기를 엽니다.
 - **`CustomCircleIconButton` 리플 대비** — `rippleColor` 기본값을 `Color.White`에서 `Color? = null`로 바꾸고, `containerColor.luminance() > 0.5f`이면 `Color.Black`, 아니면 `Color.White`로 정합니다. `Red_100`(luminance 0.70)·`Yellow_100`(0.93)처럼 밝은 primary 프리셋에서도 리플이 보이고, 호출부가 `rippleColor`를 넘기면 그 값이 우선합니다.
 - **칩 글꼴 `85%`와 즉시 반영** — `TagChip`·위치 정보 칩·글자수 칩의 글자 크기를 전역 글자 크기 설정의 85%(`CHIP_FONT_SIZE_RATIO = 0.85F`)로 통일하고, Compose는 `fontFamily`·`fontSize` 파라미터/상태(`TagChipFontState` 포함)로, XML은 `initTextSize()`의 같은 상수와 `FontUtils.setFontsTypeface()`로 글꼴 스타일과 크기를 설정 변경 직후 반영합니다. 상세는 [6.3](#63-칩-글꼴-전역-글자-크기의-85와-즉시-반영).
+- **위치 정보·글자수 칩 색상 `textColor` 통일** — 위치 정보 칩(`locationLabel`·`locationSymbol`)과 글자수 칩(`contentsLength`)의 글자·핀 색을 XML의 `?attr/colorPrimary` 대신 `config.textColor`로 맞췄습니다. `Context.updateTextColors()`가 두 `TextView`와 `locationSymbol` `ImageView`를 처리하고, 6개 칩 레이아웃에서 `android:textColor="?attr/colorPrimary"`와 `ic_map_marker_2`를 primary로 칠하던 무효 `changeDrawableIconColor(color, resourceId)` 호출을 제거했습니다. 상세는 [6.4](#64-칩-색상-textcolor-통일).
 
 남은 항목:
 
