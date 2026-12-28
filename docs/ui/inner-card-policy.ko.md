@@ -2,7 +2,7 @@
 
 [English](inner-card-policy.en.md) · **한국어**
 
-이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했습니다.
+이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했고, PR #575에서 바깥 카드 그림자 `2dp`·XML 메인·타임라인 리플·`CustomCircleIconButton` 리플 대비를 정리했습니다.
 
 - **기준 커밋:** `develop` @ `13fff63d1` (PR #573·PR #574 머지 이후)
 - **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
@@ -146,8 +146,14 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 
 ## 8. 범위 밖 후속 작업
 
-이 문서는 카드 안쪽 컴포넌트의 기본 규칙(A안), 선택 상태 강조 규칙([3장](#3-선택-상태-강조-규칙)), PR #574에서 끝난 후속 정리를 확정했습니다. 남은 항목은 이슈 [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572)에서 이어서 다룹니다.
+이 문서는 카드 안쪽 컴포넌트의 기본 규칙(A안), 선택 상태 강조 규칙([3장](#3-선택-상태-강조-규칙)), PR #574에서 끝난 후속 정리와 PR #575에서 끝난 바깥 카드·리플 정리를 확정했습니다. 바깥 카드도 PR #575에서 그림자와 리플이 정리됐으므로, 남은 항목은 이슈 [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572)에서 이어서 다룹니다.
 
-- 바깥 카드 그림자·리플 통일 — 메인 목록 XML `2dp`(`enableCardViewPolicy`, 루트 리스너 ↔ 자식 리플 불일치) vs Compose `CompactLayout`·`MediumLayout` `8dp` 카드
-- `CustomCircleIconButton`의 흰 리플 대비 — 밝은 primary 프리셋에서 리플 대비가 낮음
-- 나머지 카드 내부 컴포넌트의 규칙 확정과 적용
+PR #575에서 정리한 항목:
+
+- **바깥 카드 그림자 `2dp` 통일** — Compose 바깥 카드가 코너 상수(`ROUNDED_CORNER_SHAPE_SIZE` = 8dp)를 그림자로 재사용하던 `8dp`를 `ComposeConstants.CARD_ELEVATION_DP = 2F`로 바꿔, XML 카드 정책(`Context.updateCardViewPolicy()`가 `ItemCardView`·`CardView`에 주는 2dp)과 맞췄습니다. 대상: `SwitchSettingCard`(3곳), `FontSettingCard`(3곳), `SimpleSettingCard`, `RadioSettingCard`, `SymbolSettingCard`, `AlarmSettingCard`, `AlarmPermissionWarningCard`, `CompactLayout`(2곳), `MediumLayout`, `CalendarContent`, `TreeComponent`, `Demo1Activity`(2곳). 이너카드(`0dp`)는 그대로입니다. Compose 바깥 카드는 `enableCardViewPolicy`와 상관없이 `2dp`를 유지합니다(XML 카드는 정책을 끄면 `0dp`).
+- **XML 메인·타임라인 카드 리플 정상화** — 메인 목록 `item_diary_main.xml`의 `ItemCardView`와 타임라인 `item_timeline.xml`의 일기 카드에 `diary_card` id를 주고, 클릭·롱클릭 리스너를 바깥 루트(`item_holder`)에서 `?attr/selectableItemBackground` 리플을 가진 카드 자체로 옮겼습니다. 카드를 누르면 8dp 라운드 안쪽에 리플이 그려집니다. 타임라인의 날짜 헤더와 타임라인 선은 리플 없이 기존처럼 루트 리스너로 일기를 엽니다.
+- **`CustomCircleIconButton` 리플 대비** — `rippleColor` 기본값을 `Color.White`에서 `Color? = null`로 바꾸고, `containerColor.luminance() > 0.5f`이면 `Color.Black`, 아니면 `Color.White`로 정합니다. `Red_100`(luminance 0.70)·`Yellow_100`(0.93)처럼 밝은 primary 프리셋에서도 리플이 보이고, 호출부가 `rippleColor`를 넘기면 그 값이 우선합니다.
+
+남은 항목:
+
+- 나머지 카드 내부 컴포넌트의 규칙 확정과 적용 — 대시보드 `StreakRuleChip`의 선택 상태(primary solid + 흰 글자)를 [3.2](#32-예외-케이스)의 어느 예외로 기록할지 포함

@@ -2,7 +2,7 @@
 
 **English** · [한국어](inner-card-policy.ko.md)
 
-This document is the single source of truth (SSOT) for the UI rules of components placed **inside** a card — inner cards and chips. It records which tokens draw their background, elevation, corner radius, border and ripple, how a clickable element is told apart from an information-only one, and how a selected element is emphasized. The starting point is issue #454, which unified the dashboard inner cards onto a flat primary tint, and issue #488, which gave only the clickable inner cards a faint 1dp border; PR #573 applied the same rules to the linked diary inner card, tag chips, and the location and character-count chips, and PR #574 tidied the `MainBottomSheet` corners, the `AlarmCard` alarm tag, and the setting card clicks and elevation.
+This document is the single source of truth (SSOT) for the UI rules of components placed **inside** a card — inner cards and chips. It records which tokens draw their background, elevation, corner radius, border and ripple, how a clickable element is told apart from an information-only one, and how a selected element is emphasized. The starting point is issue #454, which unified the dashboard inner cards onto a flat primary tint, and issue #488, which gave only the clickable inner cards a faint 1dp border; PR #573 applied the same rules to the linked diary inner card, tag chips, and the location and character-count chips, and PR #574 tidied the `MainBottomSheet` corners, the `AlarmCard` alarm tag, and the setting card clicks and elevation; PR #575 then settled the outer-card elevation at `2dp`, the XML main and timeline card ripple, and the `CustomCircleIconButton` ripple contrast.
 
 - **Baseline:** `develop` @ `13fff63d1` (after PR #573 and PR #574 merged)
 - **Definition files:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/res/values/styles.xml` (`card_dashboard_inner_tint`, `card_dashboard_inner`), `app/src/main/res/values/attrs.xml` (`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml` (`dashboard_card_radius_inner`)
@@ -146,8 +146,14 @@ Dashboard inner cards already drawn by this rule (issues #454 and #488, unchange
 
 ## 8. Out-of-scope follow-ups
 
-This document settles the base rules (option A) for components inside a card, the selected-state emphasis rules ([section 3](#3-selected-state-emphasis-rules)), and the follow-ups completed in PR #574. What remains is tracked in issue [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572):
+This document settles the base rules (option A) for components inside a card, the selected-state emphasis rules ([section 3](#3-selected-state-emphasis-rules)), the follow-ups completed in PR #574, and the outer-card and ripple cleanup completed in PR #575. With outer cards also settled in PR #575, what remains is tracked in issue [#572](https://github.com/hanjoongcho/aaf-easydiary/issues/572).
 
-- Unifying outer-card elevation and ripple — main list XML `2dp` (`enableCardViewPolicy`, root listener ↔ child ripple mismatch) vs Compose `CompactLayout` and `MediumLayout` `8dp` cards
-- `CustomCircleIconButton` white ripple contrast — low contrast on light primary presets
-- Settling and applying the rules for the remaining components inside cards
+Completed in PR #575:
+
+- **Outer-card elevation unified at `2dp`** — the Compose outer cards reused the corner radius constant (`ROUNDED_CORNER_SHAPE_SIZE` = 8dp) as their elevation; they now use `ComposeConstants.CARD_ELEVATION_DP = 2F`, matching the 2dp that the XML card policy (`Context.updateCardViewPolicy()` on `ItemCardView` and `CardView`) gives a card. Applied to `SwitchSettingCard` (3), `FontSettingCard` (3), `SimpleSettingCard`, `RadioSettingCard`, `SymbolSettingCard`, `AlarmSettingCard`, `AlarmPermissionWarningCard`, `CompactLayout` (2), `MediumLayout`, `CalendarContent`, `TreeComponent` and `Demo1Activity` (2). Inner cards stay `0dp`. Compose outer cards keep `2dp` regardless of `enableCardViewPolicy` (an XML card goes to `0dp` when the policy is off).
+- **XML main and timeline card ripple fixed** — the `ItemCardView` of the main list (`item_diary_main.xml`) and the diary card of the timeline (`item_timeline.xml`) now have a `diary_card` id, and the click and long-click listeners moved from the outer root (`item_holder`) onto the card itself, which holds the `?attr/selectableItemBackground` foreground. Tapping the card now draws the ripple inside its 8dp rounded corners. The timeline date header and timeline lines still open the entry through the root listener without a ripple.
+- **`CustomCircleIconButton` ripple contrast** — the `rippleColor` default changed from `Color.White` to `Color? = null` and resolves to `Color.Black` when `containerColor.luminance() > 0.5f` and `Color.White` otherwise. The ripple stays visible on light primary presets such as `Red_100` (luminance 0.70) and `Yellow_100` (0.93), and a caller's `rippleColor` still wins.
+
+Remaining:
+
+- Settling and applying the rules for the remaining components inside cards — including which exception in [3.2](#32-explicit-exceptions) records the selected state of the dashboard `StreakRuleChip` (primary solid + white text)
