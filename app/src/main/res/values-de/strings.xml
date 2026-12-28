@@ -886,6 +886,17 @@
         Symbolauswahl: Absturz beim Schließen (Bildladen) behoben
     </string>
 
+    <string name="release_365">
+        v1.4.365.202612290 / 2026.12.29\n
+        Fotos: Zuschneiden &amp; Drehen; Symbol-Zuschnitt, 512px\n
+        Editor: Speichern beim Verlassen; Galerie öffnet Foto\n
+        Android 15+: Edge-to-Edge &amp; Systemleisten-Abstände\n
+        Einstellungen: Neuerungen-Schalter; BETA-Labels entfernt\n
+        Karten &amp; Chips: einheitlicher Inner-Card-Stil, Chip-Schrift\n
+        Schneller: Markdown-Bilder, Kalender-Wischen, R8-Build\n
+        Wiederherstellen: Zeitplan-Hinweise bleiben
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

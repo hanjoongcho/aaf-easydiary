@@ -1,0 +1,7 @@
+Photos: crop & rotate attached photos; symbol crop, 512px
+Editor: Save on leave; gallery opens tapped photo
+Android 15+: edge-to-edge & system bar insets
+Settings: auto release notes toggle; BETA labels gone
+Cards & chips: unified inner-card style, chip fonts
+Faster: Markdown images, calendar swipe, R8 build
+Restore: schedule notices stay after restore

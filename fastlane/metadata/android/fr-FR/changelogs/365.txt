@@ -1,0 +1,7 @@
+Photos : recadrer et pivoter ; recadrage symbole, 512px
+Éditeur : Enregistrer en quittant ; galerie ouvre la photo
+Android 15+ : bord à bord et marges des barres système
+Paramètres : option Nouveautés ; labels BETA retirés
+Cartes et puces : style interne et police unifiés
+Plus rapide : images Markdown, calendrier, build R8
+Restauration : avis de planification conservés

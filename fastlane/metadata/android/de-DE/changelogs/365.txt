@@ -1,0 +1,7 @@
+Fotos: Zuschneiden & Drehen; Symbol-Zuschnitt, 512px
+Editor: Speichern beim Verlassen; Galerie öffnet Foto
+Android 15+: Edge-to-Edge & Systemleisten-Abstände
+Einstellungen: Neuerungen-Schalter; BETA-Labels entfernt
+Karten & Chips: einheitlicher Inner-Card-Stil, Chip-Schrift
+Schneller: Markdown-Bilder, Kalender-Wischen, R8-Build
+Wiederherstellen: Zeitplan-Hinweise bleiben

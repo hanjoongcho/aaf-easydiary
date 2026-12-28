@@ -886,6 +886,17 @@
         Sélecteur de symboles : crash à la fermeture corrigé
     </string>
 
+    <string name="release_365">
+        v1.4.365.202612290 / 2026.12.29\n
+        Photos : recadrer et pivoter ; recadrage symbole, 512px\n
+        Éditeur : Enregistrer en quittant ; galerie ouvre la photo\n
+        Android 15+ : bord à bord et marges des barres système\n
+        Paramètres : option Nouveautés ; labels BETA retirés\n
+        Cartes et puces : style interne et police unifiés\n
+        Plus rapide : images Markdown, calendrier, build R8\n
+        Restauration : avis de planification conservés
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
