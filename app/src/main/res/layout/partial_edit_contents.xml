@@ -177,7 +177,10 @@
                                 android:foreground="?attr/selectableItemBackgroundBorderless"
                                 android:gravity="center"
                                 android:orientation="horizontal"
-                                android:padding="5dp"
+                                android:paddingStart="8dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="4dp"
                                 android:visibility="gone"
                                 tools:visibility="visible">
 
@@ -190,6 +193,7 @@
 
                                 <TextView
                                     android:id="@+id/locationLabel"
+                                    android:includeFontPadding="false"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:ellipsize="end"
@@ -208,9 +212,13 @@
 
                             <TextView
                                 android:id="@+id/contentsLength"
+                                android:includeFontPadding="false"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:padding="5dp"
+                                android:paddingStart="8dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="4dp"
                                 tools:text="100" />
                         </me.blog.korn123.easydiary.views.FixedCardView>
                     </RelativeLayout>
