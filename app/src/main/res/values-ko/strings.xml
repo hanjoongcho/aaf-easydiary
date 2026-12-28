@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">외부 공용저장소에 백업파일이 저장됩니다. 백업된 파일은 파일 탐색기를 이용해서 접근할 수 있습니다.</string>
     <string name="recovery_internal_title">내부 저장소에서 복원</string>
     <string name="recovery_internal_description">이지다이어리 내부 저장소에 저장된 데이터베이스 백업파일을 이용하여 다이어리 콘텐츠를 복원합니다.</string>
+    <string name="recovery_internal_empty_message">내부 저장소에 백업 파일이 없습니다.\n먼저 다이어리 백업하기로 백업하거나, 외부 저장소에서 복원을 선택해 다른 위치의 백업 파일을 고르세요.</string>
     <string name="recovery_external_title">외부 저장소에서 복원</string>
     <string name="recovery_external_description">외부 공용저장소에 저장된 데이터베이스 백업파일을 이용하여 다이어리 콘텐츠를 복원합니다.</string>
     <string name="delete_selected_items_confirm">선택된 %d건의 항목을 삭제 하시겠습니까?</string>

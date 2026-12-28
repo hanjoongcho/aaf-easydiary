@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">The backup file is stored in an external public storage. The backed up files can be accessed using File Explorer.</string>
     <string name="recovery_internal_title">從內部儲存空間還原</string>
     <string name="recovery_internal_description">Diary contents are restored using the database backup file stored in the Easy Diary internal storage.</string>
+    <string name="recovery_internal_empty_message">內部儲存空間中找不到備份檔案。\n請先透過備份日記進行備份，或選擇從外部儲存空間還原以選取其他位置的備份檔案。</string>
     <string name="recovery_external_title">從外部儲存空間還原</string>
     <string name="recovery_external_description">Diary contents are restored using the database backup file stored in the external public storage.</string>
     <string name="delete_selected_items_confirm">Are you sure you want to delete the %d selected items?</string>

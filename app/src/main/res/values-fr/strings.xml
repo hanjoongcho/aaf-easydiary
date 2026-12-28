@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">Le fichier de sauvegarde est enregistré dans un espace de stockage public externe. Les fichiers sauvegardés sont accessibles à l\'aide d\'un explorateur de fichiers.</string>
     <string name="recovery_internal_title">Restaurer à partir du stockage interne</string>
     <string name="recovery_internal_description">Le contenu du journal est restauré à partir du fichier de sauvegarde de la base de données stocké dans la mémoire interne de Easy Diary.</string>
+    <string name="recovery_internal_empty_message">Aucun fichier de sauvegarde trouvé dans le stockage interne.\nSauvegardez d\'abord le journal ou choisissez Restaurer à partir du stockage externe pour sélectionner un fichier de sauvegarde depuis un autre emplacement.</string>
     <string name="recovery_external_title">Restaurer à partir du stockage externe</string>
     <string name="recovery_external_description">Le contenu du journal est restauré à partir du fichier de sauvegarde de la base de données stocké dans le stockage public externe.</string>
     <string name="delete_selected_items_confirm">Êtes-vous sûr de vouloir supprimer les %d éléments sélectionnés ?</string>

@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">El archivo de respaldo se almacena en un almacenamiento público externo. Se puede acceder a los archivos respaldados mediante el Explorador de archivos.</string>
     <string name="recovery_internal_title">Restaurar desde el almacenamiento interno</string>
     <string name="recovery_internal_description">El contenido del diario se restaura utilizando el archivo de respaldo de la base de datos almacenado en el almacenamiento interno de Easy Diary.</string>
+    <string name="recovery_internal_empty_message">No se encontraron archivos de respaldo en el almacenamiento interno.\nPrimero crea una copia con Diario de respaldo o elige Restaurar desde almacenamiento externo para seleccionar un archivo de respaldo de otra ubicación.</string>
     <string name="recovery_external_title">Restaurar desde almacenamiento externo</string>
     <string name="recovery_external_description">El contenido del diario se restaura utilizando el archivo de respaldo de la base de datos almacenado en el almacenamiento público externo.</string>
     <string name="delete_selected_items_confirm">¿Estás seguro de que quieres eliminar los %d elementos seleccionados?</string>

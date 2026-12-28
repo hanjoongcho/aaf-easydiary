@@ -296,76 +296,75 @@ class SettingsLocalBackupFragment : Fragment() {
     private fun importRoomFile() {
         val files =
             File(EasyDiaryUtils.getApplicationDataDirectory(requireActivity()) + BACKUP_DB_DIRECTORY).listFiles()
-        files?.let {
-            when (it.isNotEmpty()) {
-                true -> {
-                    var alertDialog: AlertDialog? = null
-                    val builder = AlertDialog.Builder(requireActivity())
-                    builder.setNegativeButton(getString(android.R.string.cancel), null)
+        // The backup directory is missing or holds no backup file yet, so there is nothing to list for the user.
+        if (files == null || files.isEmpty()) {
+            requireActivity().showAlertDialog(getString(R.string.recovery_internal_empty_message))
+            return
+        }
+        files.let {
+            var alertDialog: AlertDialog? = null
+            val builder = AlertDialog.Builder(requireActivity())
+            builder.setNegativeButton(getString(android.R.string.cancel), null)
 
-                    val realmFiles: ArrayList<HashMap<String, String>> = arrayListOf()
-                    it.sortDescending()
-                    it.forEach { file ->
-                        val itemInfo =
-                            hashMapOf(
-                                "name" to file.name,
-                                "createdTime" to Date(file.lastModified()).toString(),
-                            )
-                        realmFiles.add(itemInfo)
+            val realmFiles: ArrayList<HashMap<String, String>> = arrayListOf()
+            it.sortDescending()
+            it.forEach { file ->
+                val itemInfo =
+                    hashMapOf(
+                        "name" to file.name,
+                        "createdTime" to Date(file.lastModified()).toString(),
+                    )
+                realmFiles.add(itemInfo)
+            }
+
+            val inflater =
+                requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val rootView = inflater.inflate(R.layout.dialog_realm_files, null)
+            val listView = rootView.findViewById<ListView>(R.id.files)
+            val adapter =
+                RealmFileItemAdapter(
+                    requireActivity(),
+                    R.layout.item_realm_file,
+                    realmFiles,
+                )
+            listView.adapter = adapter
+            listView.onItemClickListener =
+                AdapterView.OnItemClickListener { parent, _, position, _ ->
+                    val itemInfo =
+                        parent.adapter.getItem(position) as? Map<*, *>
+
+                    val fileName = (itemInfo?.get("name") as? String) ?: String.EMPTY
+                    when (classifyUriByExtension(fileName)) {
+                        UriFileType.ROOM -> {
+                            val srcFile =
+                                File(
+                                    EasyDiaryUtils.getApplicationDataDirectory(
+                                        requireActivity(),
+                                    ) + BACKUP_DB_DIRECTORY + fileName,
+                                )
+                            // The list is closed here so the password prompt of an encrypted archive is
+                            // not left behind a dialog that no longer applies to the file being restored.
+                            alertDialog?.cancel()
+                            importDatabaseArchive(Uri.fromFile(srcFile), srcFile)
+                        }
+
+                        UriFileType.UNKNOWN -> {
+                            alertDialog?.cancel()
+                            requireActivity().makeSnackBar("Unknown file type.")
+                        }
                     }
-
-                    val inflater =
-                        requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-                    val rootView = inflater.inflate(R.layout.dialog_realm_files, null)
-                    val listView = rootView.findViewById<ListView>(R.id.files)
-                    val adapter =
-                        RealmFileItemAdapter(
-                            requireActivity(),
-                            R.layout.item_realm_file,
-                            realmFiles,
-                        )
-                    listView.adapter = adapter
-                    listView.onItemClickListener =
-                        AdapterView.OnItemClickListener { parent, _, position, _ ->
-                            val itemInfo =
-                                parent.adapter.getItem(position) as? Map<*, *>
-
-                            val fileName = (itemInfo?.get("name") as? String) ?: String.EMPTY
-                            when (classifyUriByExtension(fileName)) {
-                                UriFileType.ROOM -> {
-                                    val srcFile =
-                                        File(
-                                            EasyDiaryUtils.getApplicationDataDirectory(
-                                                requireActivity(),
-                                            ) + BACKUP_DB_DIRECTORY + fileName,
-                                        )
-                                    // The list is closed here so the password prompt of an encrypted archive is
-                                    // not left behind a dialog that no longer applies to the file being restored.
-                                    alertDialog?.cancel()
-                                    importDatabaseArchive(Uri.fromFile(srcFile), srcFile)
-                                }
-
-                                UriFileType.UNKNOWN -> {
-                                    alertDialog?.cancel()
-                                    requireActivity().makeSnackBar("Unknown file type.")
-                                }
-                            }
-                        }
-
-                    alertDialog =
-                        builder.create().apply {
-                            requireActivity().updateAlertDialogWithIcon(
-                                DialogMode.SETTING,
-                                this,
-                                null,
-                                rootView,
-                                "${getString(R.string.open_realm_file_title)} (Total: ${it.size})",
-                            )
-                        }
                 }
 
-                false -> {}
-            }
+            alertDialog =
+                builder.create().apply {
+                    requireActivity().updateAlertDialogWithIcon(
+                        DialogMode.SETTING,
+                        this,
+                        null,
+                        rootView,
+                        "${getString(R.string.open_realm_file_title)} (Total: ${it.size})",
+                    )
+                }
         }
     }
 

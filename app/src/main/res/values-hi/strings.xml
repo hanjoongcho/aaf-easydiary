@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">बैकअप फ़ाइल को बाहरी सार्वजनिक संग्रहण में संग्रहीत किया जाता है। फ़ाइल एक्सप्लोरर का उपयोग करके समर्थित फ़ाइलों को एक्सेस किया जा सकता है।</string>
     <string name="recovery_internal_title">आंतरिक संग्रहण से पुनर्स्थापित करें</string>
     <string name="recovery_internal_description">आसान डायरी आंतरिक भंडारण में संग्रहीत डेटाबेस बैकअप फ़ाइल का उपयोग करके डायरी सामग्री को पुनर्स्थापित किया जाता है।</string>
+    <string name="recovery_internal_empty_message">आंतरिक संग्रहण में कोई बैकअप फ़ाइल नहीं मिली।\nपहले बैकअप डायरी से बैकअप लें या बाहरी भंडारण से पुनर्स्थापित करें चुनकर किसी अन्य स्थान से बैकअप फ़ाइल चुनें।</string>
     <string name="recovery_external_title">बाहरी भंडारण से पुनर्स्थापित करें</string>
     <string name="recovery_external_description">बाहरी सार्वजनिक संग्रहण में संग्रहीत डेटाबेस बैकअप फ़ाइल का उपयोग करके डायरी सामग्री को पुनर्स्थापित किया जाता है।</string>
     <string name="delete_selected_items_confirm">क्या आप वाकई%d चयनित आइटम हटाना चाहते हैं?</string>
