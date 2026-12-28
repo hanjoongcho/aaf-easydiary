@@ -187,7 +187,7 @@ fun CustomCircleIconButton(
 fun SymbolIconButton(
     symbolSequence: Int,
     modifier: Modifier = Modifier,
-    symbolSize: Dp = 32.dp,
+    symbolSize: Dp = 36.dp,
     onClick: () -> Unit,
 ) {
     IconButton(
@@ -195,7 +195,8 @@ fun SymbolIconButton(
         modifier =
             modifier
                 .size(symbolSize)
-                .clip(CircleShape),
+                .clip(RoundedCornerShape(8.dp)),
+        shape = RoundedCornerShape(8.dp),
     ) {
         SymbolIcon(symbolSequence = symbolSequence, symbolSize = symbolSize)
     }
