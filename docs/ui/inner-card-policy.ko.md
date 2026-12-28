@@ -2,10 +2,10 @@
 
 [English](inner-card-policy.en.md) · **한국어**
 
-이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했고, PR #575에서 바깥 카드 그림자 `2dp`·XML 메인·타임라인 리플·`CustomCircleIconButton` 리플 대비를 정리했습니다.
+이 문서는 카드 **안쪽**에 배치하는 컴포넌트, 곧 이너카드와 칩의 UI 규칙을 정하는 정본(SSOT)입니다. 배경·그림자·모서리·보더·리플을 어떤 토큰으로 그리는지, 클릭 가능한 요소와 정보 전용 요소를 어떻게 구분하는지, 선택된 요소를 어떤 방식으로 강조하는지를 기록합니다. 출발점은 대시보드 내부 카드를 평평한 primary 틴트로 통일한 이슈 #454와 클릭 가능한 내부 카드에만 1dp 보더를 준 이슈 #488이고, PR #573에서 연결 일기 이너카드·태그 칩·위치/글자수 칩에 같은 규칙을 적용했으며, PR #574에서 `MainBottomSheet` 모서리·`AlarmCard` 알람 태그·설정 카드 클릭과 elevation을 정리했고, PR #575에서 바깥 카드 그림자 `2dp`·XML 메인·타임라인 리플·`CustomCircleIconButton` 리플 대비·칩 글꼴 규칙(전역 글자 크기의 85%·즉시 반영)을 정리했습니다.
 
 - **기준 커밋:** `develop` @ `13fff63d1` (PR #573·PR #574 머지 이후)
-- **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
+- **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/DashboardInnerCardStyle.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedCardView.kt`, `app/src/main/java/me/blog/korn123/easydiary/helper/Constants.kt`(`CHIP_FONT_SIZE_RATIO = 0.85F`), `app/src/main/res/values/styles.xml`(`card_dashboard_inner_tint`·`card_dashboard_inner`), `app/src/main/res/values/attrs.xml`(`dashboardInnerCardBorder`), `app/src/main/res/values/dimens.xml`(`dashboard_card_radius_inner`)
 - **같이 보는 문서:** [아키텍처](../architecture.ko.md), [이슈 #572 현황 조사](https://github.com/hanjoongcho/aaf-easydiary/issues/572)
 
 ## 목차
@@ -21,6 +21,7 @@
 - [6. 적용된 컴포넌트](#6-적용된-컴포넌트)
   - [6.1 Compose 컴포넌트](#61-compose-컴포넌트)
   - [6.2 XML 레이아웃](#62-xml-레이아웃)
+  - [6.3 칩 글꼴: 전역 글자 크기의 85%와 즉시 반영](#63-칩-글꼴-전역-글자-크기의-85와-즉시-반영)
 - [7. 관련 컨테이너: TimelineFilterPanel](#7-관련-컨테이너-timelinefilterpanel)
 - [8. 범위 밖 후속 작업](#8-범위-밖-후속-작업)
 
@@ -140,6 +141,14 @@ Compose와 XML 모두 같은 토큰을 읽습니다. Compose는 `DashboardInnerC
 | 대시보드 일기 카드 | `res/layout/item_diary_dashboard.xml` | `locationContainer`, `contentsLengthContainer` | 정보 전용 | `card_dashboard_inner_tint` (이슈 #454, 변경 없음) |
 | 일일 심벌 필터 버튼 | `res/layout/fragment_daily_symbol.xml`, `res/layout-land/fragment_daily_symbol.xml` | `editSymbolFilter`를 감싼 `FixedCardView` | 클릭(심벌 선택기 열기) | `card_dashboard_inner` + `dashboardInnerCardBorder="true"` (이슈 #488) |
 
+### 6.3 칩 글꼴: 전역 글자 크기의 85%와 즉시 반영
+
+태그 칩(`TagChip`), 위치 정보 칩(`locationLabel`), 글자수 칩(`contentsLength`)은 글꼴 스타일과 크기를 같은 규칙으로 적용합니다.
+
+- **크기 — 전역 글자 크기의 85%:** `CHIP_FONT_SIZE_RATIO = 0.85F`(`helper/Constants.kt`) 하나를 Compose와 XML이 함께 읽습니다. `TagChip`은 `fontSize * CHIP_FONT_SIZE_RATIO`를 `SimpleText`에 넘기고(줄 높이는 `lineSpacingScaleFactor = 1F`, 한 줄 `maxLines = 1` 유지), XML 칩은 `Context.initTextSize()`가 `R.id.locationLabel`·`R.id.contentsLength`에 `settingFontSize * CHIP_FONT_SIZE_RATIO`를 적용합니다(기존 `0.7F` 대체). `initTextSize()`가 `TextView`마다 한 번만 크기를 계산하고 `SimpleText`도 넘긴 값을 그대로 그리므로 이중 배율은 없습니다.
+- **글꼴 스타일 즉시 반영 — Compose:** `TagChip`은 `fontFamily`·`fontSize` 파라미터를 받습니다(기본값은 `SimpleText`처럼 현재 설정을 읽음). `TagFilterBar`·`TagFilterAllDialog`·`TagManagementScreen`은 이 값을 그대로 내려 주고, `MainBottomSheet`는 받은 `fontFamily`·`fontSize`를 `TagFilterBar`·`TagFilterAllDialog`에 넘깁니다. `CompactLayout`·`MediumLayout`·`CalendarContent`의 `SelectedDateEventsSection`은 `fontFamily`·`fontSize`를 Compose 상태로 들고 `ON_RESUME`에 다시 읽어, 설정에서 글꼴을 바꾸고 돌아오면 `MainBottomSheet`·`LegacyDiaryItemCard`와 그 안의 `TagChip`이 함께 다시 그려집니다. 한 번만 `setContent`를 호출하는 카드 ComposeView(`DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `LegacyItemCard.bindTags`)는 `TagChipFontState`를 Compose 상태로 두고 바인드마다 `update()`해서 재사용된 카드의 칩도 같은 글꼴로 다시 그려집니다. 레거시 메인 `DiaryMainActivity`는 `mainFontFamily`·`mainFontSize` 상태를 `onResume`의 `refreshMainFont()`에서 갱신하고, 글꼴 이름이나 크기가 바뀌면 어댑터를 다시 바인드합니다. 상세보기 `DiaryReadingActivity`의 `PlaceholderFragment`는 `onResume`과 `setFontsSize()`에서 `TagChipFontState`를 갱신합니다.
+- **글꼴 스타일 즉시 반영 — XML:** `Context.initTextSize()`는 글자 크기만 바꾸므로, 글꼴 스타일은 각 화면이 `FontUtils.setFontsTypeface()`로 XML 칩까지 적용합니다 — 레거시 메인 `DiaryMainItemAdapter.bindTo()`, 대시보드 `DiaryDashboardItemAdapter.bindData()`, `LegacyDiaryItemCard`의 `AndroidView` 갱신, 그리고 상세보기·편집 화면은 `EasyDiaryActivity.onResume()`이 화면 전체에 적용합니다.
+
 ## 7. 관련 컨테이너: TimelineFilterPanel
 
 `TimelineFilterPanel`(`presentation/timeline/components/TimelineFilterPanel.kt`)은 카드가 아니라 타임라인 화면의 액션 바 아래에 붙는 필터 패널 컨테이너라서 이너카드 규칙의 대상이 아닙니다. PR #573에서는 이 패널을 `MainBottomSheet`와 같은 테마 토큰으로 맞췄습니다: 배경 `Color(context.config.backgroundColor)`, 1dp `primaryColor` 보더, 15dp 그림자, 8dp 하단 모서리(`ROUNDED_CORNER_SHAPE_SIZE`), placeholder `textColor` 60%, 비활성 필드 보더 `textColor` 40%. 액션 바 아래에 위쪽이 붙는 패널이라 `MainBottomSheet`를 위아래로 뒤집어 하단 모서리만 8dp로 두었고, 같은 Compose 트리에 있어 뒤쪽 RecyclerView 카드가 없으므로 탭 삼킴 clickable은 붙이지 않았습니다. PR #574에서 `MainBottomSheet`가 상단 `8dp`·하단 `0dp`의 단일 `sheetShape`로 그림자·배경·보더를 통일했으므로 이 패널은 그 모양을 위아래로 뒤집은 짝이 됩니다.
@@ -153,6 +162,7 @@ PR #575에서 정리한 항목:
 - **바깥 카드 그림자 `2dp` 통일** — Compose 바깥 카드가 코너 상수(`ROUNDED_CORNER_SHAPE_SIZE` = 8dp)를 그림자로 재사용하던 `8dp`를 `ComposeConstants.CARD_ELEVATION_DP = 2F`로 바꿔, XML 카드 정책(`Context.updateCardViewPolicy()`가 `ItemCardView`·`CardView`에 주는 2dp)과 맞췄습니다. 대상: `SwitchSettingCard`(3곳), `FontSettingCard`(3곳), `SimpleSettingCard`, `RadioSettingCard`, `SymbolSettingCard`, `AlarmSettingCard`, `AlarmPermissionWarningCard`, `CompactLayout`(2곳), `MediumLayout`, `CalendarContent`, `TreeComponent`, `Demo1Activity`(2곳). 이너카드(`0dp`)는 그대로입니다. Compose 바깥 카드는 `enableCardViewPolicy`와 상관없이 `2dp`를 유지합니다(XML 카드는 정책을 끄면 `0dp`).
 - **XML 메인·타임라인 카드 리플 정상화** — 메인 목록 `item_diary_main.xml`의 `ItemCardView`와 타임라인 `item_timeline.xml`의 일기 카드에 `diary_card` id를 주고, 클릭·롱클릭 리스너를 바깥 루트(`item_holder`)에서 `?attr/selectableItemBackground` 리플을 가진 카드 자체로 옮겼습니다. 카드를 누르면 8dp 라운드 안쪽에 리플이 그려집니다. 타임라인의 날짜 헤더와 타임라인 선은 리플 없이 기존처럼 루트 리스너로 일기를 엽니다.
 - **`CustomCircleIconButton` 리플 대비** — `rippleColor` 기본값을 `Color.White`에서 `Color? = null`로 바꾸고, `containerColor.luminance() > 0.5f`이면 `Color.Black`, 아니면 `Color.White`로 정합니다. `Red_100`(luminance 0.70)·`Yellow_100`(0.93)처럼 밝은 primary 프리셋에서도 리플이 보이고, 호출부가 `rippleColor`를 넘기면 그 값이 우선합니다.
+- **칩 글꼴 `85%`와 즉시 반영** — `TagChip`·위치 정보 칩·글자수 칩의 글자 크기를 전역 글자 크기 설정의 85%(`CHIP_FONT_SIZE_RATIO = 0.85F`)로 통일하고, Compose는 `fontFamily`·`fontSize` 파라미터/상태(`TagChipFontState` 포함)로, XML은 `initTextSize()`의 같은 상수와 `FontUtils.setFontsTypeface()`로 글꼴 스타일과 크기를 설정 변경 직후 반영합니다. 상세는 [6.3](#63-칩-글꼴-전역-글자-크기의-85와-즉시-반영).
 
 남은 항목:
 
