@@ -7,6 +7,7 @@
     android:layout_height="wrap_content">
 
     <me.blog.korn123.easydiary.views.ItemCardView
+        android:id="@+id/diary_card"
         app:applyAdditionHorizontalMargin="true"
         style="@style/AppCard"
         app:contentPadding="0dp">

@@ -61,6 +61,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.syncMarkDown
 import me.blog.korn123.easydiary.helper.ColorConstants.HIGHLIGHT_COLOR
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.SELECTED_SEARCH_QUERY
@@ -467,7 +468,7 @@ fun TreeCard(
             shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
             colors = CardDefaults.cardColors(containerColor = Color(config.backgroundColor)),
             modifier = cardModifier,
-            elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+            elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
         ) {
             Column(modifier = Modifier.padding(10.dp, 7.dp)) {
                 NodeHeaderRow(

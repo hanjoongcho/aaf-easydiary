@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -42,6 +43,13 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.customSymbolImagePath
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+
+/**
+ * A container color brighter than this (relative luminance) takes a dark ripple. The white ripple of
+ * [CustomCircleIconButton] blends into a light primary preset such as `Red_100` (luminance 0.70) or `Yellow_100`
+ * (luminance 0.93).
+ */
+private const val LIGHT_CONTAINER_LUMINANCE = 0.5F
 
 @Composable
 fun CustomElevatedButton(
@@ -147,10 +155,11 @@ fun CustomCircleIconButton(
     iconPadding: Dp = 0.dp,
     containerColor: Color = Color(LocalContext.current.config.primaryColor),
     tint: Color = Color.White,
-    rippleColor: Color = Color.White,
+    rippleColor: Color? = null,
     elevation: Dp = 0.dp,
     onClick: () -> Unit,
 ) {
+    val resolvedRippleColor = rippleColor ?: if (containerColor.luminance() > LIGHT_CONTAINER_LUMINANCE) Color.Black else Color.White
     Box(
         modifier =
             modifier
@@ -160,7 +169,7 @@ fun CustomCircleIconButton(
                 .background(containerColor)
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(color = rippleColor, bounded = true),
+                    indication = ripple(color = resolvedRippleColor, bounded = true),
                     onClick = onClick,
                 ),
         contentAlignment = Alignment.Center,

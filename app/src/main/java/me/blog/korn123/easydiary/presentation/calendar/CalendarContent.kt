@@ -75,6 +75,7 @@ import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SUNDAY
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
@@ -379,7 +380,7 @@ internal fun SelectedDateEventsSection(
                                 },
                                 onLongClick = { context.makeToast(EasyDiaryUtils.summaryDiaryLabel(context, event)) },
                             ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
                     ) {
                         LegacyDiaryItemCard(
                             diary = event,

@@ -112,6 +112,10 @@ fun TimelineItemCard(
                 binding.textDDayCount.visibility = View.GONE
             }
 
+            // The diary card carries the `?attr/selectableItemBackground` foreground, so the click goes on the card
+            // itself and the ripple is drawn inside its rounded corners (issue #572). The rest of the row (the date
+            // header and the timeline lines) has no ripple and still opens the entry through the root, as before.
+            binding.diaryCard.setOnClickListener { onDiaryClick(diary) }
             binding.root.setOnClickListener { onDiaryClick(diary) }
         },
     )

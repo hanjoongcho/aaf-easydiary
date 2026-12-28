@@ -819,6 +819,13 @@ object ComposeConstants {
     const val VERTICAL_PADDING = 5F
     const val HORIZONTAL_PADDING = 5F
     const val ROUNDED_CORNER_SHAPE_SIZE = 8F
+
+    /**
+     * The elevation of an outer card, in dp. It matches the 2dp that the XML card policy
+     * (`Context.updateCardViewPolicy`, issue #572) gives an `ItemCardView` / `CardView`, so a Compose card and an XML
+     * diary card sit at the same depth instead of reusing the 8dp corner radius (`ROUNDED_CORNER_SHAPE_SIZE`).
+     */
+    const val CARD_ELEVATION_DP = 2F
 }
 
 object SettingConstants {

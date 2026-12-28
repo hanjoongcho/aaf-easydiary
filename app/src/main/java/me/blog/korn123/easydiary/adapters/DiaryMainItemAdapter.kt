@@ -197,12 +197,17 @@ class DiaryMainItemAdapter(
                 }
 
                 activity.run {
-                    root.run {
+                    // The click and long-click live on the card itself, which holds the `?attr/selectableItemBackground`
+                    // foreground, so the ripple is drawn inside its rounded corners (issue #572). With the listener on
+                    // the root (`item_holder`), the pressed state never reached the child card's foreground ripple.
+                    diaryCard.run {
                         setOnClickListener { itemClickCallback.invoke(diary) }
                         setOnLongClickListener {
                             itemLongClickCallback()
                             true
                         }
+                    }
+                    root.run {
                         updateTextColors(this, 0, 0)
                         updateAppViews(this)
                         initTextSize(this)

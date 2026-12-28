@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
@@ -80,7 +81,7 @@ fun ScrollableCard(
                 modifier.padding(1.dp, 1.dp)
             }
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
     ) {
         Column(
             modifier =
@@ -145,7 +146,7 @@ fun LineSpacing(
                     .padding(1.dp, 1.dp)
             }
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
     ) {
         Column(
             modifier = Modifier.padding(15.dp),
@@ -285,7 +286,7 @@ fun FontSize(
                     .padding(1.dp, 1.dp)
             }
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
     ) {
         Column(
             modifier = Modifier.padding(15.dp),

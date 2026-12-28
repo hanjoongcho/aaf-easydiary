@@ -50,6 +50,7 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
@@ -204,7 +205,7 @@ fun CompactLayout(
                                 onClick = { itemClickCallback(diary) },
                                 onLongClick = { itemLongClickCallback() },
                             ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
                     ) {
                         LegacyDiaryItemCard(
                             diary = diary,
@@ -441,7 +442,7 @@ fun CompactLayout2(
                                 onClick = { itemClickCallback(diary) },
                                 onLongClick = { itemLongClickCallback() },
                             ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = ROUNDED_CORNER_SHAPE_SIZE.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = CARD_ELEVATION_DP.dp),
                     ) {
                         LegacyDiaryItemCard(
                             diary = diary,
