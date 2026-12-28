@@ -4,7 +4,6 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
-import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -42,7 +41,6 @@ import androidx.cardview.widget.CardView
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.AbstractComposeView
 import androidx.core.app.ActivityCompat
-import androidx.core.content.getSystemService
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
@@ -649,8 +647,9 @@ fun Activity.startActivityWithTransition(intent: Intent) {
 }
 
 fun Activity.refreshApp() {
-    getSystemService<NotificationManager>()?.cancelAll()
-
+    // Notifications are not cleared here: the restore screens call this on the success callback after the import has
+    // posted its notices for the restored schedules, so a clear-all here would wipe them. `Context.importRoomData`
+    // clears them before it posts anything.
     val readDiaryIntent = mainActivityIntent()
     readDiaryIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
     TransitionHelper.startActivityWithTransition(this, readDiaryIntent)

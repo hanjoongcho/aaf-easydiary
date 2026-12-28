@@ -3093,6 +3093,13 @@ suspend fun Context.importRoomData(
     jsonString: String,
     isMergeData: Boolean,
 ) {
+    // The import replaces the device's own data, so the notifications left by what it replaces are dismissed first.
+    // This has to run before the notices below report the restored schedules (the missing exact-alarm permission and
+    // a backup password this device cannot open): the restore screens clear notifications from `refreshApp()`, which
+    // runs on the success callback after this returns, and a clear-all there wiped those notices as soon as they were
+    // posted.
+    (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancelAll()
+
     // 1. Convert to Map using Gson
     // Use TypeToken to preserve data types.
     val type =
