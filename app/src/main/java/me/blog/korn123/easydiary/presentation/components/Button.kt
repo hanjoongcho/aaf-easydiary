@@ -104,7 +104,7 @@ fun CustomElevatedSquareButton(
 ) {
     Box {
         ElevatedButton(
-            modifier = Modifier.defaultMinSize(76.dp),
+            modifier = Modifier.defaultMinSize(68.dp),
             onClick = onClick,
             colors =
                 ButtonDefaults.elevatedButtonColors(
@@ -113,8 +113,8 @@ fun CustomElevatedSquareButton(
                     disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant, // 비활성화 배경색
                     disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant, // 비활성화 텍스트색
                 ),
-            contentPadding = PaddingValues(12.dp, 12.dp),
-            shape = RoundedCornerShape(12.dp),
+            contentPadding = PaddingValues(10.dp, 8.dp),
+            shape = RoundedCornerShape(10.dp),
             enabled = enabled,
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -187,7 +187,7 @@ fun CustomCircleIconButton(
 fun SymbolIconButton(
     symbolSequence: Int,
     modifier: Modifier = Modifier,
-    symbolSize: Dp = 32.dp,
+    symbolSize: Dp = 36.dp,
     onClick: () -> Unit,
 ) {
     IconButton(
@@ -195,7 +195,8 @@ fun SymbolIconButton(
         modifier =
             modifier
                 .size(symbolSize)
-                .clip(CircleShape),
+                .clip(RoundedCornerShape(8.dp)),
+        shape = RoundedCornerShape(8.dp),
     ) {
         SymbolIcon(symbolSequence = symbolSequence, symbolSize = symbolSize)
     }

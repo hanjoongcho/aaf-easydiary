@@ -231,6 +231,7 @@ fun MainBottomSheet(
                     CustomCircleIconButton(
                         iconResourceId = R.drawable.ic_move_top,
                         contentDescription = "Move top",
+                        buttonSize = 36.dp,
                         iconPadding = 1.dp,
                         elevation = 3.dp,
                         onClick = { onMoveTop() },
@@ -239,6 +240,7 @@ fun MainBottomSheet(
                     CustomCircleIconButton(
                         iconResourceId = R.drawable.ic_move_bottom,
                         contentDescription = "Move bottom",
+                        buttonSize = 36.dp,
                         iconPadding = 1.dp,
                         elevation = 3.dp,
                         onClick = { onMoveBottom() },
@@ -248,6 +250,7 @@ fun MainBottomSheet(
                         iconResourceId = R.drawable.ic_outline_mic,
                         elevation = 3.dp,
                         contentDescription = "Speech input",
+                        buttonSize = 36.dp,
                         onClick = { onMicrophoneClick() },
                     )
                     if (onCollapseClick != null) {
@@ -255,6 +258,7 @@ fun MainBottomSheet(
                         CustomCircleIconButton(
                             iconResourceId = R.drawable.ic_keyboard_arrow_down,
                             contentDescription = stringResource(R.string.button_collapse_bottom_sheet),
+                            buttonSize = 36.dp,
                             iconPadding = 1.dp,
                             elevation = 3.dp,
                             onClick = { onCollapseClick.invoke() },
