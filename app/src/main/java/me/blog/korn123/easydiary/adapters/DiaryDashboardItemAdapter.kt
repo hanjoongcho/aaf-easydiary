@@ -28,7 +28,6 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ItemDiaryDashboardBinding
 import me.blog.korn123.easydiary.enums.Calculation
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.dpToPixel
@@ -130,7 +129,6 @@ class DiaryDashboardItemAdapter(
                 context.run {
                     if (config.enableLocationInfo) {
                         diary.location?.let {
-                            changeDrawableIconColor(config.primaryColor, R.drawable.ic_map_marker_2)
                             locationLabel.text = it.address
                             locationContainer.visibility = View.VISIBLE
                         } ?: run { locationContainer.visibility = View.GONE }

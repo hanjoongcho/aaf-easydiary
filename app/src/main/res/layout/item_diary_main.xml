@@ -145,8 +145,7 @@
                                     android:layout_height="wrap_content"
                                     android:ellipsize="end"
                                     android:singleLine="true"
-                                    android:text="There is no location information. Click to update location information."
-                                    android:textColor="?attr/colorPrimary" />
+                                    android:text="There is no location information. Click to update location information." />
                             </LinearLayout>
                         </me.blog.korn123.easydiary.views.FixedCardView>
 
@@ -163,7 +162,6 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:padding="5dp"
-                                android:textColor="?attr/colorPrimary"
                                 tools:text="100" />
                         </me.blog.korn123.easydiary.views.FixedCardView>
                     </RelativeLayout>

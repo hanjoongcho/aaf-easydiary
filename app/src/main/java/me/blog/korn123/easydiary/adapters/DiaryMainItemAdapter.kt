@@ -29,7 +29,6 @@ import me.blog.korn123.easydiary.databinding.ItemDiaryMainBinding
 import me.blog.korn123.easydiary.enums.DiaryMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryRepository
@@ -228,8 +227,6 @@ class DiaryMainItemAdapter(
 
                     if (config.enableLocationInfo) {
                         diary.location?.let {
-                            changeDrawableIconColor(config.primaryColor, R.drawable.ic_map_marker_2)
-//                        locationLabel.setTextColor(config.textColor)
 //                        locationContainer.background = getLabelBackground()
 
                             locationLabel.text = it.address
@@ -243,7 +240,6 @@ class DiaryMainItemAdapter(
 
                     if (config.enableCountCharacters && !diary.previewIsEncrypted) {
                         contentsLength.run {
-//                        setTextColor(config.textColor)
 //                        background = getLabelBackground()
 
                             text =

@@ -69,7 +69,6 @@ import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyMarkDownPolicy
-import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.clearHoldOrientation
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
@@ -1198,10 +1197,6 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             savedInstanceState: Bundle?,
         ) {
             super.onViewCreated(view, savedInstanceState)
-            requireContext().changeDrawableIconColor(
-                config.primaryColor,
-                R.drawable.ic_map_marker_2,
-            )
             rootView.let {
                 context?.run {
                     updateTextColors(it, 0, 0)

@@ -1647,6 +1647,21 @@ fun Context.updateTextColors(
                     it.backgroundTintList = ColorStateList.valueOf(accentColor)
                 }
 
+                // The location and character-count chips are plain TextViews, so this walk used to skip them and
+                // they kept the `?attr/colorPrimary` of the layout. They now follow the configured text color like
+                // every other label (PR #575), and so does the pin icon of the location chip.
+                is TextView -> {
+                    if (it.id == R.id.locationLabel || it.id == R.id.contentsLength) {
+                        it.setTextColor(textColor)
+                    }
+                }
+
+                is ImageView -> {
+                    if (it.id == R.id.locationSymbol) {
+                        it.setColorFilter(textColor, PorterDuff.Mode.SRC_IN)
+                    }
+                }
+
                 is ViewGroup -> {
                     updateTextColors(it, textColor, accentColor)
                 }
