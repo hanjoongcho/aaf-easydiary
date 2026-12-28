@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">Die Sicherungsdatei wird in einem externen öffentlichen Speicher abgelegt. Auf die gesicherten Dateien kann mit dem Datei-Explorer zugegriffen werden.</string>
     <string name="recovery_internal_title">Wiederherstellen aus internem Speicher</string>
     <string name="recovery_internal_description">Der Inhalt des Tagebuchs wird mit Hilfe der Datenbank-Backupdatei wiederhergestellt, die im internen Speicher von Easy Diary gespeichert ist.</string>
+    <string name="recovery_internal_empty_message">Im internen Speicher wurden keine Sicherungsdateien gefunden.\nSichere zuerst mit Tagebuch sichern oder wähle Wiederherstellen aus externem Speicher, um eine Sicherungsdatei von einem anderen Ort auszuwählen.</string>
     <string name="recovery_external_title">Wiederherstellen aus externem Speicher</string>
     <string name="recovery_external_description">Der Inhalt des Tagebuchs wird mit Hilfe der Datenbanksicherungsdatei wiederhergestellt, die im externen öffentlichen Speicher gespeichert ist.</string>
     <string name="delete_selected_items_confirm">Sind Sie sicher, dass Sie die %d ausgewählten Elemente löschen möchten?</string>

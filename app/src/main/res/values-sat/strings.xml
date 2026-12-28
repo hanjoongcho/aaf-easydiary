@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">ᱵᱟᱦᱨᱮ ᱯᱟᱹᱵᱞᱠ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱨᱮ ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱫᱚ ᱫᱚᱦᱚ ᱟᱠᱟᱱᱟ ᱾ ᱵᱮᱠᱟᱫᱯ ᱨᱮᱫ ᱫᱚ ᱨᱮᱫ ᱮᱠᱥᱯᱞᱚᱨᱟᱹᱨ ᱛᱮ ᱟᱫᱮᱨᱚᱜᱼᱟ ᱾</string>
     <string name="recovery_internal_title">ᱵᱷᱤᱛᱨᱭ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱨᱩᱟᱹᱲ ᱟᱹᱜᱩᱭ ᱢᱮ</string>
     <string name="recovery_internal_description">ᱰᱟᱭᱨᱤ ᱡᱤᱱᱤᱥ ᱠᱚ ᱫᱚ Easy Diary ᱵᱷᱤᱛᱨᱭ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱨᱮ ᱫᱚᱦᱚ ᱠᱟᱱᱟ ᱰᱟᱴᱟᱵᱮᱥ ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨᱚᱜᱼᱟ ᱾</string>
+    <string name="recovery_internal_empty_message">No backup files found in internal storage.\nBack up first with Backup diary, or select Restore from external storage to choose a backup file from another location.</string>
     <string name="recovery_external_title">ᱵᱟᱦᱨᱮ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨ ᱢᱮ</string>
     <string name="recovery_external_description">ᱵᱟᱦᱨᱮ ᱯᱟᱹᱵᱞᱤᱠ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱨᱮ ᱫᱚᱦᱚ ᱠᱟᱱ ᱰᱟᱴᱟᱵᱮᱥ ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱠᱷᱚᱱ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱩᱟᱹᱲ ᱟᱹᱜᱩᱜᱼᱟ ᱾</string>
     <string name="delete_selected_items_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟ ᱛᱮ %d ᱵᱟᱪᱷᱟᱣᱟᱠᱟᱱ ᱡᱤᱱᱤᱥᱠᱚ ᱢᱮᱴᱟᱣ ᱥᱮᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>

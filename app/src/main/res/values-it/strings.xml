@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">Il file di backup verrà salvato in una memoria esterna. I file di backup possono essere consultati attraverso Esplora File.</string>
     <string name="recovery_internal_title">Ripristino da memoria interna</string>
     <string name="recovery_internal_description">I contenuti del diario saranno ripristinati utilizzando il file di backup nella memoria interna di Easy Diary.</string>
+    <string name="recovery_internal_empty_message">Nessun file di backup trovato nella memoria interna.\nEsegui prima Backup del diario oppure scegli Ripristino da memoria esterna per selezionare un file di backup da un\'altra posizione.</string>
     <string name="recovery_external_title">Ripristino da memoria esterna</string>
     <string name="recovery_external_description">I contenuti del diario saranno ripristinati utilizzando il file di backup nella memoria esterna.</string>
     <string name="delete_selected_items_confirm">Eliminare i %d elementi selezionati?</string>

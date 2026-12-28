@@ -1083,6 +1083,7 @@
     <string name="backup_external_description">备份文件存储在外部公共存储器中。备份文件可以使用文件资源管理器访问。</string>
     <string name="recovery_internal_title">从内部存储器恢复</string>
     <string name="recovery_internal_description">使用存储在Easy Diary内部存储器的数据库备份文件恢复日记内容</string>
+    <string name="recovery_internal_empty_message">内部存储器中没有找到备份文件。\n请先通过备份日记进行备份，或选择从外部存储器恢复以选取其他位置的备份文件。</string>
     <string name="recovery_external_title">从外部存储器恢复</string>
     <string name="recovery_external_description">使用存储在外部公共存储中的数据库备份文件恢复日记内容</string>
     <string name="delete_selected_items_confirm">确实要删除 %d 选定的项目吗？</string>
