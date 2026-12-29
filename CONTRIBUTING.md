@@ -46,6 +46,7 @@ For code contributions that will lead to huge operational changes, please first 
 
 * Open pull requests against the **`develop`** branch. `develop` is where the next release is prepared; `master` holds the released sources and is updated by the maintainer at release time.
 * The version number lives in `app/build.gradle.kts` (`versionCode` and `versionName` in `defaultConfig`). They are written as literals there so F-Droid's `checkupdates` can read them. Do not raise them in a pull request unless the maintainer asks; they are set with the release.
+* `versionName` follows `1.4.{versionCode}.{yyyyMMdd}{n}`, where `{n}` is the **release sequence number for that date, starting at 0**: `0` for the first release of the day, `1` for the second, and so on. For example, a second release on the same day moves `1.4.365.202612290` to `1.4.366.202612291`.
 * The release notes are kept in the `release_{versionCode}` strings, `app/src/main/assets/RELEASE_{en,ko,ja}.txt`, `EasyDiaryActivity.checkWhatsNewDialog()` and the F-Droid changelogs under `fastlane/metadata/android/`, and are written together with the release.
 * The step-by-step release checklist — the notice issue, the release notes in every locale, the version bump, the `develop` → `master` merge, the tag, the GitHub Release and the F-Droid check — is [`.agents/skills/release-process/SKILL.md`](.agents/skills/release-process/SKILL.md) (written in Korean).
 
