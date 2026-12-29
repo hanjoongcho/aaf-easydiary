@@ -55,6 +55,7 @@ import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupGmsBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.UriFileType
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.classifyUriByExtension
 import me.blog.korn123.easydiary.extensions.clearHoldOrientation
 import me.blog.korn123.easydiary.extensions.config
@@ -148,6 +149,9 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        // The cards scroll under the translucent bottom navigation bar and stop above it at the end, the way the diary
+        // reading body does; the scroll view keeps clipToPadding="false" for that.
+        mBinding.root.applyBottomNavigationPadding()
         progressContainer = (requireActivity() as BaseSettingsActivity).getProgressContainer()
         updateFragmentUI(mBinding.root)
         initPreference()

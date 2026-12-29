@@ -25,6 +25,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.presentation.fingerprintlock.FingerprintLockActivity
 import me.blog.korn123.easydiary.presentation.pinlock.PinLockActivity
 import me.blog.korn123.easydiary.databinding.FragmentSettingsLockBinding
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyPolicyForRecentApps
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.showAlertDialog
@@ -64,6 +65,9 @@ class SettingsLockFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        // The cards scroll under the translucent bottom navigation bar and stop above it at the end, the way the diary
+        // reading body does; the scroll view keeps clipToPadding="false" for that.
+        binding.root.applyBottomNavigationPadding()
 
         binding.composeView.setContent {
             AppTheme {
