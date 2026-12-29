@@ -669,6 +669,7 @@ fun DayContent(
                                         symbolSequence = diary.symbolSequence,
                                         symbolSize = 10.dp,
                                         contentDescription = null,
+                                        showPlaceholderWhenMissing = false,
                                     )
                                 }
                             }

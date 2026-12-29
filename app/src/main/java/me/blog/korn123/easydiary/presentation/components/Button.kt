@@ -209,6 +209,10 @@ fun SymbolIconButton(
  * It is split out of [SymbolIconButton] so a screen that lists symbols (the all-symbol statistics) draws the same
  * icon without a button around it. [contentDescription] is what a screen reader announces; a list passes null when
  * it states the symbol's name beside the icon.
+ *
+ * [showPlaceholderWhenMissing] draws the empty symbol (`ic_select_symbol`) when no drawable or custom symbol can
+ * be resolved. A caller that keeps the icon's space itself (the calendar's day rows) passes false to leave the
+ * spot blank instead, the way the old weather view hid itself for a symbol it had no resource for.
  */
 @Composable
 fun SymbolIcon(
@@ -216,16 +220,24 @@ fun SymbolIcon(
     modifier: Modifier = Modifier,
     symbolSize: Dp = 32.dp,
     contentDescription: String? = "Symbol",
+    showPlaceholderWhenMissing: Boolean = true,
 ) {
     val context = LocalContext.current
     if (symbolSequence < SYMBOL_USER_CUSTOM_START) {
         val symbolResourceId = FlavorUtils.sequenceToSymbolResourceId(symbolSequence)
-        val symbolPainter = if (symbolResourceId > 0) painterResource(id = symbolResourceId) else painterResource(id = R.drawable.ic_select_symbol)
-        Image(
-            painter = symbolPainter,
-            contentDescription = contentDescription,
-            modifier = Modifier.size(symbolSize),
-        )
+        if (symbolResourceId > 0) {
+            Image(
+                painter = painterResource(id = symbolResourceId),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(symbolSize),
+            )
+        } else if (showPlaceholderWhenMissing) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_select_symbol),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(symbolSize),
+            )
+        }
     } else {
         // The picture of a stored custom symbol, resolved from the copy of the table the repository keeps (issue #352):
         // a sequence whose symbol was deleted has no path and falls back to the empty symbol below.
@@ -246,14 +258,16 @@ fun SymbolIcon(
                     ),
                 modifier = Modifier.size(symbolSize),
                 failure = {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_select_symbol),
-                        contentDescription = contentDescription,
-                        modifier = Modifier.size(symbolSize),
-                    )
+                    if (showPlaceholderWhenMissing) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_select_symbol),
+                            contentDescription = contentDescription,
+                            modifier = Modifier.size(symbolSize),
+                        )
+                    }
                 },
             )
-        } else {
+        } else if (showPlaceholderWhenMissing) {
             Image(
                 painter = painterResource(id = R.drawable.ic_select_symbol),
                 contentDescription = contentDescription,
