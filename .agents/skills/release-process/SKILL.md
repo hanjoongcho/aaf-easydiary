@@ -164,7 +164,17 @@ defaultConfig {
 }
 ```
 
-- `versionName`은 `1.4.{versionCode}.{yyyyMMdd}{n}`이다. `n`은 같은 날 같은 버전을 여러 번 낼 때 세는 일련번호이고 보통 `0`. 릴리스 PR은 `develop`의 자리표시자 `202612xx0`을 그날 날짜로 바꾼다(예: 2026-12-15 릴리스 → `1.4.360.202612150`).
+- `versionName`은 `{major}.{minor}.{versionCode}.{yyyyMMdd}{n}` — 현재 `1.4.{versionCode}.{yyyyMMdd}{n}`이다(정본은 `CONTRIBUTING.md`의 "Branches and releases"). 각 자리 기준:
+
+| 자리 | 언제 올리나 |
+| --- | --- |
+| `{major}` (`1` → `2`) | 세대 단위 개편(아키텍처·UI 전면 개편, 클라우드/계정 중심 전환) 또는 기존 사용자 데이터·백업을 앞으로 마이그레이션할 수 없는 호환성 깨짐 |
+| `{minor}` (`4` → `5`) | 사용자가 체감하는 큰 이정표 — `minSdk` 상향(구 OS 지원 종료), 저장·백업 엔진 교체(Realm → Room 전환 등), 핵심 화면·에디터의 대규모 UX 개편. 일반 기능·버그 수정·리팩터링·CI·문서 변경은 올리지 않는다 |
+| `{versionCode}` | 릴리스마다 `+1`, `major`·`minor`가 올라가도 **초기화하지 않는다**(Google Play, `Release(id)`, F-Droid `changelogs/<versionCode>.txt`) |
+| `{yyyyMMdd}{n}` | 릴리스 날짜(`yyyyMMdd`)와 그날의 0부터 시작하는 릴리스 순번(`n`, 아래 설명) |
+
+- `n`은 같은 날짜(`yyyyMMdd`)에 낸 릴리스의 **0부터 시작하는 순번**이다 — 그날 첫 릴리스는 `0`, 두 번째 릴리스는 `1`, …. 예를 들어 같은 날 두 번 냈다면 `1.4.365.202612290` → `1.4.366.202612291`이 된다. 릴리스 PR은 `develop`의 자리표시자 `202612xx0`을 그날 날짜로 바꾼다(예: 2026-12-15 첫 릴리스 → `1.4.360.202612150`).
+- `1.4`는 2018-01-09 `1.4.6`부터 관례대로 유지 중이며, 위 기준에 맞는 이정표가 올 때까지 그대로 둔다.
 - **두 값을 변수로 감싸지 않는다.** F-Droid `checkupdates`가 `defaultConfig` 안의 리터럴만 정규식으로 파싱하고, `val appVersionCode`/`val appVersionName`으로 빼 두었던 `v1.4.356`~`359`는 봇 MR이 한 건도 열리지 않았다(2026-12-11 PR `#385`에서 리터럴로 되돌림).
 - 릴리스 PR에서 `versionCode`는 이미 올라가 있으면 그대로 둔다. `versionCode`를 더 올리면 `Release({versionCode}, ...)`와 `1.4.{x}` 이름이 어긋난다.
 - `versionName`은 태그 이름·APK 파일 이름(`app-<variant>-<versionName>.apk`)·릴리스 제목에 그대로 쓰이므로 한 글자도 다르면 안 된다.
