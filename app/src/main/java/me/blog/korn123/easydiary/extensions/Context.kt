@@ -175,7 +175,6 @@ import me.blog.korn123.easydiary.helper.SETTING_FONT_SIZE_SP
 import me.blog.korn123.easydiary.helper.SETTING_SELECTED_SYMBOLS
 import me.blog.korn123.easydiary.helper.SETTING_SUMMARY_MAX_LINES
 import me.blog.korn123.easydiary.helper.SETTING_THUMBNAIL_SIZE
-import me.blog.korn123.easydiary.helper.SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.receivers.AlarmReceiver
 import me.blog.korn123.easydiary.services.NotificationService
@@ -1467,7 +1466,7 @@ fun Context.updateAlertDialog(
                 typeface = globalTypeface
 //                    val padding = dpToPixel(15F)
 //                    setPadding(padding * 2, padding, padding * 2, padding)
-                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18F)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp)
             }
             customTitleIcon?.let {
                 imgDialogTitle.run {
@@ -1887,8 +1886,6 @@ fun Context.initTextSize(
     // A caller that holds the font size as state passes it so the views follow that state (issue #480).
     fontSizeSp: Float = config.settingFontSizeSp,
 ) {
-    if (isNightMode()) return
-
     val cnt = viewGroup.childCount
     (0 until cnt)
         .map { index -> viewGroup.getChildAt(index) }
@@ -1924,12 +1921,6 @@ fun Context.initTextSize(
                 }
             }
         }
-}
-
-fun Context.initTextSize(textView: TextView) {
-    if (isNightMode()) return
-
-    textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp)
 }
 
 fun Context.updateDrawableColorInnerCardView(

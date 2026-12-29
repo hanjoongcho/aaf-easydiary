@@ -43,6 +43,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
+import me.blog.korn123.easydiary.helper.CHIP_FONT_SIZE_RATIO
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
@@ -125,7 +126,7 @@ fun WritingStreakCard(
             SimpleText(
                 text = stringResource(R.string.writing_streak_longest_days, uiState.summary.longestStreak),
                 modifier = Modifier.weight(1F, fill = false),
-                fontSize = (config.settingFontSizeSp * 0.85F).coerceAtMost(MAX_LONGEST_FONT_SIZE_SP),
+                fontSize = (config.settingFontSizeSp * CHIP_FONT_SIZE_RATIO).coerceAtMost(MAX_LONGEST_FONT_SIZE_SP),
                 alpha = 0.7F,
                 fontColor = textColor,
                 maxLines = 1,
@@ -204,7 +205,8 @@ private fun StreakRuleChip(
     textColor: Color,
     onClick: () -> Unit,
 ) {
-    val ruleFontSize = RULE_FONT_SIZE_SP
+    // The rule chips stay the size of the tag chips of the app.
+    val ruleFontSize = LocalContext.current.config.settingFontSizeSp * CHIP_FONT_SIZE_RATIO
 
     Box(
         modifier =
@@ -506,9 +508,6 @@ private const val DAYS_IN_WEEK = 7
 
 /** The card title keeps the size of the dashboard card titles of the app, whatever the text size is set to. */
 private const val TITLE_FONT_SIZE_SP = 17F
-
-/** The rule chips stay the size of the tag chips of the app. */
-private const val RULE_FONT_SIZE_SP = 12F
 
 /** The upper bounds of the sizes that follow the text size setting, so a large setting keeps the card in shape. */
 private const val MAX_CURRENT_FONT_SIZE_SP = 36F

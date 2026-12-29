@@ -69,7 +69,7 @@ import me.blog.korn123.easydiary.utils.FontUtils
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the close button.
  * @param fontFamily The font family the chips are drawn with; the default is the font chosen in Settings, and the
  * host passes its own state so a change reaches the open dialog at once.
- * @param fontSize The global font size setting in pixels, which the chips scale as [TagChip] does.
+ * @param fontSize The global font size setting in sp; the search field uses it as it is and the chips scale it as [TagChip] does.
  */
 @Composable
 fun TagFilterAllDialog(
@@ -118,7 +118,7 @@ fun TagFilterAllDialog(
                     .fillMaxWidth()
                     .padding(bottom = SEARCH_FIELD_BOTTOM_MARGIN_DP.dp)
                     .height(SEARCH_FIELD_HEIGHT_DP.dp),
-            textStyle = TextStyle(color = textColor, fontSize = SEARCH_TEXT_SIZE_SP.sp),
+            textStyle = TextStyle(color = textColor, fontSize = fontSize.sp),
             singleLine = true,
             cursorBrush = SolidColor(primaryColor),
             interactionSource = interactionSource,
@@ -231,8 +231,6 @@ private const val CHIP_GRID_INSET_DP = 4
  * `OutlinedTextField` takes 56dp, which stood as tall as two chip lines in this dialog.
  */
 private const val SEARCH_FIELD_HEIGHT_DP = 36
-
-private const val SEARCH_TEXT_SIZE_SP = 13
 
 /** The 18dp search glyph sits in the field's 36dp height without forcing a taller row. */
 private const val SEARCH_ICON_SIZE_DP = 18
