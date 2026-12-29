@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">Показывает, сколько дней прошло с момента написания записи, в виде значка D-Day в левом верхнем углу карточки.</string>
     <string name="google_drive_account_sign_out_title">Сбросить связанный аккаунт Google диска</string>
     <string name="google_drive_account_sign_out_description">Удалить информацию о токене, опубликованную Easy Diary, с помощью связанной учетной записи Google диска.</string>
-    <string name="calendar_font_scale_title">Установить размер шрифта календаря</string>
-    <string name="calendar_font_scale_description">Масштабирует размер шрифта внутри календаря на основе установленного глобального размера шрифта.</string>
-    <string name="calendar_font_scale_disable">Не использовать</string>
-    <string name="calendar_font_scale_factor">Глобальный размер шрифта x %.1f</string>
     <string name="dashboard_title_lifetime">За всё время</string>
     <string name="dashboard_title_last_month">В прошлом месяце</string>
     <string name="dashboard_title_last_week">На прошлой неделе</string>

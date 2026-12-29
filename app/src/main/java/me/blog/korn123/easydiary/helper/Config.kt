@@ -216,10 +216,6 @@ class Config(
         get() = prefs.getFloat(SETTING_THUMBNAIL_SIZE, THUMBNAIL_SIZE_DEFAULT_DP.toFloat())
         set(settingThumbnailSize) = prefs.edit { putFloat(SETTING_THUMBNAIL_SIZE, settingThumbnailSize) }
 
-    var settingCalendarFontScale: Float
-        get() = prefs.getFloat(SETTING_CALENDAR_FONT_SCALE, DEFAULT_CALENDAR_FONT_SCALE)
-        set(calendarFontScale) = prefs.edit { putFloat(SETTING_CALENDAR_FONT_SCALE, calendarFontScale) }
-
     var boldStyleEnable: Boolean
         get() = prefs.getBoolean(SETTING_BOLD_STYLE, false)
         set(boldStyleEnable) = prefs.edit { putBoolean(SETTING_BOLD_STYLE, boldStyleEnable) }

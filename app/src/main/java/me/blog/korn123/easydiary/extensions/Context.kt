@@ -164,7 +164,6 @@ import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
 import me.blog.korn123.easydiary.helper.RoomConstants
 import me.blog.korn123.easydiary.helper.SETTING_BOLD_STYLE
-import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_FONT_SCALE
 import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_SORTING
 import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_START_DAY
 import me.blog.korn123.easydiary.helper.SETTING_CONTENTS_SUMMARY
@@ -2035,7 +2034,6 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
 //        preferenceMap[APP_LOCK_ENABLE] = aafPinLockEnable
         preferenceMap[LINE_SPACING_SCALE_FACTOR] = lineSpacingScaleFactor
         preferenceMap[SETTING_THUMBNAIL_SIZE] = settingThumbnailSize
-        preferenceMap[SETTING_CALENDAR_FONT_SCALE] = settingCalendarFontScale
         preferenceMap[SETTING_BOLD_STYLE] = boldStyleEnable
 //        preferenceMap[SETTING_FINGERPRINT_LOCK] = fingerprintLockEnable
 //        preferenceMap[FINGERPRINT_ENCRYPT_DATA] = fingerprintEncryptData
@@ -2129,7 +2127,6 @@ fun Context.jsonStringToPreference(jsonString: String) {
 //        map[APP_LOCK_ENABLE]?.let { aafPinLockEnable = it as? Boolean ?: aafPinLockEnable }
         map[LINE_SPACING_SCALE_FACTOR]?.let { lineSpacingScaleFactor = (it as? Double)?.toFloat() ?: lineSpacingScaleFactor }
         map[SETTING_THUMBNAIL_SIZE]?.let { settingThumbnailSize = (it as? Double)?.toFloat() ?: settingThumbnailSize }
-        map[SETTING_CALENDAR_FONT_SCALE]?.let { settingCalendarFontScale = (it as? Double)?.toFloat() ?: settingCalendarFontScale }
         map[SETTING_BOLD_STYLE]?.let { boldStyleEnable = it as? Boolean ?: boldStyleEnable }
 //        map[SETTING_FINGERPRINT_LOCK]?.let { fingerprintLockEnable = it as? Boolean ?: fingerprintLockEnable }
 //        map[FINGERPRINT_ENCRYPT_DATA]?.let { fingerprintEncryptData = it as? String ?: fingerprintEncryptData }

@@ -51,13 +51,13 @@ The size of every variable text comes from one value, `config.settingFontSizeSp`
 
 | Item | Value | Defined by |
 | --- | --- | --- |
-| Preference key | `SETTING_FONT_SIZE_SP = "font_size_sp"` (legacy SharedPreferences, Float, sp) | `helper/Constants.kt:661` |
-| Range, step and default constants | `FONT_SIZE_SP_MIN = 10.0F`, `FONT_SIZE_SP_MAX = 35.0F`, `FONT_SIZE_SP_STEP = 0.5F`, `FONT_SIZE_SP_DEFAULT = 15.0F` | `helper/Constants.kt:662-665` |
+| Preference key | `SETTING_FONT_SIZE_SP = "font_size_sp"` (legacy SharedPreferences, Float, sp) | `helper/Constants.kt:660` |
+| Range, step and default constants | `FONT_SIZE_SP_MIN = 10.0F`, `FONT_SIZE_SP_MAX = 35.0F`, `FONT_SIZE_SP_STEP = 0.5F`, `FONT_SIZE_SP_DEFAULT = 15.0F` | `helper/Constants.kt:661-664` |
 | Getter and setter | `Config.settingFontSizeSp: Float` | `helper/Config.kt:144-157` |
 | Value the getter returns when the key is absent | `FONT_SIZE_SP_DEFAULT` (15.0F, not written) | `helper/Config.kt:155` |
 | Value actually stored on first launch | `FONT_SIZE_SP_DEFAULT` (15.0F) | `utils/FontUtils.kt:81-86` (`checkFontSetting` → `initDefaultFontSetting`) |
 | First value shown in the setting card | `15.0 sp` | `presentation/settings/components/FontSettingCard.kt:308,335` |
-| Legacy key (rollback guard) | `SETTING_FONT_SIZE = "font_size"` (legacy SharedPreferences, Float, px) | `helper/Constants.kt:658` |
+| Legacy key (rollback guard) | `SETTING_FONT_SIZE = "font_size"` (legacy SharedPreferences, Float, px) | `helper/Constants.kt:657` |
 
 On first launch, `FontUtils.checkFontSetting()` (`activities/DiaryMainActivity.kt:392`) writes `font_size_sp = 15.0F` when neither `font_size_sp` nor the legacy `font_size` is stored, and when only the legacy `font_size` is stored (an upgrade) it reads `config.settingFontSizeSp` so that the lazy migration of [2.4](#24-legacy-px-key-and-lazy-migration) runs. The legacy px value is therefore never overwritten with the default. `initNanumPenFontSetting` was removed in this change.
 
@@ -71,7 +71,7 @@ The **global font size** card `FontSize` (`presentation/settings/components/Font
 | Unit and step | 0.5 sp per tap of the − / + `IconButton` (`FONT_SIZE_SP_STEP`, no slider) | `FontSettingCard.kt:318-360` |
 | Stored value | the sp value as it is (`ctx.config.settingFontSizeSp = newSp`) — no px round trip | `FontSettingCard.kt:321,345` |
 | Display | `currentSp = fontSize` formatted as `%.1f sp` | `FontSettingCard.kt:308,335` |
-| Screen state | `SettingsViewModel._fontSize: MutableStateFlow<Float>` (sp) | `presentation/settings/SettingsViewModel.kt:132-137` |
+| Screen state | `SettingsViewModel._fontSize: MutableStateFlow<Float>` (sp) | `presentation/settings/SettingsViewModel.kt:131-136` |
 
 `SettingsFontFragment` calls `setFontsStyle()` (the typeface) and `settingsViewModel.setFontSize(fontSizeSp)` from the card callback (`fragments/SettingsFontFragment.kt:170-183`).
 
@@ -91,13 +91,13 @@ The `config.settingFontSizeSp` getter (`helper/Config.kt:144-157`) migrates once
 
 - `scaledDensity` is `resources.displayMetrics.scaledDensity` (density × fontScale — the inverse of `spToPixelFloatValue`), falling back to `density`, then `1`, when the reading is missing or non-positive (`Config.kt:196-201`).
 - The setter stores `FontSizeSpMath.coerceSp(value)` under `font_size_sp` (`Config.kt:157`).
-- **The rollback guard `config.settingFontSize`** (`Config.kt:128-133`): its getter returns the stored `font_size` px when present, otherwise `spToPixelFloatValue(settingFontSizeSp)`. Its setter writes px to `font_size` and removes `font_size_sp`, so the next `settingFontSizeSp` read migrates the new px value again. The only reader of this getter in the app code is the backup export (`extensions/Context.kt:2033`).
+- **The rollback guard `config.settingFontSize`** (`Config.kt:128-133`): its getter returns the stored `font_size` px when present, otherwise `spToPixelFloatValue(settingFontSizeSp)`. Its setter writes px to `font_size` and removes `font_size_sp`, so the next `settingFontSizeSp` read migrates the new px value again. The only reader of this getter in the app code is the backup export (`extensions/Context.kt:2032`).
 - `FontSizeSpMath` (`helper/FontSizeSpMath.kt`) exposes `legacyPxToSp`, `normalizeSp` and `coerceSp` without any Android type, verified by the JVM test `app/src/test/java/me/blog/korn123/easydiary/helper/FontSizeSpMathTest.kt`, and the instrumented test `app/src/androidTest/java/me/blog/korn123/easydiary/settings/FontSizePreferenceMigrationTest.kt` covers the preference migration (legacy px to sp, re-migration after a legacy backup restore, `font_size_sp` removed on a legacy setter write).
 
 ### 2.5 Backup and restore compatibility
 
-- **Export:** `Context.preferenceToJsonString()` (`extensions/Context.kt:2010`, font entries `:2032-2033`) exports both `font_size_sp` (sp) and the legacy `font_size` (px, for rollback).
-- **Restore:** `Context.jsonStringToPreference()` (`extensions/Context.kt:2106`, font entries `:2124-2127`) calls `Config.restoreFontSize(legacyPx, sp)` (`helper/Config.kt:168-189`).
+- **Export:** `Context.preferenceToJsonString()` (`extensions/Context.kt:2009`, font entries `:2031-2032`) exports both `font_size_sp` (sp) and the legacy `font_size` (px, for rollback).
+- **Restore:** `Context.jsonStringToPreference()` (`extensions/Context.kt:2104`, font entries `:2122-2125`) calls `Config.restoreFontSize(legacyPx, sp)` (`helper/Config.kt:168-189`).
   - A backup that carries `font_size_sp` → stores the value rounded to the 0.5 sp grid and clamped, and stores `font_size` beside it: the backup's px when present, otherwise `sp × scaledDensity` rounded to one decimal (for an older build).
   - A backup with only the legacy `font_size` (px) → stores that px under `font_size` and removes `font_size_sp`; the next `settingFontSizeSp` read migrates it with the same conversion as an upgrade.
   - A backup with neither key → leaves the current setting untouched.
@@ -106,29 +106,29 @@ The `config.settingFontSizeSp` getter (`helper/Config.kt:144-157`) migrates once
 
 ## 3. XML implementation rules: initTextSize
 
-`Context.initTextSize(viewGroup, fontSizeSp = config.settingFontSizeSp)` (`extensions/Context.kt:1884-1924`) walks a screen's ViewGroup depth-first and sets the size of its TextViews. XML screens call it from `EasyDiaryActivity.onResume()` (`activities/EasyDiaryActivity.kt:76`), `Fragment.updateFragmentUI()` (`extensions/Fragment.kt:24`), list adapter binds and the `onResume` of individual screens.
+`Context.initTextSize(viewGroup, fontSizeSp = config.settingFontSizeSp)` (`extensions/Context.kt:1883-1923`) walks a screen's ViewGroup depth-first and sets the size of its TextViews. XML screens call it from `EasyDiaryActivity.onResume()` (`activities/EasyDiaryActivity.kt:76`), `Fragment.updateFragmentUI()` (`extensions/Fragment.kt:24`), list adapter binds and the `onResume` of individual screens.
 
 ### 3.1 Traversal rules
 
 | View encountered | Handling |
 | --- | --- |
-| `FixedTextView` with `applyGlobalSize = true` (the default) | `fontSizeSp` sp as it is (`:1895`; the default is in `views/FixedTextView.kt:10-17`) |
+| `FixedTextView` with `applyGlobalSize = true` (the default) | `fontSizeSp` sp as it is (`:1894`; the default is in `views/FixedTextView.kt:10-17`) |
 | `FixedTextView` with `applyGlobalSize = false` | Left alone — the layout or style size stays fixed ([7.2](#72-xml-fixed-sizes)) |
-| `Button` | Left alone (`:1898`) — a button keeps its layout or theme size |
-| `TextView` with `tag == "tabTitle"` | Left alone (`:1901`) — `SymbolTabStrip` tabs apply `settingFontSizeSp × 0.7` sp themselves ([6.1](#61-policy-multipliers)) |
-| `TextView` whose text equals the `dashboard_title` string | Left alone (`:1902`) |
-| `TextView` with `id == contentsLength` or `locationLabel` | `fontSizeSp × CHIP_FONT_SIZE_RATIO` (0.85) sp (`:1904-1906`) — [6.1](#61-policy-multipliers) |
-| `TextView` with `id == symbolTextArrow` | Left alone (`:1909`) — the `10dp` `▼` arrow on the editor's symbol row |
-| `TextView` with `id == createdDate` | Left alone (`:1911`) — the gallery and postcard date stamp |
-| Any other `TextView` (plain `TextView`, `MyTextView`, `MyEditText`, `EditText`) | `fontSizeSp` sp (`:1913-1915`) |
-| `ViewGroup` | Descend into children and repeat the rules (`:1919-1920`) |
+| `Button` | Left alone (`:1897`) — a button keeps its layout or theme size |
+| `TextView` with `tag == "tabTitle"` | Left alone (`:1900`) — `SymbolTabStrip` tabs apply `settingFontSizeSp × 0.7` sp themselves ([6.1](#61-policy-multipliers)) |
+| `TextView` whose text equals the `dashboard_title` string | Left alone (`:1901`) |
+| `TextView` with `id == contentsLength` or `locationLabel` | `fontSizeSp × CHIP_FONT_SIZE_RATIO` (0.85) sp (`:1903-1905`) — [6.1](#61-policy-multipliers) |
+| `TextView` with `id == symbolTextArrow` | Left alone (`:1908`) — the `10dp` `▼` arrow on the editor's symbol row |
+| `TextView` with `id == createdDate` | Left alone (`:1910`) — the gallery and postcard date stamp |
+| Any other `TextView` (plain `TextView`, `MyTextView`, `MyEditText`, `EditText`) | `fontSizeSp` sp (`:1912-1914`) |
+| `ViewGroup` | Descend into children and repeat the rules (`:1918-1919`) |
 
-- Every `setTextSize` call uses `TypedValue.COMPLEX_UNIT_SP` (`:1895,1906,1914`).
+- Every `setTextSize` call uses `TypedValue.COMPLEX_UNIT_SP` (`:1894,1905,1913`).
 - Once `initTextSize` has run, the `android:textSize` a layout writes on a plain `TextView` or `MyTextView` is overwritten with `fontSizeSp`. For example the main toolbar chip `text_task_todo_chip` at `12sp` (`layout/activity_diary_main.xml:43`, `layout-land/activity_diary_main.xml:50`) and `text_alarm_days` at `16sp` in the schedule dialog (`layout/dialog_alarm.xml:41`; `fragments/SettingsScheduleFragment.kt:535` calls `initTextSize(root)`) take the configured size. The only XML sizes that stay fixed are the groups in [7.2](#72-xml-fixed-sizes).
 
 ### 3.2 Offset helper
 
-- **`Context.updateTextSize(viewGroup, context, addSizeSp: Float)`** (`:1860-1882`): applies `settingFontSizeSp + addSizeSp` sp. It does not skip `Button` and adds the same offset to every TextView. Its only caller is `PostcardActivity` — the font size `SeekBar` gives `addFontSizeSp = (progress − 20) × POSTCARD_FONT_SIZE_STEP_SP` (0.5 sp) (`activities/PostcardActivity.kt:164-165`), a **±10.0 sp** offset in 40 steps with `max=40, progress=20` (`layout/activity_postcard.xml:47-48`), applied again on `onResume` (`:204`).
+- **`Context.updateTextSize(viewGroup, context, addSizeSp: Float)`** (`:1859-1881`): applies `settingFontSizeSp + addSizeSp` sp. It does not skip `Button` and adds the same offset to every TextView. Its only caller is `PostcardActivity` — the font size `SeekBar` gives `addFontSizeSp = (progress − 20) × POSTCARD_FONT_SIZE_STEP_SP` (0.5 sp) (`activities/PostcardActivity.kt:164-165`), a **±10.0 sp** offset in 40 steps with `max=40, progress=20` (`layout/activity_postcard.xml:47-48`), applied again on `onResume` (`:204`).
 
 ## 4. Compose implementation rules: SimpleText
 
@@ -136,7 +136,7 @@ The `config.settingFontSizeSp` getter (`helper/Config.kt:144-157`) migrates once
 
 - `fontSize: Float = LocalContext.current.config.settingFontSizeSp` — it takes **sp** (`:28,68`).
 - It draws `TextUnit(fontSize, TextUnitType.Sp)` (`:42,82`). With no `toDp().toSp()` round trip, the device font scale applies directly.
-- `lineHeight = textUnit.value × lineSpacingScaleFactor` (`:56,96`). The default is `config.lineSpacingScaleFactor` (default 1.0F, `helper/Constants.kt:730-731`; setting range 0.2–1.8 in 0.1 steps, `FontSettingCard.kt:179-228`). A tag chip passes `lineSpacingScaleFactor = 1F` so it does not follow the card line spacing (`TagChip.kt:187`).
+- `lineHeight = textUnit.value × lineSpacingScaleFactor` (`:56,96`). The default is `config.lineSpacingScaleFactor` (default 1.0F, `helper/Constants.kt:728-729`; setting range 0.2–1.8 in 0.1 steps, `FontSettingCard.kt:179-228`). A tag chip passes `lineSpacingScaleFactor = 1F` so it does not follow the card line spacing (`TagChip.kt:187`).
 - `fontFamily` defaults to `FontUtils.getComposeFontFamily(context)` (`null` in inspection mode), `fontWeight` defaults to `FontWeight.Normal` and `alpha` to `1.0f`.
 
 Components that draw a Material3 `Text` or `BasicTextField` themselves pass `fontSize` on their own.
@@ -151,7 +151,7 @@ Note that `fontSize` is in sp. Converting it to px before passing it (`10.sp.toP
 
 ## 5. Immediate update of a setting change
 
-Changing the size in Settings stores `ctx.config.settingFontSizeSp = newSp` on the spot (`FontSettingCard.kt:321,345`). A font size change does not recreate activities (a backup restore sets `updatePreference` and reopens the screen from `EasyDiaryActivity.onResume` — `extensions/Context.kt:2200`, `activities/EasyDiaryActivity.kt:70-71` — which is different). Each screen reads the new value when it becomes active again and applies it to text already drawn (issue #480).
+Changing the size in Settings stores `ctx.config.settingFontSizeSp = newSp` on the spot (`FontSettingCard.kt:321,345`). A font size change does not recreate activities (a backup restore sets `updatePreference` and reopens the screen from `EasyDiaryActivity.onResume` — `extensions/Context.kt:2197`, `activities/EasyDiaryActivity.kt:70-71` — which is different). Each screen reads the new value when it becomes active again and applies it to text already drawn (issue #480).
 
 ### 5.1 Compose
 
@@ -163,7 +163,7 @@ Changing the size in Settings stores `ctx.config.settingFontSizeSp = newSp` on t
 ### 5.2 XML
 
 - **Across the app:** `EasyDiaryActivity.onResume()` runs `initTextSize`, `updateTextColors`, `updateAppViews` and `updateCardViewPolicy` on `getMainViewGroup()` (`R.id.main_holder` when present, otherwise `R.id.compose_view`) and applies the typeface again with `FontUtils.setFontsTypeface` (`activities/EasyDiaryActivity.kt:64-88`). `StatisticsActivity.applyUIConfig()` (`:173-186`) and `CustomizationActivity` (`:60`) run the same sequence directly.
-- **Fragments and dialogs:** `Fragment.updateFragmentUI()` calls `initTextSize` (`extensions/Fragment.kt:20-30`). The reading screen's `PlaceholderFragment` refreshes the chips in `onResume` with `tagChipFontState.update()` and the XML in `setFontsSize()` with `initTextSize(rootView)` (`activities/DiaryReadingActivity.kt:1190-1193`, `:1593-1596`). `Context.updateAlertDialog` calls `initTextSize` on the message layout (`extensions/Context.kt:1433`); a customView dialog has its caller do it (`fragments/SettingsScheduleFragment.kt:535`, `fragments/BackupPasswordDialogs.kt:90,232`, `presentation/dday/DDayDialog.kt:84`, `fragments/SettingsLocalBackupFragment.kt:721`, `fragments/SettingsGMSBackupFragment.kt:879`).
+- **Fragments and dialogs:** `Fragment.updateFragmentUI()` calls `initTextSize` (`extensions/Fragment.kt:20-30`). The reading screen's `PlaceholderFragment` refreshes the chips in `onResume` with `tagChipFontState.update()` and the XML in `setFontsSize()` with `initTextSize(rootView)` (`activities/DiaryReadingActivity.kt:1190-1193`, `:1593-1596`). `Context.updateAlertDialog` calls `initTextSize` on the message layout (`extensions/Context.kt:1432`); a customView dialog has its caller do it (`fragments/SettingsScheduleFragment.kt:535`, `fragments/BackupPasswordDialogs.kt:90,232`, `presentation/dday/DDayDialog.kt:84`, `fragments/SettingsLocalBackupFragment.kt:721`, `fragments/SettingsGMSBackupFragment.kt:879`).
 - **List cards:** `DiaryMainItemAdapter.bindTo` (`:223-225`), `DiaryDashboardItemAdapter.bindData` (`:83-85`), `TimelineItemAdapter` (`:92`), `DiaryCalendarItemAdapter` (`:88`), `TimelineItemCard` (`:89`) and `LegacyDiaryItemCard` (`LegacyItemCard.kt:136`, given the parent Compose state's `fontSize`) apply the size on every bind, and the reading screen reapplies it whenever the contents change, such as after a decryption.
 - When the main list rebinds its cards, `DiaryMainActivity` calls `applyMarkDownPolicy` again (`DiaryMainItemAdapter.kt:265`), so the code size of Markdown contents in the cards also takes the new setting.
 
@@ -175,7 +175,7 @@ The places that multiply the global setting or add an offset to it are exactly t
 
 | Target | Multiplier | Defined by | Note |
 | --- | --- | --- | --- |
-| Tag chip, location chip, character-count chip (`TagChip`, XML `contentsLength` and `locationLabel`) | ×0.85 | `CHIP_FONT_SIZE_RATIO = 0.85F` (`helper/Constants.kt:641`), `TagChip.kt:139`, `Context.kt:1906` | PR #575. Compose and XML read the one constant. The chip line height is fixed at `lineSpacingScaleFactor = 1F` |
+| Tag chip, location chip, character-count chip (`TagChip`, XML `contentsLength` and `locationLabel`) | ×0.85 | `CHIP_FONT_SIZE_RATIO = 0.85F` (`helper/Constants.kt:641`), `TagChip.kt:139`, `Context.kt:1905` | PR #575. Compose and XML read the one constant. The chip line height is fixed at `lineSpacingScaleFactor = 1F` |
 | Symbol picker tab title (`SymbolTabStrip`) | ×0.7 | `TAB_TEXT_SIZE_RATIO = 0.7f` (`views/SymbolTabStrip.kt:124,272`) | Excluded from `initTextSize` by `tag == "tabTitle"`; the tab `TextView` calls `setTextSize(SP)` itself |
 | Small toolbar title and subtitle (`EasyDiaryActionBar`) | ×1.1 and ×0.9 | inline (`TopAppBar.kt:78,100`) | Multiplied onto `settingFontSizeSp` sp |
 | Large toolbar title and subtitle (`EasyDiaryLargeActionBar`) | Title ×1.2 (with subtitle) or ×1.3 (no subtitle); subtitle ×0.9 | inline (`TopAppBar.kt:180,202`) | Same method |
@@ -249,7 +249,7 @@ An XML size that does not follow the setting comes from one of four sources only
 
 ## 8. Markdown (Markwon) font sizes
 
-With `config.enableMarkdown` on, diary contents (main list cards, dashboard cards, timeline, calendar, reading screen, postcard) are drawn by Markwon 4.6.2 (`gradle/libs.versions.toml:45`) through `Context.applyMarkDownPolicy(contentsView, contents, ...)` (`extensions/Context.kt:2654`). Their sizes are decided in one place, the `codeBlockTheme` plugin inside that function (`:2691-2704`), together with the `fontSizeSp` sp already applied to the TextView before the call.
+With `config.enableMarkdown` on, diary contents (main list cards, dashboard cards, timeline, calendar, reading screen, postcard) are drawn by Markwon 4.6.2 (`gradle/libs.versions.toml:45`) through `Context.applyMarkDownPolicy(contentsView, contents, ...)` (`extensions/Context.kt:2651`). Their sizes are decided in one place, the `codeBlockTheme` plugin inside that function (`:2688-2701`), together with the `fontSizeSp` sp already applied to the TextView before the call.
 
 ### 8.1 Heading multipliers
 
@@ -262,23 +262,23 @@ With `config.enableMarkdown` on, diary contents (main list cards, dashboard card
 | H5 `#####` | 0.83 | 12.45 sp | 0.83 |
 | H6 `######` | 0.67 | 10.05 sp | 0.67 |
 
-- `headingTextSizeMultipliers(floatArrayOf(1.3F, 1.2F, 1.1F, 1.0F, .83F, .67F))` (`extensions/Context.kt:2695`) replaces the Markwon defaults (the HTML spec ratios 2.0 / 1.5 / 1.17 / 1.0 / 0.83 / 0.67). Only H1–H3 are lowered for the app.
+- `headingTextSizeMultipliers(floatArrayOf(1.3F, 1.2F, 1.1F, 1.0F, .83F, .67F))` (`extensions/Context.kt:2692`) replaces the Markwon defaults (the HTML spec ratios 2.0 / 1.5 / 1.17 / 1.0 / 0.83 / 0.67). Only H1–H3 are lowered for the app.
 - Markwon's `HeadingSpan` multiplies the TextView's current text size by this factor each time it draws (`MarkwonTheme.applyHeadingTextStyle`: `paint.setTextSize(paint.getTextSize() * multiplier)`). Headings therefore inherit the `fontSizeSp` sp applied to the TextView and follow the device font scale with it.
 - No heading typeface is set, so headings are drawn fake-bold (`headingTypeface` is not passed).
-- `headingBreakHeight(0)` (`:2696`) removes the rule Markwon's default 1dp would draw below H1 and H2.
+- `headingBreakHeight(0)` (`:2693`) removes the rule Markwon's default 1dp would draw below H1 and H2.
 
 ### 8.2 Code sizes
 
-- `codeTextSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp * 0.8F, resources.displayMetrics).toInt()` (`:2685-2690`) is computed once and given to both the code block `codeBlockTextSize(codeTextSizePx)` (`:2697`) and inline code `codeTextSize(codeTextSizePx)` (`:2703`). It converts 80% of the sp setting in the sp unit and drops the fraction with `.toInt()` into an **integer px**. At 15sp on a density-3, fontScale-1.0 screen that is 12sp → 36px, and at fontScale 1.3 it is 15.6sp → 46px, following the system scale.
-- Code uses the app typeface through `FontUtils.getCommonTypeface(...)`, not a monospace font (`:2701`). Inline code is `Color.BLACK` on `0x9FFFCC80` (`:2700,2702`); a code block is `config.textColor` on `config.backgroundColor.darkenColor()` (`:2698,2699`).
+- `codeTextSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp * 0.8F, resources.displayMetrics).toInt()` (`:2682-2687`) is computed once and given to both the code block `codeBlockTextSize(codeTextSizePx)` (`:2694`) and inline code `codeTextSize(codeTextSizePx)` (`:2700`). It converts 80% of the sp setting in the sp unit and drops the fraction with `.toInt()` into an **integer px**. At 15sp on a density-3, fontScale-1.0 screen that is 12sp → 36px, and at fontScale 1.3 it is 15.6sp → 46px, following the system scale.
+- Code uses the app typeface through `FontUtils.getCommonTypeface(...)`, not a monospace font (`:2698`). Inline code is `Color.BLACK` on `0x9FFFCC80` (`:2697,2699`); a code block is `config.textColor` on `config.backgroundColor.darkenColor()` (`:2695,2696`).
 - Markwon's `CodeSpan` and `CodeBlockSpan` write this absolute px with `paint.setTextSize(codeTextSize)`. Unlike headings they do not follow a later TextView size change: they take a new `config.settingFontSizeSp` only when `applyMarkDownPolicy` builds Markwon again (a list card rebind, or the reading screen putting its contents in again).
 
 ### 8.3 Inheritance and order of application
 
-- **Body, tables, quotes, lists and links:** Markwon's table plugin (`:2718-2732`: 1dp border, 6dp cell padding, header row background primary at 50/255), quotes, list bullets and links set no text size and use the TextView's size as it is — the `fontSizeSp` sp set by `initTextSize`.
+- **Body, tables, quotes, lists and links:** Markwon's table plugin (`:2715-2729`: 1dp border, 6dp cell padding, header row background primary at 50/255), quotes, list bullets and links set no text size and use the TextView's size as it is — the `fontSizeSp` sp set by `initTextSize`.
 - **Headings:** a relative multiplier, so headings follow the TextView's final size whatever the order of `applyMarkDownPolicy` and `initTextSize`. `DiaryMainItemAdapter` and `DiaryDashboardItemAdapter` call `initTextSize` first, while `TimelineItemAdapter` (`:87-92`) and `DiaryCalendarItemAdapter` (`:59-88`) call `applyMarkDownPolicy` first; the result is the same.
 - **Code:** bound to the `config.settingFontSizeSp` of the moment it is applied, so it is sensitive to order and reapplication. On `onResume` the reading screen reruns only `initTextSize(rootView)` (`DiaryReadingActivity.kt:1594`), so headings take the new size at once while the code size changes when `storedContents` differs and `applyMarkDownPolicy` runs again (`:1472-1484`).
-- The `isRecyclerItem = true` path (list cards) uses the same `codeBlockTheme` and differs only in the movement and link plugins (`:2736-2766`).
+- The `isRecyclerItem = true` path (list cards) uses the same `codeBlockTheme` and differs only in the movement and link plugins (`:2733-2763`).
 
 ### 8.4 Other Markwon call sites
 
@@ -286,7 +286,7 @@ The two places outside diary contents that use Markwon do not use `codeBlockThem
 
 - **Settings manual viewer `MarkDownViewerScreen`** (`presentation/markdown/components/MarkDownViewerScreen.kt:143-170`): a plain `TextView` without `setTextSize` (Android default 14sp, following the device font scale) and `Markwon.builder(...)` with no theme, so headings take the Markwon defaults (2.0 / 1.5 / 1.17 / 1.0 / 0.83 / 0.67) and code the default 0.87 ratio. It does not follow the app font or font size setting. `MarkDownViewerActivity` (`presentation/markdown/MarkDownViewerActivity.kt`) opens the settings manual and the FAQ and privacy documents in it.
 - **Home widget `DiaryMainWidgetFactory.mMarkwon`** (`widgets/DiaryMainWidgetFactory.kt:49-77`): the default theme with spans only for bold, italic and list bullets. Markwon's default heading multipliers apply on top of the widget TextView's fixed sizes (16, 13 and 11sp).
-- `Context.parsedMarkdownString` (`extensions/Context.kt:2953`) converts a string with a plain, theme-less Markwon and nothing calls it at the baseline commit.
+- `Context.parsedMarkdownString` (`extensions/Context.kt:2950`) converts a string with a plain, theme-less Markwon and nothing calls it at the baseline commit.
 
 ## 9. Rules for new UI text
 
@@ -303,8 +303,8 @@ The items below are inconsistencies verified at the baseline commit and are not 
 
 - **Scattered inline multipliers:** toolbar `1.1f / 0.9F / 1.2F / 1.3F` (`TopAppBar.kt:78,100,180,202`), `SymbolTabStrip` `TAB_TEXT_SIZE_RATIO = 0.7f` (`:272`), `DDayCard` `0.70F` (`:237`) and `TreeComponent` `0.8f` (`:488,498`) each live in their own file. The 0.7 of `SymbolTabStrip` sits outside `Constants.kt`.
 - **Sizes that look fixed in the layout but are overwritten:** `text_task_todo_chip` 12sp (`activity_diary_main.xml:43` and land) and `dialog_alarm.xml` `text_alarm_days` 16sp (`:41`) become `fontSizeSp` as soon as `initTextSize` runs. Reading only the layout makes them look fixed.
-- **Buttons in `Context.updateTextSize`:** `updateTextSize` does not skip `Button` and adds the same sp to every text (`:1860-1882`).
-- **Settings keys kept for backup:** `Config.settingCalendarFontScale` (`Config.kt:219-221`) is read by no screen but is read and written by the backup export and restore (`Context.kt:2038,2132`). The legacy `Config.settingFontSize` getter is read only by the backup export (`Context.kt:2033`).
+- **Buttons in `Context.updateTextSize`:** `updateTextSize` does not skip `Button` and adds the same sp to every text (`:1859-1881`).
+- **Settings keys kept for backup:** The legacy `Config.settingFontSize` getter is read only by the backup export (`Context.kt:2032`).
 - **Screen text left at fixed sizes:** empty-list message 16sp (`TimelineScreen.kt:157`, `TreeComponent.kt:196`), `DDayCard` ADD label 15sp (`DDayCard.kt:236`), `DDayCardFlow` toggle 15sp (`DDayCardFlow.kt:221`), `CalendarContent` day 11sp, "+N" 8sp and diary label 10sp (`CalendarContent.kt:628,639,177`), `AlarmSettingCard` time 44sp (`:154`), `WritingStreakCard` title 17sp, month 9sp and day number 8sp (`:510,522-523`), and the lock screens at 16dp / 14dp (`PinLockScreen.kt:172,215,364`, `FingerprintLockScreen.kt:66,84`) are each defined on their own.
 - **Manual viewer and widget using Markwon defaults:** `MarkDownViewerScreen` does not follow the app font or size setting (Android default 14sp, Markwon default heading multipliers 2.0 / 1.5 / 1.17), and the widget Markwon also uses the default heading multipliers.
 - **Export, fast scroll and page indicator:** `DiaryPdfExporter` fixes pt sizes (12 / 17 / 9.5 / 8, `:36-41`), the fast scroll bubble defaults to 32sp (`FastScrollRecyclerView.kt:82,555`), and the `FigureIndicatorView` page indicator is fixed at 12sp (`FigureIndicatorView.kt:58`).

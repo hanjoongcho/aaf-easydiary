@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">Affiche les jours écoulés depuis la rédaction de l\'entrée sous forme de badge D-Day en haut à gauche de la carte.</string>
     <string name="google_drive_account_sign_out_title">Réinitialiser le compte lié à Google Drive</string>
     <string name="google_drive_account_sign_out_description">Supprimer les informations du jeton publiées par Easy Diary en utilisant le compte lié à Google Drive.</string>
-    <string name="calendar_font_scale_title">Définir la taille de la police du calendrier</string>
-    <string name="calendar_font_scale_description">Met à l\'échelle la taille de la police à l\'intérieur du calendrier en fonction de la taille de police globale définie.</string>
-    <string name="calendar_font_scale_disable">Ne pas utiliser</string>
-    <string name="calendar_font_scale_factor">Taille globale de la police x %.1f</string>
     <string name="dashboard_title_lifetime">Temps de conservation</string>
     <string name="dashboard_title_last_month">Mois dernier</string>
     <string name="dashboard_title_last_week">Semaine dernière</string>

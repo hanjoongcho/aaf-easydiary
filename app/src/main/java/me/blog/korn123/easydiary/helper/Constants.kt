@@ -640,7 +640,6 @@ const val THUMBNAIL_BACKGROUND_ALPHA = 170
  */
 const val CHIP_FONT_SIZE_RATIO = 0.85F
 const val THUMBNAIL_SIZE_DEFAULT_DP = 50
-const val DEFAULT_CALENDAR_FONT_SCALE = -1F
 
 const val POSTCARD_BG_COLOR = "postcard_bg_color"
 const val POSTCARD_TEXT_COLOR = "postcard_text_color"
@@ -663,7 +662,6 @@ const val FONT_SIZE_SP_MIN = 10.0F
 const val FONT_SIZE_SP_MAX = 35.0F
 const val FONT_SIZE_SP_STEP = 0.5F
 const val FONT_SIZE_SP_DEFAULT = 15.0F
-const val SETTING_CALENDAR_FONT_SCALE = "setting_calendar_font_scale"
 const val SETTING_FONT_NAME = "font_setting"
 const val SETTING_THUMBNAIL_SIZE = "thumbnail_size"
 const val SETTING_BOLD_STYLE = "setting_bold_style"
