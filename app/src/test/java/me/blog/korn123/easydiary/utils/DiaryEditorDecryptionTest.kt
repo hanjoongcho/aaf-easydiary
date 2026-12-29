@@ -11,9 +11,9 @@ import org.junit.Test
  * Unit tests for the pass the diary editor decrypts a loaded entry with (Play Console crash of v1.4.364).
  *
  * `BaseDiaryEditingActivity.initData` used to call `JasyptUtils.decrypt` whenever the editor intent carried a
- * PIN, and the draft `checkTemporaryDiary` offers to restore is stored in plain text with `isEncrypt = false`
- * even for an encrypted entry. Restoring such a draft threw `IllegalArgumentException: Illegal base64 character
- * 20` on its first space and crashed the editor.
+ * PIN. A draft written before drafts were encrypted is stored in plain text with `isEncrypt = false` even for
+ * an encrypted entry, and restoring such a draft threw `IllegalArgumentException: Illegal base64 character 20`
+ * on its first space and crashed the editor. Drafts written now are encrypted (`DiaryDraftEncryptionTest`).
  */
 class DiaryEditorDecryptionTest {
     private val pin = "123456"
@@ -33,7 +33,7 @@ class DiaryEditorDecryptionTest {
     }
 
     @Test
-    fun `the draft of an encrypted entry is shown as the plain text the editor stored`() {
+    fun `an old plain draft of an encrypted entry is shown as the plain text the editor stored`() {
         val draft =
             DiaryDraftSnapshot(title = "shopping list for today", contents = "milk and eggs")
                 .toDiary(originDiaryId = 7L)
