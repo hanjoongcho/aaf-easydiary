@@ -897,6 +897,17 @@
         Restauration : avis de planification conservés
     </string>
 
+    <string name="release_366">
+        v1.4.366.202612290 / 2026.12.29\n
+        Police : suit l\'échelle système (sp) ; ancien réglage migré\n
+        Symboles : icônes absentes vides ; scintillement corrigé\n
+        Paramètres : cartes défilent sous la barre du bas\n
+        Alarmes : reprogrammation fiable après redémarrage\n
+        Journal chiffré : crash brouillon corrigé ; brouillons chiffrés\n
+        Éditeur : défilement corrigé (garder / fin)\n
+        Panneau : boutons réordonnés, Calendrier toujours affiché
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

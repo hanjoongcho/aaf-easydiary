@@ -84,7 +84,7 @@ configure<ApplicationExtension> {
         // F-Droid 의 checkupdates 봇은 이 파일에 적힌 versionCode/versionName 리터럴을 읽는다.
         // 변수로 빼면 버전을 파싱하지 못해 MR 이 생성되지 않으므로 이 두 줄은 리터럴로 유지한다.
         versionCode = 366
-        versionName = "1.4.366.202612xx0"
+        versionName = "1.4.366.202612290"
         buildConfigField("String", "GIT_COMMIT_HASH", "\"$gitCommitHash\"")
         buildConfigField("String", "GIT_COMMIT_TITLE", "\"$gitCommitTitle\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

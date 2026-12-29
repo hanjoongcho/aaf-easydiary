@@ -1,0 +1,7 @@
+Schriftgröße folgt System (sp), alte Größe migriert
+Symbole: fehlende Icons leer, Kalenderflackern behoben
+Einstellungen: Karten scrollen hinter untere Leiste
+Alarme: stabilere Neuplanung nach Neustart
+Verschlüsselt: Entwurf-Absturz behoben, Entwürfe verschlüsselt
+Editor: Scrollposition korrigiert (an: Stelle, aus: Ende)
+Haupt-Sheet: Knopfreihenfolge neu, Kalender immer sichtbar

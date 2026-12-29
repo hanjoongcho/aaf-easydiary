@@ -897,6 +897,17 @@
         Restaurar: avisos de horarios permanecen tras restaurar
     </string>
 
+    <string name="release_366">
+        v1.4.366.202612290 / 2026.12.29\n
+        Fuente: sigue escala del sistema (sp), ajuste migra\n
+        Símbolos: iconos faltantes vacíos; parpadeo corregido\n
+        Ajustes: tarjetas se desplazan tras barra de abajo\n
+        Alarmas: reprogramación más fiable tras reiniciar\n
+        Diario cifrado: crash de borrador corregido; borradores cifrados\n
+        Editor: desplazamiento corregido (mantener / al final)\n
+        Panel: botones reordenados, Calendario siempre visible
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -1,0 +1,7 @@
+Police : suit l'échelle système (sp) ; ancien réglage migré
+Symboles : icônes absentes vides ; scintillement corrigé
+Paramètres : cartes défilent sous la barre du bas
+Alarmes : reprogrammation fiable après redémarrage
+Journal chiffré : crash brouillon corrigé ; brouillons chiffrés
+Éditeur : défilement corrigé (garder / fin)
+Panneau : boutons réordonnés, Calendrier toujours affiché

@@ -1,0 +1,7 @@
+Fuente: sigue escala del sistema (sp), ajuste migra
+Símbolos: iconos faltantes vacíos; parpadeo corregido
+Ajustes: tarjetas se desplazan tras barra de abajo
+Alarmas: reprogramación más fiable tras reiniciar
+Diario cifrado: crash de borrador corregido; borradores cifrados
+Editor: desplazamiento corregido (mantener / al final)
+Panel: botones reordenados, Calendario siempre visible

@@ -1,0 +1,7 @@
+Carattere: segue la scala di sistema (sp); vecchio valore migra
+Simboli: icone mancanti vuote; sfarfallio corretto
+Impostazioni: schede scorrono dietro barra inferiore
+Sveglie: riprogrammazione più stabile dopo il riavvio
+Diario criptato: crash bozza corretto; bozze criptate
+Editor: scorrimento corretto (mantieni / fine)
+Pannello: pulsanti riordinati, Calendario sempre visibile
