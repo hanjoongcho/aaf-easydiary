@@ -25,6 +25,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.SettingsActivity
 import me.blog.korn123.easydiary.databinding.FragmentSettingsAppInfoBinding
 import me.blog.korn123.easydiary.enums.Launcher
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isFossFlavor
 import me.blog.korn123.easydiary.extensions.makeToast
@@ -65,6 +66,9 @@ class SettingsAppInfoFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        // The cards scroll under the translucent bottom navigation bar and stop above it at the end, the way the diary
+        // reading body does; the scroll view keeps clipToPadding="false" for that.
+        binding.root.applyBottomNavigationPadding()
         bindEvent()
         updateFragmentUI(binding.root)
         initPreference()

@@ -33,6 +33,7 @@ import me.blog.korn123.easydiary.activities.SettingsActivity
 import me.blog.korn123.easydiary.adapters.FontItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsFontBinding
 import me.blog.korn123.easydiary.enums.DialogMode
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getBaseName
 import me.blog.korn123.easydiary.extensions.getExtension
@@ -121,6 +122,9 @@ class SettingsFontFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        // The cards scroll under the translucent bottom navigation bar and stop above it at the end, the way the diary
+        // reading body does; the scroll view keeps clipToPadding="false" for that.
+        binding.root.applyBottomNavigationPadding()
         progressContainer = (requireActivity() as BaseSettingsActivity).getProgressContainer()
         updateFragmentUI(binding.root)
 

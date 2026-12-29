@@ -51,6 +51,7 @@ import me.blog.korn123.easydiary.databinding.FragmentSettingsScheduleBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.addBit
 import me.blog.korn123.easydiary.extensions.alarmRepository
+import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyColorFilter
 import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.canScheduleExactAlarms
@@ -148,6 +149,9 @@ class SettingsScheduleFragment : Fragment() {
         savedInstanceState: Bundle?,
     ) {
         super.onViewCreated(view, savedInstanceState)
+        // The cards scroll under the translucent bottom navigation bar and stop above it at the end, the way the diary
+        // reading body does; the scroll view keeps clipToPadding="false" for that.
+        binding.root.applyBottomNavigationPadding()
         updateFragmentUI(binding.root)
         isExactAlarmPermissionGranted = currentActivity.canScheduleExactAlarms()
         isNotificationPermissionGranted = currentActivity.canPostNotifications()
