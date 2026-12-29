@@ -20,7 +20,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.MotionEvent
 import android.view.View
-import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.AdapterView
@@ -75,11 +75,13 @@ import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
+import me.blog.korn123.easydiary.extensions.topInScrollContent
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_MONDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SUNDAY
 import me.blog.korn123.easydiary.helper.CAPTURE_CAMERA_FILE_NAME
 import me.blog.korn123.easydiary.helper.DIARY_ATTACH_PHOTO_INDEX
+import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_BODY_OFFSET
 import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_SCROLL_Y
 import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_PHOTO_DIRECTORY
@@ -242,6 +244,8 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         private set
 
     private var locationLookupJob: Job? = null
+    private var entryScrollLayoutListener: ViewTreeObserver.OnGlobalLayoutListener? = null
+    private var entryScrollTimeout: Runnable? = null
 
     /***************************************************************************************************
      *   Draft autosave (issue #261)
@@ -1198,13 +1202,9 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
 
         if (config.holdPositionEnterEditScreen) {
-            binding.partialEditContents.contentsContainer.post {
-                binding.partialEditContents.contentsContainer.scrollY =
-                    intent.getIntExtra(DIARY_CONTENTS_SCROLL_Y, 0) -
-                    (binding.partialEditContents.feelingSymbolButton.parent.parent as ViewGroup).measuredHeight
-            }
+            holdContentsPositionFromReading()
         } else {
-            binding.partialEditContents.diaryContents.requestFocus()
+            moveToContentsEnd()
         }
 
         diary.photoUris.let {
@@ -1237,6 +1237,97 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                 binding.partialEditContents.locationLabel.text = it.address
             } ?: requestLocationInfo()
         }
+    }
+
+    /**
+     * Holds the reading position the reading screen handed over when 'hold position' is on.
+     *
+     * The reading screen passes the signed distance from the top of the body text to the top of its viewport
+     * ([DIARY_CONTENTS_BODY_OFFSET]); the editor places the body at that offset from its own body top, so the
+     * different headers of the two screens (weather icon, photos and info cards vs. symbol, title and date) do not
+     * shift the body. The scroll is applied on the first layout in which the body and the viewport are measured:
+     * a ScrollView clamps a scroll to 0 while its child has no height yet, which is why the old
+     * `contentsContainer.post` always ended at the top. Nothing requests focus here, so the keyboard stays closed.
+     */
+    private fun holdContentsPositionFromReading() {
+        val scrollView = binding.partialEditContents.contentsContainer
+        val body = binding.partialEditContents.diaryContents
+        val bodyOffset = intent?.getIntExtra(DIARY_CONTENTS_BODY_OFFSET, 0) ?: 0
+        val hasBodyOffset = intent?.hasExtra(DIARY_CONTENTS_BODY_OFFSET) == true
+        val legacyScrollY = intent?.getIntExtra(DIARY_CONTENTS_SCROLL_Y, 0) ?: 0
+
+        clearEntryScrollCallback()
+        val listener =
+            object : ViewTreeObserver.OnGlobalLayoutListener {
+                override fun onGlobalLayout() {
+                    if (body.height == 0 || scrollView.height == 0) return
+                    val target =
+                        if (hasBodyOffset) {
+                            body.topInScrollContent() + bodyOffset
+                        } else {
+                            // Callers that passed only the reading scrollY (kept for compatibility)
+                            legacyScrollY
+                        }
+                    scrollView.scrollTo(0, target.coerceIn(0, scrollView.maxScrollY()))
+                    clearEntryScrollCallback()
+                }
+            }
+        entryScrollLayoutListener = listener
+        scrollView.viewTreeObserver.addOnGlobalLayoutListener(listener)
+        scheduleEntryScrollTimeout(scrollView)
+    }
+
+    /**
+     * Opens the editor at the end of the body when 'hold position' is off, as the setting describes.
+     *
+     * The body takes the focus (so the keyboard opens as before) and the cursor goes to the end of the text. The
+     * scroll runs on layout, and again when the viewport changes height for the keyboard, so the end of the body
+     * stays at the bottom of the screen once the keyboard is up. It then stops, leaving later scrolling to the user;
+     * a short timeout bounds the wait when no keyboard appears (e.g. a hardware keyboard).
+     */
+    private fun moveToContentsEnd() {
+        val scrollView = binding.partialEditContents.contentsContainer
+        val body = binding.partialEditContents.diaryContents
+        body.requestFocus()
+        body.setSelection(body.text?.length ?: 0)
+
+        clearEntryScrollCallback()
+        val listener =
+            object : ViewTreeObserver.OnGlobalLayoutListener {
+                private var firstViewportHeight = 0
+
+                override fun onGlobalLayout() {
+                    if (body.height == 0 || scrollView.height == 0) return
+                    scrollView.scrollTo(0, scrollView.maxScrollY())
+                    if (firstViewportHeight == 0) {
+                        firstViewportHeight = scrollView.height
+                    } else if (scrollView.height != firstViewportHeight) {
+                        clearEntryScrollCallback()
+                    }
+                }
+            }
+        entryScrollLayoutListener = listener
+        scrollView.viewTreeObserver.addOnGlobalLayoutListener(listener)
+        scheduleEntryScrollTimeout(scrollView)
+    }
+
+    private fun ScrollView.maxScrollY(): Int {
+        val child = getChildAt(0) ?: return 0
+        return (child.height - height + paddingTop + paddingBottom).coerceAtLeast(0)
+    }
+
+    private fun scheduleEntryScrollTimeout(scrollView: ScrollView) {
+        val timeout = Runnable { clearEntryScrollCallback() }
+        entryScrollTimeout = timeout
+        scrollView.postDelayed(timeout, ENTRY_SCROLL_TIMEOUT_MILLIS)
+    }
+
+    private fun clearEntryScrollCallback() {
+        val scrollView = binding.partialEditContents.contentsContainer
+        entryScrollLayoutListener?.let { scrollView.viewTreeObserver.removeOnGlobalLayoutListener(it) }
+        entryScrollLayoutListener = null
+        entryScrollTimeout?.let { scrollView.removeCallbacks(it) }
+        entryScrollTimeout = null
     }
 
     /***************************************************************************************************
@@ -1391,5 +1482,10 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
             { _, _ -> },
             DialogMode.INFO,
         )
+    }
+
+    companion object {
+        /** How long the entry scroll keeps re-applying while waiting for the viewport to settle. */
+        private const val ENTRY_SCROLL_TIMEOUT_MILLIS = 1500L
     }
 }

@@ -596,6 +596,15 @@ const val DIARY_SEQUENCE = "diary_sequence"
 const val SELECTED_SEARCH_QUERY = "selected_search_query"
 const val SELECTED_SYMBOL_SEQUENCE = "selected_symbol_sequence"
 const val DIARY_CONTENTS_SCROLL_Y = "diary_contents_scroll_y"
+
+/**
+ * Signed vertical distance (px) from the top of the diary body text to the top of the reading viewport.
+ *
+ * Positive when the reading screen is scrolled into the body and negative while its header is still in view. The
+ * reading and editing screens have different headers (weather, photos and info cards vs. symbol, title and date), so
+ * the editor positions the body with this offset instead of copying the reading ScrollView's `scrollY`.
+ */
+const val DIARY_CONTENTS_BODY_OFFSET = "diary_contents_body_offset"
 const val DIARY_ATTACH_PHOTO_INDEX = "diary_attach_photo_index"
 
 /**
