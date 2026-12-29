@@ -327,12 +327,17 @@ private fun SymbolUsageRow(
         Spacer(modifier = Modifier.width(RANK_GAP))
         // The row states the symbol's name right beside the icon, so the icon itself adds nothing for a reader
         // who uses a screen reader.
-        SymbolIcon(
-            symbolSequence = usage.symbolSequence,
-            symbolSize = iconSize,
-            contentDescription = null,
-            showPlaceholderWhenMissing = false,
-        )
+        Box(
+            modifier = Modifier.size(iconSize),
+            contentAlignment = Alignment.Center,
+        ) {
+            SymbolIcon(
+                symbolSequence = usage.symbolSequence,
+                symbolSize = iconSize,
+                contentDescription = null,
+                showPlaceholderWhenMissing = false,
+            )
+        }
         Spacer(modifier = Modifier.width(ICON_GAP))
         Column(modifier = Modifier.weight(1F)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
