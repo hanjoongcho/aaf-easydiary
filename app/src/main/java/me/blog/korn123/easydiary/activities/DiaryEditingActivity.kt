@@ -8,11 +8,11 @@ import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
-import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.TransitionHelper
-import me.blog.korn123.easydiary.utils.JasyptUtils
+import me.blog.korn123.easydiary.utils.storedDiaryText
 import me.blog.korn123.easydiary.widgets.DiaryMainWidget
 import me.blog.korn123.easydiary.domain.model.Diary as DiaryDomain
 
@@ -69,6 +69,12 @@ class DiaryEditingActivity : BaseDiaryEditingActivity() {
     override fun saveContents() {
         lifecycleScope.launch {
             hideSoftInputFromWindow()
+            if (isEditorContentLocked) {
+                // The loaded entry was ciphertext that this editor could not open (no PIN, wrong PIN), so the
+                // fields hold none of it: refuse to write an empty or plaintext entry over its encrypted content.
+                makeToast(getString(R.string.pin_verification_fail))
+                return@launch
+            }
             if (binding.partialEditContents.diaryContents.text
                     .isNullOrEmpty()
             ) {
@@ -76,52 +82,28 @@ class DiaryEditingActivity : BaseDiaryEditingActivity() {
                 makeSnackBar(findViewById(android.R.id.content), getString(R.string.request_content_message))
             } else {
                 applyRemoveIndex()
-                val encryptionPass = intent.getStringExtra(DIARY_ENCRYPT_PASSWORD)
+                // The same rule the draft autosave uses (storedDiaryText): the editor fields hold plain text, so
+                // the PIN of this encrypted entry encrypts the title and body once. A restored draft is already
+                // decrypted plain text (Diary.editorText), never ciphertext, so it cannot be encrypted twice.
+                val storedText =
+                    storedDiaryText(
+                        title = binding.partialEditContents.diaryTitle.text.toString(),
+                        contents = binding.partialEditContents.diaryContents.text.toString(),
+                        encryptionPass = editorEncryptionPass,
+                    )
                 val diary =
-                    when (encryptionPass == null) {
-                        true -> {
-                            DiaryDomain(
-                                diaryId = diarySequence,
-                                currentTimeMillis = currentTimeMillis,
-                                title =
-                                    binding.partialEditContents.diaryTitle.text
-                                        .toString(),
-                                contents =
-                                    binding.partialEditContents.diaryContents.text
-                                        .toString(),
-                                symbolSequence = selectedItemPosition,
-                                isAllDay = binding.partialEditContents.allDay.isChecked,
-                                photoUris = photoUris.map { it },
-                                location = location,
-                                linkedDiaries = ArrayList(linkedDiaries),
-                            )
-                        }
-
-                        false -> {
-                            DiaryDomain(
-                                diaryId = diarySequence,
-                                currentTimeMillis = currentTimeMillis,
-                                title =
-                                    JasyptUtils.encrypt(
-                                        binding.partialEditContents.diaryTitle.text
-                                            .toString(),
-                                        encryptionPass,
-                                    ),
-                                contents =
-                                    JasyptUtils.encrypt(
-                                        binding.partialEditContents.diaryContents.text
-                                            .toString(),
-                                        encryptionPass,
-                                    ),
-                                isEncrypt = true,
-                                symbolSequence = selectedItemPosition,
-                                isAllDay = binding.partialEditContents.allDay.isChecked,
-                                photoUris = photoUris.map { it },
-                                location = location,
-                                linkedDiaries = ArrayList(linkedDiaries),
-                            )
-                        }
-                    }
+                    DiaryDomain(
+                        diaryId = diarySequence,
+                        currentTimeMillis = currentTimeMillis,
+                        title = storedText.title,
+                        contents = storedText.contents,
+                        isEncrypt = storedText.isEncrypt,
+                        symbolSequence = selectedItemPosition,
+                        isAllDay = binding.partialEditContents.allDay.isChecked,
+                        photoUris = photoUris.map { it },
+                        location = location,
+                        linkedDiaries = ArrayList(linkedDiaries),
+                    )
 
                 // The editor edits no tags: they are set from the reading screen's option menu, so this
                 // update hands no tag list and the tags the entry already carries are left alone (#270).

@@ -19,6 +19,42 @@ object DiaryAutoSavePolicy {
 }
 
 /**
+ * The stored form of the plain title and body an editor holds: what saving the entry (`saveContents()`) and the
+ * draft autosave write.
+ *
+ * The editor fields always hold plain text, so this is the one rule that decides how that text reaches the
+ * database:
+ * - no pass ([encryptionPass] == null, a plain diary): the values are stored as typed with `isEncrypt = false`.
+ * - a pass (the PIN of the encrypted entry being edited): both values are encrypted once with [JasyptUtils.encrypt]
+ *   and the stored row carries `isEncrypt = true`. An empty title or body stays `""` ([JasyptUtils.encrypt]
+ *   returns an empty value unchanged) and the row still carries `isEncrypt = true`, exactly as an encrypted entry
+ *   saved without a title is stored today.
+ *
+ * A draft and the entry it was taken from use the same function, so the draft never holds the plain text of an
+ * encrypted entry, and the final save never encrypts text restored from a draft a second time.
+ */
+data class StoredDiaryText(
+    val title: String,
+    val contents: String,
+    val isEncrypt: Boolean,
+)
+
+fun storedDiaryText(
+    title: String,
+    contents: String,
+    encryptionPass: String?,
+): StoredDiaryText =
+    if (encryptionPass == null) {
+        StoredDiaryText(title = title, contents = contents, isEncrypt = false)
+    } else {
+        StoredDiaryText(
+            title = JasyptUtils.encrypt(title, encryptionPass),
+            contents = JasyptUtils.encrypt(contents, encryptionPass),
+            isEncrypt = true,
+        )
+    }
+
+/**
  * Immutable snapshot of everything the editor persists into a temporary (draft) diary.
  *
  * `BaseDiaryEditingActivity` captures one of these from the editor state, on the main thread, and writes
@@ -56,18 +92,31 @@ data class DiaryDraftSnapshot(
             photoUris == other.photoUris &&
             location == other.location
 
-    /** Builds the domain diary that is persisted for the draft of [originDiaryId]. */
-    fun toDiary(originDiaryId: Long): Diary =
-        Diary(
+    /**
+     * Builds the domain diary that is persisted for the draft of [originDiaryId].
+     *
+     * The snapshot is the editor's plain text. When the editor carries [encryptionPass] (the PIN of the encrypted
+     * entry it is editing) the draft is stored with the same protection as the entry itself: title and body go
+     * through [storedDiaryText], which encrypts them once and sets `isEncrypt = true`. A plain entry's editor has no
+     * pass, so its draft stays plain (`isEncrypt = false`) as before.
+     */
+    fun toDiary(
+        originDiaryId: Long,
+        encryptionPass: String? = null,
+    ): Diary {
+        val stored = storedDiaryText(title, contents, encryptionPass)
+        return Diary(
             originDiaryId = originDiaryId,
             currentTimeMillis = currentTimeMillis,
-            title = title,
-            contents = contents,
+            title = stored.title,
+            contents = stored.contents,
             symbolSequence = symbolSequence,
             isAllDay = isAllDay,
+            isEncrypt = stored.isEncrypt,
             photoUris = photoUris.toList(),
             location = location,
         )
+    }
 
     companion object {
         /** The snapshot of an editor state already loaded from a diary (opening, or restoring a draft). */

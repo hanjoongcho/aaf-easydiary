@@ -48,6 +48,7 @@ import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.ActivityBaseDiaryEditingBinding
 import me.blog.korn123.easydiary.enums.DialogMode
+import me.blog.korn123.easydiary.extensions.EditorDiaryText
 import me.blog.korn123.easydiary.extensions.applicationScope
 import me.blog.korn123.easydiary.extensions.applyAppBarSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyBottomImePadding
@@ -61,6 +62,7 @@ import me.blog.korn123.easydiary.extensions.createTemporaryPhotoFile
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
+import me.blog.korn123.easydiary.extensions.editorText
 import me.blog.korn123.easydiary.extensions.fullAddress
 import me.blog.korn123.easydiary.extensions.getFromLocation
 import me.blog.korn123.easydiary.extensions.getLastKnownLocation
@@ -104,7 +106,6 @@ import me.blog.korn123.easydiary.utils.DiaryDraftSnapshot
 import me.blog.korn123.easydiary.utils.DiaryDraftTracker
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils.createBackgroundGradientDrawable
-import me.blog.korn123.easydiary.utils.JasyptUtils
 import java.io.File
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -231,6 +232,15 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
     protected var year = calendarInstance[Calendar.YEAR]
     protected var location: LocationDomain? = null
     protected var isDiarySaved = false
+
+    /**
+     * True when the diary last loaded into the editor was ciphertext this editor could not open (no PIN, or a
+     * PIN that does not decrypt it). The fields then hold none of that entry, so the editor refuses to save
+     * instead of writing an empty or plaintext entry over its encrypted content.
+     */
+    protected var isEditorContentLocked = false
+        private set
+
     private var locationLookupJob: Job? = null
 
     /***************************************************************************************************
@@ -604,19 +614,28 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         persistDraftIfDirty()
     }
 
+    /**
+     * The PIN the reading screen passed in for an encrypted entry (`DIARY_ENCRYPT_PASSWORD`), or null while
+     * editing a plain entry. Saving (`saveContents()`) and the draft autosave both write through it, so a draft
+     * is exactly as protected as the entry it was taken from.
+     */
+    protected val editorEncryptionPass: String?
+        get() = intent.getStringExtra(DIARY_ENCRYPT_PASSWORD)
+
     private fun persistDraftIfDirty() {
         if (isDraftAutoSaveStarted.not() || isDraftFinalized) return
         val snapshot = captureDraftSnapshot()
         if (draftTracker.isDirty(snapshot).not()) return
         val generation = draftGeneration
         val originSequence = draftOriginSequence
+        val encryptionPass = editorEncryptionPass
         applicationScope.launch(Dispatchers.Main.immediate) {
             draftWriteMutex.withLock {
                 // A save or discard may have happened while this write was waiting for the lock.
                 if (generation != draftGeneration) return@withLock
                 try {
                     withContext(Dispatchers.IO) {
-                        diaryRepository.insertTemporaryDiary(snapshot.toDiary(originSequence))
+                        diaryRepository.insertTemporaryDiary(snapshot.toDiary(originSequence, encryptionPass))
                     }
                     draftTracker.markStored(snapshot)
                 } catch (e: CancellationException) {
@@ -629,6 +648,10 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         }
     }
 
+    /**
+     * The editor state as the user sees it: the fields hold plain text, so the snapshot is plain too. The draft
+     * row is encrypted on the way to the database when the editor carries a PIN (`DiaryDraftSnapshot.toDiary`).
+     */
     private fun captureDraftSnapshot(): DiaryDraftSnapshot =
         DiaryDraftSnapshot(
             title =
@@ -703,28 +726,38 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
 
     protected fun checkTemporaryDiary(originSequence: Long) {
         lifecycleScope.launch {
-            diaryViewModel.findTemporaryDiaryBy(originSequence)?.let { diary ->
-                showAlertDialog(
-                    getString(R.string.load_auto_save_diary_description),
-                    { _, _ ->
-                        lifecycleScope.launch {
-                            initData(diary)
-                            initBottomToolbar()
-                            // The restored draft stays in the database until the entry is explicitly saved or
-                            // discarded, so a process that dies right after the restore still recovers it.
-                            resetDraftBaseline()
-                        }
-                    },
-                    { _, _ ->
-                        // The user discarded the draft the dialog offered; remove exactly that draft so the
-                        // prompt does not come back on the next visit (issue #261).
-                        discardDraft(originSequence)
-                    },
-                    DialogMode.INFO,
-                    false,
-                    getString(R.string.load_auto_save_diary_title),
-                )
-            }
+            // An entry whose ciphertext this editor could not open keeps its drafts closed as well: an old
+            // plaintext draft would otherwise show the entry's text without its PIN.
+            if (isEditorContentLocked) return@launch
+            val diary = diaryViewModel.findTemporaryDiaryBy(originSequence) ?: return@launch
+            // Only a draft this editor can actually read is offered. A draft of an encrypted entry restores only
+            // with the PIN that opens it; otherwise (the editor was opened without the PIN, or the draft was left
+            // from another PIN) restoring would either draw ciphertext in the fields or replace what the editor
+            // already loaded with nothing. The unreadable draft is left as it is: the next autosave of this
+            // editor replaces it (insertTemporaryDiary deletes the draft of the same origin first). The check
+            // decrypts, so it runs off the main thread like the reading screen's PIN check.
+            val readableText = withContext(Dispatchers.Default) { diary.editorText(editorEncryptionPass) }
+            if (readableText !is EditorDiaryText.Readable) return@launch
+            showAlertDialog(
+                getString(R.string.load_auto_save_diary_description),
+                { _, _ ->
+                    lifecycleScope.launch {
+                        initData(diary)
+                        initBottomToolbar()
+                        // The restored draft stays in the database until the entry is explicitly saved or
+                        // discarded, so a process that dies right after the restore still recovers it.
+                        resetDraftBaseline()
+                    }
+                },
+                { _, _ ->
+                    // The user discarded the draft the dialog offered; remove exactly that draft so the
+                    // prompt does not come back on the next visit (issue #261).
+                    discardDraft(originSequence)
+                },
+                DialogMode.INFO,
+                false,
+                getString(R.string.load_auto_save_diary_title),
+            )
         }
     }
 
@@ -1146,16 +1179,21 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         binding.partialEditContents.allDay.isChecked = diary.isAllDay
         toggleTimePickerTool()
 
-        val encryptionPass = intent.getStringExtra(DIARY_ENCRYPT_PASSWORD)
-        when (encryptionPass == null) {
-            true -> {
-                binding.partialEditContents.diaryTitle.setText(diary.title)
-                binding.partialEditContents.diaryContents.setText(diary.contents)
+        // The fields always hold plain text. A plain diary and a draft written before drafts were encrypted
+        // (isEncrypt = false) are shown as stored; an encrypted diary or encrypted draft is decrypted with the PIN
+        // the reading screen passed in (editorText). Ciphertext that cannot be read here (no PIN, wrong PIN)
+        // leaves the fields as they already were: it is never drawn in the editor and decrypt() cannot crash the
+        // screen. The editor stays locked so that the entry cannot be saved over with empty or plain text.
+        val editorContent = diary.editorText(editorEncryptionPass)
+        isEditorContentLocked = editorContent is EditorDiaryText.Locked
+        when (editorContent) {
+            is EditorDiaryText.Readable -> {
+                binding.partialEditContents.diaryTitle.setText(editorContent.title)
+                binding.partialEditContents.diaryContents.setText(editorContent.contents)
             }
 
-            false -> {
-                binding.partialEditContents.diaryTitle.setText(JasyptUtils.decrypt(diary.title, encryptionPass))
-                binding.partialEditContents.diaryContents.setText(JasyptUtils.decrypt(diary.contents, encryptionPass))
+            is EditorDiaryText.Locked -> {
+                // Nothing of this ciphertext is shown; saveContents() refuses to save while locked.
             }
         }
 
