@@ -37,7 +37,7 @@
   - [8.3 상속과 적용 순서](#83-상속과-적용-순서)
   - [8.4 그 밖의 Markwon 사용처](#84-그-밖의-markwon-사용처)
 - [9. 새 UI 글자 크기 규칙](#9-새-ui-글자-크기-규칙)
-- [10. 정리 후보 (미확정)](#10-정리-후보-미확정)
+- [10. 보류 목록](#10-보류-목록)
 
 ## 1. 적용 범위
 
@@ -297,9 +297,9 @@ XML에서 설정을 따르지 않는 크기는 네 갈래뿐입니다 — ① `F
 - **Markdown 크기 규칙은 `applyMarkDownPolicy`의 `codeBlockTheme` 한 곳**에서 고치고 [8장](#8-markdownmarkwon-글자-크기)을 함께 고칩니다. 제목 배율(1.3 / 1.2 / 1.1 / 1.0 / 0.83 / 0.67)은 Markwon 기본값이 아닌 앱 값이므로 유지합니다.
 - **저장 값은 10.0 – 35.0 sp 범위**를 지키도록 새 진입점도 `FontSizeSpMath.normalizeSp`(0.5 sp 격자) 또는 `coerceSp`와 `config.settingFontSizeSp`를 거치게 합니다. 레거시 `config.settingFontSize`(px)를 새로 읽지 않습니다.
 
-## 10. 정리 후보 (미확정)
+## 10. 보류 목록
 
-아래는 기준 커밋에서 확인한 불일치이고 아직 정책이 아닙니다. 고치는 작업은 별도 이슈로 다룹니다.
+아래는 당장 고치지 않고 현행 유지·보류로 둔 항목입니다. 필요해지면 별도 이슈로 다룹니다.
 
 - **흩어진 인라인 배율:** 툴바 `1.1f / 0.9F / 1.2F / 1.3F`(`TopAppBar.kt:78,100,180,202`), `SymbolTabStrip` `TAB_TEXT_SIZE_RATIO = 0.7f`(`:272`), `DDayCard` `0.70F`(`:237`), `TreeComponent` `0.8f`(`:488,498`)이 각자 파일에 있습니다. `SymbolTabStrip`의 0.7은 `Constants.kt` 밖에 있습니다.
 - **레이아웃에 보이지만 덮이는 크기:** `text_task_todo_chip` 12sp(`activity_diary_main.xml:43`·land), `dialog_alarm.xml` `text_alarm_days` 16sp(`:41`)은 `initTextSize`가 도는 순간 `fontSizeSp`가 됩니다. 레이아웃만 보면 고정 크기로 오해하기 쉽습니다.

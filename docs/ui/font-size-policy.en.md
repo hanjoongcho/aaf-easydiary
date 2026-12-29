@@ -37,7 +37,7 @@ This document is the single source of truth (SSOT) for how the app decides the t
   - [8.3 Inheritance and order of application](#83-inheritance-and-order-of-application)
   - [8.4 Other Markwon call sites](#84-other-markwon-call-sites)
 - [9. Rules for new UI text](#9-rules-for-new-ui-text)
-- [10. Cleanup candidates (not yet policy)](#10-cleanup-candidates-not-yet-policy)
+- [10. Deferred items](#10-deferred-items)
 
 ## 1. Scope
 
@@ -297,9 +297,9 @@ The two places outside diary contents that use Markwon do not use `codeBlockThem
 - **Change Markdown size rules in one place**, the `codeBlockTheme` of `applyMarkDownPolicy`, and update [section 8](#8-markdown-markwon-font-sizes) with it. The heading multipliers (1.3 / 1.2 / 1.1 / 1.0 / 0.83 / 0.67) are app values, not Markwon defaults, and stay.
 - **Keep stored values within 10.0 – 35.0 sp:** a new entry point goes through `FontSizeSpMath.normalizeSp` (the 0.5 sp grid) or `coerceSp` and `config.settingFontSizeSp`. Do not read the legacy `config.settingFontSize` (px) in new code.
 
-## 10. Cleanup candidates (not yet policy)
+## 10. Deferred items
 
-The items below are inconsistencies verified at the baseline commit and are not policy yet. Fixing any of them is tracked in a separate issue.
+The items below are intentionally kept as is / deferred for now. Revisit them in a separate issue when needed.
 
 - **Scattered inline multipliers:** toolbar `1.1f / 0.9F / 1.2F / 1.3F` (`TopAppBar.kt:78,100,180,202`), `SymbolTabStrip` `TAB_TEXT_SIZE_RATIO = 0.7f` (`:272`), `DDayCard` `0.70F` (`:237`) and `TreeComponent` `0.8f` (`:488,498`) each live in their own file. The 0.7 of `SymbolTabStrip` sits outside `Constants.kt`.
 - **Sizes that look fixed in the layout but are overwritten:** `text_task_todo_chip` 12sp (`activity_diary_main.xml:43` and land) and `dialog_alarm.xml` `text_alarm_days` 16sp (`:41`) become `fontSizeSp` as soon as `initTextSize` runs. Reading only the layout makes them look fixed.
