@@ -936,6 +936,16 @@ object AlarmConstants {
      * Any other value is the number of archives to keep, the oldest deleted once a newer one has been written.
      */
     const val BACKUP_RETENTION_UNLIMITED = 0
+
+    /**
+     * Shortest delay the boot rescheduling leaves before the first run of a schedule.
+     *
+     * A `BOOT_COMPLETED` broadcast gives the app a 20 second temporary allowlist for starting foreground services from
+     * the boot reason. An alarm clock broadcast that arrives inside that window takes over the remaining allowlist
+     * entry instead of getting one of its own, and a `dataSync` service (Google Drive backup, calendar sync) is not
+     * allowed to start from the boot reason. One second past the window keeps the alarm out of it.
+     */
+    const val BOOT_RESCHEDULE_MIN_DELAY_SECONDS = 21
 }
 
 object TransitionConstants {

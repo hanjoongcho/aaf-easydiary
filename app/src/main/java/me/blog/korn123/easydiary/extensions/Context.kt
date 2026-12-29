@@ -907,10 +907,14 @@ fun Context.openAppNotificationSettings() {
  * remaining time in [showToast], and never wakes the app up is the failure this guards against. The caller decides what
  * the user is told, because only the caller knows whether the user is looking (see
  * [openExactAlarmPermissionRequiredNotification] and `SettingsScheduleFragment`).
+ *
+ * [minTriggerSeconds] lifts a next run that would fire sooner than that; the boot rescheduling uses it to keep the
+ * alarm out of the boot broadcast's foreground-service allowlist window (see [setupAlarmClock]).
  */
 fun Context.scheduleNextAlarm(
     alarm: AlarmDomain,
     showToast: Boolean,
+    minTriggerSeconds: Int = 0,
 ): Boolean {
     if (!canScheduleExactAlarms()) return false
 
@@ -922,7 +926,7 @@ fun Context.scheduleNextAlarm(
         val currentTimeInMinutes = calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE)
         if (isCorrectDay && (alarm.timeInMinutes > currentTimeInMinutes || i > 0)) {
             val triggerInMinutes = alarm.timeInMinutes - currentTimeInMinutes + (i * DAY_MINUTES)
-            setupAlarmClock(alarm, triggerInMinutes * 60 - calendar.get(Calendar.SECOND))
+            setupAlarmClock(alarm, triggerInMinutes * 60 - calendar.get(Calendar.SECOND), minTriggerSeconds)
 
             if (showToast) {
                 showRemainingTimeMessage(triggerInMinutes)
@@ -935,12 +939,22 @@ fun Context.scheduleNextAlarm(
     return false
 }
 
+/**
+ * Books [alarm] at [triggerInSeconds] from now.
+ *
+ * [minTriggerSeconds] is a floor for that delay. A `BOOT_COMPLETED` broadcast gives the app a 20 second temporary
+ * allowlist for starting foreground services from the boot reason; an alarm clock broadcast that fires inside that
+ * window inherits the remaining entry instead of getting its own, and a `dataSync` service started by the schedule is
+ * not allowed to start from the boot reason. Raising the trigger to [minTriggerSeconds] keeps the alarm past the
+ * window while leaving the schedule itself as it is; normal scheduling leaves the floor at 0.
+ */
 fun Context.setupAlarmClock(
     alarm: AlarmDomain,
     triggerInSeconds: Int,
+    minTriggerSeconds: Int = 0,
 ) {
     val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-    val targetMS = System.currentTimeMillis() + triggerInSeconds * 1000
+    val targetMS = System.currentTimeMillis() + maxOf(triggerInSeconds, minTriggerSeconds) * 1000
     AlarmManagerCompat.setAlarmClock(alarmManager, targetMS, getOpenAlarmTabIntent(alarm), getAlarmIntent(alarm))
 }
 
@@ -964,8 +978,14 @@ fun Context.rescheduleEnabledAlarms(reportWhenBlocked: Boolean = false) {
 /**
  * [rescheduleEnabledAlarms] itself, for a caller that has to stay alive until the schedules are registered - a broadcast
  * receiver, which the platform may kill as soon as `onReceive` returns.
+ *
+ * [minTriggerSeconds] is passed on to [scheduleNextAlarm] for every schedule; the boot receiver uses it to keep the
+ * first run out of the boot broadcast's allowlist window.
  */
-suspend fun Context.rescheduleEnabledAlarmsNow(reportWhenBlocked: Boolean = false) {
+suspend fun Context.rescheduleEnabledAlarmsNow(
+    reportWhenBlocked: Boolean = false,
+    minTriggerSeconds: Int = 0,
+) {
     val enabledAlarms = alarmRepository.getAllAlarms().filter { it.isEnabled }
     if (enabledAlarms.isEmpty()) return
     if (!canScheduleExactAlarms()) {
@@ -983,7 +1003,7 @@ suspend fun Context.rescheduleEnabledAlarmsNow(reportWhenBlocked: Boolean = fals
     }
     // The permission is back, or never left: whatever an earlier revocation said is no longer true.
     (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_EXACT_ALARM_PERMISSION_ID_BASE)
-    enabledAlarms.forEach { scheduleNextAlarm(it, false) }
+    enabledAlarms.forEach { scheduleNextAlarm(it, false, minTriggerSeconds) }
 }
 
 @SuppressLint("NewApi")
