@@ -10,10 +10,8 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.getBaseName
 import me.blog.korn123.easydiary.extensions.preferencesContains
-import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.helper.*
 import me.blog.korn123.easydiary.views.FixedTextView
 import java.io.File
@@ -77,18 +75,15 @@ object FontUtils {
                 config.settingFontName = CUSTOM_FONTS_UNSUPPORTED_LANGUAGE_DEFAULT
             }
 
-            // Initial font size setting
-            if (!preferencesContains(SETTING_FONT_SIZE)) {
-                config.settingFontSize = spToPixelFloatValue(UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat())
-            }
-        }
-    }
-
-    private fun initNanumPenFontSetting(activity: Activity) {
-        activity.run {
-            // Initial font size setting
-            if (!preferencesContains(SETTING_FONT_SIZE)) {
-                config.settingFontSize = dpToPixelFloatValue(SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP.toFloat())
+            // Initial font size setting (issue #587): a fresh install stores the 15.0 sp default in the new key.
+            // An upgrade still has the legacy px key instead; reading settingFontSizeSp runs the one-time
+            // px → sp migration there, so the legacy value is never replaced by the default.
+            if (!preferencesContains(SETTING_FONT_SIZE_SP)) {
+                if (preferencesContains(SETTING_FONT_SIZE)) {
+                    config.settingFontSizeSp
+                } else {
+                    config.settingFontSizeSp = FONT_SIZE_SP_DEFAULT
+                }
             }
         }
     }
@@ -195,7 +190,6 @@ object FontUtils {
         activity.run {
             // determine device language
             if (!Locale.getDefault().language.matches(CUSTOM_FONTS_SUPPORT_LANGUAGE.toRegex())) {
-//                initNanumPenFontSetting(this)
                 initDefaultFontSetting(this)
             } else {
                 initDefaultFontSetting(this)

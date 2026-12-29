@@ -12,10 +12,11 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DateTimeFormat
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.EMPTY
-import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.getSharedPrefs
+import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import java.security.KeyStore
 import java.util.*
+import kotlin.math.roundToInt
 import me.blog.korn123.easydiary.domain.model.PhotoUri as PhotoUriDomain
 
 /**
@@ -115,9 +116,89 @@ class Config(
         get() = legacyPrefs.getInt(PREVIOUS_ACTIVITY, -1)
         set(previousActivity) = legacyPrefs.edit { putInt(PREVIOUS_ACTIVITY, previousActivity) }
 
+    /**
+     * Legacy global text size in px (`font_size`).
+     *
+     * Kept until the rendering paths move to sp (PR 2 of issue #587) and as the rollback guard: an older build reads
+     * this key. A write through this setter is a legacy px write, so the stored `font_size_sp` is dropped and the next
+     * [settingFontSizeSp] read migrates the new px value again. When the legacy key is absent (a fresh install stores
+     * only [SETTING_FONT_SIZE_SP]) the px equivalent of the sp setting is returned, so the px render path keeps the
+     * same size.
+     */
     var settingFontSize: Float
-        get() = legacyPrefs.getFloat(SETTING_FONT_SIZE, context.dpToPixelFloatValue(SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP.toFloat()))
-        set(settingFontSize) = legacyPrefs.edit { putFloat(SETTING_FONT_SIZE, settingFontSize) }
+        get() = legacyPrefs.getFloat(SETTING_FONT_SIZE, context.spToPixelFloatValue(settingFontSizeSp))
+        set(settingFontSize) = legacyPrefs.edit {
+            putFloat(SETTING_FONT_SIZE, settingFontSize)
+            remove(SETTING_FONT_SIZE_SP)
+        }
+
+    /**
+     * Global text size in sp (`font_size_sp`): [FONT_SIZE_SP_MIN]–[FONT_SIZE_SP_MAX] sp, default [FONT_SIZE_SP_DEFAULT].
+     *
+     * The first read — whichever entry point (activity, notification, widget, deep link) makes it — migrates a legacy
+     * px value (`font_size`) once: `px / scaledDensity` → rounded to the 0.5 sp grid → clamped → stored under
+     * `font_size_sp`. The legacy key is neither deleted nor overwritten, so an older build still reads its px value.
+     * With neither key stored the default is returned without writing; the first-run default is written by
+     * `FontUtils.checkFontSetting`.
+     */
+    var settingFontSizeSp: Float
+        get() {
+            if (legacyPrefs.contains(SETTING_FONT_SIZE_SP)) {
+                return FontSizeSpMath.coerceSp(legacyPrefs.getFloat(SETTING_FONT_SIZE_SP, FONT_SIZE_SP_DEFAULT))
+            }
+            if (legacyPrefs.contains(SETTING_FONT_SIZE)) {
+                val legacyPx = legacyPrefs.getFloat(SETTING_FONT_SIZE, context.spToPixelFloatValue(FONT_SIZE_SP_DEFAULT))
+                val migratedSp = FontSizeSpMath.legacyPxToSp(legacyPx, currentScaledDensity())
+                legacyPrefs.edit { putFloat(SETTING_FONT_SIZE_SP, migratedSp) }
+                return migratedSp
+            }
+            return FONT_SIZE_SP_DEFAULT
+        }
+        set(value) = legacyPrefs.edit { putFloat(SETTING_FONT_SIZE_SP, FontSizeSpMath.coerceSp(value)) }
+
+    /**
+     * Applies the font size of a restored backup (`Context.jsonStringToPreference`).
+     *
+     * A backup that carries `font_size_sp` wins (rounded to the 0.5 sp grid and clamped), and the legacy px key is
+     * stored beside it for downgrade — taken from the backup, or derived from the sp value when the backup carries
+     * only `font_size_sp`. A legacy-only backup (px) is stored in [SETTING_FONT_SIZE] and `font_size_sp` is removed,
+     * so the next [settingFontSizeSp] read migrates it with the same conversion as an app upgrade. A backup with
+     * neither key leaves the current setting untouched.
+     */
+    fun restoreFontSize(
+        legacyPx: Float?,
+        sp: Float?,
+    ) {
+        when {
+            sp != null -> {
+                val normalizedSp = FontSizeSpMath.normalizeSp(sp)
+                val px = legacyPx?.takeIf { it.isFinite() } ?: ((normalizedSp * currentScaledDensity() * 10f).roundToInt() / 10f)
+                legacyPrefs.edit {
+                    putFloat(SETTING_FONT_SIZE, px)
+                    putFloat(SETTING_FONT_SIZE_SP, normalizedSp)
+                }
+            }
+
+            legacyPx != null -> {
+                legacyPrefs.edit {
+                    putFloat(SETTING_FONT_SIZE, legacyPx)
+                    remove(SETTING_FONT_SIZE_SP)
+                }
+            }
+        }
+    }
+
+    /**
+     * The scaled density (density × fontScale) the legacy px → sp conversion divides by — the inverse of
+     * `spToPixelFloatValue`. A metrics reading that is missing or non-positive falls back to density, then 1, so a
+     * broken reading can never turn the font size into an invalid number.
+     */
+    private fun currentScaledDensity(): Float {
+        val metrics = context.resources.displayMetrics
+        return metrics.scaledDensity.takeIf { it.isFinite() && it > 0f }
+            ?: metrics.density.takeIf { it.isFinite() && it > 0f }
+            ?: 1f
+    }
 
     var diarySearchQueryCaseSensitive: Boolean
         get() = legacyPrefs.getBoolean(DIARY_SEARCH_QUERY_CASE_SENSITIVE, false)

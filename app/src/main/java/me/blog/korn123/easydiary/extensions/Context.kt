@@ -171,6 +171,7 @@ import me.blog.korn123.easydiary.helper.SETTING_CONTENTS_SUMMARY
 import me.blog.korn123.easydiary.helper.SETTING_COUNT_CHARACTERS
 import me.blog.korn123.easydiary.helper.SETTING_FONT_NAME
 import me.blog.korn123.easydiary.helper.SETTING_FONT_SIZE
+import me.blog.korn123.easydiary.helper.SETTING_FONT_SIZE_SP
 import me.blog.korn123.easydiary.helper.SETTING_SELECTED_SYMBOLS
 import me.blog.korn123.easydiary.helper.SETTING_SUMMARY_MAX_LINES
 import me.blog.korn123.easydiary.helper.SETTING_THUMBNAIL_SIZE
@@ -2039,6 +2040,9 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
         preferenceMap[SETTING_FONT_NAME] = settingFontName
 //        preferenceMap[APP_LOCK_SAVED_PASSWORD] = aafPinLockSavedPassword
         preferenceMap[PREVIOUS_ACTIVITY] = previousActivity
+        // Global text size in sp (issue #587). The legacy px key stays beside it so an older build restoring the
+        // backup still reads a valid px value.
+        preferenceMap[SETTING_FONT_SIZE_SP] = settingFontSizeSp
         preferenceMap[SETTING_FONT_SIZE] = settingFontSize
         preferenceMap[DIARY_SEARCH_QUERY_CASE_SENSITIVE] = diarySearchQueryCaseSensitive
 //        preferenceMap[APP_LOCK_ENABLE] = aafPinLockEnable
@@ -2130,7 +2134,10 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[SETTING_FONT_NAME]?.let { settingFontName = it as? String ?: settingFontName }
 //        map[APP_LOCK_SAVED_PASSWORD]?.let { aafPinLockSavedPassword = it as? String ?: aafPinLockSavedPassword }
         map[PREVIOUS_ACTIVITY]?.let { previousActivity = (it as? Double)?.toInt() ?: previousActivity }
-        map[SETTING_FONT_SIZE]?.let { settingFontSize = (it as? Double)?.toFloat() ?: settingFontSize }
+        restoreFontSize(
+            legacyPx = (map[SETTING_FONT_SIZE] as? Double)?.toFloat(),
+            sp = (map[SETTING_FONT_SIZE_SP] as? Double)?.toFloat(),
+        )
         map[DIARY_SEARCH_QUERY_CASE_SENSITIVE]?.let { diarySearchQueryCaseSensitive = it as? Boolean ?: diarySearchQueryCaseSensitive }
 //        map[APP_LOCK_ENABLE]?.let { aafPinLockEnable = it as? Boolean ?: aafPinLockEnable }
         map[LINE_SPACING_SCALE_FACTOR]?.let { lineSpacingScaleFactor = (it as? Double)?.toFloat() ?: lineSpacingScaleFactor }
