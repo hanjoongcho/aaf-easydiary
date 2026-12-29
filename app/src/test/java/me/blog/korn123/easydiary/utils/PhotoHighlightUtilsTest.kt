@@ -99,8 +99,8 @@ class PhotoHighlightUtilsTest {
 
     @Test
     fun `of two days equally close the earlier one wins`() {
-        val twoDaysBefore = diaryAt(LocalDate.of(2026, 11, 11))
-        val twoDaysAfter = diaryAt(LocalDate.of(2026, 11, 15))
+        val twoDaysBefore = LocalDate.of(2026, 11, 11)
+        val twoDaysAfter = LocalDate.of(2026, 11, 15)
 
         val nearest = PhotoHighlightUtils.nearestPhotoDay(today.minusMonths(1), listOf(twoDaysAfter, twoDaysBefore))
 
