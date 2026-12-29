@@ -57,3 +57,20 @@ fun Diary.previewContents(context: Context): String =
         true -> context.getString(R.string.diary_encrypted_notice)
         false -> contents
     }
+
+/**
+ * The pass the editor has to decrypt this entry with before it shows [title] and [contents], or null when the
+ * editor shows the stored values as they are.
+ *
+ * The editor holds plain text, so an entry whose stored values are ciphertext (`isEncrypt`) is opened through
+ * [JasyptUtils.decrypt] with [encryptionPass], the PIN the reading screen passed in. An autosaved draft
+ * (issue #261) is the editor's own plain text and is stored with `isEncrypt = false`, even when it was written
+ * while editing an encrypted entry, so the flag alone decides and a restored draft is never handed to decrypt().
+ * Decrypting a draft's spaces threw `IllegalArgumentException: Illegal base64 character 20` and crashed the
+ * restore (Play Console, v1.4.364).
+ */
+fun Diary.decryptionPassForEditor(encryptionPass: String?): String? =
+    when {
+        isEncrypt && encryptionPass != null -> encryptionPass
+        else -> null
+    }

@@ -133,7 +133,7 @@ class JasyptUtils {
             cipherText: String,
             keyString: String,
         ): String {
-            val payload = Base64.getDecoder().decode(cipherText.removePrefix(CURRENT_PREFIX))
+            val payload = decodeBase64(cipherText.removePrefix(CURRENT_PREFIX))
             val minimumSize = CURRENT_SALT_BYTES + CURRENT_IV_BYTES + CURRENT_TAG_BITS / 8
             require(payload.size > minimumSize) { "Encrypted value is too short to be an $CURRENT_PREFIX value" }
 
@@ -175,7 +175,7 @@ class JasyptUtils {
             cipherText: String,
             keyString: String,
         ): String {
-            val payload = Base64.getDecoder().decode(cipherText)
+            val payload = decodeBase64(cipherText)
             require(payload.size > LEGACY_SALT_BYTES && (payload.size - LEGACY_SALT_BYTES) % LEGACY_BLOCK_BYTES == 0) {
                 "Encrypted value is not a jasypt 1.9.3 BasicTextEncryptor payload"
             }
@@ -191,6 +191,17 @@ class JasyptUtils {
             )
             return String(cipher.doFinal(encrypted), Charsets.UTF_8)
         }
+
+        /**
+         * Decodes a ciphertext written as Base64, ignoring whitespace.
+         *
+         * jasypt 1.9.3 writes its Base64 on one line, but a value that went through a MIME-style Base64 writer
+         * (line breaks every 76 characters) or was pasted with a stray space still decodes here. Any other
+         * character outside the alphabet stays an error; whether a value is ciphertext at all is decided by the
+         * entry's `isEncrypt` flag (`decryptionPassForEditor`), not by this decoder.
+         */
+        private fun decodeBase64(value: String): ByteArray =
+            Base64.getDecoder().decode(value.filterNot { it.isWhitespace() })
 
         private fun deriveLegacyKeyAndIv(
             keyString: String,

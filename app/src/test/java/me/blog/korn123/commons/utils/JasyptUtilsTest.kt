@@ -111,6 +111,37 @@ class JasyptUtilsTest {
     }
 
     @Test
+    fun `decrypt reads a legacy payload wrapped with line breaks or spaces`() {
+        val vector = legacyVectors.first { it.name == "korean sentence" }
+        val wrapped = vector.cipherText.chunked(40).joinToString("\r\n")
+        val spaced = vector.cipherText.chunked(40).joinToString(" ")
+
+        assertEquals(vector.plainText, JasyptUtils.decrypt(wrapped, vector.key))
+        assertEquals(vector.plainText, JasyptUtils.decrypt(spaced, vector.key))
+    }
+
+    @Test
+    fun `decrypt reads an ENC2 payload wrapped with line breaks`() {
+        val cipherText = JasyptUtils.encrypt(plainText, keyString)
+        val wrapped = "ENC2:" + cipherText.removePrefix("ENC2:").chunked(40).joinToString("\n")
+
+        assertEquals(plainText, JasyptUtils.decrypt(wrapped, keyString))
+    }
+
+    @Test
+    fun `decrypt rejects plain text that was never encrypted`() {
+        // A draft the editor saved in plain text (isEncrypt = false) is not handed to decrypt() any more
+        // (decryptionPassForEditor); decrypt() itself still rejects it instead of returning it as it is.
+        // "Illegal base64 character 20" is the first space of such a draft (Play Console, v1.4.364).
+        assertThrows(IllegalArgumentException::class.java) {
+            JasyptUtils.decrypt("shopping list for today", "123456")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            JasyptUtils.decrypt("오늘 장 볼 것", "123456")
+        }
+    }
+
+    @Test
     fun `a value re-encrypted from a jasypt payload keeps its plain text`() {
         legacyVectors.forEach { vector ->
             val migrated = JasyptUtils.encrypt(JasyptUtils.decrypt(vector.cipherText, vector.key), vector.key)

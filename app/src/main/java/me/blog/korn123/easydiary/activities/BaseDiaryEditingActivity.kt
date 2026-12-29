@@ -59,6 +59,7 @@ import me.blog.korn123.easydiary.extensions.checkPermission
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.createTemporaryPhotoFile
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
+import me.blog.korn123.easydiary.extensions.decryptionPassForEditor
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.fullAddress
@@ -1146,16 +1147,18 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
         binding.partialEditContents.allDay.isChecked = diary.isAllDay
         toggleTimePickerTool()
 
-        val encryptionPass = intent.getStringExtra(DIARY_ENCRYPT_PASSWORD)
-        when (encryptionPass == null) {
+        // Only an entry whose stored values are ciphertext is decrypted: the draft the editor offers to restore is
+        // already its own plain text even for an encrypted entry (decryptionPassForEditor).
+        val decryptionPass = diary.decryptionPassForEditor(intent.getStringExtra(DIARY_ENCRYPT_PASSWORD))
+        when (decryptionPass == null) {
             true -> {
                 binding.partialEditContents.diaryTitle.setText(diary.title)
                 binding.partialEditContents.diaryContents.setText(diary.contents)
             }
 
             false -> {
-                binding.partialEditContents.diaryTitle.setText(JasyptUtils.decrypt(diary.title, encryptionPass))
-                binding.partialEditContents.diaryContents.setText(JasyptUtils.decrypt(diary.contents, encryptionPass))
+                binding.partialEditContents.diaryTitle.setText(JasyptUtils.decrypt(diary.title, decryptionPass))
+                binding.partialEditContents.diaryContents.setText(JasyptUtils.decrypt(diary.contents, decryptionPass))
             }
         }
 
