@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Optimiser la présentation des cartes</string>
     <string name="enable_card_view_policy_summary">Optimiser la présentation des cartes pour l\'appareil.</string>
     <string name="font_size_title">Définir la taille de la police</string>
-    <string name="font_size_summary">Réduire ou agrandir la taille de la police.</string>
+    <string name="font_size_summary">Règle la taille du texte sur la plupart des écrans, barre du haut comprise. Les zones à taille fixe, comme les chiffres du calendrier, ne changent pas.</string>
     <string name="contents_summary_title">Synthèse du contenu du journal</string>
     <string name="contents_summary_description">Résumer le contenu du journal présenté dans le calendrier, l\'historique, l\'écran de recherche, etc.</string>
     <string name="init_cipher_error_guide_message">Les informations d\'empreinte digitale du périphérique ont été modifiées. Modifier le mode de verrouillage du code PIN pour le déverrouiller, puis déverrouiller le verrouillage par empreinte digitale et le reparamétrer.</string>

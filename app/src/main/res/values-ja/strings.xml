@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">カード表示の最適化</string>
     <string name="enable_card_view_policy_summary">カード表示のデザインをデバイスに合わせて最適化します。</string>
     <string name="font_size_title">フォントサイズの設定</string>
-    <string name="font_size_summary">フォントのサイズを縮小、または拡大します。</string>
+    <string name="font_size_summary">画面上部のツールバーを含む、アプリ内のほとんどの文字サイズを設定します。カレンダーの日付の数字など、固定サイズの部分には反映されません。</string>
     <string name="contents_summary_title">日記の要約表示</string>
     <string name="contents_summary_description">カレンダー、タイムライン、検索結果などで表示される日記の内容を要約します。</string>
     <string name="init_cipher_error_guide_message">デバイスの指紋情報が変更されました。PINロックモードに変更してロックを解除し、指紋のロックを解除した後、再設定して使用します。</string>

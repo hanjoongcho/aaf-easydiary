@@ -66,7 +66,7 @@ The **Set font size** card changes the size of the app's text. The current size 
 * Range **10.0 to 35.0 sp** in steps of **0.5 sp**; a fresh install starts at **15.0 sp**.
 * Tap − / + to change the size by one step.
 * The value is stored in sp as it is (`font_size_sp`), and the app draws text at that sp value multiplied by the device **system font size (font scale)**. Raising the font size in the device settings grows the text that follows this setting together with fixed sp text.
-* The top toolbar and the calendar keep their own text sizes; the rest of the app's screens follow this value.
+* The top toolbar follows this value too, drawn a little larger or smaller to fit its spot (toolbar title ×1.1–1.3, subtitle ×0.9). A few areas that use fixed sizes — calendar date numbers, D-Day badges, the lock-screen keypad — do not follow it.
 
 ## Adding a TTF font
 

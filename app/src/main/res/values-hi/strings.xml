@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">डिवाइस के लिए कार्ड व्यू डिज़ाइन का अनुकूलन करें।</string>
     <string name="enable_card_view_policy_summary">डिवाइस के लिए कार्ड व्यू डिज़ाइन का अनुकूलन करें।</string>
     <string name="font_size_title">फ़ॉन्ट आकार सेट करें</string>
-    <string name="font_size_summary">फ़ॉन्ट आकार कम या बड़ा करना।</string>
+    <string name="font_size_summary">ऊपर की टूलबार सहित ऐप के अधिकतर हिस्सों में टेक्स्ट का आकार सेट करता है। कैलेंडर की तारीख के अंक जैसी निश्चित आकार वाली जगहें नहीं बदलतीं।</string>
     <string name="contents_summary_title">डायरी सामग्री सारांश</string>
     <string name="contents_summary_description">कैलेंडर, समय, खोज स्क्रीन, और इसी तरह प्रदान की गई डायरी की सामग्री को संक्षेप में लिखें।</string>
     <string name="init_cipher_error_guide_message">डिवाइस की फिंगरप्रिंट जानकारी को बदल दिया गया है। अनलॉक करने के लिए पिन लॉक मोड बदलें, फिर फिंगरप्रिंट लॉक अनलॉक करें और इसे फिर से सेट करें।</string>

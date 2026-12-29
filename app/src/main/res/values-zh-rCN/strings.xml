@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">优化卡片视图设计</string>
     <string name="enable_card_view_policy_summary">优化设备的卡片视图设计</string>
     <string name="font_size_title">设定字体大小</string>
-    <string name="font_size_summary">缩小或放大字体</string>
+    <string name="font_size_summary">设置包括顶部工具栏在内的应用大部分文字大小。日历日期数字等固定区域不受影响。</string>
     <string name="contents_summary_title">日记内容摘要</string>
     <string name="contents_summary_description">总结日记的内容提供在日历，时间线，搜索界面等</string>
     <string name="init_cipher_error_guide_message">设备的指纹信息已被更改。将PIN锁定模式更改为解锁，然后解锁指纹锁并重新设置</string>

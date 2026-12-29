@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Optimizar el diseño de la vista de la tarjeta</string>
     <string name="enable_card_view_policy_summary">Optimice el diseño de la vista de la tarjeta para el dispositivo.</string>
     <string name="font_size_title">Establecer tamaño de fuente</string>
-    <string name="font_size_summary">Reducir o ampliar el tamaño de la fuente.</string>
+    <string name="font_size_summary">Ajusta el tamaño del texto en la mayor parte de la app, incluida la barra superior. Las zonas de tamaño fijo, como los números del calendario, no cambian.</string>
     <string name="contents_summary_title">Diary content summary</string>
     <string name="contents_summary_description">Resuma el contenido del diario proporcionado en el calendario, la línea de tiempo, la pantalla de búsqueda, etc.</string>
     <string name="init_cipher_error_guide_message">Se ha cambiado la información de la huella digital del dispositivo. Cambie el modo de bloqueo de PIN para desbloquear, luego desbloquee el bloqueo de huellas digitales y configúrelo nuevamente.</string>

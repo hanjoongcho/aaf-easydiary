@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Optimize card view design</string>
     <string name="enable_card_view_policy_summary">Optimize the card view design for device.</string>
     <string name="font_size_title">Set font size</string>
-    <string name="font_size_summary">Reduce or enlarge font size.</string>
+    <string name="font_size_summary">Sets the text size for most of the app, including the top toolbar. Fixed areas such as calendar date numbers keep their own size.</string>
     <string name="contents_summary_title">Diary content summary</string>
     <string name="contents_summary_description">Summarize the contents of the diary provided in the calendar, timeline, search screen, and so on.</string>
     <string name="init_cipher_error_guide_message">The device\'s fingerprint information has changed. Change the PIN lock mode to unlock, then disable and re-enable the fingerprint lock.</string>

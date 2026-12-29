@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Оптимизировать дизайн карточек</string>
     <string name="enable_card_view_policy_summary">Оптимизируйте дизайн карточек под устройство.</string>
     <string name="font_size_title">Установить размер шрифта</string>
-    <string name="font_size_summary">Уменьшите или увеличьте размер шрифта.</string>
+    <string name="font_size_summary">Задаёт размер текста в большей части приложения, включая верхнюю панель. Области с фиксированным размером, например числа календаря, не меняются.</string>
     <string name="contents_summary_title">Краткое изложение дневника</string>
     <string name="contents_summary_description">Суммируйте содержимое дневника, представленного в календаре, временной шкале, экране поиска и т. д.</string>
     <string name="init_cipher_error_guide_message">Информация об отпечатке пальца устройства была изменена. Измените режим блокировки PIN-кода, чтобы разблокировать, затем разблокируйте блокировку отпечатка пальца и установите ее снова.</string>

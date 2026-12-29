@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Ottimizza visualizzazione schede</string>
     <string name="enable_card_view_policy_summary">Adatta la visualizzazione schede al dispositivo.</string>
     <string name="font_size_title">Imposta dimensioni carattere</string>
-    <string name="font_size_summary">Riduci o espandi le dimensioni del carattere.</string>
+    <string name="font_size_summary">Imposta la dimensione del testo in gran parte delle schermate, barra in alto inclusa. Le aree a dimensione fissa, come i numeri del calendario, non cambiano.</string>
     <string name="contents_summary_title">Riassunto contenuti del diario</string>
     <string name="contents_summary_description">Riassumi i contenuti del diario presenti nel calendario, nella cronologia, nella schermata di ricerca e così via.</string>
     <string name="init_cipher_error_guide_message">Le informazioni dell\'impronta digitale del dispositivo sono state modificate. Disattivare la modalità di blocco PIN, poi disattivare il blocco con impronte digitali e riattivarlo.</string>

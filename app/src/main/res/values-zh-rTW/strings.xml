@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">優化卡片圖示設計</string>
     <string name="enable_card_view_policy_summary">Optimize the card view design for device.</string>
     <string name="font_size_title">設定字體大小</string>
-    <string name="font_size_summary">縮小或放大字體</string>
+    <string name="font_size_summary">設定包含頂部工具列在內的應用程式大部分文字大小。日曆日期數字等固定區域不受影響。</string>
     <string name="contents_summary_title">日記內容摘要</string>
     <string name="contents_summary_description">Summarize the contents of the diary provided in the calendar, timeline, search screen, and so on.</string>
     <string name="init_cipher_error_guide_message">The fingerprint information of the device has been changed. Change the PIN lock mode to unlock, then unlock the fingerprint lock and set it again.</string>

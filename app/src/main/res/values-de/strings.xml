@@ -953,7 +953,7 @@
     <string name="enable_card_view_policy_title">Optimieren der Kartenansicht</string>
     <string name="enable_card_view_policy_summary">Optimieren Sie das Design der Kartenansicht für das Gerät.</string>
     <string name="font_size_title">Schriftgröße einstellen</string>
-    <string name="font_size_summary">Schriftgröße verkleinern oder vergrößern.</string>
+    <string name="font_size_summary">Legt die Textgröße für den Großteil der App fest, einschließlich der oberen Leiste. Feste Bereiche wie die Kalenderzahlen bleiben unverändert.</string>
     <string name="contents_summary_title">Zusammenfassung des Tagebuchinhalts</string>
     <string name="contents_summary_description">Fassen Sie den Inhalt des Tagebuchs zusammen, das im Kalender, auf der Zeitachse, in der Suchmaske usw. zur Verfügung gestellt wird.</string>
     <string name="init_cipher_error_guide_message">Die Fingerabdruckinformationen des Geräts wurden geändert. Ändern Sie den PIN-Sperrmodus zum Entsperren, entsperren Sie dann die Fingerabdrucksperre und stellen Sie sie erneut ein.</string>
