@@ -22,7 +22,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.PopupWindow
-import android.widget.ScrollView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.animation.AnimatedVisibility
@@ -89,6 +88,7 @@ import me.blog.korn123.easydiary.extensions.showPdfExportResultDialog
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.extensions.startPdfSaveLocation
 import me.blog.korn123.easydiary.extensions.toPdfSnapshot
+import me.blog.korn123.easydiary.extensions.topInScrollContent
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -96,6 +96,7 @@ import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.AAF_TEST
 import me.blog.korn123.easydiary.helper.DIARY_ATTACH_PHOTO_INDEX
+import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_BODY_OFFSET
 import me.blog.korn123.easydiary.helper.DIARY_CONTENTS_SCROLL_Y
 import me.blog.korn123.easydiary.helper.DIARY_ENCRYPT_PASSWORD
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
@@ -461,6 +462,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             Intent(this@DiaryReadingActivity, DiaryEditingActivity::class.java).apply {
                 putExtra(DIARY_SEQUENCE, fragment.getSequence())
                 putExtra(DIARY_CONTENTS_SCROLL_Y, fragment.getContentsPositionY())
+                putExtra(DIARY_CONTENTS_BODY_OFFSET, fragment.getContentsBodyOffset())
                 inputPass?.let {
                     putExtra(DIARY_ENCRYPT_PASSWORD, it)
                 }
@@ -1648,7 +1650,10 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             return true
         }
 
-        fun getContentsPositionY(): Int = (binding.diaryContents.parent.parent.parent as ScrollView).scrollY
+        fun getContentsPositionY(): Int = binding.scrollDiaryContents.scrollY
+
+        /** Vertical distance from the top of the body text to the top of the reading viewport (negative over the header). */
+        fun getContentsBodyOffset(): Int = binding.scrollDiaryContents.scrollY - binding.diaryContents.topInScrollContent()
 
         companion object {
             fun newInstance(
