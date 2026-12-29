@@ -4,7 +4,7 @@
 
 Easy Diary lets you change the typeface your diary is drawn in, the size of its text, how much space sits between lines, and whether diary titles are bold. All four sit on one page: **Settings → Font setting**, the second page of [Settings](README.en.md).
 
-- **Baseline:** `origin/develop` at [`4cd8ed11446ee80740fb3e33dc309aa1178f8698`](https://github.com/hanjoongcho/aaf-easydiary/commit/4cd8ed11446ee80740fb3e33dc309aa1178f8698) (2026-12-23).
+- **Baseline:** `origin/develop` at [`33ff8f8d34f9fc738f30b85e1dbf40d66fa85e2f`](https://github.com/hanjoongcho/aaf-easydiary/commit/33ff8f8d34f9fc738f30b85e1dbf40d66fa85e2f) (2026-12-29).
 - **Related documents:** [Settings](README.en.md), [FAQ](../../faq/faq_en.md).
 
 ## Contents
@@ -65,6 +65,7 @@ The **Set font size** card changes the size of the app's text. The current size 
 
 * Range **10.0 to 35.0 sp** in steps of **0.5 sp**; a fresh install starts at **15.0 sp**.
 * Tap − / + to change the size by one step.
+* The value is stored in sp as it is (`font_size_sp`), and the app draws text at that sp value multiplied by the device **system font size (font scale)**. Raising the font size in the device settings grows the text that follows this setting together with fixed sp text.
 * The top toolbar and the calendar keep their own text sizes; the rest of the app's screens follow this value.
 
 ## Adding a TTF font
@@ -88,6 +89,7 @@ The **Boldface configuration** switch is off at first. Turned on, the app draws 
 * **A full data backup** (**Backup full data**) — and the **Full backup (External folder)** schedule, which writes the same archive — includes the `Fonts/` folder, so the TTF fonts you added travel with everything else. After **Recover full data**, they are back in the font list.
 * **A database backup** and **a Google Drive backup** do not carry the font files. They do carry the font settings themselves (chosen font, size, line spacing and bold), because the settings are part of the database backup. So on a restored phone a built-in font or **Device setting font** comes back as chosen, while a TTF font you added is missing: the app draws text with the device's default font until you add the file again.
 * **Android's own backup** does not include `AAFactory/`, so it carries no added fonts either.
+* **Updates and older backups:** previous versions stored the font size in px. After an app update, or when restoring an older backup, that px value is divided by the device's font scale and converted to the nearest 0.5 sp, so the size carries over within one 0.5 sp step. An older backup made on a device with another resolution or font scale can convert slightly differently. A new backup carries both the sp value and the px value for older versions, so downgrading keeps the size.
 
 The backup paths themselves are compared in [Backup and Restore (Device Storage)](backup-and-restore-device.en.md).
 
