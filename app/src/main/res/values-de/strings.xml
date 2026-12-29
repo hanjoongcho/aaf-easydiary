@@ -897,6 +897,17 @@
         Wiederherstellen: Zeitplan-Hinweise bleiben
     </string>
 
+    <string name="release_366">
+        v1.4.366.202612290 / 2026.12.29\n
+        Schriftgröße folgt System (sp), alte Größe migriert\n
+        Symbole: fehlende Icons leer, Kalenderflackern behoben\n
+        Einstellungen: Karten scrollen hinter untere Leiste\n
+        Alarme: stabilere Neuplanung nach Neustart\n
+        Verschlüsselt: Entwurf-Absturz behoben, Entwürfe verschlüsselt\n
+        Editor: Scrollposition korrigiert (an: Stelle, aus: Ende)\n
+        Haupt-Sheet: Knopfreihenfolge neu, Kalender immer sichtbar
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

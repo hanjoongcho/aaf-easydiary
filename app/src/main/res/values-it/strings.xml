@@ -897,6 +897,17 @@
         Ripristino: avvisi di pianificazione mantenuti
     </string>
 
+    <string name="release_366">
+        v1.4.366.202612290 / 2026.12.29\n
+        Carattere: segue la scala di sistema (sp); vecchio valore migra\n
+        Simboli: icone mancanti vuote; sfarfallio corretto\n
+        Impostazioni: schede scorrono dietro barra inferiore\n
+        Sveglie: riprogrammazione più stabile dopo il riavvio\n
+        Diario criptato: crash bozza corretto; bozze criptate\n
+        Editor: scorrimento corretto (mantieni / fine)\n
+        Pannello: pulsanti riordinati, Calendario sempre visibile
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

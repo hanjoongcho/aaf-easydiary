@@ -897,6 +897,17 @@
         Restore: schedule notices stay after restore
     </string>
 
+    <string name="release_366">
+        v1.4.366.202612290 / 2026.12.29\n
+        Font size: follows system scale (sp), saved size migrates\n
+        Symbols: missing icons blank; calendar tap flicker fixed\n
+        Settings: cards scroll behind bottom nav bar\n
+        Alarms: steadier rescheduling after reboot\n
+        Encrypted diary: draft restore crash fixed, drafts encrypted\n
+        Editor: scroll position setting fixed (on: keep, off: go to end)\n
+        Main sheet: reordered buttons, Calendar always shown
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

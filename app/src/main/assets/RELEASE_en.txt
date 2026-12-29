@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.366.202612290 (date: 2026.12.29)
+  * Font size: follows system scale (sp), saved size migrates
+  * Symbols: missing icons blank; calendar tap flicker fixed
+  * Settings: cards scroll behind bottom nav bar
+  * Alarms: steadier rescheduling after reboot
+  * Encrypted diary: draft restore crash fixed, drafts encrypted
+  * Editor: scroll position setting fixed (on: keep, off: go to end)
+  * Main sheet: reordered buttons, Calendar always shown
+
 # Changes in 1.4.365.202612290 (date: 2026.12.29)
   * Photos: crop & rotate attached photos; symbol crop, 512px
   * Editor: Save on leave; gallery opens tapped photo
