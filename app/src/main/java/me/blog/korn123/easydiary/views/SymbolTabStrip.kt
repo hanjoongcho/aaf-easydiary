@@ -121,7 +121,7 @@ class SymbolTabStrip
             val padding = (TAB_PADDING_DIPS * resources.displayMetrics.density).toInt()
             return TextView(context).apply {
                 gravity = Gravity.CENTER
-                setTextSize(TypedValue.COMPLEX_UNIT_PX, context.config.settingFontSize * TAB_TEXT_SIZE_RATIO)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, context.config.settingFontSizeSp * TAB_TEXT_SIZE_RATIO)
                 typeface = FontUtils.getTypeface(context, context.config.settingFontName)
                 setTextColor(context.config.textColor)
                 setAllCaps(true)

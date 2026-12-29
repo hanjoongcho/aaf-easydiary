@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
@@ -26,7 +25,7 @@ fun SimpleText(
     text: String,
     alpha: Float = 1.0f,
     fontWeight: FontWeight = FontWeight.Normal,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontColor: Color = Color(LocalContext.current.config.textColor),
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
@@ -40,12 +39,7 @@ fun SimpleText(
     maxLines: Int = Int.MAX_VALUE,
     textAlign: TextAlign = TextAlign.Start,
 ) {
-    val density = LocalDensity.current
-    val textUnit =
-        with(density) {
-            val temp = fontSize.toDp()
-            temp.toSp()
-        }
+    val textUnit = TextUnit(fontSize, TextUnitType.Sp)
 
     Text(
         modifier = modifier,
@@ -56,7 +50,7 @@ fun SimpleText(
                 fontWeight = fontWeight,
 //                        fontStyle = FontStyle.Italic,
                 color = fontColor.copy(alpha),
-                fontSize = TextUnit(textUnit.value, TextUnitType.Sp),
+                fontSize = textUnit,
                 textAlign = textAlign,
             ),
         lineHeight = textUnit.value.times(lineSpacingScaleFactor.sp),
@@ -71,7 +65,7 @@ fun SimpleText(
     text: AnnotatedString,
     alpha: Float = 1.0f,
     fontWeight: FontWeight = FontWeight.Normal,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontColor: Color = Color(LocalContext.current.config.textColor),
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
@@ -85,12 +79,7 @@ fun SimpleText(
     maxLines: Int = Int.MAX_VALUE,
     textAlign: TextAlign = TextAlign.Start,
 ) {
-    val density = LocalDensity.current
-    val textUnit =
-        with(density) {
-            val temp = fontSize.toDp()
-            temp.toSp()
-        }
+    val textUnit = TextUnit(fontSize, TextUnitType.Sp)
 
     Text(
         modifier = modifier,
@@ -101,7 +90,7 @@ fun SimpleText(
                 fontWeight = fontWeight,
 //                        fontStyle = FontStyle.Italic,
                 color = fontColor.copy(alpha),
-                fontSize = TextUnit(textUnit.value, TextUnitType.Sp),
+                fontSize = textUnit,
                 textAlign = textAlign,
             ),
         lineHeight = textUnit.value.times(lineSpacingScaleFactor.sp),

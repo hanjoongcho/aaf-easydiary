@@ -175,9 +175,9 @@ class SettingsFontFragment : Fragment() {
                         fontSize = fontSize,
                         fontFamily = fontFamily,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
-                        callback = { fontSizePixel ->
+                        callback = { fontSizeSp ->
                             setFontsStyle()
-                            settingsViewModel.setFontSize(fontSizePixel)
+                            settingsViewModel.setFontSize(fontSizeSp)
                         },
                     )
 

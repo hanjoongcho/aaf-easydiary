@@ -114,7 +114,7 @@ fun SimpleCard(
     subDescription: String? = null,
     modifier: Modifier,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null
@@ -155,7 +155,7 @@ fun SimpleCardWithImage(
     imageUrl: Uri? = null,
     modifier: Modifier,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null

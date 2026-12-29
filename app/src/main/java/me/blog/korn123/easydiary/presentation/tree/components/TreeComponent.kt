@@ -348,8 +348,7 @@ fun TreeToolbar(
     var isFocused by remember { mutableStateOf(false) }
     var text by remember(currentQuery) { mutableStateOf(currentQuery) }
     val focusRequester = remember { FocusRequester() }
-    val density = LocalDensity.current
-    val textUnit = with(density) { config.settingFontSize.toDp().toSp() }
+    val textUnit = config.settingFontSizeSp.sp
     val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
 
     Box(
@@ -432,7 +431,7 @@ fun TreeCard(
 ) {
     val context = LocalContext.current
     val config = context.config
-    val fontSize = config.settingFontSize
+    val fontSize = config.settingFontSizeSp
     val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
 
     Row(

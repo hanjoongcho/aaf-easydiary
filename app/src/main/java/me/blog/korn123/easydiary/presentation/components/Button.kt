@@ -31,12 +31,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.skydoves.landscapist.ImageOptions
 import com.skydoves.landscapist.glide.GlideImage
-import com.tbuonomo.viewpagerdotsindicator.dpToPx
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
@@ -57,7 +57,7 @@ fun CustomElevatedButton(
     iconResourceId: Int? = null,
     iconSize: Dp = 24.dp,
     fontColor: Color = Color.White,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -125,7 +125,7 @@ fun CustomElevatedSquareButton(
                     tint = tint,
                 )
                 Spacer(modifier = Modifier.height(5.dp))
-                SimpleText(text = text, fontColor = fontColor, fontSize = 10.dp.dpToPx())
+                SimpleText(text = text, fontColor = fontColor, fontSize = with(LocalDensity.current) { 10.dp.toSp().value })
             }
         }
         if (badgeText != null) {
@@ -139,7 +139,7 @@ fun CustomElevatedSquareButton(
                 text = badgeText,
                 alpha = 0.9f,
                 fontColor = fontColor,
-                fontSize = 7.dp.dpToPx(),
+                fontSize = with(LocalDensity.current) { 7.dp.toSp().value },
             )
         }
     }
@@ -209,6 +209,10 @@ fun SymbolIconButton(
  * It is split out of [SymbolIconButton] so a screen that lists symbols (the all-symbol statistics) draws the same
  * icon without a button around it. [contentDescription] is what a screen reader announces; a list passes null when
  * it states the symbol's name beside the icon.
+ *
+ * [showPlaceholderWhenMissing] draws the empty symbol (`ic_select_symbol`) when no drawable or custom symbol can
+ * be resolved. A caller that keeps the icon's space itself (the calendar's day rows) passes false to leave the
+ * spot blank instead, the way the old weather view hid itself for a symbol it had no resource for.
  */
 @Composable
 fun SymbolIcon(
@@ -216,16 +220,24 @@ fun SymbolIcon(
     modifier: Modifier = Modifier,
     symbolSize: Dp = 32.dp,
     contentDescription: String? = "Symbol",
+    showPlaceholderWhenMissing: Boolean = true,
 ) {
     val context = LocalContext.current
     if (symbolSequence < SYMBOL_USER_CUSTOM_START) {
         val symbolResourceId = FlavorUtils.sequenceToSymbolResourceId(symbolSequence)
-        val symbolPainter = if (symbolResourceId > 0) painterResource(id = symbolResourceId) else painterResource(id = R.drawable.ic_select_symbol)
-        Image(
-            painter = symbolPainter,
-            contentDescription = contentDescription,
-            modifier = Modifier.size(symbolSize),
-        )
+        if (symbolResourceId > 0) {
+            Image(
+                painter = painterResource(id = symbolResourceId),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(symbolSize),
+            )
+        } else if (showPlaceholderWhenMissing) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_select_symbol),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(symbolSize),
+            )
+        }
     } else {
         // The picture of a stored custom symbol, resolved from the copy of the table the repository keeps (issue #352):
         // a sequence whose symbol was deleted has no path and falls back to the empty symbol below.
@@ -246,14 +258,16 @@ fun SymbolIcon(
                     ),
                 modifier = Modifier.size(symbolSize),
                 failure = {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_select_symbol),
-                        contentDescription = contentDescription,
-                        modifier = Modifier.size(symbolSize),
-                    )
+                    if (showPlaceholderWhenMissing) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_select_symbol),
+                            contentDescription = contentDescription,
+                            modifier = Modifier.size(symbolSize),
+                        )
+                    }
                 },
             )
-        } else {
+        } else if (showPlaceholderWhenMissing) {
             Image(
                 painter = painterResource(id = R.drawable.ic_select_symbol),
                 contentDescription = contentDescription,

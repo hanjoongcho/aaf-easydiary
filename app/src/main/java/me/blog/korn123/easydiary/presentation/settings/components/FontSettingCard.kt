@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -36,11 +35,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
+import me.blog.korn123.easydiary.helper.FONT_SIZE_SP_STEP
+import me.blog.korn123.easydiary.helper.FontSizeSpMath
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.utils.FontUtils
 import java.util.Locale
@@ -57,7 +57,7 @@ fun ScrollableCard(
     modifier: Modifier,
     scrollState: ScrollState,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
@@ -120,7 +120,7 @@ fun LineSpacing(
     description: String,
     modifier: Modifier,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null
@@ -260,7 +260,7 @@ fun FontSize(
     description: String,
     modifier: Modifier,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null
@@ -270,7 +270,7 @@ fun FontSize(
             )
         },
     lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
-    callback: (fontSizePixel: Float) -> Unit = {},
+    callback: (fontSizeSp: Float) -> Unit = {},
 ) {
     Card(
         shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp),
@@ -305,8 +305,7 @@ fun FontSize(
             }
 
             val ctx = LocalContext.current
-            val density = LocalDensity.current
-            val currentSp = with(density) { fontSize.toSp().value }
+            val currentSp = fontSize
 
             CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 32.dp) {
                 Row(
@@ -318,10 +317,9 @@ fun FontSize(
                 ) {
                     IconButton(
                         onClick = {
-                            val newSp = (currentSp - 0.5f).coerceIn(10f, 35f)
-                            val roundedPixel = kotlin.math.round(ctx.spToPixelFloatValue(newSp) * 10) / 10.0f
-                            ctx.config.settingFontSize = roundedPixel
-                            callback(roundedPixel)
+                            val newSp = FontSizeSpMath.normalizeSp(currentSp - FONT_SIZE_SP_STEP)
+                            ctx.config.settingFontSizeSp = newSp
+                            callback(newSp)
                         },
                         modifier = Modifier.size(32.dp),
                     ) {
@@ -343,10 +341,9 @@ fun FontSize(
 
                     IconButton(
                         onClick = {
-                            val newSp = (currentSp + 0.5f).coerceIn(10f, 35f)
-                            val roundedPixel = kotlin.math.round(ctx.spToPixelFloatValue(newSp) * 10) / 10.0f
-                            ctx.config.settingFontSize = roundedPixel
-                            callback(roundedPixel)
+                            val newSp = FontSizeSpMath.normalizeSp(currentSp + FONT_SIZE_SP_STEP)
+                            ctx.config.settingFontSizeSp = newSp
+                            callback(newSp)
                         },
                         modifier = Modifier.size(32.dp),
                     ) {

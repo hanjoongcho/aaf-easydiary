@@ -186,7 +186,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     private var isDisableFutureDiary by mutableStateOf(false)
 
     /**
-     * The font size (px) the main screen draws its bottom sheet with. Kept on the activity like
+     * The font size (sp) the main screen draws its bottom sheet with. Kept on the activity like
      * [isBottomSheetCollapsed] so opening the screen seeds it from the setting and returning from Settings → Font
      * brings the already-composed sheet (and the collapsed button when the sheet is put away) to the new size instead
      * of leaving it at the size it was composed with (issue #480).
@@ -383,7 +383,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             // The sheet opens the way the last session left it, the state being a setting of its own (issue #414).
             isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
             isDisableFutureDiary = config.disableFutureDiary
-            mainFontSize = config.settingFontSize
+            mainFontSize = config.settingFontSizeSp
             mainFontFamily = FontUtils.getComposeFontFamily(this@DiaryMainActivity)
             mainFontName = config.settingFontName
             setupComposeView()
@@ -475,7 +475,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     @SuppressLint("NotifyDataSetChanged")
     private fun refreshMainFont() {
         var changed = false
-        val fontSize = config.settingFontSize
+        val fontSize = config.settingFontSizeSp
         if (fontSize != mainFontSize) {
             mainFontSize = fontSize
             changed = true

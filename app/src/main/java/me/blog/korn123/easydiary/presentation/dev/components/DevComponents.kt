@@ -45,19 +45,17 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.Launcher
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.extensions.dpToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.navigationBarHeight
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
 import me.blog.korn123.easydiary.extensions.showAlertDialog
-import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.startReviewFlow
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.toggleLauncher
 import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.TransitionHelper
-import me.blog.korn123.easydiary.helper.UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP
+import me.blog.korn123.easydiary.helper.FONT_SIZE_SP_DEFAULT
 import me.blog.korn123.easydiary.presentation.dev.BaseDevViewModel
 import me.blog.korn123.easydiary.presentation.dev.Demo1Activity
 import me.blog.korn123.easydiary.presentation.dev.SelfDevelopmentRepoActivity
@@ -397,19 +395,8 @@ fun Etc(
                 null,
                 modifier = modifier,
             ) {
-                currentContext.config.settingFontSize =
-                    currentContext.spToPixelFloatValue(UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat())
-                currentContext.makeToast(
-                    "DP:${
-                        currentContext.dpToPixelFloatValue(
-                            UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
-                        )
-                    } , SP:${
-                        currentContext.spToPixelFloatValue(
-                            UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP.toFloat(),
-                        )
-                    }",
-                )
+                currentContext.config.settingFontSizeSp = FONT_SIZE_SP_DEFAULT
+                currentContext.makeToast("SP:${currentContext.config.settingFontSizeSp}")
             }
         }
         if (matchCheckForceReleaseUrl) {

@@ -129,7 +129,7 @@ class SettingsViewModel(
         _lineSpacingScaleFactor.value = value
     }
 
-    private val _fontSize: MutableStateFlow<Float> = MutableStateFlow(config.settingFontSize)
+    private val _fontSize: MutableStateFlow<Float> = MutableStateFlow(config.settingFontSizeSp)
     val fontSize: StateFlow<Float> = _fontSize.asStateFlow()
 
     fun setFontSize(value: Float) {

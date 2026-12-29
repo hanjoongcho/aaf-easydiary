@@ -27,7 +27,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.TextStyle
@@ -58,12 +57,7 @@ fun MainSearchInput(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         var text by remember(currentQuery) { mutableStateOf(currentQuery) }
-        val density = LocalDensity.current
-        val textUnit =
-            with(density) {
-                val temp = fontSize.toDp()
-                temp.toSp()
-            }
+        val textUnit = TextUnit(fontSize, TextUnitType.Sp)
 
         val focusRequester = remember { FocusRequester() }
         val focusManager = LocalFocusManager.current

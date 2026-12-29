@@ -49,7 +49,7 @@ fun SwitchCard(
     modifier: Modifier,
     isOn: Boolean,
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null

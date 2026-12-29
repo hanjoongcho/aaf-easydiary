@@ -92,7 +92,7 @@ fun LegacyDiaryItemCard(
     diary: DiaryDomain,
     // Passed as the font size setting held as state by the hosting layout so a card already on screen is rebound at
     // the new size when the setting changes (issue #480); the default reads the setting for callers without one.
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     // Passed the same way, so a font style changed in Settings reaches the chip row of this card's AndroidView.
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {

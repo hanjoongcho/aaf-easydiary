@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
@@ -81,10 +82,10 @@ fun SymbolUsageChart(
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
     val primaryColor = Color(context.config.primaryColor)
-    val labelFontSize = context.config.settingFontSize
+    val labelFontSize = context.config.settingFontSizeSp
     // Read once per chart instead of once per row: the map is built from the symbol name arrays of the flavor.
     val symbolNames = remember(context) { FlavorUtils.getDiarySymbolMap(context) }
-    val textLineHeight = with(LocalDensity.current) { labelFontSize.toDp() } * context.config.lineSpacingScaleFactor
+    val textLineHeight = with(LocalDensity.current) { labelFontSize.sp.toDp() } * context.config.lineSpacingScaleFactor
     val rowHeight = textLineHeight + ROW_BAR_ROOM
 
     Box(
@@ -326,7 +327,17 @@ private fun SymbolUsageRow(
         Spacer(modifier = Modifier.width(RANK_GAP))
         // The row states the symbol's name right beside the icon, so the icon itself adds nothing for a reader
         // who uses a screen reader.
-        SymbolIcon(symbolSequence = usage.symbolSequence, symbolSize = iconSize, contentDescription = null)
+        Box(
+            modifier = Modifier.size(iconSize),
+            contentAlignment = Alignment.Center,
+        ) {
+            SymbolIcon(
+                symbolSequence = usage.symbolSequence,
+                symbolSize = iconSize,
+                contentDescription = null,
+                showPlaceholderWhenMissing = false,
+            )
+        }
         Spacer(modifier = Modifier.width(ICON_GAP))
         Column(modifier = Modifier.weight(1F)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -639,7 +639,7 @@ const val CHART_LABEL_FONT_SIZE_DEFAULT_DP = 11F
 
 /**
  * The font size of a chip label (tag chips, the location chip and the character-count chip) as a ratio of the
- * global font size setting (`config.settingFontSize`). Compose `TagChip` and the XML chips in
+ * global font size setting (`config.settingFontSizeSp`). Compose `TagChip` and the XML chips in
  * `Context.initTextSize` both read this constant, so the chips stay at the same scale in every screen.
  */
 const val CHIP_FONT_SIZE_RATIO = 0.85F
@@ -653,7 +653,20 @@ const val POSTCARD_TEXT_COLOR_VALUE = -0xb5b5b4
 
 // const val APP_BACKGROUND_ALPHA = 200
 // const val INTRO_BACKGROUND_ALPHA = 255
+
+/**
+ * Legacy storage key of the global text size in px. Kept — never deleted and never written with an sp value — as the
+ * rollback guard: an older build still reads a valid px value from it. The current build only reads it to migrate the
+ * value to [SETTING_FONT_SIZE_SP]. See `docs/ui/font-size-policy.ko.md` and issue #587.
+ */
 const val SETTING_FONT_SIZE = "font_size"
+
+/** Global text size setting in sp (Float), [FONT_SIZE_SP_MIN]–[FONT_SIZE_SP_MAX] in [FONT_SIZE_SP_STEP] steps. */
+const val SETTING_FONT_SIZE_SP = "font_size_sp"
+const val FONT_SIZE_SP_MIN = 10.0F
+const val FONT_SIZE_SP_MAX = 35.0F
+const val FONT_SIZE_SP_STEP = 0.5F
+const val FONT_SIZE_SP_DEFAULT = 15.0F
 const val SETTING_CALENDAR_FONT_SCALE = "setting_calendar_font_scale"
 const val SETTING_FONT_NAME = "font_setting"
 const val SETTING_THUMBNAIL_SIZE = "thumbnail_size"

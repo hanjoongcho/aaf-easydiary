@@ -19,14 +19,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import me.blog.korn123.easydiary.R
@@ -38,9 +36,9 @@ import me.blog.korn123.easydiary.extensions.config
  *
  * It is the Compose counterpart of `Context.updateAlertDialog`, and takes its look from the same places that
  * function paints: the window is the background color of the theme rounded by 3dp, the title bar above it the
- * primary color with the title in bold white at 1.2 times the text size setting (`config.settingFontSize` is
- * already a px value, so the title is `settingFontSize * 1.2` px: the setting scales the title as it scales the
- * body, and the title stays a size above it; the bar is left out when the dialog carries no title), the
+ * primary color with the title in bold white at [TITLE_FONT_SIZE_SCALE] times the text size setting
+ * (`config.settingFontSizeSp`, in sp: the setting scales the title as it scales the body; the bar is left out
+ * when the dialog carries no title), the
  * optional icon in white at the start of the title, the content on the background color with the 15dp padding
  * of `dialog_message.xml`, and the buttons at the bottom end of the dialog in the text color.
  *
@@ -89,7 +87,7 @@ fun EasyDiaryAlertDialog(
     val context = LocalContext.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
-    val titleFontSize = context.config.settingFontSize * TITLE_FONT_SIZE_SCALE
+    val titleFontSize = context.config.settingFontSizeSp * TITLE_FONT_SIZE_SCALE
 
     Dialog(
         onDismissRequest = onDismissRequest,
@@ -175,8 +173,7 @@ fun RowScope.EasyDiaryDialogButton(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val density = LocalDensity.current
-    val fontSize = with(density) { BUTTON_FONT_SIZE_SP.sp.toPx() }
+    val fontSize = BUTTON_FONT_SIZE_SP
 
     Box(
         modifier =
@@ -206,8 +203,8 @@ private const val TITLE_TEXT_MARGIN_DP = 5F
 private const val TITLE_ICON_SIZE_DP = 24F
 
 /**
- * The title is 1.2 times the text size setting: `config.settingFontSize` is a px value, so the title font size
- * is `settingFontSize * 1.2` px and the setting scales it as it scales the body.
+ * The title is the same size as the text size setting (`config.settingFontSizeSp`, in sp), so the setting scales
+ * it as it scales the body.
  */
 private const val TITLE_FONT_SIZE_SCALE = 1.0F
 

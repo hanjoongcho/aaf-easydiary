@@ -30,14 +30,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.enums.TimeFormatMode
@@ -79,9 +77,8 @@ import java.util.Locale
  * colors from the theme the rest of the app uses: the primary color marks the days with an entry and the
  * current number, the text color the labels, and a faint tone of the background the days without one.
  *
- * Every size the card asks of [SimpleText] is handed over in pixels: the sizes below are written in sp, as the
- * screen designs are, and turned into pixels with the screen density, because [SimpleText] reads its `fontSize`
- * as a pixel value.
+ * Every size the card asks of [SimpleText] is handed over in sp, the unit [SimpleText] reads its `fontSize` in,
+ * so the card follows the device font scale together with the rest of the app.
  */
 @Composable
 fun WritingStreakCard(
@@ -92,13 +89,9 @@ fun WritingStreakCard(
 ) {
     val context = LocalContext.current
     val config = context.config
-    val density = LocalDensity.current
     val primaryColor = Color(config.primaryColor)
     val textColor = Color(config.textColor)
-    val titleFontSize = with(density) { TITLE_FONT_SIZE_SP.sp.toPx() }
-    val maxCurrentFontSize = with(density) { MAX_CURRENT_FONT_SIZE_SP.sp.toPx() }
-    val maxLongestFontSize = with(density) { MAX_LONGEST_FONT_SIZE_SP.sp.toPx() }
-    val maxStatusFontSize = with(density) { MAX_STATUS_FONT_SIZE_SP.sp.toPx() }
+    val titleFontSize = TITLE_FONT_SIZE_SP
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -124,7 +117,7 @@ fun WritingStreakCard(
         Row(verticalAlignment = Alignment.Bottom) {
             SimpleText(
                 text = "🔥 " + stringResource(R.string.writing_streak_current_days, uiState.summary.currentStreak),
-                fontSize = (config.settingFontSize * 1.6F).coerceAtMost(maxCurrentFontSize),
+                fontSize = (config.settingFontSizeSp * 1.6F).coerceAtMost(MAX_CURRENT_FONT_SIZE_SP),
                 fontWeight = FontWeight.Bold,
                 fontColor = primaryColor,
             )
@@ -132,7 +125,7 @@ fun WritingStreakCard(
             SimpleText(
                 text = stringResource(R.string.writing_streak_longest_days, uiState.summary.longestStreak),
                 modifier = Modifier.weight(1F, fill = false),
-                fontSize = (config.settingFontSize * 0.85F).coerceAtMost(maxLongestFontSize),
+                fontSize = (config.settingFontSizeSp * 0.85F).coerceAtMost(MAX_LONGEST_FONT_SIZE_SP),
                 alpha = 0.7F,
                 fontColor = textColor,
                 maxLines = 1,
@@ -145,7 +138,7 @@ fun WritingStreakCard(
             summary = uiState.summary,
             primaryColor = primaryColor,
             textColor = textColor,
-            fontSizePx = (config.settingFontSize * 0.9F).coerceAtMost(maxStatusFontSize),
+            fontSizeSp = (config.settingFontSizeSp * 0.9F).coerceAtMost(MAX_STATUS_FONT_SIZE_SP),
         )
 
         if (uiState.summary.heatmap.isNotEmpty()) {
@@ -211,8 +204,7 @@ private fun StreakRuleChip(
     textColor: Color,
     onClick: () -> Unit,
 ) {
-    val density = LocalDensity.current
-    val ruleFontSize = with(density) { RULE_FONT_SIZE_SP.sp.toPx() }
+    val ruleFontSize = RULE_FONT_SIZE_SP
 
     Box(
         modifier =
@@ -244,7 +236,7 @@ private fun StreakStatusBadge(
     summary: StreakSummary,
     primaryColor: Color,
     textColor: Color,
-    fontSizePx: Float,
+    fontSizeSp: Float,
 ) {
     val atRisk = summary.status == StreakStatus.AT_RISK_TWO_DAY
     val message =
@@ -267,7 +259,7 @@ private fun StreakStatusBadge(
     ) {
         SimpleText(
             text = message,
-            fontSize = fontSizePx,
+            fontSize = fontSizeSp,
             fontWeight = if (atRisk) FontWeight.Bold else FontWeight.Normal,
             fontColor = if (atRisk) primaryColor else textColor,
             maxLines = 2,
@@ -296,17 +288,16 @@ private fun StreakHeatmap(
     onDiarySelected: (Long) -> Unit,
 ) {
     val context = LocalContext.current
-    val density = LocalDensity.current
     val shape = RoundedCornerShape(HEATMAP_CELL_RADIUS)
-    val monthFontSize = with(density) { MONTH_FONT_SIZE_SP.sp.toPx() }
-    val dayNumberFontSize = with(density) { DAY_NUMBER_FONT_SIZE_SP.sp.toPx() }
+    val monthFontSize = MONTH_FONT_SIZE_SP
+    val dayNumberFontSize = DAY_NUMBER_FONT_SIZE_SP
     var openedDay by remember { mutableStateOf<StreakHeatmapDay?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(HEATMAP_CELL_SPACING)) {
         StreakMonthLabels(
             months = if (months.size == heatmap.size) months else List(heatmap.size) { null },
             textColor = textColor,
-            fontSizePx = monthFontSize,
+            fontSizeSp = monthFontSize,
         )
 
         repeat(DAYS_IN_WEEK) { dayIndex ->
@@ -384,7 +375,7 @@ private fun StreakHeatmap(
 private fun StreakMonthLabels(
     months: List<YearMonth?>,
     textColor: Color,
-    fontSizePx: Float,
+    fontSizeSp: Float,
 ) {
     val locale = Locale.getDefault()
 
@@ -398,7 +389,7 @@ private fun StreakMonthLabels(
                     SimpleText(
                         modifier = Modifier.wrapContentWidth(unbounded = true),
                         text = StreakUtils.monthLabel(month, locale),
-                        fontSize = fontSizePx,
+                        fontSize = fontSizeSp,
                         fontColor = textColor,
                         alpha = MONTH_LABEL_ALPHA,
                         maxLines = 1,
@@ -511,8 +502,7 @@ private fun LocalDate.mediumDateLabel(locale: Locale): String =
 
 private const val DAYS_IN_WEEK = 7
 
-// The text sizes of the card, in sp. SimpleText takes its fontSize in pixels, not in sp, so each of these is
-// turned into pixels with the screen density of the screen the card is drawn on.
+// The text sizes of the card, in sp (SimpleText reads its fontSize in sp).
 
 /** The card title keeps the size of the dashboard card titles of the app, whatever the text size is set to. */
 private const val TITLE_FONT_SIZE_SP = 17F

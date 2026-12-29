@@ -52,7 +52,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -175,8 +174,7 @@ fun CalendarContent(
     // The settings and today are read once here instead of once per day cell and per diary row (a month used to
     // re-read context.config and the font for every visible label). They are refreshed when the screen resumes so
     // a font or theme changed in Settings still reaches the grid.
-    val density = LocalDensity.current
-    val fontSizePx = with(density) { 10.sp.toPx() }
+    val eventFontSizeSp = 10.sp.value
     var today by remember { mutableStateOf(LocalDate.now()) }
     var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
     var textColor by remember { mutableStateOf(Color(context.config.textColor)) }
@@ -333,7 +331,7 @@ fun CalendarContent(
                             textColor = textColor,
                             backgroundColor = backgroundColor,
                             lineSpacingScaleFactor = lineSpacingScaleFactor,
-                            fontSizePx = fontSizePx,
+                            fontSizeSp = eventFontSizeSp,
                         ) { clicked ->
                             if (enableScroll) {
                                 calendarViewModel.setSelectedDate(clicked)
@@ -372,10 +370,10 @@ internal fun SelectedDateEventsSection(
     val activity = LocalActivity.current
     // The font setting held as Compose state so the tag, location and character-count chips of a card already on
     // screen take a font changed in Settings when this screen resumes (issue #480).
-    var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    var fontSize by remember { mutableStateOf(context.config.settingFontSizeSp) }
     var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
-        fontSize = context.config.settingFontSize
+        fontSize = context.config.settingFontSizeSp
         fontFamily = FontUtils.getComposeFontFamily(context)
     }
     if (events.isEmpty()) {
@@ -554,7 +552,7 @@ fun DayContent(
     textColor: Color,
     backgroundColor: Color,
     lineSpacingScaleFactor: Float,
-    fontSizePx: Float,
+    fontSizeSp: Float,
     onClick: (LocalDate) -> Unit,
 ) {
     val isCurrentMonth = day.position == DayPosition.MonthDate
@@ -671,6 +669,7 @@ fun DayContent(
                                         symbolSequence = diary.symbolSequence,
                                         symbolSize = 10.dp,
                                         contentDescription = null,
+                                        showPlaceholderWhenMissing = false,
                                     )
                                 }
                             }
@@ -678,7 +677,7 @@ fun DayContent(
                             SimpleText(
                                 text = summaryLabel,
                                 maxLines = 1,
-                                fontSize = fontSizePx,
+                                fontSize = fontSizeSp,
                                 fontColor = textColor,
                                 fontFamily = fontFamily,
                                 lineSpacingScaleFactor = lineSpacingScaleFactor,

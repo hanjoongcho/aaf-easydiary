@@ -100,7 +100,7 @@ fun TagTopTenChart(
     // on the cream card of the green theme, so the palette is brightened when the card is dark instead of being
     // pinned to one theme.
     val palette = remember(context.config.backgroundColor) { tagChartPalette(Color(context.config.backgroundColor)) }
-    val labelFontSize = context.config.settingFontSize
+    val labelFontSize = context.config.settingFontSizeSp
 
     // The chart keeps only the card's width to itself: in the column layout the ring and the legend share the whole
     // height, so the room above the ring, the room between the two and the room under the legend are measured from
@@ -475,12 +475,11 @@ private fun TagRingCenter(
     labelFontSize: Float,
     textColor: Color,
 ) {
-    // SimpleText takes its size in pixels, so the hole is converted to pixels before it caps those sizes. Comparing
-    // them against the hole in dp shrank the middle text by the screen density, to a few sp on a high-density phone.
-    val holePx = with(LocalDensity.current) { innerDiameter.toPx() }
-    val valueFontSize = minOf(labelFontSize * CENTER_VALUE_FONT_SCALE, holePx * CENTER_VALUE_MAX_SHARE)
-    val nameFontSize = minOf(labelFontSize * CENTER_NAME_FONT_SCALE, holePx * CENTER_NAME_MAX_SHARE)
-    val captionFontSize = minOf(labelFontSize * CENTER_CAPTION_FONT_SCALE, holePx * CENTER_CAPTION_MAX_SHARE)
+    // SimpleText takes its size in sp, so the hole is converted to sp before it caps those sizes.
+    val holeSp = with(LocalDensity.current) { innerDiameter.toPx().toSp().value }
+    val valueFontSize = minOf(labelFontSize * CENTER_VALUE_FONT_SCALE, holeSp * CENTER_VALUE_MAX_SHARE)
+    val nameFontSize = minOf(labelFontSize * CENTER_NAME_FONT_SCALE, holeSp * CENTER_NAME_MAX_SHARE)
+    val captionFontSize = minOf(labelFontSize * CENTER_CAPTION_FONT_SCALE, holeSp * CENTER_CAPTION_MAX_SHARE)
 
     Column(
         modifier = Modifier.width(innerDiameter * CENTER_WIDTH_FRACTION),
