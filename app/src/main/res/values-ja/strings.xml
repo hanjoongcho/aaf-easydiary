@@ -1198,6 +1198,7 @@
     <string name="button_tree_view">ツリービュー</string>
     <string name="button_future_diary">未来予定</string>
     <string name="button_quick_settings">クイック設定</string>
+    <string name="button_calendar">カレンダー</string>
     <string name="link_entry">エントリをリンク</string>
     <string name="link_entry_category_parent">🌳 親エントリ</string>
     <string name="link_entry_category_child">🍃 子エントリ</string>

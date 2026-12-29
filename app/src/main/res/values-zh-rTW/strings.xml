@@ -1198,6 +1198,7 @@
     <string name="button_tree_view">樹狀檢視</string>
     <string name="button_future_diary">未來日程</string>
     <string name="button_quick_settings">快速設定</string>
+    <string name="button_calendar">日曆</string>
     <string name="link_entry">連結記錄</string>
     <string name="link_entry_category_parent">🌳 父記錄</string>
     <string name="link_entry_category_child">🍃 子記錄</string>

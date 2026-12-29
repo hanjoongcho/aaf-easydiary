@@ -1198,6 +1198,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="button_tree_view">ᱫᱟᱨᱮ ᱧᱮᱞ</string>
     <string name="button_future_diary">Future</string>
     <string name="button_quick_settings">ᱴᱟᱴᱠᱟ ᱥᱟᱡᱟᱣ</string>
+    <string name="button_calendar">ᱠᱮᱞᱮᱱᱰᱚᱨ</string>
     <string name="link_entry">ᱟᱫᱮᱨ ᱡᱟᱲᱟᱣ ᱢᱮ</string>
     <string name="link_entry_category_parent">🌳 ᱟᱭᱳ-ᱵᱟᱵᱟ ᱟᱫᱮᱨ</string>
     <string name="link_entry_category_child">🍃 ᱜᱤᱫᱽᱨᱟᱹ ᱟᱫᱮᱨ</string>

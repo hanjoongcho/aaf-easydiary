@@ -1198,6 +1198,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="button_tree_view">Tree View</string>
     <string name="button_future_diary">Future</string>
     <string name="button_quick_settings">Quick Settings</string>
+    <string name="button_calendar">Calendar</string>
     <string name="link_entry">Link Entry</string>
     <string name="link_entry_category_parent">🌳 Parent Entries</string>
     <string name="link_entry_category_child">🍃 Child Entries</string>

@@ -313,39 +313,39 @@ fun CalendarContent(
                 )
             }
 
-            // The dashboard calendar never changes its selection, so its calendar composition stays put; the
-            // full-screen calendar keeps the selection key that redraws the selected-day border.
-            key(if (enableScroll) selection else Unit) {
-                HorizontalCalendar(
-                    modifier = Modifier.background(backgroundColor).padding(horizontal = 4.dp),
-                    state = state,
-                    dayContent = { day ->
-                        val events = eventsMap[day.date] ?: emptyList()
-                        DayContent(
-                            day = day,
-                            isSelected = enableScroll && selection == day.date,
-                            events = events,
-                            enableScroll = enableScroll,
-                            today = today,
-                            fontFamily = fontFamily,
-                            textColor = textColor,
-                            backgroundColor = backgroundColor,
-                            lineSpacingScaleFactor = lineSpacingScaleFactor,
-                            fontSizeSp = eventFontSizeSp,
-                        ) { clicked ->
-                            if (enableScroll) {
-                                calendarViewModel.setSelectedDate(clicked)
-                            } else {
-                                val intent =
-                                    Intent(context, SelectedDateEventsActivity::class.java).apply {
-                                        putExtra("SELECTED_DATE", clicked.toString())
-                                    }
-                                TransitionHelper.startActivityWithTransition(context.findActivity(), intent)
-                            }
+            // The day cells read the selection through this lambda, so Compose recomposes just the cells when
+            // the selection changes and the border moves to the newly selected day. The calendar used to sit
+            // inside key(selection), which disposed and rebuilt every cell on each tap and made all the
+            // symbol icons on the grid blink.
+            HorizontalCalendar(
+                modifier = Modifier.background(backgroundColor).padding(horizontal = 4.dp),
+                state = state,
+                dayContent = { day ->
+                    val events = eventsMap[day.date] ?: emptyList()
+                    DayContent(
+                        day = day,
+                        isSelected = enableScroll && selection == day.date,
+                        events = events,
+                        enableScroll = enableScroll,
+                        today = today,
+                        fontFamily = fontFamily,
+                        textColor = textColor,
+                        backgroundColor = backgroundColor,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
+                        fontSizeSp = eventFontSizeSp,
+                    ) { clicked ->
+                        if (enableScroll) {
+                            calendarViewModel.setSelectedDate(clicked)
+                        } else {
+                            val intent =
+                                Intent(context, SelectedDateEventsActivity::class.java).apply {
+                                    putExtra("SELECTED_DATE", clicked.toString())
+                                }
+                            TransitionHelper.startActivityWithTransition(context.findActivity(), intent)
                         }
-                    },
-                )
-            }
+                    }
+                },
+            )
 
             if (enableScroll) {
                 Spacer(modifier = Modifier.height(VERTICAL_PADDING.dp))

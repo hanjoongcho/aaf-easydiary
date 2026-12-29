@@ -1198,6 +1198,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="button_tree_view">Vista de árbol</string>
     <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Configuración rápida</string>
+    <string name="button_calendar">Calendario</string>
     <string name="link_entry">Vincular entrada</string>
     <string name="link_entry_category_parent">🌳 Entradas principales</string>
     <string name="link_entry_category_child">🍃 Entradas secundarias</string>
