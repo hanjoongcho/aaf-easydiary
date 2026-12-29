@@ -4,7 +4,7 @@
 
 이 문서는 앱 화면의 글자 크기를 정하는 규칙의 정본(SSOT)입니다. 전역 글자 크기 설정(`config.settingFontSizeSp`)이 저장하는 값과 범위, XML 뷰(`Context.initTextSize`)와 Compose(`SimpleText`)가 그 설정을 적용하는 방식, 설정을 바꿨을 때 이미 열린 화면에 즉시 반영하는 경로, 설정에 상대 배율·오프셋을 주는 예외(칩 85% 등)와 고정 크기를 쓰는 자리, Markdown(Markwon)의 제목·코드 크기 규칙을 기록합니다. 출발점은 전역 글자 크기의 85%로 칩 글꼴을 통일하고 글꼴 스타일을 즉시 반영한 PR #575(커밋 `8a49aa672`), 설정에서 바꾼 글자 크기·글꼴 스타일을 이미 열린 메인 화면·바텀시트·일기 카드에 반영한 이슈 #480(PR #481), 그리고 전역 글자 크기를 px에서 **sp**로 옮기고 시스템 글자 크기(`fontScale`)를 따르게 한 이슈 #587(PR #588 — 커밋 `ceae2aa` · `8e42e8e` · `7f2a50a` · `6293a1c` · `832ccd4`)입니다.
 
-- **기준 커밋:** `develop` @ `33ff8f8d3` (PR #588 머지 이후)
+- **기준 커밋:** `develop` @ `cee3fe16d` (PR #590 머지 이후)
 - **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/helper/Constants.kt`(`SETTING_FONT_SIZE_SP = "font_size_sp"`, `FONT_SIZE_SP_MIN = 10.0F`, `FONT_SIZE_SP_MAX = 35.0F`, `FONT_SIZE_SP_STEP = 0.5F`, `FONT_SIZE_SP_DEFAULT = 15.0F`, 레거시 `SETTING_FONT_SIZE = "font_size"`, `CHIP_FONT_SIZE_RATIO = 0.85F`), `app/src/main/java/me/blog/korn123/easydiary/helper/Config.kt`(`settingFontSizeSp`, 레거시 `settingFontSize`, `restoreFontSize(legacyPx, sp)`, `currentScaledDensity()`), `app/src/main/java/me/blog/korn123/easydiary/helper/FontSizeSpMath.kt`(`legacyPxToSp`, `normalizeSp`, `coerceSp`), `app/src/main/java/me/blog/korn123/easydiary/extensions/Context.kt`(`initTextSize`, `updateTextSize`, `applyMarkDownPolicy`, `preferenceToJsonString`, `jsonStringToPreference`), `app/src/main/java/me/blog/korn123/easydiary/presentation/components/SimpleText.kt`, `app/src/main/java/me/blog/korn123/easydiary/views/FixedTextView.kt`, `app/src/main/java/me/blog/korn123/easydiary/presentation/settings/components/FontSettingCard.kt`(`FontSize`), `app/src/main/java/me/blog/korn123/easydiary/utils/FontUtils.kt`(`checkFontSetting`, `initDefaultFontSetting`), `app/src/main/java/me/blog/korn123/easydiary/presentation/components/TagChip.kt`(`TagChipFontState`), `app/src/main/java/me/blog/korn123/easydiary/activities/PostcardActivity.kt`
 - **같이 보는 문서:** [이너카드 · 칩 UI 정책](inner-card-policy.ko.md), [아키텍처](../architecture.ko.md), [폰트 설정 매뉴얼](../manual/settings/font-settings.ko.md)
 
@@ -73,7 +73,7 @@
 | 표시 | `currentSp = fontSize`를 `%.1f sp`로 | `FontSettingCard.kt:308,335` |
 | 화면 상태 | `SettingsViewModel._fontSize: MutableStateFlow<Float>` (sp) | `presentation/settings/SettingsViewModel.kt:131-136` |
 
-`SettingsFontFragment`는 카드 콜백에서 `setFontsStyle()`(글꼴 서체 적용)과 `settingsViewModel.setFontSize(fontSizeSp)`을 부릅니다(`fragments/SettingsFontFragment.kt:170-183`).
+`SettingsFontFragment`는 카드 콜백에서 `setFontsStyle()`(글꼴 서체 적용)과 `settingsViewModel.setFontSize(fontSizeSp)`을 부릅니다(`fragments/SettingsFontFragment.kt:182-185`).
 
 ### 2.3 sp 기준과 시스템 글자 크기
 
@@ -112,7 +112,7 @@
 
 | 만난 뷰 | 처리 |
 | --- | --- |
-| `FixedTextView`, `applyGlobalSize = true` (기본값) | `fontSizeSp` sp (`:1894`; 기본값은 `views/FixedTextView.kt:10-17`) |
+| `FixedTextView`, `applyGlobalSize = true` (기본값) | `fontSizeSp` sp (`:1894`; 기본값은 `views/FixedTextView.kt:9-16`) |
 | `FixedTextView`, `applyGlobalSize = false` | 건드리지 않음 — 레이아웃·스타일의 크기가 고정으로 남음 ([7.2](#72-xml-고정-크기)) |
 | `Button` | 건드리지 않음 (`:1897`) — 버튼은 레이아웃·테마 크기 유지 |
 | `TextView`, `tag == "tabTitle"` | 건드리지 않음 (`:1900`) — `SymbolTabStrip` 탭이 스스로 `settingFontSizeSp × 0.7` sp을 적용 ([6.1](#61-정책-배율)) |
@@ -124,7 +124,7 @@
 | `ViewGroup` | 자식으로 내려가 같은 규칙 반복 (`:1918-1919`) |
 
 - 모든 `setTextSize`는 `TypedValue.COMPLEX_UNIT_SP`입니다(`:1894,1905,1913`).
-- `initTextSize`가 한 번 돈 뒤에는 일반 `TextView`·`MyTextView`에 레이아웃이 적어 둔 `android:textSize`가 `fontSizeSp`로 덮입니다. 예를 들어 메인 툴바 칩 `text_task_todo_chip`의 `12sp`(`layout/activity_diary_main.xml:43`, `layout-land/activity_diary_main.xml:50`)과 일정 다이얼로그의 `text_alarm_days` `16sp`(`layout/dialog_alarm.xml:41`; `fragments/SettingsScheduleFragment.kt:535`가 `initTextSize(root)`)는 설정 크기로 바뀝니다. XML에서 고정으로 남는 크기는 [7.2](#72-xml-고정-크기)의 갈래뿐입니다.
+- `initTextSize`가 한 번 돈 뒤에는 일반 `TextView`·`MyTextView`에 레이아웃이 적어 둔 `android:textSize`가 `fontSizeSp`로 덮입니다. 예를 들어 메인 툴바 칩 `text_task_todo_chip`의 `12sp`(`layout/activity_diary_main.xml:43`, `layout-land/activity_diary_main.xml:50`)과 일정 다이얼로그의 `text_alarm_days` `16sp`(`layout/dialog_alarm.xml:41`; `fragments/SettingsScheduleFragment.kt:539`가 `initTextSize(root)`)는 설정 크기로 바뀝니다. XML에서 고정으로 남는 크기는 [7.2](#72-xml-고정-크기)의 갈래뿐입니다.
 
 ### 3.2 오프셋 보조 함수
 
@@ -155,15 +155,15 @@
 
 ### 5.1 Compose
 
-- **설정 화면 안:** `SettingsViewModel.fontSize` StateFlow를 `SettingsFontFragment`가 `collectAsState()`로 읽어 `FontSize`·`LineSpacing` 등 카드에 넘깁니다(`fragments/SettingsFontFragment.kt:135-183`). − / +를 누르면 같은 카드의 제목·안내·`sp` 표시가 바로 새 값으로 다시 그려집니다.
-- **메인 화면(`activities.DiaryMainActivity`, 런처 대상):** `mainFontSize`·`mainFontFamily`·`mainFontName`을 Compose 상태로 두고(`activities/DiaryMainActivity.kt:194-203`), `onResume()`이 부르는 `refreshMainFont()`(`:476-497`, 호출 `:539`)가 `config.settingFontSizeSp`와 비교해 달라졌으면 상태를 갱신하고 `diaryMainItemAdapter?.notifyDataSetChanged()`로 일기 카드를 다시 바인드합니다. 이 상태는 `MainBottomSheet(fontSize = mainFontSize)`(`:1184`)와 `CollapsedBottomSheetButton(fontSize = mainFontSize)`(`:1253`)로 내려가고, 다시 바인드된 카드는 `initTextSize`와 `TagChipFontState.update()`로 새 크기를 받습니다.
+- **설정 화면 안:** `SettingsViewModel.fontSize` StateFlow를 `SettingsFontFragment`가 `collectAsState()`로 읽어 `FontSize`·`LineSpacing` 등 카드에 넘깁니다(`fragments/SettingsFontFragment.kt:143-186`). − / +를 누르면 같은 카드의 제목·안내·`sp` 표시가 바로 새 값으로 다시 그려집니다.
+- **메인 화면(`activities.DiaryMainActivity`, 런처 대상):** `mainFontSize`·`mainFontFamily`·`mainFontName`을 Compose 상태로 두고(`activities/DiaryMainActivity.kt:194-203`), `onResume()`이 부르는 `refreshMainFont()`(`:476-493`, 호출 `:539`)가 `config.settingFontSizeSp`와 비교해 달라졌으면 상태를 갱신하고 `diaryMainItemAdapter?.notifyDataSetChanged()`로 일기 카드를 다시 바인드합니다. 이 상태는 `MainBottomSheet(fontSize = mainFontSize)`(`:1184`)와 `CollapsedBottomSheetButton(fontSize = mainFontSize)`(`:1253`)로 내려가고, 다시 바인드된 카드는 `initTextSize`와 `TagChipFontState.update()`로 새 크기를 받습니다.
 - **`TagChipFontState`** (`presentation/components/TagChip.kt:58-90`): 한 번만 `setContent`를 부르는 `ComposeView`의 칩 줄(`DiaryMainItemAdapter:163,405`, `DiaryDashboardItemAdapter:225-260`, `LegacyItemCard:355-365,424`, `DiaryReadingActivity:1171,1192,1595`)이 글꼴 이름·크기를 Compose 상태로 들고, 바인드·`onResume`마다 `update(context)`를 불러 값이 다를 때만 상태를 바꿉니다.
 - **Compose 레이아웃 화면:** `CompactLayout`(`:123-132`, `:370-379`), `MediumLayout`(`:120-129`), `CalendarContent.SelectedDateEventsSection`(`:373-376`)이 `fontSize`·`fontFamily`를 Compose 상태로 두고 `LifecycleEventEffect(Lifecycle.Event.ON_RESUME)`에서 `config.settingFontSizeSp`를 다시 읽습니다. 이 값이 `MainBottomSheet`, `TagFilterBar`, `TagFilterAllDialog`, `LegacyDiaryItemCard`, `TagChip`으로 내려갑니다. 이 Compose 레이아웃은 `presentation.main.DiaryMainActivity`(`presentation/main/DiaryMainActivity.kt:136,164`)와 캘린더·개발용 화면이 씁니다.
 
 ### 5.2 XML
 
 - **앱 공통:** `EasyDiaryActivity.onResume()`이 `getMainViewGroup()`(있으면 `R.id.main_holder`, 아니면 `R.id.compose_view`)에 `initTextSize`·`updateTextColors`·`updateAppViews`·`updateCardViewPolicy`를 부르고 `FontUtils.setFontsTypeface`로 서체까지 다시 겁니다(`activities/EasyDiaryActivity.kt:64-88`). `StatisticsActivity.applyUIConfig()`(`:173-186`)과 `CustomizationActivity`(`:60`)도 같은 순서로 직접 부릅니다.
-- **프래그먼트·다이얼로그:** `Fragment.updateFragmentUI()`가 `initTextSize`를 부르고(`extensions/Fragment.kt:20-30`), 상세보기 `PlaceholderFragment`는 `onResume`의 `tagChipFontState.update()`와 `setFontsSize()`의 `initTextSize(rootView)`로 XML과 칩을 함께 갱신합니다(`activities/DiaryReadingActivity.kt:1190-1193`, `:1592-1596`). `Context.updateAlertDialog`는 메시지 레이아웃에 `initTextSize`를 부르고(`extensions/Context.kt:1432`), customView 다이얼로그는 호출부가 직접 부릅니다(`fragments/SettingsScheduleFragment.kt:535`, `fragments/BackupPasswordDialogs.kt:90,232`, `presentation/dday/DDayDialog.kt:84`, `fragments/SettingsLocalBackupFragment.kt:721`, `fragments/SettingsGMSBackupFragment.kt:879`).
+- **프래그먼트·다이얼로그:** `Fragment.updateFragmentUI()`가 `initTextSize`를 부르고(`extensions/Fragment.kt:21-31`), 상세보기 `PlaceholderFragment`는 `onResume`의 `tagChipFontState.update()`와 `setFontsSize()`의 `initTextSize(rootView)`로 XML과 칩을 함께 갱신합니다(`activities/DiaryReadingActivity.kt:1190-1193`, `:1593-1596`). `Context.updateAlertDialog`는 메시지 레이아웃에 `initTextSize`를 부르고(`extensions/Context.kt:1432`), customView 다이얼로그는 호출부가 직접 부릅니다(`fragments/SettingsScheduleFragment.kt:539`, `fragments/BackupPasswordDialogs.kt:90,232`, `presentation/dday/DDayDialog.kt:84`, `fragments/SettingsLocalBackupFragment.kt:725`, `fragments/SettingsGMSBackupFragment.kt:883`).
 - **목록 카드:** `DiaryMainItemAdapter.bindTo`(`:223-225`), `DiaryDashboardItemAdapter.bindData`(`:83-85`), `TimelineItemAdapter`(`:92`), `DiaryCalendarItemAdapter`(`:88`), `TimelineItemCard`(`:89`), `LegacyDiaryItemCard`(`LegacyItemCard.kt:136` — 부모 Compose 상태의 `fontSize`를 넘김)가 바인드마다, `DiaryReadingActivity`의 암호 해제 등 내용이 바뀌는 시점에 다시 적용합니다.
 - `DiaryMainActivity`는 메인 목록 카드를 다시 바인드할 때 `applyMarkDownPolicy`도 다시 불러(`DiaryMainItemAdapter.kt:265`) 본문 Markdown의 코드 크기까지 새 설정으로 맞춥니다.
 
@@ -233,9 +233,9 @@ XML에서 설정을 따르지 않는 크기는 네 갈래뿐입니다 — ① `F
 | ① 대시보드 카드 제목·설명 | `@dimen/basic_text_large` 17sp · `basic_text_medium` 15sp · `basic_text_small` 13sp (`fragment_daily_symbol.xml`·land, `fragment_dday.xml`·land, `fragment_dashboard_rank.xml`, `fragment_symbol_barchart.xml`, `fragment_tag_horizontal_barchart.xml`, `fragment_weight_line_chart.xml`, `fragment_writing_barchart.xml`, `item_daily_symbol.xml`, `partial_daily_symbol.xml`, `page_dashboard_backup_drive.xml`·`page_dashboard_backup_local.xml`·`gmsProd/` 판) | `applyGlobalSize="false"` |
 | ① 스타일 | `text_dashboard_description` 13sp, `text_dashboard_summary_sub_title` 15sp, `text_popup_menu_item` 15sp | `res/values/styles.xml:226-238,282-292,269-280` — 스타일 안에 `applyGlobalSize=false` |
 | ① 다이얼로그 | `dialog_dday.xml:32-83` (15 · 17 · 13sp), `dialog_alarm.xml:31` 시각 44sp, `dialog_sync_google_calendar.xml:33,60` 13dp | `applyGlobalSize="false"` |
-| ① 기타 | `partial_bottom_toolbar.xml:56` 11dp (+land `:56`), `fragment_photo_highlight.xml:36` 13dp, `item_history.xml:35` 13dp, `fragment_diary.xml:39` 13sp, `activity_postcard_viewer.xml:23` `CollapsingTextAppearance.Inverse` 25sp(`styles.xml:73`) | `applyGlobalSize="false"` |
+| ① 기타 | `layout-land/partial_bottom_toolbar.xml:56` 11dp, `fragment_photo_highlight.xml:36` 13dp, `item_history.xml:35` 13dp, `fragment_diary.xml:39` 13sp, `activity_postcard_viewer.xml:23` `CollapsingTextAppearance.Inverse` 25sp(`styles.xml:73`) | `applyGlobalSize="false"` |
 | ② 건너뛰는 id | `createdDate` (`item_post_card.xml:36`, `item_gallery.xml:30` — 레이아웃에 크기 없음, TextView 기본 14sp이고 기기 배율을 따름), `symbolTextArrow` (`partial_edit_contents.xml:89`, `layout-land/partial_edit_contents.xml:74` 10dp), `dashboard_title` 문자열 (`fragment_dday.xml:11`) | [3.1](#31-순회-규칙) |
-| ③ `initTextSize` 없는 다이얼로그·팝업 | `setupDialogStuff` 다이얼로그: `dialog_whats_new.xml` 14sp·12sp, `dialog_action_log.xml` 14sp, `dialog_color_picker.xml` 14sp ×3, `dialog_line_color_picker.xml` 16sp, `dialog_title.xml` 14sp. `popup_encryption.xml` 20sp · 키패드 `text_number_button` 23sp (`styles.xml:183`). `dialog_feeling_pager.xml` 검색 필드 `diarySymbolGuide` 14sp | `Activity.kt:1224-1254`(`setupDialogStuff`), 부모는 색·서체만 적용(`DiaryReadingActivity.kt:532-538`, `Activity.kt:737`). `popup_encryption`은 가로 레이아웃 `layout-land/popup_encryption.xml:20`에도 20sp 설명이 있음 |
+| ③ `initTextSize` 없는 다이얼로그·팝업 | `setupDialogStuff` 다이얼로그: `dialog_whats_new.xml` 14sp·12sp, `dialog_action_log.xml` 14sp, `dialog_color_picker.xml` 14sp ×3, `dialog_line_color_picker.xml` 16sp, `dialog_title.xml` 14sp. `popup_encryption.xml` 20sp · 키패드 `text_number_button` 23sp (`styles.xml:183`). `dialog_feeling_pager.xml` 검색 필드 `diarySymbolGuide` 14sp | `Activity.kt:1224-1259`(`setupDialogStuff`), 부모는 색·서체만 적용(`DiaryReadingActivity.kt:532-538`, `Activity.kt:737`). `popup_encryption`은 가로 레이아웃 `layout-land/popup_encryption.xml:20`에도 20sp 설명이 있음 |
 | ③ 위젯 | `widget_item_diary_main.xml` 16 · 13 · 11sp (`@dimen/widget_text_title`·`_body`·`_meta`), `widget_diary_main.xml`·`layout-v29/widget_diary_main.xml` 16sp (`bigger_text_size`) | RemoteViews — [7.3](#73-위젯페이지-표시내보내기) |
 
 ### 7.3 위젯·페이지 표시·내보내기
