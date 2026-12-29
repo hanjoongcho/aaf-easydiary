@@ -1198,6 +1198,7 @@
     <string name="button_tree_view">트리뷰</string>
     <string name="button_future_diary">미래일정</string>
     <string name="button_quick_settings">빠른설정</string>
+    <string name="button_calendar">캘린더</string>
     <string name="link_entry">항목 연결</string>
     <string name="link_entry_category_parent">🌳 상위 항목</string>
     <string name="link_entry_category_child">🍃 하위 항목</string>

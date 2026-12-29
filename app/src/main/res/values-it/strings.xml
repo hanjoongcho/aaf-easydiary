@@ -1198,6 +1198,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="button_tree_view">Vista a albero</string>
     <string name="button_future_diary">Futuro</string>
     <string name="button_quick_settings">Impostazioni rapide</string>
+    <string name="button_calendar">Calendario</string>
     <string name="link_entry">Collega voce</string>
     <string name="link_entry_category_parent">🌳 Voci genitore</string>
     <string name="link_entry_category_child">🍃 Voci figlio</string>

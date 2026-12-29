@@ -1198,6 +1198,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="button_tree_view">Vue arborescente</string>
     <string name="button_future_diary">Futur</string>
     <string name="button_quick_settings">Paramètres rapides</string>
+    <string name="button_calendar">Calendrier</string>
     <string name="link_entry">Lier l\'entrée</string>
     <string name="link_entry_category_parent">🌳 Entrées parentes</string>
     <string name="link_entry_category_child">🍃 Entrées enfants</string>

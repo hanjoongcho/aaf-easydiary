@@ -317,15 +317,18 @@ fun MainBottomSheet(
                         ) {
                             onToggleFutureDiary()
                         }
+                        // Toolbar order: New Entry, Today, Future, Calendar, Timeline, Tree View, then in debug mode
+                        // Debug and Quick Settings. Calendar is available in every mode; the other two keep their
+                        // debug-only visibility and DEV badge.
                         CustomElevatedSquareButton(
-                            text = stringResource(R.string.button_tree_view),
-                            iconResourceId = R.drawable.ic_outline_tree,
+                            text = stringResource(R.string.button_calendar),
+                            iconResourceId = R.drawable.ic_outline_calendar_month,
                             iconSize = 18.dp,
                         ) {
                             activity?.let {
                                 TransitionHelper.startActivityWithTransition(
                                     it,
-                                    Intent(it, TreeTimelineActivity::class.java),
+                                    Intent(it, CalendarActivity::class.java),
                                 )
                             }
                         }
@@ -338,6 +341,18 @@ fun MainBottomSheet(
                                 TransitionHelper.startActivityWithTransition(
                                     it,
                                     Intent(it, TimelineActivity::class.java),
+                                )
+                            }
+                        }
+                        CustomElevatedSquareButton(
+                            text = stringResource(R.string.button_tree_view),
+                            iconResourceId = R.drawable.ic_outline_tree,
+                            iconSize = 18.dp,
+                        ) {
+                            activity?.let {
+                                TransitionHelper.startActivityWithTransition(
+                                    it,
+                                    Intent(it, TreeTimelineActivity::class.java),
                                 )
                             }
                         }
@@ -366,19 +381,6 @@ fun MainBottomSheet(
                                     TransitionHelper.startActivityWithTransition(
                                         it,
                                         Intent(it, QuickSettingsActivity::class.java),
-                                    )
-                                }
-                            }
-                            CustomElevatedSquareButton(
-                                text = "Calendar",
-                                iconResourceId = R.drawable.ic_outline_calendar_month,
-                                iconSize = 18.dp,
-                                badgeText = "DEV",
-                            ) {
-                                activity?.let {
-                                    TransitionHelper.startActivityWithTransition(
-                                        it,
-                                        Intent(it, CalendarActivity::class.java),
                                     )
                                 }
                             }

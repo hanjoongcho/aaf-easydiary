@@ -1198,6 +1198,7 @@
     <string name="button_tree_view">ट्री व्यू</string>
     <string name="button_future_diary">भविष्य</string>
     <string name="button_quick_settings">त्वरित सेटिंग</string>
+    <string name="button_calendar">कैलेंडर</string>
     <string name="link_entry">लिंक एंट्री करें</string>
     <string name="link_entry_category_parent">🌳 मूल प्रविष्टियाँ</string>
     <string name="link_entry_category_child">🍃 चाइल्ड एंट्रीज़</string>

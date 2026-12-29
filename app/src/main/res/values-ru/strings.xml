@@ -1198,6 +1198,7 @@
     <string name="button_tree_view">Древовидный вид</string>
     <string name="button_future_diary">Будущее</string>
     <string name="button_quick_settings">Быстрые настройки</string>
+    <string name="button_calendar">Календарь</string>
     <string name="link_entry">Связать запись</string>
     <string name="link_entry_category_parent">🌳 Родительские записи</string>
     <string name="link_entry_category_child">🍃 Дочерние записи</string>

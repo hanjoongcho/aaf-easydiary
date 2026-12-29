@@ -1198,6 +1198,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="button_tree_view">Baumansicht</string>
     <string name="button_future_diary">Zukunft</string>
     <string name="button_quick_settings">Schnell-Einstellungen</string>
+    <string name="button_calendar">Kalender</string>
     <string name="link_entry">Eintrag verknüpfen</string>
     <string name="link_entry_category_parent">🌳 Übergeordnete Einträge</string>
     <string name="link_entry_category_child">🍃 Untergeordnete Einträge</string>
