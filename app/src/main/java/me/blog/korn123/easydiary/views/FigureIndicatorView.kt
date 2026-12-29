@@ -56,7 +56,6 @@ class FigureIndicatorView : BaseIndicatorView {
                 canvas.drawRoundRect(RectF(0F, 0F, width.toFloat(), height.toFloat()), radius.div(5F), radius.div(5F), this)
                 color = textColor
                 textSize = mTextSize.toFloat()
-//                textSize = context.config.settingFontSize
                 val text = "${getCurrentPosition().plus(1)}/${getPageSize()}"
                 val textWidth = this.measureText(text).toInt()
                 val fontMetricsInt = this.fontMetricsInt

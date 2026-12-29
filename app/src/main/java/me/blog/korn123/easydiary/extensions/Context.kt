@@ -164,7 +164,6 @@ import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
 import me.blog.korn123.easydiary.helper.RoomConstants
 import me.blog.korn123.easydiary.helper.SETTING_BOLD_STYLE
-import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_FONT_SCALE
 import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_SORTING
 import me.blog.korn123.easydiary.helper.SETTING_CALENDAR_START_DAY
 import me.blog.korn123.easydiary.helper.SETTING_CONTENTS_SUMMARY
@@ -175,7 +174,6 @@ import me.blog.korn123.easydiary.helper.SETTING_FONT_SIZE_SP
 import me.blog.korn123.easydiary.helper.SETTING_SELECTED_SYMBOLS
 import me.blog.korn123.easydiary.helper.SETTING_SUMMARY_MAX_LINES
 import me.blog.korn123.easydiary.helper.SETTING_THUMBNAIL_SIZE
-import me.blog.korn123.easydiary.helper.SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.receivers.AlarmReceiver
 import me.blog.korn123.easydiary.services.NotificationService
@@ -1467,7 +1465,7 @@ fun Context.updateAlertDialog(
                 typeface = globalTypeface
 //                    val padding = dpToPixel(15F)
 //                    setPadding(padding * 2, padding, padding * 2, padding)
-                setTextSize(TypedValue.COMPLEX_UNIT_DIP, 18F)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp)
             }
             customTitleIcon?.let {
                 imgDialogTitle.run {
@@ -1887,8 +1885,6 @@ fun Context.initTextSize(
     // A caller that holds the font size as state passes it so the views follow that state (issue #480).
     fontSizeSp: Float = config.settingFontSizeSp,
 ) {
-    if (isNightMode()) return
-
     val cnt = viewGroup.childCount
     (0 until cnt)
         .map { index -> viewGroup.getChildAt(index) }
@@ -1924,12 +1920,6 @@ fun Context.initTextSize(
                 }
             }
         }
-}
-
-fun Context.initTextSize(textView: TextView) {
-    if (isNightMode()) return
-
-    textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp)
 }
 
 fun Context.updateDrawableColorInnerCardView(
@@ -2044,7 +2034,6 @@ fun Context.preferenceToJsonString(): HashMap<String, Any> {
 //        preferenceMap[APP_LOCK_ENABLE] = aafPinLockEnable
         preferenceMap[LINE_SPACING_SCALE_FACTOR] = lineSpacingScaleFactor
         preferenceMap[SETTING_THUMBNAIL_SIZE] = settingThumbnailSize
-        preferenceMap[SETTING_CALENDAR_FONT_SCALE] = settingCalendarFontScale
         preferenceMap[SETTING_BOLD_STYLE] = boldStyleEnable
 //        preferenceMap[SETTING_FINGERPRINT_LOCK] = fingerprintLockEnable
 //        preferenceMap[FINGERPRINT_ENCRYPT_DATA] = fingerprintEncryptData
@@ -2138,7 +2127,6 @@ fun Context.jsonStringToPreference(jsonString: String) {
 //        map[APP_LOCK_ENABLE]?.let { aafPinLockEnable = it as? Boolean ?: aafPinLockEnable }
         map[LINE_SPACING_SCALE_FACTOR]?.let { lineSpacingScaleFactor = (it as? Double)?.toFloat() ?: lineSpacingScaleFactor }
         map[SETTING_THUMBNAIL_SIZE]?.let { settingThumbnailSize = (it as? Double)?.toFloat() ?: settingThumbnailSize }
-        map[SETTING_CALENDAR_FONT_SCALE]?.let { settingCalendarFontScale = (it as? Double)?.toFloat() ?: settingCalendarFontScale }
         map[SETTING_BOLD_STYLE]?.let { boldStyleEnable = it as? Boolean ?: boldStyleEnable }
 //        map[SETTING_FINGERPRINT_LOCK]?.let { fingerprintLockEnable = it as? Boolean ?: fingerprintLockEnable }
 //        map[FINGERPRINT_ENCRYPT_DATA]?.let { fingerprintEncryptData = it as? String ?: fingerprintEncryptData }

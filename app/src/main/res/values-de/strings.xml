@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">Zeigt die seit dem Schreiben des Tagebucheintrags verstrichenen Tage als D-Day-Badge oben links auf der Karte an.</string>
     <string name="google_drive_account_sign_out_title">Verknüpftes Google Drive-Konto zurücksetzen</string>
     <string name="google_drive_account_sign_out_description">Entfernen von Token-Informationen, die von Easy Diary über ein verlinktes Google Drive-Konto veröffentlicht wurden.</string>
-    <string name="calendar_font_scale_title">Kalender-Schriftgröße einstellen</string>
-    <string name="calendar_font_scale_description">Skaliert die Schriftgröße innerhalb des Kalenders auf der Grundlage der eingestellten globalen Schriftgröße.</string>
-    <string name="calendar_font_scale_disable">Nicht verwenden</string>
-    <string name="calendar_font_scale_factor">Globale Schriftgröße x %.1f</string>
     <string name="dashboard_title_lifetime">Lebenszeit</string>
     <string name="dashboard_title_last_month">Letzter Monat</string>
     <string name="dashboard_title_last_week">Letzte Woche</string>

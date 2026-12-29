@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">Mostra i giorni trascorsi da quando è stato scritto il diario come badge D-Day in alto a sinistra della scheda.</string>
     <string name="google_drive_account_sign_out_title">Reimposta account Google Drive associato</string>
     <string name="google_drive_account_sign_out_description">Rimuovi informazioni sul token pubblicato da Easy Diary con l\'account Google Drive associato.</string>
-    <string name="calendar_font_scale_title">Imposta dimensioni carattere del calendario</string>
-    <string name="calendar_font_scale_description">Adatta le dimensioni carattere del calendario in base alle dimensioni generali.</string>
-    <string name="calendar_font_scale_disable">Disabilita</string>
-    <string name="calendar_font_scale_factor">Dimensioni generali carattere x %.1f</string>
     <string name="dashboard_title_lifetime">Simboli più usati</string>
     <string name="dashboard_title_last_month">Mese scorso</string>
     <string name="dashboard_title_last_week">Settimana scorsa</string>

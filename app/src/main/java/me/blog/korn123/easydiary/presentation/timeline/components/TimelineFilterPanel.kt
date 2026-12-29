@@ -349,11 +349,12 @@ private fun SearchQueryInput(
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val fontSize = LocalContext.current.config.settingFontSizeSp
     BasicTextField(
         value = queryText,
         onValueChange = onQueryChange,
         modifier = modifier.height(36.dp),
-        textStyle = TextStyle(color = textColor, fontSize = 13.sp),
+        textStyle = TextStyle(color = textColor, fontSize = fontSize.sp),
         singleLine = true,
         cursorBrush = SolidColor(primaryColor),
         decorationBox = { innerTextField ->

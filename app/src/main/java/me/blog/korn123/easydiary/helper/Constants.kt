@@ -633,10 +633,6 @@ const val POSTCARD_SEQUENCE = "postcard_sequence"
 // const val OPEN_URL_INFO = "open_url_info"
 const val THUMBNAIL_BACKGROUND_ALPHA = 170
 
-const val SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP = 20
-const val UN_SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_SP = 15
-const val CHART_LABEL_FONT_SIZE_DEFAULT_DP = 11F
-
 /**
  * The font size of a chip label (tag chips, the location chip and the character-count chip) as a ratio of the
  * global font size setting (`config.settingFontSizeSp`). Compose `TagChip` and the XML chips in
@@ -644,7 +640,6 @@ const val CHART_LABEL_FONT_SIZE_DEFAULT_DP = 11F
  */
 const val CHIP_FONT_SIZE_RATIO = 0.85F
 const val THUMBNAIL_SIZE_DEFAULT_DP = 50
-const val DEFAULT_CALENDAR_FONT_SCALE = -1F
 
 const val POSTCARD_BG_COLOR = "postcard_bg_color"
 const val POSTCARD_TEXT_COLOR = "postcard_text_color"
@@ -667,7 +662,6 @@ const val FONT_SIZE_SP_MIN = 10.0F
 const val FONT_SIZE_SP_MAX = 35.0F
 const val FONT_SIZE_SP_STEP = 0.5F
 const val FONT_SIZE_SP_DEFAULT = 15.0F
-const val SETTING_CALENDAR_FONT_SCALE = "setting_calendar_font_scale"
 const val SETTING_FONT_NAME = "font_setting"
 const val SETTING_THUMBNAIL_SIZE = "thumbnail_size"
 const val SETTING_BOLD_STYLE = "setting_bold_style"

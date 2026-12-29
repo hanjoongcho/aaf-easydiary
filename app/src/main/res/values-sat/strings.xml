@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">ᱰᱟᱭᱨᱤ ᱚᱞ ᱠᱟᱛᱮ ᱛᱤᱱᱟᱹᱜ ᱢᱟᱦᱟᱸ ᱦᱮᱸᱜᱮ ᱮᱱᱟ ᱚᱱᱟ ᱠᱟᱨᱰ ᱨᱮᱭᱟᱜ ᱞᱮᱸᱜᱮ ᱪᱮᱛᱟᱱ ᱨᱮ D-Day ᱞᱮᱠᱟᱛᱮ ᱧᱮᱞ ᱢᱮ ᱾</string>
     <string name="google_drive_account_sign_out_title">Google Drive ᱡᱩᱲᱟᱹᱣ ᱠᱷᱟᱛᱟ ᱨᱤᱥᱮᱴ ᱢᱮ</string>
     <string name="google_drive_account_sign_out_description">Google Drive ᱞᱤᱸᱠ ᱠᱷᱟᱛᱟ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱴᱚᱠᱮᱱ ᱵᱤᱵᱨᱚᱬ ᱠᱚ Easy Diary ᱯᱟᱨᱮᱞ ᱠᱟᱱ ᱡᱤᱱᱤᱥ ᱠᱚ ᱚᱪᱚᱜ ᱢᱮ ᱾</string>
-    <string name="calendar_font_scale_title">ᱠᱮᱞᱮᱱᱰᱚᱨ ᱪᱤᱠᱤ ᱢᱟᱯ ᱥᱮᱴ ᱢᱮ</string>
-    <string name="calendar_font_scale_description">ᱥᱮᱴ ᱜᱞᱚᱵᱟᱞ ᱪᱤᱠᱤ ᱢᱟᱯ ᱦᱤᱥᱟᱹᱵ ᱛᱮ ᱠᱮᱞᱮᱱᱰᱚᱨ ᱵᱷᱤᱛᱨᱭ ᱨᱮ ᱪᱤᱠᱤ ᱢᱟᱯ ᱮ ᱢᱟᱯ ᱟᱭ ᱾</string>
-    <string name="calendar_font_scale_disable">ᱟᱞᱚᱢ ᱵᱮᱵᱷᱟᱨ ᱟ</string>
-    <string name="calendar_font_scale_factor">ᱜᱞᱚᱵᱟᱞ ᱪᱤᱠᱤ ᱢᱟᱯ x %.1f</string>
     <string name="dashboard_title_lifetime">ᱡᱤᱣᱚᱱᱚᱠᱛᱚ</string>
     <string name="dashboard_title_last_month">ᱢᱟᱲᱟᱝ ᱪᱟᱸᱫᱚ</string>
     <string name="dashboard_title_last_week">ᱢᱟᱲᱟᱝ ᱦᱟᱴ</string>

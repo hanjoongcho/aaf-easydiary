@@ -1046,10 +1046,6 @@
     <string name="elapsed_days_summary">在卡片左上角以 D-Day 徽标显示日记写成后经过的天数。</string>
     <string name="google_drive_account_sign_out_title">退出Google Drive链接帐户</string>
     <string name="google_drive_account_sign_out_description">退出Easy Diary发布的使用Google Drive链接帐户的令牌信息</string>
-    <string name="calendar_font_scale_title">设定日历字型大小</string>
-    <string name="calendar_font_scale_description">根据设置的全局字体大小缩放日历内的字体大小</string>
-    <string name="calendar_font_scale_disable">不使用</string>
-    <string name="calendar_font_scale_factor">全局字体大小 x %.1f</string>
     <string name="dashboard_title_lifetime">全部</string>
     <string name="dashboard_title_last_month">上个月</string>
     <string name="dashboard_title_last_week">上周</string>
