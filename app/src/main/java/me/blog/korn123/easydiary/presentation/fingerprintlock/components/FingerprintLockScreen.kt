@@ -19,11 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.tbuonomo.viewpagerdotsindicator.dpToPx
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -63,7 +63,7 @@ fun FingerprintLockScreen(
             SimpleText(
                 text = guideMessage,
                 fontColor = Color.White,
-                fontSize = 16.dp.dpToPx(),
+                fontSize = with(LocalDensity.current) { 16.dp.toSp().value },
                 modifier = Modifier.padding(10.dp),
             )
         }
@@ -81,7 +81,7 @@ fun FingerprintLockScreen(
                 SimpleText(
                     text = stringResource(R.string.change_pin_lock_mode),
                     fontColor = Color.White,
-                    fontSize = 14.dp.dpToPx(),
+                    fontSize = with(LocalDensity.current) { 14.dp.toSp().value },
                 )
             }
         }

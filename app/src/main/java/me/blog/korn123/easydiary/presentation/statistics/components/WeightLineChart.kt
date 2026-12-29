@@ -56,8 +56,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.domain.model.WeightAxis
 import me.blog.korn123.easydiary.domain.model.WeightChartMode
 import me.blog.korn123.easydiary.domain.model.WeightChartSummary
@@ -107,7 +107,7 @@ fun WeightLineChart(
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
     val primaryColor = Color(context.config.primaryColor)
-    val labelFontSize = context.config.settingFontSize
+    val labelFontSize = context.config.settingFontSizeSp
     // The two ways of reading the entries are drawn from the same entries, so switching the option reads the list
     // again instead of the database.
     val summary = remember(uiState.entries, mode) { WeightStatistics.summarize(uiState.entries, mode) }
@@ -290,12 +290,14 @@ private fun WeightPlot(
             } else {
                 with(density) { FALLBACK_CHART_HEIGHT.toPx() }
             }
-        // The marks are read at the font setting, but never so large that a weight leaves the plot no room.
-        val axisFontPx = minOf(labelFontSize * AXIS_FONT_SCALE, widthPx / AXIS_LABEL_WIDTH_DIVISOR)
+        // The marks are read at the font setting, but never so large that a weight leaves the plot no room. The cap
+        // comes from the plot width in px, so it is turned into sp before it is compared with the sp font setting.
+        val axisWidthCapSp = with(density) { (widthPx / AXIS_LABEL_WIDTH_DIVISOR).toSp().value }
+        val axisFontSizeSp = minOf(labelFontSize * AXIS_FONT_SCALE, axisWidthCapSp)
         val axisStyle =
             TextStyle(
                 fontFamily = fontFamily,
-                fontSize = with(density) { axisFontPx.toDp().toSp() },
+                fontSize = axisFontSizeSp.sp,
                 color = textColor.copy(alpha = AXIS_LABEL_ALPHA),
             )
         val sampleLabel = textMeasurer.measure(AnnotatedString(SAMPLE_AXIS_LABEL), axisStyle)
@@ -326,7 +328,7 @@ private fun WeightPlot(
         val valueStyle =
             TextStyle(
                 fontFamily = fontFamily,
-                fontSize = with(density) { (labelFontSize * VALUE_FONT_SCALE).toDp().toSp() },
+                fontSize = (labelFontSize * VALUE_FONT_SCALE).sp,
                 fontWeight = FontWeight.SemiBold,
                 color = textColor.copy(alpha = VALUE_ALPHA),
             )
@@ -364,7 +366,7 @@ private fun WeightPlot(
             chosenPoint
                 .takeIf { point -> point != NO_POINT && chosenSeries != NO_POINT }
                 ?.let { point -> summary.series.getOrNull(chosenSeries)?.points?.getOrNull(point)?.let { chosenSeries to it } }
-        val tooltipLayouts = measureTooltip(textMeasurer, fontFamily, density, summary, heldPoint, labelFontSize)
+        val tooltipLayouts = measureTooltip(textMeasurer, fontFamily, summary, heldPoint, labelFontSize)
 
         // The gesture reads these through the state, so a changed point or a re-measured axis does not restart the
         // detector in the middle of a drag.
@@ -515,7 +517,6 @@ private data class TooltipLayouts(
 private fun measureTooltip(
     textMeasurer: TextMeasurer,
     fontFamily: FontFamily?,
-    density: Density,
     summary: WeightChartSummary,
     heldPoint: Pair<Int, WeightPoint>?,
     labelFontSize: Float,
@@ -525,12 +526,12 @@ private fun measureTooltip(
         TextStyle(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = with(density) { (labelFontSize * TOOLTIP_FONT_SCALE).toDp().toSp() },
+            fontSize = (labelFontSize * TOOLTIP_FONT_SCALE).sp,
         )
     val valueStyle =
         TextStyle(
             fontFamily = fontFamily,
-            fontSize = with(density) { (labelFontSize * TOOLTIP_FONT_SCALE).toDp().toSp() },
+            fontSize = (labelFontSize * TOOLTIP_FONT_SCALE).sp,
         )
     return TooltipLayouts(
         title = textMeasurer.measure(AnnotatedString(tooltipTitle(summary, heldPoint.first, heldPoint.second)), titleStyle),

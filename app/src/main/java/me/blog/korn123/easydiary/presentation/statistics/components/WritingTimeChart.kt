@@ -61,9 +61,9 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.WritingDaySegment
 import me.blog.korn123.easydiary.domain.model.WritingSegmentShare
@@ -119,7 +119,7 @@ fun WritingTimeChart(
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
     val primaryColor = Color(context.config.primaryColor)
-    val labelFontSize = context.config.settingFontSize
+    val labelFontSize = context.config.settingFontSizeSp
 
     Box(
         modifier =
@@ -360,7 +360,7 @@ private fun WritingSegmentSummary(
         val rowCount = (WritingDaySegment.entries.size + SEGMENTS_PER_ROW - 1) / SEGMENTS_PER_ROW
         val rowHeight =
             ((maxHeight - SEGMENT_ROW_GAP * (rowCount - 1)) / rowCount.coerceAtLeast(1)).coerceAtLeast(0.dp)
-        val fontScale = segmentFontScale(rowHeight, with(density) { labelFontSize.toDp() }, lineSpacingScaleFactor)
+        val fontScale = segmentFontScale(rowHeight, with(density) { labelFontSize.sp.toDp() }, lineSpacingScaleFactor)
         Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(SEGMENT_ROW_GAP),
@@ -459,10 +459,10 @@ private fun WritingSegmentCell(
                 .padding(horizontal = SEGMENT_CELL_HORIZONTAL_PADDING, vertical = SEGMENT_CELL_VERTICAL_PADDING),
     ) {
         val roomPx = constraints.maxWidth.toFloat()
-        val labelWidth = measuredWidth(textMeasurer, labelText, labelFontSize * SEGMENT_LABEL_FONT_SCALE, fontFamily, density)
-        val rangeWidth = measuredWidth(textMeasurer, rangeText, labelFontSize * SEGMENT_RANGE_FONT_SCALE, fontFamily, density)
-        val countWidth = measuredWidth(textMeasurer, countText, labelFontSize * SEGMENT_COUNT_FONT_SCALE, fontFamily, density)
-        val percentWidth = measuredWidth(textMeasurer, percentText, labelFontSize * SEGMENT_PERCENT_FONT_SCALE, fontFamily, density)
+        val labelWidth = measuredWidth(textMeasurer, labelText, labelFontSize * SEGMENT_LABEL_FONT_SCALE, fontFamily)
+        val rangeWidth = measuredWidth(textMeasurer, rangeText, labelFontSize * SEGMENT_RANGE_FONT_SCALE, fontFamily)
+        val countWidth = measuredWidth(textMeasurer, countText, labelFontSize * SEGMENT_COUNT_FONT_SCALE, fontFamily)
+        val percentWidth = measuredWidth(textMeasurer, percentText, labelFontSize * SEGMENT_PERCENT_FONT_SCALE, fontFamily)
         val gapPx = with(density) { SEGMENT_TEXT_GAP.toPx() }
         // Both lines share one scale, so the name and its hours are drawn at the same size: whichever line is
         // tighter decides it, and a cell that has the room keeps the font it was given. The gap between the two
@@ -543,21 +543,18 @@ private fun WritingSegmentCell(
     }
 }
 
-/** The width [text] takes at [fontSize], which is a px value the way [SimpleText] reads one. */
+/** The width [text] takes at [fontSize], which is a sp value the way [SimpleText] reads one. */
 private fun measuredWidth(
     textMeasurer: TextMeasurer,
     text: String,
     fontSize: Float,
     fontFamily: FontFamily?,
-    density: Density,
 ): Float =
-    with(density) {
-        textMeasurer
-            .measure(AnnotatedString(text), TextStyle(fontFamily = fontFamily, fontSize = fontSize.toDp().toSp()))
-            .size
-            .width
-            .toFloat()
-    }
+    textMeasurer
+        .measure(AnnotatedString(text), TextStyle(fontFamily = fontFamily, fontSize = fontSize.sp))
+        .size
+        .width
+        .toFloat()
 
 /** How much of [width] a line that needs [needed] keeps, down to a size the numbers are still read at. */
 private fun fitScale(
@@ -624,12 +621,12 @@ private fun WritingTimeSummaryBar(
         TextStyle(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = with(density) { (labelFontSize * SUMMARY_FONT_SCALE).toDp().toSp() },
+            fontSize = (labelFontSize * SUMMARY_FONT_SCALE).sp,
         )
     val totalStyle =
         TextStyle(
             fontFamily = fontFamily,
-            fontSize = with(density) { (labelFontSize * TOTAL_FONT_SCALE).toDp().toSp() },
+            fontSize = (labelFontSize * TOTAL_FONT_SCALE).sp,
         )
 
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
@@ -746,12 +743,14 @@ private fun WritingTimeSeries(
             }
         val axisGapPx = with(density) { AXIS_GAP.toPx() }
         // The marks are read at the font setting, but never so large that two of them meet: five characters of
-        // `00:00` have their room between two marks, whatever the setting is.
-        val axisFontPx = minOf(labelFontSize * AXIS_FONT_SCALE, widthPx / AXIS_LABEL_WIDTH_DIVISOR)
+        // `00:00` have their room between two marks, whatever the setting is. The cap comes from the plot width in
+        // px, so it is turned into sp before it is compared with the sp font setting.
+        val axisWidthCapSp = with(density) { (widthPx / AXIS_LABEL_WIDTH_DIVISOR).toSp().value }
+        val axisFontSizeSp = minOf(labelFontSize * AXIS_FONT_SCALE, axisWidthCapSp)
         val axisLabelStyle =
             TextStyle(
                 fontFamily = fontFamily,
-                fontSize = with(density) { axisFontPx.toDp().toSp() },
+                fontSize = axisFontSizeSp.sp,
                 color = textColor.copy(alpha = AXIS_LABEL_ALPHA),
             )
         val yLabelLayouts = gridValues.map { value -> textMeasurer.measure(AnnotatedString(value.toString()), axisLabelStyle) }

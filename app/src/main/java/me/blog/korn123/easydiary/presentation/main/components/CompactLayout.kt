@@ -120,7 +120,7 @@ fun CompactLayout(
     var photoHighlightVisible by remember { mutableStateOf(false) }
     // The font size setting held as Compose state so the sheet and the cards already on screen take a change made in
     // Settings → Font when this screen resumes (issue #480).
-    var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    var fontSize by remember { mutableStateOf(context.config.settingFontSizeSp) }
     // The font style is held as Compose state the same way, so a font style or size changed in Settings → Font
     // reaches the tag chips of the sheet and the cards already on screen when this screen resumes (issue #480).
     var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
@@ -129,7 +129,7 @@ fun CompactLayout(
         // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
         // and leave a blank band when it is turned ON again (issue #497).
         if (!enablePhotoHighlight) photoHighlightVisible = false
-        fontSize = context.config.settingFontSize
+        fontSize = context.config.settingFontSizeSp
         fontFamily = FontUtils.getComposeFontFamily(context)
     }
 
@@ -367,7 +367,7 @@ fun CompactLayout2(
     var photoHighlightVisible by remember { mutableStateOf(false) }
     // The font size setting held as Compose state so the sheet and the cards already on screen take a change made in
     // Settings → Font when this screen resumes (issue #480).
-    var fontSize by remember { mutableStateOf(context.config.settingFontSize) }
+    var fontSize by remember { mutableStateOf(context.config.settingFontSizeSp) }
     // The font style is held as Compose state the same way, so a font style or size changed in Settings → Font
     // reaches the tag chips of the sheet and the cards already on screen when this screen resumes (issue #480).
     var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
@@ -376,7 +376,7 @@ fun CompactLayout2(
         // A stale visibility from before the setting was turned OFF would keep the list's status-bar padding at 0.dp
         // and leave a blank band when it is turned ON again (issue #497).
         if (!enablePhotoHighlight) photoHighlightVisible = false
-        fontSize = context.config.settingFontSize
+        fontSize = context.config.settingFontSizeSp
         fontFamily = FontUtils.getComposeFontFamily(context)
     }
 

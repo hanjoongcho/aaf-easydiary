@@ -74,7 +74,7 @@ fun MainBottomSheet(
     /** A chip tapped in the row or the all-tags dialog: null for 'All' (clears the filter), or the tag to toggle. */
     onTagFilterClick: (Tag?) -> Unit = {},
     enableCardViewPolicy: Boolean = LocalContext.current.config.enableCardViewPolicy,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     fontColor: Color = Color(LocalContext.current.config.textColor),
     alpha: Float = 1.0f,
     fontWeight: FontWeight = FontWeight.Normal,

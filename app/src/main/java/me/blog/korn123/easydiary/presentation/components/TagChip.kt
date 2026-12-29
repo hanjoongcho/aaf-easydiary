@@ -60,7 +60,7 @@ class TagChipFontState {
     var fontFamily by mutableStateOf<FontFamily?>(null)
         private set
 
-    /** The global font size setting in pixels; [TagChip] scales it by [CHIP_FONT_SIZE_RATIO]. */
+    /** The global font size setting in sp; [TagChip] scales it by [CHIP_FONT_SIZE_RATIO]. */
     var fontSize by mutableStateOf(0F)
         private set
 
@@ -76,8 +76,8 @@ class TagChipFontState {
             fontName = settingFontName
             fontFamily = FontUtils.getComposeFontFamily(context)
         }
-        val settingFontSize = context.config.settingFontSize
-        if (fontSize != settingFontSize) fontSize = settingFontSize
+        val settingFontSizeSp = context.config.settingFontSizeSp
+        if (fontSize != settingFontSizeSp) fontSize = settingFontSizeSp
     }
 
     /** Puts values already held as state by a Compose host into the state. */
@@ -115,7 +115,7 @@ class TagChipFontState {
  * label without border or ripple.
  * @param fontFamily The font family of the label; the default is the font chosen in Settings, and a host that
  * holds the setting as state passes it so a change reaches the chip at once.
- * @param fontSize The global font size setting in pixels; the label is drawn at [CHIP_FONT_SIZE_RATIO] of it.
+ * @param fontSize The global font size setting in sp; the label is drawn at [CHIP_FONT_SIZE_RATIO] of it.
  */
 @Composable
 fun TagChip(
@@ -130,7 +130,7 @@ fun TagChip(
         } else {
             FontUtils.getComposeFontFamily(LocalContext.current)
         },
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
 ) {
     val context = LocalContext.current
     val backgroundColor = Color(context.config.backgroundColor)
@@ -221,7 +221,7 @@ fun TagFilterBar(
         } else {
             FontUtils.getComposeFontFamily(LocalContext.current)
         },
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
 ) {
     if (tags.isEmpty()) return
 

@@ -1861,22 +1861,22 @@ fun Context.updateCardViewPolicy(viewGroup: ViewGroup) {
 fun Context.updateTextSize(
     viewGroup: ViewGroup,
     context: Context,
-    addSize: Int,
+    addSizeSp: Float,
 ) {
     if (isNightMode()) return
 
     val cnt = viewGroup.childCount
-    val settingFontSize: Float = config.settingFontSize + addSize
+    val settingFontSizeSp: Float = config.settingFontSizeSp + addSizeSp
     (0 until cnt)
         .map { index -> viewGroup.getChildAt(index) }
         .forEach {
             when (it) {
                 is TextView -> {
-                    it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize)
+                    it.setTextSize(TypedValue.COMPLEX_UNIT_SP, settingFontSizeSp)
                 }
 
                 is ViewGroup -> {
-                    updateTextSize(it, context, addSize)
+                    updateTextSize(it, context, addSizeSp)
                 }
             }
         }
@@ -1885,19 +1885,17 @@ fun Context.updateTextSize(
 fun Context.initTextSize(
     viewGroup: ViewGroup,
     // A caller that holds the font size as state passes it so the views follow that state (issue #480).
-    fontSize: Float = config.settingFontSize,
+    fontSizeSp: Float = config.settingFontSizeSp,
 ) {
     if (isNightMode()) return
 
     val cnt = viewGroup.childCount
-    val defaultFontSize: Float = dpToPixelFloatValue(SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP.toFloat())
-    val settingFontSize: Float = fontSize
     (0 until cnt)
         .map { index -> viewGroup.getChildAt(index) }
         .forEach {
             when (it) {
                 is FixedTextView -> {
-                    if (it.applyGlobalSize) it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize)
+                    if (it.applyGlobalSize) it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
                 }
 
                 is Button -> {}
@@ -1908,7 +1906,7 @@ fun Context.initTextSize(
                     when (it.id) {
                         R.id.contentsLength, R.id.locationLabel -> {
                             // The same 85% ratio Compose `TagChip` applies, so every chip label matches.
-                            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize * CHIP_FONT_SIZE_RATIO)
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * CHIP_FONT_SIZE_RATIO)
                         }
 
                         R.id.symbolTextArrow -> {}
@@ -1916,13 +1914,13 @@ fun Context.initTextSize(
                         R.id.createdDate -> {}
 
                         else -> {
-                            it.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize)
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
                         }
                     }
                 }
 
                 is ViewGroup -> {
-                    initTextSize(it, fontSize)
+                    initTextSize(it, fontSizeSp)
                 }
             }
         }
@@ -1931,9 +1929,7 @@ fun Context.initTextSize(
 fun Context.initTextSize(textView: TextView) {
     if (isNightMode()) return
 
-    val defaultFontSize: Float = dpToPixelFloatValue(SUPPORT_LANGUAGE_FONT_SIZE_DEFAULT_DP.toFloat())
-    val settingFontSize: Float = config.settingFontSize
-    textView.setTextSize(TypedValue.COMPLEX_UNIT_PX, settingFontSize)
+    textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp)
 }
 
 fun Context.updateDrawableColorInnerCardView(
@@ -2695,19 +2691,25 @@ fun Context.applyMarkDownPolicy(
                     else -> ""
                 }
             val markdownContents = if (isTimeline) "$timelineTitle  \n$mergedContents" else mergedContents
+            val codeTextSizePx =
+                TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_SP,
+                    config.settingFontSizeSp * 0.8F,
+                    resources.displayMetrics,
+                ).toInt()
             val codeBlockTheme =
                 object : AbstractMarkwonPlugin() {
                     override fun configureTheme(builder: MarkwonTheme.Builder) {
                         builder
                             .headingTextSizeMultipliers(floatArrayOf(1.3F, 1.2F, 1.1F, 1.0F, .83F, .67F))
                             .headingBreakHeight(0)
-                            .codeBlockTextSize(config.settingFontSize.times(0.8).toInt())
+                            .codeBlockTextSize(codeTextSizePx)
                             .codeBlockBackgroundColor(config.backgroundColor.darkenColor())
                             .codeBlockTextColor(config.textColor)
                             .codeBackgroundColor(0x9FFFCC80.toInt())
                             .codeTypeface(FontUtils.getCommonTypeface(this@applyMarkDownPolicy)!!)
                             .codeTextColor(Color.BLACK)
-                            .codeTextSize(config.settingFontSize.times(0.8).toInt())
+                            .codeTextSize(codeTextSizePx)
                     }
 
 //                override fun configureSpansFactory(builder: MarkwonSpansFactory.Builder) {

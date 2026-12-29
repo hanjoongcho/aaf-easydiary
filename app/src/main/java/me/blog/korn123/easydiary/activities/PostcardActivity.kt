@@ -65,7 +65,9 @@ class PostcardActivity : EasyDiaryActivity() {
     private var sequence: Long = 0
     private var bgColor = POSTCARD_BG_COLOR_VALUE
     private var textColor = POSTCARD_TEXT_COLOR_VALUE
-    private var addFontSize = 0
+    // The postcard font size offset from the global setting, in sp. The SeekBar carries 40 steps (max=40,
+    // progress=20), so each step is 0.5 sp and the slider spans ±10.0 sp; progress 20 is no offset (the global size).
+    private var addFontSizeSp = 0F
 
     public override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -159,8 +161,8 @@ class PostcardActivity : EasyDiaryActivity() {
                             progress: Int,
                             fromUser: Boolean,
                         ) {
-                            addFontSize = progress - 20
-                            updateTextSize(postContainer, this@PostcardActivity, addFontSize)
+                            addFontSizeSp = (progress - 20) * POSTCARD_FONT_SIZE_STEP_SP
+                            updateTextSize(postContainer, this@PostcardActivity, addFontSizeSp)
                         }
 
                         override fun onStartTrackingTouch(seekBar: SeekBar?) {}
@@ -199,7 +201,7 @@ class PostcardActivity : EasyDiaryActivity() {
 
     override fun onResume() {
         super.onResume()
-        updateTextSize(binding.postContainer, this@PostcardActivity, addFontSize)
+        updateTextSize(binding.postContainer, this@PostcardActivity, addFontSizeSp)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -301,6 +303,9 @@ class PostcardActivity : EasyDiaryActivity() {
     }
 
     companion object {
+        /** One SeekBar step of the postcard font size in sp: 40 steps cover ±10.0 sp. */
+        private const val POSTCARD_FONT_SIZE_STEP_SP = 0.5F
+
         fun calcPhotoGridHeight(activity: Activity): Int {
             val point = activity.getDefaultDisplay()
             return point.y - activity.actionBarHeight() - activity.statusBarHeight() - activity.dpToPixel(30F, me.blog.korn123.easydiary.enums.Calculation.CEIL)

@@ -83,7 +83,7 @@ fun TagFilterAllDialog(
         } else {
             FontUtils.getComposeFontFamily(LocalContext.current)
         },
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
 ) {
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)

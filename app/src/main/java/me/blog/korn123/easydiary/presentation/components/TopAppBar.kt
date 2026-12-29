@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
@@ -49,13 +48,8 @@ fun EasyDiaryActionBar(
     val isDarkMode = isSystemInDarkTheme()
     val context = LocalContext.current
 
-    val pixelValue = context.config.settingFontSize
-    val density = LocalDensity.current
-    val currentTextUnit =
-        with(density) {
-            val temp = pixelValue.toDp()
-            temp.toSp()
-        }
+    val fontSizeSp = context.config.settingFontSizeSp
+    val currentTextUnit = TextUnit(fontSizeSp, TextUnitType.Sp)
 
     TopAppBar(
         scrollBehavior = scrollBehavior,
@@ -152,13 +146,8 @@ fun EasyDiaryLargeActionBar(
 ) {
     val context = LocalContext.current
 
-    val pixelValue = context.config.settingFontSize
-    val density = LocalDensity.current
-    val currentTextUnit =
-        with(density) {
-            val temp = pixelValue.toDp()
-            temp.toSp()
-        }
+    val fontSizeSp = context.config.settingFontSizeSp
+    val currentTextUnit = TextUnit(fontSizeSp, TextUnitType.Sp)
 
     LargeTopAppBar(
         scrollBehavior = scrollBehavior,

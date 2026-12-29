@@ -20,11 +20,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
@@ -97,8 +95,7 @@ fun DdayCard(
 /** The `ADD` card: one label, smaller padding and so a shorter card than a stored D-Day has. */
 @Composable
 private fun DdayAddLabel(textColor: Color) {
-    val density = LocalDensity.current
-    val textSize = with(density) { ADD_LABEL_TEXT_SIZE_SP.sp.toPx() }
+    val textSize = ADD_LABEL_TEXT_SIZE_SP
 
     SimpleText(
         text = stringResource(R.string.dashboard_dday_add),
@@ -112,8 +109,8 @@ private fun DdayAddLabel(textColor: Color) {
 /**
  * The title, the target date under it and, at the right edge under the date, the status badge of the card.
  *
- * The title takes the app font size setting the way the dashboard diary title does (`config.settingFontSize`, a px
- * value), so the card grows and shrinks with the font the user chose. The date and the remaining days follow the
+ * The title takes the app font size setting the way the dashboard diary title does (`config.settingFontSizeSp`, in
+ * sp), so the card grows and shrinks with the font the user chose. The date and the remaining days follow the
  * title at [SUB_TEXT_SIZE_RATIO] of its size, and differ from the title by weight, alpha and color instead: the
  * title is the bold, crisp line of the card, and the date is the plain weight of the app at 65% alpha, so it reads
  * as the second line of the title rather than as a line of its own. The badge stands a little apart under the
@@ -127,7 +124,7 @@ private fun DdayContent(
     textColor: Color,
     backgroundColor: Color,
 ) {
-    val titleSize = LocalContext.current.config.settingFontSize
+    val titleSize = LocalContext.current.config.settingFontSizeSp
     val targetDateSize = titleSize * SUB_TEXT_SIZE_RATIO
     val dayRemainingSize = titleSize * SUB_TEXT_SIZE_RATIO
 
@@ -233,7 +230,7 @@ private val NEW_ITEM_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertica
 /**
  * `basic_text_medium` for the `ADD` card, which keeps its own small size so it stands out beside the stored cards.
  *
- * The title of a stored card takes `config.settingFontSize` (px), the app font size setting the dashboard diary
+ * The title of a stored card takes `config.settingFontSizeSp` (sp), the app font size setting the dashboard diary
  * title uses, and the target date and the remaining days in the badge take [SUB_TEXT_SIZE_RATIO] of the title.
  */
 private const val ADD_LABEL_TEXT_SIZE_SP = 15F

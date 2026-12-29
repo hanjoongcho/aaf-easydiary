@@ -39,7 +39,7 @@ fun CollapsedBottomSheetButton(
     onExpandClick: () -> Unit,
     modifier: Modifier = Modifier,
     onHeightChanged: (Dp) -> Unit = {},
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
 ) {
     val density = LocalDensity.current
     Box(

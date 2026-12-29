@@ -639,7 +639,7 @@ const val CHART_LABEL_FONT_SIZE_DEFAULT_DP = 11F
 
 /**
  * The font size of a chip label (tag chips, the location chip and the character-count chip) as a ratio of the
- * global font size setting (`config.settingFontSize`). Compose `TagChip` and the XML chips in
+ * global font size setting (`config.settingFontSizeSp`). Compose `TagChip` and the XML chips in
  * `Context.initTextSize` both read this constant, so the chips stay at the same scale in every screen.
  */
 const val CHIP_FONT_SIZE_RATIO = 0.85F

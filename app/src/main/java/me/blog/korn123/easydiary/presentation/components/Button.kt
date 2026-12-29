@@ -31,12 +31,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.skydoves.landscapist.ImageOptions
 import com.skydoves.landscapist.glide.GlideImage
-import com.tbuonomo.viewpagerdotsindicator.dpToPx
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
@@ -57,7 +57,7 @@ fun CustomElevatedButton(
     iconResourceId: Int? = null,
     iconSize: Dp = 24.dp,
     fontColor: Color = Color.White,
-    fontSize: Float = LocalContext.current.config.settingFontSize,
+    fontSize: Float = LocalContext.current.config.settingFontSizeSp,
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -125,7 +125,7 @@ fun CustomElevatedSquareButton(
                     tint = tint,
                 )
                 Spacer(modifier = Modifier.height(5.dp))
-                SimpleText(text = text, fontColor = fontColor, fontSize = 10.dp.dpToPx())
+                SimpleText(text = text, fontColor = fontColor, fontSize = with(LocalDensity.current) { 10.dp.toSp().value })
             }
         }
         if (badgeText != null) {
@@ -139,7 +139,7 @@ fun CustomElevatedSquareButton(
                 text = badgeText,
                 alpha = 0.9f,
                 fontColor = fontColor,
-                fontSize = 7.dp.dpToPx(),
+                fontSize = with(LocalDensity.current) { 7.dp.toSp().value },
             )
         }
     }
