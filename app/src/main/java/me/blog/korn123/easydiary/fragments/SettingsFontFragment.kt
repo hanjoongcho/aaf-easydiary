@@ -7,12 +7,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ListView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +26,6 @@ import androidx.fragment.app.activityViewModels
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSettingsActivity
 import me.blog.korn123.easydiary.activities.SettingsActivity
-import me.blog.korn123.easydiary.adapters.FontItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsFontBinding
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
@@ -39,10 +34,11 @@ import me.blog.korn123.easydiary.extensions.getBaseName
 import me.blog.korn123.easydiary.extensions.getExtension
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
-import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
+import me.blog.korn123.easydiary.presentation.settings.components.FontSettingDialog
+import me.blog.korn123.easydiary.presentation.settings.components.FontSettingItem
 import me.blog.korn123.easydiary.presentation.settings.components.FontSize
 import me.blog.korn123.easydiary.presentation.settings.components.LineSpacing
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
@@ -130,6 +126,7 @@ class SettingsFontFragment : Fragment() {
 
         binding.composeView.setContent {
             AppTheme {
+                var showFontSettingDialog by remember { mutableStateOf(false) }
                 val configuration = LocalConfiguration.current
                 FlowRow(
                     maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
@@ -153,9 +150,7 @@ class SettingsFontFragment : Fragment() {
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
                     ) {
-                        requireActivity().run {
-                            openFontSettingDialog()
-                        }
+                        showFontSettingDialog = true
                     }
 
                     LineSpacing(
@@ -216,6 +211,19 @@ class SettingsFontFragment : Fragment() {
 
                     SettingsBottomSpacer()
                 }
+
+                if (showFontSettingDialog) {
+                    val fontItems = remember { buildFontSettingItems() }
+                    FontSettingDialog(
+                        fonts = fontItems,
+                        selectedFontName = requireActivity().config.settingFontName,
+                        onFontSelect = { item ->
+                            applyFontSetting(item.fontName)
+                            showFontSettingDialog = false
+                        },
+                        onDismissRequest = { showFontSettingDialog = false },
+                    )
+                }
             }
         }
     }
@@ -251,63 +259,35 @@ class SettingsFontFragment : Fragment() {
         }
     }
 
-    private fun openFontSettingDialog() {
-        var alertDialog: AlertDialog? = null
-        EasyDiaryUtils.initWorkingDirectory(requireActivity())
-        val builder = AlertDialog.Builder(requireActivity())
-        builder.setNegativeButton(getString(android.R.string.cancel), null)
-        val inflater = requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-        val fontView = inflater.inflate(R.layout.dialog_fonts, null)
-        val listView = fontView.findViewById<ListView>(R.id.listFont)
-
+    private fun buildFontSettingItems(): List<FontSettingItem> {
+        val activity = requireActivity()
+        EasyDiaryUtils.initWorkingDirectory(activity)
         val fontNameArray = resources.getStringArray(R.array.pref_list_fonts_title)
         val fontPathArray = resources.getStringArray(R.array.pref_list_fonts_values)
-        val listFont = ArrayList<Map<String, String>>()
-        var selectedIndex = 0
-        for (i in fontNameArray.indices) {
-            val map = HashMap<String, String>()
-            map["disPlayFontName"] = fontNameArray[i]
-            map["fontName"] = fontPathArray[i]
-            listFont.add(map)
-        }
-
-        val fontDir = File(EasyDiaryUtils.getApplicationDataDirectory(requireActivity()) + USER_CUSTOM_FONTS_DIRECTORY)
-        fontDir.list()?.let {
-            for (fontName in it) {
+        return buildList {
+            for (i in fontNameArray.indices) {
+                add(FontSettingItem(fontNameArray[i], fontPathArray[i]))
+            }
+            val fontDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
+            fontDir.list()?.forEach { fontName ->
                 if (fontName.getExtension().equals("ttf", ignoreCase = true)) {
-                    val map = HashMap<String, String>()
-                    map["disPlayFontName"] = fontName.getBaseName()
-                    map["fontName"] = fontName
-                    listFont.add(map)
+                    add(FontSettingItem(fontName.getBaseName(), fontName))
                 }
             }
         }
+    }
 
-        listFont.mapIndexed { index, map ->
-            if (requireActivity().config.settingFontName == map["fontName"]) selectedIndex = index
-        }
-
-        val arrayAdapter = FontItemAdapter(requireActivity(), R.layout.item_check_label, listFont)
-        listView.adapter = arrayAdapter
-        listView.onItemClickListener =
-            AdapterView.OnItemClickListener { parent, _, position, _ ->
-                val fontInfo = parent.adapter.getItem(position) as? Map<*, *>
-                (fontInfo?.get("fontName") as? String)?.let {
-                    requireActivity().config.settingFontName = it
-                    FontUtils.setCommonTypeface(requireActivity())
-                    initPreference()
-                    setFontsStyle()
-
-                    (requireActivity() as SettingsActivity).run {
-                        pauseLock()
-                        updateUI()
-                    }
-                }
-                alertDialog?.cancel()
+    private fun applyFontSetting(fontName: String) {
+        requireActivity().run {
+            config.settingFontName = fontName
+            FontUtils.setCommonTypeface(this)
+            initPreference()
+            setFontsStyle()
+            (this as SettingsActivity).run {
+                pauseLock()
+                updateUI()
             }
-
-        alertDialog = builder.create().apply { requireActivity().updateAlertDialog(this, null, fontView, getString(R.string.font_setting)) }
-        listView.setSelection(selectedIndex)
+        }
     }
 
     private fun setFontsStyle() {
