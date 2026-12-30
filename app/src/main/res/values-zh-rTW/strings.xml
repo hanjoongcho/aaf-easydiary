@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">遞減</string>
     <string name="calendar_sort_title">日曆排序選項</string>
     <string name="calendar_sort_summary">Set the sort order of the daily diary list in the calendar screen.</string>
+    <string name="calendar_day_choice_message">這一天已寫有 %1$d 篇日記。\n要查看列表還是寫一篇新日記？</string>
+    <string name="calendar_day_view_list">查看列表</string>
     <string name="preferences_category_font">字型設定</string>
     <string name="hold_position_title">Scroll position setting</string>
     <string name="hold_position_summary">When the edit screen starts, the scroll position on the browse screen is maintained. If this setting is not set, scrolling moves to the last position of the text.</string>

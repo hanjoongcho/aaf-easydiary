@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">내림차순</string>
     <string name="calendar_sort_title">캘린더 정렬 설정</string>
     <string name="calendar_sort_summary">일자별 다이어리 목록의 정렬 방법을 설정합니다.</string>
+    <string name="calendar_day_choice_message">이 날짜에 작성된 일기가 %1$d개 있습니다.\n목록을 보시겠어요, 아니면 새 일기를 작성하시겠어요?</string>
+    <string name="calendar_day_view_list">목록 보기</string>
     <string name="preferences_category_font">폰트설정</string>
     <string name="hold_position_title">스크롤 위치 설정</string>
     <string name="hold_position_summary">편집화면이 시작될 때 열람 모드에서의 스크롤 위치를 유지합니다. 이 설정을 하지 않을 경우 스크롤은 글의 마지막 위치로 이동됩니다.</string>
