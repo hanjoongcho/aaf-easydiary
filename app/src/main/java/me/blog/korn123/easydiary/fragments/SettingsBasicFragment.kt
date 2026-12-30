@@ -127,6 +127,12 @@ class SettingsBasicFragment : Fragment() {
 
         binding.composeView.setContent {
             AppTheme {
+                // The option dialogs are opened by the cards inside the FlowRow below and drawn after it, so their
+                // open state lives in this scope.
+                var showLanguageSettingDialog by remember { mutableStateOf(false) }
+                var showThumbnailSizeSettingDialog by remember { mutableStateOf(false) }
+                var showDatetimeFormattingSettingDialog by remember { mutableStateOf(false) }
+                var showMaxLinesSettingDialog by remember { mutableStateOf(false) }
                 val configuration = LocalConfiguration.current
                 FlowRow(
                     maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
@@ -141,11 +147,6 @@ class SettingsBasicFragment : Fragment() {
                     val enableReviewFlowVisible: Boolean by settingsViewModel.enableReviewFlowVisible.collectAsState()
                     val fontFamily: FontFamily? by settingsViewModel.fontFamily.collectAsState()
                     val lineSpacingScaleFactor: Float by settingsViewModel.lineSpacingScaleFactor.collectAsState()
-
-                    var showLanguageSettingDialog by remember { mutableStateOf(false) }
-                    var showThumbnailSizeSettingDialog by remember { mutableStateOf(false) }
-                    var showDatetimeFormattingSettingDialog by remember { mutableStateOf(false) }
-                    var showMaxLinesSettingDialog by remember { mutableStateOf(false) }
 
                     SimpleCard(
                         title = getString(R.string.setting_primary_color_title),
