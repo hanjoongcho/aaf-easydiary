@@ -193,8 +193,10 @@ fun TagManagementScreen(
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.ok),
                         onClick = onDismissAlert,
+                        fontFamily = fontFamily,
                     )
                 },
+                fontFamily = fontFamily,
             ) {
                 SimpleText(text = emptyNameMessage)
             }
@@ -209,8 +211,10 @@ fun TagManagementScreen(
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.ok),
                         onClick = onDismissAlert,
+                        fontFamily = fontFamily,
                     )
                 },
+                fontFamily = fontFamily,
             ) {
                 SimpleText(text = duplicateNameMessage.orEmpty())
             }
@@ -225,12 +229,15 @@ fun TagManagementScreen(
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.cancel),
                         onClick = onDismissAlert,
+                        fontFamily = fontFamily,
                     )
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.ok),
                         onClick = onConfirmDelete,
+                        fontFamily = fontFamily,
                     )
                 },
+                fontFamily = fontFamily,
             ) {
                 SimpleText(text = deleteMessage.orEmpty())
             }
@@ -245,12 +252,15 @@ fun TagManagementScreen(
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.cancel),
                         onClick = onDismissAlert,
+                        fontFamily = fontFamily,
                     )
                     EasyDiaryDialogButton(
                         text = stringResource(id = R.string.ok),
                         onClick = onConfirmMerge,
+                        fontFamily = fontFamily,
                     )
                 },
+                fontFamily = fontFamily,
             ) {
                 SimpleText(text = mergeMessage.orEmpty())
             }

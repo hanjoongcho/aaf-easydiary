@@ -114,12 +114,15 @@ fun MainOptionDialog(
                 EasyDiaryDialogButton(
                     text = stringResource(id = R.string.cancel),
                     onClick = onDismiss,
+                    fontFamily = fontFamily,
                 )
                 EasyDiaryDialogButton(
                     text = stringResource(id = R.string.ok),
                     onClick = onDismiss,
+                    fontFamily = fontFamily,
                 )
             },
+            fontFamily = fontFamily,
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),

@@ -32,7 +32,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.skydoves.landscapist.ImageOptions
@@ -43,6 +45,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.customSymbolImagePath
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
  * A container color brighter than this (relative luminance) takes a dark ripple. The white ripple of
@@ -58,6 +61,12 @@ fun CustomElevatedButton(
     iconSize: Dp = 24.dp,
     fontColor: Color = Color.White,
     fontSize: Float = LocalContext.current.config.settingFontSizeSp,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -83,7 +92,7 @@ fun CustomElevatedButton(
         }
         if (iconResourceId != null && text != null) Spacer(modifier = Modifier.width(6.dp))
         if (text != null) {
-            SimpleText(text = text, fontColor = fontColor, fontSize = fontSize)
+            SimpleText(text = text, fontColor = fontColor, fontSize = fontSize, fontFamily = fontFamily)
         }
     }
 }
@@ -100,6 +109,12 @@ fun CustomElevatedSquareButton(
     containerColor: Color = Color(LocalContext.current.config.primaryColor),
     /** A small corner label such as "DEV" that marks a button shown only with the debug console. */
     badgeText: String? = null,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
     onClick: () -> Unit,
 ) {
     Box {
@@ -125,7 +140,7 @@ fun CustomElevatedSquareButton(
                     tint = tint,
                 )
                 Spacer(modifier = Modifier.height(5.dp))
-                SimpleText(text = text, fontColor = fontColor, fontSize = with(LocalDensity.current) { 10.dp.toSp().value })
+                SimpleText(text = text, fontColor = fontColor, fontSize = with(LocalDensity.current) { 10.dp.toSp().value }, fontFamily = fontFamily)
             }
         }
         if (badgeText != null) {
@@ -140,6 +155,7 @@ fun CustomElevatedSquareButton(
                 alpha = 0.9f,
                 fontColor = fontColor,
                 fontSize = with(LocalDensity.current) { 7.dp.toSp().value },
+                fontFamily = fontFamily,
             )
         }
     }

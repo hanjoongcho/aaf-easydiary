@@ -101,8 +101,10 @@ fun TagFilterAllDialog(
             EasyDiaryDialogButton(
                 text = stringResource(R.string.filter_close),
                 onClick = onDismissRequest,
+                fontFamily = fontFamily,
             )
         },
+        fontFamily = fontFamily,
         // The grid of chips ends in open space rather than in a line of text, so the one button of this dialog keeps
         // more room under it than the other dialogs' buttons do, instead of sitting on the window edge.
         buttonsBottomPadding = TAG_DIALOG_BUTTON_BOTTOM_PADDING_DP.dp,
