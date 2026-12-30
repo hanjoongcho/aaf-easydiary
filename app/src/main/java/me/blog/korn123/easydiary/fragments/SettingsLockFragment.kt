@@ -83,6 +83,7 @@ class SettingsLockFragment : Fragment() {
 
                     val fontSize: Float by settingsViewModel.fontSize.collectAsState()
                     val fontFamily: FontFamily? by settingsViewModel.fontFamily.collectAsState()
+                    val lineSpacingScaleFactor: Float by settingsViewModel.lineSpacingScaleFactor.collectAsState()
                     var aafPinLockEnable by remember { mutableStateOf(requireContext().config.aafPinLockEnable) }
                     SwitchCard(
                         title = getString(R.string.pin_lock_title),
@@ -91,6 +92,7 @@ class SettingsLockFragment : Fragment() {
                         modifier = settingCardModifier,
                         isOn = aafPinLockEnable,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         currentActivity.run {
                             when (config.aafPinLockEnable) {
@@ -135,6 +137,7 @@ class SettingsLockFragment : Fragment() {
                         modifier = settingCardModifier,
                         isOn = fingerprintLockEnable,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         currentActivity.run {
                             when (config.fingerprintLockEnable) {

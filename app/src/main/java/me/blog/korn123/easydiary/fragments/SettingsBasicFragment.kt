@@ -145,6 +145,7 @@ class SettingsBasicFragment : Fragment() {
                     val enableCardViewPolicy: Boolean by settingsViewModel.enableCardViewPolicy.collectAsState()
                     val enableReviewFlowVisible: Boolean by settingsViewModel.enableReviewFlowVisible.collectAsState()
                     val fontFamily: FontFamily? by settingsViewModel.fontFamily.collectAsState()
+                    val lineSpacingScaleFactor: Float by settingsViewModel.lineSpacingScaleFactor.collectAsState()
 
                     SimpleCard(
                         title = getString(R.string.setting_primary_color_title),
@@ -152,6 +153,7 @@ class SettingsBasicFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         TransitionHelper.startActivityWithTransition(
                             requireActivity(),
@@ -167,6 +169,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableMarkdown,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableMarkdown = enableMarkdown.not()
@@ -182,6 +185,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableKeyboardIncognito,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableKeyboardIncognito = enableKeyboardIncognito.not()
@@ -197,6 +201,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableShakeDetector,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             config.enableShakeDetector = enableShakeDetector.not()
@@ -215,6 +220,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enablePhotoHighlightInDiaryMain,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enablePhotoHighlightInDiaryMain = enablePhotoHighlightInDiaryMain.not()
@@ -234,6 +240,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enablePhotoHighlightInDashboard,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enablePhotoHighlightInDashboard = enablePhotoHighlightInDashboard.not()
@@ -250,6 +257,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableTaskSymbolTopOrder,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         enableTaskSymbolTopOrder = enableTaskSymbolTopOrder.not()
                         config.enableTaskSymbolTopOrder = enableTaskSymbolTopOrder
@@ -263,6 +271,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableTaskOverdueNotification,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         when (enableTaskOverdueNotification) {
                             true -> {
@@ -290,6 +299,7 @@ class SettingsBasicFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         TransitionHelper.startActivityWithTransition(
                             requireActivity(),
@@ -305,6 +315,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableLocationInfo,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             settingsViewModel.setEnableLocationInfo(enableLocationInfo.not())
@@ -350,6 +361,7 @@ class SettingsBasicFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         openLanguageSettingDialog()
                     }
@@ -362,6 +374,7 @@ class SettingsBasicFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         openThumbnailSettingDialog()
                     }
@@ -374,6 +387,7 @@ class SettingsBasicFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         openDatetimeFormattingSettingDialog()
                     }
@@ -386,6 +400,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableAllDayDefault,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableAllDayDefault = enableAllDayDefault.not()
@@ -416,6 +431,7 @@ class SettingsBasicFragment : Fragment() {
                         selectedKey = timeFormatMode,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) { key ->
                         timeFormatMode = key
                         TimeFormatMode.entries.getOrNull(key)?.let { requireContext().config.settingTimeFormat = it.name }
@@ -432,6 +448,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableContentsSummary,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableContentsSummary = enableContentsSummary.not()
@@ -449,6 +466,7 @@ class SettingsBasicFragment : Fragment() {
                             modifier = settingCardModifier,
                             enableCardViewPolicy = enableCardViewPolicy,
                             fontFamily = fontFamily,
+                            lineSpacingScaleFactor = lineSpacingScaleFactor,
                         ) {
                             openMaxLinesSettingDialog()
                         }
@@ -461,6 +479,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableCardViewPolicy,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             config.enableCardViewPolicy = enableCardViewPolicy.not()
@@ -476,6 +495,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = diarySearchQueryCaseSensitive,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             diarySearchQueryCaseSensitive = diarySearchQueryCaseSensitive.not()
@@ -506,6 +526,7 @@ class SettingsBasicFragment : Fragment() {
                         selectedKey = calendarStartDay,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) { key ->
                         calendarStartDay = key
                         config.calendarStartDay = calendarStartDay
@@ -530,6 +551,7 @@ class SettingsBasicFragment : Fragment() {
                         selectedKey = calendarSorting,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) { key ->
                         config.calendarSorting = key
                         calendarSorting = key
@@ -543,6 +565,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableCountCharacters,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableCountCharacters = enableCountCharacters.not()
@@ -558,6 +581,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = enableElapsedDays,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             enableElapsedDays = enableElapsedDays.not()
@@ -573,6 +597,7 @@ class SettingsBasicFragment : Fragment() {
                         isOn = holdPositionEnterEditScreen,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         requireActivity().run {
                             holdPositionEnterEditScreen = holdPositionEnterEditScreen.not()
@@ -589,6 +614,7 @@ class SettingsBasicFragment : Fragment() {
                             isOn = enableReviewFlow,
                             enableCardViewPolicy = enableCardViewPolicy,
                             fontFamily = fontFamily,
+                            lineSpacingScaleFactor = lineSpacingScaleFactor,
                         ) {
                             requireActivity().run {
                                 enableReviewFlow = enableReviewFlow.not()

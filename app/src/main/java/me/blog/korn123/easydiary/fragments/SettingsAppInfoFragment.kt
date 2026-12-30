@@ -113,6 +113,7 @@ class SettingsAppInfoFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         val text = String.format(getString(R.string.share_text), getString(R.string.app_name), getStoreUrl())
                         Intent().apply {
@@ -130,6 +131,7 @@ class SettingsAppInfoFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         TransitionHelper.startActivityWithTransition(
                             requireActivity(),
@@ -147,6 +149,7 @@ class SettingsAppInfoFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         TransitionHelper.startActivityWithTransition(
                             requireActivity(),
@@ -181,6 +184,7 @@ class SettingsAppInfoFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         (requireActivity() as SettingsActivity).checkWhatsNewDialog(false)
                     }
@@ -191,6 +195,7 @@ class SettingsAppInfoFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         onLongClick = {
                             requireActivity().run {
                                 when (config.enableDebugMode) {

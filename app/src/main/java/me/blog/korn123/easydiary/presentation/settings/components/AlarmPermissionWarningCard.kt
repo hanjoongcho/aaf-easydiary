@@ -40,6 +40,7 @@ fun AlarmPermissionWarningCard(
     message: String,
     actionLabel: String,
     modifier: Modifier,
+    lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     onActionClick: () -> Unit,
 ) {
     val fontFamily: FontFamily? =
@@ -64,6 +65,7 @@ fun AlarmPermissionWarningCard(
                 fontWeight = FontWeight.Bold,
                 fontColor = Color(LocalContext.current.config.primaryColor),
                 fontFamily = fontFamily,
+                lineSpacingScaleFactor = lineSpacingScaleFactor,
             )
             Row(
                 modifier = Modifier.padding(top = 5.dp),
@@ -72,7 +74,7 @@ fun AlarmPermissionWarningCard(
                     text = message,
                     alpha = 0.7f,
                     fontFamily = fontFamily,
-                    lineSpacingScaleFactor = LocalContext.current.config.lineSpacingScaleFactor,
+                    lineSpacingScaleFactor = lineSpacingScaleFactor,
                 )
             }
             Row(
@@ -87,6 +89,7 @@ fun AlarmPermissionWarningCard(
                         fontFamily = fontFamily,
                         fontColor = Color(LocalContext.current.config.primaryColor),
                         fontWeight = FontWeight.Bold,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     )
                 }
             }
