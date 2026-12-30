@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.presentation.components
 
+import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -35,12 +37,14 @@ import me.blog.korn123.easydiary.extensions.config
  * that looks like the XML ones instead of a Material 3 `AlertDialog`.
  *
  * It is the Compose counterpart of `Context.updateAlertDialog`, and takes its look from the same places that
- * function paints: the window is the background color of the theme rounded by 3dp, the title bar above it the
+ * function paints: the window is the background color of the theme rounded by 3dp and as wide as the AppCompat
+ * dialog window the XML dialogs got (see [DIALOG_WIDTH_FRACTION_PORTRAIT]), the title bar above it the
  * primary color with the title in bold white at [TITLE_FONT_SIZE_SCALE] times the text size setting
  * (`config.settingFontSizeSp`, in sp: the setting scales the title as it scales the body; the bar is left out
  * when the dialog carries no title), the
  * optional icon in white at the start of the title, the content on the background color with the 15dp padding
- * of `dialog_message.xml`, and the buttons at the bottom end of the dialog in the text color.
+ * of `dialog_message.xml` (or none, where the XML dialog put a custom view without that padding), and the
+ * buttons at the bottom end of the dialog in the text color.
  *
  * ```
  * EasyDiaryAlertDialog(
@@ -55,14 +59,19 @@ import me.blog.korn123.easydiary.extensions.config
  *
  * The content is a slot on purpose: the app's dialogs carry a plain message, a list, or a small form, and the
  * slot lets each caller write what it needs with [SimpleText], which already follows the theme font, the text
- * color and the text size setting. A caller whose content can grow past the screen scrolls it itself (see
- * `WritingStreakCard`), because one scroll on top of another in the same direction would not move.
+ * color and the text size setting. The body takes the height the title and the buttons leave on screen and
+ * only as much of it as the content needs (`weight(1f, fill = false)`), so a short body shrinks the dialog
+ * around it while a tall one cannot push the title or the buttons off the screen. A caller whose content can
+ * grow past that height scrolls it itself (see `WritingStreakCard`), because one scroll on top of another in
+ * the same direction would not move.
  *
  * @param onDismissRequest Invoked on a tap outside the dialog and on the back key, the places the XML dialog
  * reports through its cancel listener. A button is expected to call it as well once it is done.
  * @param title The text of the title bar, the app name by default as in `DialogMode.DEFAULT`; null leaves the bar
  * out for a dialog that only tells something, the way the screen had it before it moved to this dialog.
- * @param titleIconResId The drawable at the start of the title bar, shown white, or null for no icon.
+ * @param titleIconResId The drawable at the start of the title bar, shown white as `updateAlertDialog` tinted
+ * the XML title icon (`Color.WHITE`); the launcher icon by default, the one `DialogMode.DEFAULT` passes, or null
+ * for no icon.
  * @param dismissible Whether a tap outside the dialog or the back key closes it, the `cancelable` of
  * `Context.showAlertDialog`.
  * @param buttons The row at the bottom end of the dialog. The buttons are given in the order they read from
@@ -71,23 +80,34 @@ import me.blog.korn123.easydiary.extensions.config
  * @param buttonsBottomPadding The room under the button row inside the window: the 4dp of the button panel, the
  * room the XML dialog leaves, unless a dialog whose body already ends in open space asks for more so its button
  * stands away from the bottom edge; every other dialog keeps the panel and looks unchanged.
- * @param content The body of the dialog, laid out in a column with the padding of the XML message view.
+ * @param contentPadding The padding around the body: the 15dp of `dialog_message.xml` by default, or 0dp for a
+ * body that is a custom view the XML dialog set with `setView` and without that padding, where the rows pad
+ * themselves.
+ * @param content The body of the dialog, laid out in a column with [contentPadding].
  */
 @Composable
 fun EasyDiaryAlertDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     title: String? = stringResource(R.string.app_name),
-    titleIconResId: Int? = null,
+    titleIconResId: Int? = R.drawable.ic_easydiary,
     dismissible: Boolean = true,
     buttons: (@Composable RowScope.() -> Unit)? = null,
     buttonsBottomPadding: Dp = BUTTON_PANEL_VERTICAL_PADDING_DP.dp,
+    contentPadding: Dp = CONTENT_PADDING_DP.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
+    val configuration = LocalConfiguration.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val titleFontSize = context.config.settingFontSizeSp * TITLE_FONT_SIZE_SCALE
+    val widthFraction =
+        if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            DIALOG_WIDTH_FRACTION_LANDSCAPE
+        } else {
+            DIALOG_WIDTH_FRACTION_PORTRAIT
+        }
 
     Dialog(
         onDismissRequest = onDismissRequest,
@@ -95,10 +115,11 @@ fun EasyDiaryAlertDialog(
             DialogProperties(
                 dismissOnBackPress = dismissible,
                 dismissOnClickOutside = dismissible,
+                usePlatformDefaultWidth = false,
             ),
     ) {
         Surface(
-            modifier = modifier,
+            modifier = modifier.fillMaxWidth(widthFraction),
             shape = RoundedCornerShape(DIALOG_CORNER_RADIUS_DP.dp),
             color = backgroundColor,
         ) {
@@ -134,7 +155,11 @@ fun EasyDiaryAlertDialog(
                 }
 
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(CONTENT_PADDING_DP.dp),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .padding(contentPadding),
                     content = content,
                 )
 
@@ -160,8 +185,9 @@ fun EasyDiaryAlertDialog(
 }
 
 /**
- * A button of an [EasyDiaryAlertDialog], written in the text color of the theme as the buttons of the XML
- * dialogs are, with the app font and the ripple of a tappable element.
+ * A button of an [EasyDiaryAlertDialog], written in the text color of the theme at [BUTTON_FONT_SIZE_SCALE]
+ * times the text size setting (`config.settingFontSizeSp`), with the app font and the ripple of a tappable
+ * element.
  *
  * It is meant for the `buttons` row of [EasyDiaryAlertDialog], where [RowScope] places it after the button
  * written before it.
@@ -173,7 +199,7 @@ fun RowScope.EasyDiaryDialogButton(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val fontSize = BUTTON_FONT_SIZE_SP
+    val fontSize = context.config.settingFontSizeSp * BUTTON_FONT_SIZE_SCALE
 
     Box(
         modifier =
@@ -194,6 +220,16 @@ fun RowScope.EasyDiaryDialogButton(
 /** The window of the XML dialog is a rectangle of the background color rounded by 3dp. */
 private const val DIALOG_CORNER_RADIUS_DP = 3F
 
+/**
+ * The width of the dialog window as a share of the screen, the width the AppCompat dialog window the XML dialogs
+ * used gets from its theme: `abc_dialog_min_width_minor` is 95% of the screen width in portrait and
+ * `abc_dialog_min_width_major` is 65% in landscape. `updateAlertDialog` replaced the window background with a
+ * plain rounded rectangle, so the visible XML dialog spans that whole window width without the 9-patch insets.
+ * Compose's platform default width is narrower (about 89% on a 360dp-wide phone), which cut off long file names.
+ */
+private const val DIALOG_WIDTH_FRACTION_PORTRAIT = 0.95F
+private const val DIALOG_WIDTH_FRACTION_LANDSCAPE = 0.65F
+
 /** The title bar of `partial_dialog_title.xml` pads its title by 15dp and keeps the icon 5dp apart from it. */
 private const val TITLE_BAR_PADDING_DP = 15F
 private const val TITLE_ICON_MARGIN_DP = 5F
@@ -211,8 +247,8 @@ private const val TITLE_FONT_SIZE_SCALE = 1.0F
 /** `dialog_message.xml` carries the message with the 15dp padding of the app cards. */
 private const val CONTENT_PADDING_DP = 15F
 
-/** The dialog buttons keep the text size of the dialog theme, a size the text size setting does not scale. */
-private const val BUTTON_FONT_SIZE_SP = 14F
+/** The dialog buttons follow the text size setting (`config.settingFontSizeSp`), as the dialog title does. */
+private const val BUTTON_FONT_SIZE_SCALE = 1.0F
 
 /** The buttons of the XML dialog sit in a panel that keeps them 48dp tall and inside the window edge. */
 private const val BUTTON_PANEL_HORIZONTAL_PADDING_DP = 8F

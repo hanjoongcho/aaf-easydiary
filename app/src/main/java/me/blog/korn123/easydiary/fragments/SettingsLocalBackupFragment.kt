@@ -17,20 +17,24 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import me.blog.korn123.easydiary.presentation.settings.components.DeleteRealmFilesDialog
+import me.blog.korn123.easydiary.presentation.settings.components.RealmBackupFile
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.RecyclerView
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.adapters.RealmFileItemAdapter
-import me.blog.korn123.easydiary.adapters.SimpleCheckboxAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupLocalBinding
 import me.blog.korn123.easydiary.databinding.PopupLocationSelectorBinding
 import me.blog.korn123.easydiary.enums.DialogMode
@@ -50,9 +54,7 @@ import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.refreshApp
 import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
 import me.blog.korn123.easydiary.extensions.showAlertDialog
-import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
-import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.extensions.updateTextColors
@@ -193,6 +195,7 @@ class SettingsLocalBackupFragment : Fragment() {
 
         binding.composeView.setContent {
             AppTheme {
+                var deleteBackupFiles by remember { mutableStateOf<List<RealmBackupFile>>(emptyList()) }
                 val configuration = LocalConfiguration.current
                 FlowRow(
                     maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
@@ -234,7 +237,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         description = getString(R.string.delete_realm_description),
                         modifier = settingCardModifier,
                     ) {
-                        deleteRealmFile()
+                        deleteBackupFiles = loadRealmBackupFiles()
                     }
 
                     SimpleCard(
@@ -260,6 +263,17 @@ class SettingsLocalBackupFragment : Fragment() {
                     }
 
                     SettingsBottomSpacer()
+                }
+
+                if (deleteBackupFiles.isNotEmpty()) {
+                    DeleteRealmFilesDialog(
+                        files = deleteBackupFiles,
+                        onDismissRequest = { deleteBackupFiles = emptyList() },
+                        onConfirmDelete = { checkedNames ->
+                            deleteRealmBackupFiles(checkedNames)
+                            deleteBackupFiles = emptyList()
+                        },
+                    )
                 }
             }
         }
@@ -372,78 +386,26 @@ class SettingsLocalBackupFragment : Fragment() {
         }
     }
 
-    private fun deleteRealmFile() {
-        val files =
-            File(EasyDiaryUtils.getApplicationDataDirectory(requireActivity()) + BACKUP_DB_DIRECTORY).listFiles()
-        files?.let {
-            when (it.isNotEmpty()) {
-                true -> {
-                    val realmInfoList: ArrayList<SimpleCheckboxAdapter.SimpleCheckbox> =
-                        arrayListOf()
-                    val builder = AlertDialog.Builder(requireActivity())
-                    builder.setCancelable(false)
-                    builder.setPositiveButton(getString(R.string.delete)) { _, _ -> }
-                    builder.setNegativeButton(getString(android.R.string.cancel), null)
+    /**
+     * The database backup files the delete card offers, newest name first, the order `Array.sortDescending()` gave
+     * the XML dialog. An empty list when the backup directory is missing or holds no file, where the card opened
+     * no dialog.
+     */
+    private fun loadRealmBackupFiles(): List<RealmBackupFile> =
+        File(EasyDiaryUtils.getApplicationDataDirectory(requireActivity()) + BACKUP_DB_DIRECTORY)
+            .listFiles()
+            ?.takeIf { it.isNotEmpty() }
+            ?.sortedDescending()
+            ?.map { file -> RealmBackupFile(file.name, file.lastModified()) }
+            ?: emptyList()
 
-                    it.sortDescending()
-                    it.forEach { file ->
-                        realmInfoList.add(
-                            SimpleCheckboxAdapter.SimpleCheckbox(
-                                file.name,
-                                Date(file.lastModified()).toString(),
-                            ),
-                        )
-                    }
-
-                    val inflater =
-                        requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-                    val rootView = inflater.inflate(R.layout.dialog_delete_realm_files, null)
-                    val recyclerView = rootView.findViewById<RecyclerView>(R.id.files)
-
-                    val gridLayoutManager =
-                        androidx.recyclerview.widget.GridLayoutManager(requireActivity(), 1)
-
-                    recyclerView.apply {
-                        adapter = SimpleCheckboxAdapter(requireActivity(), realmInfoList)
-                        layoutManager = gridLayoutManager
-                    }
-
-                    builder.create().apply {
-                        requireActivity().updateAlertDialog(
-                            this,
-                            null,
-                            rootView,
-                            "${getString(R.string.delete_realm_title)} (Total: ${it.size})",
-                        )
-                        getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                            val checkedList = mutableListOf<String>()
-                            realmInfoList.forEach { item ->
-                                if (item.isChecked) checkedList.add(item.title)
-                            }
-                            requireActivity().showAlertDialog(
-                                getString(R.string.delete_confirm),
-                                { _, _ ->
-                                    checkedList.map { filename ->
-                                        File(
-                                            EasyDiaryUtils.getApplicationDataDirectory(
-                                                requireActivity(),
-                                            ) + BACKUP_DB_DIRECTORY + filename,
-                                        ).delete()
-                                    }
-                                    this.dismiss()
-                                },
-                                { _, _ -> },
-                                DialogMode.WARNING,
-                                true,
-                                getString(R.string.delete),
-                                getString(R.string.delete),
-                            )
-                        }
-                    }
-                }
-
-                false -> {}
-            }
+    private fun deleteRealmBackupFiles(filenames: List<String>) {
+        filenames.map { filename ->
+            File(
+                EasyDiaryUtils.getApplicationDataDirectory(
+                    requireActivity(),
+                ) + BACKUP_DB_DIRECTORY + filename,
+            ).delete()
         }
     }
 
