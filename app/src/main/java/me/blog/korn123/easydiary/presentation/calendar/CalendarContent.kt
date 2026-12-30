@@ -95,7 +95,6 @@ import me.blog.korn123.easydiary.utils.FontUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Calendar
@@ -295,20 +294,19 @@ fun CalendarContent(
                     ).show()
                 },
             ) {
-//                val millis =
-//                    selection
-//                        ?.atStartOfDay(ZoneId.systemDefault())
-//                        ?.toInstant()
-//                        ?.toEpochMilli()
-//                        ?: visibleMonth
-//                            .atDay(1)
-//                            .atStartOfDay(ZoneId.systemDefault())
-//                            .toInstant()
-//                            .toEpochMilli()
+                // Open the editor on the selected date while keeping the current hour, minute and second, as the
+                // legacy calendar passed Calendar.getInstance() with its date set to the selection. Starting the
+                // day at 00:00 would stamp a diary written now at midnight whenever 'All day' is off.
+                val writeTime =
+                    Calendar.getInstance().apply {
+                        (selection ?: visibleMonth.atDay(1)).let {
+                            set(it.year, it.monthValue - 1, it.dayOfMonth)
+                        }
+                    }
                 TransitionHelper.startActivityWithTransition(
                     context.findActivity(),
                     Intent(context, DiaryWritingActivity::class.java).apply {
-//                        putExtra(SettingConstants.INITIALIZE_TIME_MILLIS, millis)
+                        putExtra(SettingConstants.INITIALIZE_TIME_MILLIS, writeTime.timeInMillis)
                     },
                 )
             }
@@ -324,9 +322,8 @@ fun CalendarContent(
                     val events = eventsMap[day.date] ?: emptyList()
                     DayContent(
                         day = day,
-                        isSelected = enableScroll && selection == day.date,
+                        isSelected = selection == day.date,
                         events = events,
-                        enableScroll = enableScroll,
                         today = today,
                         fontFamily = fontFamily,
                         textColor = textColor,
@@ -337,6 +334,9 @@ fun CalendarContent(
                         if (enableScroll) {
                             calendarViewModel.setSelectedDate(clicked)
                         } else {
+                            // The dashboard calendar opens the day's entries in their own screen. Keep the tapped
+                            // day selected so its outline is still there when the detail screen closes.
+                            calendarViewModel.setSelectedDate(clicked)
                             val intent =
                                 Intent(context, SelectedDateEventsActivity::class.java).apply {
                                     putExtra("SELECTED_DATE", clicked.toString())
@@ -546,7 +546,6 @@ fun DayContent(
     day: CalendarDay,
     isSelected: Boolean,
     events: List<Diary>,
-    enableScroll: Boolean,
     today: LocalDate,
     fontFamily: FontFamily?,
     textColor: Color,
@@ -567,7 +566,7 @@ fun DayContent(
                 .padding(0.dp)
                 .clip(RoundedCornerShape(1.dp))
                 .then(
-                    if (isSelected && enableScroll) {
+                    if (isSelected) {
                         Modifier.border(
                             1.dp,
                             MaterialTheme.colorScheme.primary,
