@@ -55,6 +55,7 @@ import me.blog.korn123.easydiary.extensions.addBit
 import me.blog.korn123.easydiary.extensions.alarmRepository
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.applyColorFilter
+import me.blog.korn123.easydiary.extensions.attachPasswordVisibilityToggle
 import me.blog.korn123.easydiary.extensions.canPostNotifications
 import me.blog.korn123.easydiary.extensions.canScheduleExactAlarms
 import me.blog.korn123.easydiary.extensions.cancelAlarmClock

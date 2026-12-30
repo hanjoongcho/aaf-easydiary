@@ -18,10 +18,11 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dDayRepository
 import me.blog.korn123.easydiary.extensions.storedDatetimeFormat
 import me.blog.korn123.easydiary.extensions.updateDrawableColorInnerCardView
+import me.blog.korn123.easydiary.presentation.dday.DDayDialog
+import me.blog.korn123.easydiary.presentation.dday.DDayDialogRequest
 import me.blog.korn123.easydiary.presentation.dday.components.DDayCardItem
 import me.blog.korn123.easydiary.presentation.dday.components.DDayHighlight
 import me.blog.korn123.easydiary.presentation.dday.components.DDaySection
-import me.blog.korn123.easydiary.presentation.dday.showDDayDialog
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
 
@@ -48,6 +49,12 @@ class DDayFragment : Fragment() {
     private var cardItems by mutableStateOf<List<DDayCardItem>>(emptyList())
     private var isFlexboxEnabled by mutableStateOf(false)
     private var isExpanded by mutableStateOf(false)
+
+    /**
+     * The D-Day the edit dialog is open for, or null when the dialog is closed. The cards of the Compose list open it
+     * through a callback, so the open state lives on the fragment and the Compose content reads it.
+     */
+    private var editingDDay by mutableStateOf<DDayDialogRequest?>(null)
 
     /** The order the list is loaded in, and the items it was last loaded with, so a changed list starts collapsed. */
     private var isReverseOrder = true
@@ -85,6 +92,18 @@ class DDayFragment : Fragment() {
                         onToggleExpand = { isExpanded = !isExpanded },
                         onItemClick = { item -> openDDayDialog(item) },
                     )
+
+                    editingDDay?.let { request ->
+                        DDayDialog(
+                            temporaryDDay = request.temporaryDDay,
+                            storedDDay = request.storedDDay,
+                            onDismissRequest = { editingDDay = null },
+                            onChanged = {
+                                editingDDay = null
+                                updateDDayList(isReverseOrder)
+                            },
+                        )
+                    }
                 }
             }
             flexboxOptionSwitcher.isChecked = isFlexboxEnabled
@@ -140,10 +159,11 @@ class DDayFragment : Fragment() {
     }
 
     private fun openDDayDialog(item: DDayCardItem) {
-        when (item.isNewItem) {
-            true -> requireActivity().showDDayDialog(item.dDay) { updateDDayList(isReverseOrder) }
-            false -> requireActivity().showDDayDialog(item.dDay.copy(), item.dDay) { updateDDayList(isReverseOrder) }
-        }
+        editingDDay =
+            when (item.isNewItem) {
+                true -> DDayDialogRequest(item.dDay)
+                false -> DDayDialogRequest(item.dDay.copy(), item.dDay)
+            }
     }
 
     private fun newDDayCardItem(): DDayCardItem =

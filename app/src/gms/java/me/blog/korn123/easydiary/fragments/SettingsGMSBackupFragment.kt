@@ -17,8 +17,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import me.blog.korn123.easydiary.presentation.settings.components.BackupPasswordDialog
+import me.blog.korn123.easydiary.presentation.settings.components.BackupPasswordRequest
 import me.blog.korn123.easydiary.presentation.settings.components.RealmFileEntry
 import me.blog.korn123.easydiary.presentation.settings.components.RealmFilesDialog
+import me.blog.korn123.easydiary.presentation.settings.components.RecoveryPasswordDialog
+import me.blog.korn123.easydiary.presentation.settings.components.RecoveryPasswordRequest
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -114,6 +118,15 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
 
     /** The Drive helper of the recovery picker, kept while the dialog is up so the chosen file can be downloaded. */
     private var driveRoomFileHelper: DriveServiceHelper? = null
+
+    /**
+     * The backup password prompt while it is up, or null when it is closed. The Drive backup card opens it from a
+     * callback outside composition, so the open state lives on the fragment and the Compose content reads it.
+     */
+    private var backupPasswordRequest by mutableStateOf<BackupPasswordRequest?>(null)
+
+    /** The recovery password prompt of an encrypted archive while it is up, or null when it is closed. */
+    private var recoveryPasswordRequest by mutableStateOf<RecoveryPasswordRequest?>(null)
 
     /***************************************************************************************************
      *   override functions
@@ -290,6 +303,36 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         },
                     )
                 }
+
+                backupPasswordRequest?.let { request ->
+                    BackupPasswordDialog(
+                        onDismissRequest = { backupPasswordRequest = null },
+                        onConfirmed = { password ->
+                            backupPasswordRequest = null
+                            request.onConfirmed(password)
+                        },
+                    )
+                }
+
+                recoveryPasswordRequest?.let { request ->
+                    RecoveryPasswordDialog(
+                        uri = request.uri,
+                        // The Cancel button, a tap outside and the back key all call this, where the XML dialog
+                        // cancelled the prompt and the host gave back what it prepared for the attempt.
+                        onDismissRequest = {
+                            recoveryPasswordRequest = null
+                            request.onCancelled?.invoke()
+                        },
+                        onConfirmed = { password ->
+                            recoveryPasswordRequest = null
+                            request.onConfirmed(password)
+                        },
+                        onInvalidArchive = {
+                            recoveryPasswordRequest = null
+                            activity?.makeSnackBar(getString(R.string.recovery_full_invalid_archive))
+                        },
+                    )
+                }
             }
         }
     }
@@ -398,7 +441,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
      */
     private fun backupDiaryRoom() {
         withNotificationPermission {
-            showBackupPasswordDialog { password -> uploadRoomBackup(password) }
+            backupPasswordRequest = BackupPasswordRequest { password -> uploadRoomBackup(password) }
         }
     }
 
@@ -555,14 +598,14 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> importRoomArchive(destFile, null)
                 ZipHelper.ArchiveStatus.ENCRYPTED ->
-                    showRecoveryPasswordDialog(
-                        archiveUri,
-                        onConfirmed = { password -> importRoomArchive(destFile, password) },
-                        onCancelled = {
-                            destFile.delete()
-                            activity?.clearHoldOrientation()
-                        },
-                    )
+                    recoveryPasswordRequest =
+                        RecoveryPasswordRequest(
+                            uri = archiveUri,
+                            onCancelled = {
+                                destFile.delete()
+                                activity?.clearHoldOrientation()
+                            },
+                        ) { password -> importRoomArchive(destFile, password) }
 
                 ZipHelper.ArchiveStatus.INVALID -> {
                     destFile.delete()
