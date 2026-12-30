@@ -2146,9 +2146,26 @@ fun Context.jsonStringToPreference(jsonString: String) {
         map[HOLD_POSITION_ENTER_EDIT_SCREEN]?.let { holdPositionEnterEditScreen = it as? Boolean ?: holdPositionEnterEditScreen }
         map[SETTING_SUMMARY_MAX_LINES]?.let { summaryMaxLines = (it as? Double)?.toInt() ?: summaryMaxLines }
         map[SETTING_ENABLE_DEBUG_CONSOLE]?.let { enableDebugMode = it as? Boolean ?: enableDebugMode }
-        map[SETTING_LOCATION_INFO]?.let { enableLocationInfo = it as? Boolean ?: enableLocationInfo }
+        map[SETTING_LOCATION_INFO]?.let {
+            // The switch is only kept on while this device holds the runtime location permission. Restoring a backup
+            // from a device where it was granted would otherwise turn the switch on without the permission, leaving
+            // the editor to fail and show `location_info_error_message` on every diary. Only the permission is
+            // checked, not `hasGPSPermissions()`: the system location switch can be off for a moment, and the
+            // settings screen clears the switch for that case when it is opened.
+            val restored = it as? Boolean ?: enableLocationInfo
+            enableLocationInfo =
+                restored && checkPermission(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        }
         map[SETTING_TASK_SYMBOL_TOP_ORDER]?.let { enableTaskSymbolTopOrder = it as? Boolean ?: enableTaskSymbolTopOrder }
-        map[SETTING_TASK_OVERDUE_NOTIFICATION]?.let { enableTaskOverdueNotification = it as? Boolean ?: enableTaskOverdueNotification }
+        map[SETTING_TASK_OVERDUE_NOTIFICATION]?.let {
+            // The switch is only kept on where Android lets the app post a notification, the same condition the
+            // settings switch writes it under (`runWithNotificationPermission`). Restoring a backup on a device that
+            // has not allowed notifications would otherwise leave the switch on for reminders the system drops
+            // without a word. `canPostNotifications()` treats Android 12 and below as allowed, where the permission
+            // does not exist.
+            val restored = it as? Boolean ?: enableTaskOverdueNotification
+            enableTaskOverdueNotification = restored && canPostNotifications()
+        }
         map[SETTING_SELECTED_SYMBOLS]?.let { selectedSymbols = it as? String ?: selectedSymbols }
         map[APP_EXECUTION_COUNT]?.let { appExecutionCount = (it as? Double)?.toInt() ?: appExecutionCount }
         map[SETTING_ENABLE_REVIEW_FLOW]?.let { enableReviewFlow = it as? Boolean ?: enableReviewFlow }
