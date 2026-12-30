@@ -149,6 +149,7 @@ class SettingsFontFragment : Fragment() {
                         modifier = settingCardModifier,
                         enableCardViewPolicy = enableCardViewPolicy,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         showFontSettingDialog = true
                     }

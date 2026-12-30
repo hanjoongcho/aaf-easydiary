@@ -237,6 +237,7 @@ fun SwitchCardTodo(
                 LocalContext.current,
             )
         },
+    lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     callback: () -> Unit,
 ) {
     Card(
@@ -267,6 +268,7 @@ fun SwitchCardTodo(
                     text = title,
                     fontWeight = FontWeight.Bold,
                     fontFamily = fontFamily,
+                    lineSpacingScaleFactor = lineSpacingScaleFactor,
                 )
                 Image(
                     painter = painterResource(id = R.drawable.ic_todo),
@@ -312,6 +314,7 @@ fun SwitchCardTodo(
                     text = description,
                     alpha = 0.7f,
                     fontFamily = fontFamily,
+                    lineSpacingScaleFactor = lineSpacingScaleFactor,
                 )
             }
         }

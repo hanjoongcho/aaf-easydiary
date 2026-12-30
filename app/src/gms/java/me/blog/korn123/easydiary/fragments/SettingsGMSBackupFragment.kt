@@ -182,6 +182,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = informationTitle,
                         description = accountInfo,
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_oauth2,
                         imageUrl = profileImageUrl,
                     ) {
@@ -209,6 +210,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.google_drive_account_sign_out_title),
                         description = getString(R.string.google_drive_account_sign_out_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         lifecycleScope.launch {
                             progressContainer.visibility = View.VISIBLE
@@ -221,6 +223,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.backup_diary),
                         description = getString(R.string.backup_diary_summary),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
                         backupDiaryRoom()
@@ -229,6 +232,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.restore_diary),
                         description = getString(R.string.restore_diary_summary),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
                         recoverDiaryRoom()
@@ -237,6 +241,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.backup_attach_photo_title),
                         description = getString(R.string.backup_attach_photo_summary),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
                         backupDiaryPhoto()
@@ -245,6 +250,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.recover_attach_photo_title),
                         description = getString(R.string.recover_attach_photo_summary),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_drive,
                     ) {
                         recoverDiaryPhoto()
@@ -253,6 +259,7 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                         title = getString(R.string.sync_google_calendar_event_title),
                         description = getString(R.string.sync_google_calendar_event_summary),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                         imageResourceId = R.drawable.logo_google_calendar,
                     ) {
                         syncGoogleCalendar()

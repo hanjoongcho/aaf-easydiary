@@ -49,6 +49,7 @@ fun RadioGroupCard(
                 LocalContext.current,
             )
         },
+    lineSpacingScaleFactor: Float = LocalContext.current.config.lineSpacingScaleFactor,
     callback: (key: Int) -> Unit,
 ) {
     Card(
@@ -77,6 +78,7 @@ fun RadioGroupCard(
                     text = title,
                     fontWeight = FontWeight.Bold,
                     fontFamily = fontFamily,
+                    lineSpacingScaleFactor = lineSpacingScaleFactor,
                 )
             }
             description?.let {
@@ -87,6 +89,7 @@ fun RadioGroupCard(
                         text = description,
                         alpha = 0.7f,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     )
                 }
             }
@@ -114,6 +117,7 @@ fun RadioGroupCard(
                         text = option["title"] as String,
                         alpha = 0.7f,
                         fontFamily = fontFamily,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     )
                     Spacer(modifier = Modifier.width(15.dp))
                 }

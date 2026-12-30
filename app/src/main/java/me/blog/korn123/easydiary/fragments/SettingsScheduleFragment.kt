@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -76,6 +78,7 @@ import me.blog.korn123.easydiary.extensions.updateTextColors
 import me.blog.korn123.easydiary.helper.AlarmBackupPasswordCipher
 import me.blog.korn123.easydiary.helper.AlarmConstants
 import me.blog.korn123.easydiary.presentation.alarm.AlarmViewModel
+import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmCard
 import me.blog.korn123.easydiary.presentation.settings.components.AlarmPermissionWarningCard
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
@@ -93,6 +96,7 @@ class SettingsScheduleFragment : Fragment() {
      ***************************************************************************************************/
     private lateinit var binding: FragmentSettingsScheduleBinding
     private val alarmViewModel: AlarmViewModel by viewModels()
+    private val settingsViewModel: SettingsViewModel by activityViewModels()
     private val currentActivity: Activity
         get() = requireActivity()
 
@@ -160,6 +164,7 @@ class SettingsScheduleFragment : Fragment() {
         binding.composeView.setContent {
             AppTheme {
                 val configuration = LocalConfiguration.current
+                val lineSpacingScaleFactor: Float by settingsViewModel.lineSpacingScaleFactor.collectAsState()
                 val alarmList by alarmViewModel.alarmList.collectAsStateWithLifecycle()
                 if (alarmList.isEmpty()) {
                     Box(
@@ -182,6 +187,7 @@ class SettingsScheduleFragment : Fragment() {
                                 message = getString(R.string.schedule_exact_alarm_permission_required_message),
                                 actionLabel = getString(R.string.settings),
                                 modifier = Modifier.fillMaxWidth(),
+                                lineSpacingScaleFactor = lineSpacingScaleFactor,
                                 onActionClick = { showExactAlarmPermissionDialog() },
                             )
                         }
@@ -192,6 +198,7 @@ class SettingsScheduleFragment : Fragment() {
                                 message = getString(R.string.schedule_notification_permission_required_message),
                                 actionLabel = getString(R.string.settings),
                                 modifier = Modifier.fillMaxWidth(),
+                                lineSpacingScaleFactor = lineSpacingScaleFactor,
                                 onActionClick = { currentActivity.openAppNotificationSettings() },
                             )
                         }
@@ -223,6 +230,7 @@ class SettingsScheduleFragment : Fragment() {
                                     alarmDays = currentActivity.getSelectedDaysString(alarm.days),
                                     alarmDescription = alarm.label ?: "",
                                     modifier = settingCardModifier,
+                                    lineSpacingScaleFactor = lineSpacingScaleFactor,
                                     isOn = isOn,
                                     alarmTag = alarmTag,
                                     checkedChangeCallback = toggle@{

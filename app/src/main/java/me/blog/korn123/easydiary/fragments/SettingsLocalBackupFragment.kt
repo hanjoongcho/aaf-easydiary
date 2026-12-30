@@ -17,6 +17,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -72,6 +73,7 @@ import me.blog.korn123.easydiary.helper.SettingLocalConstants
 import me.blog.korn123.easydiary.helper.WorkerConstants
 import me.blog.korn123.easydiary.helper.ZipHelper
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
+import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
 import me.blog.korn123.easydiary.utils.DateUtils
@@ -93,6 +95,7 @@ class SettingsLocalBackupFragment : Fragment() {
     private var taskFlag = 0
     private var pendingBackupPassword: String? = null
     private val diaryViewModel: DiaryViewModel by activityViewModels()
+    private val settingsViewModel: SettingsViewModel by activityViewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -205,11 +208,13 @@ class SettingsLocalBackupFragment : Fragment() {
                         Modifier
                             .fillMaxWidth()
                             .weight(1f)
+                    val lineSpacingScaleFactor: Float by settingsViewModel.lineSpacingScaleFactor.collectAsState()
 
                     SimpleCard(
                         title = getString(R.string.export_realm_title),
                         description = getString(R.string.export_realm_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         withNotificationPermission {
                             showDatabaseBackupPasswordDialog()
@@ -220,6 +225,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         title = getString(R.string.import_realm_title),
                         description = getString(R.string.import_realm_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         withNotificationPermission {
                             showLocationSelectionPopup(
@@ -236,6 +242,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         title = getString(R.string.delete_realm_title),
                         description = getString(R.string.delete_realm_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         deleteBackupFiles = loadRealmBackupFiles()
                     }
@@ -244,6 +251,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         title = getString(R.string.export_full_backup_title),
                         description = getString(R.string.export_full_backup_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         withNotificationPermission {
                             showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
@@ -254,6 +262,7 @@ class SettingsLocalBackupFragment : Fragment() {
                         title = getString(R.string.import_full_backup_title),
                         description = getString(R.string.import_full_backup_description),
                         modifier = settingCardModifier,
+                        lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         withNotificationPermission {
                             setupLauncher(REQUEST_CODE_SAF_READ_ZIP) {
