@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -79,7 +78,7 @@ fun FontSettingDialog(
     ) {
         LazyColumn(
             state = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex),
-            modifier = Modifier.fillMaxWidth().height(FONT_LIST_HEIGHT_DP.dp),
+            modifier = Modifier.fillMaxWidth(),
         ) {
             items(fonts) { font ->
                 FontSettingRow(
@@ -164,9 +163,6 @@ private fun FontSettingRow(
         }
     }
 }
-
-/** `dialog_fonts.xml` gave the list 250dp, room for every font shipped with the app without a scroll in portrait. */
-private const val FONT_LIST_HEIGHT_DP = 250
 
 /** `item_check_label.xml` pads each row 20dp from both sides and keeps it at least 50dp tall. */
 private const val FONT_ROW_HORIZONTAL_PADDING_DP = 20
