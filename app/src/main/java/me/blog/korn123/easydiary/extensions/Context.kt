@@ -2157,7 +2157,15 @@ fun Context.jsonStringToPreference(jsonString: String) {
                 restored && checkPermission(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         }
         map[SETTING_TASK_SYMBOL_TOP_ORDER]?.let { enableTaskSymbolTopOrder = it as? Boolean ?: enableTaskSymbolTopOrder }
-        map[SETTING_TASK_OVERDUE_NOTIFICATION]?.let { enableTaskOverdueNotification = it as? Boolean ?: enableTaskOverdueNotification }
+        map[SETTING_TASK_OVERDUE_NOTIFICATION]?.let {
+            // The switch is only kept on where Android lets the app post a notification, the same condition the
+            // settings switch writes it under (`runWithNotificationPermission`). Restoring a backup on a device that
+            // has not allowed notifications would otherwise leave the switch on for reminders the system drops
+            // without a word. `canPostNotifications()` treats Android 12 and below as allowed, where the permission
+            // does not exist.
+            val restored = it as? Boolean ?: enableTaskOverdueNotification
+            enableTaskOverdueNotification = restored && canPostNotifications()
+        }
         map[SETTING_SELECTED_SYMBOLS]?.let { selectedSymbols = it as? String ?: selectedSymbols }
         map[APP_EXECUTION_COUNT]?.let { appExecutionCount = (it as? Double)?.toInt() ?: appExecutionCount }
         map[SETTING_ENABLE_REVIEW_FLOW]?.let { enableReviewFlow = it as? Boolean ?: enableReviewFlow }
