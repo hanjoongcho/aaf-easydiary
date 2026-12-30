@@ -18,6 +18,7 @@ import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewTitle
+import me.blog.korn123.easydiary.extensions.shouldShowDDayBadge
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -105,7 +106,7 @@ fun TimelineItemCard(
                 binding.text1.ellipsize = null
             }
 
-            if (diary.dateAnchorTimeMillis() > System.currentTimeMillis()) {
+            if (diary.shouldShowDDayBadge()) {
                 binding.textDDayCount.visibility = View.VISIBLE
                 binding.textDDayCount.text = "（${DateUtils.getOnlyDayRemaining(diary.dateAnchorTimeMillis())}）"
             } else {

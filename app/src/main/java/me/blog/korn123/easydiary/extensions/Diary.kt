@@ -24,6 +24,33 @@ fun Diary.dateAnchorTimeMillis(): Long {
 }
 
 /**
+ * Whether the card, the timeline row or the reading screen shows the D-Day badge for this diary.
+ *
+ * An 'All day' diary holds a day, not a time: its anchor ([dateAnchorTimeMillis]) is 00:00 of that day, so
+ * comparing it with the current instant hid the badge all through the day it fell on. An all-day diary is
+ * therefore compared by day - shown for today and later, hidden from yesterday back. A diary with a time
+ * keeps the millisecond comparison it always had.
+ *
+ * When the elapsed-days setting is on, every diary shows the badge whatever its date, as before.
+ *
+ * @param enableElapsedDays the user's elapsed-days setting (D-Day badge on past entries too)
+ * @param nowMillis the current instant, for a diary that is not all day
+ * @param todayStartMillis 00:00 of today in the device time zone, for an all-day diary
+ */
+fun Diary.shouldShowDDayBadge(
+    enableElapsedDays: Boolean = false,
+    nowMillis: Long = System.currentTimeMillis(),
+    todayStartMillis: Long = DateUtils.startOfTodayTimeMillis(),
+): Boolean {
+    if (enableElapsedDays) return true
+    val anchorTimeMillis = dateAnchorTimeMillis()
+    return when (isAllDay) {
+        true -> anchorTimeMillis >= todayStartMillis
+        false -> anchorTimeMillis > nowMillis
+    }
+}
+
+/**
  * Whether this diary keeps its title and body as ciphertext, so no screen may draw them (issue #430).
  *
  * `isEncrypt` is the flag the reading screen clears when the entry is decrypted, so an entry that carries it
