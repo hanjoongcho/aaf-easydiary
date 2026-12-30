@@ -144,8 +144,8 @@
 | 적용 방식 | 컴포넌트 (예) |
 | --- | --- |
 | `settingFontSizeSp`를 그대로 (파라미터 기본값 · Compose 상태 또는 `SimpleText` 기본값) | 설정 카드(`SwitchSettingCard`, `SimpleSettingCard`, `FontSettingCard`, `AlarmSettingCard`), `MainBottomSheet`(`:77`), `CollapsedBottomSheetButton`(`:42`), `TagFilterAllDialog` 본문, `TagManagementScreen`(`:84`), `MainSearchInput`(`:47`), `TreeComponent` 노드·검색(`:351,434`), `CalendarContent.SelectedDateEventsSection`, `EasyDiaryAlertDialog` 본문, `CustomElevatedButton`(`Button.kt:60`), `TagChip`/`TagFilterBar`/`TagFilterAllDialog`(`TagChip.kt:133,224`, `TagFilterAllDialog.kt:86`), `LegacyDiaryItemCard`(`LegacyItemCard.kt:95`), `DDayCard` 제목(`:127,134`) |
-| `settingFontSizeSp`에 배율 적용 | 칩 0.85, 툴바 1.1 / 1.2 / 1.3 / 0.9, 심벌 탭 0.7, D-Day 부제 0.70, 트리 부제 0.8, 연속기록 카드 1.6 / 0.85 / 0.9, 통계 차트 배율([6장](#6-상대-배율-예외)) |
-| 고정 sp·dp | 다이얼로그 버튼 14sp, 잠금 화면 16dp / 14dp, 캘린더 날짜 11sp / 8sp, 연속기록 카드 제목 17sp 등([7.1](#71-compose-고정-크기)) |
+| `settingFontSizeSp`에 배율 적용 | 칩 0.85, 툴바 1.1 / 1.2 / 1.3 / 0.9, 심벌 탭 0.7, 다이얼로그 제목·버튼 1.0, D-Day 부제 0.70, 트리 부제 0.8, 연속기록 카드 1.6 / 0.85 / 0.9, 통계 차트 배율([6장](#6-상대-배율-예외)) |
+| 고정 sp·dp | 잠금 화면 16dp / 14dp, 캘린더 날짜 11sp / 8sp, 연속기록 카드 제목 17sp 등([7.1](#71-compose-고정-크기)) |
 
 `fontSize`는 sp 단위라는 점에 주의합니다. `10.sp.toPx()`나 `16.dp.dpToPx()`처럼 px로 환산해 `SimpleText`에 넘기면 sp로 다시 해석되어 배율만큼 더 커집니다. 고정 dp 크기를 넘길 때는 `with(LocalDensity.current) { 16.dp.toSp().value }`처럼 dp를 sp로 바꿔 넘기고, 그 밖에는 `TextStyle(fontSize = 13.sp)`처럼 직접 sp를 적으면 [7.1](#71-compose-고정-크기)의 고정 크기가 됩니다.
 
@@ -180,6 +180,7 @@
 | 작은 툴바 제목 · 부제 (`EasyDiaryActionBar`) | ×1.1 · ×0.9 | 인라인 (`TopAppBar.kt:78,100`) | `settingFontSizeSp` sp에 곱함 |
 | 큰 툴바 제목 · 부제 (`EasyDiaryLargeActionBar`) | 제목 ×1.2(부제 있음) 또는 ×1.3(부제 없음) · 부제 ×0.9 | 인라인 (`TopAppBar.kt:180,202`) | 같은 방식 |
 | 다이얼로그 제목 (`EasyDiaryAlertDialog`) | ×1.0 | `TITLE_FONT_SIZE_SCALE = 1.0F` (`EasyDiaryAlertDialog.kt:90,209`) | 몸통과 같은 크기 |
+| 다이얼로그 버튼 (`EasyDiaryDialogButton`) | ×1.0 | `BUTTON_FONT_SIZE_SCALE = 1.0F` (`EasyDiaryAlertDialog.kt`) | `settingFontSizeSp × 1.0F`. 몸통과 같은 크기 (PR #604) |
 | D-Day 카드 날짜 · 남은 날 | ×0.70 | `SUB_TEXT_SIZE_RATIO = 0.70F` (`DDayCard.kt:128-129,237`) | 제목은 `settingFontSizeSp` 그대로(`:127,134`) |
 | 트리 노드 부제 · 디버그 상태 줄 | ×0.8 | 인라인 (`TreeComponent.kt:488,498`) | 노드 제목은 `settingFontSizeSp` 그대로(`:434,479,542`) |
 | 연속기록 카드 규칙 칩 · 현재 · 최장 · 상태 | ×0.85 · ×1.6 (상한 36sp) · ×0.85 (상한 18sp) · ×0.9 (상한 16sp) | `CHIP_FONT_SIZE_RATIO` + 인라인 + `MAX_*_FONT_SIZE_SP` (`WritingStreakCard.kt:121,129,142,209,513-515`) | 규칙 칩과 최장은 태그 칩과 같은 `CHIP_FONT_SIZE_RATIO`, 현재·상태는 인라인 배율. 현재·최장·상태는 `coerceAtMost`로 상한 |
@@ -210,7 +211,6 @@
 
 | 컴포넌트 | 정의처 | 크기 | 비고 |
 | --- | --- | --- | --- |
-| `EasyDiaryDialogButton` | `EasyDiaryAlertDialog.kt:176,215` | 14 sp | 다이얼로그 버튼(`BUTTON_FONT_SIZE_SP`). 본문 `SimpleText`는 설정을 따름 |
 | `DDayCard` ADD 라벨 | `DDayCard.kt:98,236` | 15 sp | `ADD_LABEL_TEXT_SIZE_SP` |
 | `DDayCardFlow` 펼침·접기 행 | `DDayCardFlow.kt:52,221` | 15 sp | `TOGGLE_TEXT_SIZE_SP` — 옛 `basic_text_medium` 값을 옮긴 것이라는 주석 |
 | `WritingStreakCard` 제목 · 월 · 요일 숫자 | `WritingStreakCard.kt:95,294-295,510,522-523` | 17 · 9 · 8 sp | 카드 제목은 대시보드 카드 제목과 같은 17sp 고정. 규칙 칩은 [6.1](#61-정책-배율) |

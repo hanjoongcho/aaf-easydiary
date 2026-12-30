@@ -144,8 +144,8 @@ Components that draw a Material3 `Text` or `BasicTextField` themselves pass `fon
 | How the size is applied | Components (examples) |
 | --- | --- |
 | `settingFontSizeSp` as it is (parameter default, Compose state or `SimpleText` default) | Setting cards (`SwitchSettingCard`, `SimpleSettingCard`, `FontSettingCard`, `AlarmSettingCard`), `MainBottomSheet` (`:77`), `CollapsedBottomSheetButton` (`:42`), `TagFilterAllDialog` body, `TagManagementScreen` (`:84`), `MainSearchInput` (`:47`), `TreeComponent` node and search (`:351,434`), `CalendarContent.SelectedDateEventsSection`, `EasyDiaryAlertDialog` body, `CustomElevatedButton` (`Button.kt:60`), `TagChip`/`TagFilterBar`/`TagFilterAllDialog` (`TagChip.kt:133,224`, `TagFilterAllDialog.kt:86`), `LegacyDiaryItemCard` (`LegacyItemCard.kt:95`), `DDayCard` title (`:127,134`) |
-| `settingFontSizeSp` with a multiplier | Chips 0.85, toolbars 1.1 / 1.2 / 1.3 / 0.9, symbol tabs 0.7, D-Day sub-lines 0.70, tree sub-line 0.8, streak card 1.6 / 0.85 / 0.9, statistics chart multipliers ([section 6](#6-relative-multiplier-exceptions)) |
-| Fixed sp or dp | Dialog button 14sp, lock screens 16dp / 14dp, calendar day 11sp / 8sp, streak card title 17sp, etc. ([7.1](#71-compose-fixed-sizes)) |
+| `settingFontSizeSp` with a multiplier | Chips 0.85, toolbars 1.1 / 1.2 / 1.3 / 0.9, symbol tabs 0.7, dialog title and button 1.0, D-Day sub-lines 0.70, tree sub-line 0.8, streak card 1.6 / 0.85 / 0.9, statistics chart multipliers ([section 6](#6-relative-multiplier-exceptions)) |
+| Fixed sp or dp | Lock screens 16dp / 14dp, calendar day 11sp / 8sp, streak card title 17sp, etc. ([7.1](#71-compose-fixed-sizes)) |
 
 Note that `fontSize` is in sp. Converting it to px before passing it (`10.sp.toPx()`, `16.dp.dpToPx()`) makes `SimpleText` read the number as sp again and grow it by the font scale. A fixed dp size is handed over as `with(LocalDensity.current) { 16.dp.toSp().value }`, and everywhere else writing `TextStyle(fontSize = 13.sp)` directly produces the fixed sizes of [7.1](#71-compose-fixed-sizes).
 
@@ -180,6 +180,7 @@ The places that multiply the global setting or add an offset to it are exactly t
 | Small toolbar title and subtitle (`EasyDiaryActionBar`) | ×1.1 and ×0.9 | inline (`TopAppBar.kt:78,100`) | Multiplied onto `settingFontSizeSp` sp |
 | Large toolbar title and subtitle (`EasyDiaryLargeActionBar`) | Title ×1.2 (with subtitle) or ×1.3 (no subtitle); subtitle ×0.9 | inline (`TopAppBar.kt:180,202`) | Same method |
 | Dialog title (`EasyDiaryAlertDialog`) | ×1.0 | `TITLE_FONT_SIZE_SCALE = 1.0F` (`EasyDiaryAlertDialog.kt:90,209`) | Same size as the body |
+| Dialog button (`EasyDiaryDialogButton`) | ×1.0 | `BUTTON_FONT_SIZE_SCALE = 1.0F` (`EasyDiaryAlertDialog.kt`) | `settingFontSizeSp × 1.0F`. Same size as the body (PR #604) |
 | D-Day card date and remaining days | ×0.70 | `SUB_TEXT_SIZE_RATIO = 0.70F` (`DDayCard.kt:128-129,237`) | The title stays `settingFontSizeSp` (`:127,134`) |
 | Tree node sub-line and debug status line | ×0.8 | inline (`TreeComponent.kt:488,498`) | The node title stays `settingFontSizeSp` (`:434,479,542`) |
 | Streak card rule chip, current, longest, status | ×0.85, ×1.6 (cap 36sp), ×0.85 (cap 18sp), ×0.9 (cap 16sp) | `CHIP_FONT_SIZE_RATIO` + inline + `MAX_*_FONT_SIZE_SP` (`WritingStreakCard.kt:121,129,142,209,513-515`) | Rule chip and longest use the tag chip ratio `CHIP_FONT_SIZE_RATIO`; current and status are inline multipliers. Current, longest and status are capped with `coerceAtMost` |
@@ -210,7 +211,6 @@ These are the places that do not follow the global setting and fix an sp, dp or 
 
 | Component | Defined by | Size | Note |
 | --- | --- | --- | --- |
-| `EasyDiaryDialogButton` | `EasyDiaryAlertDialog.kt:176,215` | 14 sp | Dialog button (`BUTTON_FONT_SIZE_SP`). The body `SimpleText` follows the setting |
 | `DDayCard` ADD label | `DDayCard.kt:98,236` | 15 sp | `ADD_LABEL_TEXT_SIZE_SP` |
 | `DDayCardFlow` expand/collapse row | `DDayCardFlow.kt:52,221` | 15 sp | `TOGGLE_TEXT_SIZE_SP` — commented as the old `basic_text_medium` value moved over |
 | `WritingStreakCard` title, month, day number | `WritingStreakCard.kt:95,294-295,510,522-523` | 17, 9, 8 sp | The card title is fixed at 17sp like the dashboard card titles. Rule chips are in [6.1](#61-policy-multipliers) |
