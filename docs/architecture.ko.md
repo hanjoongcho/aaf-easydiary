@@ -184,8 +184,8 @@ flowchart TB
 | `presentation.alarm` | 1 | 설정 화면이 함께 쓰는 일정 ViewModel | `AlarmViewModel` |
 | `presentation.base` | 1 | Compose 전용 화면의 베이스 클래스 | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose 캘린더와 선택한 날짜 일기 목록 | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 10 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
-| `presentation.dday` | 2 | D-Day ViewModel과 XML 편집 다이얼로그 | `DDayViewModel`, `DDayDialog` (`showDDayDialog`) |
+| `presentation.components` | 11 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.dday` | 2 | D-Day ViewModel과 Compose 편집 다이얼로그 | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | 대시보드 D-Day 카드 | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | 개발자 화면 베이스와 Compose 샘플 | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
 | `presentation.dev.components` | 2 | 개발자 화면 카드와 검색 | `DevComponents.kt`, `DevSearchComponents.kt` |

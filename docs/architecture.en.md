@@ -184,8 +184,8 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.alarm` | 1 | Schedule ViewModel shared by settings | `AlarmViewModel` |
 | `presentation.base` | 1 | Base class for Compose-only screens | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose calendar and selected-date events | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 10 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
-| `presentation.dday` | 2 | D-Day ViewModel and XML edit dialog | `DDayViewModel`, `DDayDialog` (`showDDayDialog`) |
+| `presentation.components` | 11 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.dday` | 2 | D-Day ViewModel and Compose edit dialog | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | Dashboard D-Day cards | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | Developer console base and Compose samples | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
 | `presentation.dev.components` | 2 | Developer console cards and search | `DevComponents.kt`, `DevSearchComponents.kt` |
