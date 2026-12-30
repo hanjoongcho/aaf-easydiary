@@ -51,6 +51,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.domain.model.ActionLog
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.ExportOption
 import me.blog.korn123.easydiary.extensions.actionLogRepository
@@ -104,6 +105,7 @@ class DevActivity : BaseDevActivity() {
                 val maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 2 else 3
                 val bottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 var devSearchQuery by rememberSaveable { mutableStateOf("") }
+                var actionLogs by remember { mutableStateOf<List<ActionLog>?>(null) }
                 Box(modifier = Modifier.fillMaxSize()) {
                     Scaffold(
                         contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
@@ -177,15 +179,7 @@ class DevActivity : BaseDevActivity() {
                                             lifecycleScope,
                                             actionLogHandler = {
                                                 lifecycleScope.launch {
-                                                    val actionLogs = actionLogRepository.getAllActionLogs()
-                                                    me.blog.korn123.easydiary.dialogs.ActionLogDialog(
-                                                        this@DevActivity,
-                                                        actionLogs,
-                                                    ) {
-                                                        lifecycleScope.launch {
-                                                            actionLogRepository.deleteAllActionLogs()
-                                                        }
-                                                    }
+                                                    actionLogs = actionLogRepository.getAllActionLogs()
                                                 }
                                             },
                                             pickMediaLauncher = {
@@ -254,6 +248,19 @@ class DevActivity : BaseDevActivity() {
                     ) {
                         LoadingScreen(message = viewModel.loadingMessage)
                     }
+                }
+
+                actionLogs?.let { logs ->
+                    ActionLogDialog(
+                        actionLogs = logs,
+                        onClear = {
+                            actionLogs = null
+                            lifecycleScope.launch {
+                                actionLogRepository.deleteAllActionLogs()
+                            }
+                        },
+                        onDismissRequest = { actionLogs = null },
+                    )
                 }
             }
         }

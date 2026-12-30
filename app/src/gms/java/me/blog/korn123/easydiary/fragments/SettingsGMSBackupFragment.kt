@@ -11,18 +11,19 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ListView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
+import me.blog.korn123.easydiary.presentation.settings.components.RealmFileEntry
+import me.blog.korn123.easydiary.presentation.settings.components.RealmFilesDialog
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontFamily
@@ -49,11 +50,9 @@ import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSettingsActivity
 import me.blog.korn123.easydiary.adapters.OptionItemAdapter
-import me.blog.korn123.easydiary.adapters.RealmFileItemAdapter
 import me.blog.korn123.easydiary.databinding.DialogSyncGoogleCalendarBinding
 import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupGmsBinding
 import me.blog.korn123.easydiary.enums.DialogMode
-import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.UriFileType
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.classifyUriByExtension
@@ -70,7 +69,6 @@ import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.refreshApp
 import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
 import me.blog.korn123.easydiary.extensions.showAlertDialog
-import me.blog.korn123.easydiary.extensions.updateAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
@@ -107,6 +105,15 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
     private lateinit var googleAuthLauncher: ActivityResultLauncher<Intent>
     private val mSettingsViewModel: SettingsViewModel by activityViewModels()
     private val authManager by lazy { GoogleAuthManager(requireContext()) }
+
+    /**
+     * The Drive backup files the recovery file picker lists while it is up, or null when it is closed. The list is
+     * read from Drive outside composition, so the open state lives on the fragment and the Compose content reads it.
+     */
+    private var driveRoomFiles by mutableStateOf<List<RealmFileEntry>?>(null)
+
+    /** The Drive helper of the recovery picker, kept while the dialog is up so the chosen file can be downloaded. */
+    private var driveRoomFileHelper: DriveServiceHelper? = null
 
     /***************************************************************************************************
      *   override functions
@@ -266,6 +273,22 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                     }
 
                     SettingsBottomSpacer()
+                }
+
+                driveRoomFiles?.let { realmFiles ->
+                    RealmFilesDialog(
+                        files = realmFiles,
+                        onSelect = { file ->
+                            driveRoomFiles = null
+                            openDriveRoomFile(file)
+                        },
+                        onDismissRequest = {
+                            // The Cancel button released the orientation hold the recovery started; a dialog closed by a
+                            // tap outside or the back key leaves the picker the same way.
+                            driveRoomFiles = null
+                            requireActivity().clearHoldOrientation()
+                        },
+                    )
                 }
             }
         }
@@ -452,71 +475,13 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
             finalResult
                 .onSuccess { fileList ->
                     val helper = driveServiceHelper ?: return@onSuccess
-                    var alertDialog: AlertDialog? = null
-                    val realmFiles: ArrayList<HashMap<String, String>> = arrayListOf()
-                    fileList.files.map { file ->
-                        val itemInfo =
-                            hashMapOf<String, String>(
-                                "name" to file.name,
-                                "id" to file.id,
-                                "createdTime" to file.createdTime.toString(),
-                            )
-                        realmFiles.add(itemInfo)
-                    }
-                    val builder = AlertDialog.Builder(requireActivity())
-                    builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> requireActivity().clearHoldOrientation() }
-                    val inflater =
-                        requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-                    val fontView = inflater.inflate(R.layout.dialog_realm_files, null)
-                    val listView = fontView.findViewById<ListView>(R.id.files)
-                    val adapter =
-                        RealmFileItemAdapter(
-                            requireActivity(),
-                            R.layout.item_realm_file,
-                            realmFiles,
-                        )
-                    listView.adapter = adapter
-                    listView.onItemClickListener =
-                        AdapterView.OnItemClickListener { parent, view, position, id ->
-                            val itemInfo =
-                                parent.adapter.getItem(position) as HashMap<*, *>
-
-                            // check file name
-                            when (classifyUriByExtension((itemInfo["name"] ?: String.EMPTY) as String)) {
-                                UriFileType.ROOM -> {
-                                    progressContainer.visibility = View.VISIBLE
-                                    val destFilePath =
-                                        BACKUP_DB_DIRECTORY + RoomConstants.DIARY_DB_NAME + "_" +
-                                            DateUtils.getCurrentDateTime(
-                                                "yyyyMMdd_HHmmss",
-                                            )
-                                    val destFile =
-                                        File(EasyDiaryUtils.getApplicationDataDirectory(requireContext()) + destFilePath + ".zip")
-                                    lifecycleScope.launch {
-                                        helper.downloadFile(
-                                            itemInfo["id"] as String,
-                                            destFile.absolutePath,
-                                        )
-                                        progressContainer.visibility = View.GONE
-                                        routeDownloadedRoomArchive(destFile)
-                                    }
-                                    alertDialog?.cancel()
-                                }
-
-                                UriFileType.UNKNOWN -> {
-                                    alertDialog?.cancel()
-                                    requireActivity().makeSnackBar("Unknown file type.")
-                                }
-                            }
-                        }
-
-                    alertDialog =
-                        builder.create().apply {
-                            requireActivity().updateAlertDialog(
-                                this,
-                                null,
-                                fontView,
-                                "${getString(R.string.open_realm_file_title)} (Total: ${fileList.files.size})",
+                    driveRoomFileHelper = helper
+                    driveRoomFiles =
+                        fileList.files.map { file ->
+                            RealmFileEntry(
+                                name = file.name,
+                                createdTime = file.createdTime.toString(),
+                                key = file.id,
                             )
                         }
                     progressContainer.visibility = View.GONE
@@ -526,6 +491,41 @@ class SettingsGMSBackupFragment : androidx.fragment.app.Fragment() {
                     progressContainer.visibility = View.GONE
                     requireActivity().clearHoldOrientation()
                 }
+        }
+    }
+
+    /**
+     * Opens the Drive backup file picked in [RealmFilesDialog]: a database archive starts downloading to the
+     * `Backup/Database/` directory and goes on to [routeDownloadedRoomArchive] when it is there; any other file is
+     * reported as unknown and releases the orientation hold the recovery started.
+     */
+    private fun openDriveRoomFile(file: RealmFileEntry) {
+        // check file name
+        when (classifyUriByExtension(file.name)) {
+            UriFileType.ROOM -> {
+                val helper = driveRoomFileHelper ?: return
+                progressContainer.visibility = View.VISIBLE
+                val destFilePath =
+                    BACKUP_DB_DIRECTORY + RoomConstants.DIARY_DB_NAME + "_" +
+                        DateUtils.getCurrentDateTime(
+                            "yyyyMMdd_HHmmss",
+                        )
+                val destFile =
+                    File(EasyDiaryUtils.getApplicationDataDirectory(requireContext()) + destFilePath + ".zip")
+                lifecycleScope.launch {
+                    helper.downloadFile(
+                        file.key,
+                        destFile.absolutePath,
+                    )
+                    progressContainer.visibility = View.GONE
+                    routeDownloadedRoomArchive(destFile)
+                }
+            }
+
+            UriFileType.UNKNOWN -> {
+                requireActivity().clearHoldOrientation()
+                requireActivity().makeSnackBar("Unknown file type.")
+            }
         }
     }
 

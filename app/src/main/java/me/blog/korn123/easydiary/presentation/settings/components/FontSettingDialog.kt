@@ -2,6 +2,7 @@ package me.blog.korn123.easydiary.presentation.settings.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -69,6 +70,9 @@ fun FontSettingDialog(
     EasyDiaryAlertDialog(
         onDismissRequest = onDismissRequest,
         title = stringResource(R.string.font_setting),
+        // Same frame as `OptionItemDialog`: no body padding of its own, the list carries the 10dp top and bottom
+        // padding and the rows the 20dp side padding of `item_check_label.xml`.
+        contentPadding = 0.dp,
         buttons = {
             EasyDiaryDialogButton(
                 text = stringResource(android.R.string.cancel),
@@ -79,6 +83,7 @@ fun FontSettingDialog(
         LazyColumn(
             state = rememberLazyListState(initialFirstVisibleItemIndex = selectedIndex),
             modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(vertical = FONT_LIST_VERTICAL_PADDING_DP.dp),
         ) {
             items(fonts) { font ->
                 FontSettingRow(
@@ -123,14 +128,13 @@ private fun FontSettingRow(
                 .heightIn(min = FONT_ROW_MIN_HEIGHT_DP.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The selected row shows the full check mark tinted with the theme text color, the tint the XML row
-        // applied through `updateDrawableColorInnerCardView(R.drawable.ic_check_mark)` (`config.textColor`);
-        // the others show the dimmed off bitmap (`ic_check_mark_off` at alpha 0.1), untinted as before.
+        // Same check mark as `OptionItemRow`: tinted with the theme text color in both states, full for the row that
+        // is set now and at 0.2 alpha for the others.
         Image(
-            painter = painterResource(id = if (selected) R.drawable.ic_check_mark else R.drawable.ic_check_mark_off),
+            painter = painterResource(id = R.drawable.ic_check_mark),
             contentDescription = null,
-            alpha = if (selected) 1F else 0.1F,
-            colorFilter = if (selected) ColorFilter.tint(textColor) else null,
+            alpha = if (selected) 1F else FONT_CHECK_ICON_UNSELECTED_ALPHA,
+            colorFilter = ColorFilter.tint(textColor),
             modifier = Modifier.padding(end = FONT_CHECK_ICON_MARGIN_END_DP.dp),
         )
         if (previewEmoji) {
@@ -164,12 +168,18 @@ private fun FontSettingRow(
     }
 }
 
+/** `dialog_option_item.xml` padded its list 10dp above and below the rows. */
+private const val FONT_LIST_VERTICAL_PADDING_DP = 10
+
 /** `item_check_label.xml` pads each row 20dp from both sides and keeps it at least 50dp tall. */
 private const val FONT_ROW_HORIZONTAL_PADDING_DP = 20
 private const val FONT_ROW_MIN_HEIGHT_DP = 50
 
 /** `item_check_label.xml` keeps the check mark 10dp before the label. */
 private const val FONT_CHECK_ICON_MARGIN_END_DP = 10
+
+/** The check mark of every row that is not set now is drawn at alpha 0.2, as in `OptionItemRow`. */
+private const val FONT_CHECK_ICON_UNSELECTED_ALPHA = 0.2F
 
 /** The 3sp top and bottom padding of the label in `item_check_label.xml`. */
 private const val FONT_ROW_TEXT_VERTICAL_PADDING_DP = 3

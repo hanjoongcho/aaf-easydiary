@@ -7,12 +7,8 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ListView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,10 +30,8 @@ import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.CustomizationActivity
 import me.blog.korn123.easydiary.activities.EasyDiaryActivity
-import me.blog.korn123.easydiary.adapters.OptionItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsBasicBinding
 import me.blog.korn123.easydiary.enums.DateTimeFormat
-import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.TimeFormatMode
 import me.blog.korn123.easydiary.extensions.acquireGPSPermissions
 import me.blog.korn123.easydiary.extensions.applyAppLanguage
@@ -53,7 +47,6 @@ import me.blog.korn123.easydiary.extensions.photoHighlightManager
 import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
-import me.blog.korn123.easydiary.extensions.updateAlertDialogWithIcon
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.helper.CALENDAR_SORTING_ASC
 import me.blog.korn123.easydiary.helper.CALENDAR_SORTING_DESC
@@ -62,6 +55,8 @@ import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SUNDAY
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
+import me.blog.korn123.easydiary.presentation.settings.components.OptionItem
+import me.blog.korn123.easydiary.presentation.settings.components.OptionItemDialog
 import me.blog.korn123.easydiary.presentation.settings.components.RadioGroupCard
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.settings.components.SwitchCard
@@ -132,6 +127,12 @@ class SettingsBasicFragment : Fragment() {
 
         binding.composeView.setContent {
             AppTheme {
+                // The option dialogs are opened by the cards inside the FlowRow below and drawn after it, so their
+                // open state lives in this scope.
+                var showLanguageSettingDialog by remember { mutableStateOf(false) }
+                var showThumbnailSizeSettingDialog by remember { mutableStateOf(false) }
+                var showDatetimeFormattingSettingDialog by remember { mutableStateOf(false) }
+                var showMaxLinesSettingDialog by remember { mutableStateOf(false) }
                 val configuration = LocalConfiguration.current
                 FlowRow(
                     maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 1 else 2,
@@ -363,7 +364,7 @@ class SettingsBasicFragment : Fragment() {
                         fontFamily = fontFamily,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
-                        openLanguageSettingDialog()
+                        showLanguageSettingDialog = true
                     }
 
                     val settingThumbnailSize: String by settingsViewModel.thumbnailSizeSubDescription.collectAsState()
@@ -376,7 +377,7 @@ class SettingsBasicFragment : Fragment() {
                         fontFamily = fontFamily,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
-                        openThumbnailSettingDialog()
+                        showThumbnailSizeSettingDialog = true
                     }
 
                     val settingDatetimeFormat: String by settingsViewModel.datetimeFormatSubDescription.collectAsState()
@@ -389,7 +390,7 @@ class SettingsBasicFragment : Fragment() {
                         fontFamily = fontFamily,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
-                        openDatetimeFormattingSettingDialog()
+                        showDatetimeFormattingSettingDialog = true
                     }
 
                     var enableAllDayDefault by remember { mutableStateOf(requireContext().config.enableAllDayDefault) }
@@ -468,7 +469,7 @@ class SettingsBasicFragment : Fragment() {
                             fontFamily = fontFamily,
                             lineSpacingScaleFactor = lineSpacingScaleFactor,
                         ) {
-                            openMaxLinesSettingDialog()
+                            showMaxLinesSettingDialog = true
                         }
                     }
 
@@ -625,6 +626,83 @@ class SettingsBasicFragment : Fragment() {
 
                     SettingsBottomSpacer()
                 }
+
+                if (showLanguageSettingDialog) {
+                    val languageItems = remember { buildLanguageSettingItems() }
+                    OptionItemDialog(
+                        title = getString(R.string.language_setting_title),
+                        items = languageItems,
+                        selectedValue = requireContext().config.settingAppLanguage,
+                        onSelect = { item ->
+                            requireActivity().run {
+                                config.settingAppLanguage = item.value
+                                applyAppLanguage(item.value)
+                            }
+                            settingsViewModel.updateAppLanguageSubDescription()
+                            showLanguageSettingDialog = false
+                        },
+                        onDismissRequest = { showLanguageSettingDialog = false },
+                    )
+                }
+
+                if (showThumbnailSizeSettingDialog) {
+                    val thumbnailSizeItems = remember { buildThumbnailSizeSettingItems() }
+                    OptionItemDialog(
+                        title = getString(R.string.thumbnail_setting_title),
+                        items = thumbnailSizeItems,
+                        selectedValue =
+                            thumbnailSizeItems
+                                .firstOrNull { it.value.toFloatOrNull() == requireContext().config.settingThumbnailSize }
+                                ?.value,
+                        onSelect = { item ->
+                            requireActivity().run {
+                                config.settingThumbnailSize = item.value.toFloat()
+                            }
+                            settingsViewModel.updateThumbnailSizeSubDescription()
+                            initPreference()
+                            showThumbnailSizeSettingDialog = false
+                        },
+                        onDismissRequest = { showThumbnailSizeSettingDialog = false },
+                    )
+                }
+
+                if (showDatetimeFormattingSettingDialog) {
+                    val datetimeFormattingItems = remember { buildDatetimeFormattingItems() }
+                    OptionItemDialog(
+                        title = "Datetime formatting",
+                        items = datetimeFormattingItems,
+                        selectedValue = requireContext().config.settingDatetimeFormat,
+                        onSelect = { item ->
+                            requireActivity().run {
+                                config.settingDatetimeFormat = item.value
+                            }
+                            // The widget writes the date of a row with this setting, so it is asked to redraw (issue #438).
+                            DiaryMainWidget.requestUpdate(requireContext())
+                            settingsViewModel.updateDatetimeFormatSubDescription()
+                            initPreference()
+                            showDatetimeFormattingSettingDialog = false
+                        },
+                        onDismissRequest = { showDatetimeFormattingSettingDialog = false },
+                    )
+                }
+
+                if (showMaxLinesSettingDialog) {
+                    val maxLinesItems = remember { buildMaxLinesSettingItems() }
+                    OptionItemDialog(
+                        title = getString(R.string.max_lines_title),
+                        items = maxLinesItems,
+                        selectedValue = requireContext().config.summaryMaxLines.toString(),
+                        onSelect = { item ->
+                            requireActivity().run {
+                                config.summaryMaxLines = item.value.toInt()
+                            }
+                            settingsViewModel.updateSummaryMaxLinesSubDescription()
+                            initPreference()
+                            showMaxLinesSettingDialog = false
+                        },
+                        onDismissRequest = { showMaxLinesSettingDialog = false },
+                    )
+                }
             }
         }
     }
@@ -659,248 +737,73 @@ class SettingsBasicFragment : Fragment() {
         settingsViewModel.updateSummaryMaxLinesSubDescription()
     }
 
-    private fun openThumbnailSettingDialog() {
-        requireActivity().run {
-            var alertDialog: AlertDialog? = null
-            val builder = AlertDialog.Builder(this)
-            builder.setNegativeButton(getString(android.R.string.cancel), null)
-            val inflater = getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val containerView = inflater.inflate(R.layout.dialog_option_item, binding.root, false)
-            val listView = containerView.findViewById<ListView>(R.id.listView)
+    private fun buildThumbnailSizeSettingItems(): List<OptionItem> =
+        (40..200 step 10).map { size -> OptionItem("${size}dp x ${size}dp", "$size") }
 
-            var selectedIndex = 0
-            val listThumbnailSize = ArrayList<Map<String, String>>()
-            for (i in 40..200 step 10) {
-                listThumbnailSize.add(mapOf("optionTitle" to "${i}dp x ${i}dp", "optionValue" to "$i"))
-            }
+    /**
+     * The samples of the datetime formatting options, rendered at `System.currentTimeMillis()` each time the dialog
+     * opens as the XML dialog did, in the time format mode the setting stores.
+     */
+    private fun buildDatetimeFormattingItems(): List<OptionItem> {
+        val now = System.currentTimeMillis()
+        val timeFormatMode = requireContext().storedTimeFormat()
 
-            listThumbnailSize.mapIndexed { index, map ->
-                val size = map["optionValue"] ?: "0"
-                if (config.settingThumbnailSize == size.toFloat()) selectedIndex = index
-            }
+        fun sample(
+            dateFormat: Int,
+            timeFormat: Int,
+        ): String =
+            DateUtils.getDateTimeStringFromTimeMillis(
+                timeMillis = now,
+                dateFormat = dateFormat,
+                timeFormat = timeFormat,
+                timeFormatMode = timeFormatMode,
+            )
 
-            val arrayAdapter = OptionItemAdapter(this, R.layout.item_check_label, listThumbnailSize, config.settingThumbnailSize)
-            listView.adapter = arrayAdapter
-            listView.onItemClickListener =
-                AdapterView.OnItemClickListener { parent, _, position, _ ->
-                    val fontInfo = parent.adapter.getItem(position) as? Map<*, *>
-                    (fontInfo?.get("optionValue") as? String)?.let {
-                        config.settingThumbnailSize = it.toFloat()
-                        settingsViewModel.updateThumbnailSizeSubDescription()
-                        initPreference()
-                    }
-                    alertDialog?.cancel()
-                }
-            alertDialog =
-                builder.create().apply {
-                    updateAlertDialogWithIcon(DialogMode.SETTING, this, null, containerView, getString(R.string.thumbnail_setting_title))
-                }
-
-            listView.setSelection(selectedIndex)
-        }
+        return listOf(
+            OptionItem(
+                title = sample(SimpleDateFormat.FULL, SimpleDateFormat.FULL),
+                value = DateTimeFormat.DATE_FULL_AND_TIME_FULL.toString(),
+            ),
+            OptionItem(
+                title = sample(SimpleDateFormat.FULL, SimpleDateFormat.SHORT),
+                value = DateTimeFormat.DATE_FULL_AND_TIME_SHORT.toString(),
+            ),
+            OptionItem(
+                title = sample(SimpleDateFormat.LONG, SimpleDateFormat.LONG),
+                value = DateTimeFormat.DATE_LONG_AND_TIME_LONG.toString(),
+            ),
+            OptionItem(
+                title = sample(SimpleDateFormat.MEDIUM, SimpleDateFormat.MEDIUM),
+                value = DateTimeFormat.DATE_MEDIUM_AND_TIME_MEDIUM.toString(),
+            ),
+            OptionItem(
+                title = sample(SimpleDateFormat.MEDIUM, SimpleDateFormat.SHORT),
+                value = DateTimeFormat.DATE_MEDIUM_AND_TIME_SHORT.toString(),
+            ),
+            OptionItem(
+                title = sample(SimpleDateFormat.SHORT, SimpleDateFormat.SHORT),
+                value = DateTimeFormat.DATE_SHORT_AND_TIME_SHORT.toString(),
+            ),
+        )
     }
 
-    private fun openDatetimeFormattingSettingDialog() {
-        requireActivity().run {
-            var alertDialog: AlertDialog? = null
-            val builder = AlertDialog.Builder(this)
-            builder.setNegativeButton(getString(android.R.string.cancel), null)
-            val inflater = getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val containerView = inflater.inflate(R.layout.dialog_option_item, binding.root, false)
-            val listView = containerView.findViewById<ListView>(R.id.listView)
+    private fun buildMaxLinesSettingItems(): List<OptionItem> =
+        (1..20).map { maxLines -> OptionItem(getString(R.string.max_lines_value, maxLines), "$maxLines") }
 
-            val listThumbnailSize = ArrayList<Map<String, String>>()
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.FULL,
-                            timeFormat = SimpleDateFormat.FULL,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_FULL_AND_TIME_FULL.toString(),
-                ),
-            )
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.FULL,
-                            timeFormat = SimpleDateFormat.SHORT,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_FULL_AND_TIME_SHORT.toString(),
-                ),
-            )
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.LONG,
-                            timeFormat = SimpleDateFormat.LONG,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_LONG_AND_TIME_LONG.toString(),
-                ),
-            )
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.MEDIUM,
-                            timeFormat = SimpleDateFormat.MEDIUM,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_MEDIUM_AND_TIME_MEDIUM.toString(),
-                ),
-            )
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.MEDIUM,
-                            timeFormat = SimpleDateFormat.SHORT,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_MEDIUM_AND_TIME_SHORT.toString(),
-                ),
-            )
-            listThumbnailSize.add(
-                mapOf(
-                    "optionTitle" to
-                        DateUtils.getDateTimeStringFromTimeMillis(
-                            timeMillis = System.currentTimeMillis(),
-                            dateFormat = SimpleDateFormat.SHORT,
-                            timeFormat = SimpleDateFormat.SHORT,
-                            timeFormatMode = storedTimeFormat(),
-                        ),
-                    "optionValue" to DateTimeFormat.DATE_SHORT_AND_TIME_SHORT.toString(),
-                ),
-            )
-
-            val arrayAdapter = OptionItemAdapter(this, R.layout.item_check_label, listThumbnailSize, null, config.settingDatetimeFormat)
-            listView.adapter = arrayAdapter
-            listView.onItemClickListener =
-                AdapterView.OnItemClickListener { parent, _, position, _ ->
-                    val fontInfo = parent.adapter.getItem(position) as? Map<*, *>
-                    (fontInfo?.get("optionValue") as? String)?.let {
-                        config.settingDatetimeFormat = it
-                        // The widget writes the date of a row with this setting, so it is asked to redraw (issue #438).
-                        DiaryMainWidget.requestUpdate(requireContext())
-                        settingsViewModel.updateDatetimeFormatSubDescription()
-                        initPreference()
-                    }
-                    alertDialog?.cancel()
-                }
-            alertDialog =
-                builder.create().apply {
-                    updateAlertDialogWithIcon(DialogMode.SETTING, this, null, containerView, "Datetime formatting")
-                }
-
-            var selectedIndex = 0
-            listThumbnailSize.mapIndexed { index, map ->
-                val optionValue = map["optionValue"] ?: "0"
-                if (config.settingDatetimeFormat == optionValue) selectedIndex = index
-            }
-            listView.setSelection(selectedIndex)
-        }
-    }
-
-    private fun openMaxLinesSettingDialog() {
-        requireActivity().run {
-            var alertDialog: AlertDialog? = null
-            val builder = AlertDialog.Builder(this)
-            builder.setNegativeButton(getString(android.R.string.cancel), null)
-            val inflater = getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val containerView = inflater.inflate(R.layout.dialog_option_item, binding.root, false)
-            val listView = containerView.findViewById<ListView>(R.id.listView)
-
-            var selectedIndex = 0
-            val listMaxLines = ArrayList<Map<String, String>>()
-            for (i in 1..20) {
-                listMaxLines.add(mapOf("optionTitle" to getString(R.string.max_lines_value, i), "optionValue" to "$i"))
-            }
-
-            listMaxLines.mapIndexed { index, map ->
-                val size = (map["optionValue"] ?: "0").toIntOrNull() ?: 0
-                if (config.summaryMaxLines == size) selectedIndex = index
-            }
-
-            val arrayAdapter = OptionItemAdapter(this, R.layout.item_check_label, listMaxLines, config.summaryMaxLines.toFloat())
-            listView.adapter = arrayAdapter
-            listView.onItemClickListener =
-                AdapterView.OnItemClickListener { parent, _, position, _ ->
-                    val optionInfo = parent.adapter.getItem(position) as? Map<*, *>
-                    (optionInfo?.get("optionValue") as? String)?.let {
-                        config.summaryMaxLines = it.toInt()
-                        settingsViewModel.updateSummaryMaxLinesSubDescription()
-                        initPreference()
-                    }
-                    alertDialog?.cancel()
-                }
-
-            alertDialog =
-                builder.create().apply {
-                    updateAlertDialogWithIcon(DialogMode.SETTING, this, null, containerView, getString(R.string.max_lines_title))
-                }
-            listView.setSelection(selectedIndex)
-        }
-    }
-
-    private fun openLanguageSettingDialog() {
-        requireActivity().run {
-            var alertDialog: AlertDialog? = null
-            val builder = AlertDialog.Builder(this)
-            builder.setNegativeButton(getString(android.R.string.cancel), null)
-            val inflater = getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val containerView = inflater.inflate(R.layout.dialog_option_item, binding.root, false)
-            val listView = containerView.findViewById<ListView>(R.id.listView)
-
-            val listLanguages =
-                listOf(
-                    mapOf("optionTitle" to getString(R.string.language_system_default), "optionValue" to ""),
-                    mapOf("optionTitle" to "Deutsch", "optionValue" to "de"),
-                    mapOf("optionTitle" to "English", "optionValue" to "en"),
-                    mapOf("optionTitle" to "Español", "optionValue" to "es"),
-                    mapOf("optionTitle" to "Français", "optionValue" to "fr"),
-                    mapOf("optionTitle" to "हिन्दी", "optionValue" to "hi"),
-                    mapOf("optionTitle" to "Italiano", "optionValue" to "it"),
-                    mapOf("optionTitle" to "日本語", "optionValue" to "ja"),
-                    mapOf("optionTitle" to "한국어", "optionValue" to "ko"),
-                    mapOf("optionTitle" to "Русский", "optionValue" to "ru"),
-                    mapOf("optionTitle" to "Santali", "optionValue" to "sat"),
-                    mapOf("optionTitle" to "简体中文", "optionValue" to "zh-CN"),
-                    mapOf("optionTitle" to "繁體中文", "optionValue" to "zh-TW"),
-                )
-
-            val arrayAdapter = OptionItemAdapter(this, R.layout.item_check_label, listLanguages, null, config.settingAppLanguage)
-            listView.adapter = arrayAdapter
-            listView.onItemClickListener =
-                AdapterView.OnItemClickListener { parent, _, position, _ ->
-                    val optionInfo = parent.adapter.getItem(position) as? Map<*, *>
-                    (optionInfo?.get("optionValue") as? String)?.let { languageCode ->
-                        config.settingAppLanguage = languageCode
-                        applyAppLanguage(languageCode)
-                        settingsViewModel.updateAppLanguageSubDescription()
-                    }
-                    alertDialog?.cancel()
-                }
-
-            alertDialog =
-                builder.create().apply {
-                    updateAlertDialogWithIcon(DialogMode.SETTING, this, null, containerView, getString(R.string.language_setting_title))
-                }
-
-            var selectedIndex = 0
-            listLanguages.forEachIndexed { index, map ->
-                if (config.settingAppLanguage == map["optionValue"]) selectedIndex = index
-            }
-            listView.setSelection(selectedIndex)
-        }
-    }
+    private fun buildLanguageSettingItems(): List<OptionItem> =
+        listOf(
+            OptionItem(getString(R.string.language_system_default), ""),
+            OptionItem("Deutsch", "de"),
+            OptionItem("English", "en"),
+            OptionItem("Español", "es"),
+            OptionItem("Français", "fr"),
+            OptionItem("हिन्दी", "hi"),
+            OptionItem("Italiano", "it"),
+            OptionItem("日本語", "ja"),
+            OptionItem("한국어", "ko"),
+            OptionItem("Русский", "ru"),
+            OptionItem("Santali", "sat"),
+            OptionItem("简体中文", "zh-CN"),
+            OptionItem("繁體中文", "zh-TW"),
+        )
 }
