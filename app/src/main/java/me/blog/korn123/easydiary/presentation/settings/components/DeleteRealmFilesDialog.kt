@@ -19,7 +19,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -65,12 +64,6 @@ fun DeleteRealmFilesDialog(
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
     val backgroundColor = Color(context.config.backgroundColor)
-    val configuration = LocalConfiguration.current
-    val textLineHeight = context.config.settingFontSizeSp * context.config.lineSpacingScaleFactor
-    val listMaxHeight =
-        (configuration.screenHeightDp - (DELETE_LIST_CHROME_HEIGHT_DP + 2 * textLineHeight))
-            .dp
-            .coerceAtLeast(DELETE_LIST_MIN_HEIGHT_DP.dp)
     var checkedNames by remember { mutableStateOf(emptySet<String>()) }
     var showConfirmation by remember { mutableStateOf(false) }
 
@@ -96,7 +89,7 @@ fun DeleteRealmFilesDialog(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .heightIn(min = DELETE_LIST_MIN_HEIGHT_DP.dp, max = listMaxHeight)
+                    .heightIn(min = DELETE_LIST_MIN_HEIGHT_DP.dp)
                     .verticalScroll(rememberScrollState()),
         ) {
             files.forEach { file ->
@@ -177,21 +170,11 @@ fun DeleteRealmFilesDialog(
     }
 }
 
-/** `dialog_delete_realm_files.xml` kept the list at least 150dp tall. */
-private const val DELETE_LIST_MIN_HEIGHT_DP = 150
-
 /**
- * The room the dialog spends around the file list: the title bar paddings (30dp) and the 24dp title icon, the button
- * panel paddings (8dp) and the button's own vertical padding (24dp), the system bars when the window runs edge to
- * edge (48dp) and 8dp of margin, 128dp; the title and the button each add one line of the text size setting, which
- * the caller adds too.
- *
- * `dialog_delete_realm_files.xml` let its `RecyclerView` (`match_parent`) take every height the dialog window left
- * after the title and the buttons, so the XML dialog filled the screen and showed nine rows on a phone. A fixed
- * share of the screen (0.5) cut that to five rows on the same screen, so the list is given the height the window has
- * left instead.
+ * `dialog_delete_realm_files.xml` kept the list at least 150dp tall. The height above that comes from the dialog
+ * body: it takes what the title and the buttons leave on screen and scrolls once the rows outgrow it.
  */
-private const val DELETE_LIST_CHROME_HEIGHT_DP = 128
+private const val DELETE_LIST_MIN_HEIGHT_DP = 150
 
 /** `item_simple_checkbox.xml` pads a row 15dp at the start and 20dp at the end, 15dp above and below. */
 private const val DELETE_ROW_START_PADDING_DP = 15

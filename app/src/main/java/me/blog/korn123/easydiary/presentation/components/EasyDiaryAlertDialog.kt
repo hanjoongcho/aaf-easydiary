@@ -59,8 +59,11 @@ import me.blog.korn123.easydiary.extensions.config
  *
  * The content is a slot on purpose: the app's dialogs carry a plain message, a list, or a small form, and the
  * slot lets each caller write what it needs with [SimpleText], which already follows the theme font, the text
- * color and the text size setting. A caller whose content can grow past the screen scrolls it itself (see
- * `WritingStreakCard`), because one scroll on top of another in the same direction would not move.
+ * color and the text size setting. The body takes the height the title and the buttons leave on screen and
+ * only as much of it as the content needs (`weight(1f, fill = false)`), so a short body shrinks the dialog
+ * around it while a tall one cannot push the title or the buttons off the screen. A caller whose content can
+ * grow past that height scrolls it itself (see `WritingStreakCard`), because one scroll on top of another in
+ * the same direction would not move.
  *
  * @param onDismissRequest Invoked on a tap outside the dialog and on the back key, the places the XML dialog
  * reports through its cancel listener. A button is expected to call it as well once it is done.
@@ -152,7 +155,11 @@ fun EasyDiaryAlertDialog(
                 }
 
                 Column(
-                    modifier = Modifier.fillMaxWidth().padding(contentPadding),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .weight(1f, fill = false)
+                            .padding(contentPadding),
                     content = content,
                 )
 
