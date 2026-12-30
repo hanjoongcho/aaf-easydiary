@@ -160,8 +160,9 @@ fun EasyDiaryAlertDialog(
 }
 
 /**
- * A button of an [EasyDiaryAlertDialog], written in the text color of the theme as the buttons of the XML
- * dialogs are, with the app font and the ripple of a tappable element.
+ * A button of an [EasyDiaryAlertDialog], written in the text color of the theme at [BUTTON_FONT_SIZE_SCALE]
+ * times the text size setting (`config.settingFontSizeSp`), with the app font and the ripple of a tappable
+ * element.
  *
  * It is meant for the `buttons` row of [EasyDiaryAlertDialog], where [RowScope] places it after the button
  * written before it.
@@ -173,7 +174,7 @@ fun RowScope.EasyDiaryDialogButton(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val fontSize = BUTTON_FONT_SIZE_SP
+    val fontSize = context.config.settingFontSizeSp * BUTTON_FONT_SIZE_SCALE
 
     Box(
         modifier =
@@ -211,8 +212,8 @@ private const val TITLE_FONT_SIZE_SCALE = 1.0F
 /** `dialog_message.xml` carries the message with the 15dp padding of the app cards. */
 private const val CONTENT_PADDING_DP = 15F
 
-/** The dialog buttons keep the text size of the dialog theme, a size the text size setting does not scale. */
-private const val BUTTON_FONT_SIZE_SP = 14F
+/** The dialog buttons follow the text size setting (`config.settingFontSizeSp`), as the dialog title does. */
+private const val BUTTON_FONT_SIZE_SCALE = 1.0F
 
 /** The buttons of the XML dialog sit in a panel that keeps them 48dp tall and inside the window edge. */
 private const val BUTTON_PANEL_HORIZONTAL_PADDING_DP = 8F

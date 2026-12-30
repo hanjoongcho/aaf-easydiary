@@ -16,6 +16,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -123,12 +124,14 @@ private fun FontSettingRow(
                 .heightIn(min = FONT_ROW_MIN_HEIGHT_DP.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The selected row shows the full check mark and the others the dimmed one, the two bitmaps the XML row
-        // drew (`ic_check_mark`, `ic_check_mark_off` at alpha 0.1).
+        // The selected row shows the full check mark tinted with the theme text color, the tint the XML row
+        // applied through `updateDrawableColorInnerCardView(R.drawable.ic_check_mark)` (`config.textColor`);
+        // the others show the dimmed off bitmap (`ic_check_mark_off` at alpha 0.1), untinted as before.
         Image(
             painter = painterResource(id = if (selected) R.drawable.ic_check_mark else R.drawable.ic_check_mark_off),
             contentDescription = null,
             alpha = if (selected) 1F else 0.1F,
+            colorFilter = if (selected) ColorFilter.tint(textColor) else null,
             modifier = Modifier.padding(end = FONT_CHECK_ICON_MARGIN_END_DP.dp),
         )
         if (previewEmoji) {
