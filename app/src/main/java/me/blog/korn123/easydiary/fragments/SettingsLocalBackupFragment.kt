@@ -9,12 +9,9 @@ import android.provider.OpenableColumns
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ListView
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.collectAsState
@@ -24,6 +21,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import me.blog.korn123.easydiary.presentation.settings.components.DeleteRealmFilesDialog
 import me.blog.korn123.easydiary.presentation.settings.components.RealmBackupFile
+import me.blog.korn123.easydiary.presentation.settings.components.RealmFileEntry
+import me.blog.korn123.easydiary.presentation.settings.components.RealmFilesDialog
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -35,7 +34,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
-import me.blog.korn123.easydiary.adapters.RealmFileItemAdapter
 import me.blog.korn123.easydiary.databinding.FragmentSettingsBackupLocalBinding
 import me.blog.korn123.easydiary.databinding.PopupLocationSelectorBinding
 import me.blog.korn123.easydiary.enums.DialogMode
@@ -94,6 +92,12 @@ class SettingsLocalBackupFragment : Fragment() {
     private lateinit var requestReadFileWithSAF: ActivityResultLauncher<Intent>
     private var taskFlag = 0
     private var pendingBackupPassword: String? = null
+
+    /**
+     * The backup files the open dialog lists while it is up, or null when it is closed. The recovery popup opens it
+     * from a View click listener, so the open state lives on the fragment and the Compose content reads it.
+     */
+    private var openRealmFiles by mutableStateOf<List<RealmFileEntry>?>(null)
     private val diaryViewModel: DiaryViewModel by activityViewModels()
     private val settingsViewModel: SettingsViewModel by activityViewModels()
 
@@ -284,6 +288,19 @@ class SettingsLocalBackupFragment : Fragment() {
                         },
                     )
                 }
+
+                openRealmFiles?.let { realmFiles ->
+                    RealmFilesDialog(
+                        files = realmFiles,
+                        onSelect = { file ->
+                            // The list is closed here so the password prompt of an encrypted archive is not left
+                            // behind a dialog that no longer applies to the file being restored.
+                            openRealmFiles = null
+                            openRealmDatabaseFile(file)
+                        },
+                        onDismissRequest = { openRealmFiles = null },
+                    )
+                }
             }
         }
     }
@@ -328,70 +345,34 @@ class SettingsLocalBackupFragment : Fragment() {
             requireActivity().showAlertDialog(getString(R.string.recovery_internal_empty_message))
             return
         }
-        files.let {
-            var alertDialog: AlertDialog? = null
-            val builder = AlertDialog.Builder(requireActivity())
-            builder.setNegativeButton(getString(android.R.string.cancel), null)
-
-            val realmFiles: ArrayList<HashMap<String, String>> = arrayListOf()
-            it.sortDescending()
-            it.forEach { file ->
-                val itemInfo =
-                    hashMapOf(
-                        "name" to file.name,
-                        "createdTime" to Date(file.lastModified()).toString(),
+        openRealmFiles =
+            files
+                .sortedDescending()
+                .map { file ->
+                    RealmFileEntry(
+                        name = file.name,
+                        createdTime = Date(file.lastModified()).toString(),
                     )
-                realmFiles.add(itemInfo)
+                }
+    }
+
+    /**
+     * Opens the backup file picked in [RealmFilesDialog]. A database archive goes on to the import, which inspects it
+     * and asks for the password of an encrypted one; any other file is reported as unknown as before.
+     */
+    private fun openRealmDatabaseFile(file: RealmFileEntry) {
+        when (classifyUriByExtension(file.name)) {
+            UriFileType.ROOM -> {
+                val srcFile =
+                    File(
+                        EasyDiaryUtils.getApplicationDataDirectory(requireActivity()) + BACKUP_DB_DIRECTORY + file.name,
+                    )
+                importDatabaseArchive(Uri.fromFile(srcFile), srcFile)
             }
 
-            val inflater =
-                requireActivity().getSystemService(AppCompatActivity.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-            val rootView = inflater.inflate(R.layout.dialog_realm_files, null)
-            val listView = rootView.findViewById<ListView>(R.id.files)
-            val adapter =
-                RealmFileItemAdapter(
-                    requireActivity(),
-                    R.layout.item_realm_file,
-                    realmFiles,
-                )
-            listView.adapter = adapter
-            listView.onItemClickListener =
-                AdapterView.OnItemClickListener { parent, _, position, _ ->
-                    val itemInfo =
-                        parent.adapter.getItem(position) as? Map<*, *>
-
-                    val fileName = (itemInfo?.get("name") as? String) ?: String.EMPTY
-                    when (classifyUriByExtension(fileName)) {
-                        UriFileType.ROOM -> {
-                            val srcFile =
-                                File(
-                                    EasyDiaryUtils.getApplicationDataDirectory(
-                                        requireActivity(),
-                                    ) + BACKUP_DB_DIRECTORY + fileName,
-                                )
-                            // The list is closed here so the password prompt of an encrypted archive is
-                            // not left behind a dialog that no longer applies to the file being restored.
-                            alertDialog?.cancel()
-                            importDatabaseArchive(Uri.fromFile(srcFile), srcFile)
-                        }
-
-                        UriFileType.UNKNOWN -> {
-                            alertDialog?.cancel()
-                            requireActivity().makeSnackBar("Unknown file type.")
-                        }
-                    }
-                }
-
-            alertDialog =
-                builder.create().apply {
-                    requireActivity().updateAlertDialogWithIcon(
-                        DialogMode.SETTING,
-                        this,
-                        null,
-                        rootView,
-                        "${getString(R.string.open_realm_file_title)} (Total: ${it.size})",
-                    )
-                }
+            UriFileType.UNKNOWN -> {
+                requireActivity().makeSnackBar("Unknown file type.")
+            }
         }
     }
 
