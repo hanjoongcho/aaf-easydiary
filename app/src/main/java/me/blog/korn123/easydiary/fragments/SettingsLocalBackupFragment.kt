@@ -19,10 +19,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import me.blog.korn123.easydiary.presentation.settings.components.BackupPasswordDialog
+import me.blog.korn123.easydiary.presentation.settings.components.BackupPasswordRequest
 import me.blog.korn123.easydiary.presentation.settings.components.DeleteRealmFilesDialog
 import me.blog.korn123.easydiary.presentation.settings.components.RealmBackupFile
 import me.blog.korn123.easydiary.presentation.settings.components.RealmFileEntry
 import me.blog.korn123.easydiary.presentation.settings.components.RealmFilesDialog
+import me.blog.korn123.easydiary.presentation.settings.components.RecoveryPasswordDialog
+import me.blog.korn123.easydiary.presentation.settings.components.RecoveryPasswordRequest
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -98,6 +102,15 @@ class SettingsLocalBackupFragment : Fragment() {
      * from a View click listener, so the open state lives on the fragment and the Compose content reads it.
      */
     private var openRealmFiles by mutableStateOf<List<RealmFileEntry>?>(null)
+
+    /**
+     * The backup password prompt while it is up, or null when it is closed. The cards and the recovery popup open it
+     * from callbacks outside composition, so the open state lives on the fragment and the Compose content reads it.
+     */
+    private var backupPasswordRequest by mutableStateOf<BackupPasswordRequest?>(null)
+
+    /** The recovery password prompt of an encrypted archive while it is up, or null when it is closed. */
+    private var recoveryPasswordRequest by mutableStateOf<RecoveryPasswordRequest?>(null)
     private val diaryViewModel: DiaryViewModel by activityViewModels()
     private val settingsViewModel: SettingsViewModel by activityViewModels()
 
@@ -258,7 +271,8 @@ class SettingsLocalBackupFragment : Fragment() {
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
                     ) {
                         withNotificationPermission {
-                            showBackupPasswordDialog { password -> launchFullBackupDestination(password) }
+                            backupPasswordRequest =
+                                BackupPasswordRequest { password -> launchFullBackupDestination(password) }
                         }
                     }
 
@@ -299,6 +313,36 @@ class SettingsLocalBackupFragment : Fragment() {
                             openRealmDatabaseFile(file)
                         },
                         onDismissRequest = { openRealmFiles = null },
+                    )
+                }
+
+                backupPasswordRequest?.let { request ->
+                    BackupPasswordDialog(
+                        onDismissRequest = { backupPasswordRequest = null },
+                        onConfirmed = { password ->
+                            backupPasswordRequest = null
+                            request.onConfirmed(password)
+                        },
+                    )
+                }
+
+                recoveryPasswordRequest?.let { request ->
+                    RecoveryPasswordDialog(
+                        uri = request.uri,
+                        // The Cancel button, a tap outside and the back key all call this, where the XML dialog
+                        // cancelled the prompt and the host gave back what it prepared for the attempt.
+                        onDismissRequest = {
+                            recoveryPasswordRequest = null
+                            request.onCancelled?.invoke()
+                        },
+                        onConfirmed = { password ->
+                            recoveryPasswordRequest = null
+                            request.onConfirmed(password)
+                        },
+                        onInvalidArchive = {
+                            recoveryPasswordRequest = null
+                            activity?.makeSnackBar(getString(R.string.recovery_full_invalid_archive))
+                        },
                     )
                 }
             }
@@ -416,16 +460,17 @@ class SettingsLocalBackupFragment : Fragment() {
      * picker sit in between. A blank password is kept as null and produces the plain archive of previous versions.
      */
     private fun showDatabaseBackupPasswordDialog() {
-        showBackupPasswordDialog { password ->
-            pendingBackupPassword = password
-            showLocationSelectionPopup(
-                SettingLocalConstants.MODE_BACKUP,
-                getString(R.string.backup_internal_title),
-                getString(R.string.backup_internal_description),
-                getString(R.string.backup_external_title),
-                getString(R.string.backup_external_description),
-            )
-        }
+        backupPasswordRequest =
+            BackupPasswordRequest { password ->
+                pendingBackupPassword = password
+                showLocationSelectionPopup(
+                    SettingLocalConstants.MODE_BACKUP,
+                    getString(R.string.backup_internal_title),
+                    getString(R.string.backup_internal_description),
+                    getString(R.string.backup_external_title),
+                    getString(R.string.backup_external_description),
+                )
+            }
     }
 
     /**
@@ -482,10 +527,10 @@ class SettingsLocalBackupFragment : Fragment() {
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> enqueueFullRecovery(uri, null)
                 ZipHelper.ArchiveStatus.ENCRYPTED ->
-                    showRecoveryPasswordDialog(
-                        uri,
-                        onConfirmed = { password -> enqueueFullRecovery(uri, password) },
-                    )
+                    recoveryPasswordRequest =
+                        RecoveryPasswordRequest(uri) { password ->
+                            enqueueFullRecovery(uri, password)
+                        }
 
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
@@ -517,12 +562,10 @@ class SettingsLocalBackupFragment : Fragment() {
             when (status) {
                 ZipHelper.ArchiveStatus.PLAIN -> executeDatabaseImport(uri, file, null)
                 ZipHelper.ArchiveStatus.ENCRYPTED ->
-                    showRecoveryPasswordDialog(
-                        uri,
-                        onConfirmed = { password ->
+                    recoveryPasswordRequest =
+                        RecoveryPasswordRequest(uri) { password ->
                             executeDatabaseImport(uri, file, password)
-                        },
-                    )
+                        }
 
                 ZipHelper.ArchiveStatus.INVALID ->
                     requireActivity().makeSnackBar(getString(R.string.recovery_full_invalid_archive))
