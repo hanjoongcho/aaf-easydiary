@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">Absteigend</string>
     <string name="calendar_sort_title">Kalender-Sortiermöglichkeit</string>
     <string name="calendar_sort_summary">Legen Sie die Sortierfolge der Tageskalenderliste im Kalenderbild fest.</string>
+    <string name="calendar_day_choice_message">An diesem Tag wurden %1$d Tagebucheinträge geschrieben.\nMöchten Sie die Liste ansehen oder ein neues Tagebuch schreiben?</string>
+    <string name="calendar_day_view_list">Liste ansehen</string>
     <string name="preferences_category_font">Einstellung der Schriftart der Anwendung</string>
     <string name="hold_position_title">Einstellung der Bildlaufposition</string>
     <string name="hold_position_summary">Beim Start des Bearbeitungsbildschirms wird die Scrollposition auf dem Blätternbildschirm beibehalten. Wenn diese Einstellung nicht gesetzt ist, wird der Bildlauf an die letzte Position des Textes verschoben.</string>
