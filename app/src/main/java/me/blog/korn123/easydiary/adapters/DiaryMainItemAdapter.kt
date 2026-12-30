@@ -37,6 +37,7 @@ import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
+import me.blog.korn123.easydiary.extensions.shouldShowDDayBadge
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
@@ -197,7 +198,7 @@ class DiaryMainItemAdapter(
         fun bindTo(diary: DiaryDomain) {
             itemDiaryMainBinding.run {
                 // 경과 일수 설정이 켜져 있으면 미래 일정이 아니어도 좌측 상단 배지에 D-Day 형식으로 표시합니다.
-                if (diary.dateAnchorTimeMillis() > System.currentTimeMillis() || activity.config.enableElapsedDays) {
+                if (diary.shouldShowDDayBadge(enableElapsedDays = activity.config.enableElapsedDays)) {
                     viewFutureDiaryBadge.visibility = View.VISIBLE
                     cardFutureDiaryBadge.visibility = View.VISIBLE
                     textDDayCount.text = DateUtils.getOnlyDayRemaining(diary.dateAnchorTimeMillis())

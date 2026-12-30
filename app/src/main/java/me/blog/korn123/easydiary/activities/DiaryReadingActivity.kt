@@ -82,6 +82,7 @@ import me.blog.korn123.easydiary.extensions.mainActivityIntent
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewTitle
 import me.blog.korn123.easydiary.extensions.pushMarkDown
+import me.blog.korn123.easydiary.extensions.shouldShowDDayBadge
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.showPdfExportOptionsDialog
 import me.blog.korn123.easydiary.extensions.showPdfExportResultDialog
@@ -1458,8 +1459,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                 // The same rule the main screen card follows: a future entry, or the elapsed-days
                 // setting turned on, shows the D-Day badge at the top-left.
                 val showDDayBadge =
-                    context?.config?.enableElapsedDays == true ||
-                        diaryDto.dateAnchorTimeMillis() > System.currentTimeMillis()
+                    diaryDto.shouldShowDDayBadge(enableElapsedDays = context?.config?.enableElapsedDays == true)
                 binding.run {
                     cardFutureDiaryBadge.visibility = if (showDDayBadge) View.VISIBLE else View.GONE
                     if (showDDayBadge) {

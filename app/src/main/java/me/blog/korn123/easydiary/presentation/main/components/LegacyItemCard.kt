@@ -55,6 +55,7 @@ import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.previewContents
 import me.blog.korn123.easydiary.extensions.previewIsEncrypted
 import me.blog.korn123.easydiary.extensions.previewTitle
+import me.blog.korn123.easydiary.extensions.shouldShowDDayBadge
 import me.blog.korn123.easydiary.extensions.updateAppViews
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
@@ -115,7 +116,7 @@ fun LegacyDiaryItemCard(
             val ctx = view.context
             val activity = ctx.findActivity()
             val currentQuery = ""
-            if (diary.dateAnchorTimeMillis() > System.currentTimeMillis() || ctx.config.enableElapsedDays) {
+            if (diary.shouldShowDDayBadge(enableElapsedDays = ctx.config.enableElapsedDays)) {
                 binding.viewFutureDiaryBadge.visibility = View.VISIBLE
                 binding.cardFutureDiaryBadge.visibility = View.VISIBLE
                 binding.textDDayCount.text = DateUtils.getOnlyDayRemaining(diary.dateAnchorTimeMillis())
@@ -435,7 +436,7 @@ fun LegacyDiarySubItemCard(
             update = { rootView ->
                 val context = rootView.context
                 ItemDiarySubBinding.bind(rootView).run {
-                    if (diary.dateAnchorTimeMillis() > System.currentTimeMillis() || context.config.enableElapsedDays) {
+                    if (diary.shouldShowDDayBadge(enableElapsedDays = context.config.enableElapsedDays)) {
                         viewFutureDiaryBadge.visibility = View.VISIBLE
                         cardFutureDiaryBadge.visibility = View.VISIBLE
                         textDDayCount.text =
