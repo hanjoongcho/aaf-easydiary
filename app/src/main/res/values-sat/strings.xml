@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">ᱰᱤᱥᱮᱸᱰᱤᱝ</string>
     <string name="calendar_sort_title">ᱠᱮᱞᱮᱸᱰᱟᱹᱨ ᱥᱚᱴ ᱚᱯᱥᱚᱱ</string>
     <string name="calendar_sort_summary">ᱠᱮᱞᱮᱱᱰᱚᱨ ᱥᱠᱨᱤᱱ ᱨᱮ ᱰᱟᱭᱨᱤ ᱞᱤᱥᱴᱭ ᱠᱚᱣᱟᱜ ᱚᱰᱚᱨ ᱥᱮᱴ ᱢᱮ ᱾</string>
+    <string name="calendar_day_choice_message">There are %1$d diaries written on this day.\nWould you like to view the list or write a new diary?</string>
+    <string name="calendar_day_view_list">View list</string>
     <string name="preferences_category_font">ᱮᱯᱞᱤᱠᱮᱥᱚᱱ ᱪᱤᱠᱤ ᱥᱟᱡᱟᱣ</string>
     <string name="hold_position_title">ᱥᱠᱨᱤᱞ ᱡᱟᱭᱜᱟ ᱥᱟᱡᱟᱣ</string>
     <string name="hold_position_summary">ᱥᱟᱯᱲᱟᱣ ᱮᱦᱚᱵ ᱞᱮᱠᱷᱟᱱ, ᱵᱨᱟᱩᱡᱽ ᱥᱠᱤᱱ ᱨᱮ ᱥᱠᱨᱚᱞ ᱡᱟᱭᱜᱟ ᱢᱮᱱᱴᱮᱱ ᱛᱟᱦᱮᱸᱱᱟ ᱾ ᱡᱩᱫᱤ ᱥᱟᱡᱟᱣ ᱥᱮᱴ ᱵᱟᱝ ᱛᱟᱦᱮᱸᱱᱟ, ᱥᱠᱨᱚᱞᱤᱝ ᱫᱚ ᱚᱞ ᱨᱮᱭᱟᱜ ᱢᱩᱪᱟᱹᱫ ᱯᱟᱦᱴᱟ ᱛᱮ ᱩᱪᱟᱹᱲᱚᱜᱼᱟ ᱾ </string>

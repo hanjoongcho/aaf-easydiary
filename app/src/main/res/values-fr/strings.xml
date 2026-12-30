@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">Décroissant</string>
     <string name="calendar_sort_title">Option de tri du calendrier</string>
     <string name="calendar_sort_summary">Définir le tri de la liste quotidienne du journal dans l\'écran du calendrier.</string>
+    <string name="calendar_day_choice_message">%1$d journaux ont été écrits ce jour-là.\nVoulez-vous voir la liste ou écrire un nouveau journal ?</string>
+    <string name="calendar_day_view_list">Voir la liste</string>
     <string name="preferences_category_font">Configuration de la police de l\'application</string>
     <string name="hold_position_title">Configuration de la position de défilement</string>
     <string name="hold_position_summary">Lorsque l\'écran d\'édition apparaît, la position de défilement sur l\'écran est conservée. Si ce paramètre n\'est pas défini, le défilement se déplace à la dernière position du texte.</string>

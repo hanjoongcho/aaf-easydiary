@@ -1,6 +1,7 @@
 package me.blog.korn123.easydiary.presentation.calendar
 
 import android.app.DatePickerDialog
+import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
@@ -85,16 +86,20 @@ import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.CustomCircleIconButton
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.components.SymbolIcon
 import me.blog.korn123.easydiary.presentation.main.components.LegacyDiaryItemCard
 import me.blog.korn123.easydiary.presentation.settings.components.SimpleCard
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
+import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
 import me.blog.korn123.easydiary.utils.FontUtils
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Calendar
@@ -169,6 +174,10 @@ fun CalendarContent(
     val anchorMonth = calendarViewModel.anchorMonth
     val selection = calendarViewModel.selection
     val eventsMap = calendarViewModel.eventsMap
+
+    // The dashboard day whose entries the tap asked about. A day that already holds diaries opens this choice
+    // instead of jumping straight to the list; null keeps the dialog closed.
+    var dashboardDayChoice by remember { mutableStateOf<LocalDate?>(null) }
 
     // The settings and today are read once here instead of once per day cell and per diary row (a month used to
     // re-read context.config and the font for every visible label). They are refreshed when the screen resumes so
@@ -294,21 +303,9 @@ fun CalendarContent(
                     ).show()
                 },
             ) {
-                // Open the editor on the selected date while keeping the current hour, minute and second, as the
-                // legacy calendar passed Calendar.getInstance() with its date set to the selection. Starting the
-                // day at 00:00 would stamp a diary written now at midnight whenever 'All day' is off.
-                val writeTime =
-                    Calendar.getInstance().apply {
-                        (selection ?: visibleMonth.atDay(1)).let {
-                            set(it.year, it.monthValue - 1, it.dayOfMonth)
-                        }
-                    }
-                TransitionHelper.startActivityWithTransition(
-                    context.findActivity(),
-                    Intent(context, DiaryWritingActivity::class.java).apply {
-                        putExtra(SettingConstants.INITIALIZE_TIME_MILLIS, writeTime.timeInMillis)
-                    },
-                )
+                // Open the editor on the selected date (the first of the visible month until one is picked),
+                // keeping the current hour, minute and second.
+                startDiaryWriting(context, selection ?: visibleMonth.atDay(1))
             }
 
             // The day cells read the selection through this lambda, so Compose recomposes just the cells when
@@ -334,14 +331,16 @@ fun CalendarContent(
                         if (enableScroll) {
                             calendarViewModel.setSelectedDate(clicked)
                         } else {
-                            // The dashboard calendar opens the day's entries in their own screen. Keep the tapped
-                            // day selected so its outline is still there when the detail screen closes.
+                            // The dashboard calendar keeps the tapped day selected so its outline is still there
+                            // while the dialog or the detail screen is open. A day that already holds diaries
+                            // asks first whether to open their list or to write a new diary on the day; an empty
+                            // day opens the editor at once.
                             calendarViewModel.setSelectedDate(clicked)
-                            val intent =
-                                Intent(context, SelectedDateEventsActivity::class.java).apply {
-                                    putExtra("SELECTED_DATE", clicked.toString())
-                                }
-                            TransitionHelper.startActivityWithTransition(context.findActivity(), intent)
+                            if (eventsMap[clicked].isNullOrEmpty()) {
+                                startDiaryWriting(context, clicked)
+                            } else {
+                                dashboardDayChoice = clicked
+                            }
                         }
                     }
                 },
@@ -358,6 +357,93 @@ fun CalendarContent(
             }
         }
     }
+
+    dashboardDayChoice?.let { date ->
+        DashboardDayChoiceDialog(
+            date = date,
+            diaryCount = eventsMap[date].orEmpty().size,
+            onDismissRequest = { dashboardDayChoice = null },
+            onViewList = {
+                dashboardDayChoice = null
+                openSelectedDateEvents(context, date)
+            },
+            onWriteDiary = {
+                dashboardDayChoice = null
+                startDiaryWriting(context, date)
+            },
+        )
+    }
+}
+
+/**
+ * Asks what to do with a day of the dashboard calendar that already holds diaries: open the list of the day's
+ * entries, or write a new diary on that day.
+ *
+ * The title bar carries [date] in the locale's medium date with its weekday, the label the selected-date screen
+ * uses, and the app's default dialog icon (the launcher icon, as every default alert dialog draws). The two
+ * choices sit at the bottom of the app dialog, and a tap outside it or the back key closes it with the day
+ * still selected.
+ */
+@Composable
+private fun DashboardDayChoiceDialog(
+    date: LocalDate,
+    diaryCount: Int,
+    onDismissRequest: () -> Unit,
+    onViewList: () -> Unit,
+    onWriteDiary: () -> Unit,
+) {
+    val dateLabel =
+        remember(date) {
+            DateUtils.getDateStringWithWeekdayFromTimeMillis(
+                date.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(),
+            )
+        }
+    EasyDiaryAlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = dateLabel,
+        titleIconResId = R.drawable.ic_easydiary,
+        buttons = {
+            EasyDiaryDialogButton(
+                text = stringResource(R.string.calendar_day_view_list),
+                onClick = onViewList,
+            )
+            EasyDiaryDialogButton(
+                text = stringResource(R.string.write_diary),
+                onClick = onWriteDiary,
+            )
+        },
+    ) {
+        SimpleText(text = stringResource(R.string.calendar_day_choice_message, diaryCount))
+    }
+}
+
+/**
+ * The editor's time stamp for [date]: the day picked with the current hour, minute and second, as the legacy
+ * calendar passed Calendar.getInstance() with its date set to the selection. Starting the day at 00:00 would
+ * stamp a diary written now at midnight whenever 'All day' is off.
+ */
+private fun initializeTimeMillisFor(date: LocalDate): Long =
+    Calendar.getInstance().apply {
+        set(date.year, date.monthValue - 1, date.dayOfMonth)
+    }.timeInMillis
+
+/** Opens the diary editor on [date], keeping the current time of day, from either calendar screen. */
+private fun startDiaryWriting(context: Context, date: LocalDate) {
+    TransitionHelper.startActivityWithTransition(
+        context.findActivity(),
+        Intent(context, DiaryWritingActivity::class.java).apply {
+            putExtra(SettingConstants.INITIALIZE_TIME_MILLIS, initializeTimeMillisFor(date))
+        },
+    )
+}
+
+/** Opens the screen listing the diaries written on [date]. */
+private fun openSelectedDateEvents(context: Context, date: LocalDate) {
+    val intent =
+        Intent(context, SelectedDateEventsActivity::class.java).apply {
+            putExtra("SELECTED_DATE", date.toString())
+        }
+    TransitionHelper.startActivityWithTransition(context.findActivity(), intent)
 }
 
 @Composable

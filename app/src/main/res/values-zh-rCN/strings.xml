@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">降序</string>
     <string name="calendar_sort_title">日历排序选项</string>
     <string name="calendar_sort_summary">在日历界面设置日记列表的排序顺序</string>
+    <string name="calendar_day_choice_message">这一天已写有 %1$d 篇日记。\n要查看列表还是写一篇新日记？</string>
+    <string name="calendar_day_view_list">查看列表</string>
     <string name="preferences_category_font">应用字型设定</string>
     <string name="hold_position_title">固定滚动位置设置</string>
     <string name="hold_position_summary">当编辑界面启动时，浏览屏幕上的滚动位置保持不变。如果未设置此设置，则滚动到文本的最后一个位置。</string>

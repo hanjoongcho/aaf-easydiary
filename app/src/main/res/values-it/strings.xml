@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">Decrescente</string>
     <string name="calendar_sort_title">Opzioni ordinamento calendario</string>
     <string name="calendar_sort_summary">Impostare l\'opzione di ordinamento del diario del giorno nella schermata calendario.</string>
+    <string name="calendar_day_choice_message">In questo giorno sono stati scritti %1$d diari.\nVuoi vedere l\'elenco o scrivere un nuovo diario?</string>
+    <string name="calendar_day_view_list">Vedi elenco</string>
     <string name="preferences_category_font">Stile carattere dell\'applicazione</string>
     <string name="hold_position_title">Mantieni posizione di scorrimento</string>
     <string name="hold_position_summary">All\'avvio della schermata di modifica viene mantenuta la posizione di scorrimento della schermata di visualizzazione. Se l\'impostazione non è attiva, lo scorrimento parte dall\'ultima posizione del testo.</string>

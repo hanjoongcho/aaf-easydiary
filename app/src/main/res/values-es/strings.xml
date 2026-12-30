@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">Descendiendo</string>
     <string name="calendar_sort_title">Opción de clasificación de calendario</string>
     <string name="calendar_sort_summary">Establezca el orden de clasificación de la lista del diario en la pantalla del calendario.</string>
+    <string name="calendar_day_choice_message">En este día hay %1$d diarios escritos.\n¿Quieres ver la lista o escribir un diario nuevo?</string>
+    <string name="calendar_day_view_list">Ver lista</string>
     <string name="preferences_category_font">Configuración de fuente de la aplicación</string>
     <string name="hold_position_title">Ajuste de la posición de desplazamiento</string>
     <string name="hold_position_summary">Cuando se inicia la pantalla de edición, se mantiene la posición de desplazamiento en la pantalla de exploración. Si no se establece esta configuración, el desplazamiento se mueve a la última posición del texto.</string>

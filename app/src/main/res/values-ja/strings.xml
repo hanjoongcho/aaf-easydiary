@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">降順</string>
     <string name="calendar_sort_title">カレンダーの並べ替えを設定</string>
     <string name="calendar_sort_summary">日付別ダイアリーリストのソート方法を設定します。</string>
+    <string name="calendar_day_choice_message">この日には%1$d件の日記があります。\n一覧を見ますか、それとも新しい日記を書きますか？</string>
+    <string name="calendar_day_view_list">一覧を見る</string>
     <string name="preferences_category_font">フォント設定</string>
     <string name="hold_position_title">スクロール位置設定</string>
     <string name="hold_position_summary">編集画面が起動したとき、閲覧モードでのスクロール位置を保持します。無効にすると、スクロールは本文の末尾に移動します。</string>

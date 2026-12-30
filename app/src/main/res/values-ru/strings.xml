@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">По убыванию</string>
     <string name="calendar_sort_title">Опция сортировки Календаря</string>
     <string name="calendar_sort_summary">Установите порядок сортировки списка ежедневных дневников на экране календаря.</string>
+    <string name="calendar_day_choice_message">В этот день написано дневников: %1$d.\nПосмотреть список или написать новый дневник?</string>
+    <string name="calendar_day_view_list">Посмотреть список</string>
 	<string name="preferences_category_font">Настройка шрифта приложения</string>
     <string name="hold_position_title">Настройка положения прокрутки</string>
     <string name="hold_position_summary">Когда экран редактирования запускается, положение прокрутки на экране просмотра сохраняется. Если этот параметр не установлен, прокрутка перемещается в последнюю позицию текста.</string>

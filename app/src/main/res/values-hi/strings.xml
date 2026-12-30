@@ -1079,6 +1079,8 @@
     <string name="calendar_sort_descending">अवरोही</string>
     <string name="calendar_sort_title">कैलेंडर सॉर्ट विकल्प</string>
     <string name="calendar_sort_summary">कैलेंडर स्क्रीन में दैनिक डायरी सूची के क्रम को सेट करें।</string>
+    <string name="calendar_day_choice_message">इस दिन %1$d डायरियाँ लिखी गई हैं।\nक्या आप सूची देखना चाहेंगे या नई डायरी लिखना चाहेंगे?</string>
+    <string name="calendar_day_view_list">सूची देखें</string>
     <string name="preferences_category_font">एप्लिकेशन फ़ॉन्ट सेटिंग</string>
     <string name="hold_position_title">स्क्रॉल स्थिति सेटिंग</string>
     <string name="hold_position_summary">जब संपादन स्क्रीन शुरू होती है, तो ब्राउज़ स्क्रीन पर स्क्रॉल स्थिति बनाए रखी जाती है। यदि यह सेटिंग सेट नहीं है, तो स्क्रॉल पाठ की अंतिम स्थिति में चला जाता है।</string>
