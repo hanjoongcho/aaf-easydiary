@@ -45,8 +45,8 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Run JVM unit tests (fossRelease)
-        run: ./gradlew testFossReleaseUnitTest -PciBuild=true --no-daemon
+      - name: Run JVM unit tests (fossDebug)
+        run: ./gradlew testFossDebugUnitTest -PciBuild=true --no-daemon
 
       - name: Upload unit test reports on failure
         if: failure()
@@ -54,8 +54,8 @@ jobs:
         with:
           name: foss-release-unit-test-reports
           path: |
-            app/build/test-results/testFossReleaseUnitTest/
-            app/build/reports/tests/testFossReleaseUnitTest/
+            app/build/test-results/testFossDebugUnitTest/
+            app/build/reports/tests/testFossDebugUnitTest/
           retention-days: 14
           if-no-files-found: ignore
 
