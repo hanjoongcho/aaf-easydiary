@@ -286,6 +286,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.button_new_entry),
                             iconResourceId = R.drawable.ic_outline_list_alt_add,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                         ) {
                             activity?.let {
                                 val createDiary = Intent(it, DiaryWritingActivity::class.java)
@@ -299,6 +300,7 @@ fun MainBottomSheet(
                             text = "TODAY",
                             iconResourceId = R.drawable.ic_outline_today,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                         ) {
                             onMoveToday()
                         }
@@ -306,6 +308,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.button_future_diary),
                             iconResourceId = if (disableFutureDiary) R.drawable.ic_visibility_off else R.drawable.ic_visibility,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                             containerColor =
                                 if (disableFutureDiary) {
                                     Color(context.config.primaryColor)
@@ -324,6 +327,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.button_calendar),
                             iconResourceId = R.drawable.ic_outline_calendar_month,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                         ) {
                             activity?.let {
                                 TransitionHelper.startActivityWithTransition(
@@ -336,6 +340,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.menu_timeline),
                             iconResourceId = R.drawable.ic_outline_view_timeline,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                         ) {
                             activity?.let {
                                 TransitionHelper.startActivityWithTransition(
@@ -348,6 +353,7 @@ fun MainBottomSheet(
                             text = stringResource(R.string.button_tree_view),
                             iconResourceId = R.drawable.ic_outline_tree,
                             iconSize = 18.dp,
+                            fontFamily = fontFamily,
                         ) {
                             activity?.let {
                                 TransitionHelper.startActivityWithTransition(
@@ -363,6 +369,7 @@ fun MainBottomSheet(
                                 text = "Debug",
                                 iconSize = 18.dp,
                                 badgeText = "DEV",
+                                fontFamily = fontFamily,
                             ) {
                                 activity?.let {
                                     TransitionHelper.startActivityWithTransition(
@@ -376,6 +383,7 @@ fun MainBottomSheet(
                                 iconResourceId = R.drawable.ic_running,
                                 iconSize = 18.dp,
                                 badgeText = "DEV",
+                                fontFamily = fontFamily,
                             ) {
                                 activity?.let {
                                     TransitionHelper.startActivityWithTransition(

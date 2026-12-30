@@ -21,9 +21,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -31,6 +33,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
  * The dialog every screen of the app shows, drawn with Compose so that a Compose screen can open a dialog
@@ -83,6 +86,8 @@ import me.blog.korn123.easydiary.extensions.config
  * @param contentPadding The padding around the body: the 15dp of `dialog_message.xml` by default, or 0dp for a
  * body that is a custom view the XML dialog set with `setView` and without that padding, where the rows pad
  * themselves.
+ * @param fontFamily The font family the title is drawn with; the default is the font chosen in Settings. A caller
+ * that holds the setting as Compose state passes it so a font change reaches the title as well.
  * @param content The body of the dialog, laid out in a column with [contentPadding].
  */
 @Composable
@@ -95,6 +100,12 @@ fun EasyDiaryAlertDialog(
     buttons: (@Composable RowScope.() -> Unit)? = null,
     buttonsBottomPadding: Dp = BUTTON_PANEL_VERTICAL_PADDING_DP.dp,
     contentPadding: Dp = CONTENT_PADDING_DP.dp,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val context = LocalContext.current
@@ -150,6 +161,7 @@ fun EasyDiaryAlertDialog(
                             fontSize = titleFontSize,
                             fontWeight = FontWeight.Bold,
                             fontColor = Color.White,
+                            fontFamily = fontFamily,
                         )
                     }
                 }
@@ -191,12 +203,21 @@ fun EasyDiaryAlertDialog(
  *
  * It is meant for the `buttons` row of [EasyDiaryAlertDialog], where [RowScope] places it after the button
  * written before it.
+ *
+ * [fontFamily] is the font family of [SimpleText]; the default is the font chosen in Settings. A caller that holds
+ * the setting as Compose state passes it so a font change reaches the button already on screen.
  */
 @Composable
 fun RowScope.EasyDiaryDialogButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
 ) {
     val context = LocalContext.current
     val fontSize = context.config.settingFontSizeSp * BUTTON_FONT_SIZE_SCALE
@@ -212,6 +233,7 @@ fun RowScope.EasyDiaryDialogButton(
             text = text,
             fontSize = fontSize,
             fontColor = Color(context.config.textColor),
+            fontFamily = fontFamily,
             maxLines = 1,
         )
     }

@@ -598,6 +598,12 @@ private fun OptionSwitchRow(
 fun BottomToolBar(
     bottomPadding: Dp,
     modifier: Modifier = Modifier,
+    fontFamily: FontFamily? =
+        if (LocalInspectionMode.current) {
+            null
+        } else {
+            FontUtils.getComposeFontFamily(LocalContext.current)
+        },
     showOptionDialog: (Boolean) -> Unit,
     closeCallback: () -> Unit,
     writeDiaryCallback: () -> Unit,
@@ -624,15 +630,15 @@ fun BottomToolBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Spacer(modifier = Modifier.width(5.dp))
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_close), R.drawable.ic_cross) { closeCallback() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_new_entry), R.drawable.ic_outline_list_alt_add) { writeDiaryCallback() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_today), R.drawable.ic_time_8_w) { moveToTodayEntry() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_expand_all), R.drawable.ic_expand) { expandTreeCallback() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_collapse_all), R.drawable.ic_collapse) { collapseTreeCallback() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_top), R.drawable.ic_arrow_top) { scrollTop() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_bottom), R.drawable.ic_arrow_bottom) { scrollEnd() }
-            CustomElevatedSquareButton(stringResource(R.string.tree_action_clear_focus), R.drawable.ic_update) { focusManager.clearFocus() }
-            CustomElevatedSquareButton(stringResource(R.string.settings), R.drawable.ic_settings_7) { showOptionDialog(true) }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_close), R.drawable.ic_cross, fontFamily = fontFamily) { closeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_new_entry), R.drawable.ic_outline_list_alt_add, fontFamily = fontFamily) { writeDiaryCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_today), R.drawable.ic_time_8_w, fontFamily = fontFamily) { moveToTodayEntry() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_expand_all), R.drawable.ic_expand, fontFamily = fontFamily) { expandTreeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_collapse_all), R.drawable.ic_collapse, fontFamily = fontFamily) { collapseTreeCallback() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_top), R.drawable.ic_arrow_top, fontFamily = fontFamily) { scrollTop() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_bottom), R.drawable.ic_arrow_bottom, fontFamily = fontFamily) { scrollEnd() }
+            CustomElevatedSquareButton(stringResource(R.string.tree_action_clear_focus), R.drawable.ic_update, fontFamily = fontFamily) { focusManager.clearFocus() }
+            CustomElevatedSquareButton(stringResource(R.string.settings), R.drawable.ic_settings_7, fontFamily = fontFamily) { showOptionDialog(true) }
             Spacer(modifier = Modifier.width(5.dp))
         }
     }
