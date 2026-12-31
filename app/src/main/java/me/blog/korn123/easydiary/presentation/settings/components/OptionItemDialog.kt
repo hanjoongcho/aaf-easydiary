@@ -13,6 +13,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -38,13 +43,16 @@ data class OptionItem(
  * maximum summary lines cards of `SettingsBasicFragment` (issue #599 Phase 2).
  *
  * It is the Compose version of `dialog_option_item.xml` and `item_check_label.xml`: the check mark of every row, lit
- * for the value that is set now, the Cancel button, and the list scrolled to that row when it is longer than the
- * dialog body. The dialog only reports the row through [onSelect]; the host stores the value and closes the dialog.
+ * for the value that is pending, the Cancel and Save buttons, and the list scrolled to the row that is set now when
+ * it is longer than the dialog body. A tap on a row only moves the check mark (`pendingSelectedValue`); [onSelect] is
+ * called with that row when Save is tapped, and the dialog shows `setting_save_complete` after it. The Cancel button
+ * closes the dialog with `setting_change_canceled`; a tap outside the dialog or the back key closes it without a
+ * toast. The host stores the value and closes the dialog in [onSelect].
  *
  * @param title The text of the title bar.
  * @param items The values to offer in the order they are listed.
  * @param selectedValue The value of the row that is set now, or null when none of [items] is the current setting.
- * @param onSelect Invoked with the row that was tapped.
+ * @param onSelect Invoked with the pending row when the Save button is tapped.
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the Cancel button.
  */
 @Composable
@@ -58,6 +66,8 @@ fun OptionItemDialog(
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
     val selectedRequester = BringIntoViewRequester()
+    // The row whose check mark is lit. A tap on a row moves the mark only; the setting changes when Save is tapped.
+    var pendingSelectedValue by remember(selectedValue) { mutableStateOf(selectedValue) }
 
     // `ListView.setSelection(selectedIndex)` showed the row that is set now when the list was longer than the
     // dialog body; once the row is laid out, the scroll brings it into view the same way.
@@ -74,7 +84,19 @@ fun OptionItemDialog(
         buttons = {
             EasyDiaryDialogButton(
                 text = stringResource(android.R.string.cancel),
-                onClick = onDismissRequest,
+                onClick = {
+                    context.makeToast(context.getString(R.string.setting_change_canceled))
+                    onDismissRequest()
+                },
+            )
+            EasyDiaryDialogButton(
+                text = stringResource(R.string.save),
+                onClick = {
+                    items.firstOrNull { it.value == pendingSelectedValue }?.let { item ->
+                        onSelect(item)
+                        context.makeToast(context.getString(R.string.setting_save_complete))
+                    }
+                },
             )
         },
     ) {
@@ -86,13 +108,19 @@ fun OptionItemDialog(
                     .verticalScroll(rememberScrollState()),
         ) {
             items.forEach { item ->
-                val selected = item.value == selectedValue
                 OptionItemRow(
                     item = item,
-                    selected = selected,
+                    selected = item.value == pendingSelectedValue,
                     textColor = textColor,
-                    onClick = { onSelect(item) },
-                    modifier = if (selected) Modifier.bringIntoViewRequester(selectedRequester) else Modifier,
+                    onClick = { pendingSelectedValue = item.value },
+                    // The request belongs to the row that was set when the dialog opened, so a tap on another row
+                    // does not move the requester the initial scroll is waiting on.
+                    modifier =
+                        if (item.value == selectedValue) {
+                            Modifier.bringIntoViewRequester(selectedRequester)
+                        } else {
+                            Modifier
+                        },
                 )
             }
         }

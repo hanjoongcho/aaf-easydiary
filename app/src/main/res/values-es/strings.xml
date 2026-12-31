@@ -1149,6 +1149,8 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
     <string name="settings">Ajustes</string>
+    <string name="setting_save_complete">Ajuste guardado.</string>
+    <string name="setting_change_canceled">Cancelado.</string>
     <string name="location_info_title">Pantalla de información de ubicación</string>
     <string name="location_info_description">La información de ubicación se muestra en el diario utilizando información de GPS.</string>
     <string name="location_info_error_message">No se puede recibir información de ubicación.</string>

@@ -1149,6 +1149,8 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="ok">OK</string>
     <string name="cancel">Annulla</string>
     <string name="settings">Impostazioni</string>
+    <string name="setting_save_complete">Impostazione salvata.</string>
+    <string name="setting_change_canceled">Annullato.</string>
     <string name="location_info_title">Informazioni posizione</string>
     <string name="location_info_description">Le informazioni sulla posizione vengono mostrate nel diario tramite GPS.</string>
     <string name="location_info_error_message">Impossibile ottenere informazioni sulla posizione.</string>

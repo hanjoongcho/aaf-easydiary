@@ -2,7 +2,7 @@
 
 **English** · [한국어](feedback-policy.ko.md)
 
-This document is the single source of truth (SSOT) for how the app tells the user that a save, edit or delete has completed. It records which notification is a `Toast` and which stays a `Snackbar` or dialog, how the standard helper `makeToast(...)` behaves, which background operations show no toast, and the rules for completion wording in the 13 locales. The starting point is PR #612 (commit `b2df9b241`), which added the diary delete toasts, and option B in the same pull request, which unified the save, edit and delete completion notices across the app on `makeToast`.
+This document is the single source of truth (SSOT) for how the app tells the user that a save, edit or delete has completed. It records which notification is a `Toast` and which stays a `Snackbar` or dialog, how the standard helper `makeToast(...)` behaves, which background operations show no toast, and the rules for completion wording in the 13 locales. It also sets the save and cancel feedback of the list-selection dialogs (`OptionItemDialog`, `FontSettingDialog`). The starting point is PR #612 (commit `b2df9b241`), which added the diary delete toasts, and option B in the same pull request, which unified the save, edit and delete completion notices across the app on `makeToast`.
 
 - **Baseline:** `develop` @ `c5c46c3e0` (after PR #611 merged)
 - **Definition files:** `app/src/main/java/me/blog/korn123/easydiary/extensions/Context.kt` (`makeToast`, `makeSnackBar`, `toast`), `app/src/main/java/me/blog/korn123/easydiary/extensions/Activity.kt` (`Activity.makeSnackBar`), `app/src/main/res/values*/strings.xml` (completion wording in the 13 locales), `docs/ui/feedback-policy.en.md` · `docs/ui/feedback-policy.ko.md`
@@ -21,7 +21,7 @@ This document is the single source of truth (SSOT) for how the app tells the use
 
 ## 1. Scope
 
-This covers the completion notice shown when a **save, edit or delete** the user started from a button or menu has actually succeeded. The items the app keeps are the subject: diaries, postcards, attached photos, backup files, D-Days, tags, custom symbols and schedules, whether the completion is followed by a screen change or close or the item just disappears from a list. Error and input-validation notices and messages that carry an action button are outside this document; [section 3](#3-choosing-toast-or-snackbar) and [section 7](#7-sites-kept-as-they-are) say why each stays as it is.
+This covers the completion notice shown when a **save, edit or delete** the user started from a button or menu has actually succeeded. The items the app keeps are the subject: diaries, postcards, attached photos, backup files, D-Days, tags, custom symbols and schedules, whether the completion is followed by a screen change or close or the item just disappears from a list. Error and input-validation notices and messages that carry an action button are outside this document; [section 3](#3-choosing-toast-or-snackbar) and [section 7](#7-sites-kept-as-they-are) say why each stays as it is. The `Save` and `Cancel` buttons of the settings list dialogs are a save (confirm) and a cancel the user started, so their toasts (`setting_save_complete`, `setting_change_canceled`) are set by this document as well.
 
 ## 2. Standard helper: makeToast
 
@@ -56,6 +56,7 @@ fun Context.makeToast(
 
 - `makeSnackBar` has two overloads: `Context.makeSnackBar(view, message)` and `Activity.makeSnackBar(message, duration)`. A toast cannot carry an action button, so a snackbar with an action or a notice meaningful only inside the current screen stays a snackbar.
 - Error toasts (a failed photo crop, and the like) are not completion notices, so the existing `makeToast` calls stay as they are.
+- **Save and cancel of the list-selection dialogs:** in `OptionItemDialog` and `FontSettingDialog`, tapping a row only changes `pendingSelectedValue` or `pendingFontName` and moves the check mark. Tapping `Save` calls the host save callback (`onSelect` or `onFontSelect`) with that row, then shows the `setting_save_complete` toast and closes. Tapping `Cancel` shows the `setting_change_canceled` toast and closes through `onDismissRequest`. A tap outside the dialog or the back key closes it without a toast; the cancel toast appears only for the explicit `Cancel` button.
 
 ## 4. What shows no toast
 
@@ -71,6 +72,7 @@ Background work that the user did **not** trigger with a save or delete button s
 - **Short declarative completion sentence:** Korean uses `~했습니다.` and English uses a short declarative such as `... deleted.` / `... saved.` — not a confirmation question such as "Are you sure?" and not a passive "has been deleted". It states in one sentence what just finished.
 - **Counts:** only sites that delete several items use a single `%d` (`delete_selected_items_complete`, `postcard_delete_complete`, `unlinked_photo_delete_complete`, `backup_file_delete_complete`). They use a bare `%d` so there is no argument-order issue in any locale, and the other completion keys take no format argument. Only the remaining-time notice `schedule_remaining_time`, which is not a completion message, takes a single time string argument (`%s`).
 - **Reusing wording:** when a completion string already exists, it is reused rather than adding a new key. In this scope the single diary delete (`delete_complete`) and the selected delete (`delete_selected_items_complete`) use the keys PR #612 already added.
+- **Cancel notice:** `setting_change_canceled`, which announces a close without saving, reads `취소되었습니다.` in Korean and `Canceled.` in English, unlike the completion sentences.
 
 ## 6. Applied sites
 
@@ -90,6 +92,10 @@ Background work that the user did **not** trigger with a save or delete button s
 | `CustomSymbolEditorActivity.finishWithResult(saved)` | Custom symbol delete confirmed | When `saved.isDeleted` is true, show the toast before closing the editor | `custom_symbol_delete_complete` | `심벌을 삭제했습니다.` / `Symbol deleted.` |
 | `SettingsScheduleFragment` delete confirmation | Schedule delete confirmed | Confirm dialog uses `schedule_delete_confirm` (replaces hardcoded English) → `cancelAlarmClock` → dismiss → release the folder permission → `alarmRepository.deleteAlarmById` → toast | `schedule_delete_complete` | `스케줄을 삭제했습니다.` / `Schedule deleted.` |
 | `SettingsScheduleFragment` save confirmation (OK) | Add or edit a schedule | When the schedule is off, or `scheduleNextAlarm(targetAlarm, true)` returns `false` (such as without the exact alarm permission), show the toast right after `alarmRepository.updateAlarm` succeeds. When it is on and registration succeeds, `scheduleNextAlarm` shows the remaining-time toast (`schedule_remaining_time`, `Toast.LENGTH_LONG`) and the save toast is skipped | `schedule_save_complete` | `스케줄을 저장했습니다.` / `Schedule saved.` |
+| `OptionItemDialog` save (`SettingsBasicFragment`, 4 places) | Save language, thumbnail size, datetime formatting or maximum summary lines | A row tap only updates `pendingSelectedValue` (moves the check mark) → `Save` calls `onSelect(pendingItem)` → toast | `setting_save_complete` | `설정을 저장했습니다.` / `Setting saved.` |
+| `OptionItemDialog` cancel (`SettingsBasicFragment`, 4 places) | `Cancel` button of the same four dialogs | `makeToast` → `onDismissRequest` (close). A tap outside or the back key closes without a toast | `setting_change_canceled` | `취소되었습니다.` / `Canceled.` |
+| `FontSettingDialog` save (`SettingsFontFragment`) | Save the font setting | A row tap only updates `pendingFontName` (moves the check mark) → `Save` calls `onFontSelect(pendingFont)` → toast | `setting_save_complete` | `설정을 저장했습니다.` / `Setting saved.` |
+| `FontSettingDialog` cancel (`SettingsFontFragment`) | `Cancel` button of the font setting dialog | `makeToast` → `onDismissRequest` (close). A tap outside or the back key closes without a toast | `setting_change_canceled` | `취소되었습니다.` / `Canceled.` |
 
 Details:
 
@@ -99,6 +105,7 @@ Details:
 - **Custom symbol delete:** when `CustomSymbolEditorViewModel.confirmDelete()` succeeds it sets `closed = true` and `saved.isDeleted = true` to close the editor. `CustomSymbolEditorActivity` shows the toast in `finishWithResult(saved)`, which hands the result back, and then closes with `finishActivityWithTransition()`.
 - **Schedule delete (`SettingsScheduleFragment`):** the confirmation dialog of a saved schedule now reads `schedule_delete_confirm` instead of a hardcoded English sentence. The delete listener runs in `lifecycleScope.launch` (Main), so `currentActivity.makeToast(...)` runs right after `alarmRepository.deleteAlarmById` returns; the folder permission release and the list refresh follow as before.
 - **Schedule save (`SettingsScheduleFragment`):** on the save confirmation (OK), when the alarm is on and registration succeeds, `scheduleNextAlarm(targetAlarm, true)` shows the time remaining to the next run; when the schedule is off, or `scheduleNextAlarm` returns `false`, `currentActivity.makeToast(getString(R.string.schedule_save_complete))` runs right after `alarmRepository.updateAlarm(targetAlarm)` returns. Only one of the two toasts is shown per save. The remaining-time toast (`Context.showRemainingTimeMessage`) no longer uses hardcoded English: it fills the 13-locale `schedule_remaining_time` with `formatMinutesToTimeString(totalMinutes)` and shows it through `makeToast(..., Toast.LENGTH_LONG)`. Without the exact alarm permission the schedule editor does not open and the permission notice appears first, so the `false` branch of `scheduleNextAlarm` is reached only if the permission is revoked while the dialog is open.
+- **List-selection dialog save and cancel (`OptionItemDialog`, `FontSettingDialog`):** the settings list dialogs do not save on a row tap; the tap only moves the check mark and the `Save` button confirms. `Save` calls the save callback and shows `setting_save_complete` even when the row checked is the current setting. `OptionItemDialog` is used in four places of `SettingsBasicFragment` (language, thumbnail size, datetime formatting and maximum summary lines) and `FontSettingDialog` in one place of `SettingsFontFragment` (font setting). Saving the language setting recreates the activity through `applyAppLanguage`, yet the toast stays because `makeToast` shows it through `applicationContext`. A tap outside the dialog or the back key only calls `onDismissRequest` and closes without a cancel toast.
 
 ## 7. Sites kept as they are
 
@@ -107,6 +114,7 @@ Details:
 - **Copy and link notices:** the link-copy success of `DiaryReadingActivity` (`copy_diary_link_success`) stays a `makeSnackBar` with an action button, and the already-linked and link-not-found notices (`link_entry_already_linked`, `diary_link_not_found`) keep their existing snackbar and toast.
 - **Error notices:** error toasts that are not completions, such as the crop failures of `PhotoViewPagerActivity` (`photo_crop_failed`, `photo_crop_gif_unsupported`), stay as they are.
 - **Data import and backup results:** the completion dialogs and snackbars of the full backup, restore and import screens (`backup_completed_message`, `recovery_full_complete_title`, and the like) already present a result screen and are left unchanged.
+- **Other list-picking dialogs:** `RealmFilesDialog` in `SettingsLocalBackupFragment` and `SettingsGMSBackupFragment` is a file picker that starts a restore or import, `DeleteRealmFilesDialog` is a confirmation dialog that checks several files to delete, and the Google Calendar sync dialog of `SettingsGMSBackupFragment` starts a sync as soon as a calendar is picked, so none of them is a list dialog that saves a setting value. They are therefore outside the `Save`/`Cancel` button and toast change.
 
 ## 8. Adding a new completion notice
 
@@ -116,3 +124,4 @@ Details:
 4. Pass a `%d` count only when several items are deleted, and skip the toast when the success count is 0.
 5. Add the new string key to all 13 `strings.xml` files in the same position and write it as a short declarative completion sentence.
 6. Update [section 6](#6-applied-sites) of this document with the screen, trigger and string key.
+7. A dialog that picks a setting value from a list does not save on a row tap; it confirms with `Save` and `Cancel` buttons, where `Save` shows the `setting_save_complete` toast and `Cancel` shows the `setting_change_canceled` toast.

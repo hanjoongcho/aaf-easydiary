@@ -1149,6 +1149,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="ok">ᱴᱷᱤᱠ</string>
     <string name="cancel">ᱵᱟᱹᱰᱨᱟᱹ</string>
     <string name="settings">ᱥᱟᱡᱟᱣ ᱠᱚ</string>
+    <string name="setting_save_complete">ᱥᱟᱡᱟᱣ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ ᱾</string>
+    <string name="setting_change_canceled">ᱵᱟᱹᱰᱨᱟᱹ ᱮᱱᱟ ᱾</string>
     <string name="location_info_title">ᱡᱟᱭᱜᱟ ᱵᱤᱵᱨᱚᱬ ᱫᱮᱠᱷᱟᱣ</string>
     <string name="location_info_description">GPS ᱵᱤᱵᱨᱬ ᱨᱮᱭᱟᱜ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱡᱟᱭᱜᱟ ᱵᱤᱵᱨᱚᱬ ᱫᱚ ᱰᱟᱭᱨᱤ ᱨᱮ ᱫᱮᱠᱷᱟᱣᱜ ᱠᱟᱱᱟ ᱾</string>
     <string name="location_info_error_message">ᱡᱟᱭᱜᱟ ᱵᱤᱵᱨᱚᱬ ᱫᱚ ᱵᱟᱝ ᱦᱮᱡ ᱟᱠᱟᱱᱟ ᱾</string>

@@ -1149,6 +1149,8 @@
     <string name="ok">ठीक है</string>
     <string name="cancel">रद्द करना</string>
     <string name="settings">समायोजन</string>
+    <string name="setting_save_complete">सेटिंग सहेजी गई।</string>
+    <string name="setting_change_canceled">रद्द किया गया।</string>
     <string name="location_info_title">स्थान की जानकारी प्रदर्शित</string>
     <string name="location_info_description">जीपीएस जानकारी का उपयोग करके डायरी में स्थान की जानकारी प्रदर्शित की जाती है।</string>
     <string name="location_info_error_message">स्थान की जानकारी प्राप्त नहीं की जा सकती।</string>

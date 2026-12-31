@@ -1149,6 +1149,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="settings">Settings</string>
+    <string name="setting_save_complete">Setting saved.</string>
+    <string name="setting_change_canceled">Canceled.</string>
     <string name="location_info_title">Location information display</string>
     <string name="location_info_description">The location information is displayed in the diary using GPS information.</string>
     <string name="location_info_error_message">Location information cannot be received.</string>

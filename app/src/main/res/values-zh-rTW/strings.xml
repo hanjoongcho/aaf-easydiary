@@ -1149,6 +1149,8 @@
     <string name="ok">OK</string>
     <string name="cancel">取消</string>
     <string name="settings">設定</string>
+    <string name="setting_save_complete">設定已儲存。</string>
+    <string name="setting_change_canceled">已取消。</string>
     <string name="location_info_title">顯示位置資訊</string>
     <string name="location_info_description">以GPS資訊在日記中顯示位置資訊</string>
     <string name="location_info_error_message">無法取得位置資訊</string>

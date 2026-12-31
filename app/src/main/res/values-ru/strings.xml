@@ -1149,6 +1149,8 @@
     <string name="ok">ОК</string>
     <string name="cancel">Отмена</string>
     <string name="settings">Настройки</string>
+    <string name="setting_save_complete">Настройка сохранена.</string>
+    <string name="setting_change_canceled">Отменено.</string>
     <string name="location_info_title">Отображение информации о местоположении</string>
     <string name="location_info_description">Информация о местоположении отображается в дневнике с использованием GPS.</string>
     <string name="location_info_error_message">Информация о местоположении не может быть получена.</string>

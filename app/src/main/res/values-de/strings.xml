@@ -1149,6 +1149,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="ok">OK</string>
     <string name="cancel">Abbruch</string>
     <string name="settings">Einstellungen</string>
+    <string name="setting_save_complete">Einstellung gespeichert.</string>
+    <string name="setting_change_canceled">Abgebrochen.</string>
     <string name="location_info_title">Anzeige der Standortinformationen</string>
     <string name="location_info_description">Die Standortinformationen werden mithilfe von GPS-Informationen im Tagebuch angezeigt.</string>
     <string name="location_info_error_message">Standortinformationen können nicht empfangen werden.</string>

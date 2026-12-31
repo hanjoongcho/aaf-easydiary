@@ -2,7 +2,7 @@
 
 [English](feedback-policy.en.md) · **한국어**
 
-이 문서는 앱이 저장·수정·삭제 같은 작업의 완료를 사용자에게 알리는 방식을 정하는 정본(SSOT)입니다. 어떤 알림을 `Toast`로 띄우고 어떤 알림을 `Snackbar`·다이얼로그로 남기는지, 완료 알림이 쓰는 표준 헬퍼 `makeToast(...)`의 동작, 토스트를 띄우지 않는 배경 동작의 범위, 13개 로케일에 넣는 완료 문구의 규칙을 기록합니다. 출발점은 일기 삭제 알림을 추가한 PR #612(커밋 `b2df9b241`)와, 같은 PR에서 저장·수정·삭제 완료 알림을 앱 전체의 `makeToast`로 통일한 B안입니다.
+이 문서는 앱이 저장·수정·삭제 같은 작업의 완료를 사용자에게 알리는 방식을 정하는 정본(SSOT)입니다. 어떤 알림을 `Toast`로 띄우고 어떤 알림을 `Snackbar`·다이얼로그로 남기는지, 완료 알림이 쓰는 표준 헬퍼 `makeToast(...)`의 동작, 토스트를 띄우지 않는 배경 동작의 범위, 13개 로케일에 넣는 완료 문구의 규칙을 기록합니다. 목록 선택 다이얼로그(`OptionItemDialog`, `FontSettingDialog`)의 저장·취소 버튼 피드백 규칙도 함께 정합니다. 출발점은 일기 삭제 알림을 추가한 PR #612(커밋 `b2df9b241`)와, 같은 PR에서 저장·수정·삭제 완료 알림을 앱 전체의 `makeToast`로 통일한 B안입니다.
 
 - **기준 커밋:** `develop` @ `c5c46c3e0` (PR #611 머지 이후)
 - **정의 파일:** `app/src/main/java/me/blog/korn123/easydiary/extensions/Context.kt`(`makeToast`, `makeSnackBar`, `toast`), `app/src/main/java/me/blog/korn123/easydiary/extensions/Activity.kt`(`Activity.makeSnackBar`), `app/src/main/res/values*/strings.xml`(13개 로케일 완료 문구), `docs/ui/feedback-policy.en.md`·`docs/ui/feedback-policy.ko.md`
@@ -21,7 +21,7 @@
 
 ## 1. 적용 범위
 
-사용자가 버튼이나 메뉴로 직접 실행한 **저장·수정·삭제**가 실제로 끝났을 때 띄우는 완료 알림이 대상입니다. 일기, 엽서, 첨부 사진, 백업 파일, D-Day, 태그, 커스텀 심벌, 스케줄처럼 앱이 보관하는 항목이 대상이고, 화면 전환·종료가 따르는 저장과 삭제, 목록에서 항목이 사라지는 삭제가 모두 포함됩니다. 오류·입력 검증 알림과 액션 버튼이 붙는 안내는 이 문서의 대상이 아니며, [3장](#3-toast와-snackbar-선택-기준)과 [7장](#7-변경하지-않은-사이트)에 그대로 남긴 이유를 적었습니다.
+사용자가 버튼이나 메뉴로 직접 실행한 **저장·수정·삭제**가 실제로 끝났을 때 띄우는 완료 알림이 대상입니다. 일기, 엽서, 첨부 사진, 백업 파일, D-Day, 태그, 커스텀 심벌, 스케줄처럼 앱이 보관하는 항목이 대상이고, 화면 전환·종료가 따르는 저장과 삭제, 목록에서 항목이 사라지는 삭제가 모두 포함됩니다. 오류·입력 검증 알림과 액션 버튼이 붙는 안내는 이 문서의 대상이 아니며, [3장](#3-toast와-snackbar-선택-기준)과 [7장](#7-변경하지-않은-사이트)에 그대로 남긴 이유를 적었습니다. 설정 목록 다이얼로그의 `저장`·`취소` 버튼은 저장(확정)과 취소를 사용자가 직접 누른 동작이므로, 그 토스트(`setting_save_complete`, `setting_change_canceled`)도 이 문서에서 정합니다.
 
 ## 2. 표준 헬퍼: makeToast
 
@@ -56,6 +56,7 @@ fun Context.makeToast(
 
 - `makeSnackBar`는 `Context.makeSnackBar(view, message)`와 `Activity.makeSnackBar(message, duration)` 두 오버로드가 있습니다. 토스트는 액션 버튼을 가질 수 없으므로, 스낵바에 액션을 두거나 화면 안에서만 의미가 있는 알림은 스낵바를 유지합니다.
 - 오류 토스트(사진 자르기 실패 등)는 완료 알림이 아니므로 기존 `makeToast` 호출을 그대로 둡니다.
+- **목록 선택 다이얼로그의 저장·취소:** `OptionItemDialog`·`FontSettingDialog`는 행을 누르면 `pendingSelectedValue`·`pendingFontName`만 바꿔 체크 마크를 옮기고, `저장`을 누르면 그 행으로 호스트의 저장 콜백(`onSelect`·`onFontSelect`)을 호출한 뒤 `setting_save_complete` 토스트를 띄우고 닫습니다. `취소`를 누르면 `setting_change_canceled` 토스트를 띄우고 `onDismissRequest`로 닫습니다. 다이얼로그 바깥 터치와 뒤로가기는 토스트 없이 닫으며, 취소 토스트는 명시적 `취소` 버튼을 눌렀을 때만 띄웁니다.
 
 ## 4. 토스트를 띄우지 않는 동작
 
@@ -71,6 +72,7 @@ fun Context.makeToast(
 - **짧은 평서형 완료 문장:** 한국어는 `~했습니다.`, 영어는 `... deleted.` / `... saved.` 같은 짧은 평서형으로 씁니다. "삭제하시겠습니까?" 같은 확인 질문이나 "삭제되었습니다" 수동태 대신, 방금 끝난 일을 한 문장으로 알립니다.
 - **개수 표기:** 여러 항목을 지우는 자리만 `%d` 하나를 씁니다(`delete_selected_items_complete`, `postcard_delete_complete`, `unlinked_photo_delete_complete`, `backup_file_delete_complete`). 인자 순서 문제가 없도록 위치 지정자 없이 `%d`만 쓰고, 다른 완료 문구 키는 포맷 인자를 갖지 않습니다. 완료 문구가 아닌 스케줄 남은 시간 안내 `schedule_remaining_time`만 시간 문자열 인자 하나(`%s`)를 받습니다.
 - **문구 재사용:** 완료 문구가 이미 있으면 새 키를 만들지 않고 재사용합니다. 이번 범위에서는 일기 단건 삭제(`delete_complete`)와 선택 삭제(`delete_selected_items_complete`)를 PR #612의 기존 키 그대로 씁니다.
+- **취소 안내:** 저장하지 않고 닫은 것을 알리는 `setting_change_canceled`는 완료 문장과 달리 한국어 `취소되었습니다.`, 영어 `Canceled.`를 씁니다.
 
 ## 6. 적용된 사이트
 
@@ -90,6 +92,10 @@ fun Context.makeToast(
 | `CustomSymbolEditorActivity.finishWithResult(saved)` | 커스텀 심벌 삭제 확인 | `saved.isDeleted`가 참이면 편집 화면을 닫기 전에 토스트 | `custom_symbol_delete_complete` | `심벌을 삭제했습니다.` / `Symbol deleted.` |
 | `SettingsScheduleFragment` 삭제 확인 | 스케줄 삭제 확인 | 확인 다이얼로그에 `schedule_delete_confirm` 사용(기존 하드코딩 영문 대체) → `cancelAlarmClock` → 다이얼로그 닫기 → 폴더 권한 반환 → `alarmRepository.deleteAlarmById` → 토스트 | `schedule_delete_complete` | `스케줄을 삭제했습니다.` / `Schedule deleted.` |
 | `SettingsScheduleFragment` 저장 확인(OK) | 스케줄 추가·수정 저장 | 알람이 꺼져 있거나 `scheduleNextAlarm(targetAlarm, true)`가 `false`(정확 알람 권한 없음 등)를 반환하면 `alarmRepository.updateAlarm` 성공 직후 토스트. 켜져 있고 등록에 성공하면 `scheduleNextAlarm`이 남은 시간 토스트(`schedule_remaining_time`, `Toast.LENGTH_LONG`)를 띄우므로 저장 완료 토스트는 생략 | `schedule_save_complete` | `스케줄을 저장했습니다.` / `Schedule saved.` |
+| `OptionItemDialog` 저장 (`SettingsBasicFragment` 4곳) | 언어·썸네일 크기·날짜/시간 형식·요약 최대 줄 수 설정 저장 | 행 탭은 `pendingSelectedValue`만 갱신(체크 이동) → `저장` 클릭 시 `onSelect(pendingItem)` → 토스트 | `setting_save_complete` | `설정을 저장했습니다.` / `Setting saved.` |
+| `OptionItemDialog` 취소 (`SettingsBasicFragment` 4곳) | 같은 4개 다이얼로그의 `취소` 버튼 | `makeToast` → `onDismissRequest`(닫기). 바깥 터치·뒤로가기는 토스트 없이 닫기 | `setting_change_canceled` | `취소되었습니다.` / `Canceled.` |
+| `FontSettingDialog` 저장 (`SettingsFontFragment`) | 폰트 설정 저장 | 행 탭은 `pendingFontName`만 갱신(체크 이동) → `저장` 클릭 시 `onFontSelect(pendingFont)` → 토스트 | `setting_save_complete` | `설정을 저장했습니다.` / `Setting saved.` |
+| `FontSettingDialog` 취소 (`SettingsFontFragment`) | 폰트 설정 다이얼로그의 `취소` 버튼 | `makeToast` → `onDismissRequest`(닫기). 바깥 터치·뒤로가기는 토스트 없이 닫기 | `setting_change_canceled` | `취소되었습니다.` / `Canceled.` |
 
 세부 메모:
 
@@ -99,6 +105,7 @@ fun Context.makeToast(
 - **커스텀 심벌 삭제:** `CustomSymbolEditorViewModel.confirmDelete()`가 삭제에 성공하면 `closed = true`, `saved.isDeleted = true`로 편집 화면을 닫습니다. `CustomSymbolEditorActivity`가 결과를 돌려주는 `finishWithResult(saved)`에서 토스트를 띄운 뒤 `finishActivityWithTransition()`으로 닫습니다.
 - **스케줄 삭제(`SettingsScheduleFragment`):** 저장된 스케줄의 삭제 확인 다이얼로그가 하드코딩 영문 대신 `schedule_delete_confirm`을 씁니다. 삭제 리스너는 `lifecycleScope.launch`(Main) 안에서 `alarmRepository.deleteAlarmById`가 끝난 뒤 `currentActivity.makeToast(...)`를 호출하며, 폴더 권한 반환과 목록 갱신 순서는 그대로입니다.
 - **스케줄 저장(`SettingsScheduleFragment`):** 저장 확인(OK)에서 알람이 켜져 있고 등록에 성공하면 `scheduleNextAlarm(targetAlarm, true)`가 다음 실행까지 남은 시간 토스트를 띄우고, 꺼져 있거나 `scheduleNextAlarm`이 `false`를 반환하면 `alarmRepository.updateAlarm(targetAlarm)`이 끝난 직후 `currentActivity.makeToast(getString(R.string.schedule_save_complete))`를 띄웁니다. 두 토스트는 한 번의 저장에 하나만 표시됩니다. 남은 시간 토스트(`Context.showRemainingTimeMessage`)는 하드코딩 영문 대신 13개 로케일 `schedule_remaining_time`을 `formatMinutesToTimeString(totalMinutes)`로 채워 `makeToast(..., Toast.LENGTH_LONG)`로 표시합니다. 정확 알람 권한이 없으면 스케줄 편집 다이얼로그가 열리지 않고 권한 안내가 먼저 뜨므로, 다이얼로그를 연 뒤 권한이 회수된 경우에만 `scheduleNextAlarm`의 `false` 분기를 탑니다.
+- **목록 선택 다이얼로그 저장·취소(`OptionItemDialog`, `FontSettingDialog`):** 설정 목록 다이얼로그는 행을 눌러도 바로 저장하지 않고 체크 마크만 옮긴 뒤 `저장` 버튼으로 확정합니다. `저장` 버튼은 현재 설정과 같은 행이 체크되어 있어도 저장 콜백을 호출하고 `setting_save_complete`를 띄웁니다. `OptionItemDialog`는 언어·썸네일 크기·날짜/시간 형식·요약 최대 줄 수 네 곳(`SettingsBasicFragment`), `FontSettingDialog`는 폰트 설정 한 곳(`SettingsFontFragment`)에서 씁니다. 언어 설정 저장은 `applyAppLanguage`가 액티비티를 재생성하지만 `makeToast`가 `applicationContext`로 띄우므로 토스트는 그대로 남습니다. 다이얼로그 바깥 터치·뒤로가기는 `onDismissRequest`만 불러 취소 토스트 없이 닫습니다.
 
 ## 7. 변경하지 않은 사이트
 
@@ -107,6 +114,7 @@ fun Context.makeToast(
 - **복사·링크 안내:** `DiaryReadingActivity`의 링크 복사 성공(`copy_diary_link_success`)은 액션 버튼이 있는 `makeSnackBar`, 이미 연결된 일기·링크 없음 안내(`link_entry_already_linked`, `diary_link_not_found`)는 기존 스낵바·토스트를 유지합니다.
 - **오류 알림:** `PhotoViewPagerActivity`의 자르기 실패(`photo_crop_failed`, `photo_crop_gif_unsupported`) 등 완료가 아닌 오류 토스트는 그대로 둡니다.
 - **데이터 가져오기·백업 결과:** 전체 백업·복구·가져오기 화면의 완료 다이얼로그와 스낵바(`backup_completed_message`, `recovery_full_complete_title` 등)는 이미 결과 화면이 있어 바꾸지 않습니다.
+- **목록에서 고르는 다른 다이얼로그:** `SettingsLocalBackupFragment`·`SettingsGMSBackupFragment`의 `RealmFilesDialog`는 백업 파일을 골라 복구·가져오기를 시작하는 파일 선택기이고, `DeleteRealmFilesDialog`는 여러 파일을 체크해 지우는 확인 다이얼로그이며, `SettingsGMSBackupFragment`의 Google 캘린더 동기화 다이얼로그는 캘린더를 고르는 즉시 동기화를 시작하는 실행 선택이라 설정값을 저장하는 목록 다이얼로그가 아닙니다. 그래서 `저장`/`취소` 버튼과 토스트 개편 대상에서 제외했습니다.
 
 ## 8. 새 완료 알림을 추가할 때
 
@@ -116,3 +124,4 @@ fun Context.makeToast(
 4. 다수 항목을 지우는 경우에만 `%d` 개수를 넘기고, 성공 개수가 0이면 토스트를 생략합니다.
 5. 새 문자열 키는 13개 `strings.xml`에 같은 순서로 추가하고, 짧은 평서형 완료 문장으로 씁니다.
 6. 이 문서의 [6장](#6-적용된-사이트) 표에 화면·트리거·문자열 키를 함께 갱신합니다.
+7. 목록에서 설정값을 고르는 다이얼로그는 행 클릭으로 바로 저장하지 않고 `저장`·`취소` 버튼으로 확정하며, `저장`은 `setting_save_complete`, `취소`는 `setting_change_canceled` 토스트를 띄웁니다.

@@ -1149,6 +1149,8 @@
     <string name="ok">OK</string>
     <string name="cancel">キャンセル</string>
     <string name="settings">設定</string>
+    <string name="setting_save_complete">設定を保存しました。</string>
+    <string name="setting_change_canceled">キャンセルしました。</string>
     <string name="location_info_title">位置情報表示</string>
     <string name="location_info_description">GPS情報を利用して位置情報を日記に表示します。</string>
     <string name="location_info_error_message">位置情報を受信できません。</string>
