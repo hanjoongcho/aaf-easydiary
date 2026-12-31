@@ -1131,6 +1131,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="schedule_delete_complete">Zeitplan gelöscht.</string>
     <string name="schedule_select_days_required">Bitte wähle die Tage aus.</string>
     <string name="schedule_description_required">Bitte gib eine Beschreibung des Zeitplans ein.</string>
+    <string name="schedule_remaining_time">Verbleibende Zeit bis zum nächsten Zeitplan: %s</string>
     <string name="permission_confirmation_dialog_title">Genehmigung beantragen</string>
     <string name="permission_confirmation_dialog_message">Für die Verwendung von Easy Diary ist eine Autorisierung erforderlich.</string>
     <string name="google_drive_account_information_title">Verknüpfte Google-Kontoinformationen</string>

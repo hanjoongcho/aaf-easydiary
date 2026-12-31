@@ -1131,6 +1131,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="schedule_delete_complete">Programma eliminato.</string>
     <string name="schedule_select_days_required">Seleziona i giorni.</string>
     <string name="schedule_description_required">Inserisci una descrizione del programma.</string>
+    <string name="schedule_remaining_time">Tempo rimanente fino al prossimo programma: %s</string>
     <string name="permission_confirmation_dialog_title">Richiedi autorizzazione</string>
     <string name="permission_confirmation_dialog_message">È richiesta l\'autorizzazione per utilizzare Easy Diary.</string>
     <string name="google_drive_account_information_title">Informazioni account Google associato</string>
