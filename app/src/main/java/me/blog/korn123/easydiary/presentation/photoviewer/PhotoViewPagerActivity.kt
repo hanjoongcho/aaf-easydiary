@@ -46,8 +46,13 @@ class PhotoViewPagerActivity : EasyDiaryComposeBaseActivity() {
                     initialPosition = uiState.initialPosition,
                     isLoading = uiState.isLoading,
                     onShareClick = { photoUri ->
-                        val filePath = EasyDiaryUtils.getApplicationDataDirectory(this@PhotoViewPagerActivity) + photoUri.getFilePath()
-                        shareFile(File(filePath), photoUri.mimeType ?: MIME_TYPE_JPEG)
+                        if (photoUri.hasPhotoFile()) {
+                            val filePath = EasyDiaryUtils.getApplicationDataDirectory(this@PhotoViewPagerActivity) + photoUri.getFilePath()
+                            shareFile(File(filePath), photoUri.mimeType ?: MIME_TYPE_JPEG)
+                        } else {
+                            // No photo file to hand over (a locked diary or a photo without a path); nothing to share.
+                            makeToast(getString(R.string.photo_view_error_info))
+                        }
                     },
                     onCloseClick = {
                         finishActivityWithTransition()

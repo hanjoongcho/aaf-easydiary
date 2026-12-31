@@ -86,6 +86,11 @@ fun PhotoViewPagerScreen(
             "0 / 0"
         }
 
+    // A locked (encrypted) diary shows a padlock instead of its photos, and a photo without a file has
+    // nothing to share: neither can be handed to FileProvider, which would throw IllegalArgumentException.
+    val currentPhoto = photoUris.getOrNull(pagerState.currentPage)
+    val canShare = !isEncrypt && currentPhoto?.hasPhotoFile() == true
+
     Scaffold(
         topBar = {
             EasyDiaryActionBar(
@@ -107,18 +112,16 @@ fun PhotoViewPagerScreen(
                             )
                         }
                     }
-                    IconButton(
-                        onClick = {
-                            if (pagerState.currentPage in photoUris.indices) {
-                                onShareClick(photoUris[pagerState.currentPage])
-                            }
-                        },
-                    ) {
-                        Icon(
-                            painter = painterResource(id = R.drawable.ic_sharethis_w),
-                            contentDescription = "Share",
-                            tint = Color.White,
-                        )
+                    if (canShare) {
+                        IconButton(
+                            onClick = { currentPhoto?.let(onShareClick) },
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_sharethis_w),
+                                contentDescription = "Share",
+                                tint = Color.White,
+                            )
+                        }
                     }
                     IconButton(
                         onClick = {
