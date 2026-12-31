@@ -8,6 +8,7 @@
     <string name="guide_message">Scrivi o pronuncia il titolo.</string>
     <string name="contents_text_hint">Scrivi o pronuncia i contenuti.</string>
     <string name="delete_photo_confirm_message">Eliminare questa foto?</string>
+    <string name="photo_delete_complete">Foto eliminata.</string>
     <string name="gallery_intent_not_found_message">L\'app Galleria non è installata o è disabilitata.</string>
     <string name="guide_message_2">Scrivi o pronuncia l\'argomento.</string>
     <string name="recognizer_intent_not_found_message">Il modulo di riconoscimento vocale non è installato o è disabilitato.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">Tra vent\'anni sarai più dispiaciuto per le cose che non hai fatto che per quelle che hai fatto. Quindi sciogli gli ormeggi, naviga lontano dal porto sicuro. Cattura i venti dell\'opportunità nelle tue vele. Esplora. Sogna. Scopri. - Mark Twain</string>
     <string name="delete_confirm">Eliminare?</string>
     <string name="delete_complete">Diario eliminato.</string>
+    <string name="diary_save_complete">Diario salvato.</string>
+    <string name="diary_edit_complete">Diario aggiornato.</string>
     <string name="back_pressed_confirm">Hai modifiche non salvate. Vuoi salvare prima di uscire?</string>
     <string name="rate_app">Valuta l\'app</string>
     <string name="guide_message_3">Autorizzazione insufficiente per la funzione richiesta.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">Cronologia</string>
     <string name="postcard_viewer_title">Cartolina del diario</string>
     <string name="postcard_viewer_no_cards_saved">Nessuna cartolina salvata.</string>
+    <string name="postcard_delete_complete">%d cartoline selezionate eliminate.</string>
     <string name="menu_chart">Statistiche</string>
     <string name="menu_timeline">Cronologia</string>
     <string name="post_card">Cartolina del diario</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Nessuna voce usa %1$s. Vuoi eliminarlo?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Questo simbolo è usato da %1$d voci. Le voci restano e vengono mostrate senza simbolo.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Nessuna voce usa questo simbolo. Vuoi eliminarlo?</string>
+    <string name="custom_symbol_delete_complete">Simbolo eliminato.</string>
     <string name="custom_symbol_image_failed">Impossibile aprire l\'immagine. Scegli un\'altra immagine.</string>
     <string name="custom_symbol_crop_title">Ritaglia simbolo</string>
     <string name="custom_symbol_crop_hint">Trascina per spostare e pizzica per ingrandire.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">Dati insufficienti per generare una classifica. È necessario utilizzare almeno 4 simboli nel diario per attivare la classifica.</string>
     <string name="delete_realm_title">Elimina file di backup</string>
     <string name="delete_realm_description">Elimina il file di backup presente in memoria.</string>
+    <string name="backup_file_delete_complete">%d file di backup eliminati.</string>
     <string name="dashboard_title_backup_drive">Cronologia backup di Google Drive</string>
     <string name="dashboard_title_backup_local">Cronologia backup sul dispositivo</string>
     <string name="dashboard_backup_guide_message">Nessuna informazione di backup</string>
@@ -1205,6 +1211,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="total_photo_count">Numero totale di foto</string>
     <string name="delete_unlinked_photo">Elimina foto non collegate</string>
     <string name="delete_unlinked_photo_confirm_message">Vuoi eliminare dalla memoria del dispositivo le foto che non hanno informazioni di collegamento?\nAnche se eliminate dalla memoria del dispositivo, potrebbero esistere ancora su Google Drive o in altri file di backup.</string>
+    <string name="unlinked_photo_delete_complete">%d foto non collegate eliminate.</string>
     <string name="sync_google_calendar_event_title">Sincronizza Google Calendar</string>
     <string name="sync_google_calendar_event_summary">Un diario viene creato automaticamente utilizzando gli eventi di Google Calendar compresi nei 3 mesi precedenti e successivi a oggi. Gli eventi già sincronizzati non verranno creati di nuovo.</string>
     <string name="quick_setting_title">Impostazioni rapide</string>
@@ -1357,6 +1364,7 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="tag_management_delete_title">Elimina tag</string>
     <string name="tag_management_delete_message">Eliminare \'%1$s\'? Verrà rimosso da %2$d voci, le voci stesse restano.</string>
     <string name="tag_management_delete_unused_message">Eliminare \'%1$s\'? Nessuna voce usa questo tag.</string>
+    <string name="tag_delete_complete">Tag eliminato.</string>
     <string name="tag_filter_show_all">Mostra tutti i tag</string>
     <string name="tag_filter_all_title">Tutti i tag</string>
     <string name="tag_filter_all_search_hint">Cerca tag</string>
@@ -1390,6 +1398,8 @@ Salva il file del database, senza le foto allegate, nell\'archivio interno dell\
     <string name="dashboard_dday_add">AGGIUNGI</string>
     <string name="dashboard_dday_title_hint">Inserisci il nome della data obiettivo.</string>
     <string name="dashboard_dday_delete_confirm">Vuoi davvero eliminare il D-Day selezionato?</string>
+    <string name="dday_save_complete">D-Day salvato.</string>
+    <string name="dday_delete_complete">D-Day eliminato.</string>
     <string name="dashboard_dday_show_all">Mostra tutto</string>
     <string name="dashboard_dday_collapse">Comprimi</string>
     <string name="dashboard_daily_symbol_calendar">Calendario</string>

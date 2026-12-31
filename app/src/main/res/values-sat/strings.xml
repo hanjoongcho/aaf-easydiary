@@ -9,6 +9,7 @@
     <string name="guide_message">ᱴᱟᱭᱴᱟᱹᱞ ᱫᱚ ᱴᱟᱭᱤᱯ ᱟᱨ ᱵᱟᱝ ᱢᱮᱱ ᱢᱮ ᱾</string>
     <string name="contents_text_hint">ᱡᱤᱱᱤᱥ ᱫᱚ ᱴᱟᱭᱤᱯ ᱟᱨ ᱵᱟᱝ ᱢᱮᱱ ᱢᱮ ᱾</string>
     <string name="delete_photo_confirm_message">ᱟᱢ ᱥᱟᱹᱨᱤ ᱛᱮ ᱱᱚᱶᱟ ᱯᱷᱚᱴᱚ ᱢᱮᱴᱟᱣ ᱥᱮᱱᱟᱢ ᱠᱟᱱᱟ?</string>
+    <string name="photo_delete_complete">ᱯᱷᱚᱴᱚ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="gallery_intent_not_found_message">ᱜᱮᱞᱨᱭ ᱮᱯ ᱫᱚ ᱵᱟᱝ ᱟᱹᱛᱩᱨ ᱟᱠᱟᱱᱟ ᱟᱨ ᱵᱟᱝ ᱵᱚᱸᱫ ᱠᱟᱱᱟ ᱾</string>
     <string name="guide_message_2">ᱵᱤᱥᱚᱭ ᱠᱚ ᱴᱭᱤᱯ ᱟᱨ ᱵᱟᱝ ᱢᱮᱱ ᱢᱮ ᱾</string>
     <string name="recognizer_intent_not_found_message">ᱵᱷᱟᱥᱚᱬ ᱪᱤᱱᱦᱟᱹᱣ ᱢᱳᱰᱭᱩᱞ ᱵᱟᱝ ᱟᱹᱛᱩᱨ ᱟᱨ ᱵᱟᱝ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ ᱾</string>
@@ -22,6 +23,8 @@
     <string name="sample_diary_4">ᱠᱚᱱᱥᱴᱨᱮᱱᱥ ᱫᱚ ᱠᱨᱤᱮᱴᱤᱵᱷᱤᱴᱭ ᱨᱮᱭᱟᱜ ᱵᱟᱹᱰ ᱵᱟᱝ ᱠᱟᱱᱟ, ᱦᱮᱞᱮ ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱠᱚ ᱦᱚᱴᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱮᱵᱷᱟᱨᱚᱜ ᱠᱟᱱᱟ ᱾ \nᱡᱷᱚᱛᱚ ᱢᱟᱨᱟᱝ ᱠᱟᱹᱢᱤ ᱠᱚ ᱟᱭᱢᱟ ᱵᱟᱫᱷᱟ ᱛᱮ ᱠᱚᱨᱟᱣ ᱠᱟᱱᱟ, ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱡᱟᱭᱜᱟ ᱨᱮ ᱛᱮᱭᱟᱨ ᱟᱠᱱᱟ C\n- ᱨᱤᱯᱨᱮᱡᱮᱱᱴᱮᱴᱤᱵᱷ Kim Bong-Jin</string>
     <string name="delete_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟᱛᱮ ᱢᱮᱴᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="delete_complete">ᱰᱟᱭᱨᱤ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
+    <string name="diary_save_complete">ᱰᱟᱭᱨᱤ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ ᱾</string>
+    <string name="diary_edit_complete">ᱰᱟᱭᱨᱤ ᱥᱟᱯᱲᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="back_pressed_confirm">ᱟᱢᱟᱜ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱠᱚ ᱢᱮᱱᱟᱜᱼᱟ ᱾ ᱪᱟᱞᱟᱜ ᱞᱟᱦᱟ ᱥᱟᱧᱪᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="rate_app">ᱮᱯ ᱨᱮᱴ ᱢᱮ</string>
     <string name="guide_message_3">ᱱᱮᱦᱚᱨ ᱟᱠᱟᱱ ᱯᱷᱤᱪᱟᱨ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱫᱮᱨ ᱯᱟᱹᱨᱢᱤᱥᱟᱱ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾</string>
@@ -46,6 +49,7 @@
     <string name="timeline_title">ᱴᱟᱭᱤᱢᱞᱟᱭᱤᱱ</string>
     <string name="postcard_viewer_title">ᱰᱟᱭᱨᱤ ᱰᱟᱠᱼᱠᱟᱰ</string>
     <string name="postcard_viewer_no_cards_saved">ᱰᱟᱭᱨᱤ ᱰᱟᱠᱼᱠᱟᱰ ᱵᱟᱝ ᱥᱟᱸᱪᱟᱣ ᱟᱠᱟᱱᱟ ᱾</string>
+    <string name="postcard_delete_complete">ᱵᱟᱪᱷᱟᱣᱟᱠᱟᱱ %d ᱰᱟᱠᱼᱠᱟᱰ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="menu_chart">ᱥᱴᱟᱴᱤᱥᱴᱤ ᱠᱚ</string>
     <string name="menu_timeline">ᱴᱟᱭᱤᱢᱞᱟᱭᱤᱱ</string>
     <string name="post_card">ᱰᱟᱭᱨᱤ ᱰᱟᱠᱼᱠᱟᱰ</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">%1$s ᱵᱮᱵᱷᱟᱨ ᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱚᱪᱚᱜ ᱥᱟᱱᱟᱭᱮᱫᱟᱢ?</string>
     <string name="custom_symbol_delete_used_unnamed_message">ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱫᱚ %1$d ᱜᱚᱴᱟᱝ ᱰᱟᱭᱨᱤ ᱨᱮ ᱵᱮᱵᱷᱟᱨ ᱟᱠᱟᱱᱟ ᱾ ᱰᱟᱭᱨᱤ ᱠᱚ ᱛᱟᱦᱮᱸᱱᱟ ᱟᱨ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱝ ᱧᱮᱞᱚᱜᱼᱟ ᱾</string>
     <string name="custom_symbol_delete_unused_unnamed_message">ᱱᱚᱶᱟ ᱪᱤᱱᱦᱟᱹ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱱ ᱰᱟᱭᱨᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱚᱪᱚᱜ ᱥᱟᱱᱟᱭᱮᱫᱟᱢ?</string>
+    <string name="custom_symbol_delete_complete">ᱪᱤᱱᱦᱟᱹ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="custom_symbol_image_failed">ᱪᱤᱛᱟᱹᱨ ᱵᱟᱝ ᱠᱷᱩᱞᱟᱹᱭ ᱞᱮᱱᱟ ᱾ ᱮᱴᱟᱜ ᱪᱤᱛᱟᱹᱨ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
     <string name="custom_symbol_crop_title">ᱪᱤᱱᱦᱟᱹ ᱠᱟᱴ ᱢᱮ</string>
     <string name="custom_symbol_crop_hint">ᱩᱪᱟᱹᱲ ᱞᱟᱹᱜᱤᱫ ᱰᱨᱟᱜᱽ ᱢᱮ ᱟᱨ ᱡᱩᱢ ᱞᱟᱹᱜᱤᱫ ᱯᱤᱸᱪ ᱢᱮ ᱾</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">ᱨᱮᱱᱠᱤᱝ ᱰᱟᱴᱟ ᱠᱚ ᱛᱮᱭᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱯᱚᱨᱭᱟᱯᱼᱛ ᱰᱟᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾ ᱰᱮᱥ ᱵᱚᱰ ᱨᱮᱱᱠᱤᱝ ᱮᱠᱴᱤᱣᱮᱴ ᱞᱟᱹᱜᱤᱫ ᱟᱢ ᱔ ᱪᱤᱱᱦᱟᱹ ᱞᱟᱜᱟᱣ ᱠᱟᱛᱮ ᱰᱟᱭᱨᱤ ᱚᱞ ᱛᱮ ᱦᱩᱭᱟᱢᱟ ᱾</string>
     <string name="delete_realm_title">ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱢᱮᱴᱟᱣ ᱢᱮ</string>
     <string name="delete_realm_description">ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱨᱮ ᱢᱮᱱᱟᱜ ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱠᱚ ᱢᱮᱴᱟᱣ ᱢᱮ ᱾</string>
+    <string name="backup_file_delete_complete">ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ %d ᱜᱚᱴᱟᱝ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="dashboard_title_backup_drive">Google Drive ᱵᱮᱠᱟᱹᱯ ᱦᱤᱛᱟᱹᱞ</string>
     <string name="dashboard_title_backup_local">ᱞᱚᱠᱟᱞ ᱥᱟᱫᱷᱚᱵ ᱵᱮᱠᱟᱹᱯ ᱦᱤᱛᱟᱹᱞ</string>
     <string name="dashboard_backup_guide_message">ᱚᱠᱟ ᱵᱮᱠᱟᱫᱯ ᱵᱤᱵᱨᱚᱬ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ</string>
@@ -1205,6 +1211,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="total_photo_count">ᱢᱩᱴ ᱯᱷᱚᱴᱚ ᱨᱮᱭᱟᱜ ᱮᱞ</string>
     <string name="delete_unlinked_photo">ᱵᱟᱝ ᱞᱤᱝᱠ ᱠᱟᱱ ᱯᱷᱚᱴᱚᱠᱚ</string>
     <string name="delete_unlinked_photo_confirm_message">ᱟᱢ ᱫᱚ ᱟᱢᱟᱜ ᱥᱟᱫᱷᱚᱱ ᱨᱮᱭᱟᱜ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱵᱟᱱ ᱞᱤᱝᱠ ᱛᱮ ᱪᱤᱛᱟᱹᱨ ᱢᱮᱴᱟᱣ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ ?\nᱥᱟᱫᱷᱚᱱ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱦᱚᱸ ᱢᱮᱴᱟᱣ ᱞᱮᱠᱷᱟᱱ, ᱱᱚᱣᱟ ᱫᱚ Google Drive ᱥᱮ ᱥᱟᱫᱷᱚᱱ ᱨᱮ ᱮᱴᱟᱜ ᱵᱚᱠᱚᱯ ᱨᱮᱫᱽ ᱠᱷᱚᱱ ᱵᱟᱭ ᱢᱮᱴᱟᱣᱜᱼᱟ ᱾</string>
+    <string name="unlinked_photo_delete_complete">ᱵᱟᱝ ᱞᱤᱝᱠ ᱠᱟᱱ %d ᱯᱷᱚᱴᱚ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="sync_google_calendar_event_title">Google Calendar ᱟᱹᱭᱩᱨᱢᱤᱫ ᱢᱮ</string>
     <string name="sync_google_calendar_event_summary">ᱢᱤᱫᱴᱟᱹᱝ ᱰᱟᱭᱨᱤ ᱫᱚ Google Calendar ᱨᱮ ᱱᱤᱛᱚᱜ ᱠᱷᱚᱱ ᱓ ᱪᱟᱸᱫᱚ ᱞᱟᱦᱟ ᱟᱨ ᱓ ᱪᱟᱸᱫᱚ ᱛᱟᱭᱚᱢ ᱨᱮᱱᱟᱜ ᱥᱮᱰᱭᱩᱞ ᱵᱮᱵᱷᱟᱨ ᱠᱟᱛᱮ ᱟᱡ ᱛᱮ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾ ᱢᱟᱲᱟᱝ ᱨᱮ ᱟᱹᱭᱩᱨᱢᱤᱫ ᱟᱠᱟᱱ ᱥᱮᱰᱭᱩᱞ ᱫᱚ ᱟᱨ ᱵᱟᱭ ᱛᱮᱭᱟᱨᱚᱜᱼᱟ ᱾</string>
     <string name="quick_setting_title">Quick Settings</string>
@@ -1357,6 +1364,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="tag_management_delete_title">Delete tag</string>
     <string name="tag_management_delete_message">Delete \'%1$s\'? It is removed from %2$d entries, and the entries themselves are kept.</string>
     <string name="tag_management_delete_unused_message">Delete \'%1$s\'? No entry uses this tag.</string>
+    <string name="tag_delete_complete">ᱴᱮᱜᱽ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="tag_filter_show_all">ᱡᱚᱛᱚ ᱴᱮᱜᱽ ᱧᱮᱞ ᱢᱮ</string>
     <string name="tag_filter_all_title">ᱡᱚᱛᱚ ᱴᱮᱜᱽ</string>
     <string name="tag_filter_all_search_hint">ᱴᱮᱜᱽ ᱯᱟᱱᱛᱮ ᱢᱮ</string>
@@ -1390,6 +1398,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="dashboard_dday_add">ᱥᱮᱞᱮᱫ</string>
     <string name="dashboard_dday_title_hint">ᱴᱟᱨᱜᱮᱴ ᱢᱟᱦᱟ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ ᱾</string>
     <string name="dashboard_dday_delete_confirm">ᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱫ D-Day ᱢᱮᱴᱟᱣ ᱥᱮᱱᱟᱢᱟ?</string>
+    <string name="dday_save_complete">D-Day ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ ᱾</string>
+    <string name="dday_delete_complete">D-Day ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="dashboard_dday_show_all">Show all</string>
     <string name="dashboard_dday_collapse">Collapse</string>
     <string name="dashboard_daily_symbol_calendar">ᱠᱮᱞᱮᱱᱰᱚᱨ</string>

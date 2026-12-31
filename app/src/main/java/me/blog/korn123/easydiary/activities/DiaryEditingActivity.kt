@@ -111,6 +111,7 @@ class DiaryEditingActivity : BaseDiaryEditingActivity() {
                 // The widget row of this entry draws its title, body, date and symbol, so the widget is asked to
                 // redraw after the edit is written (issue #440).
                 DiaryMainWidget.requestUpdate(this@DiaryEditingActivity)
+                makeToast(getString(R.string.diary_edit_complete))
                 isDiarySaved = true
                 clearDraftAfterSave(diarySequence)
                 TransitionHelper.finishActivityWithTransition(this@DiaryEditingActivity)

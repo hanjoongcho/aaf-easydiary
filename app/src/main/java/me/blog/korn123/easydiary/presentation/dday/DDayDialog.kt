@@ -33,6 +33,7 @@ import me.blog.korn123.easydiary.domain.model.DDay
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dDayRepository
 import me.blog.korn123.easydiary.extensions.findActivity
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.toast
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
@@ -163,6 +164,7 @@ fun DDayDialog(
                         else ->
                             coroutineScope.launch {
                                 dDayRepository.updateDDay(temporaryDDay.copy(title = title, targetTimeStamp = targetTimeStamp))
+                                context.makeToast(context.getString(R.string.dday_save_complete))
                                 onChanged()
                             }
                     }
@@ -255,6 +257,7 @@ fun DDayDialog(
                         showDeleteConfirmation = false
                         coroutineScope.launch {
                             dDayRepository.deleteDDay(storedDDay)
+                            context.makeToast(context.getString(R.string.dday_delete_complete))
                             onChanged()
                         }
                     },

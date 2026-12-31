@@ -8,6 +8,7 @@
     <string name="guide_message">Tippe oder sprich den Titel.</string>
     <string name="contents_text_hint">Tippe oder sprich den Inhalt.</string>
     <string name="delete_photo_confirm_message">Bist du sicher, dass du dieses Foto löschen willst?</string>
+    <string name="photo_delete_complete">Foto gelöscht.</string>
     <string name="gallery_intent_not_found_message">Die Galerie-App ist nicht installiert oder ist deaktiviert.</string>
     <string name="guide_message_2">Tippe oder sage den Suchbegriff.</string>
     <string name="recognizer_intent_not_found_message">Das Spracherkennungs-Modul ist nicht installiert oder ist deaktiviert.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">Beschränkungen haben keine Kreativität, aber Kreativität wird ausgeübt, um Beschränkungen zu überwinden. Jede großartige Arbeit oder kreative Lösung war eine Menge Zeitbeschränkungen, physische Einschränkungen und Ressourcenbeschränkungen. Was auch immer es ist, Kreativität wird in einer schwierigen und eingeschränkten Umgebung geboren. - 김봉진 대표, ‘배민다움’에서</string>
     <string name="delete_confirm">Bist du sicher, dass du dies löschen willst?</string>
     <string name="delete_complete">Tagebuch gelöscht.</string>
+    <string name="diary_save_complete">Tagebuch gespeichert.</string>
+    <string name="diary_edit_complete">Tagebuch aktualisiert.</string>
     <string name="back_pressed_confirm">Es gibt ungespeicherte Änderungen. Möchten Sie vor dem Verlassen speichern?</string>
     <string name="rate_app">App bewerten</string>
     <string name="guide_message_3">Fehlende Berechtigung für das angeforderte Feature.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">Zeitleiste</string>
     <string name="postcard_viewer_title">Tagebuch-Postkarten</string>
     <string name="postcard_viewer_no_cards_saved">Keine gespeicherten Postkarten vorhanden.</string>
+    <string name="postcard_delete_complete">%d ausgewählte Postkarten gelöscht.</string>
     <string name="menu_chart">Statistik</string>
     <string name="menu_timeline">Zeitleiste</string>
     <string name="post_card">Tagebuch-Postkarten</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Kein Eintrag verwendet %1$s. Möchtest du es löschen?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Dieses Symbol wird von %1$d Einträgen verwendet. Die Einträge bleiben erhalten und werden ohne Symbol angezeigt.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Kein Eintrag verwendet dieses Symbol. Möchtest du es löschen?</string>
+    <string name="custom_symbol_delete_complete">Symbol gelöscht.</string>
     <string name="custom_symbol_image_failed">Das Bild konnte nicht geöffnet werden. Bitte wähle ein anderes Bild.</string>
     <string name="custom_symbol_crop_title">Symbol zuschneiden</string>
     <string name="custom_symbol_crop_hint">Zum Verschieben ziehen, zum Zoomen zwei Finger verwenden.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">Es gibt nicht genügend Daten, um Ranglistendaten zu generieren. Sie müssen ein Tagebuch mit mindestens 4 Symbolen schreiben, um das Dashboard-Ranking zu aktivieren.</string>
     <string name="delete_realm_title">Sicherungsdatei löschen</string>
     <string name="delete_realm_description">Löschen Sie die im Speicher gespeicherte Sicherungsdatei.</string>
+    <string name="backup_file_delete_complete">%d Sicherungsdateien gelöscht.</string>
     <string name="dashboard_title_backup_drive">Google Drive-Sicherungsverlauf</string>
     <string name="dashboard_title_backup_local">Sicherungshistorie für lokale Geräte</string>
     <string name="dashboard_backup_guide_message">Keine Sicherungsinformationen</string>
@@ -1205,6 +1211,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="total_photo_count">Gesamtanzahl der Fotos</string>
     <string name="delete_unlinked_photo">Unverknüpfte Fotos löschen</string>
     <string name="delete_unlinked_photo_confirm_message">Möchtest du Fotos ohne Verknüpfungsinformationen aus dem Gerätespeicher löschen?\nAuch wenn sie aus dem Gerätespeicher gelöscht werden, sind sie möglicherweise noch in Google Drive oder anderen Backup-Dateien vorhanden.</string>
+    <string name="unlinked_photo_delete_complete">%d unverknüpfte Fotos gelöscht.</string>
     <string name="sync_google_calendar_event_title">Google Kalender synchronisieren</string>
     <string name="sync_google_calendar_event_summary">Ein Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt, die innerhalb von 3 Monaten vor und nach heute liegen. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
     <string name="quick_setting_title">Schnell-Einstellungen</string>
@@ -1357,6 +1364,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="tag_management_delete_title">Tag löschen</string>
     <string name="tag_management_delete_message">\'%1$s\' löschen? Der Tag wird aus %2$d Einträgen entfernt, die Einträge selbst bleiben erhalten.</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' löschen? Kein Eintrag verwendet diesen Tag.</string>
+    <string name="tag_delete_complete">Tag gelöscht.</string>
     <string name="tag_filter_show_all">Alle Tags anzeigen</string>
     <string name="tag_filter_all_title">Alle Tags</string>
     <string name="tag_filter_all_search_hint">Tags durchsuchen</string>
@@ -1390,6 +1398,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="dashboard_dday_add">HINZUFÜGEN</string>
     <string name="dashboard_dday_title_hint">Geben Sie den Namen des Zieldatums ein.</string>
     <string name="dashboard_dday_delete_confirm">Möchten Sie den ausgewählten D-Day wirklich löschen?</string>
+    <string name="dday_save_complete">D-Day gespeichert.</string>
+    <string name="dday_delete_complete">D-Day gelöscht.</string>
     <string name="dashboard_dday_show_all">Alle anzeigen</string>
     <string name="dashboard_dday_collapse">Einklappen</string>
     <string name="dashboard_daily_symbol_calendar">Kalender</string>

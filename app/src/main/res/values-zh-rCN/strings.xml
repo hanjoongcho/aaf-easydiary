@@ -8,6 +8,7 @@
     <string name="guide_message">输入或说出标题</string>
     <string name="contents_text_hint">输入或说出内容</string>
     <string name="delete_photo_confirm_message">你确定要删除这张照片吗？</string>
+    <string name="photo_delete_complete">照片已删除。</string>
     <string name="gallery_intent_not_found_message">Gallery还没有下载或者安装</string>
     <string name="guide_message_2">输入或说出内容</string>
     <string name="recognizer_intent_not_found_message">语音识别模块没有下载或无法使用</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">约束不是创造力的障碍，而是通过创造力克服约束。\n所有伟大的作品或创造性的解决方案都是受到时间，物理和资源的限制的。创造力是在有限的环境中诞生的。\n——金凤瑾</string>
     <string name="delete_confirm">你确定删除吗？</string>
     <string name="delete_complete">日记已删除。</string>
+    <string name="diary_save_complete">日记已保存。</string>
+    <string name="diary_edit_complete">日记已更新。</string>
     <string name="back_pressed_confirm">有尚未保存的更改。要在离开前保存吗？</string>
     <string name="rate_app">给个评分吧</string>
     <string name="guide_message_3">对请求功能的权限不足。</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">时间线</string>
     <string name="postcard_viewer_title">日记卡</string>
     <string name="postcard_viewer_no_cards_saved">没有已存的日记卡</string>
+    <string name="postcard_delete_complete">已删除 %d 张所选日记卡。</string>
     <string name="menu_chart">统计</string>
     <string name="menu_timeline">时间线</string>
     <string name="post_card">日记卡</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">没有日记使用 %1$s。要删除吗?</string>
     <string name="custom_symbol_delete_used_unnamed_message">此符号已被 %1$d 篇日记使用。日记会保留，只显示为没有符号。</string>
     <string name="custom_symbol_delete_unused_unnamed_message">没有日记使用此符号。要删除吗?</string>
+    <string name="custom_symbol_delete_complete">符号已删除。</string>
     <string name="custom_symbol_image_failed">无法打开图片。请选择其他图片。</string>
     <string name="custom_symbol_crop_title">裁剪符号</string>
     <string name="custom_symbol_crop_hint">拖动可移动，双指可缩放。</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">没有足够的数据来生成排名数据。你需要至少写4个使用符号的日记来激活排名</string>
     <string name="delete_realm_title">删除备份文件</string>
     <string name="delete_realm_description">删除存储中的备份文件</string>
+    <string name="backup_file_delete_complete">已删除 %d 个备份文件。</string>
     <string name="dashboard_title_backup_drive">Google Drive备份记录</string>
     <string name="dashboard_title_backup_local">本地设备备份记录</string>
     <string name="dashboard_backup_guide_message">没有备份信息</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">总照片数</string>
     <string name="delete_unlinked_photo">删除未链接的照片</string>
     <string name="delete_unlinked_photo_confirm_message">您是否希望从设备存储中删除没有链接信息的照片？即使从设备存储中删除，这些照片也不会从Google Drive或设备上的单独备份文件中删除。</string>
+    <string name="unlinked_photo_delete_complete">已删除 %d 张未链接的照片。</string>
     <string name="sync_google_calendar_event_title">同步 Google 日历</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日历中今天前后 3 个月内的日程自动创建日记。已经同步过的日程将不会重复创建。</string>
     <string name="quick_setting_title">快速设置</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">删除标签</string>
     <string name="tag_management_delete_message">删除“%1$s”？它会从 %2$d 篇日记中移除，日记本身会保留。</string>
     <string name="tag_management_delete_unused_message">删除“%1$s”？没有日记使用这个标签。</string>
+    <string name="tag_delete_complete">标签已删除。</string>
     <string name="tag_filter_show_all">显示全部标签</string>
     <string name="tag_filter_all_title">全部标签</string>
     <string name="tag_filter_all_search_hint">搜索标签</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">添加</string>
     <string name="dashboard_dday_title_hint">请输入目标日期的名称。</string>
     <string name="dashboard_dday_delete_confirm">确定要删除所选 D-Day 吗？</string>
+    <string name="dday_save_complete">D-Day 已保存。</string>
+    <string name="dday_delete_complete">D-Day 已删除。</string>
     <string name="dashboard_dday_show_all">显示全部</string>
     <string name="dashboard_dday_collapse">收起</string>
     <string name="dashboard_daily_symbol_calendar">日历</string>

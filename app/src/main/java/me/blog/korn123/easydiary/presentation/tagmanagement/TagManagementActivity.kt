@@ -4,9 +4,12 @@ import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import me.blog.korn123.easydiary.R
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.presentation.base.EasyDiaryComposeBaseActivity
 import me.blog.korn123.easydiary.presentation.tagmanagement.components.TagManagementScreen
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -37,6 +40,13 @@ class TagManagementActivity : EasyDiaryComposeBaseActivity() {
         setContent {
             AppTheme {
                 val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+                LaunchedEffect(uiState.toastMessageRes) {
+                    uiState.toastMessageRes?.let { messageRes ->
+                        makeToast(getString(messageRes))
+                        viewModel.clearToastMessage()
+                    }
+                }
 
                 TagManagementScreen(
                     uiState = uiState,

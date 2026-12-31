@@ -8,6 +8,7 @@
     <string name="guide_message">打字或說出標題</string>
     <string name="contents_text_hint">打字或說出內容</string>
     <string name="delete_photo_confirm_message">您確定要刪除這張照片嗎？</string>
+    <string name="photo_delete_complete">相片已刪除。</string>
     <string name="gallery_intent_not_found_message">相簿程式未安裝或已停用</string>
     <string name="guide_message_2">輸入或說出主題</string>
     <string name="recognizer_intent_not_found_message">語音輸入模組未安裝或已停用</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">限制不是創造力的阻礙，創造力是用來克服限制的。 所有傑作或有創意的方案都有很多時間限制、物理限制、以及資源限制。 創造力是在充滿限制的環境中誕生的。 — 金奉珍</string>
     <string name="delete_confirm">您確定要刪除嗎？</string>
     <string name="delete_complete">日記已刪除。</string>
+    <string name="diary_save_complete">日記已儲存。</string>
+    <string name="diary_edit_complete">日記已更新。</string>
     <string name="back_pressed_confirm">有尚未儲存的變更。要在離開前儲存嗎？</string>
     <string name="rate_app">為我們評分</string>
     <string name="guide_message_3">對要求的功能權限不足</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">時間軸</string>
     <string name="postcard_viewer_title">Diary Postcard</string>
     <string name="postcard_viewer_no_cards_saved">No saved diary post card.</string>
+    <string name="postcard_delete_complete">已刪除 %d 張所選日記明信片。</string>
     <string name="menu_chart">統計</string>
     <string name="menu_timeline">時間軸</string>
     <string name="post_card">Diary Postcard</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">沒有日記使用 %1$s。要刪除嗎?</string>
     <string name="custom_symbol_delete_used_unnamed_message">此符號已被 %1$d 則日記使用。日記會保留，只會顯示為沒有符號。</string>
     <string name="custom_symbol_delete_unused_unnamed_message">沒有日記使用此符號。要刪除嗎?</string>
+    <string name="custom_symbol_delete_complete">符號已刪除。</string>
     <string name="custom_symbol_image_failed">無法開啟圖片。請選擇其他圖片。</string>
     <string name="custom_symbol_crop_title">裁切符號</string>
     <string name="custom_symbol_crop_hint">拖曳可移動，雙指可縮放。</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">There is not enough data to generate ranking data. You need to write a diary using at least 4 symbols to activate dash board ranking.</string>
     <string name="delete_realm_title">刪除備份文件</string>
     <string name="delete_realm_description">刪除儲存空間中的備份檔案</string>
+    <string name="backup_file_delete_complete">已刪除 %d 個備份檔案。</string>
     <string name="dashboard_title_backup_drive">Google Drive備份歷程</string>
     <string name="dashboard_title_backup_local">本地裝置備份歷程</string>
     <string name="dashboard_backup_guide_message">沒有備份資訊</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">總相片數</string>
     <string name="delete_unlinked_photo">刪除未連結的相片</string>
     <string name="delete_unlinked_photo_confirm_message">您是否希望從裝置儲存空間中刪除沒有連結資訊的相片？\n即使從裝置儲存空間中刪除，這些相片也不會從 Google Drive 或裝置上的其他備份檔案中刪除。</string>
+    <string name="unlinked_photo_delete_complete">已刪除 %d 張未連結的相片。</string>
     <string name="sync_google_calendar_event_title">同步 Google 日曆</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日曆中今天前後 3 個月內的行程自動建立日記。已經同步過的行程將不會重複建立。</string>
     <string name="quick_setting_title">快速設定</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">刪除標籤</string>
     <string name="tag_management_delete_message">刪除「%1$s」？它會從 %2$d 篇日記中移除，日記本身會保留。</string>
     <string name="tag_management_delete_unused_message">刪除「%1$s」？沒有日記使用這個標籤。</string>
+    <string name="tag_delete_complete">標籤已刪除。</string>
     <string name="tag_filter_show_all">顯示所有標籤</string>
     <string name="tag_filter_all_title">所有標籤</string>
     <string name="tag_filter_all_search_hint">搜尋標籤</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">新增</string>
     <string name="dashboard_dday_title_hint">請輸入目標日期的名稱。</string>
     <string name="dashboard_dday_delete_confirm">確定要刪除所選 D-Day 嗎？</string>
+    <string name="dday_save_complete">D-Day 已儲存。</string>
+    <string name="dday_delete_complete">D-Day 已刪除。</string>
     <string name="dashboard_dday_show_all">顯示全部</string>
     <string name="dashboard_dday_collapse">收合</string>
     <string name="dashboard_daily_symbol_calendar">日曆</string>

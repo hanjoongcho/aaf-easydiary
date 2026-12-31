@@ -1478,6 +1478,7 @@ abstract class BaseDiaryEditingActivity : EasyDiaryActivity() {
                     .removeView(photoView)
                 initBottomToolbar()
                 onEditorStateChanged()
+                makeToast(getString(R.string.photo_delete_complete))
             },
             { _, _ -> },
             DialogMode.INFO,

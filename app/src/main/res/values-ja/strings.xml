@@ -8,6 +8,7 @@
     <string name="guide_message">タイトルを入力するか、話してください。</string>
     <string name="contents_text_hint">内容を入力するか、話してください。</string>
     <string name="delete_photo_confirm_message">この写真を削除しますか？</string>
+    <string name="photo_delete_complete">写真を削除しました。</string>
     <string name="gallery_intent_not_found_message">ギャラリーアプリがインストールされていないか、無効になっています。</string>
     <string name="guide_message_2">検索ワードを入力するか、話してください。</string>
     <string name="recognizer_intent_not_found_message">音声認識モジュールがインストールされていないか、無効になっています。</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">制約が創造性を閉じ込めるのではなく、制約を克服するために、創造性が発揮される.\nすべての偉大な作品や創造的な解決策は、時間的な制約、物理的な制約、資源の制約がすごく多かったものだった。\n何にせよ困難制約された環境で、創造性が生まれたりする.\n- ギムボンジン代表, ‘ベミンらしさ’</string>
     <string name="delete_confirm">削除しますか？</string>
     <string name="delete_complete">日記を削除しました。</string>
+    <string name="diary_save_complete">日記を保存しました。</string>
+    <string name="diary_edit_complete">日記を更新しました。</string>
     <string name="back_pressed_confirm">保存されていない変更があります。保存してから終了しますか？</string>
     <string name="rate_app">アプリを評価する</string>
     <string name="guide_message_3">リクエスト操作の権限がありません。</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">タイムライン</string>
     <string name="postcard_viewer_title">日記郵便はがき</string>
     <string name="postcard_viewer_no_cards_saved">保存された日記のポストカードがありません。</string>
+    <string name="postcard_delete_complete">選択した%d枚のポストカードを削除しました。</string>
     <string name="menu_chart">統計</string>
     <string name="menu_timeline">タイムライン</string>
     <string name="post_card">日記郵便はがき</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">%1$s を使っている日記はありません。削除しますか?</string>
     <string name="custom_symbol_delete_used_unnamed_message">このシンボルは %1$d 件の日記で使われています。日記は残り、シンボルだけが表示されなくなります。</string>
     <string name="custom_symbol_delete_unused_unnamed_message">このシンボルを使っている日記はありません。削除しますか?</string>
+    <string name="custom_symbol_delete_complete">シンボルを削除しました。</string>
     <string name="custom_symbol_image_failed">画像を開けませんでした。別の画像を選んでください。</string>
     <string name="custom_symbol_crop_title">シンボルを切り抜く</string>
     <string name="custom_symbol_crop_hint">ドラッグで移動、ピンチで拡大します。</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">ランキングデータを生成するための十分なデータがありません。ランキングが有効になるには、4種類以上のシンボルを使用して日記を作成する必要があります。</string>
     <string name="delete_realm_title">バックアップファイルを削除</string>
     <string name="delete_realm_description">ストレージに保存されているバックアップファイルを削除します。</string>
+    <string name="backup_file_delete_complete">バックアップファイルを%d個削除しました。</string>
     <string name="dashboard_title_backup_drive">Googleドライブのバックアップ履歴</string>
     <string name="dashboard_title_backup_local">ローカルデバイスのバックアップ履歴</string>
     <string name="dashboard_backup_guide_message">バックアップ情報なし</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">全体添付写真数</string>
     <string name="delete_unlinked_photo">リンク情報のない添付写真を削除</string>
     <string name="delete_unlinked_photo_confirm_message">リンク情報のない写真をデバイスストレージから削除しますか？\nデバイスストレージから削除されても、Googleドライブまたは個別にバックアップされたファイルからは削除されません。</string>
+    <string name="unlinked_photo_delete_complete">リンク情報のない写真を%d枚削除しました。</string>
     <string name="sync_google_calendar_event_title">Googleカレンダーの同期</string>
     <string name="sync_google_calendar_event_summary">Googleカレンダーの今日から前後3か月間の予定をもとに、日記を自動的に作成します。すでに同期済みの予定は重複して作成されません。</string>
     <string name="quick_setting_title">クイック設定</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">タグを削除</string>
     <string name="tag_management_delete_message">\'%1$s\' を削除しますか？%2$d件の日記からこのタグが外れ、日記そのものは残ります。</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' を削除しますか？このタグを使っている日記はありません。</string>
+    <string name="tag_delete_complete">タグを削除しました。</string>
     <string name="tag_filter_show_all">すべてのタグを表示</string>
     <string name="tag_filter_all_title">すべてのタグ</string>
     <string name="tag_filter_all_search_hint">タグを検索</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">追加</string>
     <string name="dashboard_dday_title_hint">目標日の名前を入力してください。</string>
     <string name="dashboard_dday_delete_confirm">選択したD-Dayを削除しますか？</string>
+    <string name="dday_save_complete">D-Dayを保存しました。</string>
+    <string name="dday_delete_complete">D-Dayを削除しました。</string>
     <string name="dashboard_dday_show_all">すべて表示</string>
     <string name="dashboard_dday_collapse">折りたたむ</string>
     <string name="dashboard_daily_symbol_calendar">カレンダー</string>

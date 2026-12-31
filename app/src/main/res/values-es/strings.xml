@@ -8,6 +8,7 @@
     <string name="guide_message">Escriba o dicte el título.</string>
     <string name="contents_text_hint">Escriba o dicte el contenido.</string>
     <string name="delete_photo_confirm_message">¿Estás seguro de que quieres eliminar esta foto?</string>
+    <string name="photo_delete_complete">Foto eliminada.</string>
     <string name="gallery_intent_not_found_message">La aplicación Galería no está instalada o está deshabilitada.</string>
     <string name="guide_message_2">Escriba o dicte el tema.</string>
     <string name="recognizer_intent_not_found_message">La función de reconocimiento de voz no está instalado o está desactivado.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">Las limitaciones no son una barrera para la creatividad, pero la creatividad se utiliza para superarlas. \nTodas las grandes obras o soluciones creativas son aquellas que tienen muchas limitaciones de tiempo, limitaciones físicas y limitaciones de recursos. La creatividad nace en un entorno restringido. \n- Representante Kim Bong-Jin</string>
     <string name="delete_confirm">¿Estás seguro de que quieres eliminar?</string>
     <string name="delete_complete">Diario eliminado.</string>
+    <string name="diary_save_complete">Diario guardado.</string>
+    <string name="diary_edit_complete">Diario actualizado.</string>
     <string name="back_pressed_confirm">Tienes cambios sin guardar. ¿Quieres guardar antes de salir?</string>
     <string name="rate_app">Calificar aplicacion</string>
     <string name="guide_message_3">Permiso insuficiente para la función de solicitud.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">Cronología</string>
     <string name="postcard_viewer_title">Postal del diario</string>
     <string name="postcard_viewer_no_cards_saved">No hay postal guardada en el diario.</string>
+    <string name="postcard_delete_complete">Se eliminaron %d postales seleccionadas.</string>
     <string name="menu_chart">Estadísticas</string>
     <string name="menu_timeline">Cronología</string>
     <string name="post_card">Postal del diario</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Ninguna entrada usa %1$s. ¿Quieres eliminarlo?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Este símbolo se usa en %1$d entradas. Las entradas se conservan y se muestran sin símbolo.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Ninguna entrada usa este símbolo. ¿Quieres eliminarlo?</string>
+    <string name="custom_symbol_delete_complete">Símbolo eliminado.</string>
     <string name="custom_symbol_image_failed">No se pudo abrir la imagen. Elige otra imagen.</string>
     <string name="custom_symbol_crop_title">Recortar símbolo</string>
     <string name="custom_symbol_crop_hint">Arrastra para mover y pellizca para ampliar.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">No hay datos suficientes para generar datos de clasificación. Debe escribir un diario con al menos 4 símbolos para activar la clasificación del tablero.</string>
     <string name="delete_realm_title">Eliminar archivo de respaldo</string>
     <string name="delete_realm_description">Elimina el archivo de respaldo almacenado en el almacenamiento.</string>
+    <string name="backup_file_delete_complete">Se eliminaron %d archivos de respaldo.</string>
     <string name="dashboard_title_backup_drive">Historial de copias de seguridad de Google Drive</string>
     <string name="dashboard_title_backup_local">Historial de copias de seguridad del dispositivo local</string>
     <string name="dashboard_backup_guide_message">Sin información de respaldo</string>
@@ -1205,6 +1211,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="total_photo_count">Número total de fotos</string>
     <string name="delete_unlinked_photo">Eliminar fotos no vinculadas</string>
     <string name="delete_unlinked_photo_confirm_message">¿Desea eliminar del almacenamiento del dispositivo las fotos que no tienen información de enlace?\nAunque se eliminen del almacenamiento del dispositivo, es posible que sigan existiendo en Google Drive u otros archivos de copia de seguridad.</string>
+    <string name="unlinked_photo_delete_complete">Se eliminaron %d fotos no vinculadas.</string>
     <string name="sync_google_calendar_event_title">Sincronizar Google Calendar</string>
     <string name="sync_google_calendar_event_summary">Se crea automáticamente un diario utilizando los eventos de Google Calendar dentro de los 3 meses anteriores y posteriores a hoy. Los eventos ya sincronizados no se crearán de nuevo.</string>
     <string name="quick_setting_title">Configuración rápida</string>
@@ -1357,6 +1364,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="tag_management_delete_title">Eliminar etiqueta</string>
     <string name="tag_management_delete_message">¿Eliminar \'%1$s\'? Se quitará de %2$d entradas y las entradas se mantendrán.</string>
     <string name="tag_management_delete_unused_message">¿Eliminar \'%1$s\'? Ninguna entrada usa esta etiqueta.</string>
+    <string name="tag_delete_complete">Etiqueta eliminada.</string>
     <string name="tag_filter_show_all">Mostrar todas las etiquetas</string>
     <string name="tag_filter_all_title">Todas las etiquetas</string>
     <string name="tag_filter_all_search_hint">Buscar etiquetas</string>
@@ -1390,6 +1398,8 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="dashboard_dday_add">AÑADIR</string>
     <string name="dashboard_dday_title_hint">Introduce el nombre de la fecha objetivo.</string>
     <string name="dashboard_dday_delete_confirm">¿Seguro que quieres eliminar el D-Day seleccionado?</string>
+    <string name="dday_save_complete">D-Day guardado.</string>
+    <string name="dday_delete_complete">D-Day eliminado.</string>
     <string name="dashboard_dday_show_all">Mostrar todo</string>
     <string name="dashboard_dday_collapse">Contraer</string>
     <string name="dashboard_daily_symbol_calendar">Calendario</string>

@@ -8,6 +8,7 @@
     <string name="guide_message">शीर्षक टाइप करें या बोलें।</string>
     <string name="contents_text_hint">सामग्री टाइप या बोलें।</string>
     <string name="delete_photo_confirm_message">क्या आप निश्चित हैं कि आप इस फ़ोटो को हटाना चाहते हैं?</string>
+    <string name="photo_delete_complete">फ़ोटो हटा दी गई।</string>
     <string name="gallery_intent_not_found_message">गैलरी एप्लिकेशन इंस्टॉल नहीं है या अक्षम है।</string>
     <string name="guide_message_2">विषय लिखें या बोलें।</string>
     <string name="recognizer_intent_not_found_message">वाक् पहचान मॉड्यूल स्थापित नहीं है या अक्षम है।</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">बाधाएं रचनात्मकता के लिए बाधा नहीं हैं, लेकिन बाधाओं को दूर करने के लिए रचनात्मकता का उपयोग किया जाता है। &lt; \ n सभी महान कार्य या रचनात्मक समाधान वे होते हैं जिनमें बहुत समय की कमी, शारीरिक बाधाएँ और अन्य बाधाएँ होती हैं। &lt;। रचनात्मकता एक विवश वातावरण में पैदा होती है। &lt; \ n- प्रतिनिधि किम बोंग-जिन</string>
     <string name="delete_confirm">क्या आप पक्का इसे हटाना चाहते हैं?</string>
     <string name="delete_complete">डायरी हटा दी गई।</string>
+    <string name="diary_save_complete">डायरी सहेजी गई।</string>
+    <string name="diary_edit_complete">डायरी अपडेट की गई।</string>
     <string name="back_pressed_confirm">आपके पास सहेजे नहीं गए बदलाव हैं। क्या आप बाहर निकलने से पहले सहेजना चाहते हैं?</string>
     <string name="rate_app">एप्लिकेशन का मूल्यांकन करें</string>
     <string name="guide_message_3">अनुरोध सुविधा के लिए अपर्याप्त अनुमति।</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">समय</string>
     <string name="postcard_viewer_title">डायरी पोस्टकार्ड</string>
     <string name="postcard_viewer_no_cards_saved">कोई सहेजी गई डायरी पोस्ट कार्ड नहीं।</string>
+    <string name="postcard_delete_complete">चयनित %d पोस्टकार्ड हटा दिए गए।</string>
     <string name="menu_chart">आंकड़े</string>
     <string name="menu_timeline">समय</string>
     <string name="post_card">डायरी पोस्टकार्ड</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">कोई भी प्रविष्टि %1$s का उपयोग नहीं करती। क्या आप इसे हटाना चाहते हैं?</string>
     <string name="custom_symbol_delete_used_unnamed_message">यह प्रतीक %1$d प्रविष्टियों में उपयोग होता है। प्रविष्टियाँ बनी रहेंगी और बिना प्रतीक के दिखाई देंगी।</string>
     <string name="custom_symbol_delete_unused_unnamed_message">कोई भी प्रविष्टि इस प्रतीक का उपयोग नहीं करती। क्या आप इसे हटाना चाहते हैं?</string>
+    <string name="custom_symbol_delete_complete">प्रतीक हटा दिया गया।</string>
     <string name="custom_symbol_image_failed">चित्र खोला नहीं जा सका। कृपया दूसरा चित्र चुनें।</string>
     <string name="custom_symbol_crop_title">प्रतीक क्रॉप करें</string>
     <string name="custom_symbol_crop_hint">स्थानांतरित करने के लिए खींचें और ज़ूम करने के लिए पिंच करें।</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">रैंकिंग डेटा उत्पन्न करने के लिए पर्याप्त डेटा नहीं है। डैश बोर्ड रैंकिंग को सक्रिय करने के लिए आपको कम से कम 4 प्रतीकों का उपयोग करके एक डायरी लिखने की आवश्यकता है।</string>
     <string name="delete_realm_title">बैकअप फ़ाइल हटाएँ</string>
     <string name="delete_realm_description">स्टोरेज में रखी बैकअप फाइल को डिलीट कर दें।</string>
+    <string name="backup_file_delete_complete">%d बैकअप फ़ाइलें हटा दी गईं।</string>
     <string name="dashboard_title_backup_drive">Google ड्राइव बैकअप इतिहास</string>
     <string name="dashboard_title_backup_local">स्थानीय डिवाइस बैकअप इतिहास</string>
     <string name="dashboard_backup_guide_message">कोई बैकअप जानकारी नहीं</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">कुल फ़ोटो की संख्या</string>
     <string name="delete_unlinked_photo">अनलिंक की गई फ़ोटो हटाएँ</string>
     <string name="delete_unlinked_photo_confirm_message">क्या आप डिवाइस स्टोरेज से लिंक जानकारी के बिना फ़ोटो हटाना चाहते हैं?\nभले ही इसे डिवाइस स्टोरेज से हटा दिया गया हो, फिर भी इसे Google ड्राइव से हटाया नहीं जाता है या डिवाइस पर अलग से फ़ाइलों का बैकअप नहीं लिया जाता है।</string>
+    <string name="unlinked_photo_delete_complete">%d अनलिंक की गई फ़ोटो हटा दी गईं।</string>
     <string name="sync_google_calendar_event_title">Google कैलेंडर सिंक करें</string>
     <string name="sync_google_calendar_event_summary">Google कैलेंडर में आज से 3 महीने पहले और बाद के शेड्यूल का उपयोग करके एक डायरी स्वचालित रूप से बनाई जाती है। पहले से सिंक्रनाइज़ किए गए शेड्यूल दोबारा नहीं बनाए जाएंगे।</string>
     <string name="quick_setting_title">क्विक सेटिंग्स</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">टैग हटाएँ</string>
     <string name="tag_management_delete_message">\'%1$s\' हटाएँ? यह %2$d प्रविष्टियों से हट जाएगा, प्रविष्टियाँ स्वयं बनी रहेंगी।</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' हटाएँ? कोई प्रविष्टि इस टैग का उपयोग नहीं करती।</string>
+    <string name="tag_delete_complete">टैग हटा दिया गया।</string>
     <string name="tag_filter_show_all">सभी टैग दिखाएँ</string>
     <string name="tag_filter_all_title">सभी टैग</string>
     <string name="tag_filter_all_search_hint">टैग खोजें</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">जोड़ें</string>
     <string name="dashboard_dday_title_hint">लक्ष्य तिथि का नाम दर्ज करें।</string>
     <string name="dashboard_dday_delete_confirm">क्या आप वाकई चयनित D-Day को हटाना चाहते हैं?</string>
+    <string name="dday_save_complete">D-Day सहेजा गया।</string>
+    <string name="dday_delete_complete">D-Day हटा दिया गया।</string>
     <string name="dashboard_dday_show_all">सभी दिखाएँ</string>
     <string name="dashboard_dday_collapse">छोटा करें</string>
     <string name="dashboard_daily_symbol_calendar">कैलेंडर</string>

@@ -8,6 +8,7 @@
     <string name="guide_message">제목을 입력하거나 말하세요.</string>
     <string name="contents_text_hint">내용을 입력하거나 말하세요.</string>
     <string name="delete_photo_confirm_message">해당 사진을 삭제할까요?</string>
+    <string name="photo_delete_complete">사진을 삭제했습니다.</string>
     <string name="gallery_intent_not_found_message">갤러리 앱이 설치되지 않았거나 비활성화 상태입니다.</string>
     <string name="guide_message_2">검색어를 입력하거나 말하세요.</string>
     <string name="recognizer_intent_not_found_message">음성인식 모듈이 설치되지 않았거나 비활성화 상태입니다.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">제약이 창의성을 가두는 게 아니라, 제약을 극복하기 위해 창의성이 발휘된다.\n모든 위대한 작품이나 창의적인 솔루션은 시간적인 제약, 물리적인 제약, 자원의 제약들이 엄청 많았던 것들이었다.\n뭐가 됐든 어렵고 제약된 환경에서 창의성이 태어나곤 한다.\n- 김봉진 대표, ‘배민다움’에서</string>
     <string name="delete_confirm">삭제 하시겠습니까?</string>
     <string name="delete_complete">일기를 삭제했습니다.</string>
+    <string name="diary_save_complete">일기를 저장했습니다.</string>
+    <string name="diary_edit_complete">일기를 수정했습니다.</string>
     <string name="back_pressed_confirm">저장하지 않은 변경 사항이 있습니다. 저장하고 나갈까요?</string>
     <string name="rate_app">앱 평가하기</string>
     <string name="guide_message_3">요청작업에 대한 권한이 충분하지 않습니다.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">타임라인</string>
     <string name="postcard_viewer_title">다이어리 포스트카드</string>
     <string name="postcard_viewer_no_cards_saved">저장된 다이어리 포스트카드가 없습니다.</string>
+    <string name="postcard_delete_complete">선택한 %d장의 포스트카드를 삭제했습니다.</string>
     <string name="menu_chart">통계</string>
     <string name="menu_timeline">타임라인</string>
     <string name="post_card">다이어리 포스트카드</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">%1$s 심벌을 사용하는 일기가 없습니다. 삭제할까요?</string>
     <string name="custom_symbol_delete_used_unnamed_message">이 심벌을 사용하는 일기가 %1$d개 있습니다. 삭제해도 일기는 남고 심벌만 표시되지 않습니다.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">이 심벌을 사용하는 일기가 없습니다. 삭제할까요?</string>
+    <string name="custom_symbol_delete_complete">심벌을 삭제했습니다.</string>
     <string name="custom_symbol_image_failed">사진을 열 수 없습니다. 다른 사진을 선택해 주세요.</string>
     <string name="custom_symbol_crop_title">심벌 자르기</string>
     <string name="custom_symbol_crop_hint">끌어서 옮기고 두 손가락으로 확대하세요.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">랭킹 데이터를 생성하기 위한 데이터가 충분하지 않습니다. 랭킹이 활성화되려면 4종류 이상의 심벌을 사용하여 일기를 작성해야 합니다.</string>
     <string name="delete_realm_title">다이어리 백업파일 삭제</string>
     <string name="delete_realm_description">디바이스에 저장된 백업파일을 삭제합니다.</string>
+    <string name="backup_file_delete_complete">백업파일 %d개를 삭제했습니다.</string>
     <string name="dashboard_title_backup_drive">구글드라이브 백업 히스토리</string>
     <string name="dashboard_title_backup_local">디바이스 저장소 백업 히스토리</string>
     <string name="dashboard_backup_guide_message">백업정보 없음</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">전체 첨부사진 수</string>
     <string name="delete_unlinked_photo">링크정보 없는 첨부사진 삭제</string>
     <string name="delete_unlinked_photo_confirm_message">링크정보가 없는 사진을 디바이스 저장소에서 삭제하시겠습니까?\n디바이스 저장소에서 삭제되어도 구글드라이브 또는 디바이스에 별도로 백업된 파일에서는 삭제되지 않습니다.</string>
+    <string name="unlinked_photo_delete_complete">링크정보 없는 사진 %d장을 삭제했습니다.</string>
     <string name="sync_google_calendar_event_title">구글캘린더 동기화</string>
     <string name="sync_google_calendar_event_summary">구글캘린더의 오늘 기준 전후 3개월 일정을 바탕으로 일기가 자동으로 생성됩니다. 이미 동기화된 일정은 중복 생성되지 않습니다.</string>
     <string name="quick_setting_title">빠른 설정</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">태그 삭제</string>
     <string name="tag_management_delete_message">\'%1$s\' 태그를 삭제할까요? %2$d개 일기에서 이 태그가 빠지고, 일기 내용은 그대로 남습니다.</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' 태그를 삭제할까요? 이 태그를 쓰는 일기가 없습니다.</string>
+    <string name="tag_delete_complete">태그를 삭제했습니다.</string>
     <string name="tag_filter_show_all">태그 전체 보기</string>
     <string name="tag_filter_all_title">태그 전체</string>
     <string name="tag_filter_all_search_hint">태그 검색</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">추가</string>
     <string name="dashboard_dday_title_hint">목표 날짜의 이름을 입력하세요.</string>
     <string name="dashboard_dday_delete_confirm">선택한 D-Day를 삭제하시겠습니까?</string>
+    <string name="dday_save_complete">D-Day를 저장했습니다.</string>
+    <string name="dday_delete_complete">D-Day를 삭제했습니다.</string>
     <string name="dashboard_dday_show_all">전체 보기</string>
     <string name="dashboard_dday_collapse">접기</string>
     <string name="dashboard_daily_symbol_calendar">캘린더</string>

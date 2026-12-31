@@ -8,6 +8,7 @@
     <string name="guide_message">Taper ou prononcer le titre.</string>
     <string name="contents_text_hint">Taper ou prononcer le contenu.</string>
     <string name="delete_photo_confirm_message">Êtes-vous sûr de vouloir supprimer cette photo ?</string>
+    <string name="photo_delete_complete">Photo supprimée.</string>
     <string name="gallery_intent_not_found_message">L\'application Galerie n\'est pas installée ou est désactivée.</string>
     <string name="guide_message_2">Taper ou dicter le sujet.</string>
     <string name="recognizer_intent_not_found_message">Le module de reconnaissance vocale n\'est pas installé ou est désactivé.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">Les contraintes ne sont pas un obstacle à la créativité, mais la créativité est utilisée pour surmonter les contraintes. \nTous les grands travaux ou solutions créatives sont ceux qui ont beaucoup de contraintes de temps, de contraintes physiques et de ressources. La créativité naît dans un environnement contraint. \n- Représentant Kim Bong-Jin</string>
     <string name="delete_confirm">Êtes-vous sûr de vouloir supprimer ?</string>
     <string name="delete_complete">Journal supprimé.</string>
+    <string name="diary_save_complete">Journal enregistré.</string>
+    <string name="diary_edit_complete">Journal mis à jour.</string>
     <string name="back_pressed_confirm">Vous avez des modifications non enregistrées. Voulez-vous enregistrer avant de quitter ?</string>
     <string name="rate_app">NOter l\'application</string>
     <string name="guide_message_3">Autorisation insuffisante pour la fonction demandée.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">Historique</string>
     <string name="postcard_viewer_title">Carte postale du journal</string>
     <string name="postcard_viewer_no_cards_saved">Aucune carte postale de journal enregistré.</string>
+    <string name="postcard_delete_complete">%d cartes postales sélectionnées supprimées.</string>
     <string name="menu_chart">Statistiques</string>
     <string name="menu_timeline">Historique</string>
     <string name="post_card">Carte postale du journal</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Aucune entrée n\'utilise %1$s. Voulez-vous le supprimer ?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Ce symbole est utilisé par %1$d entrées. Les entrées sont conservées et s\'affichent sans symbole.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Aucune entrée n\'utilise ce symbole. Voulez-vous le supprimer ?</string>
+    <string name="custom_symbol_delete_complete">Symbole supprimé.</string>
     <string name="custom_symbol_image_failed">Impossible d\'ouvrir l\'image. Choisissez une autre image.</string>
     <string name="custom_symbol_crop_title">Recadrer le symbole</string>
     <string name="custom_symbol_crop_hint">Faites glisser pour déplacer et pincez pour zoomer.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">Il n\'y a pas assez de données pour générer des données de classement. Vous devez écrire un journal en utilisant au moins 4 symboles pour activer le classement du tableau de bord.</string>
     <string name="delete_realm_title">Supprimer le fichier de sauvegarde</string>
     <string name="delete_realm_description">Supprimer le fichier de sauvegarde stocké dans la mémoire.</string>
+    <string name="backup_file_delete_complete">%d fichiers de sauvegarde supprimés.</string>
     <string name="dashboard_title_backup_drive">Historique des sauvegardes de Google Drive</string>
     <string name="dashboard_title_backup_local">Historique des sauvegardes de l\'appareil</string>
     <string name="dashboard_backup_guide_message">Aucune information de sauvegarde</string>
@@ -1205,6 +1211,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="total_photo_count">Nombre total de photos</string>
     <string name="delete_unlinked_photo">Supprimer les photos non liées</string>
     <string name="delete_unlinked_photo_confirm_message">Voulez-vous supprimer du stockage de l\'appareil les photos sans information de lien ?\nMême supprimées de l\'appareil, elles peuvent toujours exister sur Google Drive ou dans d\'autres sauvegardes.</string>
+    <string name="unlinked_photo_delete_complete">%d photos non liées supprimées.</string>
     <string name="sync_google_calendar_event_title">Synchroniser Google Agenda</string>
     <string name="sync_google_calendar_event_summary">Un journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
     <string name="quick_setting_title">Paramètres rapides</string>
@@ -1357,6 +1364,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="tag_management_delete_title">Supprimer l\'étiquette</string>
     <string name="tag_management_delete_message">Supprimer \'%1$s\' ? Elle sera retirée de %2$d entrées, les entrées elles-mêmes sont conservées.</string>
     <string name="tag_management_delete_unused_message">Supprimer \'%1$s\' ? Aucune entrée n\'utilise cette étiquette.</string>
+    <string name="tag_delete_complete">Étiquette supprimée.</string>
     <string name="tag_filter_show_all">Afficher toutes les étiquettes</string>
     <string name="tag_filter_all_title">Toutes les étiquettes</string>
     <string name="tag_filter_all_search_hint">Rechercher des étiquettes</string>
@@ -1390,6 +1398,8 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="dashboard_dday_add">AJOUTER</string>
     <string name="dashboard_dday_title_hint">Saisissez le nom de la date cible.</string>
     <string name="dashboard_dday_delete_confirm">Voulez-vous vraiment supprimer le D-Day sélectionné ?</string>
+    <string name="dday_save_complete">D-Day enregistré.</string>
+    <string name="dday_delete_complete">D-Day supprimé.</string>
     <string name="dashboard_dday_show_all">Tout afficher</string>
     <string name="dashboard_dday_collapse">Réduire</string>
     <string name="dashboard_daily_symbol_calendar">Calendrier</string>

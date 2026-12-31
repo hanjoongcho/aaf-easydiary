@@ -8,6 +8,7 @@
     <string name="guide_message">Введите или произнесите заголовок.</string>
     <string name="contents_text_hint">Введите или произнесите содержание.</string>
     <string name="delete_photo_confirm_message">Вы уверены, что хотите удалить это фото?</string>
+    <string name="photo_delete_complete">Фото удалено.</string>
     <string name="gallery_intent_not_found_message">Галерея не установлена или отключена.</string>
     <string name="guide_message_2">Введите или произнесите поисковой запрос.</string>
     <string name="recognizer_intent_not_found_message">Система распознавания речи не установлена или отключена.</string>
@@ -21,6 +22,8 @@
     <string name="sample_diary_4">Ограничения не являются препятствием для творчества, но творчество используется для преодоления ограничений. \nВсе великие работы или творческие решения – это те, которые имеют много временных ограничений, физических ограничений и ограничений ресурсов. Творчество рождается в ограниченной среде. \n- Представитель Ким Бон-Джина</string>
     <string name="delete_confirm">Вы уверены, что хотите удалить эту запись?</string>
     <string name="delete_complete">Запись дневника удалена.</string>
+    <string name="diary_save_complete">Запись дневника сохранена.</string>
+    <string name="diary_edit_complete">Запись дневника обновлена.</string>
     <string name="back_pressed_confirm">Есть несохранённые изменения. Сохранить перед выходом?</string>
     <string name="rate_app">Оценить приложение</string>
     <string name="guide_message_3">Недостаточно прав для запрашиваемой функции.</string>
@@ -45,6 +48,7 @@
     <string name="timeline_title">Лента</string>
     <string name="postcard_viewer_title">Открытка</string>
     <string name="postcard_viewer_no_cards_saved">Нет открыток.</string>
+    <string name="postcard_delete_complete">Удалено выбранных открыток: %d.</string>
     <string name="menu_chart">Статистика</string>
     <string name="menu_timeline">Лента</string>
     <string name="post_card">Открытка</string>
@@ -1015,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Ни одна запись не использует %1$s. Удалить его?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Этот символ используется в %1$d записях. Записи останутся и будут показаны без символа.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Ни одна запись не использует этот символ. Удалить его?</string>
+    <string name="custom_symbol_delete_complete">Символ удалён.</string>
     <string name="custom_symbol_image_failed">Не удалось открыть изображение. Выберите другое изображение.</string>
     <string name="custom_symbol_crop_title">Обрезать символ</string>
     <string name="custom_symbol_crop_hint">Перетащите, чтобы переместить, и сожмите двумя пальцами, чтобы масштабировать.</string>
@@ -1064,6 +1069,7 @@
     <string name="dashboard_guide_message">Здесь недостаточно данных для создания рейтинга. Вы должны оставить как минимум 4 записи с символом настроения заметки для активации панели с рейтингом.</string>
     <string name="delete_realm_title">Удалить файл резервной копии</string>
     <string name="delete_realm_description">Удалить файл резервной копии, хранящийся в устройстве.</string>
+    <string name="backup_file_delete_complete">Удалено файлов резервной копии: %d.</string>
     <string name="dashboard_title_backup_drive">Google Диск История Копирования</string>
     <string name="dashboard_title_backup_local">Локальное Устройство История Копирования</string>
     <string name="dashboard_backup_guide_message">Нет информации</string>
@@ -1205,6 +1211,7 @@
     <string name="total_photo_count">Общее количество фото</string>
     <string name="delete_unlinked_photo">Удалить несвязанные фото</string>
     <string name="delete_unlinked_photo_confirm_message">Хотите удалить фотографии без информации о связи из памяти устройства?\nДаже при удалении из памяти устройства они могут оставаться на Google Диске или в других резервных копиях.</string>
+    <string name="unlinked_photo_delete_complete">Удалено несвязанных фото: %d.</string>
     <string name="sync_google_calendar_event_title">Синхронизация с Календарем Google</string>
     <string name="sync_google_calendar_event_summary">Дневник автоматически создается на основе событий Календаря Google за 3 месяца до и после сегодняшнего дня. Уже синхронизированные события повторно не создаются.</string>
     <string name="quick_setting_title">Быстрые настройки</string>
@@ -1357,6 +1364,7 @@
     <string name="tag_management_delete_title">Удалить тег</string>
     <string name="tag_management_delete_message">Удалить «%1$s»? Тег будет снят с %2$d записей, сами записи сохранятся.</string>
     <string name="tag_management_delete_unused_message">Удалить «%1$s»? Ни одна запись не использует этот тег.</string>
+    <string name="tag_delete_complete">Тег удалён.</string>
     <string name="tag_filter_show_all">Показать все теги</string>
     <string name="tag_filter_all_title">Все теги</string>
     <string name="tag_filter_all_search_hint">Поиск тегов</string>
@@ -1390,6 +1398,8 @@
     <string name="dashboard_dday_add">ДОБАВИТЬ</string>
     <string name="dashboard_dday_title_hint">Введите название целевой даты.</string>
     <string name="dashboard_dday_delete_confirm">Вы действительно хотите удалить выбранный D-Day?</string>
+    <string name="dday_save_complete">D-Day сохранён.</string>
+    <string name="dday_delete_complete">D-Day удалён.</string>
     <string name="dashboard_dday_show_all">Показать все</string>
     <string name="dashboard_dday_collapse">Свернуть</string>
     <string name="dashboard_daily_symbol_calendar">Календарь</string>
