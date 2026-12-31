@@ -21,7 +21,7 @@
 
 ## 1. 적용 범위
 
-사용자가 버튼이나 메뉴로 직접 실행한 **저장·수정·삭제**가 실제로 끝났을 때 띄우는 완료 알림이 대상입니다. 일기, 엽서, 첨부 사진, 백업 파일, D-Day, 태그, 커스텀 심벌처럼 앱이 보관하는 항목이 대상이고, 화면 전환·종료가 따르는 저장과 삭제, 목록에서 항목이 사라지는 삭제가 모두 포함됩니다. 오류·입력 검증 알림과 액션 버튼이 붙는 안내는 이 문서의 대상이 아니며, [3장](#3-toast와-snackbar-선택-기준)과 [7장](#7-변경하지-않은-사이트)에 그대로 남긴 이유를 적었습니다.
+사용자가 버튼이나 메뉴로 직접 실행한 **저장·수정·삭제**가 실제로 끝났을 때 띄우는 완료 알림이 대상입니다. 일기, 엽서, 첨부 사진, 백업 파일, D-Day, 태그, 커스텀 심벌, 스케줄처럼 앱이 보관하는 항목이 대상이고, 화면 전환·종료가 따르는 저장과 삭제, 목록에서 항목이 사라지는 삭제가 모두 포함됩니다. 오류·입력 검증 알림과 액션 버튼이 붙는 안내는 이 문서의 대상이 아니며, [3장](#3-toast와-snackbar-선택-기준)과 [7장](#7-변경하지-않은-사이트)에 그대로 남긴 이유를 적었습니다.
 
 ## 2. 표준 헬퍼: makeToast
 
@@ -88,6 +88,7 @@ fun Context.makeToast(
 | `DDayDialog` 삭제 확인 | D-Day 삭제 | `dDayRepository.deleteDDay` → 토스트 → `onChanged()` | `dday_delete_complete` | `D-Day를 삭제했습니다.` / `D-Day deleted.` |
 | `TagManagementViewModel.confirmDelete()` → `TagManagementActivity` | 태그 삭제 확인 | `tagRepository.deleteTag` → 상태 `toastMessageRes` 설정 → `LaunchedEffect`가 `makeToast` 호출 후 초기화 | `tag_delete_complete` | `태그를 삭제했습니다.` / `Tag deleted.` |
 | `CustomSymbolEditorActivity.finishWithResult(saved)` | 커스텀 심벌 삭제 확인 | `saved.isDeleted`가 참이면 편집 화면을 닫기 전에 토스트 | `custom_symbol_delete_complete` | `심벌을 삭제했습니다.` / `Symbol deleted.` |
+| `SettingsScheduleFragment` 삭제 확인 | 스케줄 삭제 확인 | 확인 다이얼로그에 `schedule_delete_confirm` 사용(기존 하드코딩 영문 대체) → `cancelAlarmClock` → 다이얼로그 닫기 → 폴더 권한 반환 → `alarmRepository.deleteAlarmById` → 토스트 | `schedule_delete_complete` | `스케줄을 삭제했습니다.` / `Schedule deleted.` |
 
 세부 메모:
 
@@ -95,6 +96,7 @@ fun Context.makeToast(
 - **D-Day 저장·수정:** `DDayRepositoryImpl.updateDDay`가 `id == 0`이면 새 id를 매겨 추가하고 아니면 수정하므로, 추가와 수정을 `dday_save_complete` 하나로 알립니다.
 - **태그 삭제:** `TagManagementViewModel`은 `Context`를 갖지 않으므로 문자열 리소스 id(`toastMessageRes`)만 상태에 싣고, `TagManagementActivity`의 `LaunchedEffect(uiState.toastMessageRes)`가 `makeToast(getString(...))`를 호출한 뒤 `clearToastMessage()`로 비웁니다. 스낵바가 아니라 토스트를 쓰는 이유는 태그 행이 목록에서 사라지는 완료 알림이고, 다이얼로그·목록이 닫힌 뒤에도 남아야 하기 때문입니다.
 - **커스텀 심벌 삭제:** `CustomSymbolEditorViewModel.confirmDelete()`가 삭제에 성공하면 `closed = true`, `saved.isDeleted = true`로 편집 화면을 닫습니다. `CustomSymbolEditorActivity`가 결과를 돌려주는 `finishWithResult(saved)`에서 토스트를 띄운 뒤 `finishActivityWithTransition()`으로 닫습니다.
+- **스케줄 삭제(`SettingsScheduleFragment`):** 저장된 스케줄의 삭제 확인 다이얼로그가 하드코딩 영문 대신 `schedule_delete_confirm`을 씁니다. 삭제 리스너는 `lifecycleScope.launch`(Main) 안에서 `alarmRepository.deleteAlarmById`가 끝난 뒤 `currentActivity.makeToast(...)`를 호출하며, 폴더 권한 반환과 목록 갱신 순서는 그대로입니다.
 
 ## 7. 변경하지 않은 사이트
 

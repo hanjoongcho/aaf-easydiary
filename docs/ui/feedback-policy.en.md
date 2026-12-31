@@ -21,7 +21,7 @@ This document is the single source of truth (SSOT) for how the app tells the use
 
 ## 1. Scope
 
-This covers the completion notice shown when a **save, edit or delete** the user started from a button or menu has actually succeeded. The items the app keeps are the subject: diaries, postcards, attached photos, backup files, D-Days, tags and custom symbols, whether the completion is followed by a screen change or close or the item just disappears from a list. Error and input-validation notices and messages that carry an action button are outside this document; [section 3](#3-choosing-toast-or-snackbar) and [section 7](#7-sites-kept-as-they-are) say why each stays as it is.
+This covers the completion notice shown when a **save, edit or delete** the user started from a button or menu has actually succeeded. The items the app keeps are the subject: diaries, postcards, attached photos, backup files, D-Days, tags, custom symbols and schedules, whether the completion is followed by a screen change or close or the item just disappears from a list. Error and input-validation notices and messages that carry an action button are outside this document; [section 3](#3-choosing-toast-or-snackbar) and [section 7](#7-sites-kept-as-they-are) say why each stays as it is.
 
 ## 2. Standard helper: makeToast
 
@@ -88,6 +88,7 @@ Background work that the user did **not** trigger with a save or delete button s
 | `DDayDialog` delete confirmation | Delete a D-Day | `dDayRepository.deleteDDay` → toast → `onChanged()` | `dday_delete_complete` | `D-Day를 삭제했습니다.` / `D-Day deleted.` |
 | `TagManagementViewModel.confirmDelete()` → `TagManagementActivity` | Tag delete confirmed | `tagRepository.deleteTag` → set `toastMessageRes` in the state → a `LaunchedEffect` calls `makeToast` and clears it | `tag_delete_complete` | `태그를 삭제했습니다.` / `Tag deleted.` |
 | `CustomSymbolEditorActivity.finishWithResult(saved)` | Custom symbol delete confirmed | When `saved.isDeleted` is true, show the toast before closing the editor | `custom_symbol_delete_complete` | `심벌을 삭제했습니다.` / `Symbol deleted.` |
+| `SettingsScheduleFragment` delete confirmation | Schedule delete confirmed | Confirm dialog uses `schedule_delete_confirm` (replaces hardcoded English) → `cancelAlarmClock` → dismiss → release the folder permission → `alarmRepository.deleteAlarmById` → toast | `schedule_delete_complete` | `스케줄을 삭제했습니다.` / `Schedule deleted.` |
 
 Details:
 
@@ -95,6 +96,7 @@ Details:
 - **D-Day save and edit:** `DDayRepositoryImpl.updateDDay` assigns a new id and inserts when `id == 0` and updates otherwise, so one key, `dday_save_complete`, announces both adding and editing.
 - **Tag delete:** `TagManagementViewModel` has no `Context`, so the state carries only the string resource id (`toastMessageRes`); `LaunchedEffect(uiState.toastMessageRes)` in `TagManagementActivity` calls `makeToast(getString(...))` and clears it with `clearToastMessage()`. A toast rather than a snackbar is used because the notice marks a completed removal from the list and must outlast the dialog and list update.
 - **Custom symbol delete:** when `CustomSymbolEditorViewModel.confirmDelete()` succeeds it sets `closed = true` and `saved.isDeleted = true` to close the editor. `CustomSymbolEditorActivity` shows the toast in `finishWithResult(saved)`, which hands the result back, and then closes with `finishActivityWithTransition()`.
+- **Schedule delete (`SettingsScheduleFragment`):** the confirmation dialog of a saved schedule now reads `schedule_delete_confirm` instead of a hardcoded English sentence. The delete listener runs in `lifecycleScope.launch` (Main), so `currentActivity.makeToast(...)` runs right after `alarmRepository.deleteAlarmById` returns; the folder permission release and the list refresh follow as before.
 
 ## 7. Sites kept as they are
 

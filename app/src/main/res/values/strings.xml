@@ -1127,6 +1127,8 @@
 Backs up the database file, without attached photos, to the internal storage of the app according to the scheduled day and time, and provides the operation result as a notification message. Only Easy Diary can read it, and a folder sync tool cannot reach it.</string>
     <string name="schedule_empty_message">There is no set schedule information.\nClick the plus button on the bottom right to add a new schedule.</string>
     <string name="schedule_new">New schedule</string>
+    <string name="schedule_delete_confirm">Are you sure you want to delete the selected schedule?</string>
+    <string name="schedule_delete_complete">Schedule deleted.</string>
     <string name="permission_confirmation_dialog_title">Request authorization</string>
     <string name="permission_confirmation_dialog_message">Authorization is required to use Easy Diary.</string>
     <string name="google_drive_account_information_title">Linked Google account information</string>

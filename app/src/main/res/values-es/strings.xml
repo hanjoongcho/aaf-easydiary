@@ -1127,6 +1127,8 @@
 Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento interno de la aplicación según el día y la hora programados, y ofrece el resultado como mensaje de notificación. Solo Easy Diary puede leerlo; una herramienta de sincronización de carpetas no.</string>
     <string name="schedule_empty_message">No hay información de programación establecida.\nHaga clic en el botón más en la parte inferior derecha para agregar un nuevo horario.</string>
     <string name="schedule_new">Nuevo horario</string>
+    <string name="schedule_delete_confirm">¿Seguro que quieres eliminar el horario seleccionado?</string>
+    <string name="schedule_delete_complete">Horario eliminado.</string>
     <string name="permission_confirmation_dialog_title">Solicitar autorización</string>
     <string name="permission_confirmation_dialog_message">Se requiere autorización para usar Easy Diary.</string>
     <string name="google_drive_account_information_title">Información de la cuenta de Google vinculada</string>

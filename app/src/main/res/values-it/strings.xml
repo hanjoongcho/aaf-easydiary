@@ -1127,6 +1127,8 @@
 Salva il file del database, senza le foto allegate, nell\'archivio interno dell\'app secondo il giorno e l\'ora programmati e mostra il risultato come notifica. Solo Easy Diary può leggerlo, non uno strumento di sincronizzazione delle cartelle.</string>
     <string name="schedule_empty_message">Nessuna attività pianificata.\nTocca il pulsante \+ in basso a destra per aggiungere una nuova attività.</string>
     <string name="schedule_new">Nuovo programma</string>
+    <string name="schedule_delete_confirm">Vuoi davvero eliminare il programma selezionato?</string>
+    <string name="schedule_delete_complete">Programma eliminato.</string>
     <string name="permission_confirmation_dialog_title">Richiedi autorizzazione</string>
     <string name="permission_confirmation_dialog_message">È richiesta l\'autorizzazione per utilizzare Easy Diary.</string>
     <string name="google_drive_account_information_title">Informazioni account Google associato</string>

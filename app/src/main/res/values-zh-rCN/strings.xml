@@ -1127,6 +1127,8 @@
 注册计划后，将在设定的日期和时间把不含附件的数据库文件备份到应用内部存储，并以通知消息提供结果。除 Easy Diary 以外的应用和文件夹同步工具无法读取。</string>
     <string name="schedule_empty_message">没有设定日程信息。\n单击右下角的加号按钮添加新的日程。</string>
     <string name="schedule_new">新日程</string>
+    <string name="schedule_delete_confirm">确定要删除所选日程吗？</string>
+    <string name="schedule_delete_complete">日程已删除。</string>
     <string name="permission_confirmation_dialog_title">申请授权</string>
     <string name="permission_confirmation_dialog_message">使用Easy Diary须经授权。</string>
     <string name="google_drive_account_information_title">链接的Google帐户资料</string>

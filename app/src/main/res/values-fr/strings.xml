@@ -1127,6 +1127,8 @@
 Enregistre le fichier de base de données, sans les photos jointes, dans le stockage interne de l\'application au jour et à l\'heure programmés, et présente le résultat sous forme de notification. Seule Easy Diary peut le lire, pas un outil de synchronisation de dossiers.</string>
     <string name="schedule_empty_message">Aucune planification n\'est paramétrée.\nCliquer sur le bouton "plus" en bas à droite pour ajouter une nouvelle planification.</string>
     <string name="schedule_new">Nouvelle planification</string>
+    <string name="schedule_delete_confirm">Voulez-vous vraiment supprimer la planification sélectionnée ?</string>
+    <string name="schedule_delete_complete">Planification supprimée.</string>
     <string name="permission_confirmation_dialog_title">Demande d\'autorisation</string>
     <string name="permission_confirmation_dialog_message">Une autorisation est nécessaire pour utiliser Easy Diary.</string>
     <string name="google_drive_account_information_title">Informations liées au compte Google</string>

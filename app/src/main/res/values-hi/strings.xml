@@ -1127,6 +1127,8 @@
 निर्धारित दिन और समय पर संलग्न फ़ोटो के बिना डेटाबेस फ़ाइल को ऐप के आंतरिक स्टोरेज में सहेजता है और परिणाम सूचना संदेश के रूप में देता है। इसे केवल Easy Diary पढ़ सकता है, फ़ोल्डर सिंक टूल नहीं।</string>
     <string name="schedule_empty_message">कोई शेड्यूल जानकारी नहीं है। नया शेड्यूल जोड़ने के लिए नीचे दाईं ओर प्लस बटन क्लिक करें。</string>
     <string name="schedule_new">नया शेड्यूल</string>
+    <string name="schedule_delete_confirm">क्या आप वाकई चयनित शेड्यूल को हटाना चाहते हैं?</string>
+    <string name="schedule_delete_complete">शेड्यूल हटा दिया गया।</string>
     <string name="permission_confirmation_dialog_title">प्राधिकरण से अनुरोध करें</string>
     <string name="permission_confirmation_dialog_message">इजी डायरी का उपयोग करने के लिए प्राधिकरण की आवश्यकता है।</string>
     <string name="google_drive_account_information_title">Google खाते की जानकारी लिंक की गई</string>

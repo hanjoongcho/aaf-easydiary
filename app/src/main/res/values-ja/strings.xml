@@ -1127,6 +1127,8 @@
 スケジュールを登録すると、設定された日時に従って添付写真を除くデータベースファイルをアプリの内部ストレージにバックアップし、操作の結果を通知メッセージとして提供します。Easy Diary 以外のアプリやフォルダ同期ツールからは参照できません。</string>
     <string name="schedule_empty_message">設定されているスケジュール情報はありません。\n右下のプラスボタンをクリックして、新しいスケジュールを追加します。</string>
     <string name="schedule_new">新しいスケジュール</string>
+    <string name="schedule_delete_confirm">選択したスケジュールを削除しますか？</string>
+    <string name="schedule_delete_complete">スケジュールを削除しました。</string>
     <string name="permission_confirmation_dialog_title">承認をリクエスト</string>
     <string name="permission_confirmation_dialog_message">Easy Diaryを使用するには認証が必要です。</string>
     <string name="google_drive_account_information_title">Googleのドライブ連動アカウント情報</string>

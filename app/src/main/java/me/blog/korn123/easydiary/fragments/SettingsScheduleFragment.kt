@@ -64,6 +64,7 @@ import me.blog.korn123.easydiary.extensions.getFormattedTime
 import me.blog.korn123.easydiary.extensions.getSelectedDaysString
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isFossFlavor
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.moveLastItemToFront
 import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.removeBit
@@ -417,7 +418,7 @@ class SettingsScheduleFragment : Fragment() {
                         false -> {
                             imageDeleteAlarm.setOnClickListener {
                                 showAlertDialog(
-                                    "Are you sure you want to delete the selected schedule?",
+                                    getString(R.string.schedule_delete_confirm),
                                     DialogInterface.OnClickListener { _, _ ->
                                         lifecycleScope.launch {
                                             cancelAlarmClock(targetAlarm)
@@ -425,6 +426,7 @@ class SettingsScheduleFragment : Fragment() {
                                             // The folder of a deleted schedule is never written again.
                                             ExternalBackupFolder.releasePersistablePermission(currentActivity, storedAlarm.backupFolderUri)
                                             alarmRepository.deleteAlarmById(storedAlarm.alarmId)
+                                            currentActivity.makeToast(getString(R.string.schedule_delete_complete))
                                             onAlarmChanged?.invoke()
                                             refreshAlarmsCallback?.invoke()
                                         }
