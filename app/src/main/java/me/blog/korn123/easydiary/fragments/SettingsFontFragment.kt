@@ -1,6 +1,8 @@
 package me.blog.korn123.easydiary.fragments
 
+import android.app.Activity
 import android.content.res.Configuration
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -25,11 +27,13 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSettingsActivity
 import me.blog.korn123.easydiary.activities.SettingsActivity
 import me.blog.korn123.easydiary.databinding.FragmentSettingsFontBinding
+import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getBaseName
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
+import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
 import me.blog.korn123.easydiary.helper.TtfFontFiles
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
@@ -70,30 +74,18 @@ class SettingsFontFragment : Fragment() {
                     uri?.let { selectedUri ->
                         val fileName = EasyDiaryUtils.queryName(contentResolver, selectedUri)
                         if (TtfFontFiles.isTtfFileName(fileName)) {
-                            val registeredMessage = getString(R.string.add_ttf_fonts_registered, fileName.getBaseName())
-                            val failedMessage = getString(R.string.add_ttf_fonts_register_failed, fileName.getBaseName())
-                            progressContainer.visibility = View.VISIBLE
-                            Thread {
-                                val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
-                                val destFile = File(fontDestDir, fileName)
-                                var writing = false
-                                val registered =
-                                    try {
-                                        contentResolver.openInputStream(selectedUri)?.use { inputStream ->
-                                            destFile.outputStream().use { fos ->
-                                                writing = true
-                                                inputStream.copyTo(fos)
-                                            }
-                                        } != null
-                                    } catch (_: Throwable) {
-                                        if (writing) destFile.delete()
-                                        false
-                                    }
-                                runOnUiThread {
-                                    progressContainer.visibility = View.GONE
-                                    makeToast(if (registered) registeredMessage else failedMessage)
-                                }
-                            }.start()
+                            val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
+                            val existingNames = TtfFontFiles.findExistingNames(fontDestDir.list()?.toList().orEmpty(), fileName)
+                            if (existingNames.isEmpty()) {
+                                registerFont(this, selectedUri, fileName, existingNames)
+                            } else {
+                                showAlertDialog(
+                                    getString(R.string.add_ttf_fonts_overwrite_confirm, fileName.getBaseName()),
+                                    { _, _ -> registerFont(this, selectedUri, fileName, existingNames) },
+                                    { _, _ -> makeToast(getString(R.string.setting_change_canceled)) },
+                                    DialogMode.DEFAULT,
+                                )
+                            }
                         } else {
                             makeToast(getString(R.string.add_ttf_fonts_not_ttf, fileName))
                         }
@@ -245,6 +237,42 @@ class SettingsFontFragment : Fragment() {
      */
     private fun performFileSearch() {
         requestFontPick.launch(TtfFontFiles.PICKER_MIME_TYPES)
+    }
+
+    /**
+     * Copies the picked TTF document into the app's font folder on a background thread and reports the result
+     * with a toast. [existingNames] holds the folder entries that already spell [fileName] ignoring letter case;
+     * when the copy succeeds, entries stored under another spelling (`font.ttf` for `Font.ttf`) are removed too so
+     * the font stays listed once. The copy itself writes to the same name, which replaces an exact-name file.
+     */
+    private fun registerFont(activity: Activity, selectedUri: Uri, fileName: String, existingNames: List<String>) {
+        val registeredMessage = activity.getString(R.string.add_ttf_fonts_registered, fileName.getBaseName())
+        val failedMessage = activity.getString(R.string.add_ttf_fonts_register_failed, fileName.getBaseName())
+        progressContainer.visibility = View.VISIBLE
+        Thread {
+            val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
+            val destFile = File(fontDestDir, fileName)
+            var writing = false
+            val registered =
+                try {
+                    activity.contentResolver.openInputStream(selectedUri)?.use { inputStream ->
+                        destFile.outputStream().use { fos ->
+                            writing = true
+                            inputStream.copyTo(fos)
+                        }
+                    } != null
+                } catch (_: Throwable) {
+                    if (writing) destFile.delete()
+                    false
+                }
+            if (registered) {
+                existingNames.filter { it != fileName }.forEach { File(fontDestDir, it).delete() }
+            }
+            activity.runOnUiThread {
+                progressContainer.visibility = View.GONE
+                activity.makeToast(if (registered) registeredMessage else failedMessage)
+            }
+        }.start()
     }
 
     private fun initPreference() {

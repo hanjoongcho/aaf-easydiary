@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%sフォントを登録しました。</string>
     <string name="add_ttf_fonts_not_ttf">%sはTTFファイルではありません。</string>
     <string name="add_ttf_fonts_register_failed">%sフォントを登録できませんでした。</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%sフォントはすでに登録されています。上書きしますか？</string>
     <string name="diary_search_keyword_case_sensitive_title">大文字と小文字を区別</string>
     <string name="diary_search_keyword_case_sensitive_summary">このオプションを有効にすると、日記の検索時にキーワードの大文字と小文字を区別するようになります。</string>
     <string name="setting_primary_color_title">テーマ</string>

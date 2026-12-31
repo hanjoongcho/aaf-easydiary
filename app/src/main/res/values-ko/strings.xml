@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%s 폰트를 등록했습니다.</string>
     <string name="add_ttf_fonts_not_ttf">%s 파일은 TTF 폰트가 아닙니다.</string>
     <string name="add_ttf_fonts_register_failed">%s 폰트를 등록하지 못했습니다.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%s 폰트가 이미 등록되어 있습니다. 덮어쓰시겠습니까?</string>
     <string name="diary_search_keyword_case_sensitive_title">영문 대소문자 구분</string>
     <string name="diary_search_keyword_case_sensitive_summary">옵션이 활성화되면 다이어리 검색 시 대소문자 일치여부를 체크합니다.</string>
     <string name="setting_primary_color_title">테마변경</string>

@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">Fuente %s registrada.</string>
     <string name="add_ttf_fonts_not_ttf">%s no es un archivo TTF.</string>
     <string name="add_ttf_fonts_register_failed">No se pudo agregar la fuente %s.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">La fuente %s ya está registrada. ¿Desea sobrescribirla?</string>
     <string name="diary_search_keyword_case_sensitive_title">Distingue mayúsculas y minúsculas</string>
     <string name="diary_search_keyword_case_sensitive_summary">Cuando la opción está activada, comprueba si el diario coincide con el texto.</string>
     <string name="setting_primary_color_title">Tema</string>

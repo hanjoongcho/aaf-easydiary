@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%s-Schriftart registriert.</string>
     <string name="add_ttf_fonts_not_ttf">%s ist keine TTF-Datei.</string>
     <string name="add_ttf_fonts_register_failed">Die Schriftart %s konnte nicht hinzugefügt werden.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">Die Schriftart %s ist bereits registriert. Überschreiben?</string>
     <string name="diary_search_keyword_case_sensitive_title">Groß-/Kleinschreibung beachten</string>
     <string name="diary_search_keyword_case_sensitive_summary">Wenn diese Option aktiviert ist, wird Groß- und Kleinschreibung unterschieden.</string>
     <string name="setting_primary_color_title">Theme</string>

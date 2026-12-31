@@ -30,4 +30,15 @@ internal object TtfFontFiles {
 
     /** True when [displayName] ends with `.ttf`, ignoring the case of the extension (for example `NanumPen.TTF`). */
     fun isTtfFileName(displayName: String?): Boolean = displayName?.endsWith(EXTENSION_TTF, ignoreCase = true) == true
+
+    /**
+     * Returns every name in [existingNames] that spells [fileName] the same way ignoring letter case, keeping the
+     * spelling stored in the font folder (`NanumPen.ttf` for `nanumpen.ttf`). The app's private storage is
+     * case-sensitive, so files that differ only in case would otherwise sit side by side and be listed as separate
+     * fonts. An empty list means the name is free.
+     */
+    fun findExistingNames(
+        existingNames: Collection<String>,
+        fileName: String,
+    ): List<String> = existingNames.filter { it.equals(fileName, ignoreCase = true) }
 }

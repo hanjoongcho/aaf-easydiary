@@ -38,6 +38,7 @@
     <string name="add_ttf_fonts_registered">%s ᱪᱤᱠᱤ ᱨᱮᱡᱤᱥᱴᱚᱨ ᱮᱱᱟ ᱾</string>
     <string name="add_ttf_fonts_not_ttf">%s ᱫᱚ TTF ᱪᱤᱠᱤ ᱵᱟᱝ ᱠᱟᱱᱟ ᱾</string>
     <string name="add_ttf_fonts_register_failed">%s ᱪᱤᱠᱤ ᱥᱮᱞᱮᱫ ᱵᱟᱝ ᱜᱟᱱ ᱞᱮᱱᱟ ᱾</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%s ᱪᱤᱠᱤ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱜᱮ ᱨᱮᱡᱤᱥᱴᱚᱨ ᱟᱠᱟᱱᱟ ᱾ ᱚᱱᱟ ᱪᱮᱛᱟᱱ ᱨᱮ ᱚᱞ ᱥᱟᱨᱟ ᱥᱟᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="diary_search_keyword_case_sensitive_title">ᱠᱮᱥ ᱥᱮᱱᱥᱤᱴᱤᱵᱷ</string>
     <string name="diary_search_keyword_case_sensitive_summary">ᱱᱚᱶᱟ ᱚᱯᱥᱚᱱ ᱮᱠᱴᱤᱵᱷ ᱞᱮᱠᱷᱟᱱ, ᱰᱟᱭᱨᱤ ᱠᱮᱥ ᱠᱚ ᱢᱮᱪ ᱮᱱᱟ ᱥᱮ ᱵᱟᱝᱟ ᱧᱮᱞ ᱵᱤᱲᱟᱹᱣ ᱟᱭ ᱾</string>
     <string name="setting_primary_color_title">ᱛᱷᱤᱢ</string>

@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%s फ़ॉन्ट पंजीकृत किया गया।</string>
     <string name="add_ttf_fonts_not_ttf">%s TTF फ़ाइल नहीं है।</string>
     <string name="add_ttf_fonts_register_failed">%s फ़ॉन्ट जोड़ा नहीं जा सका।</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%s फ़ॉन्ट पहले से पंजीकृत है। क्या आप इसे ओवरराइट करना चाहते हैं?</string>
     <string name="diary_search_keyword_case_sensitive_title">अक्षर संवेदनशील</string>
     <string name="diary_search_keyword_case_sensitive_summary">जब विकल्प सक्रिय होता है, तो यह जांचता है कि क्या डायरी मैच का मामला है।</string>
     <string name="setting_primary_color_title">विषय</string>

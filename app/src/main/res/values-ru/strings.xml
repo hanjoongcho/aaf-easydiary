@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">Шрифт %s зарегистрирован.</string>
     <string name="add_ttf_fonts_not_ttf">%s не является файлом TTF.</string>
     <string name="add_ttf_fonts_register_failed">Не удалось добавить шрифт %s.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">Шрифт %s уже зарегистрирован. Перезаписать?</string>
     <string name="diary_search_keyword_case_sensitive_title">Чувствительность к регистру</string>
     <string name="diary_search_keyword_case_sensitive_summary">Когда данная опция активирована, она проверяет соотносится ли ключевое слово с заданным регистром.</string>
     <string name="setting_primary_color_title">Тема</string>

@@ -76,7 +76,7 @@ The **Set font size** card changes the size of the app's text. The current size 
 2. If the picked file name ends with `.ttf` (in upper or lower case), the app copies it into `AAFactory/EasyDiary/Fonts/` in the app's private storage and shows the toast `<name> font registered.` If the copy fails, it shows `Could not add the <name> font.` and removes the partial file.
 3. The font now sits at the end of the font list, under its file name without the `.ttf` extension, and can be chosen like the built-in fonts.
 4. A file whose name does not end with `.ttf` is refused: the app shows the toast `<file name> is not a TTF file.` and keeps nothing.
-5. Adding a file whose name is already in `Fonts/` replaces the stored copy.
+5. If `Fonts/` already holds a file with that name (including a name that differs only in letter case), the app asks whether to overwrite it. **OK** replaces the stored copy and deletes any existing file saved under a different letter case, so the font stays listed once. **Cancel** leaves the files untouched and shows the toast `Canceled.`.
 
 The font settings page has no button to delete a font you added; a font you add stays in the list.
 

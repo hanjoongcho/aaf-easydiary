@@ -1,5 +1,6 @@
 package me.blog.korn123.easydiary.helper
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -42,5 +43,41 @@ class TtfFontFilesTest {
             ),
         )
         assertFalse(mimeTypes.any { it.contains('*') })
+    }
+
+    @Test
+    fun `an empty font folder has no existing name`() {
+        assertTrue(TtfFontFiles.findExistingNames(emptyList(), "NanumPen.ttf").isEmpty())
+        assertTrue(TtfFontFiles.findExistingNames(listOf("Other.ttf"), "NanumPen.ttf").isEmpty())
+    }
+
+    @Test
+    fun `an existing font is found by its exact name`() {
+        assertEquals(
+            listOf("NanumPen.ttf"),
+            TtfFontFiles.findExistingNames(listOf("Other.ttf", "NanumPen.ttf"), "NanumPen.ttf"),
+        )
+    }
+
+    @Test
+    fun `a name that differs only in letter case is found with its stored spelling`() {
+        assertEquals(
+            listOf("nanumpen.ttf"),
+            TtfFontFiles.findExistingNames(listOf("NanumPen.ttf", "nanumpen.ttf"), "NANUMPEN.TTF"),
+        )
+    }
+
+    @Test
+    fun `every stored spelling of the same font is returned so case variants are all replaced`() {
+        assertEquals(
+            listOf("Font.ttf", "font.ttf"),
+            TtfFontFiles.findExistingNames(listOf("Font.ttf", "Other.ttf", "font.ttf"), "FONT.TTF"),
+        )
+    }
+
+    @Test
+    fun `a different font name is not a duplicate`() {
+        assertTrue(TtfFontFiles.findExistingNames(listOf("NanumPen.ttf"), "NanumPen2.ttf").isEmpty())
+        assertTrue(TtfFontFiles.findExistingNames(listOf("NanumPen.ttf"), "Nanum.ttf").isEmpty())
     }
 }

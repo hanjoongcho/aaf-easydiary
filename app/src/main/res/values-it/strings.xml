@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">Carattere %s registrato.</string>
     <string name="add_ttf_fonts_not_ttf">%s non è un file TTF.</string>
     <string name="add_ttf_fonts_register_failed">Impossibile aggiungere il carattere %s.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">Il carattere %s è già registrato. Vuoi sovrascriverlo?</string>
     <string name="diary_search_keyword_case_sensitive_title">Maiuscole/minuscole</string>
     <string name="diary_search_keyword_case_sensitive_summary">Attivando questa opzione l\'app trova le maiuscole e minuscole corrispondenti.</string>
     <string name="setting_primary_color_title">Tema</string>

@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%s字体已注册。</string>
     <string name="add_ttf_fonts_not_ttf">%s 不是 TTF 文件。</string>
     <string name="add_ttf_fonts_register_failed">无法添加 %s 字体。</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%s 字体已注册。要覆盖吗？</string>
     <string name="diary_search_keyword_case_sensitive_title">区分大小写</string>
     <string name="diary_search_keyword_case_sensitive_summary">激活该选项后，它将检查日记是否大小写匹配。</string>
     <string name="setting_primary_color_title">主题</string>

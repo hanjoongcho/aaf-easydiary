@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">%s font registered.</string>
     <string name="add_ttf_fonts_not_ttf">%s is not a TTF file.</string>
     <string name="add_ttf_fonts_register_failed">Could not add the %s font.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">%s is already registered. Overwrite it?</string>
     <string name="diary_search_keyword_case_sensitive_title">Case sensitive</string>
     <string name="diary_search_keyword_case_sensitive_summary">When enabled, search becomes case-sensitive.</string>
     <string name="setting_primary_color_title">Theme</string>

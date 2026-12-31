@@ -37,6 +37,7 @@
     <string name="add_ttf_fonts_registered">Police %s enregistrée.</string>
     <string name="add_ttf_fonts_not_ttf">%s n\'est pas un fichier TTF.</string>
     <string name="add_ttf_fonts_register_failed">Impossible d\'ajouter la police %s.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">La police %s est déjà enregistrée. Voulez-vous l\'écraser ?</string>
     <string name="diary_search_keyword_case_sensitive_title">Sensibilité à la casse</string>
     <string name="diary_search_keyword_case_sensitive_summary">Lorsque l\'option est activée, elle vérifie si le journal correspond à la casse.</string>
     <string name="setting_primary_color_title">Thème</string>
