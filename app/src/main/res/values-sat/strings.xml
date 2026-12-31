@@ -1507,4 +1507,25 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="symbol_task_done">Done</string>
     <string name="symbol_task_cancel">Cancel</string>
     <string name="settings_manual">Manual</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="one">%d ᱴᱤᱯᱤᱡ</item>
+        <item quantity="two">%d ᱴᱤᱯᱤᱡ</item>
+        <item quantity="other">%d ᱴᱤᱯᱤᱡ</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d ᱴᱟᱲᱟᱝ</item>
+        <item quantity="two">%d ᱴᱟᱲᱟᱝ</item>
+        <item quantity="other">%d ᱴᱟᱲᱟᱝ</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d ᱢᱟᱦᱟᱸ</item>
+        <item quantity="two">%d ᱢᱟᱦᱟᱸ</item>
+        <item quantity="other">%d ᱢᱟᱦᱟᱸ</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d ᱦᱟᱴ</item>
+        <item quantity="two">%d ᱦᱟᱴ</item>
+        <item quantity="other">%d ᱦᱟᱴ</item>
+    </plurals>
 </resources>

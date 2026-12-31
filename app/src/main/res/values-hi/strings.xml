@@ -1507,4 +1507,21 @@
     <string name="symbol_task_done">पूरा हुआ</string>
     <string name="symbol_task_cancel">रद्द</string>
     <string name="settings_manual">मैनुअल</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d घंटा</item>
+        <item quantity="other">%d घंटे</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d दिन</item>
+        <item quantity="other">%d दिन</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d सप्ताह</item>
+        <item quantity="other">%d सप्ताह</item>
+    </plurals>
 </resources>

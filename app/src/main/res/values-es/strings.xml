@@ -1507,4 +1507,21 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="symbol_task_done">Hecho</string>
     <string name="symbol_task_cancel">Cancelado</string>
     <string name="settings_manual">Manual</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="one">%d minuto</item>
+        <item quantity="other">%d minutos</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d hora</item>
+        <item quantity="other">%d horas</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d día</item>
+        <item quantity="other">%d días</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d semana</item>
+        <item quantity="other">%d semanas</item>
+    </plurals>
 </resources>

@@ -1507,4 +1507,17 @@
     <string name="symbol_task_done">已完成</string>
     <string name="symbol_task_cancel">已取消</string>
     <string name="settings_manual">手冊</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="other">%d分鐘</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="other">%d小時</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%d天</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d週</item>
+    </plurals>
 </resources>
