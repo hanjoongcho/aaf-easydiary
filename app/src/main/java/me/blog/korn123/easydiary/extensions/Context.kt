@@ -2244,20 +2244,38 @@ fun Context.applyAppLanguage(languageCode: String) {
 }
 
 fun Context.shareFile(targetFile: File) {
-    shareFile(targetFile, contentResolver.getType(getUriForFile(targetFile)) ?: MIME_TYPE_BINARY)
+    val uri = getShareUriOrNull(targetFile) ?: return
+    shareFile(targetFile, contentResolver.getType(uri) ?: MIME_TYPE_BINARY)
 }
 
 fun Context.shareFile(
     targetFile: File,
     mimeType: String,
 ) {
+    val uri = getShareUriOrNull(targetFile) ?: return
     Intent().apply {
         action = Intent.ACTION_SEND
-        putExtra(Intent.EXTRA_STREAM, getUriForFile(targetFile))
+        putExtra(Intent.EXTRA_STREAM, uri)
         type = mimeType
         startActivity(Intent.createChooser(this, getString(R.string.diary_card_share_info)))
     }
 }
+
+/**
+ * The content URI of [targetFile] for sharing, or `null` when FileProvider has no root that contains it.
+ *
+ * FileProvider throws `IllegalArgumentException` for a file outside the roots declared in
+ * `provider_paths.xml` - a missing photo path resolves to the Photos directory itself (v1.4.366 crash when
+ * sharing a locked diary's photo). Nothing can be handed to another app then, so the user is told what
+ * happened instead of the screen closing.
+ */
+private fun Context.getShareUriOrNull(targetFile: File): Uri? =
+    try {
+        getUriForFile(targetFile)
+    } catch (e: IllegalArgumentException) {
+        makeToast(getString(R.string.photo_view_error_info))
+        null
+    }
 
 fun Context.formatTime(
     showSeconds: Boolean,
