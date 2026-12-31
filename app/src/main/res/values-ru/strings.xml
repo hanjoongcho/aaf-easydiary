@@ -1129,6 +1129,8 @@
     <string name="schedule_new">Новое расписание</string>
     <string name="schedule_delete_confirm">Вы действительно хотите удалить выбранное расписание?</string>
     <string name="schedule_delete_complete">Расписание удалено.</string>
+    <string name="schedule_select_days_required">Выберите дни.</string>
+    <string name="schedule_description_required">Введите описание расписания.</string>
     <string name="permission_confirmation_dialog_title">Требуется авторизация</string>
     <string name="permission_confirmation_dialog_message">Для использования Easy Diary требуется авторизация.</string>
     <string name="google_drive_account_information_title">Информация о связанной учётной записи Google</string>

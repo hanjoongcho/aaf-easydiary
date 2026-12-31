@@ -1129,6 +1129,8 @@
     <string name="schedule_new">नया शेड्यूल</string>
     <string name="schedule_delete_confirm">क्या आप वाकई चयनित शेड्यूल को हटाना चाहते हैं?</string>
     <string name="schedule_delete_complete">शेड्यूल हटा दिया गया।</string>
+    <string name="schedule_select_days_required">कृपया दिन चुनें।</string>
+    <string name="schedule_description_required">कृपया शेड्यूल विवरण दर्ज करें।</string>
     <string name="permission_confirmation_dialog_title">प्राधिकरण से अनुरोध करें</string>
     <string name="permission_confirmation_dialog_message">इजी डायरी का उपयोग करने के लिए प्राधिकरण की आवश्यकता है।</string>
     <string name="google_drive_account_information_title">Google खाते की जानकारी लिंक की गई</string>

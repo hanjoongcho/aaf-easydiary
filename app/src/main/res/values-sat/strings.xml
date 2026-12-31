@@ -1129,6 +1129,8 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_new">New schedule</string>
     <string name="schedule_delete_confirm">ᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱫ ᱥᱮᱰᱭᱩᱞ ᱢᱮᱴᱟᱣ ᱥᱮᱱᱟᱢᱟ?</string>
     <string name="schedule_delete_complete">ᱥᱮᱰᱭᱩᱞ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
+    <string name="schedule_select_days_required">ᱫᱤᱱ ᱠᱚ ᱵᱟᱪᱷᱟᱣ ᱢᱮ ᱾</string>
+    <string name="schedule_description_required">ᱥᱮᱰᱭᱩᱞ ᱵᱤᱵᱨᱚᱬ ᱚᱞ ᱢᱮ ᱾</string>
     <string name="permission_confirmation_dialog_title">ᱚᱛᱷᱚᱨᱟᱭᱡᱮᱥᱚᱱ ᱱᱮᱦᱚᱨ</string>
     <string name="permission_confirmation_dialog_message">Easy Diary ᱵᱮᱵᱷᱟᱨ ᱞᱟᱹᱜᱤᱫ ᱚᱛᱷᱚᱨᱟᱭᱡᱮᱥᱚᱱ ᱫᱚᱨᱠᱟᱨ ᱾</string>
     <string name="google_drive_account_information_title">ᱡᱩᱲᱟᱹᱣ ᱟᱠᱟᱱᱟ Google ᱠᱷᱟᱛᱟ ᱵᱤᱵᱨᱚᱬ</string>

@@ -1129,6 +1129,8 @@
     <string name="schedule_new">新しいスケジュール</string>
     <string name="schedule_delete_confirm">選択したスケジュールを削除しますか？</string>
     <string name="schedule_delete_complete">スケジュールを削除しました。</string>
+    <string name="schedule_select_days_required">曜日を選択してください。</string>
+    <string name="schedule_description_required">スケジュールの説明を入力してください。</string>
     <string name="permission_confirmation_dialog_title">承認をリクエスト</string>
     <string name="permission_confirmation_dialog_message">Easy Diaryを使用するには認証が必要です。</string>
     <string name="google_drive_account_information_title">Googleのドライブ連動アカウント情報</string>

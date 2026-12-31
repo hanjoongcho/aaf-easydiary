@@ -579,13 +579,13 @@ class SettingsScheduleFragment : Fragment() {
                             setOnClickListener {
                                 when {
                                     dialogAlarmBinding.textAlarmDays.text.isEmpty() -> {
-                                        toast("Please select days.")
+                                        currentActivity.makeToast(getString(R.string.schedule_select_days_required))
                                     }
 
                                     dialogAlarmBinding.editAlarmDescription.text?.isEmpty() ?: true -> {
                                         dialogAlarmBinding.editAlarmDescription.run {
                                             requestFocus()
-                                            toast("Please input schedule description.")
+                                            currentActivity.makeToast(getString(R.string.schedule_description_required))
                                             (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
                                         }
                                     }
