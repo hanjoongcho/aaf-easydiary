@@ -272,7 +272,6 @@ class SettingsScheduleFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         updateFragmentUI(binding.root)
-        currentActivity.updateDrawableColorInnerCardView(R.drawable.ic_delete_w)
         // The system screen that allows exact alarms is one press away from this page, so the state is read again on
         // every return: the warning above the schedules goes away with it, and the schedules that could not be
         // registered get the next run they were missing without the app having to be restarted.
@@ -416,6 +415,10 @@ class SettingsScheduleFragment : Fragment() {
                         }
 
                         false -> {
+                            // Tint this dialog's own ImageView, not the shared ic_delete_w drawable: the resource-id
+                            // overload changes the drawable other screens show (popup_menu_read, dialog_setting_gallery).
+                            imageDeleteAlarm.visibility = View.VISIBLE
+                            currentActivity.updateDrawableColorInnerCardView(imageDeleteAlarm)
                             imageDeleteAlarm.setOnClickListener {
                                 showAlertDialog(
                                     getString(R.string.schedule_delete_confirm),
