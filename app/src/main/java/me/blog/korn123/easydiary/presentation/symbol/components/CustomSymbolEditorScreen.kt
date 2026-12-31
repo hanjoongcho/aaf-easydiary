@@ -24,8 +24,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -51,6 +49,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryOutlinedTextField
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
 import me.blog.korn123.easydiary.presentation.symbol.CustomSymbolDeleteConfirm
@@ -193,27 +192,15 @@ fun CustomSymbolEditorScreen(
                 }
             }
 
-            OutlinedTextField(
+            // The app's shared outlined field (EasyDiaryOutlinedTextField). Its floating label is cut into the top
+            // border and needs the room above the text, so a labelled field keeps a 56dp minimum height instead of the
+            // 48dp of the plain fields, and grows further when the global font size is large.
+            EasyDiaryOutlinedTextField(
                 value = uiState.name,
                 onValueChange = onNameChanged,
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                label = { SimpleText(text = stringResource(R.string.custom_symbol_name_label), fontColor = textColor) },
-                placeholder = {
-                    SimpleText(
-                        text = stringResource(R.string.custom_symbol_name_hint),
-                        alpha = 0.6f,
-                        fontColor = textColor,
-                    )
-                },
-                colors =
-                    OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = textColor,
-                        unfocusedTextColor = textColor,
-                        cursorColor = primaryColor,
-                        focusedBorderColor = primaryColor,
-                        unfocusedBorderColor = textColor.copy(alpha = 0.4f),
-                    ),
+                label = stringResource(R.string.custom_symbol_name_label),
+                placeholder = stringResource(R.string.custom_symbol_name_hint),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onSaveClick() }),
             )

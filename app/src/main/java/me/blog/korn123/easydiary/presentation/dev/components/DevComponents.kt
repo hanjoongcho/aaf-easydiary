@@ -17,8 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +56,7 @@ import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.helper.FONT_SIZE_SP_DEFAULT
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryOutlinedTextField
 import me.blog.korn123.easydiary.presentation.dev.BaseDevViewModel
 import me.blog.korn123.easydiary.presentation.dev.Demo1Activity
 import me.blog.korn123.easydiary.presentation.dev.SelfDevelopmentRepoActivity
@@ -539,11 +538,12 @@ fun ExportRealmToJson(
                     .padding(HORIZONTAL_PADDING.dp, 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            OutlinedTextField(
+            // The app's shared outlined field (EasyDiaryOutlinedTextField). The floating label rides on the top
+            // border, so the labelled field keeps the 56dp minimum height and follows the global font size and family.
+            EasyDiaryOutlinedTextField(
                 value = symbolSequenceInput,
                 onValueChange = { symbolSequenceInput = it },
-                label = { Text("Symbol Sequence") },
-                singleLine = true,
+                label = "Symbol Sequence",
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier =
                     Modifier

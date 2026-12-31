@@ -135,8 +135,8 @@ fun EasyDiaryTextField(
     )
 }
 
-/** The field stays at least this tall, the room a one-line `EditText` took in the XML dialogs. */
-private const val TEXT_FIELD_MIN_HEIGHT_DP = 40
+/** The field stays at least this tall, the 48dp minimum height every Compose input field of the app shares. */
+private const val TEXT_FIELD_MIN_HEIGHT_DP = 48
 
 /** The room over and under the text inside the field. */
 private const val TEXT_FIELD_VERTICAL_PADDING_DP = 8
