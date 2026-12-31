@@ -147,6 +147,8 @@
 | `settingFontSizeSp`에 배율 적용 | 칩 0.85, 툴바 1.1 / 1.2 / 1.3 / 0.9, 심벌 탭 0.7, 다이얼로그 제목·버튼 1.0, D-Day 부제 0.70, 트리 부제 0.8, 연속기록 카드 1.6 / 0.85 / 0.9, 통계 차트 배율([6장](#6-상대-배율-예외)) |
 | 고정 sp·dp | 잠금 화면 16dp / 14dp, 캘린더 날짜 11sp / 8sp, 연속기록 카드 제목 17sp 등([7.1](#71-compose-고정-크기)) |
 
+**Compose 입력 필드:** 테두리형 Compose 입력 필드는 모두 `EasyDiaryOutlinedTextField`(`presentation/components/EasyDiaryOutlinedTextField.kt` — `TimelineFilterPanel`, `TagFilterAllDialog`, `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `DevSearchBar`, `DevComponents`의 export `Symbol Sequence` 필드)이고, 밑줄형 다이얼로그 필드는 `EasyDiaryTextField`(`presentation/components/EasyDiaryTextField.kt` — `DDayDialog`, `BackupPasswordDialogs`)입니다. 둘 다 입력 글자와 placeholder를 `config.settingFontSizeSp`(sp), 줄 간격 설정, 설정에서 고른 글꼴(`fontFamily` 기본값 `FontUtils.getComposeFontFamily(context)`, 미리보기 모드에서는 `null`)로 그리고, 호스트가 Compose 상태로 들고 있는 곳(`TagFilterAllDialog`, `TagManagementScreen`)에서는 `fontFamily`·`fontSize` 파라미터로 받습니다. 테두리형 필드는 최소 48dp(`고정 height`가 아닌 `heightIn`이라 큰 글꼴에서는 늘어남)이고, floating label이 있으면 라벨이 올라갈 자리를 위해 최소 56dp입니다. 메인 시트의 채움형 Material `TextField`(`MainSearchInput`)와 트리 툴바(`TreeComponent`)는 이미 입력 글자와 라벨에 `settingFontSizeSp`·`fontFamily`를 적용하고 있어 Material의 라벨 필드 높이 56dp를 그대로 유지합니다.
+
 `fontSize`는 sp 단위라는 점에 주의합니다. `10.sp.toPx()`나 `16.dp.dpToPx()`처럼 px로 환산해 `SimpleText`에 넘기면 sp로 다시 해석되어 배율만큼 더 커집니다. 고정 dp 크기를 넘길 때는 `with(LocalDensity.current) { 16.dp.toSp().value }`처럼 dp를 sp로 바꿔 넘기고, 그 밖에는 `TextStyle(fontSize = 13.sp)`처럼 직접 sp를 적으면 [7.1](#71-compose-고정-크기)의 고정 크기가 됩니다.
 
 ## 5. 설정 변경의 즉시 반영

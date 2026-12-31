@@ -19,8 +19,6 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,6 +42,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryOutlinedTextField
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.components.TagChip
 import me.blog.korn123.easydiary.presentation.settings.components.SettingsBottomSpacer
@@ -106,9 +105,10 @@ fun TagManagementScreen(
             AddTagRow(
                 name = uiState.newTagName,
                 primaryColor = primaryColor,
-                textColor = textColor,
                 onNameChanged = onNewTagNameChanged,
                 onAdd = onAddTag,
+                fontFamily = fontFamily,
+                fontSize = fontSize,
             )
 
             when {
@@ -138,6 +138,8 @@ fun TagManagementScreen(
                                     onNameChanged = onEditingNameChanged,
                                     onConfirm = onConfirmRename,
                                     onCancel = onCancelEditing,
+                                    fontFamily = fontFamily,
+                                    fontSize = fontSize,
                                 )
                             } else {
                                 TagRow(
@@ -275,33 +277,19 @@ fun TagManagementScreen(
 private fun AddTagRow(
     name: String,
     primaryColor: Color,
-    textColor: Color,
     onNameChanged: (String) -> Unit,
     onAdd: () -> Unit,
+    fontFamily: FontFamily?,
+    fontSize: Float,
 ) {
-    OutlinedTextField(
+    EasyDiaryOutlinedTextField(
         value = name,
         onValueChange = onNameChanged,
         modifier =
             Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
-        singleLine = true,
-        placeholder = {
-            SimpleText(
-                text = stringResource(R.string.tag_management_add_hint),
-                alpha = 0.6f,
-                fontColor = textColor,
-            )
-        },
-        colors =
-            OutlinedTextFieldDefaults.colors(
-                focusedTextColor = textColor,
-                unfocusedTextColor = textColor,
-                cursorColor = primaryColor,
-                focusedBorderColor = primaryColor,
-                unfocusedBorderColor = textColor.copy(alpha = 0.4f),
-            ),
+        placeholder = stringResource(R.string.tag_management_add_hint),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { onAdd() }),
         trailingIcon = {
@@ -313,6 +301,8 @@ private fun AddTagRow(
                 )
             }
         },
+        fontFamily = fontFamily,
+        fontSize = fontSize,
     )
 }
 
@@ -372,6 +362,8 @@ private fun EditTagRow(
     onNameChanged: (String) -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
+    fontFamily: FontFamily?,
+    fontSize: Float,
 ) {
     val focusRequester = remember { FocusRequester() }
 
@@ -386,29 +378,14 @@ private fun EditTagRow(
                 .padding(start = 16.dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        OutlinedTextField(
+        EasyDiaryOutlinedTextField(
             value = name,
             onValueChange = onNameChanged,
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .focusRequester(focusRequester),
-            singleLine = true,
-            placeholder = {
-                SimpleText(
-                    text = stringResource(R.string.tag_management_rename_hint),
-                    alpha = 0.6f,
-                    fontColor = textColor,
-                )
-            },
-            colors =
-                OutlinedTextFieldDefaults.colors(
-                    focusedTextColor = textColor,
-                    unfocusedTextColor = textColor,
-                    cursorColor = primaryColor,
-                    focusedBorderColor = primaryColor,
-                    unfocusedBorderColor = textColor.copy(alpha = 0.4f),
-                ),
+            modifier = Modifier.weight(1f),
+            // The focus requester has to sit on the text field itself, not on the box around it, so the field can
+            // take the focus and open the keyboard as soon as the edit row appears.
+            fieldModifier = Modifier.focusRequester(focusRequester),
+            placeholder = stringResource(R.string.tag_management_rename_hint),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { onConfirm() }),
             trailingIcon = {
@@ -429,6 +406,8 @@ private fun EditTagRow(
                     }
                 }
             },
+            fontFamily = fontFamily,
+            fontSize = fontSize,
         )
     }
 }

@@ -19,8 +19,6 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
+import me.blog.korn123.easydiary.presentation.components.EasyDiaryOutlinedTextField
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.tag.TagPickerUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -83,40 +82,28 @@ fun TagPickerScreen(
                     .fillMaxSize()
                     .padding(paddingValues),
         ) {
-            OutlinedTextField(
+            EasyDiaryOutlinedTextField(
                 value = uiState.query,
                 onValueChange = onQueryChanged,
                 modifier =
                     Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 8.dp),
-                singleLine = true,
-                placeholder = {
-                    SimpleText(
-                        text = stringResource(R.string.tag_picker_search_hint),
-                        alpha = 0.6f,
-                        fontColor = textColor,
-                    )
-                },
+                placeholder = stringResource(R.string.tag_picker_search_hint),
                 leadingIcon = { Icon(imageVector = Icons.Outlined.Search, contentDescription = null, tint = primaryColor) },
-                colors =
-                    OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = textColor,
-                        unfocusedTextColor = textColor,
-                        cursorColor = primaryColor,
-                        focusedBorderColor = primaryColor,
-                        unfocusedBorderColor = textColor.copy(alpha = 0.4f),
-                    ),
-                trailingIcon = {
+                trailingIcon =
                     if (uiState.selectedNames.isNotEmpty()) {
-                        SimpleText(
-                            text = uiState.selectedNames.size.toString(),
-                            fontColor = primaryColor,
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 12.dp),
-                        )
-                    }
-                },
+                        {
+                            SimpleText(
+                                text = uiState.selectedNames.size.toString(),
+                                fontColor = primaryColor,
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 12.dp),
+                            )
+                        }
+                    } else {
+                        null
+                    },
             )
 
             LazyColumn(modifier = Modifier.fillMaxSize()) {
