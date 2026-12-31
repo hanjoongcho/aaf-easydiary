@@ -45,12 +45,14 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.Launcher
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.navigationBarHeight
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.startReviewFlow
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
+import me.blog.korn123.easydiary.extensions.toast
 import me.blog.korn123.easydiary.extensions.toggleLauncher
 import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
@@ -1062,6 +1064,7 @@ fun AlertDialog(
     maxItemsInEachRow: Int,
 ) {
     val currentContext = LocalContext.current
+    val currentActivity = LocalActivity.current
     val search = DevSectionSearch(LocalDevSearchQuery.current, "Alert Dialog")
     val matchDialogDefault = search.matches("Dialog", "Notification (DEFAULT)")
     val matchDialogInfo = search.matches("Dialog", "Notification (INFO)")
@@ -1069,6 +1072,8 @@ fun AlertDialog(
     val matchDialogError = search.matches("Dialog", "Notification (ERROR)")
     val matchDialogSetting = search.matches("Dialog", "Notification (SETTING)")
     val matchConfirmationInfo = search.matches("Dialog", "Confirmation (INFO)")
+    val matchSnackbar = search.matches("Snackbar", "Message (SHORT)")
+    val matchToast = search.matches("Toast", "Message (SHORT)")
     if (!search.hasVisibleCard) return
 
     CategoryTitleCard(title = "Alert Dialog")
@@ -1117,6 +1122,20 @@ fun AlertDialog(
                 "Confirmation (INFO)",
                 modifier = modifier,
             ) { currentContext.showAlertDialog("message", null, { _, _ -> }, DialogMode.INFO) }
+        }
+        if (matchSnackbar) {
+            SimpleCard(
+                "Snackbar",
+                "Message (SHORT)",
+                modifier = modifier,
+            ) { currentActivity?.makeSnackBar("message") }
+        }
+        if (matchToast) {
+            SimpleCard(
+                "Toast",
+                "Message (SHORT)",
+                modifier = modifier,
+            ) { currentActivity?.toast("message") }
         }
     }
 }
