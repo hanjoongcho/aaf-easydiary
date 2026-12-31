@@ -243,7 +243,15 @@ class SettingsFontFragment : Fragment() {
      * Copies the picked TTF document into the app's font folder on a background thread and reports the result
      * with a toast. [existingNames] holds the folder entries that already spell [fileName] ignoring letter case;
      * when the copy succeeds, entries stored under another spelling (`font.ttf` for `Font.ttf`) are removed too so
-     * the font stays listed once. The copy itself writes to the same name, which replaces an exact-name file.
+     * the font stays listed once.
+     *
+     * The copy goes to a temporary file in the font folder first (`TEMP_FONT_PREFIX` + `TEMP_FONT_SUFFIX`, which
+     * is not `.ttf`, so a leftover is never listed as a font) and then replaces the destination with
+     * [File.renameTo]. Both files sit on the same filesystem, so the rename is one atomic POSIX `rename(2)` that
+     * swaps the directory entry: a font already loaded and mapped by the runtime keeps its old inode instead of
+     * seeing its bytes truncated in place (which could crash with `SIGBUS` or show broken glyphs), and a copy that
+     * fails partway never deletes the file already stored under the same name. On any failure only the temporary
+     * file is removed.
      */
     private fun registerFont(activity: Activity, selectedUri: Uri, fileName: String, existingNames: List<String>) {
         val registeredMessage = activity.getString(R.string.add_ttf_fonts_registered, fileName.getBaseName())
@@ -252,25 +260,35 @@ class SettingsFontFragment : Fragment() {
         Thread {
             val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
             val destFile = File(fontDestDir, fileName)
-            var writing = false
-            val registered =
+            var tempFile: File? = null
+            val replaced =
                 try {
-                    activity.contentResolver.openInputStream(selectedUri)?.use { inputStream ->
-                        destFile.outputStream().use { fos ->
-                            writing = true
-                            inputStream.copyTo(fos)
-                        }
-                    } != null
+                    if (fontDestDir.isDirectory || fontDestDir.mkdirs()) {
+                        val temp = File.createTempFile(TEMP_FONT_PREFIX, TEMP_FONT_SUFFIX, fontDestDir)
+                        tempFile = temp
+                        val copied =
+                            activity.contentResolver.openInputStream(selectedUri)?.use { inputStream ->
+                                temp.outputStream().use { fos ->
+                                    inputStream.copyTo(fos)
+                                    fos.flush()
+                                }
+                                true
+                            } == true
+                        copied && temp.renameTo(destFile)
+                    } else {
+                        false
+                    }
                 } catch (_: Throwable) {
-                    if (writing) destFile.delete()
                     false
                 }
-            if (registered) {
+            if (replaced) {
                 existingNames.filter { it != fileName }.forEach { File(fontDestDir, it).delete() }
+            } else {
+                tempFile?.delete()
             }
             activity.runOnUiThread {
                 progressContainer.visibility = View.GONE
-                activity.makeToast(if (registered) registeredMessage else failedMessage)
+                activity.makeToast(if (replaced) registeredMessage else failedMessage)
             }
         }.start()
     }
@@ -316,5 +334,10 @@ class SettingsFontFragment : Fragment() {
 
     private fun setFontsStyle() {
         FontUtils.setFontsTypeface(requireActivity(), null, binding.root)
+    }
+
+    companion object {
+        private const val TEMP_FONT_PREFIX = ".font_tmp_"
+        private const val TEMP_FONT_SUFFIX = ".tmp"
     }
 }
