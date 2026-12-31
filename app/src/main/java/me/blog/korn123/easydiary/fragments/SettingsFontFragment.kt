@@ -1,8 +1,8 @@
 package me.blog.korn123.easydiary.fragments
 
 import android.app.Activity
-import android.content.Intent
 import android.content.res.Configuration
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -31,10 +31,11 @@ import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getBaseName
-import me.blog.korn123.easydiary.extensions.getExtension
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
+import me.blog.korn123.easydiary.helper.TtfFontFiles
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.FontSettingDialog
@@ -56,7 +57,7 @@ class SettingsFontFragment : Fragment() {
      ***************************************************************************************************/
     private lateinit var binding: FragmentSettingsFontBinding
     private lateinit var progressContainer: ConstraintLayout
-    private lateinit var requestFontPick: ActivityResultLauncher<Intent>
+    private lateinit var requestFontPick: ActivityResultLauncher<Array<String>>
     private val settingsViewModel: SettingsViewModel by activityViewModels()
 
     /***************************************************************************************************
@@ -67,36 +68,26 @@ class SettingsFontFragment : Fragment() {
         super.onCreate(savedInstanceState)
 
         requestFontPick =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { activityResult ->
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                 requireActivity().run {
                     pauseLock()
-                    if (activityResult.resultCode == Activity.RESULT_OK && activityResult.data != null) {
-                        activityResult.data?.data?.let { uri ->
-                            val fileName = EasyDiaryUtils.queryName(contentResolver, uri)
-                            if (fileName.getExtension().equals("ttf", true)) {
-                                Thread {
-                                    val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
-                                    contentResolver.openInputStream(uri)?.use { inputStream ->
-                                        File(fontDestDir, fileName).outputStream().use { fos ->
-                                            inputStream.copyTo(fos)
-                                        }
-                                    }
-                                    runOnUiThread {
-                                        progressContainer.visibility = View.GONE
-                                        showAlertDialog("${fileName.getBaseName()} font file is registered.", null)
-                                    }
-                                }.start()
-                                progressContainer.visibility = View.VISIBLE
+                    uri?.let { selectedUri ->
+                        val fileName = EasyDiaryUtils.queryName(contentResolver, selectedUri)
+                        if (TtfFontFiles.isTtfFileName(fileName)) {
+                            val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
+                            val existingNames = TtfFontFiles.findExistingNames(fontDestDir.list()?.toList().orEmpty(), fileName)
+                            if (existingNames.isEmpty()) {
+                                registerFont(this, selectedUri, fileName, existingNames)
                             } else {
                                 showAlertDialog(
-                                    "$fileName is not ttf file.",
-                                    null,
-                                    null,
-                                    DialogMode.INFO,
-                                    false,
-                                    getString(R.string.add_ttf_fonts_title),
+                                    getString(R.string.add_ttf_fonts_overwrite_confirm, fileName.getBaseName()),
+                                    { _, _ -> registerFont(this, selectedUri, fileName, existingNames) },
+                                    { _, _ -> makeToast(getString(R.string.setting_change_canceled)) },
+                                    DialogMode.DEFAULT,
                                 )
                             }
+                        } else {
+                            makeToast(getString(R.string.add_ttf_fonts_not_ttf, fileName))
                         }
                     }
                 }
@@ -241,15 +232,65 @@ class SettingsFontFragment : Fragment() {
      ***************************************************************************************************/
 
     /**
-     * Fires an intent to spin up the "file chooser" UI and select an image.
+     * Opens the SAF document picker (the system file picker) limited to the TTF MIME types and generic binary.
+     * A picked file is still checked for a `.ttf` extension in the result callback.
      */
     private fun performFileSearch() {
-        val intent =
-            Intent(Intent.ACTION_GET_CONTENT).apply {
-                type = "*/*"
-            }
+        requestFontPick.launch(TtfFontFiles.PICKER_MIME_TYPES)
+    }
 
-        requestFontPick.launch(intent)
+    /**
+     * Copies the picked TTF document into the app's font folder on a background thread and reports the result
+     * with a toast. [existingNames] holds the folder entries that already spell [fileName] ignoring letter case;
+     * when the copy succeeds, entries stored under another spelling (`font.ttf` for `Font.ttf`) are removed too so
+     * the font stays listed once.
+     *
+     * The copy goes to a temporary file in the font folder first (`TEMP_FONT_PREFIX` + `TEMP_FONT_SUFFIX`, which
+     * is not `.ttf`, so a leftover is never listed as a font) and then replaces the destination with
+     * [File.renameTo]. Both files sit on the same filesystem, so the rename is one atomic POSIX `rename(2)` that
+     * swaps the directory entry: a font already loaded and mapped by the runtime keeps its old inode instead of
+     * seeing its bytes truncated in place (which could crash with `SIGBUS` or show broken glyphs), and a copy that
+     * fails partway never deletes the file already stored under the same name. On any failure only the temporary
+     * file is removed.
+     */
+    private fun registerFont(activity: Activity, selectedUri: Uri, fileName: String, existingNames: List<String>) {
+        val registeredMessage = activity.getString(R.string.add_ttf_fonts_registered, fileName.getBaseName())
+        val failedMessage = activity.getString(R.string.add_ttf_fonts_register_failed, fileName.getBaseName())
+        progressContainer.visibility = View.VISIBLE
+        Thread {
+            val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
+            val destFile = File(fontDestDir, fileName)
+            var tempFile: File? = null
+            val replaced =
+                try {
+                    if (fontDestDir.isDirectory || fontDestDir.mkdirs()) {
+                        val temp = File.createTempFile(TEMP_FONT_PREFIX, TEMP_FONT_SUFFIX, fontDestDir)
+                        tempFile = temp
+                        val copied =
+                            activity.contentResolver.openInputStream(selectedUri)?.use { inputStream ->
+                                temp.outputStream().use { fos ->
+                                    inputStream.copyTo(fos)
+                                    fos.flush()
+                                }
+                                true
+                            } == true
+                        copied && temp.renameTo(destFile)
+                    } else {
+                        false
+                    }
+                } catch (_: Throwable) {
+                    false
+                }
+            if (replaced) {
+                existingNames.filter { it != fileName }.forEach { File(fontDestDir, it).delete() }
+            } else {
+                tempFile?.delete()
+            }
+            activity.runOnUiThread {
+                progressContainer.visibility = View.GONE
+                activity.makeToast(if (replaced) registeredMessage else failedMessage)
+            }
+        }.start()
     }
 
     private fun initPreference() {
@@ -271,7 +312,7 @@ class SettingsFontFragment : Fragment() {
             }
             val fontDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
             fontDir.list()?.forEach { fontName ->
-                if (fontName.getExtension().equals("ttf", ignoreCase = true)) {
+                if (TtfFontFiles.isTtfFileName(fontName)) {
                     add(FontSettingItem(fontName.getBaseName(), fontName))
                 }
             }
@@ -293,5 +334,10 @@ class SettingsFontFragment : Fragment() {
 
     private fun setFontsStyle() {
         FontUtils.setFontsTypeface(requireActivity(), null, binding.root)
+    }
+
+    companion object {
+        private const val TEMP_FONT_PREFIX = ".font_tmp_"
+        private const val TEMP_FONT_SUFFIX = ".tmp"
     }
 }

@@ -34,6 +34,10 @@
     <string name="font_setting">Настройка шрифта</string>
     <string name="add_ttf_fonts_title">Добавить шрифт TTF</string>
     <string name="add_ttf_fonts_summary">Добавьте свои собственные шрифты формата TTF в Easy Diary.\nЕсли шрифты добавлены, вы можете использовать добавленные шрифты вместе со встроенными шрифтами.\nПри выборе файла TTF с помощью диспетчера файлов шрифт автоматически регистрируется в Easy Diary и активируется в меню настройки шрифта.</string>
+    <string name="add_ttf_fonts_registered">Шрифт %s зарегистрирован.</string>
+    <string name="add_ttf_fonts_not_ttf">%s не является файлом TTF.</string>
+    <string name="add_ttf_fonts_register_failed">Не удалось добавить шрифт %s.</string>
+    <string name="add_ttf_fonts_overwrite_confirm">Шрифт %s уже зарегистрирован. Перезаписать?</string>
     <string name="diary_search_keyword_case_sensitive_title">Чувствительность к регистру</string>
     <string name="diary_search_keyword_case_sensitive_summary">Когда данная опция активирована, она проверяет соотносится ли ключевое слово с заданным регистром.</string>
     <string name="setting_primary_color_title">Тема</string>
