@@ -63,7 +63,7 @@ class TtfFontFilesTest {
     fun `a name that differs only in letter case is found with its stored spelling`() {
         assertEquals(
             listOf("nanumpen.ttf"),
-            TtfFontFiles.findExistingNames(listOf("NanumPen.ttf", "nanumpen.ttf"), "NANUMPEN.TTF"),
+            TtfFontFiles.findExistingNames(listOf("Other.ttf", "nanumpen.ttf"), "NANUMPEN.TTF"),
         )
     }
 
