@@ -72,10 +72,10 @@ The **Set font size** card changes the size of the app's text. The current size 
 
 **Settings → Font setting → Add TTF font**
 
-1. Tap **Add TTF font** and pick a font file in the system file picker. No storage permission is asked for.
-2. If the file's extension is `.ttf` (in upper or lower case), the app copies it into `AAFactory/EasyDiary/Fonts/` in the app's private storage and shows `<name> font file is registered.`
+1. Tap **Add TTF font** and pick a font file in the system file picker. No storage permission is asked for. The picker filters by the TTF MIME types (`font/ttf`, `application/x-font-ttf`, `application/x-font-truetype`) and generic binary (`application/octet-stream`), so file managers that report `.ttf` as generic binary may also list other binary files.
+2. If the picked file name ends with `.ttf` (in upper or lower case), the app copies it into `AAFactory/EasyDiary/Fonts/` in the app's private storage and shows the toast `<name> font registered.` If the copy fails, it shows `Could not add the <name> font.` and removes the partial file.
 3. The font now sits at the end of the font list, under its file name without the `.ttf` extension, and can be chosen like the built-in fonts.
-4. A file whose extension is not `.ttf` is refused: the app shows `<file name> is not ttf file.` and keeps nothing.
+4. A file whose name does not end with `.ttf` is refused: the app shows the toast `<file name> is not a TTF file.` and keeps nothing.
 5. Adding a file whose name is already in `Fonts/` replaces the stored copy.
 
 The font settings page has no button to delete a font you added; a font you add stays in the list.

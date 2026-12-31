@@ -34,6 +34,9 @@
     <string name="font_setting">字体设置</string>
     <string name="add_ttf_fonts_title">增加TTF字体</string>
     <string name="add_ttf_fonts_summary">为Easy加入你自己的TTF字体\n如果你添加了自己的字体，你可以同时使用自己的字体和内置字体\n当你在文件管理器选择一个TTF文件时，这个字体会自动在EasyDiary中安装并在字体选择菜单中激活。</string>
+    <string name="add_ttf_fonts_registered">%s字体已注册。</string>
+    <string name="add_ttf_fonts_not_ttf">%s 不是 TTF 文件。</string>
+    <string name="add_ttf_fonts_register_failed">无法添加 %s 字体。</string>
     <string name="diary_search_keyword_case_sensitive_title">区分大小写</string>
     <string name="diary_search_keyword_case_sensitive_summary">激活该选项后，它将检查日记是否大小写匹配。</string>
     <string name="setting_primary_color_title">主题</string>

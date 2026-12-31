@@ -34,6 +34,9 @@
     <string name="font_setting">Stile carattere</string>
     <string name="add_ttf_fonts_title">Aggiungere carattere TT</string>
     <string name="add_ttf_fonts_summary">Aggiungi i tuoi caratteri TT a Easy Diary.\nUna volta aggiunti i caratteri, si possono usare con i font predefiniti.\nSelezionando un file TTF usando Esplora file, il carattere viene registrato automaticamente in Easy Diary e attivato nel menu stile carattere.</string>
+    <string name="add_ttf_fonts_registered">Carattere %s registrato.</string>
+    <string name="add_ttf_fonts_not_ttf">%s non è un file TTF.</string>
+    <string name="add_ttf_fonts_register_failed">Impossibile aggiungere il carattere %s.</string>
     <string name="diary_search_keyword_case_sensitive_title">Maiuscole/minuscole</string>
     <string name="diary_search_keyword_case_sensitive_summary">Attivando questa opzione l\'app trova le maiuscole e minuscole corrispondenti.</string>
     <string name="setting_primary_color_title">Tema</string>

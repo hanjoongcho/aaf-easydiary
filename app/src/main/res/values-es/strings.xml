@@ -34,6 +34,9 @@
     <string name="font_setting">Configuración de fuente</string>
     <string name="add_ttf_fonts_title">Agregar fuente TTF</string>
     <string name="add_ttf_fonts_summary">Agregue sus propias fuentes TTF a Easy Diary.\nSi se agregan las fuentes, puede usar las fuentes agregadas con las fuentes integradas.\nCuando selecciona un archivo TTF con el explorador de archivos, la fuente se registra automáticamente en Easy Diary y se activa en el menú de configuración de fuentes.</string>
+    <string name="add_ttf_fonts_registered">Fuente %s registrada.</string>
+    <string name="add_ttf_fonts_not_ttf">%s no es un archivo TTF.</string>
+    <string name="add_ttf_fonts_register_failed">No se pudo agregar la fuente %s.</string>
     <string name="diary_search_keyword_case_sensitive_title">Distingue mayúsculas y minúsculas</string>
     <string name="diary_search_keyword_case_sensitive_summary">Cuando la opción está activada, comprueba si el diario coincide con el texto.</string>
     <string name="setting_primary_color_title">Tema</string>

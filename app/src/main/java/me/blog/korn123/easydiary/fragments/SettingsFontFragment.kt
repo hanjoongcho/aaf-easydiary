@@ -1,7 +1,5 @@
 package me.blog.korn123.easydiary.fragments
 
-import android.app.Activity
-import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -27,14 +25,13 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.activities.BaseSettingsActivity
 import me.blog.korn123.easydiary.activities.SettingsActivity
 import me.blog.korn123.easydiary.databinding.FragmentSettingsFontBinding
-import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.extensions.applyBottomNavigationPadding
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.getBaseName
-import me.blog.korn123.easydiary.extensions.getExtension
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
-import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateFragmentUI
+import me.blog.korn123.easydiary.helper.TtfFontFiles
 import me.blog.korn123.easydiary.helper.USER_CUSTOM_FONTS_DIRECTORY
 import me.blog.korn123.easydiary.presentation.settings.SettingsViewModel
 import me.blog.korn123.easydiary.presentation.settings.components.FontSettingDialog
@@ -56,7 +53,7 @@ class SettingsFontFragment : Fragment() {
      ***************************************************************************************************/
     private lateinit var binding: FragmentSettingsFontBinding
     private lateinit var progressContainer: ConstraintLayout
-    private lateinit var requestFontPick: ActivityResultLauncher<Intent>
+    private lateinit var requestFontPick: ActivityResultLauncher<Array<String>>
     private val settingsViewModel: SettingsViewModel by activityViewModels()
 
     /***************************************************************************************************
@@ -67,36 +64,38 @@ class SettingsFontFragment : Fragment() {
         super.onCreate(savedInstanceState)
 
         requestFontPick =
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { activityResult ->
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                 requireActivity().run {
                     pauseLock()
-                    if (activityResult.resultCode == Activity.RESULT_OK && activityResult.data != null) {
-                        activityResult.data?.data?.let { uri ->
-                            val fileName = EasyDiaryUtils.queryName(contentResolver, uri)
-                            if (fileName.getExtension().equals("ttf", true)) {
-                                Thread {
-                                    val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
-                                    contentResolver.openInputStream(uri)?.use { inputStream ->
-                                        File(fontDestDir, fileName).outputStream().use { fos ->
-                                            inputStream.copyTo(fos)
-                                        }
+                    uri?.let { selectedUri ->
+                        val fileName = EasyDiaryUtils.queryName(contentResolver, selectedUri)
+                        if (TtfFontFiles.isTtfFileName(fileName)) {
+                            val registeredMessage = getString(R.string.add_ttf_fonts_registered, fileName.getBaseName())
+                            val failedMessage = getString(R.string.add_ttf_fonts_register_failed, fileName.getBaseName())
+                            progressContainer.visibility = View.VISIBLE
+                            Thread {
+                                val fontDestDir = File(EasyDiaryUtils.getApplicationDataDirectory(this) + USER_CUSTOM_FONTS_DIRECTORY)
+                                val destFile = File(fontDestDir, fileName)
+                                var writing = false
+                                val registered =
+                                    try {
+                                        contentResolver.openInputStream(selectedUri)?.use { inputStream ->
+                                            destFile.outputStream().use { fos ->
+                                                writing = true
+                                                inputStream.copyTo(fos)
+                                            }
+                                        } != null
+                                    } catch (_: Throwable) {
+                                        if (writing) destFile.delete()
+                                        false
                                     }
-                                    runOnUiThread {
-                                        progressContainer.visibility = View.GONE
-                                        showAlertDialog("${fileName.getBaseName()} font file is registered.", null)
-                                    }
-                                }.start()
-                                progressContainer.visibility = View.VISIBLE
-                            } else {
-                                showAlertDialog(
-                                    "$fileName is not ttf file.",
-                                    null,
-                                    null,
-                                    DialogMode.INFO,
-                                    false,
-                                    getString(R.string.add_ttf_fonts_title),
-                                )
-                            }
+                                runOnUiThread {
+                                    progressContainer.visibility = View.GONE
+                                    makeToast(if (registered) registeredMessage else failedMessage)
+                                }
+                            }.start()
+                        } else {
+                            makeToast(getString(R.string.add_ttf_fonts_not_ttf, fileName))
                         }
                     }
                 }
@@ -241,15 +240,11 @@ class SettingsFontFragment : Fragment() {
      ***************************************************************************************************/
 
     /**
-     * Fires an intent to spin up the "file chooser" UI and select an image.
+     * Opens the SAF document picker (the system file picker) limited to the TTF MIME types and generic binary.
+     * A picked file is still checked for a `.ttf` extension in the result callback.
      */
     private fun performFileSearch() {
-        val intent =
-            Intent(Intent.ACTION_GET_CONTENT).apply {
-                type = "*/*"
-            }
-
-        requestFontPick.launch(intent)
+        requestFontPick.launch(TtfFontFiles.PICKER_MIME_TYPES)
     }
 
     private fun initPreference() {
@@ -271,7 +266,7 @@ class SettingsFontFragment : Fragment() {
             }
             val fontDir = File(EasyDiaryUtils.getApplicationDataDirectory(activity) + USER_CUSTOM_FONTS_DIRECTORY)
             fontDir.list()?.forEach { fontName ->
-                if (fontName.getExtension().equals("ttf", ignoreCase = true)) {
+                if (TtfFontFiles.isTtfFileName(fontName)) {
                     add(FontSettingItem(fontName.getBaseName(), fontName))
                 }
             }

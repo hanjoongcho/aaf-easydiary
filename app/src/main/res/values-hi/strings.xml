@@ -34,6 +34,9 @@
     <string name="font_setting">फ़ॉन्ट सेटिंग</string>
     <string name="add_ttf_fonts_title">TTF फ़ॉन्ट जोड़ें</string>
     <string name="add_ttf_fonts_summary">ईज़ी डायरी में अपने खुद के TTF फोंट जोड़ें। \nअगर फोंट जोड़े जाते हैं, तो आप बिल्ट-इन फोंट के साथ जोड़े गए फोंट का उपयोग कर सकते हैं। जब आप फ़ाइल एक्सप्लोरर का उपयोग करके टीटीएफ फ़ाइल का चयन करते हैं, तो फॉन्ट स्वचालित रूप से ईज़ी डायरी में पंजीकृत हो जाता है। और फ़ॉन्ट सेटिंग मेनू में सक्रिय।</string>
+    <string name="add_ttf_fonts_registered">%s फ़ॉन्ट पंजीकृत किया गया।</string>
+    <string name="add_ttf_fonts_not_ttf">%s TTF फ़ाइल नहीं है।</string>
+    <string name="add_ttf_fonts_register_failed">%s फ़ॉन्ट जोड़ा नहीं जा सका।</string>
     <string name="diary_search_keyword_case_sensitive_title">अक्षर संवेदनशील</string>
     <string name="diary_search_keyword_case_sensitive_summary">जब विकल्प सक्रिय होता है, तो यह जांचता है कि क्या डायरी मैच का मामला है।</string>
     <string name="setting_primary_color_title">विषय</string>
