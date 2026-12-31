@@ -1,7 +1,9 @@
 package me.blog.korn123.easydiary.presentation.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -39,6 +41,11 @@ import me.blog.korn123.easydiary.utils.FontUtils
  *   sp, the line spacing setting and the font chosen in Settings, so a font size or font family change in Settings
  *   reaches the input text itself as well as the labels around it.
  * - The border is the app's: primary while focused and the text color at 40% otherwise, as [EasyDiaryTextField].
+ * - The caller's [modifier] (padding, weight, ...) sits on a [Box] around the field, and the 48dp/56dp minimum on the
+ *   [BasicTextField] inside it. Chaining the two on one node let an outer `padding` eat into the minimum height
+ *   (a 48dp field with `vertical = 8.dp` padding drew a 32dp border), so the border now always gets the full height
+ *   and the padding stays outside it. A modifier that has to reach the focusable text field itself, such as
+ *   `focusRequester`, goes through [fieldModifier].
  *
  * The field is never filled with a container color unless the caller gives one ([containerColor]), so it sits on
  * the background of the screen or dialog that hosts it. [fontFamily] is null in a preview
@@ -47,7 +54,9 @@ import me.blog.korn123.easydiary.utils.FontUtils
  *
  * @param value The text the field shows.
  * @param onValueChange Invoked with the new text on every change.
- * @param modifier The modifier of the field as a whole (width, padding, focus requester, ...).
+ * @param modifier The modifier of the field as a whole (width, padding, weight, ...), applied to the outer [Box].
+ * @param fieldModifier The modifier applied directly to the [BasicTextField] inside the box, for a modifier that
+ * must reach the focusable text field itself (`focusRequester`, ...); [modifier] covers the rest.
  * @param placeholder The hint shown while [value] is empty, or null for no placeholder.
  * @param label The floating label written into the top border, or null for a field without one.
  * @param leadingIcon The icon drawn before the text, such as a search glyph, or null for none.
@@ -65,6 +74,7 @@ fun EasyDiaryOutlinedTextField(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    fieldModifier: Modifier = Modifier,
     placeholder: String? = null,
     label: String? = null,
     leadingIcon: (@Composable () -> Unit)? = null,
@@ -116,52 +126,54 @@ fun EasyDiaryOutlinedTextField(
             content
         }
 
-    BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier.heightIn(min = minHeight),
-        textStyle =
-            TextStyle(
-                color = textColor,
-                fontSize = fontSize.sp,
-                fontFamily = fontFamily,
-                lineHeight = (fontSize * lineSpacingScaleFactor).sp,
-            ),
-        singleLine = singleLine,
-        cursorBrush = SolidColor(primaryColor),
-        keyboardOptions = keyboardOptions,
-        keyboardActions = keyboardActions,
-        interactionSource = interactionSource,
-        decorationBox = { innerTextField ->
-            OutlinedTextFieldDefaults.DecorationBox(
-                value = value,
-                innerTextField = innerTextField,
-                enabled = true,
-                singleLine = singleLine,
-                visualTransformation = VisualTransformation.None,
-                interactionSource = interactionSource,
-                label = labelContent,
-                placeholder = placeholderContent,
-                leadingIcon = leadingIcon,
-                trailingIcon = trailingIcon,
-                contentPadding = PaddingValues(horizontal = FIELD_HORIZONTAL_PADDING_DP.dp, vertical = FIELD_VERTICAL_PADDING_DP.dp),
-                container = {
-                    OutlinedTextFieldDefaults.Container(
-                        enabled = true,
-                        isError = false,
-                        interactionSource = interactionSource,
-                        colors =
-                            OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = primaryColor,
-                                unfocusedBorderColor = textColor.copy(alpha = UNFOCUSED_BORDER_ALPHA),
-                                focusedContainerColor = resolvedContainerColor,
-                                unfocusedContainerColor = resolvedContainerColor,
-                            ),
-                    )
-                },
-            )
-        },
-    )
+    Box(modifier = modifier) {
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            modifier = fieldModifier.fillMaxWidth().heightIn(min = minHeight),
+            textStyle =
+                TextStyle(
+                    color = textColor,
+                    fontSize = fontSize.sp,
+                    fontFamily = fontFamily,
+                    lineHeight = (fontSize * lineSpacingScaleFactor).sp,
+                ),
+            singleLine = singleLine,
+            cursorBrush = SolidColor(primaryColor),
+            keyboardOptions = keyboardOptions,
+            keyboardActions = keyboardActions,
+            interactionSource = interactionSource,
+            decorationBox = { innerTextField ->
+                OutlinedTextFieldDefaults.DecorationBox(
+                    value = value,
+                    innerTextField = innerTextField,
+                    enabled = true,
+                    singleLine = singleLine,
+                    visualTransformation = VisualTransformation.None,
+                    interactionSource = interactionSource,
+                    label = labelContent,
+                    placeholder = placeholderContent,
+                    leadingIcon = leadingIcon,
+                    trailingIcon = trailingIcon,
+                    contentPadding = PaddingValues(horizontal = FIELD_HORIZONTAL_PADDING_DP.dp, vertical = FIELD_VERTICAL_PADDING_DP.dp),
+                    container = {
+                        OutlinedTextFieldDefaults.Container(
+                            enabled = true,
+                            isError = false,
+                            interactionSource = interactionSource,
+                            colors =
+                                OutlinedTextFieldDefaults.colors(
+                                    focusedBorderColor = primaryColor,
+                                    unfocusedBorderColor = textColor.copy(alpha = UNFOCUSED_BORDER_ALPHA),
+                                    focusedContainerColor = resolvedContainerColor,
+                                    unfocusedContainerColor = resolvedContainerColor,
+                                ),
+                        )
+                    },
+                )
+            },
+        )
+    }
 }
 
 /** The minimum height of every outlined input field without a floating label. */

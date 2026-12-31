@@ -381,10 +381,10 @@ private fun EditTagRow(
         EasyDiaryOutlinedTextField(
             value = name,
             onValueChange = onNameChanged,
-            modifier =
-                Modifier
-                    .weight(1f)
-                    .focusRequester(focusRequester),
+            modifier = Modifier.weight(1f),
+            // The focus requester has to sit on the text field itself, not on the box around it, so the field can
+            // take the focus and open the keyboard as soon as the edit row appears.
+            fieldModifier = Modifier.focusRequester(focusRequester),
             placeholder = stringResource(R.string.tag_management_rename_hint),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { onConfirm() }),
