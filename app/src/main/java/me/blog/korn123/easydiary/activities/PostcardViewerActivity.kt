@@ -24,6 +24,7 @@ import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.DIARY_POSTCARD_DIRECTORY
@@ -158,10 +159,12 @@ class PostcardViewerActivity : EasyDiaryActivity() {
                         showAlertDialog(
                             getString(R.string.delete_confirm),
                             { _, _ ->
-                                selectedItems.forEachIndexed { _, item ->
-                                    if (item.file.exists()) item.file.delete()
+                                var deletedCount = 0
+                                selectedItems.forEach { item ->
+                                    if (item.file.exists() && item.file.delete()) deletedCount++
                                 }
                                 initPostCard()
+                                if (deletedCount > 0) makeToast(getString(R.string.postcard_delete_complete, deletedCount))
                             },
                             { _, _ -> },
                         )

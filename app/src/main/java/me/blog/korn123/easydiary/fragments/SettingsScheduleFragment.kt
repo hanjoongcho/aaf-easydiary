@@ -64,6 +64,7 @@ import me.blog.korn123.easydiary.extensions.getFormattedTime
 import me.blog.korn123.easydiary.extensions.getSelectedDaysString
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isFossFlavor
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.moveLastItemToFront
 import me.blog.korn123.easydiary.extensions.openAppNotificationSettings
 import me.blog.korn123.easydiary.extensions.removeBit
@@ -271,7 +272,6 @@ class SettingsScheduleFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         updateFragmentUI(binding.root)
-        currentActivity.updateDrawableColorInnerCardView(R.drawable.ic_delete_w)
         // The system screen that allows exact alarms is one press away from this page, so the state is read again on
         // every return: the warning above the schedules goes away with it, and the schedules that could not be
         // registered get the next run they were missing without the app having to be restarted.
@@ -415,9 +415,13 @@ class SettingsScheduleFragment : Fragment() {
                         }
 
                         false -> {
+                            // Tint this dialog's own ImageView, not the shared ic_delete_w drawable: the resource-id
+                            // overload changes the drawable other screens show (popup_menu_read, dialog_setting_gallery).
+                            imageDeleteAlarm.visibility = View.VISIBLE
+                            currentActivity.updateDrawableColorInnerCardView(imageDeleteAlarm)
                             imageDeleteAlarm.setOnClickListener {
                                 showAlertDialog(
-                                    "Are you sure you want to delete the selected schedule?",
+                                    getString(R.string.schedule_delete_confirm),
                                     DialogInterface.OnClickListener { _, _ ->
                                         lifecycleScope.launch {
                                             cancelAlarmClock(targetAlarm)
@@ -425,6 +429,7 @@ class SettingsScheduleFragment : Fragment() {
                                             // The folder of a deleted schedule is never written again.
                                             ExternalBackupFolder.releasePersistablePermission(currentActivity, storedAlarm.backupFolderUri)
                                             alarmRepository.deleteAlarmById(storedAlarm.alarmId)
+                                            currentActivity.makeToast(getString(R.string.schedule_delete_complete))
                                             onAlarmChanged?.invoke()
                                             refreshAlarmsCallback?.invoke()
                                         }
@@ -577,13 +582,13 @@ class SettingsScheduleFragment : Fragment() {
                             setOnClickListener {
                                 when {
                                     dialogAlarmBinding.textAlarmDays.text.isEmpty() -> {
-                                        toast("Please select days.")
+                                        currentActivity.makeToast(getString(R.string.schedule_select_days_required))
                                     }
 
                                     dialogAlarmBinding.editAlarmDescription.text?.isEmpty() ?: true -> {
                                         dialogAlarmBinding.editAlarmDescription.run {
                                             requestFocus()
-                                            toast("Please input schedule description.")
+                                            currentActivity.makeToast(getString(R.string.schedule_description_required))
                                             (getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager).showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
                                         }
                                     }
@@ -595,9 +600,13 @@ class SettingsScheduleFragment : Fragment() {
                                     }
 
                                     else -> {
-                                        // update alarm schedule
+                                        // update alarm schedule. A schedule that is on announces the time remaining to
+                                        // its next run from scheduleNextAlarm; when that notice is not shown (the schedule
+                                        // is saved off, or the alarm could not be registered such as without the exact
+                                        // alarm permission) the save completion toast below covers it instead.
+                                        var remainingTimeShown = false
                                         if (targetAlarm.isEnabled) {
-                                            scheduleNextAlarm(targetAlarm, true)
+                                            remainingTimeShown = scheduleNextAlarm(targetAlarm, true)
                                         } else {
                                             cancelAlarmClock(targetAlarm)
                                         }
@@ -611,6 +620,9 @@ class SettingsScheduleFragment : Fragment() {
                                                 ?.takeIf { it != targetAlarm.backupFolderUri }
                                                 ?.let { ExternalBackupFolder.releasePersistablePermission(currentActivity, it) }
                                             alarmRepository.updateAlarm(targetAlarm)
+                                            if (!remainingTimeShown) {
+                                                currentActivity.makeToast(getString(R.string.schedule_save_complete))
+                                            }
                                             alertDialog?.dismiss()
                                             onAlarmChanged?.invoke()
                                             refreshAlarmsCallback?.invoke()

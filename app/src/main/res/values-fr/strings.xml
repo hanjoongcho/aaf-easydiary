@@ -8,6 +8,7 @@
     <string name="guide_message">Taper ou prononcer le titre.</string>
     <string name="contents_text_hint">Taper ou prononcer le contenu.</string>
     <string name="delete_photo_confirm_message">Êtes-vous sûr de vouloir supprimer cette photo ?</string>
+    <string name="photo_delete_complete">Photo supprimée.</string>
     <string name="gallery_intent_not_found_message">L\'application Galerie n\'est pas installée ou est désactivée.</string>
     <string name="guide_message_2">Taper ou dicter le sujet.</string>
     <string name="recognizer_intent_not_found_message">Le module de reconnaissance vocale n\'est pas installé ou est désactivé.</string>
@@ -20,6 +21,9 @@
     <string name="sample_diary_3">C\'est la mauvaise nouvelle que vous devez le plus entendre en tant que leader. \nLa bonne nouvelle est bonne demain, mais la mauvaise nouvelle sera pire demain. \nC\'est parce que même si les faits sont déchirants, on peut dire que c\'est sans risque. \nEric Schmidt, président de Google, "Comment fonctionne Google ?"</string>
     <string name="sample_diary_4">Les contraintes ne sont pas un obstacle à la créativité, mais la créativité est utilisée pour surmonter les contraintes. \nTous les grands travaux ou solutions créatives sont ceux qui ont beaucoup de contraintes de temps, de contraintes physiques et de ressources. La créativité naît dans un environnement contraint. \n- Représentant Kim Bong-Jin</string>
     <string name="delete_confirm">Êtes-vous sûr de vouloir supprimer ?</string>
+    <string name="delete_complete">Journal supprimé.</string>
+    <string name="diary_save_complete">Journal enregistré.</string>
+    <string name="diary_edit_complete">Journal mis à jour.</string>
     <string name="back_pressed_confirm">Vous avez des modifications non enregistrées. Voulez-vous enregistrer avant de quitter ?</string>
     <string name="rate_app">NOter l\'application</string>
     <string name="guide_message_3">Autorisation insuffisante pour la fonction demandée.</string>
@@ -44,6 +48,7 @@
     <string name="timeline_title">Historique</string>
     <string name="postcard_viewer_title">Carte postale du journal</string>
     <string name="postcard_viewer_no_cards_saved">Aucune carte postale de journal enregistré.</string>
+    <string name="postcard_delete_complete">%d cartes postales sélectionnées supprimées.</string>
     <string name="menu_chart">Statistiques</string>
     <string name="menu_timeline">Historique</string>
     <string name="post_card">Carte postale du journal</string>
@@ -1014,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Aucune entrée n\'utilise %1$s. Voulez-vous le supprimer ?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Ce symbole est utilisé par %1$d entrées. Les entrées sont conservées et s\'affichent sans symbole.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Aucune entrée n\'utilise ce symbole. Voulez-vous le supprimer ?</string>
+    <string name="custom_symbol_delete_complete">Symbole supprimé.</string>
     <string name="custom_symbol_image_failed">Impossible d\'ouvrir l\'image. Choisissez une autre image.</string>
     <string name="custom_symbol_crop_title">Recadrer le symbole</string>
     <string name="custom_symbol_crop_hint">Faites glisser pour déplacer et pincez pour zoomer.</string>
@@ -1063,6 +1069,7 @@
     <string name="dashboard_guide_message">Il n\'y a pas assez de données pour générer des données de classement. Vous devez écrire un journal en utilisant au moins 4 symboles pour activer le classement du tableau de bord.</string>
     <string name="delete_realm_title">Supprimer le fichier de sauvegarde</string>
     <string name="delete_realm_description">Supprimer le fichier de sauvegarde stocké dans la mémoire.</string>
+    <string name="backup_file_delete_complete">%d fichiers de sauvegarde supprimés.</string>
     <string name="dashboard_title_backup_drive">Historique des sauvegardes de Google Drive</string>
     <string name="dashboard_title_backup_local">Historique des sauvegardes de l\'appareil</string>
     <string name="dashboard_backup_guide_message">Aucune information de sauvegarde</string>
@@ -1107,6 +1114,7 @@
     <string name="recovery_external_title">Restaurer à partir du stockage externe</string>
     <string name="recovery_external_description">Le contenu du journal est restauré à partir du fichier de sauvegarde de la base de données stocké dans le stockage public externe.</string>
     <string name="delete_selected_items_confirm">Êtes-vous sûr de vouloir supprimer les %d éléments sélectionnés ?</string>
+    <string name="delete_selected_items_complete">%d journaux sélectionnés supprimés.</string>
     <string name="duplicate_selected_items_confirm">Êtes-vous sûr de vouloir dupliquer les %d éléments sélectionnés ?</string>
     <string name="no_items_warning">Il n\'y a aucun élément sélectionné.</string>
     <string name="preferences_category_schedule">Paramétrage de la planification</string>
@@ -1119,6 +1127,12 @@
 Enregistre le fichier de base de données, sans les photos jointes, dans le stockage interne de l\'application au jour et à l\'heure programmés, et présente le résultat sous forme de notification. Seule Easy Diary peut le lire, pas un outil de synchronisation de dossiers.</string>
     <string name="schedule_empty_message">Aucune planification n\'est paramétrée.\nCliquer sur le bouton "plus" en bas à droite pour ajouter une nouvelle planification.</string>
     <string name="schedule_new">Nouvelle planification</string>
+    <string name="schedule_delete_confirm">Voulez-vous vraiment supprimer la planification sélectionnée ?</string>
+    <string name="schedule_delete_complete">Planification supprimée.</string>
+    <string name="schedule_select_days_required">Veuillez sélectionner les jours.</string>
+    <string name="schedule_description_required">Veuillez saisir une description de la planification.</string>
+    <string name="schedule_remaining_time">Temps restant avant la prochaine planification : %s</string>
+    <string name="schedule_save_complete">Planification enregistrée.</string>
     <string name="permission_confirmation_dialog_title">Demande d\'autorisation</string>
     <string name="permission_confirmation_dialog_message">Une autorisation est nécessaire pour utiliser Easy Diary.</string>
     <string name="google_drive_account_information_title">Informations liées au compte Google</string>
@@ -1135,6 +1149,8 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="settings">Settings</string>
+    <string name="setting_save_complete">Paramètre enregistré.</string>
+    <string name="setting_change_canceled">Annulé.</string>
     <string name="location_info_title">Location information display</string>
     <string name="location_info_description">The location information is displayed in the diary using GPS information.</string>
     <string name="location_info_error_message">Location information cannot be received.</string>
@@ -1203,6 +1219,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="total_photo_count">Nombre total de photos</string>
     <string name="delete_unlinked_photo">Supprimer les photos non liées</string>
     <string name="delete_unlinked_photo_confirm_message">Voulez-vous supprimer du stockage de l\'appareil les photos sans information de lien ?\nMême supprimées de l\'appareil, elles peuvent toujours exister sur Google Drive ou dans d\'autres sauvegardes.</string>
+    <string name="unlinked_photo_delete_complete">%d photos non liées supprimées.</string>
     <string name="sync_google_calendar_event_title">Synchroniser Google Agenda</string>
     <string name="sync_google_calendar_event_summary">Un journal est automatiquement créé à partir des événements de Google Agenda situés dans les 3 mois précédant et suivant aujourd\'hui. Les événements déjà synchronisés ne seront pas recréés.</string>
     <string name="quick_setting_title">Paramètres rapides</string>
@@ -1355,6 +1372,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="tag_management_delete_title">Supprimer l\'étiquette</string>
     <string name="tag_management_delete_message">Supprimer \'%1$s\' ? Elle sera retirée de %2$d entrées, les entrées elles-mêmes sont conservées.</string>
     <string name="tag_management_delete_unused_message">Supprimer \'%1$s\' ? Aucune entrée n\'utilise cette étiquette.</string>
+    <string name="tag_delete_complete">Étiquette supprimée.</string>
     <string name="tag_filter_show_all">Afficher toutes les étiquettes</string>
     <string name="tag_filter_all_title">Toutes les étiquettes</string>
     <string name="tag_filter_all_search_hint">Rechercher des étiquettes</string>
@@ -1388,6 +1406,8 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="dashboard_dday_add">AJOUTER</string>
     <string name="dashboard_dday_title_hint">Saisissez le nom de la date cible.</string>
     <string name="dashboard_dday_delete_confirm">Voulez-vous vraiment supprimer le D-Day sélectionné ?</string>
+    <string name="dday_save_complete">D-Day enregistré.</string>
+    <string name="dday_delete_complete">D-Day supprimé.</string>
     <string name="dashboard_dday_show_all">Tout afficher</string>
     <string name="dashboard_dday_collapse">Réduire</string>
     <string name="dashboard_daily_symbol_calendar">Calendrier</string>
@@ -1487,4 +1507,21 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="symbol_task_done">Terminé</string>
     <string name="symbol_task_cancel">Annulé</string>
     <string name="settings_manual">Manuel</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d heure</item>
+        <item quantity="other">%d heures</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d jour</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d semaine</item>
+        <item quantity="other">%d semaines</item>
+    </plurals>
 </resources>

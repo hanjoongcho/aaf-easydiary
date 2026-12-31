@@ -34,6 +34,7 @@ import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.isLandScape
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateAppViews
@@ -221,11 +222,13 @@ class GalleryActivity : EasyDiaryActivity() {
                             { _, _ ->
                                 binding.progressLoadingContainer.progressLoading.visibility = View.VISIBLE
                                 lifecycleScope.launch(Dispatchers.IO) {
-                                    unlinkedPhotos.forEach { item -> item.delete() }
+                                    var deletedCount = 0
+                                    unlinkedPhotos.forEach { item -> if (item.delete()) deletedCount++ }
                                     withContext(Dispatchers.Main) {
                                         updateInfo()
                                         reloadPhotos()
                                         binding.progressLoadingContainer.progressLoading.visibility = View.GONE
+                                        if (deletedCount > 0) makeToast(getString(R.string.unlinked_photo_delete_complete, deletedCount))
                                     }
                                 }
                             },

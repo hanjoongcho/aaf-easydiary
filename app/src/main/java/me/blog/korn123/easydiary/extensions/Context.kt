@@ -957,11 +957,17 @@ fun Context.setupAlarmClock(
     AlarmManagerCompat.setAlarmClock(alarmManager, targetMS, getOpenAlarmTabIntent(alarm), getAlarmIntent(alarm))
 }
 
+/**
+ * Tells how long is left until the next run of a schedule that was just turned on or edited. The message comes from
+ * the 13 locale string [R.string.schedule_remaining_time] with the formatted time filled into its `%s` argument, and
+ * stays up longer than a completion toast because it carries a time the user reads. [makeToast] already posts to the
+ * main looper from a background thread.
+ */
 fun Context.showRemainingTimeMessage(totalMinutes: Int) {
-    val fullString = String.format("Time remaining till the alarm goes off: %s", formatMinutesToTimeString(totalMinutes))
-    Handler(Looper.getMainLooper()).post {
-        toast(fullString, Toast.LENGTH_LONG)
-    }
+    makeToast(
+        getString(R.string.schedule_remaining_time, formatMinutesToTimeString(totalMinutes)),
+        Toast.LENGTH_LONG,
+    )
 }
 
 fun Context.executeScheduledTask(alarm: AlarmDomain) {

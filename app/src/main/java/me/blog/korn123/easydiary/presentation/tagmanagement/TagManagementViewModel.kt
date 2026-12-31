@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagCreateResult
 import me.blog.korn123.easydiary.domain.model.TagRenameResult
@@ -56,6 +57,8 @@ data class TagManagementUiState(
     val newTagName: String = "",
     val editing: TagEditState? = null,
     val alert: TagManagementAlert? = null,
+    /** One-off completion toast to show once, then clear with [TagManagementViewModel.clearToastMessage]. */
+    val toastMessageRes: Int? = null,
 )
 
 @HiltViewModel
@@ -138,8 +141,12 @@ class TagManagementViewModel
             val alert = _uiState.value.alert as? TagManagementAlert.DeleteConfirm ?: return
             viewModelScope.launch {
                 tagRepository.deleteTag(alert.tag.tagId)
-                _uiState.update { it.copy(alert = null) }
+                _uiState.update { it.copy(alert = null, toastMessageRes = R.string.tag_delete_complete) }
             }
+        }
+
+        fun clearToastMessage() {
+            _uiState.update { it.copy(toastMessageRes = null) }
         }
 
         fun confirmMerge() {

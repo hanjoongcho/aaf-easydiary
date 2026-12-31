@@ -8,6 +8,7 @@
     <string name="guide_message">输入或说出标题</string>
     <string name="contents_text_hint">输入或说出内容</string>
     <string name="delete_photo_confirm_message">你确定要删除这张照片吗？</string>
+    <string name="photo_delete_complete">照片已删除。</string>
     <string name="gallery_intent_not_found_message">Gallery还没有下载或者安装</string>
     <string name="guide_message_2">输入或说出内容</string>
     <string name="recognizer_intent_not_found_message">语音识别模块没有下载或无法使用</string>
@@ -20,6 +21,9 @@
     <string name="sample_diary_3">作为一个领导者，你最需要听到的是坏消息。\n好消息到明天还是好的，但坏消息到明天会更糟。\n尽管事实令人心碎，但仍可以这么说。\n——谷歌总裁埃里克·施密特。\n《谷歌是如何运营的？》</string>
     <string name="sample_diary_4">约束不是创造力的障碍，而是通过创造力克服约束。\n所有伟大的作品或创造性的解决方案都是受到时间，物理和资源的限制的。创造力是在有限的环境中诞生的。\n——金凤瑾</string>
     <string name="delete_confirm">你确定删除吗？</string>
+    <string name="delete_complete">日记已删除。</string>
+    <string name="diary_save_complete">日记已保存。</string>
+    <string name="diary_edit_complete">日记已更新。</string>
     <string name="back_pressed_confirm">有尚未保存的更改。要在离开前保存吗？</string>
     <string name="rate_app">给个评分吧</string>
     <string name="guide_message_3">对请求功能的权限不足。</string>
@@ -44,6 +48,7 @@
     <string name="timeline_title">时间线</string>
     <string name="postcard_viewer_title">日记卡</string>
     <string name="postcard_viewer_no_cards_saved">没有已存的日记卡</string>
+    <string name="postcard_delete_complete">已删除 %d 张所选日记卡。</string>
     <string name="menu_chart">统计</string>
     <string name="menu_timeline">时间线</string>
     <string name="post_card">日记卡</string>
@@ -1014,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">没有日记使用 %1$s。要删除吗?</string>
     <string name="custom_symbol_delete_used_unnamed_message">此符号已被 %1$d 篇日记使用。日记会保留，只显示为没有符号。</string>
     <string name="custom_symbol_delete_unused_unnamed_message">没有日记使用此符号。要删除吗?</string>
+    <string name="custom_symbol_delete_complete">符号已删除。</string>
     <string name="custom_symbol_image_failed">无法打开图片。请选择其他图片。</string>
     <string name="custom_symbol_crop_title">裁剪符号</string>
     <string name="custom_symbol_crop_hint">拖动可移动，双指可缩放。</string>
@@ -1063,6 +1069,7 @@
     <string name="dashboard_guide_message">没有足够的数据来生成排名数据。你需要至少写4个使用符号的日记来激活排名</string>
     <string name="delete_realm_title">删除备份文件</string>
     <string name="delete_realm_description">删除存储中的备份文件</string>
+    <string name="backup_file_delete_complete">已删除 %d 个备份文件。</string>
     <string name="dashboard_title_backup_drive">Google Drive备份记录</string>
     <string name="dashboard_title_backup_local">本地设备备份记录</string>
     <string name="dashboard_backup_guide_message">没有备份信息</string>
@@ -1107,6 +1114,7 @@
     <string name="recovery_external_title">从外部存储器恢复</string>
     <string name="recovery_external_description">使用存储在外部公共存储中的数据库备份文件恢复日记内容</string>
     <string name="delete_selected_items_confirm">确实要删除 %d 选定的项目吗？</string>
+    <string name="delete_selected_items_complete">已删除 %d 篇所选日记。</string>
     <string name="duplicate_selected_items_confirm">确实要复制 %d 选定的项目吗？</string>
     <string name="no_items_warning">没有选择项目</string>
     <string name="preferences_category_schedule">时间表设定</string>
@@ -1119,6 +1127,12 @@
 注册计划后，将在设定的日期和时间把不含附件的数据库文件备份到应用内部存储，并以通知消息提供结果。除 Easy Diary 以外的应用和文件夹同步工具无法读取。</string>
     <string name="schedule_empty_message">没有设定日程信息。\n单击右下角的加号按钮添加新的日程。</string>
     <string name="schedule_new">新日程</string>
+    <string name="schedule_delete_confirm">确定要删除所选日程吗？</string>
+    <string name="schedule_delete_complete">日程已删除。</string>
+    <string name="schedule_select_days_required">请选择日期。</string>
+    <string name="schedule_description_required">请输入日程说明。</string>
+    <string name="schedule_remaining_time">距离下一个日程的剩余时间: %s</string>
+    <string name="schedule_save_complete">日程已保存。</string>
     <string name="permission_confirmation_dialog_title">申请授权</string>
     <string name="permission_confirmation_dialog_message">使用Easy Diary须经授权。</string>
     <string name="google_drive_account_information_title">链接的Google帐户资料</string>
@@ -1135,6 +1149,8 @@
     <string name="ok">确认</string>
     <string name="cancel">取消</string>
     <string name="settings">设置</string>
+    <string name="setting_save_complete">设置已保存。</string>
+    <string name="setting_change_canceled">已取消。</string>
     <string name="location_info_title">位置信息显示</string>
     <string name="location_info_description">位置信息会以GPS信息显示在日记内。</string>
     <string name="location_info_error_message">无法接收位置信息</string>
@@ -1203,6 +1219,7 @@
     <string name="total_photo_count">总照片数</string>
     <string name="delete_unlinked_photo">删除未链接的照片</string>
     <string name="delete_unlinked_photo_confirm_message">您是否希望从设备存储中删除没有链接信息的照片？即使从设备存储中删除，这些照片也不会从Google Drive或设备上的单独备份文件中删除。</string>
+    <string name="unlinked_photo_delete_complete">已删除 %d 张未链接的照片。</string>
     <string name="sync_google_calendar_event_title">同步 Google 日历</string>
     <string name="sync_google_calendar_event_summary">使用 Google 日历中今天前后 3 个月内的日程自动创建日记。已经同步过的日程将不会重复创建。</string>
     <string name="quick_setting_title">快速设置</string>
@@ -1355,6 +1372,7 @@
     <string name="tag_management_delete_title">删除标签</string>
     <string name="tag_management_delete_message">删除“%1$s”？它会从 %2$d 篇日记中移除，日记本身会保留。</string>
     <string name="tag_management_delete_unused_message">删除“%1$s”？没有日记使用这个标签。</string>
+    <string name="tag_delete_complete">标签已删除。</string>
     <string name="tag_filter_show_all">显示全部标签</string>
     <string name="tag_filter_all_title">全部标签</string>
     <string name="tag_filter_all_search_hint">搜索标签</string>
@@ -1388,6 +1406,8 @@
     <string name="dashboard_dday_add">添加</string>
     <string name="dashboard_dday_title_hint">请输入目标日期的名称。</string>
     <string name="dashboard_dday_delete_confirm">确定要删除所选 D-Day 吗？</string>
+    <string name="dday_save_complete">D-Day 已保存。</string>
+    <string name="dday_delete_complete">D-Day 已删除。</string>
     <string name="dashboard_dday_show_all">显示全部</string>
     <string name="dashboard_dday_collapse">收起</string>
     <string name="dashboard_daily_symbol_calendar">日历</string>
@@ -1487,4 +1507,17 @@
     <string name="symbol_task_done">已完成</string>
     <string name="symbol_task_cancel">已取消</string>
     <string name="settings_manual">手册</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="other">%d分钟</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="other">%d小时</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%d天</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="other">%d周</item>
+    </plurals>
 </resources>

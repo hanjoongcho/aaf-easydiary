@@ -8,6 +8,7 @@
     <string name="guide_message">Tippe oder sprich den Titel.</string>
     <string name="contents_text_hint">Tippe oder sprich den Inhalt.</string>
     <string name="delete_photo_confirm_message">Bist du sicher, dass du dieses Foto löschen willst?</string>
+    <string name="photo_delete_complete">Foto gelöscht.</string>
     <string name="gallery_intent_not_found_message">Die Galerie-App ist nicht installiert oder ist deaktiviert.</string>
     <string name="guide_message_2">Tippe oder sage den Suchbegriff.</string>
     <string name="recognizer_intent_not_found_message">Das Spracherkennungs-Modul ist nicht installiert oder ist deaktiviert.</string>
@@ -20,6 +21,9 @@
     <string name="sample_diary_3">Es sind die schlechten Nachrichten, die Sie am meisten als Anführer hören müssen. Die guten Nachrichten sind morgen gut, aber die schlechten Nachrichten werden morgen schlechter sein. Deshalb ist es sicher, immer schwierige Fragen zu stellen und die Wahrheit zu sagen, auch wenn die Fakten herzzerreißend sind. - Eric Schmidt, Vorsitzender von Google, sagt: \"Wie funktioniert Google?\"</string>
     <string name="sample_diary_4">Beschränkungen haben keine Kreativität, aber Kreativität wird ausgeübt, um Beschränkungen zu überwinden. Jede großartige Arbeit oder kreative Lösung war eine Menge Zeitbeschränkungen, physische Einschränkungen und Ressourcenbeschränkungen. Was auch immer es ist, Kreativität wird in einer schwierigen und eingeschränkten Umgebung geboren. - 김봉진 대표, ‘배민다움’에서</string>
     <string name="delete_confirm">Bist du sicher, dass du dies löschen willst?</string>
+    <string name="delete_complete">Tagebuch gelöscht.</string>
+    <string name="diary_save_complete">Tagebuch gespeichert.</string>
+    <string name="diary_edit_complete">Tagebuch aktualisiert.</string>
     <string name="back_pressed_confirm">Es gibt ungespeicherte Änderungen. Möchten Sie vor dem Verlassen speichern?</string>
     <string name="rate_app">App bewerten</string>
     <string name="guide_message_3">Fehlende Berechtigung für das angeforderte Feature.</string>
@@ -44,6 +48,7 @@
     <string name="timeline_title">Zeitleiste</string>
     <string name="postcard_viewer_title">Tagebuch-Postkarten</string>
     <string name="postcard_viewer_no_cards_saved">Keine gespeicherten Postkarten vorhanden.</string>
+    <string name="postcard_delete_complete">%d ausgewählte Postkarten gelöscht.</string>
     <string name="menu_chart">Statistik</string>
     <string name="menu_timeline">Zeitleiste</string>
     <string name="post_card">Tagebuch-Postkarten</string>
@@ -1014,6 +1019,7 @@
     <string name="custom_symbol_delete_unused_message">Kein Eintrag verwendet %1$s. Möchtest du es löschen?</string>
     <string name="custom_symbol_delete_used_unnamed_message">Dieses Symbol wird von %1$d Einträgen verwendet. Die Einträge bleiben erhalten und werden ohne Symbol angezeigt.</string>
     <string name="custom_symbol_delete_unused_unnamed_message">Kein Eintrag verwendet dieses Symbol. Möchtest du es löschen?</string>
+    <string name="custom_symbol_delete_complete">Symbol gelöscht.</string>
     <string name="custom_symbol_image_failed">Das Bild konnte nicht geöffnet werden. Bitte wähle ein anderes Bild.</string>
     <string name="custom_symbol_crop_title">Symbol zuschneiden</string>
     <string name="custom_symbol_crop_hint">Zum Verschieben ziehen, zum Zoomen zwei Finger verwenden.</string>
@@ -1063,6 +1069,7 @@
     <string name="dashboard_guide_message">Es gibt nicht genügend Daten, um Ranglistendaten zu generieren. Sie müssen ein Tagebuch mit mindestens 4 Symbolen schreiben, um das Dashboard-Ranking zu aktivieren.</string>
     <string name="delete_realm_title">Sicherungsdatei löschen</string>
     <string name="delete_realm_description">Löschen Sie die im Speicher gespeicherte Sicherungsdatei.</string>
+    <string name="backup_file_delete_complete">%d Sicherungsdateien gelöscht.</string>
     <string name="dashboard_title_backup_drive">Google Drive-Sicherungsverlauf</string>
     <string name="dashboard_title_backup_local">Sicherungshistorie für lokale Geräte</string>
     <string name="dashboard_backup_guide_message">Keine Sicherungsinformationen</string>
@@ -1107,6 +1114,7 @@
     <string name="recovery_external_title">Wiederherstellen aus externem Speicher</string>
     <string name="recovery_external_description">Der Inhalt des Tagebuchs wird mit Hilfe der Datenbanksicherungsdatei wiederhergestellt, die im externen öffentlichen Speicher gespeichert ist.</string>
     <string name="delete_selected_items_confirm">Sind Sie sicher, dass Sie die %d ausgewählten Elemente löschen möchten?</string>
+    <string name="delete_selected_items_complete">%d ausgewählte Tagebücher gelöscht.</string>
     <string name="duplicate_selected_items_confirm">Sind Sie sicher, dass Sie die %d ausgewählten Elemente duplizieren möchten?</string>
     <string name="no_items_warning">Es sind keine Elemente ausgewählt.</string>
     <string name="preferences_category_schedule">Zeitplan-Einstellung</string>
@@ -1119,6 +1127,12 @@
 Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur geplanten Zeit im internen Speicher der App und meldet das Ergebnis als Benachrichtigung. Nur Easy Diary kann darauf zugreifen, ein Ordner-Synchronisierungswerkzeug nicht.</string>
     <string name="schedule_empty_message">Es gibt keine festen Zeitplaninformationen.\nKlicken Sie auf die Plus-Schaltfläche unten rechts, um einen neuen Zeitplan hinzuzufügen.</string>
     <string name="schedule_new">Neuer Zeitplan</string>
+    <string name="schedule_delete_confirm">Möchten Sie den ausgewählten Zeitplan wirklich löschen?</string>
+    <string name="schedule_delete_complete">Zeitplan gelöscht.</string>
+    <string name="schedule_select_days_required">Bitte wähle die Tage aus.</string>
+    <string name="schedule_description_required">Bitte gib eine Beschreibung des Zeitplans ein.</string>
+    <string name="schedule_remaining_time">Verbleibende Zeit bis zum nächsten Zeitplan: %s</string>
+    <string name="schedule_save_complete">Zeitplan gespeichert.</string>
     <string name="permission_confirmation_dialog_title">Genehmigung beantragen</string>
     <string name="permission_confirmation_dialog_message">Für die Verwendung von Easy Diary ist eine Autorisierung erforderlich.</string>
     <string name="google_drive_account_information_title">Verknüpfte Google-Kontoinformationen</string>
@@ -1135,6 +1149,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="ok">OK</string>
     <string name="cancel">Abbruch</string>
     <string name="settings">Einstellungen</string>
+    <string name="setting_save_complete">Einstellung gespeichert.</string>
+    <string name="setting_change_canceled">Abgebrochen.</string>
     <string name="location_info_title">Anzeige der Standortinformationen</string>
     <string name="location_info_description">Die Standortinformationen werden mithilfe von GPS-Informationen im Tagebuch angezeigt.</string>
     <string name="location_info_error_message">Standortinformationen können nicht empfangen werden.</string>
@@ -1203,6 +1219,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="total_photo_count">Gesamtanzahl der Fotos</string>
     <string name="delete_unlinked_photo">Unverknüpfte Fotos löschen</string>
     <string name="delete_unlinked_photo_confirm_message">Möchtest du Fotos ohne Verknüpfungsinformationen aus dem Gerätespeicher löschen?\nAuch wenn sie aus dem Gerätespeicher gelöscht werden, sind sie möglicherweise noch in Google Drive oder anderen Backup-Dateien vorhanden.</string>
+    <string name="unlinked_photo_delete_complete">%d unverknüpfte Fotos gelöscht.</string>
     <string name="sync_google_calendar_event_title">Google Kalender synchronisieren</string>
     <string name="sync_google_calendar_event_summary">Ein Tagebuch wird automatisch anhand von Terminen in Google Kalender erstellt, die innerhalb von 3 Monaten vor und nach heute liegen. Bereits synchronisierte Termine werden nicht doppelt erstellt.</string>
     <string name="quick_setting_title">Schnell-Einstellungen</string>
@@ -1355,6 +1372,7 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="tag_management_delete_title">Tag löschen</string>
     <string name="tag_management_delete_message">\'%1$s\' löschen? Der Tag wird aus %2$d Einträgen entfernt, die Einträge selbst bleiben erhalten.</string>
     <string name="tag_management_delete_unused_message">\'%1$s\' löschen? Kein Eintrag verwendet diesen Tag.</string>
+    <string name="tag_delete_complete">Tag gelöscht.</string>
     <string name="tag_filter_show_all">Alle Tags anzeigen</string>
     <string name="tag_filter_all_title">Alle Tags</string>
     <string name="tag_filter_all_search_hint">Tags durchsuchen</string>
@@ -1388,6 +1406,8 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="dashboard_dday_add">HINZUFÜGEN</string>
     <string name="dashboard_dday_title_hint">Geben Sie den Namen des Zieldatums ein.</string>
     <string name="dashboard_dday_delete_confirm">Möchten Sie den ausgewählten D-Day wirklich löschen?</string>
+    <string name="dday_save_complete">D-Day gespeichert.</string>
+    <string name="dday_delete_complete">D-Day gelöscht.</string>
     <string name="dashboard_dday_show_all">Alle anzeigen</string>
     <string name="dashboard_dday_collapse">Einklappen</string>
     <string name="dashboard_daily_symbol_calendar">Kalender</string>
@@ -1487,4 +1507,21 @@ Sichert die Datenbankdatei ohne angehängte Fotos zum geplanten Tag und zur gepl
     <string name="symbol_task_done">Erledigt</string>
     <string name="symbol_task_cancel">Abgebrochen</string>
     <string name="settings_manual">Anleitung</string>
+    <!-- Time units shown in elapsed-time text (moved from donottranslate.xml) -->
+    <plurals name="minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d Tag</item>
+        <item quantity="other">%d Tage</item>
+    </plurals>
+    <plurals name="weeks">
+        <item quantity="one">%d Woche</item>
+        <item quantity="other">%d Wochen</item>
+    </plurals>
 </resources>

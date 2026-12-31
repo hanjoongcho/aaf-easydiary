@@ -53,6 +53,7 @@ import me.blog.korn123.easydiary.extensions.importRoomData
 import me.blog.korn123.easydiary.extensions.importRoomDataWithSAF
 import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.pauseLock
 import me.blog.korn123.easydiary.extensions.refreshApp
 import me.blog.korn123.easydiary.extensions.runWithNotificationPermission
@@ -297,8 +298,9 @@ class SettingsLocalBackupFragment : Fragment() {
                         files = deleteBackupFiles,
                         onDismissRequest = { deleteBackupFiles = emptyList() },
                         onConfirmDelete = { checkedNames ->
-                            deleteRealmBackupFiles(checkedNames)
+                            val deletedCount = deleteRealmBackupFiles(checkedNames)
                             deleteBackupFiles = emptyList()
+                            if (deletedCount > 0) requireActivity().makeToast(getString(R.string.backup_file_delete_complete, deletedCount))
                         },
                     )
                 }
@@ -433,15 +435,14 @@ class SettingsLocalBackupFragment : Fragment() {
             ?.map { file -> RealmBackupFile(file.name, file.lastModified()) }
             ?: emptyList()
 
-    private fun deleteRealmBackupFiles(filenames: List<String>) {
-        filenames.map { filename ->
+    private fun deleteRealmBackupFiles(filenames: List<String>): Int =
+        filenames.count { filename ->
             File(
                 EasyDiaryUtils.getApplicationDataDirectory(
                     requireActivity(),
                 ) + BACKUP_DB_DIRECTORY + filename,
             ).delete()
         }
-    }
 
     private fun createExportExcelUri() {
         setupLauncher(REQUEST_CODE_SAF_WRITE_XLS) {

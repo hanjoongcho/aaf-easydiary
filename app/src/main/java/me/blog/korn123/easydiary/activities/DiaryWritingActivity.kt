@@ -13,6 +13,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.isAccessFromOutside
 import me.blog.korn123.easydiary.extensions.makeSnackBar
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openFeelingSymbolDialog
 import me.blog.korn123.easydiary.extensions.startMainActivityWithClearTask
 import me.blog.korn123.easydiary.helper.DiaryEditingConstants
@@ -99,6 +100,7 @@ class DiaryWritingActivity : BaseDiaryEditingActivity() {
                 // again once the entry is written — including a diary written from the widget's own write button
                 // (issue #440).
                 DiaryMainWidget.requestUpdate(this@DiaryWritingActivity)
+                makeToast(getString(R.string.diary_save_complete))
                 isDiarySaved = true
                 clearDraftAfterSave(DiaryEditingConstants.DIARY_SEQUENCE_TEMPORARY)
                 config.previousActivity = PREVIOUS_ACTIVITY_CREATE

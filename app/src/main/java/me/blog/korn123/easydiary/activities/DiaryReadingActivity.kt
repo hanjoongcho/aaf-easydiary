@@ -952,6 +952,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
                                                 // The row of the deleted entry stays on the home screen until the
                                                 // widget is asked to draw itself again (issue #440).
                                                 DiaryMainWidget.requestUpdate(this@DiaryReadingActivity)
+                                                makeToast(getString(R.string.delete_complete))
                                                 TransitionHelper.finishActivityWithTransition(this@DiaryReadingActivity)
                                             }
                                         }

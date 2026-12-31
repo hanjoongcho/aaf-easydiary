@@ -13,7 +13,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dagger.hilt.android.AndroidEntryPoint
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCategory
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.presentation.base.EasyDiaryComposeBaseActivity
 import me.blog.korn123.easydiary.presentation.symbol.components.CustomSymbolEditorScreen
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -96,6 +98,7 @@ class CustomSymbolEditorActivity : EasyDiaryComposeBaseActivity() {
             finishWithoutResult()
             return
         }
+        if (saved.isDeleted) makeToast(getString(R.string.custom_symbol_delete_complete))
         setResult(
             Activity.RESULT_OK,
             Intent().putExtra(EXTRA_RESULT_CATEGORY, saved.category).putExtra(EXTRA_RESULT_DELETED, saved.isDeleted),

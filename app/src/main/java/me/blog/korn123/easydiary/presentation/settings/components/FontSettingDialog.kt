@@ -12,7 +12,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.helper.ColorConstants
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
@@ -46,15 +50,18 @@ data class FontSettingItem(
  * The dialog that picks the font of the app, opened by the font card of `SettingsFontFragment` (issue #599 Phase 2).
  *
  * It is the Compose version of `dialog_fonts.xml`: the list of the fonts shipped with the app followed by the ttf
- * files the writer added, the font that is set now marked with the check icon, and the Cancel button. A row is drawn
- * in its own font, so the list is a preview of every font at once as it was; the typeface of a row is read off the
- * main thread as the XML adapter did, so opening the dialog does not wait for every font file.
+ * files the writer added, the font that is pending marked with the check icon, and the Cancel and Save buttons. A row
+ * is drawn in its own font, so the list is a preview of every font at once as it was; the typeface of a row is read
+ * off the main thread as the XML adapter did, so opening the dialog does not wait for every font file.
  *
- * A tap on a row only reports the font through [onFontSelect]; the dialog keeps its state until the host closes it.
+ * A tap on a row only moves the check mark (`pendingFontName`); [onFontSelect] is called with that row when Save is
+ * tapped, and the dialog shows `setting_save_complete` after it. The Cancel button closes the dialog with
+ * `setting_change_canceled`; a tap outside the dialog or the back key closes it without a toast. The host applies
+ * the font and closes the dialog in [onFontSelect].
  *
  * @param fonts The fonts to offer in the order they are listed (the app fonts, then the custom ones).
  * @param selectedFontName The font file name of the setting right now; its row is marked and is the first row shown.
- * @param onFontSelect Invoked with the row that was tapped.
+ * @param onFontSelect Invoked with the pending row when the Save button is tapped.
  * @param onDismissRequest Invoked on a tap outside the dialog, on the back key, and by the Cancel button.
  */
 @Composable
@@ -66,6 +73,8 @@ fun FontSettingDialog(
 ) {
     val context = LocalContext.current
     val selectedIndex = fonts.indexOfFirst { it.fontName == selectedFontName }.coerceAtLeast(0)
+    // The font whose check mark is lit. A tap on a row moves the mark only; the font changes when Save is tapped.
+    var pendingFontName by remember(selectedFontName) { mutableStateOf(selectedFontName) }
 
     EasyDiaryAlertDialog(
         onDismissRequest = onDismissRequest,
@@ -76,7 +85,19 @@ fun FontSettingDialog(
         buttons = {
             EasyDiaryDialogButton(
                 text = stringResource(android.R.string.cancel),
-                onClick = onDismissRequest,
+                onClick = {
+                    context.makeToast(context.getString(R.string.setting_change_canceled))
+                    onDismissRequest()
+                },
+            )
+            EasyDiaryDialogButton(
+                text = stringResource(R.string.save),
+                onClick = {
+                    fonts.firstOrNull { it.fontName == pendingFontName }?.let { font ->
+                        onFontSelect(font)
+                        context.makeToast(context.getString(R.string.setting_save_complete))
+                    }
+                },
             )
         },
     ) {
@@ -88,9 +109,9 @@ fun FontSettingDialog(
             items(fonts) { font ->
                 FontSettingRow(
                     font = font,
-                    selected = font.fontName == selectedFontName,
+                    selected = font.fontName == pendingFontName,
                     textColor = Color(context.config.textColor),
-                    onClick = { onFontSelect(font) },
+                    onClick = { pendingFontName = font.fontName },
                 )
             }
         }
