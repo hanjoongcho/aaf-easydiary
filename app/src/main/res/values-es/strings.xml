@@ -1132,6 +1132,7 @@ Guarda el archivo de base de datos, sin las fotos adjuntas, en el almacenamiento
     <string name="schedule_select_days_required">Selecciona los días.</string>
     <string name="schedule_description_required">Escribe una descripción del horario.</string>
     <string name="schedule_remaining_time">Tiempo restante hasta el próximo horario: %s</string>
+    <string name="schedule_save_complete">Horario guardado.</string>
     <string name="permission_confirmation_dialog_title">Solicitar autorización</string>
     <string name="permission_confirmation_dialog_message">Se requiere autorización para usar Easy Diary.</string>
     <string name="google_drive_account_information_title">Información de la cuenta de Google vinculada</string>

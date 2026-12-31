@@ -69,7 +69,7 @@ fun Context.makeToast(
 
 - **13개 로케일 동시 반영:** `values`, `values-en`, `values-ko`, `values-de`, `values-es`, `values-fr`, `values-hi`, `values-it`, `values-ja`, `values-ru`, `values-sat`, `values-zh-rCN`, `values-zh-rTW`의 `strings.xml`에 같은 키를 모두 추가합니다. 키 집합은 13개 파일이 서로 같아야 합니다.
 - **짧은 평서형 완료 문장:** 한국어는 `~했습니다.`, 영어는 `... deleted.` / `... saved.` 같은 짧은 평서형으로 씁니다. "삭제하시겠습니까?" 같은 확인 질문이나 "삭제되었습니다" 수동태 대신, 방금 끝난 일을 한 문장으로 알립니다.
-- **개수 표기:** 여러 항목을 지우는 자리만 `%d` 하나를 씁니다(`delete_selected_items_complete`, `postcard_delete_complete`, `unlinked_photo_delete_complete`, `backup_file_delete_complete`). 인자 순서 문제가 없도록 위치 지정자 없이 `%d`만 쓰고, 다른 키는 포맷 인자를 갖지 않습니다.
+- **개수 표기:** 여러 항목을 지우는 자리만 `%d` 하나를 씁니다(`delete_selected_items_complete`, `postcard_delete_complete`, `unlinked_photo_delete_complete`, `backup_file_delete_complete`). 인자 순서 문제가 없도록 위치 지정자 없이 `%d`만 쓰고, 다른 완료 문구 키는 포맷 인자를 갖지 않습니다. 완료 문구가 아닌 스케줄 남은 시간 안내 `schedule_remaining_time`만 시간 문자열 인자 하나(`%s`)를 받습니다.
 - **문구 재사용:** 완료 문구가 이미 있으면 새 키를 만들지 않고 재사용합니다. 이번 범위에서는 일기 단건 삭제(`delete_complete`)와 선택 삭제(`delete_selected_items_complete`)를 PR #612의 기존 키 그대로 씁니다.
 
 ## 6. 적용된 사이트
@@ -89,6 +89,7 @@ fun Context.makeToast(
 | `TagManagementViewModel.confirmDelete()` → `TagManagementActivity` | 태그 삭제 확인 | `tagRepository.deleteTag` → 상태 `toastMessageRes` 설정 → `LaunchedEffect`가 `makeToast` 호출 후 초기화 | `tag_delete_complete` | `태그를 삭제했습니다.` / `Tag deleted.` |
 | `CustomSymbolEditorActivity.finishWithResult(saved)` | 커스텀 심벌 삭제 확인 | `saved.isDeleted`가 참이면 편집 화면을 닫기 전에 토스트 | `custom_symbol_delete_complete` | `심벌을 삭제했습니다.` / `Symbol deleted.` |
 | `SettingsScheduleFragment` 삭제 확인 | 스케줄 삭제 확인 | 확인 다이얼로그에 `schedule_delete_confirm` 사용(기존 하드코딩 영문 대체) → `cancelAlarmClock` → 다이얼로그 닫기 → 폴더 권한 반환 → `alarmRepository.deleteAlarmById` → 토스트 | `schedule_delete_complete` | `스케줄을 삭제했습니다.` / `Schedule deleted.` |
+| `SettingsScheduleFragment` 저장 확인(OK) | 스케줄 추가·수정 저장 | 알람이 꺼져 있거나 `scheduleNextAlarm(targetAlarm, true)`가 `false`(정확 알람 권한 없음 등)를 반환하면 `alarmRepository.updateAlarm` 성공 직후 토스트. 켜져 있고 등록에 성공하면 `scheduleNextAlarm`이 남은 시간 토스트(`schedule_remaining_time`, `Toast.LENGTH_LONG`)를 띄우므로 저장 완료 토스트는 생략 | `schedule_save_complete` | `스케줄을 저장했습니다.` / `Schedule saved.` |
 
 세부 메모:
 
@@ -97,6 +98,7 @@ fun Context.makeToast(
 - **태그 삭제:** `TagManagementViewModel`은 `Context`를 갖지 않으므로 문자열 리소스 id(`toastMessageRes`)만 상태에 싣고, `TagManagementActivity`의 `LaunchedEffect(uiState.toastMessageRes)`가 `makeToast(getString(...))`를 호출한 뒤 `clearToastMessage()`로 비웁니다. 스낵바가 아니라 토스트를 쓰는 이유는 태그 행이 목록에서 사라지는 완료 알림이고, 다이얼로그·목록이 닫힌 뒤에도 남아야 하기 때문입니다.
 - **커스텀 심벌 삭제:** `CustomSymbolEditorViewModel.confirmDelete()`가 삭제에 성공하면 `closed = true`, `saved.isDeleted = true`로 편집 화면을 닫습니다. `CustomSymbolEditorActivity`가 결과를 돌려주는 `finishWithResult(saved)`에서 토스트를 띄운 뒤 `finishActivityWithTransition()`으로 닫습니다.
 - **스케줄 삭제(`SettingsScheduleFragment`):** 저장된 스케줄의 삭제 확인 다이얼로그가 하드코딩 영문 대신 `schedule_delete_confirm`을 씁니다. 삭제 리스너는 `lifecycleScope.launch`(Main) 안에서 `alarmRepository.deleteAlarmById`가 끝난 뒤 `currentActivity.makeToast(...)`를 호출하며, 폴더 권한 반환과 목록 갱신 순서는 그대로입니다.
+- **스케줄 저장(`SettingsScheduleFragment`):** 저장 확인(OK)에서 알람이 켜져 있고 등록에 성공하면 `scheduleNextAlarm(targetAlarm, true)`가 다음 실행까지 남은 시간 토스트를 띄우고, 꺼져 있거나 `scheduleNextAlarm`이 `false`를 반환하면 `alarmRepository.updateAlarm(targetAlarm)`이 끝난 직후 `currentActivity.makeToast(getString(R.string.schedule_save_complete))`를 띄웁니다. 두 토스트는 한 번의 저장에 하나만 표시됩니다. 남은 시간 토스트(`Context.showRemainingTimeMessage`)는 하드코딩 영문 대신 13개 로케일 `schedule_remaining_time`을 `formatMinutesToTimeString(totalMinutes)`로 채워 `makeToast(..., Toast.LENGTH_LONG)`로 표시합니다. 정확 알람 권한이 없으면 스케줄 편집 다이얼로그가 열리지 않고 권한 안내가 먼저 뜨므로, 다이얼로그를 연 뒤 권한이 회수된 경우에만 `scheduleNextAlarm`의 `false` 분기를 탑니다.
 
 ## 7. 변경하지 않은 사이트
 

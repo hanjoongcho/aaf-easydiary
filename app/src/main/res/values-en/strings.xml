@@ -1132,6 +1132,7 @@ Backs up the database file, without attached photos, to the internal storage of 
     <string name="schedule_select_days_required">Please select the days.</string>
     <string name="schedule_description_required">Please enter a schedule description.</string>
     <string name="schedule_remaining_time">Time remaining till the alarm goes off: %s</string>
+    <string name="schedule_save_complete">Schedule saved.</string>
     <string name="permission_confirmation_dialog_title">Request authorization</string>
     <string name="permission_confirmation_dialog_message">Authorization is required to use Easy Diary.</string>
     <string name="google_drive_account_information_title">Linked Google account information</string>

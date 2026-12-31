@@ -1132,6 +1132,7 @@ Enregistre le fichier de base de données, sans les photos jointes, dans le stoc
     <string name="schedule_select_days_required">Veuillez sélectionner les jours.</string>
     <string name="schedule_description_required">Veuillez saisir une description de la planification.</string>
     <string name="schedule_remaining_time">Temps restant avant la prochaine planification : %s</string>
+    <string name="schedule_save_complete">Planification enregistrée.</string>
     <string name="permission_confirmation_dialog_title">Demande d\'autorisation</string>
     <string name="permission_confirmation_dialog_message">Une autorisation est nécessaire pour utiliser Easy Diary.</string>
     <string name="google_drive_account_information_title">Informations liées au compte Google</string>

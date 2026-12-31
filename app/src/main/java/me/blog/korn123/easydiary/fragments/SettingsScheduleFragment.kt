@@ -597,9 +597,13 @@ class SettingsScheduleFragment : Fragment() {
                                     }
 
                                     else -> {
-                                        // update alarm schedule
+                                        // update alarm schedule. A schedule that is on announces the time remaining to
+                                        // its next run from scheduleNextAlarm; when that notice is not shown (the schedule
+                                        // is saved off, or the alarm could not be registered such as without the exact
+                                        // alarm permission) the save completion toast below covers it instead.
+                                        var remainingTimeShown = false
                                         if (targetAlarm.isEnabled) {
-                                            scheduleNextAlarm(targetAlarm, true)
+                                            remainingTimeShown = scheduleNextAlarm(targetAlarm, true)
                                         } else {
                                             cancelAlarmClock(targetAlarm)
                                         }
@@ -613,6 +617,9 @@ class SettingsScheduleFragment : Fragment() {
                                                 ?.takeIf { it != targetAlarm.backupFolderUri }
                                                 ?.let { ExternalBackupFolder.releasePersistablePermission(currentActivity, it) }
                                             alarmRepository.updateAlarm(targetAlarm)
+                                            if (!remainingTimeShown) {
+                                                currentActivity.makeToast(getString(R.string.schedule_save_complete))
+                                            }
                                             alertDialog?.dismiss()
                                             onAlarmChanged?.invoke()
                                             refreshAlarmsCallback?.invoke()

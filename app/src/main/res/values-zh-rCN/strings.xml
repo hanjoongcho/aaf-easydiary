@@ -1132,6 +1132,7 @@
     <string name="schedule_select_days_required">请选择日期。</string>
     <string name="schedule_description_required">请输入日程说明。</string>
     <string name="schedule_remaining_time">距离下一个日程的剩余时间: %s</string>
+    <string name="schedule_save_complete">日程已保存。</string>
     <string name="permission_confirmation_dialog_title">申请授权</string>
     <string name="permission_confirmation_dialog_message">使用Easy Diary须经授权。</string>
     <string name="google_drive_account_information_title">链接的Google帐户资料</string>
