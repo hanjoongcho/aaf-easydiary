@@ -1064,6 +1064,7 @@ fun AlertDialog(
     maxItemsInEachRow: Int,
 ) {
     val currentContext = LocalContext.current
+    val currentActivity = LocalActivity.current
     val search = DevSectionSearch(LocalDevSearchQuery.current, "Alert Dialog")
     val matchDialogDefault = search.matches("Dialog", "Notification (DEFAULT)")
     val matchDialogInfo = search.matches("Dialog", "Notification (INFO)")
