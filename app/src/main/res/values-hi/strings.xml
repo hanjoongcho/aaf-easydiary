@@ -20,6 +20,7 @@
     <string name="sample_diary_3">यह बुरी खबर है जो आपको एक नेता के रूप में सबसे ज्यादा सुनने की जरूरत है। &lt; \ n अच्छी खबर कल अच्छी है, लेकिन बुरी खबर कल और भी बुरी होगी। \ n यह इसलिए है क्योंकि भले ही तथ्य हृदयविदारक हों, इसीलिए यह कहना सुरक्षित है। \ n- एरिक श्मिट, गूगल के अध्यक्ष, \ &quot;Google कैसे काम करता है?&quot;</string>
     <string name="sample_diary_4">बाधाएं रचनात्मकता के लिए बाधा नहीं हैं, लेकिन बाधाओं को दूर करने के लिए रचनात्मकता का उपयोग किया जाता है। &lt; \ n सभी महान कार्य या रचनात्मक समाधान वे होते हैं जिनमें बहुत समय की कमी, शारीरिक बाधाएँ और अन्य बाधाएँ होती हैं। &lt;। रचनात्मकता एक विवश वातावरण में पैदा होती है। &lt; \ n- प्रतिनिधि किम बोंग-जिन</string>
     <string name="delete_confirm">क्या आप पक्का इसे हटाना चाहते हैं?</string>
+    <string name="delete_complete">डायरी हटा दी गई।</string>
     <string name="back_pressed_confirm">आपके पास सहेजे नहीं गए बदलाव हैं। क्या आप बाहर निकलने से पहले सहेजना चाहते हैं?</string>
     <string name="rate_app">एप्लिकेशन का मूल्यांकन करें</string>
     <string name="guide_message_3">अनुरोध सुविधा के लिए अपर्याप्त अनुमति।</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">बाहरी भंडारण से पुनर्स्थापित करें</string>
     <string name="recovery_external_description">बाहरी सार्वजनिक संग्रहण में संग्रहीत डेटाबेस बैकअप फ़ाइल का उपयोग करके डायरी सामग्री को पुनर्स्थापित किया जाता है।</string>
     <string name="delete_selected_items_confirm">क्या आप वाकई%d चयनित आइटम हटाना चाहते हैं?</string>
+    <string name="delete_selected_items_complete">%d चयनित डायरी हटा दी गईं।</string>
     <string name="duplicate_selected_items_confirm">क्या आप सुनिश्चित हैं कि आप%d चयनित वस्तुओं की नकल करना चाहते हैं?</string>
     <string name="no_items_warning">कोई आइटम चयनित नहीं हैं।</string>
     <string name="preferences_category_schedule">अनुसूची सेटिंग</string>

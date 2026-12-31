@@ -20,6 +20,7 @@
     <string name="sample_diary_3">作为一个领导者，你最需要听到的是坏消息。\n好消息到明天还是好的，但坏消息到明天会更糟。\n尽管事实令人心碎，但仍可以这么说。\n——谷歌总裁埃里克·施密特。\n《谷歌是如何运营的？》</string>
     <string name="sample_diary_4">约束不是创造力的障碍，而是通过创造力克服约束。\n所有伟大的作品或创造性的解决方案都是受到时间，物理和资源的限制的。创造力是在有限的环境中诞生的。\n——金凤瑾</string>
     <string name="delete_confirm">你确定删除吗？</string>
+    <string name="delete_complete">日记已删除。</string>
     <string name="back_pressed_confirm">有尚未保存的更改。要在离开前保存吗？</string>
     <string name="rate_app">给个评分吧</string>
     <string name="guide_message_3">对请求功能的权限不足。</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">从外部存储器恢复</string>
     <string name="recovery_external_description">使用存储在外部公共存储中的数据库备份文件恢复日记内容</string>
     <string name="delete_selected_items_confirm">确实要删除 %d 选定的项目吗？</string>
+    <string name="delete_selected_items_complete">已删除 %d 篇所选日记。</string>
     <string name="duplicate_selected_items_confirm">确实要复制 %d 选定的项目吗？</string>
     <string name="no_items_warning">没有选择项目</string>
     <string name="preferences_category_schedule">时间表设定</string>

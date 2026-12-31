@@ -20,6 +20,7 @@
     <string name="sample_diary_3">Es sind die schlechten Nachrichten, die Sie am meisten als Anführer hören müssen. Die guten Nachrichten sind morgen gut, aber die schlechten Nachrichten werden morgen schlechter sein. Deshalb ist es sicher, immer schwierige Fragen zu stellen und die Wahrheit zu sagen, auch wenn die Fakten herzzerreißend sind. - Eric Schmidt, Vorsitzender von Google, sagt: \"Wie funktioniert Google?\"</string>
     <string name="sample_diary_4">Beschränkungen haben keine Kreativität, aber Kreativität wird ausgeübt, um Beschränkungen zu überwinden. Jede großartige Arbeit oder kreative Lösung war eine Menge Zeitbeschränkungen, physische Einschränkungen und Ressourcenbeschränkungen. Was auch immer es ist, Kreativität wird in einer schwierigen und eingeschränkten Umgebung geboren. - 김봉진 대표, ‘배민다움’에서</string>
     <string name="delete_confirm">Bist du sicher, dass du dies löschen willst?</string>
+    <string name="delete_complete">Tagebuch gelöscht.</string>
     <string name="back_pressed_confirm">Es gibt ungespeicherte Änderungen. Möchten Sie vor dem Verlassen speichern?</string>
     <string name="rate_app">App bewerten</string>
     <string name="guide_message_3">Fehlende Berechtigung für das angeforderte Feature.</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">Wiederherstellen aus externem Speicher</string>
     <string name="recovery_external_description">Der Inhalt des Tagebuchs wird mit Hilfe der Datenbanksicherungsdatei wiederhergestellt, die im externen öffentlichen Speicher gespeichert ist.</string>
     <string name="delete_selected_items_confirm">Sind Sie sicher, dass Sie die %d ausgewählten Elemente löschen möchten?</string>
+    <string name="delete_selected_items_complete">%d ausgewählte Tagebücher gelöscht.</string>
     <string name="duplicate_selected_items_confirm">Sind Sie sicher, dass Sie die %d ausgewählten Elemente duplizieren möchten?</string>
     <string name="no_items_warning">Es sind keine Elemente ausgewählt.</string>
     <string name="preferences_category_schedule">Zeitplan-Einstellung</string>

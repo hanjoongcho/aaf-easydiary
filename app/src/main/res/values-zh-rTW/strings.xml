@@ -20,6 +20,7 @@
     <string name="sample_diary_3">作為一個領導者，你需要聽到的是壞消息。 因為好消息到明天還是好消息，但是壞消息到明天可能變得更糟糕。 這就是為什麼即使事實令人心碎，說出來依然安全。 — 艾立克·史密特，Google總裁，《Google模式：挑戰瘋狂變化世界的經營思維與工作邏輯》</string>
     <string name="sample_diary_4">限制不是創造力的阻礙，創造力是用來克服限制的。 所有傑作或有創意的方案都有很多時間限制、物理限制、以及資源限制。 創造力是在充滿限制的環境中誕生的。 — 金奉珍</string>
     <string name="delete_confirm">您確定要刪除嗎？</string>
+    <string name="delete_complete">日記已刪除。</string>
     <string name="back_pressed_confirm">有尚未儲存的變更。要在離開前儲存嗎？</string>
     <string name="rate_app">為我們評分</string>
     <string name="guide_message_3">對要求的功能權限不足</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">從外部儲存空間還原</string>
     <string name="recovery_external_description">Diary contents are restored using the database backup file stored in the external public storage.</string>
     <string name="delete_selected_items_confirm">Are you sure you want to delete the %d selected items?</string>
+    <string name="delete_selected_items_complete">已刪除 %d 篇所選日記。</string>
     <string name="duplicate_selected_items_confirm">Are you sure you want to duplicate the %d selected items?</string>
     <string name="no_items_warning">There are no items selected.</string>
     <string name="preferences_category_schedule">Schedule setting</string>

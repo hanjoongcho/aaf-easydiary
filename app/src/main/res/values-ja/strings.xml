@@ -20,6 +20,7 @@
     <string name="sample_diary_3">あなたが指導者として最も聞く必要があるのが悪いニュースである.\n良いニュースは、明日も良いですが、悪いニュースは、明日はさらに悪化う.\nこれがたとえ事実が胸が痛いのに、いつも厳しい質問をして事実を言うことは安全理由だ.\n- エリック・シュミットグーグル会長, ‘Googleはどのように働く？’</string>
     <string name="sample_diary_4">制約が創造性を閉じ込めるのではなく、制約を克服するために、創造性が発揮される.\nすべての偉大な作品や創造的な解決策は、時間的な制約、物理的な制約、資源の制約がすごく多かったものだった。\n何にせよ困難制約された環境で、創造性が生まれたりする.\n- ギムボンジン代表, ‘ベミンらしさ’</string>
     <string name="delete_confirm">削除しますか？</string>
+    <string name="delete_complete">日記を削除しました。</string>
     <string name="back_pressed_confirm">保存されていない変更があります。保存してから終了しますか？</string>
     <string name="rate_app">アプリを評価する</string>
     <string name="guide_message_3">リクエスト操作の権限がありません。</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">外部ストレージから復元</string>
     <string name="recovery_external_description">日記の内容は、外部のパブリックストレージに保存されているデータベースバックアップファイルを使用して復元されます。</string>
     <string name="delete_selected_items_confirm">選択した%d個のアイテムを削除してもよろしいですか?</string>
+    <string name="delete_selected_items_complete">選択した%d件の日記を削除しました。</string>
     <string name="duplicate_selected_items_confirm">%d個の選択されたアイテムを複製しますか?</string>
     <string name="no_items_warning">アイテムが選択されていません。</string>
     <string name="preferences_category_schedule">スケジュール設定</string>

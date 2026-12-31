@@ -21,6 +21,7 @@
     <string name="sample_diary_3">ᱱᱚᱶᱟ ᱠᱷᱟᱨᱟᱯ ᱠᱟᱛᱷᱟ ᱠᱟᱱᱟ ᱡᱮ ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱤᱰᱟᱹᱨ ᱠᱷᱚᱱ ᱮᱢ ᱡᱤᱱᱤᱥ ᱮᱢ ᱟᱸᱡᱚᱢ ᱮᱫᱼᱟ ᱾\nᱵᱮᱥ ᱠᱷᱚᱵᱚᱨ ᱫᱚ ᱵᱮᱥ ᱜᱟᱯᱟ, ᱠᱷᱟᱨᱟᱯ ᱠᱷᱚᱵᱚᱨ ᱫᱚ ᱠᱷᱟᱨᱟᱯ ᱜᱟᱯᱟ ᱾\nᱪᱚᱫᱟᱜ ᱥᱮ ᱡᱩᱫᱤ ᱠᱟᱛᱷᱟ ᱠᱚ ᱠᱷᱟᱨᱟᱯ ᱮ ᱛᱟᱦᱮᱸᱱ ᱛᱩᱞᱩᱡ, ᱱᱚᱶᱟ ᱠᱷᱟᱛᱤᱨ ᱱᱚᱶᱟ ᱢᱮᱱ ᱨᱮ ᱵᱮᱥ ᱟ\n- Eric Schmidt, Google ᱨᱤᱱᱤᱡ ᱯᱨᱮᱥᱤᱰᱮᱸᱴ, \"How does Google work?\"</string>
     <string name="sample_diary_4">ᱠᱚᱱᱥᱴᱨᱮᱱᱥ ᱫᱚ ᱠᱨᱤᱮᱴᱤᱵᱷᱤᱴᱭ ᱨᱮᱭᱟᱜ ᱵᱟᱹᱰ ᱵᱟᱝ ᱠᱟᱱᱟ, ᱦᱮᱞᱮ ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱠᱚ ᱦᱚᱴᱟ ᱞᱟᱹᱜᱤᱫ ᱵᱮᱵᱷᱟᱨᱚᱜ ᱠᱟᱱᱟ ᱾ \nᱡᱷᱚᱛᱚ ᱢᱟᱨᱟᱝ ᱠᱟᱹᱢᱤ ᱠᱚ ᱟᱭᱢᱟ ᱵᱟᱫᱷᱟ ᱛᱮ ᱠᱚᱨᱟᱣ ᱠᱟᱱᱟ, ᱠᱨᱤᱭᱮᱴᱤᱵᱷᱤᱴᱭ ᱫᱚ ᱵᱟᱹᱰ ᱡᱟᱭᱜᱟ ᱨᱮ ᱛᱮᱭᱟᱨ ᱟᱠᱱᱟ C\n- ᱨᱤᱯᱨᱮᱡᱮᱱᱴᱮᱴᱤᱵᱷ Kim Bong-Jin</string>
     <string name="delete_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟᱛᱮ ᱢᱮᱴᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
+    <string name="delete_complete">ᱰᱟᱭᱨᱤ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="back_pressed_confirm">ᱟᱢᱟᱜ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱ ᱵᱚᱫᱚᱞ ᱠᱚ ᱢᱮᱱᱟᱜᱼᱟ ᱾ ᱪᱟᱞᱟᱜ ᱞᱟᱦᱟ ᱥᱟᱧᱪᱟᱣ ᱥᱟᱵᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="rate_app">ᱮᱯ ᱨᱮᱴ ᱢᱮ</string>
     <string name="guide_message_3">ᱱᱮᱦᱚᱨ ᱟᱠᱟᱱ ᱯᱷᱤᱪᱟᱨ ᱠᱚ ᱞᱟᱹᱜᱤᱫ ᱟᱫᱮᱨ ᱯᱟᱹᱨᱢᱤᱥᱟᱱ ᱵᱟᱹᱱᱩᱜᱼᱟ ᱾</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">ᱵᱟᱦᱨᱮ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱠᱷᱚᱱ ᱨᱤᱥᱴᱚᱨ ᱢᱮ</string>
     <string name="recovery_external_description">ᱵᱟᱦᱨᱮ ᱯᱟᱹᱵᱞᱤᱠ ᱫᱚᱦᱚ ᱡᱟᱭᱜᱟ ᱨᱮ ᱫᱚᱦᱚ ᱠᱟᱱ ᱰᱟᱴᱟᱵᱮᱥ ᱵᱮᱠᱟᱹᱯ ᱨᱮᱫ ᱠᱷᱚᱱ ᱰᱟᱭᱨᱤ ᱨᱮᱭᱟᱜ ᱡᱤᱱᱤᱥ ᱠᱚ ᱨᱩᱟᱹᱲ ᱟᱹᱜᱩᱜᱼᱟ ᱾</string>
     <string name="delete_selected_items_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟ ᱛᱮ %d ᱵᱟᱪᱷᱟᱣᱟᱠᱟᱱ ᱡᱤᱱᱤᱥᱠᱚ ᱢᱮᱴᱟᱣ ᱥᱮᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
+    <string name="delete_selected_items_complete">ᱵᱟᱪᱷᱟᱣᱟᱠᱟᱱ %d ᱰᱟᱭᱨᱤ ᱢᱮᱴᱟᱣ ᱮᱱᱟ ᱾</string>
     <string name="duplicate_selected_items_confirm">ᱟᱢ ᱡᱷᱚᱛᱚ ᱞᱮᱠᱷᱟ ᱛᱮ %d ᱵᱟᱪᱷᱟᱣᱟᱠᱟᱱ ᱡᱤᱱᱤᱥᱠᱚ ᱰᱩᱯᱞᱤᱠᱮᱴ ᱥᱮᱱᱟᱢ ᱠᱟᱱᱟ ᱥᱮ?</string>
     <string name="no_items_warning">ᱱᱚᱰᱮ ᱫᱚ ᱟᱨ ᱚᱠᱟ ᱡᱤᱱᱤᱥ ᱦᱚᱸ ᱵᱟᱝ ᱵᱟᱪᱷᱟᱣ ᱠᱟᱱᱟ ᱾</string>
     <string name="preferences_category_schedule">ᱥᱮᱰᱭᱩᱤᱝ ᱥᱟᱡᱟᱣ</string>

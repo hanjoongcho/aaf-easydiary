@@ -20,6 +20,7 @@
     <string name="sample_diary_3">C\'est la mauvaise nouvelle que vous devez le plus entendre en tant que leader. \nLa bonne nouvelle est bonne demain, mais la mauvaise nouvelle sera pire demain. \nC\'est parce que même si les faits sont déchirants, on peut dire que c\'est sans risque. \nEric Schmidt, président de Google, "Comment fonctionne Google ?"</string>
     <string name="sample_diary_4">Les contraintes ne sont pas un obstacle à la créativité, mais la créativité est utilisée pour surmonter les contraintes. \nTous les grands travaux ou solutions créatives sont ceux qui ont beaucoup de contraintes de temps, de contraintes physiques et de ressources. La créativité naît dans un environnement contraint. \n- Représentant Kim Bong-Jin</string>
     <string name="delete_confirm">Êtes-vous sûr de vouloir supprimer ?</string>
+    <string name="delete_complete">Journal supprimé.</string>
     <string name="back_pressed_confirm">Vous avez des modifications non enregistrées. Voulez-vous enregistrer avant de quitter ?</string>
     <string name="rate_app">NOter l\'application</string>
     <string name="guide_message_3">Autorisation insuffisante pour la fonction demandée.</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">Restaurer à partir du stockage externe</string>
     <string name="recovery_external_description">Le contenu du journal est restauré à partir du fichier de sauvegarde de la base de données stocké dans le stockage public externe.</string>
     <string name="delete_selected_items_confirm">Êtes-vous sûr de vouloir supprimer les %d éléments sélectionnés ?</string>
+    <string name="delete_selected_items_complete">%d journaux sélectionnés supprimés.</string>
     <string name="duplicate_selected_items_confirm">Êtes-vous sûr de vouloir dupliquer les %d éléments sélectionnés ?</string>
     <string name="no_items_warning">Il n\'y a aucun élément sélectionné.</string>
     <string name="preferences_category_schedule">Paramétrage de la planification</string>

@@ -20,6 +20,7 @@
     <string name="sample_diary_3">Для сотрудников должно быть безопасно задавать на встречах трудные вопросы и приносить дурные вести. \nКак раз хорошие вести не испортятся, если сообщить их завтра, а вот плохие могут стать еще хуже. \n- Эрик Шмидт, Директор Google, \"Как работает Google\"</string>
     <string name="sample_diary_4">Ограничения не являются препятствием для творчества, но творчество используется для преодоления ограничений. \nВсе великие работы или творческие решения – это те, которые имеют много временных ограничений, физических ограничений и ограничений ресурсов. Творчество рождается в ограниченной среде. \n- Представитель Ким Бон-Джина</string>
     <string name="delete_confirm">Вы уверены, что хотите удалить эту запись?</string>
+    <string name="delete_complete">Запись дневника удалена.</string>
     <string name="back_pressed_confirm">Есть несохранённые изменения. Сохранить перед выходом?</string>
     <string name="rate_app">Оценить приложение</string>
     <string name="guide_message_3">Недостаточно прав для запрашиваемой функции.</string>
@@ -1107,6 +1108,7 @@
     <string name="recovery_external_title">Восстановить из внешнего хранилища</string>
     <string name="recovery_external_description">Содержание дневника восстанавливается с использованием файла резервной копии базы данных, хранящегося во внешнем общем хранилище.</string>
     <string name="delete_selected_items_confirm">Вы уверены, что хотите удалить %d выбранных элементов?</string>
+    <string name="delete_selected_items_complete">Удалено выбранных записей: %d.</string>
     <string name="duplicate_selected_items_confirm">Вы уверены, что хотите сделать дубликат %d выбранных элементов?</string>
     <string name="no_items_warning">Нет выбранных элементов.</string>
     <string name="preferences_category_schedule">Настройка расписания</string>

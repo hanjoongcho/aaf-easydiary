@@ -595,6 +595,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
 
     private fun handleDeleteSelected() {
         diaryMainItemAdapter?.getSelectedItems()?.run {
+            val selectedCount = size
             when (this.isNotEmpty()) {
                 true -> {
                     showAlertDialog(
@@ -610,6 +611,7 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
                                 // The selection is one change to the list, so the widget is asked to redraw once after
                                 // the last row is deleted instead of once per row (issue #440).
                                 DiaryMainWidget.requestUpdate(this@DiaryMainActivity)
+                                makeToast(getString(R.string.delete_selected_items_complete, selectedCount))
                             }
                         },
                         { _, _ -> },
