@@ -21,15 +21,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -74,6 +69,7 @@ import me.blog.korn123.easydiary.presentation.components.CustomElevatedSquareBut
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.FastScroll
+import me.blog.korn123.easydiary.presentation.components.FloatingSearchBar
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.tree.FileNode
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -263,27 +259,19 @@ fun TreeContent(
             exit = fadeOut(tween(1000)),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                TreeToolbar(
-                    title = stringResource(R.string.tree_search_hint, total),
-                    currentQuery = currentQuery,
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(10.dp)
-                            .zIndex(1f)
-                            .align(Alignment.TopCenter)
-                            .onGloballyPositioned {
-                                topToolbarHeight =
-                                    with(density) {
-                                        it.size.height
-                                            .toDp()
-                                            .plus(20.dp)
-                                    }
-                            },
-                    callback = { query ->
+                FloatingSearchBar(
+                    query = currentQuery,
+                    onQueryChange = { query ->
                         updateQuery(query)
                         fetchDiary()
                     },
+                    label = stringResource(R.string.tree_search_hint, total),
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .zIndex(1f)
+                            .align(Alignment.TopCenter),
+                    onHeightChanged = { topToolbarHeight = it },
                 )
 
                 BottomToolBar(
@@ -338,81 +326,6 @@ fun TreeContent(
         syncResult?.let { result ->
             MarkDownSyncResultDialog(result = result, onDismiss = { syncResult = null })
         }
-    }
-}
-
-@Composable
-fun TreeToolbar(
-    title: String,
-    currentQuery: String = "",
-    modifier: Modifier,
-    callback: (String) -> Unit,
-) {
-    val context = LocalContext.current
-    val config = context.config
-    var isFocused by remember { mutableStateOf(false) }
-    var text by remember(currentQuery) { mutableStateOf(currentQuery) }
-    val focusRequester = remember { FocusRequester() }
-    val textUnit = config.settingFontSizeSp.sp
-    val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
-
-    Box(
-        modifier =
-            modifier
-                .shadow(elevation = 15.dp, shape = RoundedCornerShape(15.dp))
-                .background(
-                    color = if (isFocused) Color(config.primaryColor) else Color(config.backgroundColor),
-                    shape = RoundedCornerShape(15.dp),
-                ),
-    ) {
-        TextField(
-            value = text,
-            onValueChange = {
-                text = it
-                callback(it)
-            },
-            label = {
-                Text(
-                    text = title,
-                    style =
-                        TextStyle(
-                            fontFamily = fontFamily,
-                            color = if (isFocused) Color.White else Color(config.textColor),
-                            fontSize = textUnit,
-                        ),
-                )
-            },
-            colors =
-                TextFieldDefaults.colors(
-                    cursorColor = Color.White,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                ),
-            textStyle =
-                TextStyle(
-                    fontFamily = fontFamily,
-                    color = if (isFocused) Color.White else Color(config.textColor),
-                    fontSize = textUnit,
-                ),
-            singleLine = true,
-            trailingIcon = {
-                if (text.isNotEmpty()) {
-                    IconButton(onClick = {
-                        text = ""
-                        callback("")
-                    }) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.tree_search_clear), tint = Color.White)
-                    }
-                }
-            },
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { isFocused = it.isFocused },
-        )
     }
 }
 
