@@ -125,12 +125,6 @@ fun TreeContent(
         scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
     }
 
-    LaunchedEffect(topToolbarHeight) {
-        if (topToolbarHeight > 0.dp) {
-            scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
-        }
-    }
-
     var thumbVisible by remember { mutableStateOf(false) }
     var isDraggingThumb by remember { mutableStateOf(false) }
     var hideJob: Job? by remember { mutableStateOf(null) }
