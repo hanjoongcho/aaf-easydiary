@@ -1,0 +1,7 @@
+Calendario: scrivi nel giorno toccato; elenco o nuovo
+Ripristino: spegne posizione/scadenze senza permesso
+Carattere: dimensione e interlinea live; più testi scalano
+Font: solo .ttf, conferma sovrascrittura, avvisi tradotti
+Toast e dialoghi: salva/elimina, orari tradotti
+D-Day: le voci di oggi tutto il giorno tengono il badge
+Foto bloccate: pulsante condividi nascosto, crash corretto

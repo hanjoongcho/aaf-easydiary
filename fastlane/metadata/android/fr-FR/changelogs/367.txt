@@ -1,0 +1,7 @@
+Calendrier : écrire au jour touché ; liste/nouveau
+Restauration : coupe lieu/retards sans autorisation
+Police : taille/interligne en direct, plus de textes adaptés
+Polices : .ttf seul, écrasement confirmé, avis traduits
+Toasts/boîtes : enregistrer/supprimer, horaires traduits
+D-Day : entrées du jour gardent le badge tout le jour
+Photos verrouillées : partager masqué, crash corrigé

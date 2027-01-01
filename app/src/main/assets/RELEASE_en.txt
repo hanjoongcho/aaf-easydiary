@@ -4,6 +4,15 @@
 
 ---------------------------------------------------
 
+# Changes in 1.4.367.202701010 (date: 2027.01.01)
+  * Calendar: write on tapped day; list/new if entries
+  * Restore: off location/overdue alerts without permission
+  * Font: size & line spacing apply live; more texts scale
+  * Fonts: .ttf picker, overwrite confirm, localized notices
+  * Toasts: save/edit/delete; schedule texts localized; Save/Cancel
+  * D-Day: today's all-day entries keep the badge all day
+  * Locked photos: share button hidden, crash fixed
+
 # Changes in 1.4.366.202612290 (date: 2026.12.29)
   * Font size: follows system scale (sp), saved size migrates
   * Symbols: missing icons blank; calendar tap flicker fixed

@@ -917,6 +917,17 @@
         Panneau : boutons réordonnés, Calendrier toujours affiché
     </string>
 
+    <string name="release_367">
+        v1.4.367.202701010 / 2027.01.01\n
+        Calendrier : écrire au jour touché ; liste/nouveau\n
+        Restauration : coupe lieu/retards sans autorisation\n
+        Police : taille/interligne en direct, plus de textes adaptés\n
+        Polices : .ttf seul, écrasement confirmé, avis traduits\n
+        Toasts/boîtes : enregistrer/supprimer, horaires traduits\n
+        D-Day : entrées du jour gardent le badge tout le jour\n
+        Photos verrouillées : partager masqué, crash corrigé
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

@@ -917,6 +917,17 @@
         Haupt-Sheet: Knopfreihenfolge neu, Kalender immer sichtbar
     </string>
 
+    <string name="release_367">
+        v1.4.367.202701010 / 2027.01.01\n
+        Kalender: Tippen schreibt am Tag; Liste/Neu bei Einträgen\n
+        Wiederherstellen: Standort/Überfällig ohne Recht aus\n
+        Schrift: Größe/Zeilenabstand live, mehr Texte skalieren\n
+        Fonts: nur .ttf, Überschreiben bestätigt, Hinweise übersetzt\n
+        Toasts &amp; Dialoge: Speichern/Löschen, Zeitpläne übersetzt\n
+        D-Day: heutige Ganztags-Einträge behalten das Badge\n
+        Gesperrte Fotos: Teilen-Button aus, Absturz behoben
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
