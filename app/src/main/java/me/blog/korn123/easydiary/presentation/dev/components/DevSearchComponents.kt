@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -21,6 +22,8 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
@@ -101,6 +104,10 @@ fun DevSearchHeader(
  * screens and the dev console only colors passed in, so the other screens keep the outlined field of their own
  * screen colors. Developer screen only, so the placeholder is an English literal like the other dev labels instead
  * of a translated string resource.
+ *
+ * The trailing X clears the query. When the keyboard is open (IME visible) the field keeps focus and the keyboard
+ * as before; when the keyboard is closed the clear button also releases focus, so the cursor and focused border
+ * disappear.
  */
 @Composable
 fun DevSearchBar(
@@ -109,6 +116,8 @@ fun DevSearchBar(
     modifier: Modifier = Modifier,
 ) {
     val onPrimary = Color.White
+    val focusManager = LocalFocusManager.current
+    val isImeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
 
     EasyDiaryOutlinedTextField(
         value = query,
@@ -129,7 +138,12 @@ fun DevSearchBar(
         trailingIcon =
             if (query.isNotEmpty()) {
                 {
-                    IconButton(onClick = { onQueryChange("") }) {
+                    IconButton(
+                        onClick = {
+                            onQueryChange("")
+                            if (!isImeVisible) focusManager.clearFocus()
+                        },
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Clear search",
