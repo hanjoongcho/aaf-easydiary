@@ -27,6 +27,9 @@ interface TagRepository {
      */
     fun observeTagsWithCount(): Flow<List<TagWithCount>>
 
+    /** The one-shot form of [observeTagsWithCount]: every stored tag with the number of saved entries carrying it. */
+    suspend fun getTagsWithCount(): List<TagWithCount>
+
     suspend fun getAllTags(): List<Tag>
 
     /** Every attachment of a tag to an entry, as the backup file stores them. */

@@ -21,6 +21,19 @@ import me.blog.korn123.easydiary.helper.PhotoHighlightManager
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * How many ids one `DELETE ... WHERE diaryId IN (:ids)` statement takes.
+ *
+ * SQLite binds at most 999 variables per statement, so batches stay below that with room to spare.
+ */
+internal const val DELETE_DIARIES_BATCH_SIZE = 500
+
+/**
+ * The batches [DiaryRepositoryImpl.deleteDiariesByIds] sends to the data source: repeated ids are dropped and the
+ * rest is split so that no statement goes past SQLite's bound-variable limit.
+ */
+internal fun diaryDeleteBatches(ids: List<Long>): List<List<Long>> = ids.distinct().chunked(DELETE_DIARIES_BATCH_SIZE)
+
 @Singleton
 class DiaryRepositoryImpl
     @Inject
@@ -219,6 +232,19 @@ class DiaryRepositoryImpl
         override suspend fun deleteDiaryById(seq: Long) {
             dataSource.deleteDiaryById(seq)
             onPhotoDaysChanged()
+        }
+
+        override suspend fun deleteDiariesByIds(ids: List<Long>): Int {
+            val batches = diaryDeleteBatches(ids)
+            if (batches.isEmpty()) return 0
+            // One transaction for every batch, so a failure or cancellation halfway removes none of the entries
+            // and the observers of the database see one change instead of one per entry.
+            val deleted =
+                database.withTransaction {
+                    batches.sumOf { batch -> dataSource.deleteDiariesByIds(batch) }
+                }
+            if (deleted > 0) onPhotoDaysChanged()
+            return deleted
         }
 
         override suspend fun deleteAllDiaries() {

@@ -78,7 +78,7 @@ fun Context.makeToast(
 
 | 화면 · 파일 | 트리거 | 동작 | 문자열 키 | 표시 문구 (ko / en) |
 | --- | --- | --- | --- | --- |
-| `DiaryMainActivity.handleDeleteSelected()` | 메인 체크박스 선택 삭제 확인 | `deleteDiaryById` 반복 → `DiaryMainWidget.requestUpdate` → 토스트 (PR #612) | `delete_selected_items_complete` | `선택한 %d건의 일기를 삭제했습니다.` / `Deleted %d selected diaries.` |
+| `DiaryMainActivity.handleDeleteSelected()` | 메인 체크박스 선택 삭제 확인 | `deleteDiariesByIds` 1회 호출(한 트랜잭션) → `DiaryMainWidget.requestUpdate` → 토스트 (PR #612) | `delete_selected_items_complete` | `선택한 %d건의 일기를 삭제했습니다.` / `Deleted %d selected diaries.` |
 | `DiaryReadingActivity` `R.id.delete` | 상세 옵션 메뉴 단건 삭제 확인 | `deleteDiaryById` → `DiaryMainWidget.requestUpdate` → 토스트 → `finishActivityWithTransition` (PR #612) | `delete_complete` | `일기를 삭제했습니다.` / `Diary deleted.` |
 | `DiaryWritingActivity.saveContents()` | 새 일기 저장 | 내용 검증 통과 → `diaryRepository.insertDiary` → `DiaryMainWidget.requestUpdate` → 토스트 → 화면 종료 또는 메인 재시작 | `diary_save_complete` | `일기를 저장했습니다.` / `Diary saved.` |
 | `DiaryEditingActivity.saveContents()` | 일기 수정 저장 | 내용 검증 통과 → `diaryRepository.updateDiaryWithPhotos` → `DiaryMainWidget.requestUpdate` → 토스트 → `finishActivityWithTransition` | `diary_edit_complete` | `일기를 수정했습니다.` / `Diary updated.` |

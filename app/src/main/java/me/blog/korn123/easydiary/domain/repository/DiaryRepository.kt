@@ -145,6 +145,15 @@ interface DiaryRepository {
 
     suspend fun deleteDiaryById(seq: Long)
 
+    /**
+     * Removes every entry of [ids] in one transaction and returns how many entries were removed.
+     *
+     * The ids are deduplicated and sent in batches under SQLite's bound-variable limit, so deleting a selection of
+     * any size takes one transaction and resets the photo-highlight cache once instead of once per entry. An empty
+     * list deletes nothing, returns 0 and leaves the cache alone.
+     */
+    suspend fun deleteDiariesByIds(ids: List<Long>): Int
+
     suspend fun deleteAllDiaries()
 
     suspend fun clearSelectedStatus()

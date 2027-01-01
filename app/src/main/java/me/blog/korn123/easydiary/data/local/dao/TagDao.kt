@@ -71,6 +71,22 @@ interface TagDao {
     )
     fun observeTagsWithCount(): Flow<List<TagWithCountRow>>
 
+    /**
+     * The one-shot form of [observeTagsWithCount], with the same count: every tag and how many saved entries carry
+     * it, drafts left out. A caller that only needs the counts once takes this instead of collecting the flow.
+     */
+    @Query(
+        """
+        SELECT t.tagId AS tagId, t.name AS name, t.normalizedName AS normalizedName, COUNT(d.diaryId) AS diaryCount
+        FROM tags t
+        LEFT JOIN diary_tag_cross_ref r ON r.tagId = t.tagId
+        LEFT JOIN diaries d ON d.diaryId = r.diaryId AND d.originDiaryId = 0
+        GROUP BY t.tagId
+        ORDER BY t.name COLLATE NOCASE ASC
+        """,
+    )
+    suspend fun getTagsWithCount(): List<TagWithCountRow>
+
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertTag(tag: TagEntity): Long
 
