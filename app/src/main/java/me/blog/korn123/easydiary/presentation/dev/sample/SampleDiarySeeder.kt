@@ -7,7 +7,6 @@ import java.io.IOException
 import java.time.ZonedDateTime
 import java.util.UUID
 import kotlin.random.Random
-import kotlinx.coroutines.flow.first
 import me.blog.korn123.easydiary.BuildConfig
 import me.blog.korn123.easydiary.domain.model.Alarm
 import me.blog.korn123.easydiary.domain.model.DDay
@@ -235,16 +234,21 @@ class SampleDiarySeeder(
      */
     suspend fun deleteSamples(): DeleteResult {
         val recordedDiaryIds = recordedDiaryIds()
-        var deleted = 0
-        recordedDiaryIds.forEach { id ->
-            if (context.diaryRepository.getDiaryById(id) != null) {
-                context.diaryRepository.deleteDiaryById(id)
-                deleted++
+        // Every recorded entry that is still stored goes in one transaction; the count says how many were removed.
+        val deleted = context.diaryRepository.deleteDiariesByIds(recordedDiaryIds)
+        // The record holds distinct ids, so when the delete reported all of them every recorded entry is gone and
+        // there is nothing to ask the database about. Only a short count (or an entry written again since) needs
+        // the per-id check, which keeps on the record what could not be removed.
+        val remainingDiaryIds =
+            if (deleted == recordedDiaryIds.size) {
+                emptyList()
+            } else {
+                recordedDiaryIds.filter { id -> context.diaryRepository.getDiaryById(id) != null }
             }
-        }
 
         val recordedTagIds = recordedTagIds()
-        val tagUseCount = context.tagRepository.observeTagsWithCount().first().associate { it.tag.tagId to it.diaryCount }
+        // The one-shot count query instead of collecting the tag-count flow, which is all this call needs.
+        val tagUseCount = context.tagRepository.getTagsWithCount().associate { it.tag.tagId to it.diaryCount }
         var removedTags = 0
         var keptTags = 0
         recordedTagIds.forEach { tagId ->
@@ -295,7 +299,7 @@ class SampleDiarySeeder(
 
         // Only what could not be removed stays on the record, so a later press still removes it.
         recordSamples(
-            diaryIds = recordedDiaryIds.filter { id -> context.diaryRepository.getDiaryById(id) != null },
+            diaryIds = remainingDiaryIds,
             tagIds = recordedTagIds.filter { id -> tagUseCount[id]?.let { it > 0 } ?: false },
             photoFiles = keptPhotoFiles,
             dDayIds = keptDDayIds,

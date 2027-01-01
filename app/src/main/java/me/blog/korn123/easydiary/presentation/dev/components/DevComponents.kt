@@ -30,8 +30,10 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.LifecycleCoroutineScope
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -154,28 +156,31 @@ fun SampleDiaryData(
         viewModel.loadingMessage = "Writing ${locale.assetName}..."
         viewModel.isLoading = true
         coroutineScope.launch {
-            val result =
-                runCatching {
-                    withContext(Dispatchers.IO) { seeder.generate(locale, replaceExisting) }
+            try {
+                val seeded = withContext(Dispatchers.IO) { seeder.generate(locale, replaceExisting) }
+                currentActivity?.makeToast(
+                    buildString {
+                        append("${seeded.inserted} sample diaries written from ${locale.assetName}")
+                        append(", ${seeded.tagsCreated} tags created")
+                        if (seeded.photosAttached > 0) append(", ${seeded.photosAttached} photos attached")
+                        if (seeded.ddaysInserted > 0) append(", ${seeded.ddaysInserted} D-Days added")
+                        if (seeded.schedulesInserted > 0) append(", ${seeded.schedulesInserted} schedules added")
+                        if (seeded.removedBeforeGenerate > 0) append(", ${seeded.removedBeforeGenerate} replaced")
+                        append(".")
+                    },
+                )
+            } catch (e: CancellationException) {
+                // The screen is gone; let the cancellation finish while the finally below clears the loading dim.
+                throw e
+            } catch (e: Exception) {
+                currentActivity?.makeToast("Sample diaries failed: ${e.message}")
+            } finally {
+                // Runs even when the coroutine is cancelled, so the loading dim never stays over the console.
+                withContext(NonCancellable) {
+                    viewModel.isLoading = false
+                    viewModel.loadingMessage = null
                 }
-            viewModel.isLoading = false
-            viewModel.loadingMessage = null
-            result.fold(
-                onSuccess = { seeded ->
-                    currentActivity?.makeToast(
-                        buildString {
-                            append("${seeded.inserted} sample diaries written from ${locale.assetName}")
-                            append(", ${seeded.tagsCreated} tags created")
-                            if (seeded.photosAttached > 0) append(", ${seeded.photosAttached} photos attached")
-                            if (seeded.ddaysInserted > 0) append(", ${seeded.ddaysInserted} D-Days added")
-                            if (seeded.schedulesInserted > 0) append(", ${seeded.schedulesInserted} schedules added")
-                            if (seeded.removedBeforeGenerate > 0) append(", ${seeded.removedBeforeGenerate} replaced")
-                            append(".")
-                        },
-                    )
-                },
-                onFailure = { error -> currentActivity?.makeToast("Sample diaries failed: ${error.message}") },
-            )
+            }
         }
     }
 
@@ -232,28 +237,31 @@ fun SampleDiaryData(
                     viewModel.loadingMessage = "Removing sample diaries..."
                     viewModel.isLoading = true
                     coroutineScope.launch {
-                        val result =
-                            runCatching {
-                                withContext(Dispatchers.IO) { seeder.deleteSamples() }
+                        try {
+                            val deleted = withContext(Dispatchers.IO) { seeder.deleteSamples() }
+                            currentActivity?.makeToast(
+                                buildString {
+                                    append("${deleted.deletedDiaries} sample diaries removed")
+                                    append(", ${deleted.removedTags} unused tags removed")
+                                    if (deleted.removedPhotos > 0) append(", ${deleted.removedPhotos} photos removed")
+                                    if (deleted.deletedDDays > 0) append(", ${deleted.deletedDDays} D-Days removed")
+                                    if (deleted.deletedAlarms > 0) append(", ${deleted.deletedAlarms} schedules removed")
+                                    if (deleted.keptTags > 0) append(", ${deleted.keptTags} tags kept because a diary still carries them")
+                                    append(".")
+                                },
+                            )
+                        } catch (e: CancellationException) {
+                            // The screen is gone; let the cancellation finish while the finally below clears the dim.
+                            throw e
+                        } catch (e: Exception) {
+                            currentActivity?.makeToast("Removing sample diaries failed: ${e.message}")
+                        } finally {
+                            // Runs even when the coroutine is cancelled, so the loading dim never stays over the console.
+                            withContext(NonCancellable) {
+                                viewModel.isLoading = false
+                                viewModel.loadingMessage = null
                             }
-                        viewModel.isLoading = false
-                        viewModel.loadingMessage = null
-                        result.fold(
-                            onSuccess = { deleted ->
-                                currentActivity?.makeToast(
-                                    buildString {
-                                        append("${deleted.deletedDiaries} sample diaries removed")
-                                        append(", ${deleted.removedTags} unused tags removed")
-                                        if (deleted.removedPhotos > 0) append(", ${deleted.removedPhotos} photos removed")
-                                        if (deleted.deletedDDays > 0) append(", ${deleted.deletedDDays} D-Days removed")
-                                        if (deleted.deletedAlarms > 0) append(", ${deleted.deletedAlarms} schedules removed")
-                                        if (deleted.keptTags > 0) append(", ${deleted.keptTags} tags kept because a diary still carries them")
-                                        append(".")
-                                    },
-                                )
-                            },
-                            onFailure = { error -> currentActivity?.makeToast("Removing sample diaries failed: ${error.message}") },
-                        )
+                        }
                     }
                 },
                 negativeListener = { _, _ -> },

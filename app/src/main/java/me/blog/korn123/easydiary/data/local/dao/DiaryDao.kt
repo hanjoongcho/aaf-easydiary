@@ -202,6 +202,16 @@ interface DiaryDao {
     @Query("DELETE FROM diaries WHERE diaryId = :id")
     suspend fun deleteDiaryById(id: Long)
 
+    /**
+     * Removes the entries of [ids] in one statement and returns how many rows were removed. The photos and tag
+     * attachments of a removed entry go with it through their foreign key cascade.
+     *
+     * The caller sends the ids in batches of at most 500 so the statement stays under SQLite's bound-variable
+     * limit (999).
+     */
+    @Query("DELETE FROM diaries WHERE diaryId IN (:ids)")
+    suspend fun deleteDiariesByIds(ids: List<Long>): Int
+
     @Query("DELETE FROM diaries WHERE originDiaryId = :originDiaryId")
     suspend fun deleteTemporaryDiaryBy(originDiaryId: Long)
 

@@ -81,6 +81,9 @@ interface DiaryDataSource {
 
     suspend fun deleteDiaryById(seq: Long)
 
+    /** Removes the entries of [ids] and returns how many rows were removed. */
+    suspend fun deleteDiariesByIds(ids: List<Long>): Int
+
     suspend fun deleteTemporaryDiaryBy(originDiaryId: Long)
 
     suspend fun deleteAllDiaries()

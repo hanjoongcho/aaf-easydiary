@@ -118,6 +118,8 @@ class DiaryLocalDataSourceImpl
             diaryDao.deleteDiaryById(seq)
         }
 
+        override suspend fun deleteDiariesByIds(ids: List<Long>): Int = diaryDao.deleteDiariesByIds(ids)
+
         override suspend fun deleteTemporaryDiaryBy(originDiaryId: Long) {
             diaryDao.deleteTemporaryDiaryBy(originDiaryId)
         }

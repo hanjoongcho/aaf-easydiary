@@ -102,6 +102,11 @@ class DiaryRemoteDataSourceImpl
             // Mock implementation
         }
 
+        override suspend fun deleteDiariesByIds(ids: List<Long>): Int {
+            // Mock implementation
+            return 0
+        }
+
         override suspend fun deleteTemporaryDiaryBy(originDiaryId: Long) {
             // Mock implementation
         }

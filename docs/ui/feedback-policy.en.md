@@ -78,7 +78,7 @@ Background work that the user did **not** trigger with a save or delete button s
 
 | Screen · file | Trigger | Behaviour | String key | Message (ko / en) |
 | --- | --- | --- | --- | --- |
-| `DiaryMainActivity.handleDeleteSelected()` | Main screen checkbox selection delete confirmed | `deleteDiaryById` loop → `DiaryMainWidget.requestUpdate` → toast (PR #612) | `delete_selected_items_complete` | `선택한 %d건의 일기를 삭제했습니다.` / `Deleted %d selected diaries.` |
+| `DiaryMainActivity.handleDeleteSelected()` | Main screen checkbox selection delete confirmed | `deleteDiariesByIds` single call (one transaction) → `DiaryMainWidget.requestUpdate` → toast (PR #612) | `delete_selected_items_complete` | `선택한 %d건의 일기를 삭제했습니다.` / `Deleted %d selected diaries.` |
 | `DiaryReadingActivity` `R.id.delete` | Reading screen option menu single delete confirmed | `deleteDiaryById` → `DiaryMainWidget.requestUpdate` → toast → `finishActivityWithTransition` (PR #612) | `delete_complete` | `일기를 삭제했습니다.` / `Diary deleted.` |
 | `DiaryWritingActivity.saveContents()` | Save a new diary | Content validation passes → `diaryRepository.insertDiary` → `DiaryMainWidget.requestUpdate` → toast → close or restart the main screen | `diary_save_complete` | `일기를 저장했습니다.` / `Diary saved.` |
 | `DiaryEditingActivity.saveContents()` | Save an edited diary | Content validation passes → `diaryRepository.updateDiaryWithPhotos` → `DiaryMainWidget.requestUpdate` → toast → `finishActivityWithTransition` | `diary_edit_complete` | `일기를 수정했습니다.` / `Diary updated.` |

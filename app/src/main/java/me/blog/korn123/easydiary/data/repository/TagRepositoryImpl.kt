@@ -31,6 +31,8 @@ class TagRepositoryImpl
         override fun observeTagsWithCount(): Flow<List<TagWithCount>> =
             tagDao.observeTagsWithCount().map { rows -> rows.map { it.toDomain() } }
 
+        override suspend fun getTagsWithCount(): List<TagWithCount> = tagDao.getTagsWithCount().map { it.toDomain() }
+
         override suspend fun getAllTags(): List<Tag> = tagDao.getTags().map { it.toDomain() }
 
         override suspend fun getTagLinks(): List<DiaryTagLink> = tagDao.getTagCrossRefs().map { it.toDomain() }
