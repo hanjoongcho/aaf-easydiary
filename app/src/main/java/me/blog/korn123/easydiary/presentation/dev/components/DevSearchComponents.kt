@@ -1,8 +1,16 @@
 package me.blog.korn123.easydiary.presentation.dev.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Search
@@ -55,10 +63,44 @@ class DevSectionSearch(
 }
 
 /**
- * The search field at the top of the dev screen: the app's shared outlined field ([EasyDiaryOutlinedTextField]) so it
- * is 48dp tall with the global font size and family like the search fields of the other screens, in the dev
- * background color. Developer screen only, so the placeholder is an English literal like the other dev labels
- * instead of a translated string resource.
+ * The fixed top band of the dev screen: the primary color header that runs behind the status bar and holds the
+ * [DevSearchBar] right under it, so the search field stays at the top while the cards scroll below it.
+ *
+ * The primary color is drawn before the status bar padding, so the color reaches the top of the screen behind the
+ * status bar icons; `DevActivity` makes those icons white for this color with `applyFullScreenStatusBarTheme`
+ * (`isAppearanceLightStatusBars = false` on a dark primary color). The horizontal system bar padding keeps the
+ * field clear of the display cutout and the side navigation bar in landscape without ending the color band there.
+ */
+@Composable
+fun DevSearchHeader(
+    query: String,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val primaryColor = Color(LocalContext.current.config.primaryColor)
+    Column(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .background(primaryColor)
+                .statusBarsPadding()
+                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal)),
+    ) {
+        DevSearchBar(
+            query = query,
+            onQueryChange = onQueryChange,
+        )
+    }
+}
+
+/**
+ * The search field of the fixed primary-colored dev header: white text, icons and cursor on a translucent white
+ * rounded box, so the field reads clearly on the primary color.
+ *
+ * It is the app's shared outlined field ([EasyDiaryOutlinedTextField]) with the font size and family of the other
+ * screens and the dev console only colors passed in, so the other screens keep the outlined field of their own
+ * screen colors. Developer screen only, so the placeholder is an English literal like the other dev labels instead
+ * of a translated string resource.
  */
 @Composable
 fun DevSearchBar(
@@ -66,10 +108,7 @@ fun DevSearchBar(
     onQueryChange: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val context = LocalContext.current
-    val primaryColor = Color(context.config.primaryColor)
-    val textColor = Color(context.config.textColor)
-    val backgroundColor = Color(context.config.backgroundColor)
+    val onPrimary = Color.White
 
     EasyDiaryOutlinedTextField(
         value = query,
@@ -83,7 +122,7 @@ fun DevSearchBar(
             Icon(
                 imageVector = Icons.Outlined.Search,
                 contentDescription = null,
-                tint = primaryColor,
+                tint = onPrimary,
                 modifier = Modifier.size(20.dp),
             )
         },
@@ -94,7 +133,7 @@ fun DevSearchBar(
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = "Clear search",
-                            tint = textColor.copy(alpha = 0.7f),
+                            tint = onPrimary,
                             modifier = Modifier.size(20.dp),
                         )
                     }
@@ -102,6 +141,11 @@ fun DevSearchBar(
             } else {
                 null
             },
-        containerColor = backgroundColor,
+        containerColor = onPrimary.copy(alpha = 0.14f),
+        textColor = onPrimary,
+        placeholderColor = onPrimary.copy(alpha = 0.7f),
+        cursorColor = onPrimary,
+        focusedBorderColor = onPrimary,
+        unfocusedBorderColor = onPrimary.copy(alpha = 0.35f),
     )
 }

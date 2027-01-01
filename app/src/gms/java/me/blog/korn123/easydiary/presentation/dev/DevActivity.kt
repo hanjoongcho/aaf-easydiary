@@ -103,9 +103,9 @@ class DevActivity : BaseDevActivity() {
 
         binding.composeView.setContent {
             AppTheme {
-                // The top app bar is gone, so the status bar now sits over the screen background color
-                // instead of the primary-colored bar and its icons follow that background (same as the calendar).
-                applyFullScreenStatusBarTheme()
+                // The fixed search header fills the status bar area with the primary color, so the status bar icons
+                // follow that color (white on a dark primary color) instead of the screen background.
+                applyFullScreenStatusBarTheme(config.primaryColor)
                 updateNavigationBarAppearance()
 
                 val configuration = LocalConfiguration.current
@@ -114,44 +114,46 @@ class DevActivity : BaseDevActivity() {
                 var devSearchQuery by rememberSaveable { mutableStateOf("") }
                 var actionLogs by remember { mutableStateOf<List<ActionLog>?>(null) }
                 Box(modifier = Modifier.fillMaxSize()) {
-                    Scaffold(
-                        contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
-                        containerColor = Color(config.screenBackgroundColor),
-                        floatingActionButton = {
-                            Box(modifier = Modifier.padding(bottom = bottomPadding)) {
-                                FloatingActionButton(
-                                    onClick = { finishActivityWithPauseLock() },
-                                    containerColor = Color(config.primaryColor),
-                                    contentColor = Color.White,
-                                    shape = CircleShape,
-                                    elevation = FloatingActionButtonDefaults.elevation(8.dp),
-                                    modifier = Modifier.size(40.dp),
-                                ) {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.ic_cross),
-                                        contentDescription = "Finish Activity",
-                                    )
-                                }
-                            }
-                        },
-                        floatingActionButtonPosition = FabPosition.Center,
-                        content = { innerPadding ->
-                            CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
-                                Column(
-                                    modifier =
-                                        Modifier
-                                            .fillMaxSize()
-                                            .padding(innerPadding),
-                                ) {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        // The search header sits outside the scroll, full-bleed behind the status bar: the primary
+                        // color band tops the screen and the Build Info card is the first item below it.
+                        DevSearchHeader(
+                            query = devSearchQuery,
+                            onQueryChange = { devSearchQuery = it },
+                        )
+                        CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
+                            // The header already takes the status bar height, so only the horizontal insets remain.
+                            Scaffold(
+                                modifier = Modifier.weight(1f),
+                                contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
+                                containerColor = Color(config.screenBackgroundColor),
+                                floatingActionButton = {
+                                    Box(modifier = Modifier.padding(bottom = bottomPadding)) {
+                                        FloatingActionButton(
+                                            onClick = { finishActivityWithPauseLock() },
+                                            containerColor = Color(config.primaryColor),
+                                            contentColor = Color.White,
+                                            shape = CircleShape,
+                                            elevation = FloatingActionButtonDefaults.elevation(8.dp),
+                                            modifier = Modifier.size(40.dp),
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = R.drawable.ic_cross),
+                                                contentDescription = "Finish Activity",
+                                            )
+                                        }
+                                    }
+                                },
+                                floatingActionButtonPosition = FabPosition.Center,
+                                content = { innerPadding ->
                                     CardContainer(
-                                        modifier = Modifier.weight(1f),
+                                        modifier =
+                                            Modifier
+                                                .fillMaxSize()
+                                                .padding(innerPadding),
                                     ) {
                                         DevBuildInfoCard(
                                             modifier = Modifier.fillMaxWidth(),
-                                        )
-                                        DevSearchBar(
-                                            query = devSearchQuery,
-                                            onQueryChange = { devSearchQuery = it },
                                         )
                                         val settingCardModifier =
                                             Modifier
@@ -258,10 +260,10 @@ class DevActivity : BaseDevActivity() {
                                             modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding + 72.dp),
                                         )
                                     }
-                                }
-                            }
-                        },
-                    )
+                                },
+                            )
+                        }
+                    }
                     AnimatedVisibility(
                         visible = baseDevViewModel.isLoading,
                         enter = fadeIn(),
