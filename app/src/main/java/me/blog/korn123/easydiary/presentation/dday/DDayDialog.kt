@@ -36,6 +36,9 @@ import me.blog.korn123.easydiary.extensions.findActivity
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.extensions.toast
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_L
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryTextField
@@ -70,9 +73,10 @@ data class DDayDialogRequest(
  * stores the D-Day (an empty name only shows the name hint, as the XML dialog toasted it) and Cancel, a tap outside
  * or the back key close the dialog without changing anything, as the dialog that was not cancelable had it.
  *
- * The body keeps the XML look: the underlined name field, the date and the time at 15sp, the remaining days at 17sp
- * and the year/day and time left at 13sp - the fixed sizes `applyGlobalSize="false"` kept in `dialog_dday.xml` - and
- * the delete icon in the theme text color.
+ * The body keeps the XML look: the underlined name field, the date and the time at [FONT_SIZE_RATIO_M], the
+ * remaining days at [FONT_SIZE_RATIO_L] and the year/day and time left at [FONT_SIZE_RATIO_S] of the app font size
+ * setting (`config.settingFontSizeSp`, in sp) - the steps that replace the fixed sizes `applyGlobalSize="false"`
+ * kept in `dialog_dday.xml` - and the delete icon in the theme text color.
  *
  * @param temporaryDDay The D-Day the dialog edits: the stored one copied, or the `New D-Day` template.
  * @param storedDDay The stored D-Day being edited, or null when the dialog adds a new one.
@@ -88,6 +92,9 @@ fun DDayDialog(
 ) {
     val context = LocalContext.current
     val textColor = Color(context.config.textColor)
+    val targetFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_M
+    val dayRemainingFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_L
+    val remainingDetailFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_S
     val dDayRepository = context.dDayRepository
     val coroutineScope = rememberCoroutineScope()
 
@@ -200,7 +207,7 @@ fun DDayDialog(
                 SimpleText(
                     modifier = Modifier.clickable(role = Role.Button, onClick = { showDatePicker() }),
                     text = dateText,
-                    fontSize = TARGET_FONT_SIZE_SP,
+                    fontSize = targetFontSize,
                     fontColor = textColor,
                 )
                 SimpleText(
@@ -209,7 +216,7 @@ fun DDayDialog(
                             .padding(start = TARGET_TIME_MARGIN_START_DP.dp)
                             .clickable(role = Role.Button, onClick = { showTimePicker() }),
                     text = timeText,
-                    fontSize = TARGET_FONT_SIZE_SP,
+                    fontSize = targetFontSize,
                     fontColor = textColor,
                 )
             }
@@ -220,19 +227,19 @@ fun DDayDialog(
             ) {
                 SimpleText(
                     text = previewDDay.getOnlyDayRemaining(),
-                    fontSize = DAY_REMAINING_FONT_SIZE_SP,
+                    fontSize = dayRemainingFontSize,
                     fontColor = textColor,
                 )
                 SimpleText(
                     text = previewDDay.getOnlyDayRemaining(false, yearFormat, dayFormat),
-                    fontSize = REMAINING_DETAIL_FONT_SIZE_SP,
+                    fontSize = remainingDetailFontSize,
                     fontColor = textColor,
                 )
             }
             SimpleText(
                 modifier = Modifier.fillMaxWidth(),
                 text = "${previewDDay.getDayRemaining(false, yearFormat, dayFormat)} ${previewDDay.getTimeRemaining()}",
-                fontSize = REMAINING_DETAIL_FONT_SIZE_SP,
+                fontSize = remainingDetailFontSize,
                 fontColor = textColor,
                 textAlign = TextAlign.End,
             )
@@ -272,14 +279,5 @@ fun DDayDialog(
 /** `dialog_dday.xml` kept the target date 5dp under the name field. */
 private const val TARGET_DATE_MARGIN_TOP_DP = 5
 
-/** `dialog_dday.xml` fixed the date and the time at `@dimen/basic_text_medium` (15sp) with `applyGlobalSize="false"`. */
-private const val TARGET_FONT_SIZE_SP = 15F
-
 /** `dialog_dday.xml` kept the time 10dp after the date. */
 private const val TARGET_TIME_MARGIN_START_DP = 10
-
-/** `dialog_dday.xml` fixed the remaining days at `@dimen/basic_text_large` (17sp) with `applyGlobalSize="false"`. */
-private const val DAY_REMAINING_FONT_SIZE_SP = 17F
-
-/** `dialog_dday.xml` fixed the year/day and the time left at `@dimen/basic_text_small` (13sp) with `applyGlobalSize="false"`. */
-private const val REMAINING_DETAIL_FONT_SIZE_SP = 13F

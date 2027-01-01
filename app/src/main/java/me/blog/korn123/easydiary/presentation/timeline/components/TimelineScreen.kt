@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedButton
 import me.blog.korn123.easydiary.presentation.components.CustomElevatedSquareButton
@@ -154,7 +155,7 @@ fun TimelineScreen(
                                 TextStyle(
                                     fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context),
                                     color = Color(context.config.textColor),
-                                    fontSize = 16.sp,
+                                    fontSize = (context.config.settingFontSizeSp * FONT_SIZE_RATIO_M).sp,
                                 ),
                         )
                     }
