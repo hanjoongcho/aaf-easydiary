@@ -4,7 +4,7 @@
 
 This document is the source of truth (SSOT) for Easy Diary's device (phone, tablet and emulator) test cases and the phase 2 `androidTest` automation roadmap. It lists the core smoke cases to run in about ten minutes right before a release or an R8 rule change, and the full regression cases by feature area, under one identifier scheme. The test case IDs (`TC-SMOKE-01`, `TC-MAIN-01`, …) are cited as written in issues, pull requests and test reports.
 
-- **Baseline:** [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) on `origin/develop` (2026-12-26, PR #565 merged). The `androidTest` inventory and section 4.1 include PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`).
+- **Baseline:** [`42020b0ec`](https://github.com/hanjoongcho/aaf-easydiary/commit/42020b0ec98066339f5504f1a77deea4f93bbd16) on `origin/develop` (2027-01-01, the documentation sync commit after PR #616–#625 merged). The `androidTest` inventory and section 4.1 include PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`) and the font size sp migration tests of PR #588 (`ceae2aa6a`).
 - **Read together with:** [Build Guide](build-guide.en.md), [Architecture and Compose component overview](architecture.en.md), [Image Processing Rules](image-processing.en.md), [Settings manual](manual/settings/README.en.md), [Contributing rules](../CONTRIBUTING.md).
 - **Test case total:** 97 — `AUTO` 5 · `PARTIAL` 51 · `MANUAL` 41.
 
@@ -49,7 +49,7 @@ CLASS=me.blog.korn123.easydiary.activities.DiaryMainActivityTest
 ```
 
 - This example runs a single class. To narrow it to one method, append `#mainScreen_startsAndStaysOpen` after the class name (`$CLASS#methodName`).
-- Run `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest` and `DiaryCrudTest` one at a time the same way — eight classes in all.
+- Run `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest`, `DiaryCrudTest` and `FontSizePreferenceMigrationTest` one at a time the same way — nine classes in all.
 - To run the same tests on a variant that includes the GMS sources, use `:app:connectedGmsDevDebugAndroidTest`.
 - The instrumentation tests run on the installed app with the device's own user data. `DiaryCrudTest` gives every diary and draft it creates a unique title `ANDROIDTEST-DIARY-<uuid>` and deletes them in `@After`, and `testutil/PrefGuard.kt` puts every SharedPreferences key a test changed back to its original value (including a key that was not stored). While the user still has an unsaved draft for a new diary, the five `DiaryCrudTest` tests that open the new diary writer are skipped with `assumeTrue` (they all run again after the draft is restored or discarded). `BackupRestoreRoundTripTest` only reads with `generateRoomDataMap()` and changes no data.
 - If the process dies during a test, a diary or draft titled `ANDROIDTEST-DIARY-…` can be left behind; delete it from the diary list.
@@ -62,29 +62,31 @@ Run the JVM unit tests (no device):
 
 ### 1.3 Existing automated tests
 
-Counted from the actual files on `origin/develop` (`8bca6f59c`) plus the `androidTest` changes of PR #569 (`8e1473b14`). A test count is the number of `@Test` methods.
+Counted from the actual files on `origin/develop` (`42020b0ec`). A test count is the number of `@Test` methods.
 
-**`app/src/androidTest` — 9 files (8 test classes and 1 helper), 36 tests**
+**`app/src/androidTest` — 10 files (9 test classes and 1 helper), 46 tests**
 
 - `app/src/androidTest/java/me/blog/korn123/commons/utils/FontUtilsTest.kt` — `FontUtilsTest` (2): the localized display name of `NanumPen.ttf` and the name handling of an unknown font (`consola.ttf`).
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryCrudTest.kt` — `DiaryCrudTest` (6): the leave confirmation message, the `Save`/`Cancel`/`Don't save` labels and their order when drawn in one LTR row; `Cancel` stays in the editor; `Save` stores the diary and clears the draft; `Don't save` finishes and `onPause` writes the draft; an empty body is blocked on `Save`; the restore popup on re-entry and `Cancel` discarding the draft; editing and saving through `DiaryEditingActivity`. Runs on the device's user data.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryMainActivityTest.kt` — `DiaryMainActivityTest` (1): the smoke test that `DiaryMainActivity` opens in the `RESUMED` state and stays open while it is showing.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/extensions/MarkdownImageLoaderTest.kt` — `MarkdownImageLoaderTest` (4): plain text with Markdown off; bold, a link and a local 1×1 PNG image rendered; failed image requests throw nothing; closing `PostcardActivity` while an image request is in flight does not crash.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/helper/ZipHelperDecompressTest.kt` — `ZipHelperDecompressTest` (4): a normal nested relative entry is extracted under the working directory; a `../` traversal entry is rejected; an absolute-path entry is rejected; an entry whose existing parent symbolic link points outside the working root is rejected.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/settings/FontSizePreferenceMigrationTest.kt` — `FontSizePreferenceMigrationTest` (10): the lazy px → sp migration of the global font size and its backup compatibility (issue #587, PR 1). A legacy px value migrates once and leaves the px key untouched; a stored sp value wins over the px key; out-of-range values clamp to the 0.5 sp grid; the setter clamps and stores; writing the px key drops the stored sp so the next read migrates again; backup export carries both keys and restore applies the new sp key, including a legacy-only backup. Both SharedPreferences keys are put back by `PrefGuard`.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/settings/SettingEnumRestoreTest.kt` — `SettingEnumRestoreTest` (6): the stored names and defaults of `ActionLogKey`, `DateTimeFormat`, `TimeFormatMode`, `DiaryMode` and `WeightChartMode`; settings restore, `Bundle` serialization and saved-state string lookup; the settings backup JSON round trip.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/BackupRestoreRoundTripTest.kt` — `BackupRestoreRoundTripTest` (5): the nine sections `generateRoomDataMap()` exports and its read-only behaviour; reading the device export back through the JSON steps of `importRoomData()`; a fixed legacy fixture read by field name for the nine models; the export-to-import JSON round trip of the nine models; the Room mappers. It never calls `importRoomData()`, which would replace the device's data.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/StoragePermissionRemovalTest.kt` — `StoragePermissionRemovalTest` (8): the manifest requests no storage permission; FileProvider serves postcard, attached photo and sketchpad files under the app data directory; no shared-storage root exists; app data directories are created, read, written and deleted without the storage permission; the location and notification permission helpers agree with the platform; `PostcardActivity` starts without the permission.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/testutil/PrefGuard.kt` — `PrefGuard` (0): a helper that puts one SharedPreferences key a test changed back to its original value, including a missing key. Not a test class.
 
-**`app/src/test` — 42 files, 438 tests**
+**`app/src/test` — 49 files, 486 tests**
 
 - `commons/utils` (2 files): `EasyDiaryUtilsTest.kt` (`EasyDiaryUtilsTest2` — search word index calculation), `JasyptUtilsTest.kt` (AES-GCM encryption, compatibility decryption of legacy jasypt ciphertext, rejection of a wrong PIN).
 - `data/local/mapper` (1): `TagWithCountMapperTest.kt` — mapping a tag row with its usage count.
-- `domain/model` (11): `AttachedPhotoCropTest.kt`, `CustomSymbolCacheTest.kt`, `CustomSymbolPhotoCropTest.kt`, `CustomSymbolTest.kt`, `DiaryEncryptionPolicyTest.kt`, `SketchHistoryTest.kt`, `SymbolStatisticsTest.kt`, `TagRulesTest.kt`, `TagStatisticsTest.kt`, `WeightStatisticsTest.kt`, `WritingTimeStatisticsTest.kt`.
-- `helper` (6): `AlarmBackupPasswordCipherTest.kt`, `GridItemDecorationDiaryMainTest.kt`, `KeyboardIncognitoHelperTest.kt`, `PhotoHighlightManagerTest.kt`, `ShakeDetectorTest.kt`, `ZipCentralDirectoryTest.kt`.
+- `data/repository` (1): `DiaryDeleteBatchesTest.kt` — how `DiaryRepositoryImpl.deleteDiariesByIds` splits the batches it sends to the data source under the SQLite limit of 999 bound variables per statement (dropping repeated ids and keeping the order of the rest; PR #624).
+- `domain/model` (12): `AttachedPhotoCropTest.kt`, `CustomSymbolCacheTest.kt`, `CustomSymbolPhotoCropTest.kt`, `CustomSymbolTest.kt`, `DiaryEncryptionPolicyTest.kt`, `PhotoUriTest.kt`, `SketchHistoryTest.kt`, `SymbolStatisticsTest.kt`, `TagRulesTest.kt`, `TagStatisticsTest.kt`, `WeightStatisticsTest.kt`, `WritingTimeStatisticsTest.kt`.
+- `helper` (8): `AlarmBackupPasswordCipherTest.kt`, `FontSizeSpMathTest.kt`, `GridItemDecorationDiaryMainTest.kt`, `KeyboardIncognitoHelperTest.kt`, `PhotoHighlightManagerTest.kt`, `ShakeDetectorTest.kt`, `TtfFontFilesTest.kt`, `ZipCentralDirectoryTest.kt`.
 - `presentation/dev/sample` (2): `SampleDiaryCatalogTest.kt`, `SamplePhotoPickerTest.kt` — `lab` sample diary catalogs and sample photo selection rules.
 - `presentation/statistics/components` (1): `WeightChartMathTest.kt` — weight chart axis and tick calculation.
-- `utils` (18): `ClickableLinkUtilsTest.kt`, `CustomSymbolBackupTest.kt`, `CustomSymbolImageFileTest.kt`, `DateUtilsTest.kt`, `DiaryAllDayTest.kt`, `DiaryAllDayTimeZoneTest.kt`, `DiaryBackupTagTest.kt`, `DiaryDraftAutoSaveTest.kt`, `DiaryLinkUtilsTest.kt`, `EditCursorUtilsTest.kt`, `ExternalBackupFolderTest.kt`, `GoogleCalendarUtilsTest.kt`, `OnThisDayUtilsTest.kt`, `PdfExportUtilsTest.kt`, `PhotoHighlightUtilsTest.kt`, `PostcardPhotoUtilsTest.kt`, `StreakUtilsTest.kt`, `StringTranslationTest.kt`.
+- `utils` (21): `ClickableLinkUtilsTest.kt`, `CustomSymbolBackupTest.kt`, `CustomSymbolImageFileTest.kt`, `DateUtilsTest.kt`, `DiaryAllDayTest.kt`, `DiaryAllDayTimeZoneTest.kt`, `DiaryBackupTagTest.kt`, `DiaryDDayBadgeTest.kt`, `DiaryDraftAutoSaveTest.kt`, `DiaryDraftEncryptionTest.kt`, `DiaryEditorDecryptionTest.kt`, `DiaryLinkUtilsTest.kt`, `EditCursorUtilsTest.kt`, `ExternalBackupFolderTest.kt`, `GoogleCalendarUtilsTest.kt`, `OnThisDayUtilsTest.kt`, `PdfExportUtilsTest.kt`, `PhotoHighlightUtilsTest.kt`, `PostcardPhotoUtilsTest.kt`, `StreakUtilsTest.kt`, `StringTranslationTest.kt`.
 - `views` (1): `FastScrollMathTest.kt` — fast scroll progress, thumb and section position calculation.
 
 ### 1.4 Mode criteria (`AUTO` · `PARTIAL` · `MANUAL`)
@@ -688,7 +690,7 @@ Full regression test cases by feature area. `AUTO`, `PARTIAL` and `MANUAL` follo
 
 ## 4. Phase 2 automation priority roadmap
 
-Today's `androidTest` is 8 classes and 36 tests (9 files including the `PrefGuard` helper): the app launch smoke test, font names, ZIP path safety and storage permission removal, plus the four priority 1 items (diary CRUD and the leave dialog, Room/Gson backup and restore round trips, string-stored enum restore, and the Markdown image loader) implemented as instrumentation tests in PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`). This section records what is implemented and what stays manual; section 4.2 lists the next candidates.
+Today's `androidTest` is 9 classes and 46 tests (10 files including the `PrefGuard` helper): the app launch smoke test, font names, ZIP path safety and storage permission removal, plus the four priority 1 items (diary CRUD and the leave dialog, Room/Gson backup and restore round trips, string-stored enum restore, and the Markdown image loader) implemented as instrumentation tests in PR #569 (`test/device-core-smoke-android-test`, `8e1473b14`). The font size sp migration test (`FontSizePreferenceMigrationTest`, 10 tests) was added in PR #588. This section records what is implemented and what stays manual; section 4.2 lists the next candidates.
 
 ### 4.1 Priority 1 `androidTest` suites implemented (PR #569)
 

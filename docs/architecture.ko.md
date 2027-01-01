@@ -4,7 +4,7 @@
 
 이 문서는 앱의 구조 — 소스셋과 플레이버, 패키지 배치, Jetpack Compose 컴포넌트, 그리고 현재의 XML 레이아웃 ↔ Compose 혼용 상태 — 의 정본(SSOT)입니다.
 
-- **기준:** `origin/develop`의 [`e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc`](https://github.com/hanjoongcho/aaf-easydiary/commit/e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc) (2026-12-22, PR #512 `feat/weather-vector-symbols-foss-gmsdev` 머지).
+- **기준:** `origin/develop`의 [`42020b0ec98066339f5504f1a77deea4f93bbd16`](https://github.com/hanjoongcho/aaf-easydiary/commit/42020b0ec98066339f5504f1a77deea4f93bbd16) (2027-01-01, PR #616–#625 문서 동기화 커밋).
 - **작성 방법:** 해당 커밋의 `app/src/{main,foss,gms,gmsProd,gmsDev,lab,dummy}/java` 전체 패키지 디렉터리와 `@Composable` 선언을 직접 스캔했고, 플레이버 구성은 `app/build.gradle.kts`와 매니페스트에서 확인했습니다. 수치는 클래스가 아니라 파일(`.kt`) 기준입니다.
 - **관련 문서:** [ADR-0002 — Room 및 Repository 계층](adr/0002-use-room-and-repository-pattern.ko.md), [모델 ERD](diagrams/models/erd.md), [데이터 계층 흐름](diagrams/helper/EasyDiaryDbHelper.ko.md), [빌드 가이드](build-guide.ko.md).
 
@@ -36,7 +36,7 @@ flowchart TB
     end
 
     subgraph SETS["app/src 아래 소스셋"]
-        main["main<br/>345 .kt — 공통 코드와 리소스"]
+        main["main<br/>358 .kt — 공통 코드와 리소스"]
         gms["gms<br/>12 .kt — Google Drive, 캘린더 동기화, 백업 서비스"]
         gmsProdSS["gmsProd<br/>2 .kt + res — 전체 심벌 범위"]
         gmsDevSS["gmsDev<br/>1 .kt + res — 날씨와 할 일 심벌"]
@@ -77,7 +77,7 @@ flowchart TB
 
 | 소스셋 | .kt 파일 | 내용 |
 | --- | --- | --- |
-| `main` | 345 | 공통 코드와 리소스: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`. `res/`에는 `res/layout`에 레이아웃 XML 95개(`res/layout-land`에 13개, XML 파일 전체 238개) |
+| `main` | 358 | 공통 코드와 리소스: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`. `res/`에는 `res/layout`에 레이아웃 XML 80개(`res/layout-land`에 12개, XML 파일 전체 221개) |
 | `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt`(설정 6페이지), `extensions/ActivityFoss.kt`(무동작 리뷰 흐름), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`. `res/`에는 저장소에 커밋된 `keys.xml`; 날씨 벡터는 `weatherCommon`에서 공유 |
 | `gms` | 12 | `activities/SettingsActivity.kt`(Google Drive 포함 7페이지), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`. 매니페스트에 서비스 4개를 추가 |
 | `gmsProd` | 2 | `commons/utils/FlavorUtils.kt`(전체 심벌 매핑), `helper/GmsProdSymbolItems.kt`(감정·일상·음식·여가·풍경·기호·국기 심벌 항목). `res/`에는 9갈래 심벌 297개(빈 레이블 11개 포함)와 빈 심벌 `0|선택안함`의 라벨을 담은 13개 로케일 `strings.xml`, `color_picker_circle.xml`, 대시보드 백업 페이지 레이아웃 2개. 플레이버별 `arrays_symbol.xml`은 저장소에서 완전히 제거됐습니다 |
@@ -129,28 +129,28 @@ flowchart TB
 
 ## 2. 패키지 구조
 
-소스 루트는 `me.blog.korn123.easydiary` 하나(`main`에 패키지 디렉터리 72개)이고, 플레이버 소스셋에만 있는 `me.blog.korn123.commons.utils`(`gmsProd`, `gmsDev`, `foss`에 `FlavorUtils.kt` 1개씩)가 더해집니다. 앱 소스셋 전체로는 패키지 디렉터리 90개, `.kt` 파일 370개(`main` 345개 + 플레이버 25개)입니다.
+소스 루트는 `me.blog.korn123.easydiary` 하나(`main`에 패키지 디렉터리 72개)이고, 플레이버 소스셋에만 있는 `me.blog.korn123.commons.utils`(`gmsProd`, `gmsDev`, `foss`에 `FlavorUtils.kt` 1개씩)와 `lab`의 `me.blog.korn123.easydiary.api`(`api.models` 2개, `api.services` 1개)가 더해집니다. 앱 소스셋 전체로는 패키지 디렉터리 75개, `.kt` 파일 384개(`main` 358개 + 플레이버 26개)입니다.
 
 | 패키지 | .kt 파일 | 역할 | 대표 클래스 / 엔트리포인트 |
 | --- | --- | --- | --- |
 | `me.blog.korn123.commons.utils` | 3 (플레이버 전용) | 플레이버별 심벌 매핑과 날씨 뷰 렌더링 | `FlavorUtils` (`gmsProd`, `gmsDev`, `foss`에 하나씩) |
 | `me.blog.korn123.easydiary.activities` | 20 | XML 기반·하이브리드 Activity, 런처 프리셋 하위 클래스, 설정 베이스 | `DiaryMainActivity` (`DiaryMainActivityEasyDiary` / `Dark` / `Green` / `Brown` / `Debug`), `DiaryReadingActivity`, `DiaryEditingActivity`, `DiaryWritingActivity`, `DashboardActivity`, `GalleryActivity`, `StatisticsActivity`, `CustomizationActivity`, `PostcardActivity`, `PostcardViewerActivity`, `BaseSettingsActivity`, `BaseSimpleActivity`, `EasyDiaryActivity`, `ToolbarControlBaseActivity`, `BaseDiaryEditingActivity` |
-| `me.blog.korn123.easydiary.adapters` | 22 | RecyclerView·ViewPager2 어댑터(일부 행은 `ComposeView` 호스팅) | `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DashboardChartPagerAdapter`, `DashboardRankPagerAdapter`, `DotIndicatorPager2Adapter`, `AlarmAdapter` |
+| `me.blog.korn123.easydiary.adapters` | 15 | RecyclerView·ViewPager2 어댑터(일부 행은 `ComposeView` 호스팅) | `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DashboardBackupPagerAdapter`, `DashboardChartPagerAdapter`, `DashboardRankPagerAdapter`, `DotIndicatorPager2Adapter` |
 | `me.blog.korn123.easydiary.chart` | 1 | 통계 화면 호스트의 베이스 클래스 | `ChartBase` |
-| `me.blog.korn123.easydiary.data` | 41 | 데이터 계층(아래 하위 패키지 표 참고) | `data/repository`, `data/local`, `data/remote`, `data/datasource` |
+| `me.blog.korn123.easydiary.data` | 42 | 데이터 계층(아래 하위 패키지 표 참고) | `data/repository`, `data/local`, `data/remote`, `data/datasource` |
 | `me.blog.korn123.easydiary.di` | 2 | Repository와 디스패처용 Hilt 모듈 | `RepositoryModule`, `CoroutineModule` |
-| `me.blog.korn123.easydiary.dialogs` | 5 | XML `AlertDialog` 스타일 다이얼로그 | `ColorPickerDialog`, `LineColorPickerDialog`, `ActionLogDialog`, `WhatsNewDialog`, `Release` |
-| `me.blog.korn123.easydiary.domain` | 27 | 도메인 계층(모델과 Repository 인터페이스) | `domain/model`, `domain/repository` |
+| `me.blog.korn123.easydiary.dialogs` | 4 | XML `AlertDialog` 스타일 다이얼로그 | `ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`, `Release` |
+| `me.blog.korn123.easydiary.domain` | 29 | 도메인 계층(모델과 Repository 인터페이스) | `domain/model`, `domain/repository` |
 | `me.blog.korn123.easydiary.enums` | 9 | 앱 전반에서 쓰는 열거형 | `DialogMode`, `DiaryMode`, `ExportOption`, `DateTimeFormat`, `Launcher`, `GridSpanMode` |
-| `me.blog.korn123.easydiary.extensions` | 25 | Android 타입용 Kotlin 확장 함수·프로퍼티 | `Context.kt`(Repository 접근자, `config`), `Activity.kt`, `Fragment.kt`, `Diary.kt`, `DiaryPdfExport.kt`, `TextView.kt`, `View.kt` |
-| `me.blog.korn123.easydiary.fragments` | 18 | 대시보드·설정 Fragment. 대부분 `ComposeView`를 품은 XML 껍데기 | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `SettingsLocalBackupFragment`, `SettingsScheduleFragment`, `SettingsAppInfoFragment`, `DDayFragment`, `DailySymbolFragment`, `PhotoHighlightFragment`, `DiaryFragment`, `WritingStreakFragment`, `SymbolBarChartFragment`, `TagHorizontalBarChartFragment`, `WeightLineChartFragment`, `WritingBarChartFragment` |
-| `me.blog.korn123.easydiary.helper` | 17 | 앱 전역 헬퍼, 설정, 상수, 압축 유틸 | `EasyDiaryApplication` (`@HiltAndroidApp`), `Config`, `Constants`, `ZipHelper`, `ZipCentralDirectory`, `PhotoHighlightManager`, `TransitionHelper`, `ShakeDetector` |
+| `me.blog.korn123.easydiary.extensions` | 26 | Android 타입용 Kotlin 확장 함수·프로퍼티 | `Context.kt`(Repository 접근자, `config`), `Activity.kt`, `Fragment.kt`, `Diary.kt`, `DiaryPdfExport.kt`, `TextView.kt`, `View.kt` |
+| `me.blog.korn123.easydiary.fragments` | 17 | 대시보드·설정 Fragment. 대부분 `ComposeView`를 품은 XML 껍데기 | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `SettingsLocalBackupFragment`, `SettingsScheduleFragment`, `SettingsAppInfoFragment`, `DDayFragment`, `DailySymbolFragment`, `PhotoHighlightFragment`, `DiaryFragment`, `WritingStreakFragment`, `SymbolBarChartFragment`, `TagHorizontalBarChartFragment`, `WeightLineChartFragment`, `WritingBarChartFragment` |
+| `me.blog.korn123.easydiary.helper` | 20 | 앱 전역 헬퍼, 설정, 상수, 압축 유틸 | `EasyDiaryApplication` (`@HiltAndroidApp`), `Config`, `Constants`, `ZipHelper`, `ZipCentralDirectory`, `PhotoHighlightManager`, `TransitionHelper`, `ShakeDetector`, `CommonSymbolItems`, `TtfFontFiles`, `FontSizeSpMath` |
 | `me.blog.korn123.easydiary.interfaces` | 1 | 콜백 인터페이스 | `LineColorPickerListener` |
-| `me.blog.korn123.easydiary.presentation` | 110 | 프레젠테이션 계층: Compose 화면·컴포넌트·테마·ViewModel(아래 참고) | `presentation/main`, `presentation/components`, `presentation/settings`, `presentation/statistics`, ... |
+| `me.blog.korn123.easydiary.presentation` | 124 | 프레젠테이션 계층: Compose 화면·컴포넌트·테마·ViewModel(아래 참고) | `presentation/main`, `presentation/components`, `presentation/settings`, `presentation/statistics`, ... |
 | `me.blog.korn123.easydiary.receivers` | 3 | 브로드캐스트 리시버 | `AlarmReceiver`, `BootCompletedReceiver`, `ExactAlarmPermissionReceiver` |
 | `me.blog.korn123.easydiary.services` | 2 | 알림 베이스와 홈 위젯 서비스 | `BaseNotificationService`, `DiaryMainWidgetService` |
-| `me.blog.korn123.easydiary.utils` | 19 | 날짜, PDF, 암호화, 사진, 작성 잔디 유틸 | `DateUtils`, `DiaryPdfExporter`, `JasyptUtils`, `BiometricUtils`, `PhotoHighlightUtils`, `StreakUtils`, `ExternalBackupFolder` |
-| `me.blog.korn123.easydiary.views` | 18 | 레거시 커스텀 XML 뷰 | `FastScrollRecyclerView`, `SketchpadView`, `ColorPickerSquare`, `FixedCardView`, `SymbolTabStrip`, `MyTextView` |
+| `me.blog.korn123.easydiary.utils` | 21 | 날짜, PDF, 암호화, 사진, 작성 잔디 유틸 | `DateUtils`, `DiaryPdfExporter`, `JasyptUtils`, `BiometricUtils`, `PhotoHighlightUtils`, `StreakUtils`, `ExternalBackupFolder` |
+| `me.blog.korn123.easydiary.views` | 17 | 레거시 커스텀 XML 뷰 | `FastScrollRecyclerView`, `SketchpadView`, `ColorPickerSquare`, `FixedCardView`, `SymbolTabStrip`, `MyTextView` |
 | `me.blog.korn123.easydiary.widgets` | 2 | `RemoteViews` 기반 홈 화면 위젯(Compose 아님) | `DiaryMainWidget`, `DiaryMainWidgetFactory` |
 | `me.blog.korn123.easydiary.workers` | 3 | 전체 백업·복구용 WorkManager 워커 | `FullBackupWorker`, `FullRecoveryWorker`, `BackupOperations` |
 
@@ -165,7 +165,7 @@ flowchart TB
 | `data.local.di` | 1 | `AppDatabase`와 DAO를 제공하는 Hilt 모듈 | `DatabaseModule` |
 | `data.local.entity` | 8 | Room 엔티티 | `DiaryEntity`, `PhotoUriEntity`, `AlarmEntity`, `ActionLogEntity`, `DDayEntity`, `TagEntity`, `DiaryTagCrossRefEntity`, `CustomSymbolEntity` |
 | `data.local.mapper` | 1 | 엔티티 ↔ 도메인 모델 매핑 | `RoomMapper` |
-| `data.local.relations` | 2 | Room 관계 조회 결과 | `DiaryWithPhotos`, `TagWithCountRow` |
+| `data.local.relations` | 3 | Room 관계 조회 결과 | `DiaryWithPhotos`, `TagWithCountRow`, `DiaryCalendarRow` |
 | `data.remote.datasource` | 4 | 원격 데이터 소스 스텁(빈 결과 반환) | `DiaryRemoteDataSourceImpl`, `AlarmRemoteDataSourceImpl`, `DDayRemoteDataSourceImpl`, `ActionLogRemoteDataSourceImpl` |
 | `data.remote.di` | 1 | 원격 스텁용 Hilt 바인딩 | `RemoteModule` |
 | `data.repository` | 6 | Repository 구현체 | `DiaryRepositoryImpl`, `AlarmRepositoryImpl`, `DDayRepositoryImpl`, `ActionLogRepositoryImpl`, `TagRepositoryImpl`, `CustomSymbolRepositoryImpl` |
@@ -174,7 +174,7 @@ flowchart TB
 
 | 패키지 | .kt 파일 | 역할 | 대표 클래스 |
 | --- | --- | --- | --- |
-| `domain.model` | 21 | 순수 Kotlin 도메인 모델 | `Diary`, `DiarySymbol`, `Tag`, `Alarm`, `DDay`, `CustomSymbol`, `ActionLog`, `WeightStatistics`, `WritingTimeStatistics`, `SymbolStatistics`, `TagStatistics`, `SketchStroke`, `SketchHistory`, `DiaryPdfSnapshot` |
+| `domain.model` | 23 | 순수 Kotlin 도메인 모델 | `Diary`, `DiarySymbol`, `Tag`, `Alarm`, `DDay`, `CustomSymbol`, `ActionLog`, `PhotoUri`, `AttachedPhotoCrop`, `CustomSymbolPhotoCrop`, `WeightStatistics`, `WritingTimeStatistics`, `SymbolStatistics`, `TagStatistics`, `SketchStroke`, `SketchHistory`, `DiaryPdfSnapshot` |
 | `domain.repository` | 6 | ViewModel에 주입되는 Repository 인터페이스 | `DiaryRepository`, `AlarmRepository`, `DDayRepository`, `ActionLogRepository`, `TagRepository`, `CustomSymbolRepository` |
 
 **프레젠테이션 계층 (`me.blog.korn123.easydiary.presentation.*`)**
@@ -184,12 +184,12 @@ flowchart TB
 | `presentation.alarm` | 1 | 설정 화면이 함께 쓰는 일정 ViewModel | `AlarmViewModel` |
 | `presentation.base` | 1 | Compose 전용 화면의 베이스 클래스 | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose 캘린더와 선택한 날짜 일기 목록 | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 11 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.components` | 12 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
 | `presentation.dday` | 2 | D-Day ViewModel과 Compose 편집 다이얼로그 | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | 대시보드 D-Day 카드 | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | 개발자 화면 베이스와 Compose 샘플 | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
 | `presentation.dev.components` | 4 | 개발자 화면 카드·검색·빌드 정보·액션 로그 다이얼로그 | `DevComponents.kt`, `DevSearchComponents.kt`, `DevBuildInfoComponents.kt`, `ActionLogDialog.kt` |
-| `presentation.dev.sample` | 2 | 샘플 일기 카탈로그와 시더 | `SampleDiaryCatalog`, `SampleDiarySeeder` |
+| `presentation.dev.sample` | 3 | 샘플 일기 카탈로그, 시더, 샘플 사진 선택기 | `SampleDiaryCatalog`, `SampleDiarySeeder`, `SamplePhotoPicker` |
 | `presentation.diary` | 3 | XML 화면이 함께 쓰는 일기 ViewModel | `DiaryViewModel`, `DiaryReadViewModel`, `LinkedDiaryViewModel` |
 | `presentation.fingerprintlock` | 2 | 지문 잠금 화면 호스트와 ViewModel | `FingerprintLockActivity`, `FingerprintLockViewModel` |
 | `presentation.fingerprintlock.components` | 1 | 지문 잠금 Compose 화면 | `FingerprintLockScreen.kt` |
@@ -197,16 +197,16 @@ flowchart TB
 | `presentation.gallery.components` | 1 | 갤러리 뷰어 Compose 화면 | `GalleryViewPagerScreen.kt` |
 | `presentation.main` | 2 | Compose로 이전한 메인 화면과 ViewModel | `DiaryMainActivity`, `DiaryMainViewModel` |
 | `presentation.main.components` | 8 | 메인 화면 Compose 컴포넌트(3.2 참고) | `MainBottomSheet`, `CompactLayout`, `MediumLayout`, `LegacyItemCard` |
-| `presentation.markdown` | 2 | 마크다운 뷰어 호스트와 ViewModel | `MarkDownViewerActivity`, `MarkDownViewModel` |
+| `presentation.markdown` | 4 | 마크다운 뷰어 호스트, ViewModel, 링크·앵커 해석 | `MarkDownViewerActivity`, `MarkDownViewModel`, `MarkdownAnchor`, `MarkdownLinkResolver` |
 | `presentation.markdown.components` | 1 | 마크다운 뷰어 Compose 화면 | `MarkDownViewerScreen.kt` |
 | `presentation.photoviewer` | 3 | 사진 페이저 호스트, ViewModel, extras | `PhotoViewPagerActivity`, `PhotoViewPagerViewModel`, `PhotoViewerExtras` |
-| `presentation.photoviewer.components` | 1 | 사진 페이저 Compose 화면 | `PhotoViewPagerScreen.kt` |
+| `presentation.photoviewer.components` | 2 | 사진 페이저 Compose 화면과 사진 자르기 다이얼로그 | `PhotoViewPagerScreen.kt`, `AttachedPhotoCropDialog.kt` |
 | `presentation.pinlock` | 2 | PIN 잠금 화면 호스트와 ViewModel | `PinLockActivity`, `PinLockViewModel` |
 | `presentation.pinlock.components` | 1 | PIN 잠금 Compose 화면 | `PinLockScreen.kt` |
 | `presentation.postcard` | 2 | 엽서 페이저 호스트와 ViewModel | `PostcardViewPagerActivity`, `PostcardViewPagerViewModel` |
 | `presentation.postcard.components` | 1 | 엽서 페이저 Compose 화면 | `PostcardViewPagerScreen.kt` |
 | `presentation.settings` | 2 | 빠른 설정 화면과 설정 ViewModel | `QuickSettingsActivity`, `SettingsViewModel` |
-| `presentation.settings.components` | 8 | 설정 카드 컴포넌트(3.4 참고) | `SimpleSettingCard.kt`, `SwitchSettingCard.kt`, `AlarmSettingCard.kt` |
+| `presentation.settings.components` | 13 | 설정 카드 컴포넌트와 Compose로 이전한 설정 다이얼로그(3.4 참고) | `SimpleSettingCard.kt`, `SwitchSettingCard.kt`, `AlarmSettingCard.kt`, `BackupPasswordDialogs.kt`, `OptionItemDialog.kt` |
 | `presentation.sketchpad` | 2 | 스케치패드 호스트와 ViewModel | `SketchpadActivity`, `SketchpadViewModel` |
 | `presentation.sketchpad.components` | 1 | 스케치패드 Compose 화면 | `SketchpadScreen.kt` |
 | `presentation.statistics` | 5 | 차트 껍데기와 차트 ViewModel | `ChartCardShell`, `SymbolChartViewModel`, `TagTopTenChartViewModel`, `WeightChartViewModel`, `WritingChartViewModel` |
@@ -214,7 +214,7 @@ flowchart TB
 | `presentation.streak` | 1 | 작성 잔디 ViewModel | `WritingStreakViewModel` |
 | `presentation.streak.components` | 1 | 작성 잔디 카드 | `WritingStreakCard.kt` |
 | `presentation.symbol` | 5 | 심벌 선택기·커스텀 심벌 편집기 호스트와 ViewModel | `SymbolFilterPickerActivity`, `SymbolFilterPickerViewModel`, `CustomSymbolEditorActivity`, `CustomSymbolEditorViewModel`, `SymbolCategories` |
-| `presentation.symbol.components` | 2 | 심벌 선택기와 커스텀 심벌 편집기 화면 | `SymbolFilterPickerScreen.kt`, `CustomSymbolEditorScreen.kt` |
+| `presentation.symbol.components` | 3 | 심벌 선택기, 커스텀 심벌 편집기 화면과 자르기 다이얼로그 | `SymbolFilterPickerScreen.kt`, `CustomSymbolEditorScreen.kt`, `CustomSymbolCropDialog.kt` |
 | `presentation.tag` | 2 | 태그 선택기 호스트와 ViewModel | `TagPickerActivity`, `TagPickerViewModel` |
 | `presentation.tag.components` | 1 | 태그 선택기 Compose 화면 | `TagPickerScreen.kt` |
 | `presentation.tagmanagement` | 2 | 태그 관리자 호스트와 ViewModel | `TagManagementActivity`, `TagManagementViewModel` |
@@ -282,17 +282,17 @@ flowchart LR
 
 ## 3. Jetpack Compose 컴포넌트
 
-`@Composable` 함수를 선언한 파일은 59개(`main` 58개 + `gms` 1개: GMS `DevActivity.kt`의 `GoogleMobileService`)이고, `@Composable` 함수는 모두 194개입니다. `foss` `DevActivity.kt`는 `setContent` 블록에서 공용 컴포넌트를 쓰지만 자체 Composable은 선언하지 않습니다. 아래 표는 각 파일이 선언한 Composable을 `@Preview` 함수까지 포함해 모두 적었습니다.
+`@Composable` 함수를 선언한 파일은 71개(`main` 70개 + `gms` 1개: GMS `DevActivity.kt`의 `GoogleMobileService`)이고, `@Composable` 함수는 모두 219개입니다. `foss` `DevActivity.kt`는 `setContent` 블록에서 공용 컴포넌트를 쓰지만 자체 Composable은 선언하지 않습니다. 아래 표는 각 파일이 선언한 Composable을 `@Preview` 함수까지 포함해 모두 적었습니다.
 
 | 카테고리 | 파일 | @Composable 함수 | 패키지 |
 | --- | --- | --- | --- |
-| 3.1 테마와 공통 UI | 11 | 22 | `presentation/theme`, `presentation/components` |
+| 3.1 테마와 공통 UI | 13 | 24 | `presentation/theme`, `presentation/components` |
 | 3.2 메인 화면 | 8 | 12 | `presentation/main/components` |
-| 3.3 D-Day와 작성 잔디 카드 | 4 | 16 | `presentation/dday/components`, `presentation/streak/components` |
-| 3.4 설정 | 9 | 17 | `presentation/settings`, `presentation/settings/components` |
-| 3.5 개발자 모드 | 5 | 23 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
-| 3.6 기타 Compose 화면과 차트 | 22 | 104 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
-| **합계** | **59** | **194** | `main` 58개, `gms` 1개 |
+| 3.3 D-Day와 작성 잔디 카드 | 5 | 17 | `presentation/dday`, `presentation/dday/components`, `presentation/streak/components` |
+| 3.4 설정 | 14 | 27 | `presentation/settings`, `presentation/settings/components` |
+| 3.5 개발자 모드 | 7 | 27 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
+| 3.6 기타 Compose 화면과 차트 | 24 | 112 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
+| **합계** | **71** | **219** | `main` 70개, `gms` 1개 |
 
 ### 3.1 테마와 공통 UI
 
@@ -302,10 +302,12 @@ flowchart LR
 | `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — 뒤로가기 또는 닫기 아이콘이 있는 앱 스타일 상단 앱 바 | Compose 화면(`MarkDownViewerScreen`, 갤러리·사진·엽서 뷰어, 타임라인 등) |
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — 테마를 따르는 텍스트·정사각·원형·심벌 아이콘 버튼 | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — 내비게이션 바와 IME 패딩을 더하는 우측 정렬 행 | `MainBottomSheet` |
-| `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — 레거시 XML 알림 다이얼로그 모양으로 그린 Compose 다이얼로그 | `TagFilterAllDialog`, `MainOptionDialog`, `SketchpadScreen`, `WritingStreakCard`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `TagManagementScreen`, `TreeComponent` |
+| `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — 레거시 XML 알림 다이얼로그 모양으로 그린 Compose 다이얼로그 | `TagFilterAllDialog`, `MainOptionDialog`, `TagManagementScreen`, `TreeComponent`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `SketchpadScreen`, `WritingStreakCard`, `DashboardDayChoiceDialog`와 설정·D-Day·크롭 Compose 다이얼로그 |
+| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — 모든 Compose 화면이 공유하는 한 줄 외곽선 입력란. 최소 48dp(플로팅 라벨이 있으면 56dp)이고 입력 글자와 플레이스홀더가 `SimpleText`처럼 전역 글자 크기(sp)·글꼴·줄간격 설정을 따름(PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents`, `DevSearchComponents` |
+| `EasyDiaryTextField.kt` | `presentation.components` | `EasyDiaryTextField` — Compose로 이전한 다이얼로그(이슈 #599 Phase 2)가 쓰는 밑줄 입력란. XML 다이얼로그의 `MyEditText`를 대신하며 글자·힌트·캐럿이 같은 설정을 따름 | `DDayDialog`, `BackupPasswordDialogs` |
 | `FastScroll.kt` | `presentation.components` | `FastScroll` — 레이지 리스트용 드래그 가능한 스크롤 막대 | `CompactLayout`, `MediumLayout`, `TreeComponent`, `DevComponents`, `Demo1Activity` |
 | `LoadingScreen.kt` | `presentation.components` | `LoadingScreen` — 표시 중에는 Activity 방향을 고정하는 차단형 로딩 오버레이 | XML 오버레이 `partial_compose_loading_screen.xml`(`DiaryMainActivity`, `DiaryReadingActivity`, `DashboardActivity`), `DevActivity`, `SelfDevelopmentRepoActivity`, `TimelineScreen`, `TreeTimelineActivity` |
-| `SimpleText.kt` | `presentation.components` | `SimpleText`(텍스트·`AnnotatedString` 두 오버로드) — 저장된 글자 크기, 줄 간격, 글꼴을 따르는 텍스트 | 대부분의 Compose 컴포넌트 |
+| `SimpleText.kt` | `presentation.components` | `SimpleText`(텍스트·`AnnotatedString` 두 오버로드) — 저장된 글자 크기(sp), 줄 간격, 글꼴을 따르는 텍스트 | 대부분의 Compose 컴포넌트 |
 | `TagChip.kt` | `presentation.components` | `TagChip`, `TagFilterBar`, `TagFilterAllChip`, `TagChipPreview` — 태그 칩과 가로 스크롤 태그 필터 줄 | `MainBottomSheet`, `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DiaryReadingActivity`, `LegacyItemCard`, `TagManagementScreen`, `TagFilterAllDialog` |
 | `TagFilterAllDialog.kt` | `presentation.components` | `TagFilterAllDialog`, `TagFilterAllDialogPreview` — 필터 줄의 모든 태그를 한 번에 보여 주는 다이얼로그 | `MainBottomSheet` |
 | `ZoomableImage.kt` | `presentation.components` | `ZoomableImage` — 핀치 줌, 이동, 더블 탭 줌을 지원하는 비트맵 뷰어 | `GalleryViewPagerScreen`, `PhotoViewPagerScreen`, `PostcardViewPagerScreen` |
@@ -327,6 +329,7 @@ flowchart LR
 
 | 파일 | 패키지 | Composable과 역할 | 사용처 / 비고 |
 | --- | --- | --- | --- |
+| `DDayDialog.kt` | `presentation.dday` | `DDayDialog` — D-Day 카드가 여는 추가·편집 다이얼로그. 이름·대상 날짜·남은 일수와 저장된 D-Day의 삭제 버튼을 담고 날짜·시간은 플랫폼 선택기를 연다(이슈 #599 Phase 2, `dialog_dday.xml` 대체) | `DDayFragment` |
 | `DDaySection.kt` | `presentation.dday.components` | `DDaySection`, `DdayHorizontalList` — 대시보드의 D-Day 카드를 줄바꿈형 또는 가로형으로 표시 | `DDayFragment` |
 | `DDayCardFlow.kt` | `presentation.dday.components` | `DdayCardFlow`, `DdayExpandToggle` — D-Day 카드를 최대 4줄로 묶고 전체 보기/접기를 제공하는 줄바꿈 레이아웃 | `DDaySection`, `DDayCard` |
 | `DDayCard.kt` | `presentation.dday.components` | `DdayCard`, `DdayAddLabel`, `DdayContent`, `DdayStatusBadge` — D-Day 카드 하나, 새 D-Day 카드, 상태 배지 | `DDaySection` |
@@ -341,10 +344,15 @@ flowchart LR
 | `SwitchSettingCard.kt` | `presentation.settings.components` | `SwitchCard`, `SwitchCardWithImage`, `SwitchCardTodo` — 스위치 설정 카드 | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `QuickSettingsActivity`, `DevComponents` |
 | `RadioSettingCard.kt` | `presentation.settings.components` | `RadioGroupCard` — 라디오 그룹 설정 카드 | `SettingsBasicFragment` |
 | `FontSettingCard.kt` | `presentation.settings.components` | `ScrollableCard`, `LineSpacing`, `FontSize` — 글꼴·표시 슬라이더 | `SettingsFontFragment`, `DevComponents`(`ScrollableCard`) |
-| `AlarmSettingCard.kt` | `presentation.settings.components` | `AlarmCard` — 일정 카드 하나 | `SettingsScheduleFragment`, `AlarmAdapter`(`item_alarm.xml` ComposeView), `DevComponents` |
+| `AlarmSettingCard.kt` | `presentation.settings.components` | `AlarmCard` — 일정 카드 하나 | `SettingsScheduleFragment`, `DevComponents` |
 | `AlarmPermissionWarningCard.kt` | `presentation.settings.components` | `AlarmPermissionWarningCard` — 알림 또는 정확한 알람 권한이 없을 때의 경고 카드 | `SettingsScheduleFragment` |
 | `SymbolSettingCard.kt` | `presentation.settings.components` | `SymbolCard` — 심벌 미리보기 카드 | `DevComponents` |
 | `SettingsBottomSpacer.kt` | `presentation.settings.components` | `SettingsBottomSpacer` — 설정 스크롤용 하단 여백 | 설정 Fragment, `SettingsGMSBackupFragment`, `CustomSymbolEditorScreen`, `TagManagementScreen` |
+| `BackupPasswordDialogs.kt` | `presentation.settings.components` | `BackupPasswordDialog`, `RecoveryPasswordDialog`, `PasswordFieldRow` — 선택적 ZIP 비밀번호를 두 번 입력받는 백업 다이얼로그와 복구 다이얼로그의 비밀번호 입력(이슈 #599 Phase 2, `dialog_backup_password.xml`·`dialog_recovery_password.xml` 대체) | `SettingsLocalBackupFragment`, `SettingsGMSBackupFragment` |
+| `DeleteRealmFilesDialog.kt` | `presentation.settings.components` | `DeleteRealmFilesDialog` — 체크박스로 데이터베이스 백업 파일을 골라 지우는 다이얼로그와 재확인 경고(이슈 #599 Phase 2, `dialog_delete_realm_files.xml`·`item_simple_checkbox.xml` 대체) | `SettingsLocalBackupFragment` |
+| `FontSettingDialog.kt` | `presentation.settings.components` | `FontSettingDialog`, `FontSettingRow` — 앱 글꼴과 사용자가 추가한 TTF 목록에서 글꼴을 고르는 다이얼로그(이슈 #599 Phase 2, `dialog_fonts.xml` 대체) | `SettingsFontFragment` |
+| `OptionItemDialog.kt` | `presentation.settings.components` | `OptionItemDialog`, `OptionItemRow` — 목록에서 값 하나를 고르는 단일 선택 다이얼로그(이슈 #599 Phase 2, `dialog_option_item.xml`·`item_check_label.xml` 모양의 Compose 구현) | `SettingsBasicFragment`, `FontSettingDialog` |
+| `RealmFilesDialog.kt` | `presentation.settings.components` | `RealmFilesDialog`, `RealmFileRow` — 복원할 데이터베이스 백업 파일을 고르는 다이얼로그(이슈 #599 Phase 2, `dialog_realm_files.xml`·`item_realm_file.xml` 대체) | `SettingsLocalBackupFragment`, `SettingsGMSBackupFragment` |
 
 ### 3.5 개발자 모드
 
@@ -362,16 +370,18 @@ flowchart LR
 
 | 파일 | 패키지 | Composable과 역할 | 사용처 / 비고 |
 | --- | --- | --- | --- |
-| `CalendarContent.kt` | `presentation.calendar` | `navigationBottomPadding`, `CalendarScreen`, `CalendarContent`, `SelectedDateEventsSection`, `DaysOfWeekTitle`, `MonthHeader`, `DayContent` — 월 캘린더, 재사용 가능한 캘린더 본문, 선택한 날짜의 일기 목록 | `CalendarActivity`(`CalendarScreen`), `DailySymbolFragment`(`CalendarContent`), `SelectedDateEventsActivity`(`SelectedDateEventsSection`) |
+| `CalendarContent.kt` | `presentation.calendar` | `navigationBottomPadding`, `CalendarScreen`, `CalendarContent`, `DashboardDayChoiceDialog`, `SelectedDateEventsSection`, `DaysOfWeekTitle`, `MonthHeader`, `DayContent` — 월 캘린더, 재사용 가능한 캘린더 본문, 선택한 날짜의 일기 목록 | `CalendarActivity`(`CalendarScreen`), `DailySymbolFragment`(`CalendarContent`), `SelectedDateEventsActivity`(`SelectedDateEventsSection`) |
 | `SelectedDateEventsActivity.kt` | `presentation.calendar` | `SelectedDateEventsScreen` — 선택한 캘린더 날짜의 일기 목록 | `SelectedDateEventsActivity` |
 | `FingerprintLockScreen.kt` | `presentation.fingerprintlock.components` | `FingerprintLockScreen`, `FingerprintLockScreenUnlockPreview`, `FingerprintLockScreenSettingPreview` — 지문 잠금·설정 화면 | `FingerprintLockActivity` |
 | `PinLockScreen.kt` | `presentation.pinlock.components` | `PinLockScreen`, `LauncherInfoMessage`, `PinBoxesRow`, `KeypadGrid`, `KeypadRow`, `KeypadBottomRow`, `KeypadButton`, `PinLockScreenPortraitPreview`, `PinLockScreenLandscapePreview` — 6자리 PIN 화면과 키패드 | `PinLockActivity` |
-| `GalleryViewPagerScreen.kt` | `presentation.gallery.components` | `GalleryViewPagerScreen`, `GalleryViewPagerScreenPreview` — `ZoomableImage`를 쓰는 페이징 갤러리 뷰어 | `GalleryViewPagerActivity` |
+| `GalleryViewPagerScreen.kt` | `presentation.gallery.components` | `GalleryViewPagerScreen`, `GalleryViewPagerLoading`, `GalleryViewPagerContent`, `GalleryViewPagerScreenPreview` — `ZoomableImage`를 쓰는 페이징 갤러리 뷰어 | `GalleryViewPagerActivity` |
 | `PhotoViewPagerScreen.kt` | `presentation.photoviewer.components` | `PhotoViewPagerScreen`, `PhotoViewPagerScreenPreview` — `ZoomableImage`를 쓰는 전체 화면 사진 페이저 | `PhotoViewPagerActivity` |
+| `AttachedPhotoCropDialog.kt` | `presentation.photoviewer.components` | `AttachedPhotoCropDialog`, `CropCanvas` — 첨부 사진의 전체 화면 자르기 편집기. `자유`·`1:1`·`4:3`·`16:9`과 90° 회전을 제공하고, 화면의 자르기 상자는 저장할 때 쓰는 `AttachedPhotoCrop` 규칙과 같은 값을 계산함 | `PhotoViewPagerScreen` |
 | `PostcardViewPagerScreen.kt` | `presentation.postcard.components` | `PostcardViewPagerScreen`, `PostcardViewPagerScreenPreview` — `ZoomableImage`를 쓰는 엽서 페이지 뷰어 | `PostcardViewPagerActivity` |
 | `MarkDownViewerScreen.kt` | `presentation.markdown.components` | `MarkDownViewerScreen`, `MarkDownViewerScreenPreview` — FAQ, 라이선스, 릴리스 노트에 쓰는 Markdown(Markwon) 뷰어 | `MarkDownViewerActivity` |
 | `SketchpadScreen.kt` | `presentation.sketchpad.components` | `SketchpadScreen`, `SketchpadToolbar`, `SketchColorPalette`, `SketchStrokeWidthSelector`, `SketchEraserToggle`, `SketchHistoryActions`, `SketchpadToolbarPreview` — 내장 스케치패드(이슈 #260) | `SketchpadActivity` |
 | `CustomSymbolEditorScreen.kt` | `presentation.symbol.components` | `CustomSymbolEditorScreen`, `DeleteConfirmDialog`, `CustomSymbolEditorScreenPreview` — 커스텀 심벌 추가·편집(이슈 #352) | `CustomSymbolEditorActivity` |
+| `CustomSymbolCropDialog.kt` | `presentation.symbol.components` | `CustomSymbolCropDialog`, `CustomSymbolCropViewport` — 커스텀 심벌로 저장할 사진의 1:1 정사각형을 고르는 다이얼로그. 한 손가락 끌기와 1x–4x 핀치 확대를 지원함(이슈 #352) | `CustomSymbolEditorScreen` |
 | `SymbolFilterPickerScreen.kt` | `presentation.symbol.components` | `SymbolFilterPickerScreen`, `SelectedSymbolItem` — 심벌 선택기 | `SymbolFilterPickerActivity` |
 | `TagPickerScreen.kt` | `presentation.tag.components` | `TagPickerScreen`, `TagRow`, `CreateTagRow`, `TagPickerScreenPreview` — 일기의 태그 선택·생성(이슈 #270) | `TagPickerActivity` |
 | `TagManagementScreen.kt` | `presentation.tagmanagement.components` | `TagManagementScreen`, `AddTagRow`, `TagRow`, `EditTagRow`, `TagManagementScreenPreview` — 태그 관리자(이슈 #270) | `TagManagementActivity`(`SettingsBasicFragment`에서 진입) |
@@ -379,7 +389,7 @@ flowchart LR
 | `TimelineFilterPanel.kt` | `presentation.timeline.components` | `TimelineFilterPanel`, `StartDateInput`, `EndDateInput`, `SearchQueryInput`, `DiarySymbolInput`, `ActionButtons`, `TimelineFilterPanelPreview` — 날짜·검색어·심벌 필터 패널 | `TimelineScreen` |
 | `TimelineItemCard.kt` | `presentation.timeline.components` | `TimelineItemCard` — 타임라인의 일기 카드 하나 | `TimelineScreen` |
 | `TreeTimelineActivity.kt` | `presentation.tree` | `TreeTimeline`, `TreeTimelineContent` — 일기 연결 트리 타임라인 화면 | `TreeTimelineActivity` |
-| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar` — 트리 뷰, 툴바, 옵션 다이얼로그 | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
+| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — 트리 뷰, 툴바, 옵션 다이얼로그와 `lab` 폴더 동기화 결과 요약 다이얼로그 | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
 | `WritingTimeChart.kt` | `presentation.statistics.components` | `WritingTimeChart`, `WritingTimeChartBody`, `WritingTimeTallChart`, `WritingSegmentSummary`, `WritingSegmentCell`, `WritingTimeSummaryBar`, `WritingTimeSeries`, `segmentLabel`, `WritingTimeChartDashboardPreview`, `WritingTimeChartPreview`, `WritingTimeChartLandscapePreview` — 대시보드와 통계 화면이 함께 쓰는 24시간 작성시간 차트 | `WritingBarChartFragment`, `DashboardChartPagerAdapter` |
 | `SymbolUsageChart.kt` | `presentation.statistics.components` | `SymbolUsageChart`, `SymbolRanking`, `SymbolSummary`, `SymbolUsageRow`, `SymbolUsageBar`, `SymbolUsageChartDashboardPreview`, `SymbolUsageChartPreview` — 심벌 전체 통계 행 | `SymbolBarChartFragment`, `DashboardChartPagerAdapter` |
 | `TagTopTenChart.kt` | `presentation.statistics.components` | `TagTopTenChart`, `TagChartBody`, `BalancedVerticalChart`, `TagRing`, `TagRingCenter`, `TagLegend`, `TagLegendRow`, `CompactTagLegend`, `ChartLegendTagChip`, `TagTopTenChartDashboardPreview`, `TagTopTenChartPreview`, `TagTopTenChartWidePreview` — 태그 TOP 10 링과 범례 | `TagHorizontalBarChartFragment`, `DashboardChartPagerAdapter` |
@@ -471,7 +481,7 @@ flowchart TB
 
 ## 4. XML과 Compose 혼용 현황
 
-`GEMINI.md`는 새 UI를 모두 Compose로 쓰도록 하고 기존 XML 레이아웃은 이전하기 전까지 유지하도록 하므로 앱은 두 방식을 섞어 씁니다. `res/layout`과 `res/layout-land` 아래 레이아웃 XML 29개가 `ComposeView`를 품고 있으며, 아래 표는 매니페스트에 등록된 Activity별 현황입니다.
+`GEMINI.md`는 새 UI를 모두 Compose로 쓰도록 하고 기존 XML 레이아웃은 이전하기 전까지 유지하도록 하므로 앱은 두 방식을 섞어 씁니다. `res/layout`과 `res/layout-land` 아래 레이아웃 XML 28개가 `ComposeView`를 품고 있으며, 아래 표는 매니페스트에 등록된 Activity별 현황입니다.
 
 | Activity | 매니페스트 이름 | 방식 | Compose 내용 / 비고 |
 | --- | --- | --- | --- |
@@ -510,8 +520,8 @@ flowchart TB
 
 | 레이아웃 / 위치 | Compose 내용 | 호스트 |
 | --- | --- | --- |
-| `item_alarm.xml` | `AlarmCard` | `AlarmAdapter`(일정 목록 행) |
 | `item_diary_main.xml` | 일기 카드마다 `TagChip` 줄 | `DiaryMainItemAdapter` |
+| `item_diary_main_mig.xml` | 일기 카드마다 `TagChip` 줄 | `LegacyItemCard`(`presentation.main.DiaryMainActivity`) |
 | `item_diary_dashboard.xml` | 일기 카드마다 `TagChip` 줄 | `DiaryDashboardItemAdapter` |
 | `partial_compose_loading_screen.xml` | `LoadingScreen` | `activity_diary_main.xml`, `activity_diary_reading.xml`, `activity_dashboard.xml`에서 include |
 | `activity_diary_main.xml` / `layout-land/activity_diary_main.xml` | `MainBottomSheet` 또는 `CollapsedBottomSheetButton` | `activities.DiaryMainActivity` |
@@ -521,7 +531,7 @@ flowchart TB
 | `fragment_settings_*.xml`, `fragment_settings_backup_gms.xml` | 설정 카드 | `Settings*Fragment` |
 | `fragment_dday.xml`, `fragment_daily_symbol.xml`, `fragment_diary_read.xml`, `fragment_writing_streak.xml`, `fragment_*chart.xml`, `activity_base_dev.xml` | 위 화면들의 내용 | 대시보드·통계·개발자 Fragment |
 
-**Compose가 아닌 곳:** `widgets/`(`DiaryMainWidget`, `DiaryMainWidgetFactory`)는 `RemoteViews` 홈 화면 위젯이고, `dialogs/`(`ActionLogDialog`, `ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`)는 XML `AlertDialog` / `BottomSheetDialog` 래퍼이며, `views/`(18개 파일)는 레거시 커스텀 XML 뷰이고, `adapters/`는 XML RecyclerView / ViewPager2 어댑터입니다(위에서 적은 일부 행만 `ComposeView`를 호스팅).
+**Compose가 아닌 곳:** `widgets/`(`DiaryMainWidget`, `DiaryMainWidgetFactory`)는 `RemoteViews` 홈 화면 위젯이고, `dialogs/`(`ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`, `Release`)는 XML `AlertDialog` / `BottomSheetDialog` 래퍼이며, `views/`(17개 파일)는 레거시 커스텀 XML 뷰이고, `adapters/`는 XML RecyclerView / ViewPager2 어댑터입니다(위에서 적은 일부 행만 `ComposeView`를 호스팅).
 
 ## 5. 스캔 수치와 검증
 
@@ -530,14 +540,14 @@ flowchart TB
 | 항목 | 수치 |
 | --- | --- |
 | 스캔한 앱 소스셋 | 8개(`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`, `weatherCommon` — res 전용으로 `.kt` 없음) |
-| 앱 소스셋 전체 패키지 디렉터리 / `.kt` 파일 | 90 / 370 |
+| 앱 소스셋 전체 패키지 디렉터리 / `.kt` 파일 | 75 / 384 |
 | 공유 날씨 벡터(`weatherCommon`) | 15 |
-| `main` 패키지 디렉터리 / `.kt` 파일 | 72 / 345 |
-| 플레이버 `.kt` 파일 | 25 (`foss` 6, `gms` 12, `gmsProd` 1, `gmsDev` 1, `lab` 4, `dummy` 1) |
-| 단위 테스트 / 계측 테스트 파일(위 표에는 미포함) | 38 (`test`) / 4 (`androidTest`) |
-| `@Composable` 파일 | 59 (`main` 58 + `gms` 1) |
-| `@Composable` 함수 | 194 |
-| `ComposeView`를 품은 레이아웃 XML | 29 (`layout-land` 변형 포함) |
+| `main` 패키지 디렉터리 / `.kt` 파일 | 72 / 358 |
+| 플레이버 `.kt` 파일 | 26 (`foss` 6, `gms` 12, `gmsProd` 2, `gmsDev` 1, `lab` 4, `dummy` 1) |
+| 단위 테스트 / 계측 테스트 파일(위 표에는 미포함) | 49 (`test`) / 10 (`androidTest`) |
+| `@Composable` 파일 | 71 (`main` 70 + `gms` 1) |
+| `@Composable` 함수 | 219 |
+| `ComposeView`를 품은 레이아웃 XML | 28 (`layout-land` 변형 포함) |
 | Room 스키마 버전 / 엔티티 | 11 / 8 |
 
 이 문서를 위해 한 정적 검토: 모든 표의 행을 기준 커밋의 파일과 대조했고, 모든 `@Composable` 이름은 소스 선언에서 추출했으며, Mermaid 블록은 괄호 균형과 따옴표 라벨을 점검했고, 영문판과 한국어판의 섹션·표·다이어그램 구조가 같은지 확인했습니다.

@@ -4,7 +4,7 @@
 
 This document is the source of truth (SSOT) for how the app is put together: its source sets and flavors, package layout, Jetpack Compose components and the present split between XML layouts and Compose.
 
-- **Baseline:** `origin/develop` at [`e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc`](https://github.com/hanjoongcho/aaf-easydiary/commit/e5717fa2d08acb2b6f2ae52d5d6dbe7f552989cc) (2026-12-22, merge of PR #512 `feat/weather-vector-symbols-foss-gmsdev`).
+- **Baseline:** `origin/develop` at [`42020b0ec98066339f5504f1a77deea4f93bbd16`](https://github.com/hanjoongcho/aaf-easydiary/commit/42020b0ec98066339f5504f1a77deea4f93bbd16) (2027-01-01, PR #616–#625 documentation sync commit).
 - **How it was compiled:** every package directory and every `@Composable` declaration under `app/src/{main,foss,gms,gmsProd,gmsDev,lab,dummy}/java` was scanned from that commit; flavor wiring comes from `app/build.gradle.kts` and the manifests. Counts are of files (`.kt`), not classes.
 - **Related documents:** [ADR-0002 — Room and Repository layer](adr/0002-use-room-and-repository-pattern.en.md), [Model ERD](diagrams/models/erd.md), [Data layer flow (Korean)](diagrams/helper/EasyDiaryDbHelper.ko.md), [Build guide](build-guide.en.md).
 
@@ -36,7 +36,7 @@ flowchart TB
     end
 
     subgraph SETS["Source sets under app/src"]
-        main["main<br/>345 .kt — shared code and resources"]
+        main["main<br/>358 .kt — shared code and resources"]
         gms["gms<br/>12 .kt — Google Drive, calendar sync, backup services"]
         gmsProdSS["gmsProd<br/>2 .kt + res — full symbol scope"]
         gmsDevSS["gmsDev<br/>1 .kt + res — weather and task symbols"]
@@ -77,7 +77,7 @@ flowchart TB
 
 | Source set | .kt files | Contents |
 | --- | --- | --- |
-| `main` | 345 | Shared code and resources: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`; `res/` holds 95 layout XML files in `res/layout` (13 more in `res/layout-land`; 238 XML files in total) |
+| `main` | 358 | Shared code and resources: `activities`, `fragments`, `presentation/**`, `data/**`, `domain/**`, `helper`, `utils`, `extensions`, `views`, `adapters`, `dialogs`, `widgets`, `services`, `receivers`, `workers`, `enums`, `interfaces`, `chart`, `di`; `res/` holds 80 layout XML files in `res/layout` (12 more in `res/layout-land`; 221 XML files in total) |
 | `foss` | 6 | `commons/utils/FlavorUtils.kt`, `activities/SettingsActivity.kt` (6 settings pages), `extensions/ActivityFoss.kt` (no-op review flow), `helper/AlarmWorkExecutor.kt`, `presentation/dev/DevActivity.kt`, `services/NotificationService.kt`; `res/` has the committed `keys.xml`; its weather vectors are shared from `weatherCommon` |
 | `gms` | 12 | `activities/SettingsActivity.kt` (7 pages, including Google Drive), `extensions/ActivityGms.kt`, `fragments/SettingsGMSBackupFragment.kt`, `helper/AlarmWorkExecutor.kt`, `helper/DriveServiceHelper.kt`, `helper/GoogleAuthManager.kt`, `presentation/dev/DevActivity.kt`, `services/BackupPhotoService.kt`, `services/CalendarSyncService.kt`, `services/FullBackupService.kt`, `services/RecoverPhotoService.kt`, `services/NotificationService.kt`; adds four services to the manifest |
 | `gmsProd` | 2 | `commons/utils/FlavorUtils.kt` (full symbol mapping) and `helper/GmsProdSymbolItems.kt` (the Emotion, Daily, Food, Leisure, Landscape, Symbol and Flag symbol items); `res/` has `strings.xml` for 13 locales (the labels of all nine categories — 297 symbols, 11 of them with an empty label — plus the empty `0|Not selected` symbol), `color_picker_circle.xml` and two dashboard backup page layouts. The per-flavor `arrays_symbol.xml` files are gone from the repository |
@@ -129,28 +129,28 @@ flowchart TB
 
 ## 2. Package Structure
 
-The app has a single source root, `me.blog.korn123.easydiary` (72 package directories in `main`), plus `me.blog.korn123.commons.utils` that exists only in the flavor source sets (`gmsProd`, `gmsDev`, `foss` — one `FlavorUtils.kt` each). Across all app source sets there are 90 package directories and 370 `.kt` files (345 in `main`, 25 in flavors).
+The app has a single source root, `me.blog.korn123.easydiary` (72 package directories in `main`), plus `me.blog.korn123.commons.utils` that exists only in the flavor source sets (`gmsProd`, `gmsDev`, `foss` — one `FlavorUtils.kt` each) and `lab`'s `me.blog.korn123.easydiary.api` (`api.models` 2 files, `api.services` 1 file). Across all app source sets there are 75 package directories and 384 `.kt` files (358 in `main`, 26 in flavors).
 
 | Package | .kt files | Role | Representative classes / entry points |
 | --- | --- | --- | --- |
 | `me.blog.korn123.commons.utils` | 3 (flavors only) | Flavor-specific symbol mapping and weather view rendering | `FlavorUtils` (one per `gmsProd`, `gmsDev`, `foss`) |
 | `me.blog.korn123.easydiary.activities` | 20 | XML-based and hybrid Activities, launcher preset subclasses, settings base | `DiaryMainActivity` (`DiaryMainActivityEasyDiary` / `Dark` / `Green` / `Brown` / `Debug`), `DiaryReadingActivity`, `DiaryEditingActivity`, `DiaryWritingActivity`, `DashboardActivity`, `GalleryActivity`, `StatisticsActivity`, `CustomizationActivity`, `PostcardActivity`, `PostcardViewerActivity`, `BaseSettingsActivity`, `BaseSimpleActivity`, `EasyDiaryActivity`, `ToolbarControlBaseActivity`, `BaseDiaryEditingActivity` |
-| `me.blog.korn123.easydiary.adapters` | 22 | RecyclerView and ViewPager2 adapters (some rows host a `ComposeView`) | `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DashboardChartPagerAdapter`, `DashboardRankPagerAdapter`, `DotIndicatorPager2Adapter`, `AlarmAdapter` |
+| `me.blog.korn123.easydiary.adapters` | 15 | RecyclerView and ViewPager2 adapters (some rows host a `ComposeView`) | `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DashboardBackupPagerAdapter`, `DashboardChartPagerAdapter`, `DashboardRankPagerAdapter`, `DotIndicatorPager2Adapter` |
 | `me.blog.korn123.easydiary.chart` | 1 | Base class for the statistics host | `ChartBase` |
-| `me.blog.korn123.easydiary.data` | 41 | Data layer (see the sub-package table below) | `data/repository`, `data/local`, `data/remote`, `data/datasource` |
+| `me.blog.korn123.easydiary.data` | 42 | Data layer (see the sub-package table below) | `data/repository`, `data/local`, `data/remote`, `data/datasource` |
 | `me.blog.korn123.easydiary.di` | 2 | Hilt modules for repositories and dispatchers | `RepositoryModule`, `CoroutineModule` |
-| `me.blog.korn123.easydiary.dialogs` | 5 | XML `AlertDialog`-style dialogs | `ColorPickerDialog`, `LineColorPickerDialog`, `ActionLogDialog`, `WhatsNewDialog`, `Release` |
-| `me.blog.korn123.easydiary.domain` | 27 | Domain layer (models and repository interfaces) | `domain/model`, `domain/repository` |
+| `me.blog.korn123.easydiary.dialogs` | 4 | XML `AlertDialog`-style dialogs | `ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`, `Release` |
+| `me.blog.korn123.easydiary.domain` | 29 | Domain layer (models and repository interfaces) | `domain/model`, `domain/repository` |
 | `me.blog.korn123.easydiary.enums` | 9 | Enumerations used across the app | `DialogMode`, `DiaryMode`, `ExportOption`, `DateTimeFormat`, `Launcher`, `GridSpanMode` |
-| `me.blog.korn123.easydiary.extensions` | 25 | Kotlin extension functions and properties for Android types | `Context.kt` (repository accessors, `config`), `Activity.kt`, `Fragment.kt`, `Diary.kt`, `DiaryPdfExport.kt`, `TextView.kt`, `View.kt` |
-| `me.blog.korn123.easydiary.fragments` | 18 | Dashboard and settings fragments, mostly XML shells with a `ComposeView` | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `SettingsLocalBackupFragment`, `SettingsScheduleFragment`, `SettingsAppInfoFragment`, `DDayFragment`, `DailySymbolFragment`, `PhotoHighlightFragment`, `DiaryFragment`, `WritingStreakFragment`, `SymbolBarChartFragment`, `TagHorizontalBarChartFragment`, `WeightLineChartFragment`, `WritingBarChartFragment` |
-| `me.blog.korn123.easydiary.helper` | 17 | Application-wide helpers, configuration, constants, archive utilities | `EasyDiaryApplication` (`@HiltAndroidApp`), `Config`, `Constants`, `ZipHelper`, `ZipCentralDirectory`, `PhotoHighlightManager`, `TransitionHelper`, `ShakeDetector` |
+| `me.blog.korn123.easydiary.extensions` | 26 | Kotlin extension functions and properties for Android types | `Context.kt` (repository accessors, `config`), `Activity.kt`, `Fragment.kt`, `Diary.kt`, `DiaryPdfExport.kt`, `TextView.kt`, `View.kt` |
+| `me.blog.korn123.easydiary.fragments` | 17 | Dashboard and settings fragments, mostly XML shells with a `ComposeView` | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `SettingsLocalBackupFragment`, `SettingsScheduleFragment`, `SettingsAppInfoFragment`, `DDayFragment`, `DailySymbolFragment`, `PhotoHighlightFragment`, `DiaryFragment`, `WritingStreakFragment`, `SymbolBarChartFragment`, `TagHorizontalBarChartFragment`, `WeightLineChartFragment`, `WritingBarChartFragment` |
+| `me.blog.korn123.easydiary.helper` | 20 | Application-wide helpers, configuration, constants, archive utilities | `EasyDiaryApplication` (`@HiltAndroidApp`), `Config`, `Constants`, `ZipHelper`, `ZipCentralDirectory`, `PhotoHighlightManager`, `TransitionHelper`, `ShakeDetector`, `CommonSymbolItems`, `TtfFontFiles`, `FontSizeSpMath` |
 | `me.blog.korn123.easydiary.interfaces` | 1 | Callback interface | `LineColorPickerListener` |
-| `me.blog.korn123.easydiary.presentation` | 110 | Presentation layer: Compose screens, components, theme and ViewModels (see below) | `presentation/main`, `presentation/components`, `presentation/settings`, `presentation/statistics`, ... |
+| `me.blog.korn123.easydiary.presentation` | 124 | Presentation layer: Compose screens, components, theme and ViewModels (see below) | `presentation/main`, `presentation/components`, `presentation/settings`, `presentation/statistics`, ... |
 | `me.blog.korn123.easydiary.receivers` | 3 | Broadcast receivers | `AlarmReceiver`, `BootCompletedReceiver`, `ExactAlarmPermissionReceiver` |
 | `me.blog.korn123.easydiary.services` | 2 | Notification base and home-widget service | `BaseNotificationService`, `DiaryMainWidgetService` |
-| `me.blog.korn123.easydiary.utils` | 19 | Utilities for dates, PDF, encryption, photos, streaks | `DateUtils`, `DiaryPdfExporter`, `JasyptUtils`, `BiometricUtils`, `PhotoHighlightUtils`, `StreakUtils`, `ExternalBackupFolder` |
-| `me.blog.korn123.easydiary.views` | 18 | Custom XML views | `FastScrollRecyclerView`, `SketchpadView`, `ColorPickerSquare`, `FixedCardView`, `SymbolTabStrip`, `MyTextView` |
+| `me.blog.korn123.easydiary.utils` | 21 | Utilities for dates, PDF, encryption, photos, streaks | `DateUtils`, `DiaryPdfExporter`, `JasyptUtils`, `BiometricUtils`, `PhotoHighlightUtils`, `StreakUtils`, `ExternalBackupFolder` |
+| `me.blog.korn123.easydiary.views` | 17 | Custom XML views | `FastScrollRecyclerView`, `SketchpadView`, `ColorPickerSquare`, `FixedCardView`, `SymbolTabStrip`, `MyTextView` |
 | `me.blog.korn123.easydiary.widgets` | 2 | Home-screen widget built with `RemoteViews` (not Compose) | `DiaryMainWidget`, `DiaryMainWidgetFactory` |
 | `me.blog.korn123.easydiary.workers` | 3 | WorkManager workers for full backup and recovery | `FullBackupWorker`, `FullRecoveryWorker`, `BackupOperations` |
 
@@ -165,7 +165,7 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `data.local.di` | 1 | Hilt module providing `AppDatabase` and DAOs | `DatabaseModule` |
 | `data.local.entity` | 8 | Room entities | `DiaryEntity`, `PhotoUriEntity`, `AlarmEntity`, `ActionLogEntity`, `DDayEntity`, `TagEntity`, `DiaryTagCrossRefEntity`, `CustomSymbolEntity` |
 | `data.local.mapper` | 1 | Entity ↔ domain model mapping | `RoomMapper` |
-| `data.local.relations` | 2 | Room relation query results | `DiaryWithPhotos`, `TagWithCountRow` |
+| `data.local.relations` | 3 | Room relation query results | `DiaryWithPhotos`, `TagWithCountRow`, `DiaryCalendarRow` |
 | `data.remote.datasource` | 4 | Remote data source stubs (return empty results) | `DiaryRemoteDataSourceImpl`, `AlarmRemoteDataSourceImpl`, `DDayRemoteDataSourceImpl`, `ActionLogRemoteDataSourceImpl` |
 | `data.remote.di` | 1 | Hilt bindings for the remote stubs | `RemoteModule` |
 | `data.repository` | 6 | Repository implementations | `DiaryRepositoryImpl`, `AlarmRepositoryImpl`, `DDayRepositoryImpl`, `ActionLogRepositoryImpl`, `TagRepositoryImpl`, `CustomSymbolRepositoryImpl` |
@@ -174,7 +174,7 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 
 | Package | .kt files | Role | Representative classes |
 | --- | --- | --- | --- |
-| `domain.model` | 21 | Pure Kotlin domain models | `Diary`, `DiarySymbol`, `Tag`, `Alarm`, `DDay`, `CustomSymbol`, `ActionLog`, `WeightStatistics`, `WritingTimeStatistics`, `SymbolStatistics`, `TagStatistics`, `SketchStroke`, `SketchHistory`, `DiaryPdfSnapshot` |
+| `domain.model` | 23 | Pure Kotlin domain models | `Diary`, `DiarySymbol`, `Tag`, `Alarm`, `DDay`, `CustomSymbol`, `ActionLog`, `PhotoUri`, `AttachedPhotoCrop`, `CustomSymbolPhotoCrop`, `WeightStatistics`, `WritingTimeStatistics`, `SymbolStatistics`, `TagStatistics`, `SketchStroke`, `SketchHistory`, `DiaryPdfSnapshot` |
 | `domain.repository` | 6 | Repository interfaces injected into ViewModels | `DiaryRepository`, `AlarmRepository`, `DDayRepository`, `ActionLogRepository`, `TagRepository`, `CustomSymbolRepository` |
 
 **Presentation layer (`me.blog.korn123.easydiary.presentation.*`)**
@@ -184,12 +184,12 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.alarm` | 1 | Schedule ViewModel shared by settings | `AlarmViewModel` |
 | `presentation.base` | 1 | Base class for Compose-only screens | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose calendar and selected-date events | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 11 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.components` | 12 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
 | `presentation.dday` | 2 | D-Day ViewModel and Compose edit dialog | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | Dashboard D-Day cards | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | Developer console base and Compose samples | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
 | `presentation.dev.components` | 4 | Developer console cards, search, build info and the action log dialog | `DevComponents.kt`, `DevSearchComponents.kt`, `DevBuildInfoComponents.kt`, `ActionLogDialog.kt` |
-| `presentation.dev.sample` | 2 | Sample diary catalog and seeder | `SampleDiaryCatalog`, `SampleDiarySeeder` |
+| `presentation.dev.sample` | 3 | Sample diary catalog, seeder and sample photo picker | `SampleDiaryCatalog`, `SampleDiarySeeder`, `SamplePhotoPicker` |
 | `presentation.diary` | 3 | Diary ViewModels shared by the XML screens | `DiaryViewModel`, `DiaryReadViewModel`, `LinkedDiaryViewModel` |
 | `presentation.fingerprintlock` | 2 | Fingerprint lock screen host and ViewModel | `FingerprintLockActivity`, `FingerprintLockViewModel` |
 | `presentation.fingerprintlock.components` | 1 | Fingerprint lock Compose screen | `FingerprintLockScreen.kt` |
@@ -197,16 +197,16 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.gallery.components` | 1 | Gallery viewer Compose screen | `GalleryViewPagerScreen.kt` |
 | `presentation.main` | 2 | Compose-migrated main screen and ViewModel | `DiaryMainActivity`, `DiaryMainViewModel` |
 | `presentation.main.components` | 8 | Main screen Compose components (see 3.2) | `MainBottomSheet`, `CompactLayout`, `MediumLayout`, `LegacyItemCard` |
-| `presentation.markdown` | 2 | Markdown viewer host and ViewModel | `MarkDownViewerActivity`, `MarkDownViewModel` |
+| `presentation.markdown` | 4 | Markdown viewer host, ViewModel and link/anchor resolution | `MarkDownViewerActivity`, `MarkDownViewModel`, `MarkdownAnchor`, `MarkdownLinkResolver` |
 | `presentation.markdown.components` | 1 | Markdown viewer Compose screen | `MarkDownViewerScreen.kt` |
 | `presentation.photoviewer` | 3 | Photo pager host, ViewModel, extras | `PhotoViewPagerActivity`, `PhotoViewPagerViewModel`, `PhotoViewerExtras` |
-| `presentation.photoviewer.components` | 1 | Photo pager Compose screen | `PhotoViewPagerScreen.kt` |
+| `presentation.photoviewer.components` | 2 | Photo pager Compose screen and photo crop dialog | `PhotoViewPagerScreen.kt`, `AttachedPhotoCropDialog.kt` |
 | `presentation.pinlock` | 2 | PIN lock screen host and ViewModel | `PinLockActivity`, `PinLockViewModel` |
 | `presentation.pinlock.components` | 1 | PIN lock Compose screen | `PinLockScreen.kt` |
 | `presentation.postcard` | 2 | Postcard pager host and ViewModel | `PostcardViewPagerActivity`, `PostcardViewPagerViewModel` |
 | `presentation.postcard.components` | 1 | Postcard pager Compose screen | `PostcardViewPagerScreen.kt` |
 | `presentation.settings` | 2 | Quick settings screen and settings ViewModel | `QuickSettingsActivity`, `SettingsViewModel` |
-| `presentation.settings.components` | 8 | Settings card components (see 3.4) | `SimpleSettingCard.kt`, `SwitchSettingCard.kt`, `AlarmSettingCard.kt` |
+| `presentation.settings.components` | 13 | Settings card components and the migrated Compose settings dialogs (see 3.4) | `SimpleSettingCard.kt`, `SwitchSettingCard.kt`, `AlarmSettingCard.kt`, `BackupPasswordDialogs.kt`, `OptionItemDialog.kt` |
 | `presentation.sketchpad` | 2 | Sketchpad host and ViewModel | `SketchpadActivity`, `SketchpadViewModel` |
 | `presentation.sketchpad.components` | 1 | Sketchpad Compose screen | `SketchpadScreen.kt` |
 | `presentation.statistics` | 5 | Chart shell and chart ViewModels | `ChartCardShell`, `SymbolChartViewModel`, `TagTopTenChartViewModel`, `WeightChartViewModel`, `WritingChartViewModel` |
@@ -214,7 +214,7 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.streak` | 1 | Writing streak ViewModel | `WritingStreakViewModel` |
 | `presentation.streak.components` | 1 | Writing streak card | `WritingStreakCard.kt` |
 | `presentation.symbol` | 5 | Symbol picker and custom symbol editor hosts and ViewModels | `SymbolFilterPickerActivity`, `SymbolFilterPickerViewModel`, `CustomSymbolEditorActivity`, `CustomSymbolEditorViewModel`, `SymbolCategories` |
-| `presentation.symbol.components` | 2 | Symbol picker and custom symbol editor screens | `SymbolFilterPickerScreen.kt`, `CustomSymbolEditorScreen.kt` |
+| `presentation.symbol.components` | 3 | Symbol picker, custom symbol editor screens and the crop dialog | `SymbolFilterPickerScreen.kt`, `CustomSymbolEditorScreen.kt`, `CustomSymbolCropDialog.kt` |
 | `presentation.tag` | 2 | Tag picker host and ViewModel | `TagPickerActivity`, `TagPickerViewModel` |
 | `presentation.tag.components` | 1 | Tag picker Compose screen | `TagPickerScreen.kt` |
 | `presentation.tagmanagement` | 2 | Tag manager host and ViewModel | `TagManagementActivity`, `TagManagementViewModel` |
@@ -282,17 +282,17 @@ flowchart LR
 
 ## 3. Jetpack Compose Components
 
-59 files declare a `@Composable` function (58 in `main`, 1 in `gms`: `GoogleMobileService` in the GMS `DevActivity.kt`), with 194 `@Composable` functions in total. The `foss` `DevActivity.kt` hosts the shared components inside its `setContent` block but declares no composable of its own. Every file below is listed with all composables it declares, including `@Preview` functions.
+71 files declare a `@Composable` function (70 in `main`, 1 in `gms`: `GoogleMobileService` in the GMS `DevActivity.kt`), with 219 `@Composable` functions in total. The `foss` `DevActivity.kt` hosts the shared components inside its `setContent` block but declares no composable of its own. Every file below is listed with all composables it declares, including `@Preview` functions.
 
 | Category | Files | @Composable functions | Packages |
 | --- | --- | --- | --- |
-| 3.1 Theme and common UI | 11 | 22 | `presentation/theme`, `presentation/components` |
+| 3.1 Theme and common UI | 13 | 24 | `presentation/theme`, `presentation/components` |
 | 3.2 Main screen | 8 | 12 | `presentation/main/components` |
-| 3.3 D-Day and writing streak cards | 4 | 16 | `presentation/dday/components`, `presentation/streak/components` |
-| 3.4 Settings | 9 | 17 | `presentation/settings`, `presentation/settings/components` |
-| 3.5 Developer mode | 5 | 23 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
-| 3.6 Other Compose screens and charts | 22 | 104 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
-| **Total** | **59** | **194** | 58 files in `main`, 1 in `gms` |
+| 3.3 D-Day and writing streak cards | 5 | 17 | `presentation/dday`, `presentation/dday/components`, `presentation/streak/components` |
+| 3.4 Settings | 14 | 27 | `presentation/settings`, `presentation/settings/components` |
+| 3.5 Developer mode | 7 | 27 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
+| 3.6 Other Compose screens and charts | 24 | 112 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
+| **Total** | **71** | **219** | 70 files in `main`, 1 in `gms` |
 
 ### 3.1 Theme and Common UI
 
@@ -302,10 +302,12 @@ flowchart LR
 | `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — app-styled top app bar with back or close icon | Compose screens (MarkDownViewerScreen, gallery/photo/postcard viewers, timeline, ...) |
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — themed text, square, circle and symbol-icon buttons | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — right-aligned row that adds navigation-bar and IME padding | `MainBottomSheet` |
-| `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — Compose dialog drawn in the legacy XML alert-dialog style | `TagFilterAllDialog`, `MainOptionDialog`, `SketchpadScreen`, `WritingStreakCard`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `TagManagementScreen`, `TreeComponent` |
+| `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — Compose dialog drawn in the legacy XML alert-dialog style | `TagFilterAllDialog`, `MainOptionDialog`, `TagManagementScreen`, `TreeComponent`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `SketchpadScreen`, `WritingStreakCard`, `DashboardDayChoiceDialog` and the settings, D-Day and crop Compose dialogs |
+| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — the single-line outlined field every Compose screen shares; at least 48dp tall (56dp with a floating label), with the typed text and placeholder following the global font size (sp), family and line spacing like `SimpleText` (PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents`, `DevSearchComponents` |
+| `EasyDiaryTextField.kt` | `presentation.components` | `EasyDiaryTextField` — the underlined field the Compose dialogs (issue #599 Phase 2) use, replacing the `MyEditText` of the XML dialogs, with text, hint and caret following the same settings | `DDayDialog`, `BackupPasswordDialogs` |
 | `FastScroll.kt` | `presentation.components` | `FastScroll` — draggable scrollbar thumb for lazy lists | `CompactLayout`, `MediumLayout`, `TreeComponent`, `DevComponents`, `Demo1Activity` |
 | `LoadingScreen.kt` | `presentation.components` | `LoadingScreen` — blocking loading overlay that locks the activity orientation while shown | XML overlay `partial_compose_loading_screen.xml` (`DiaryMainActivity`, `DiaryReadingActivity`, `DashboardActivity`), `DevActivity`, `SelfDevelopmentRepoActivity`, `TimelineScreen`, `TreeTimelineActivity` |
-| `SimpleText.kt` | `presentation.components` | `SimpleText` (text and `AnnotatedString` overloads) — text that follows the saved font size, line spacing and family | Across most Compose components |
+| `SimpleText.kt` | `presentation.components` | `SimpleText` (text and `AnnotatedString` overloads) — text that follows the saved font size (sp), line spacing and family | Across most Compose components |
 | `TagChip.kt` | `presentation.components` | `TagChip`, `TagFilterBar`, `TagFilterAllChip`, `TagChipPreview` — tag chip and the horizontal tag filter row | `MainBottomSheet`, `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DiaryReadingActivity`, `LegacyItemCard`, `TagManagementScreen`, `TagFilterAllDialog` |
 | `TagFilterAllDialog.kt` | `presentation.components` | `TagFilterAllDialog`, `TagFilterAllDialogPreview` — dialog listing every tag of the filter row | `MainBottomSheet` |
 | `ZoomableImage.kt` | `presentation.components` | `ZoomableImage` — bitmap viewer with pinch zoom, pan and double-tap zoom | `GalleryViewPagerScreen`, `PhotoViewPagerScreen`, `PostcardViewPagerScreen` |
@@ -327,6 +329,7 @@ flowchart LR
 
 | File | Package | Composables and role | Used by / notes |
 | --- | --- | --- | --- |
+| `DDayDialog.kt` | `presentation.dday` | `DDayDialog` — add/edit dialog opened by a D-Day card: name, target date, remaining days and the delete button of a stored D-Day; the date and time open the platform pickers (issue #599 Phase 2, replacing `dialog_dday.xml`) | `DDayFragment` |
 | `DDaySection.kt` | `presentation.dday.components` | `DDaySection`, `DdayHorizontalList` — D-Day cards of the dashboard in wrapped or horizontal mode | `DDayFragment` |
 | `DDayCardFlow.kt` | `presentation.dday.components` | `DdayCardFlow`, `DdayExpandToggle` — wrapped D-Day layout held to four lines with Show all / collapse | `DDaySection`, `DDayCard` |
 | `DDayCard.kt` | `presentation.dday.components` | `DdayCard`, `DdayAddLabel`, `DdayContent`, `DdayStatusBadge` — one D-Day card, the New D-Day card and its status badge | `DDaySection` |
@@ -341,10 +344,15 @@ flowchart LR
 | `SwitchSettingCard.kt` | `presentation.settings.components` | `SwitchCard`, `SwitchCardWithImage`, `SwitchCardTodo` — switch setting cards | `SettingsBasicFragment`, `SettingsFontFragment`, `SettingsLockFragment`, `QuickSettingsActivity`, `DevComponents` |
 | `RadioSettingCard.kt` | `presentation.settings.components` | `RadioGroupCard` — radio group setting card | `SettingsBasicFragment` |
 | `FontSettingCard.kt` | `presentation.settings.components` | `ScrollableCard`, `LineSpacing`, `FontSize` — font and display sliders | `SettingsFontFragment`, `DevComponents` (`ScrollableCard`) |
-| `AlarmSettingCard.kt` | `presentation.settings.components` | `AlarmCard` — one schedule card | `SettingsScheduleFragment`, `AlarmAdapter` (`item_alarm.xml` ComposeView), `DevComponents` |
+| `AlarmSettingCard.kt` | `presentation.settings.components` | `AlarmCard` — one schedule card | `SettingsScheduleFragment`, `DevComponents` |
 | `AlarmPermissionWarningCard.kt` | `presentation.settings.components` | `AlarmPermissionWarningCard` — warning card for a missing notification or exact-alarm permission | `SettingsScheduleFragment` |
 | `SymbolSettingCard.kt` | `presentation.settings.components` | `SymbolCard` — symbol preview card | `DevComponents` |
 | `SettingsBottomSpacer.kt` | `presentation.settings.components` | `SettingsBottomSpacer` — bottom spacer for settings scrolls | Settings fragments, `SettingsGMSBackupFragment`, `CustomSymbolEditorScreen`, `TagManagementScreen` |
+| `BackupPasswordDialogs.kt` | `presentation.settings.components` | `BackupPasswordDialog`, `RecoveryPasswordDialog`, `PasswordFieldRow` — the optional ZIP password backup dialog (password entered twice) and the password prompt of recovery (issue #599 Phase 2, replacing `dialog_backup_password.xml` and `dialog_recovery_password.xml`) | `SettingsLocalBackupFragment`, `SettingsGMSBackupFragment` |
+| `DeleteRealmFilesDialog.kt` | `presentation.settings.components` | `DeleteRealmFilesDialog` — dialog that checks and deletes database backup files, with a second confirmation warning (issue #599 Phase 2, replacing `dialog_delete_realm_files.xml` and `item_simple_checkbox.xml`) | `SettingsLocalBackupFragment` |
+| `FontSettingDialog.kt` | `presentation.settings.components` | `FontSettingDialog`, `FontSettingRow` — dialog that picks the app font or a writer-added TTF from the list (issue #599 Phase 2, replacing `dialog_fonts.xml`) | `SettingsFontFragment` |
+| `OptionItemDialog.kt` | `presentation.settings.components` | `OptionItemDialog`, `OptionItemRow` — single-choice option dialog for a list of values (issue #599 Phase 2, the Compose form of `dialog_option_item.xml` and `item_check_label.xml`) | `SettingsBasicFragment`, `FontSettingDialog` |
+| `RealmFilesDialog.kt` | `presentation.settings.components` | `RealmFilesDialog`, `RealmFileRow` — dialog that picks the database backup file to restore (issue #599 Phase 2, replacing `dialog_realm_files.xml` and `item_realm_file.xml`) | `SettingsLocalBackupFragment`, `SettingsGMSBackupFragment` |
 
 ### 3.5 Developer Mode
 
@@ -362,16 +370,18 @@ flowchart LR
 
 | File | Package | Composables and role | Used by / notes |
 | --- | --- | --- | --- |
-| `CalendarContent.kt` | `presentation.calendar` | `navigationBottomPadding`, `CalendarScreen`, `CalendarContent`, `SelectedDateEventsSection`, `DaysOfWeekTitle`, `MonthHeader`, `DayContent` — month calendar, its reusable content, and the selected-date event list | `CalendarActivity` (`CalendarScreen`), `DailySymbolFragment` (`CalendarContent`), `SelectedDateEventsActivity` (`SelectedDateEventsSection`) |
+| `CalendarContent.kt` | `presentation.calendar` | `navigationBottomPadding`, `CalendarScreen`, `CalendarContent`, `DashboardDayChoiceDialog`, `SelectedDateEventsSection`, `DaysOfWeekTitle`, `MonthHeader`, `DayContent` — month calendar, its reusable content, and the selected-date event list | `CalendarActivity` (`CalendarScreen`), `DailySymbolFragment` (`CalendarContent`), `SelectedDateEventsActivity` (`SelectedDateEventsSection`) |
 | `SelectedDateEventsActivity.kt` | `presentation.calendar` | `SelectedDateEventsScreen` — events of the selected calendar day | `SelectedDateEventsActivity` |
 | `FingerprintLockScreen.kt` | `presentation.fingerprintlock.components` | `FingerprintLockScreen`, `FingerprintLockScreenUnlockPreview`, `FingerprintLockScreenSettingPreview` — fingerprint lock and setting screen | `FingerprintLockActivity` |
 | `PinLockScreen.kt` | `presentation.pinlock.components` | `PinLockScreen`, `LauncherInfoMessage`, `PinBoxesRow`, `KeypadGrid`, `KeypadRow`, `KeypadBottomRow`, `KeypadButton`, `PinLockScreenPortraitPreview`, `PinLockScreenLandscapePreview` — 6-digit PIN screen and keypad | `PinLockActivity` |
-| `GalleryViewPagerScreen.kt` | `presentation.gallery.components` | `GalleryViewPagerScreen`, `GalleryViewPagerScreenPreview` — paged gallery viewer using `ZoomableImage` | `GalleryViewPagerActivity` |
+| `GalleryViewPagerScreen.kt` | `presentation.gallery.components` | `GalleryViewPagerScreen`, `GalleryViewPagerLoading`, `GalleryViewPagerContent`, `GalleryViewPagerScreenPreview` — paged gallery viewer using `ZoomableImage` | `GalleryViewPagerActivity` |
 | `PhotoViewPagerScreen.kt` | `presentation.photoviewer.components` | `PhotoViewPagerScreen`, `PhotoViewPagerScreenPreview` — full-screen photo pager using `ZoomableImage` | `PhotoViewPagerActivity` |
+| `AttachedPhotoCropDialog.kt` | `presentation.photoviewer.components` | `AttachedPhotoCropDialog`, `CropCanvas` — full-screen crop editor of an attached photo with `Free`, `1:1`, `4:3`, `16:9` and 90° clockwise rotation; the crop box computes the same normalized values as `AttachedPhotoCrop`, the rules the saver uses | `PhotoViewPagerScreen` |
 | `PostcardViewPagerScreen.kt` | `presentation.postcard.components` | `PostcardViewPagerScreen`, `PostcardViewPagerScreenPreview` — postcard page viewer using `ZoomableImage` | `PostcardViewPagerActivity` |
 | `MarkDownViewerScreen.kt` | `presentation.markdown.components` | `MarkDownViewerScreen`, `MarkDownViewerScreenPreview` — Markdown viewer (Markwon) used for FAQ, license and release notes | `MarkDownViewerActivity` |
 | `SketchpadScreen.kt` | `presentation.sketchpad.components` | `SketchpadScreen`, `SketchpadToolbar`, `SketchColorPalette`, `SketchStrokeWidthSelector`, `SketchEraserToggle`, `SketchHistoryActions`, `SketchpadToolbarPreview` — built-in sketchpad (issue #260) | `SketchpadActivity` |
 | `CustomSymbolEditorScreen.kt` | `presentation.symbol.components` | `CustomSymbolEditorScreen`, `DeleteConfirmDialog`, `CustomSymbolEditorScreenPreview` — add or edit a custom symbol (issue #352) | `CustomSymbolEditorActivity` |
+| `CustomSymbolCropDialog.kt` | `presentation.symbol.components` | `CustomSymbolCropDialog`, `CustomSymbolCropViewport` — dialog that picks the 1:1 square of a picture stored as a custom symbol, with one-finger drag and 1x–4x pinch zoom (issue #352) | `CustomSymbolEditorScreen` |
 | `SymbolFilterPickerScreen.kt` | `presentation.symbol.components` | `SymbolFilterPickerScreen`, `SelectedSymbolItem` — symbol picker | `SymbolFilterPickerActivity` |
 | `TagPickerScreen.kt` | `presentation.tag.components` | `TagPickerScreen`, `TagRow`, `CreateTagRow`, `TagPickerScreenPreview` — pick or create tags of an entry (issue #270) | `TagPickerActivity` |
 | `TagManagementScreen.kt` | `presentation.tagmanagement.components` | `TagManagementScreen`, `AddTagRow`, `TagRow`, `EditTagRow`, `TagManagementScreenPreview` — tag manager (issue #270) | `TagManagementActivity` (opened from `SettingsBasicFragment`) |
@@ -379,7 +389,7 @@ flowchart LR
 | `TimelineFilterPanel.kt` | `presentation.timeline.components` | `TimelineFilterPanel`, `StartDateInput`, `EndDateInput`, `SearchQueryInput`, `DiarySymbolInput`, `ActionButtons`, `TimelineFilterPanelPreview` — date, query and symbol filter panel | `TimelineScreen` |
 | `TimelineItemCard.kt` | `presentation.timeline.components` | `TimelineItemCard` — one diary card of the timeline | `TimelineScreen` |
 | `TreeTimelineActivity.kt` | `presentation.tree` | `TreeTimeline`, `TreeTimelineContent` — diary-link tree timeline screen | `TreeTimelineActivity` |
-| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar` — tree view, toolbar and option dialog | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
+| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — tree view, toolbar, option dialog and the `lab` folder sync result summary dialog | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
 | `WritingTimeChart.kt` | `presentation.statistics.components` | `WritingTimeChart`, `WritingTimeChartBody`, `WritingTimeTallChart`, `WritingSegmentSummary`, `WritingSegmentCell`, `WritingTimeSummaryBar`, `WritingTimeSeries`, `segmentLabel`, `WritingTimeChartDashboardPreview`, `WritingTimeChartPreview`, `WritingTimeChartLandscapePreview` — 24-hour writing-time chart shown on the dashboard and the statistics screen | `WritingBarChartFragment`, `DashboardChartPagerAdapter` |
 | `SymbolUsageChart.kt` | `presentation.statistics.components` | `SymbolUsageChart`, `SymbolRanking`, `SymbolSummary`, `SymbolUsageRow`, `SymbolUsageBar`, `SymbolUsageChartDashboardPreview`, `SymbolUsageChartPreview` — all-symbol statistics rows | `SymbolBarChartFragment`, `DashboardChartPagerAdapter` |
 | `TagTopTenChart.kt` | `presentation.statistics.components` | `TagTopTenChart`, `TagChartBody`, `BalancedVerticalChart`, `TagRing`, `TagRingCenter`, `TagLegend`, `TagLegendRow`, `CompactTagLegend`, `ChartLegendTagChip`, `TagTopTenChartDashboardPreview`, `TagTopTenChartPreview`, `TagTopTenChartWidePreview` — tag TOP 10 ring and legend | `TagHorizontalBarChartFragment`, `DashboardChartPagerAdapter` |
@@ -471,7 +481,7 @@ flowchart TB
 
 ## 4. XML and Compose Hybrid Status
 
-`GEMINI.md` makes Compose the default for all new UI and keeps existing XML layouts until they are migrated, so the app is a mix. 29 layout XML files under `res/layout` and `res/layout-land` hold a `ComposeView`; the table lists where each manifest Activity stands.
+`GEMINI.md` makes Compose the default for all new UI and keeps existing XML layouts until they are migrated, so the app is a mix. 28 layout XML files under `res/layout` and `res/layout-land` hold a `ComposeView`; the table lists where each manifest Activity stands.
 
 | Activity | Manifest name | Style | Compose content / notes |
 | --- | --- | --- | --- |
@@ -510,8 +520,8 @@ flowchart TB
 
 | Layout / place | Compose content | Host |
 | --- | --- | --- |
-| `item_alarm.xml` | `AlarmCard` | `AlarmAdapter` (schedule list rows) |
 | `item_diary_main.xml` | `TagChip` row of each diary card | `DiaryMainItemAdapter` |
+| `item_diary_main_mig.xml` | `TagChip` row of each diary card | `LegacyItemCard` (`presentation.main.DiaryMainActivity`) |
 | `item_diary_dashboard.xml` | `TagChip` row of each diary card | `DiaryDashboardItemAdapter` |
 | `partial_compose_loading_screen.xml` | `LoadingScreen` | Included in `activity_diary_main.xml`, `activity_diary_reading.xml` and `activity_dashboard.xml` |
 | `activity_diary_main.xml` / `layout-land/activity_diary_main.xml` | `MainBottomSheet` or `CollapsedBottomSheetButton` | `activities.DiaryMainActivity` |
@@ -521,7 +531,7 @@ flowchart TB
 | `fragment_settings_*.xml`, `fragment_settings_backup_gms.xml` | Settings cards | `Settings*Fragment` |
 | `fragment_dday.xml`, `fragment_daily_symbol.xml`, `fragment_diary_read.xml`, `fragment_writing_streak.xml`, `fragment_*chart.xml`, `activity_base_dev.xml` | Screen content of the sections above | Dashboard, statistics and dev fragments |
 
-**Not Compose:** `widgets/` (`DiaryMainWidget`, `DiaryMainWidgetFactory`) is a `RemoteViews` home-screen widget; `dialogs/` (`ActionLogDialog`, `ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`) are XML `AlertDialog` / `BottomSheetDialog` wrappers; `views/` (18 files) are legacy custom XML views; `adapters/` are XML RecyclerView / ViewPager2 adapters, some of which host a `ComposeView` row as noted above.
+**Not Compose:** `widgets/` (`DiaryMainWidget`, `DiaryMainWidgetFactory`) is a `RemoteViews` home-screen widget; `dialogs/` (`ColorPickerDialog`, `LineColorPickerDialog`, `WhatsNewDialog`, `Release`) are XML `AlertDialog` / `BottomSheetDialog` wrappers; `views/` (17 files) are legacy custom XML views; `adapters/` are XML RecyclerView / ViewPager2 adapters, some of which host a `ComposeView` row as noted above.
 
 ## 5. Scan Counts and Verification
 
@@ -530,14 +540,14 @@ The numbers in this document come from a static scan of the baseline commit — 
 | Item | Count |
 | --- | --- |
 | App source sets scanned | 8 (`main`, `foss`, `gms`, `gmsProd`, `gmsDev`, `lab`, `dummy`, `weatherCommon` — res only, no `.kt`) |
-| Package directories / `.kt` files across app source sets | 90 / 370 |
+| Package directories / `.kt` files across app source sets | 75 / 384 |
 | Shared weather vectors (`weatherCommon`) | 15 |
-| `main` package directories / `.kt` files | 72 / 345 |
-| Flavor `.kt` files | 25 (`foss` 6, `gms` 12, `gmsProd` 1, `gmsDev` 1, `lab` 4, `dummy` 1) |
-| Unit test / instrumented test files (not in the table above) | 38 (`test`) / 4 (`androidTest`) |
-| Files with `@Composable` | 59 (58 `main` + 1 `gms`) |
-| `@Composable` functions | 194 |
-| Layout XML files hosting `ComposeView` | 29 (including `layout-land` variants) |
+| `main` package directories / `.kt` files | 72 / 358 |
+| Flavor `.kt` files | 26 (`foss` 6, `gms` 12, `gmsProd` 2, `gmsDev` 1, `lab` 4, `dummy` 1) |
+| Unit test / instrumented test files (not in the table above) | 49 (`test`) / 10 (`androidTest`) |
+| Files with `@Composable` | 71 (70 `main` + 1 `gms`) |
+| `@Composable` functions | 219 |
+| Layout XML files hosting `ComposeView` | 28 (including `layout-land` variants) |
 | Room schema version / entities | 11 / 8 |
 
 Static checks done for this document: every table row was compared with the files at the baseline commit; every `@Composable` name was extracted from the source declaration; Mermaid blocks were checked for balanced brackets and quoted labels; and the English and Korean documents keep the same section, table and diagram structure.

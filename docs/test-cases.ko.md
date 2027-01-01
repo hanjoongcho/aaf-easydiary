@@ -4,7 +4,7 @@
 
 이 문서는 Easy Diary의 실기기(디바이스·에뮬레이터) 테스트 케이스와 2단계 `androidTest` 자동화 로드맵의 정본(SSOT)입니다. 릴리스·R8 규칙 변경 직전에 약 10분 동안 돌리는 핵심 스모크 케이스와, 기능 영역별 전체 회귀 케이스를 같은 번호 체계로 정리합니다. 이 문서의 테스트 케이스 ID(`TC-SMOKE-01`, `TC-MAIN-01` 등)는 이슈·PR·테스트 보고에서 그대로 인용합니다.
 
-- **기준:** `origin/develop`의 [`8bca6f59c`](https://github.com/hanjoongcho/aaf-easydiary/commit/8bca6f59c88c9bd6e0d2af658d752b17b7cd9fd0) (2026-12-26, PR #565 머지). `androidTest` 현황과 4.1절은 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)를 포함합니다.
+- **기준:** `origin/develop`의 [`42020b0ec`](https://github.com/hanjoongcho/aaf-easydiary/commit/42020b0ec98066339f5504f1a77deea4f93bbd16) (2027-01-01, PR #616–#625 머지 뒤 문서 동기화 커밋). `androidTest` 현황과 4.1절은 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)와 PR #588의 글자 크기 sp 마이그레이션 테스트(`ceae2aa6a`)를 포함합니다.
 - **같이 보는 문서:** [빌드 가이드](build-guide.ko.md), [아키텍처 및 Compose 컴포넌트 개요](architecture.ko.md), [이미지 처리 규칙](image-processing.ko.md), [설정 매뉴얼](manual/settings/README.ko.md), [기여 규칙](../CONTRIBUTING.md).
 - **테스트 케이스 합계:** 97개 — `AUTO` 5 · `PARTIAL` 51 · `MANUAL` 41.
 
@@ -49,7 +49,7 @@ CLASS=me.blog.korn123.easydiary.activities.DiaryMainActivityTest
 ```
 
 - 클래스 하나만 실행하는 예시입니다. 메서드까지 지정하려면 `$CLASS#mainScreen_startsAndStaysOpen`처럼 `#` 뒤에 메서드 이름을 붙입니다.
-- 같은 방법으로 `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest`, `DiaryCrudTest` 8개 클래스를 하나씩 돌릴 수 있습니다.
+- 같은 방법으로 `FontUtilsTest`, `DiaryMainActivityTest`, `ZipHelperDecompressTest`, `StoragePermissionRemovalTest`, `BackupRestoreRoundTripTest`, `SettingEnumRestoreTest`, `MarkdownImageLoaderTest`, `DiaryCrudTest`, `FontSizePreferenceMigrationTest` 9개 클래스를 하나씩 돌릴 수 있습니다.
 - GMS 소스셋이 합쳐지는 변형에서 같은 테스트를 돌리려면 `:app:connectedGmsDevDebugAndroidTest`를 씁니다.
 - 계측 테스트는 연결된 기기에 설치된 앱의 사용자 데이터 위에서 돕니다. `DiaryCrudTest`는 만든 일기·초안을 고유 제목 `ANDROIDTEST-DIARY-<uuid>`로 찾아 `@After`에서 지우고, 테스트가 바꾼 SharedPreferences 키는 `testutil/PrefGuard.kt`로 원래 값(키가 없던 상태 포함)으로 되돌립니다. 사용자가 새 일기 초안을 아직 갖고 있으면 새 일기 쓰기 화면을 여는 `DiaryCrudTest` 5개 테스트는 `assumeTrue`로 건너뜁니다(초안을 복원하거나 취소한 뒤 다시 실행하면 모두 실행됩니다). `BackupRestoreRoundTripTest`는 `generateRoomDataMap()`만 읽는 읽기 전용이라 데이터를 바꾸지 않습니다.
 - 테스트 도중 프로세스가 죽으면 제목에 `ANDROIDTEST-DIARY-`가 붙은 일기·초안이 남을 수 있으니, 그때는 일기 목록에서 찾아 지웁니다.
@@ -62,29 +62,31 @@ JVM 단위 테스트 실행(기기 없음):
 
 ### 1.3 기존 자동 테스트 현황
 
-`origin/develop`(`8bca6f59c`)에 PR #569(`8e1473b14`)의 `androidTest`를 더한 실제 파일을 기준으로 셉니다. 테스트 개수는 `@Test` 메서드 수입니다.
+`origin/develop`(`42020b0ec`)의 실제 파일을 기준으로 셉니다. 테스트 개수는 `@Test` 메서드 수입니다.
 
-**`app/src/androidTest` — 9개 파일(테스트 클래스 8개 + 헬퍼 1개), 36개 테스트**
+**`app/src/androidTest` — 10개 파일(테스트 클래스 9개 + 헬퍼 1개), 46개 테스트**
 
 - `app/src/androidTest/java/me/blog/korn123/commons/utils/FontUtilsTest.kt` — `FontUtilsTest` (2개): `NanumPen.ttf`의 로케일별 표시 이름과 모르는 글꼴(`consola.ttf`)의 이름 처리.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryCrudTest.kt` — `DiaryCrudTest` (6개): 이탈 확인 팝업 문구와 `저장`/`취소`/`저장 안 함` 3라벨·한 줄 LTR일 때 버튼 순서, `취소` 뒤 편집 유지, `저장` 뒤 일기 저장·초안 삭제, `저장 안 함` 뒤 종료와 `onPause` 초안 생성, 빈 본문 `저장` 차단, 재진입 복구 팝업과 `취소` 초안 삭제, `DiaryEditingActivity` 편집 저장. 기기 사용자 데이터 위에서 돕니다.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/activities/DiaryMainActivityTest.kt` — `DiaryMainActivityTest` (1개): `DiaryMainActivity`가 `RESUMED` 상태로 열리고 열려 있는 동안 종료되지 않는지 확인하는 스모크 테스트.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/extensions/MarkdownImageLoaderTest.kt` — `MarkdownImageLoaderTest` (4개): 마크다운 OFF의 평문 출력, 굵게·링크·로컬 1×1 PNG 이미지 렌더, 실패한 이미지 요청 무예외, 이미지 요청이 진행 중일 때 `PostcardActivity` 종료 무크래시.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/helper/ZipHelperDecompressTest.kt` — `ZipHelperDecompressTest` (4개): 작업 디렉터리 아래 정상 상대 경로 추출, `../` 경로 탈출 거부, 절대 경로 엔트리 거부, 작업 루트 밖을 가리키는 기존 부모 심벌릭 링크 거부.
+- `app/src/androidTest/java/me/blog/korn123/easydiary/settings/FontSizePreferenceMigrationTest.kt` — `FontSizePreferenceMigrationTest` (10개): 전역 글자 크기의 지연 px→sp 마이그레이션과 백업 호환(이슈 #587, PR 1). 기존 px 키만 있을 때 한 번만 sp로 옮기고 px 키는 남기며, 저장된 sp 값이 px보다 우선하고 범위 밖 값은 0.5 sp 격자로 맞춰 제한합니다. 설정 저장 시 격자·범위 제한, px 키 쓰기 시 다음 읽기에서 다시 마이그레이션, 백업 내보내기에 두 키를 함께 싣고 복원 시 새 sp 키를 적용하는 규칙(px만 있는 구버전 백업 포함)을 확인합니다. 바꿔 둔 SharedPreferences 두 키는 `PrefGuard`로 되돌립니다.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/settings/SettingEnumRestoreTest.kt` — `SettingEnumRestoreTest` (6개): `ActionLogKey`·`DateTimeFormat`·`TimeFormatMode`·`DiaryMode`·`WeightChartMode`의 저장 이름과 기본값, 설정 복원·`Bundle` 직렬화·저장 상태 문자열 조회, 설정 백업 JSON 왕복.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/BackupRestoreRoundTripTest.kt` — `BackupRestoreRoundTripTest` (5개): `generateRoomDataMap()`이 내보내는 9개 섹션과 읽기 전용 동작, 기기 export를 `importRoomData()`와 같은 JSON 단계로 되읽기, 구버전 고정 픽스처의 9개 모델 필드 이름, 9개 모델의 export→import JSON 왕복, Room 매퍼. `importRoomData()`는 기기 데이터를 바꾸므로 호출하지 않습니다.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/storage/StoragePermissionRemovalTest.kt` — `StoragePermissionRemovalTest` (8개): 매니페스트에 저장소 권한 없음, FileProvider가 앱 데이터 디렉터리의 포스트카드·첨부사진·스케치패드 파일을 서빙, 공유 저장소 루트 없음, 저장소 권한 없이 앱 데이터 디렉터리 생성·읽기·쓰기·삭제, 위치·알림 권한 헬퍼, `PostcardActivity` 무권한 시작.
 - `app/src/androidTest/java/me/blog/korn123/easydiary/testutil/PrefGuard.kt` — `PrefGuard` (0개): 테스트가 바꾼 SharedPreferences 한 키를 원래 값(키가 없던 상태 포함)으로 되돌리는 헬퍼. 테스트 클래스가 아닙니다.
 
-**`app/src/test` — 42개 파일, 438개 테스트**
+**`app/src/test` — 49개 파일, 486개 테스트**
 
 - `commons/utils` (2개 파일): `EasyDiaryUtilsTest.kt`(`EasyDiaryUtilsTest2` — 검색어 색인 계산), `JasyptUtilsTest.kt`(AES-GCM 암호화와 이전 jasypt 암호문 호환, 잘못된 PIN 거부).
 - `data/local/mapper` (1개): `TagWithCountMapperTest.kt` — 태그와 사용 횟수 행 매핑.
-- `domain/model` (11개): `AttachedPhotoCropTest.kt`, `CustomSymbolCacheTest.kt`, `CustomSymbolPhotoCropTest.kt`, `CustomSymbolTest.kt`, `DiaryEncryptionPolicyTest.kt`, `SketchHistoryTest.kt`, `SymbolStatisticsTest.kt`, `TagRulesTest.kt`, `TagStatisticsTest.kt`, `WeightStatisticsTest.kt`, `WritingTimeStatisticsTest.kt`.
-- `helper` (6개): `AlarmBackupPasswordCipherTest.kt`, `GridItemDecorationDiaryMainTest.kt`, `KeyboardIncognitoHelperTest.kt`, `PhotoHighlightManagerTest.kt`, `ShakeDetectorTest.kt`, `ZipCentralDirectoryTest.kt`.
+- `data/repository` (1개): `DiaryDeleteBatchesTest.kt` — SQLite가 한 문장에 묶을 수 있는 변수 999개 한도에 맞춰 `DiaryRepositoryImpl.deleteDiariesByIds`가 데이터 소스로 보내는 배치를 나누는 규칙(중복 ID 제거, 나머지 순서 유지; PR #624).
+- `domain/model` (12개): `AttachedPhotoCropTest.kt`, `CustomSymbolCacheTest.kt`, `CustomSymbolPhotoCropTest.kt`, `CustomSymbolTest.kt`, `DiaryEncryptionPolicyTest.kt`, `PhotoUriTest.kt`, `SketchHistoryTest.kt`, `SymbolStatisticsTest.kt`, `TagRulesTest.kt`, `TagStatisticsTest.kt`, `WeightStatisticsTest.kt`, `WritingTimeStatisticsTest.kt`.
+- `helper` (8개): `AlarmBackupPasswordCipherTest.kt`, `FontSizeSpMathTest.kt`, `GridItemDecorationDiaryMainTest.kt`, `KeyboardIncognitoHelperTest.kt`, `PhotoHighlightManagerTest.kt`, `ShakeDetectorTest.kt`, `TtfFontFilesTest.kt`, `ZipCentralDirectoryTest.kt`.
 - `presentation/dev/sample` (2개): `SampleDiaryCatalogTest.kt`, `SamplePhotoPickerTest.kt` — `lab` 샘플 일기 카탈로그와 샘플 사진 선택 규칙.
 - `presentation/statistics/components` (1개): `WeightChartMathTest.kt` — 체중 차트 축·눈금 계산.
-- `utils` (18개): `ClickableLinkUtilsTest.kt`, `CustomSymbolBackupTest.kt`, `CustomSymbolImageFileTest.kt`, `DateUtilsTest.kt`, `DiaryAllDayTest.kt`, `DiaryAllDayTimeZoneTest.kt`, `DiaryBackupTagTest.kt`, `DiaryDraftAutoSaveTest.kt`, `DiaryLinkUtilsTest.kt`, `EditCursorUtilsTest.kt`, `ExternalBackupFolderTest.kt`, `GoogleCalendarUtilsTest.kt`, `OnThisDayUtilsTest.kt`, `PdfExportUtilsTest.kt`, `PhotoHighlightUtilsTest.kt`, `PostcardPhotoUtilsTest.kt`, `StreakUtilsTest.kt`, `StringTranslationTest.kt`.
+- `utils` (21개): `ClickableLinkUtilsTest.kt`, `CustomSymbolBackupTest.kt`, `CustomSymbolImageFileTest.kt`, `DateUtilsTest.kt`, `DiaryAllDayTest.kt`, `DiaryAllDayTimeZoneTest.kt`, `DiaryBackupTagTest.kt`, `DiaryDDayBadgeTest.kt`, `DiaryDraftAutoSaveTest.kt`, `DiaryDraftEncryptionTest.kt`, `DiaryEditorDecryptionTest.kt`, `DiaryLinkUtilsTest.kt`, `EditCursorUtilsTest.kt`, `ExternalBackupFolderTest.kt`, `GoogleCalendarUtilsTest.kt`, `OnThisDayUtilsTest.kt`, `PdfExportUtilsTest.kt`, `PhotoHighlightUtilsTest.kt`, `PostcardPhotoUtilsTest.kt`, `StreakUtilsTest.kt`, `StringTranslationTest.kt`.
 - `views` (1개): `FastScrollMathTest.kt` — 패스트스크롤 진행률·썸·섹션 위치 계산.
 
 ### 1.4 구분 기준 (`AUTO` · `PARTIAL` · `MANUAL`)
@@ -688,7 +690,7 @@ JVM 단위 테스트 실행(기기 없음):
 
 ## 4. 2단계 자동화 우선순위 로드맵
 
-지금의 `androidTest`는 8개 클래스 36개 테스트(테스트용 헬퍼 `PrefGuard`를 포함해 9개 파일)로 앱 실행 스모크·글꼴 이름·ZIP 경로 안전성·저장소 권한 제거에 더해, 우선순위 1 네 항목(일기 CRUD와 이탈 확인 팝업, Room·Gson 백업/복원 왕복, 문자열 저장 enum 복원, 마크다운 이미지 로더 무크래시)을 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)에서 계측 테스트로 덮습니다. 이 절에는 구현한 테스트와 남은 수동 범위를, 4.2절에는 다음 확장 후보를 적습니다.
+지금의 `androidTest`는 9개 클래스 46개 테스트(테스트용 헬퍼 `PrefGuard`를 포함해 10개 파일)로 앱 실행 스모크·글꼴 이름·ZIP 경로 안전성·저장소 권한 제거에 더해, 우선순위 1 네 항목(일기 CRUD와 이탈 확인 팝업, Room·Gson 백업/복원 왕복, 문자열 저장 enum 복원, 마크다운 이미지 로더 무크래시)을 PR #569(`test/device-core-smoke-android-test`, `8e1473b14`)에서 계측 테스트로 덮습니다. 글자 크기 sp 마이그레이션 테스트(`FontSizePreferenceMigrationTest`, 10개)는 PR #588에서 더해졌습니다. 이 절에는 구현한 테스트와 남은 수동 범위를, 4.2절에는 다음 확장 후보를 적습니다.
 
 ### 4.1 구현한 우선순위 1 `androidTest`(PR #569)
 
