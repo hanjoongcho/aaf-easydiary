@@ -3,7 +3,6 @@ package me.blog.korn123.easydiary.presentation.dev.components
 import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import androidx.activity.compose.LocalActivity
 import androidx.appcompat.app.AppCompatActivity
 import androidx.browser.customtabs.CustomTabsIntent
@@ -321,7 +320,6 @@ fun Etc(
     val search = DevSectionSearch(LocalDevSearchQuery.current, "Etc.")
     val matchStatusBarDark = search.matches("StatusBar", "Dark Icons")
     val matchStatusBarLight = search.matches("StatusBar", "Light Icons")
-    val matchCheckBuildInfo = search.matches("Check Build Info", "Device information checkable via android.os.Build package")
     val matchActionLog = search.matches("Action Log", "Open dialog about action log")
     val matchReviewFlow = search.matches("ReviewFlow", "Starts the review flow using com.google.android.play.core.review.ReviewManagerFactory.")
     val matchResetFontSize = search.matches("Reset Font Size")
@@ -354,25 +352,6 @@ fun Etc(
                 "Light Icons",
                 modifier = modifier,
             ) { currentActivity?.updateStatusBarAppearance(android.graphics.Color.BLACK) }
-        }
-        if (matchCheckBuildInfo) {
-            SimpleCard(
-                "Check Build Info",
-                "Device information checkable via android.os.Build package",
-                modifier = modifier,
-            ) {
-                currentContext.showAlertDialog(
-                    """
-                    Manufacturer: ${Build.MANUFACTURER}
-                    Model: ${Build.MODEL}
-                    OS: ${Build.VERSION.RELEASE}
-                    SDK: ${Build.VERSION.SDK_INT}
-                    Version: v${BuildConfig.VERSION_NAME}_${BuildConfig.FLAVOR}_${BuildConfig.BUILD_TYPE} (${BuildConfig.VERSION_CODE})
-                    Commit: ${BuildConfig.GIT_COMMIT_HASH}
-                    Commit Title: ${BuildConfig.GIT_COMMIT_TITLE}
-                    """.trimIndent(),
-                )
-            }
         }
         if (matchActionLog) {
             SimpleCard(

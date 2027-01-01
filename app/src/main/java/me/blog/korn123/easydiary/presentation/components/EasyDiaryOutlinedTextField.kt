@@ -66,6 +66,12 @@ import me.blog.korn123.easydiary.utils.FontUtils
  * @param keyboardActions What an IME action does, such as confirming the dialog or adding the tag.
  * @param interactionSource The interaction of the field, for a caller that needs its focus state.
  * @param containerColor The color inside the border, or null for the transparent background of the host.
+ * @param textColor The color of the typed text; the default is the text color setting.
+ * @param placeholderColor The color of the hint, alpha included; the default is the text color at [PLACEHOLDER_ALPHA].
+ * @param cursorColor The color of the cursor; the default is the primary color.
+ * @param focusedBorderColor The color of the border while focused; the default is the primary color.
+ * @param unfocusedBorderColor The color of the border while unfocused; the default is the text color at
+ * [UNFOCUSED_BORDER_ALPHA].
  * @param fontFamily The font family the field is drawn with; the default is the font chosen in Settings.
  * @param fontSize The global font size setting in sp; the default is the current setting.
  */
@@ -84,6 +90,11 @@ fun EasyDiaryOutlinedTextField(
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     containerColor: Color? = null,
+    textColor: Color? = null,
+    placeholderColor: Color? = null,
+    cursorColor: Color? = null,
+    focusedBorderColor: Color? = null,
+    unfocusedBorderColor: Color? = null,
     fontFamily: FontFamily? =
         if (LocalInspectionMode.current) {
             null
@@ -93,8 +104,13 @@ fun EasyDiaryOutlinedTextField(
     fontSize: Float = LocalContext.current.config.settingFontSizeSp,
 ) {
     val context = LocalContext.current
-    val textColor = Color(context.config.textColor)
+    val defaultTextColor = Color(context.config.textColor)
     val primaryColor = Color(context.config.primaryColor)
+    val resolvedTextColor = textColor ?: defaultTextColor
+    val resolvedPlaceholderColor = placeholderColor ?: defaultTextColor.copy(alpha = PLACEHOLDER_ALPHA)
+    val resolvedCursorColor = cursorColor ?: primaryColor
+    val resolvedFocusedBorderColor = focusedBorderColor ?: primaryColor
+    val resolvedUnfocusedBorderColor = unfocusedBorderColor ?: defaultTextColor.copy(alpha = UNFOCUSED_BORDER_ALPHA)
     val lineSpacingScaleFactor = context.config.lineSpacingScaleFactor
     val resolvedContainerColor = containerColor ?: Color.Transparent
     val minHeight = if (label != null) LABELLED_FIELD_MIN_HEIGHT_DP.dp else FIELD_MIN_HEIGHT_DP.dp
@@ -103,7 +119,7 @@ fun EasyDiaryOutlinedTextField(
             val content: @Composable () -> Unit = {
                 SimpleText(
                     text = text,
-                    fontColor = textColor,
+                    fontColor = resolvedTextColor,
                     fontSize = fontSize,
                     fontFamily = fontFamily,
                     maxLines = 1,
@@ -116,8 +132,8 @@ fun EasyDiaryOutlinedTextField(
             val content: @Composable () -> Unit = {
                 SimpleText(
                     text = text,
-                    alpha = PLACEHOLDER_ALPHA,
-                    fontColor = textColor,
+                    alpha = resolvedPlaceholderColor.alpha,
+                    fontColor = resolvedPlaceholderColor,
                     fontSize = fontSize,
                     fontFamily = fontFamily,
                     maxLines = 1,
@@ -133,13 +149,13 @@ fun EasyDiaryOutlinedTextField(
             modifier = fieldModifier.fillMaxWidth().heightIn(min = minHeight),
             textStyle =
                 TextStyle(
-                    color = textColor,
+                    color = resolvedTextColor,
                     fontSize = fontSize.sp,
                     fontFamily = fontFamily,
                     lineHeight = (fontSize * lineSpacingScaleFactor).sp,
                 ),
             singleLine = singleLine,
-            cursorBrush = SolidColor(primaryColor),
+            cursorBrush = SolidColor(resolvedCursorColor),
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             interactionSource = interactionSource,
@@ -163,8 +179,8 @@ fun EasyDiaryOutlinedTextField(
                             interactionSource = interactionSource,
                             colors =
                                 OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = primaryColor,
-                                    unfocusedBorderColor = textColor.copy(alpha = UNFOCUSED_BORDER_ALPHA),
+                                    focusedBorderColor = resolvedFocusedBorderColor,
+                                    unfocusedBorderColor = resolvedUnfocusedBorderColor,
                                     focusedContainerColor = resolvedContainerColor,
                                     unfocusedContainerColor = resolvedContainerColor,
                                 ),

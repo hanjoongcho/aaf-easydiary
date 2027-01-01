@@ -17,11 +17,18 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -33,20 +40,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import me.blog.korn123.easydiary.BuildConfig
+import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.ActionLog
 import me.blog.korn123.easydiary.enums.ExportOption
 import me.blog.korn123.easydiary.extensions.actionLogRepository
+import me.blog.korn123.easydiary.extensions.applyFullScreenStatusBarTheme
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.openOverDueNotification
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
-import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
-import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
 import me.blog.korn123.easydiary.presentation.dev.components.*
 import me.blog.korn123.easydiary.presentation.settings.components.CardContainer
@@ -75,7 +82,9 @@ class DevActivity : BaseDevActivity() {
 
         binding.composeView.setContent {
             AppTheme {
-                updateStatusBarAppearance()
+                // The fixed search header fills the status bar area with the primary color, so the status bar icons
+                // follow that color (white on a dark primary color) instead of the screen background.
+                applyFullScreenStatusBarTheme(config.primaryColor)
                 updateNavigationBarAppearance()
 
                 val configuration = LocalConfiguration.current
@@ -84,32 +93,47 @@ class DevActivity : BaseDevActivity() {
                 var devSearchQuery by rememberSaveable { mutableStateOf("") }
                 var actionLogs by remember { mutableStateOf<List<ActionLog>?>(null) }
                 Box(modifier = Modifier.fillMaxSize()) {
-                    Scaffold(
-                        contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
-                        topBar = {
-                            EasyDiaryActionBar(
-                                title = "Easy-Diary Dev Mode",
-                                subTitle = String.format(LocalLocale.current.platformLocale, "v%s_%s_%s (%d)", BuildConfig.VERSION_NAME, BuildConfig.FLAVOR, BuildConfig.BUILD_TYPE, BuildConfig.VERSION_CODE),
-                            ) {
-                                finishActivityWithPauseLock()
-                            }
-                        },
-                        containerColor = Color(config.screenBackgroundColor),
-                        content = { innerPadding ->
-                            CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
-                                Column(
-                                    modifier =
-                                        Modifier
-                                            .fillMaxSize()
-                                            .padding(innerPadding),
-                                ) {
-                                    DevSearchBar(
-                                        query = devSearchQuery,
-                                        onQueryChange = { devSearchQuery = it },
-                                    )
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        // The search header sits outside the scroll, full-bleed behind the status bar: the primary
+                        // color band tops the screen and the Build Info card is the first item below it.
+                        DevSearchHeader(
+                            query = devSearchQuery,
+                            onQueryChange = { devSearchQuery = it },
+                        )
+                        CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
+                            // The header already takes the status bar height, so only the horizontal insets remain.
+                            Scaffold(
+                                modifier = Modifier.weight(1f),
+                                contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
+                                containerColor = Color(config.screenBackgroundColor),
+                                floatingActionButton = {
+                                    Box(modifier = Modifier.padding(bottom = bottomPadding)) {
+                                        FloatingActionButton(
+                                            onClick = { finishActivityWithPauseLock() },
+                                            containerColor = Color(config.primaryColor),
+                                            contentColor = Color.White,
+                                            shape = CircleShape,
+                                            elevation = FloatingActionButtonDefaults.elevation(8.dp),
+                                            modifier = Modifier.size(40.dp),
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(id = R.drawable.ic_cross),
+                                                contentDescription = "Finish Activity",
+                                            )
+                                        }
+                                    }
+                                },
+                                floatingActionButtonPosition = FabPosition.Center,
+                                content = { innerPadding ->
                                     CardContainer(
-                                        modifier = Modifier.weight(1f),
+                                        modifier =
+                                            Modifier
+                                                .fillMaxSize()
+                                                .padding(innerPadding),
                                     ) {
+                                        DevBuildInfoCard(
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
                                         val settingCardModifier =
                                             Modifier
                                                 .weight(1f)
@@ -211,13 +235,13 @@ class DevActivity : BaseDevActivity() {
                                         FingerPrint(settingCardModifier, maxItemsInEachRow)
 
                                         Spacer(
-                                            modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding),
+                                            modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding + 72.dp),
                                         )
                                     }
-                                }
-                            }
-                        },
-                    )
+                                },
+                            )
+                        }
+                    }
                     AnimatedVisibility(
                         visible = baseDevViewModel.isLoading,
                         enter = fadeIn(),
