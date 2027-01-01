@@ -188,7 +188,7 @@ flowchart TB
 | `presentation.dday` | 2 | D-Day ViewModel과 Compose 편집 다이얼로그 | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | 대시보드 D-Day 카드 | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | 개발자 화면 베이스와 Compose 샘플 | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
-| `presentation.dev.components` | 2 | 개발자 화면 카드와 검색 | `DevComponents.kt`, `DevSearchComponents.kt` |
+| `presentation.dev.components` | 4 | 개발자 화면 카드·검색·빌드 정보·액션 로그 다이얼로그 | `DevComponents.kt`, `DevSearchComponents.kt`, `DevBuildInfoComponents.kt`, `ActionLogDialog.kt` |
 | `presentation.dev.sample` | 2 | 샘플 일기 카탈로그와 시더 | `SampleDiaryCatalog`, `SampleDiarySeeder` |
 | `presentation.diary` | 3 | XML 화면이 함께 쓰는 일기 ViewModel | `DiaryViewModel`, `DiaryReadViewModel`, `LinkedDiaryViewModel` |
 | `presentation.fingerprintlock` | 2 | 지문 잠금 화면 호스트와 ViewModel | `FingerprintLockActivity`, `FingerprintLockViewModel` |
@@ -299,7 +299,7 @@ flowchart LR
 | 파일 | 패키지 | Composable과 역할 | 사용처 / 비고 |
 | --- | --- | --- | --- |
 | `EasyDiaryTheme.kt` | `presentation.theme` | `AppTheme` — 사용자가 저장한 `Config.primaryColor`, `backgroundColor`, `textColor`로 Material 3 색 구성을 만들어 XML 화면과 Compose 화면이 한 가지 테마를 쓰게 함 | 모든 Compose 화면이 내용을 `AppTheme`으로 감쌈. 다만 몇몇 XML 호스팅 `ComposeView` 버튼(GalleryActivity, PostcardViewerActivity, BaseSettingsActivity)은 버튼 Composable을 직접 호출 |
-| `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — 뒤로가기 또는 닫기 아이콘이 있는 앱 스타일 상단 앱 바 | Compose 화면(`DevActivity`, `MarkDownViewerScreen`, 갤러리·사진·엽서 뷰어, 타임라인 등) |
+| `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — 뒤로가기 또는 닫기 아이콘이 있는 앱 스타일 상단 앱 바 | Compose 화면(`MarkDownViewerScreen`, 갤러리·사진·엽서 뷰어, 타임라인 등) |
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — 테마를 따르는 텍스트·정사각·원형·심벌 아이콘 버튼 | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — 내비게이션 바와 IME 패딩을 더하는 우측 정렬 행 | `MainBottomSheet` |
 | `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — 레거시 XML 알림 다이얼로그 모양으로 그린 Compose 다이얼로그 | `TagFilterAllDialog`, `MainOptionDialog`, `SketchpadScreen`, `WritingStreakCard`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `TagManagementScreen`, `TreeComponent` |
@@ -351,7 +351,9 @@ flowchart LR
 | 파일 | 패키지 | Composable과 역할 | 사용처 / 비고 |
 | --- | --- | --- | --- |
 | `DevComponents.kt` | `presentation.dev.components` | `RefactoringBacklog`, `SampleDiaryData`, `Etc`, `ExportRealmToJson`, `DevModeSettings`, `ComposeDemo`, `Notification`, `LocationManager`, `AlertDialog`, `DebugToast`, `CustomLauncher`, `Coroutine`, `FingerPrint` — 개발자 화면의 카드 섹션 13개. 각 섹션이 `LocalDevSearchQuery`로 걸러짐 | 두 플레이버의 `DevActivity` |
-| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchBar`(`LocalDevSearchQuery`, `DevSectionSearch` 포함) — 개발 카드를 거르고 빈 섹션을 숨기는 검색 필드. PR #509(이슈 #508)에서 추가 | `DevActivity`(foss, gms) |
+| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchHeader`, `DevSearchBar`(`LocalDevSearchQuery`, `DevSectionSearch` 포함) — 화면 맨 위 `primaryColor` 고정 헤더와 개발 카드를 거르고 빈 섹션을 숨기는 검색 필드. 검색 필드는 PR #509(이슈 #508), 상단 헤더는 PR #622, 키보드가 닫혀 있을 때 지우기 버튼이 포커스를 해제하는 동작은 PR #625에서 추가 | `DevActivity`(foss, gms) |
+| `DevBuildInfoComponents.kt` | `presentation.dev.components` | `DevBuildInfoCard`, `BuildInfoEntryColumn` — 버전·버전 코드·flavor·빌드 타입·커밋·Android·제조사·모델·커밋 제목을 2컬럼으로 보여 주는 상단 빌드 정보 요약 카드. PR #622에서 상단 툴바와 `Check Build Info` 카드를 대체 | 두 플레이버의 `DevActivity` |
+| `ActionLogDialog.kt` | `presentation.dev.components` | `ActionLogDialog` — `Etc` 섹션의 `Action Log` 카드가 여는 기록 목록 다이얼로그(이슈 #599 Phase 2) | 두 플레이버의 `DevActivity` |
 | `DevActivity.kt` | `presentation.dev` (gms 소스셋) | `GoogleMobileService` — Google 로그인·동기화 확인용 GMS 전용 카드 | GMS `DevActivity`. foss `DevActivity`는 이 Composable 없이 같은 공용 카드를 호스팅 |
 | `Demo1Activity.kt` | `presentation.dev` | `NestedScrollConnection`, `FullScreenWithEdgeToEdge`, `FastScrollLazyColumnSample1`, `FastScrollLazyColumnSample2`, `FastScrollLazyColumnSample3`, `LargeTopAppBarSample` — Compose 샘플 | `Demo1Activity`(매니페스트 등록) |
 | `SelfDevelopmentRepoActivity.kt` | `presentation.dev` | `SelfDevelopmentRepo`, `SelfDevelopmentRepoContent` — `TreeContent`로 만든 저장소 탐색 화면 | `SelfDevelopmentRepoActivity`(매니페스트 등록) |
@@ -447,8 +449,9 @@ flowchart TB
 
     subgraph DEV["개발자 모드 — presentation.dev.DevActivity"]
         DA["DevActivity (foss / gms)"]
-        DA --> DSB["DevSearchBar"]
+        DA --> DSH["DevSearchHeader → DevSearchBar"]
         DA --> CC["CardContainer"]
+        CC --> BI["DevBuildInfoCard"]
         CC --> RB["RefactoringBacklog → SimpleCard"]
         CC --> SD["SampleDiaryData → SimpleCard"]
         CC --> ETC["Etc → SimpleCard"]

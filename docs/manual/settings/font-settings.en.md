@@ -4,7 +4,7 @@
 
 Easy Diary lets you change the typeface your diary is drawn in, the size of its text, how much space sits between lines, and whether diary titles are bold. All four sit on one page: **Settings → Font setting**, the second page of [Settings](README.en.md).
 
-- **Baseline:** `origin/develop` at [`33ff8f8d34f9fc738f30b85e1dbf40d66fa85e2f`](https://github.com/hanjoongcho/aaf-easydiary/commit/33ff8f8d34f9fc738f30b85e1dbf40d66fa85e2f) (2026-12-29).
+- **Baseline:** `origin/develop` at [`f7ea73f8cd1bba212e8041503ae30a0f22d160ef`](https://github.com/hanjoongcho/aaf-easydiary/commit/f7ea73f8cd1bba212e8041503ae30a0f22d160ef) (2027-01-01).
 - **Related documents:** [Settings](README.en.md), [FAQ](../../faq/faq_en.md).
 
 ## Contents
@@ -66,7 +66,7 @@ The **Set font size** card changes the size of the app's text. The current size 
 * Range **10.0 to 35.0 sp** in steps of **0.5 sp**; a fresh install starts at **15.0 sp**.
 * Tap − / + to change the size by one step.
 * The value is stored in sp as it is (`font_size_sp`), and the app draws text at that sp value multiplied by the device **system font size (font scale)**. Raising the font size in the device settings grows the text that follows this setting together with fixed sp text.
-* The top toolbar follows this value too, drawn a little larger or smaller to fit its spot (toolbar title ×1.1–1.3, subtitle ×0.9). A few areas that use fixed sizes — calendar date numbers, D-Day badges, the lock-screen keypad — do not follow it.
+* The top toolbar follows this value too, drawn a little larger or smaller to fit its spot (toolbar title ×1.15–1.30, subtitle ×0.85). Calendar date numbers, D-Day badges and the symbol picker tabs also grow and shrink at 0.75× the setting, while a few areas that use fixed sizes — the lock-screen keypad, the alarm clock and home-screen widgets — do not follow it.
 
 ## Adding a TTF font
 

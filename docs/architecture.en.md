@@ -188,7 +188,7 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.dday` | 2 | D-Day ViewModel and Compose edit dialog | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | Dashboard D-Day cards | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | Developer console base and Compose samples | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
-| `presentation.dev.components` | 2 | Developer console cards and search | `DevComponents.kt`, `DevSearchComponents.kt` |
+| `presentation.dev.components` | 4 | Developer console cards, search, build info and the action log dialog | `DevComponents.kt`, `DevSearchComponents.kt`, `DevBuildInfoComponents.kt`, `ActionLogDialog.kt` |
 | `presentation.dev.sample` | 2 | Sample diary catalog and seeder | `SampleDiaryCatalog`, `SampleDiarySeeder` |
 | `presentation.diary` | 3 | Diary ViewModels shared by the XML screens | `DiaryViewModel`, `DiaryReadViewModel`, `LinkedDiaryViewModel` |
 | `presentation.fingerprintlock` | 2 | Fingerprint lock screen host and ViewModel | `FingerprintLockActivity`, `FingerprintLockViewModel` |
@@ -299,7 +299,7 @@ flowchart LR
 | File | Package | Composables and role | Used by / notes |
 | --- | --- | --- | --- |
 | `EasyDiaryTheme.kt` | `presentation.theme` | `AppTheme` — Material 3 color scheme built from the writer's `Config.primaryColor`, `backgroundColor`, `textColor`, so XML and Compose screens share one theme | Every Compose screen wraps its content in `AppTheme`; a few XML-hosted `ComposeView` buttons (GalleryActivity, PostcardViewerActivity, BaseSettingsActivity) call the button composables directly |
-| `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — app-styled top app bar with back or close icon | Compose screens (DevActivity, MarkDownViewerScreen, gallery/photo/postcard viewers, timeline, ...) |
+| `TopAppBar.kt` | `presentation.components` | `EasyDiaryActionBar`, `EasyDiaryLargeActionBar` — app-styled top app bar with back or close icon | Compose screens (MarkDownViewerScreen, gallery/photo/postcard viewers, timeline, ...) |
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — themed text, square, circle and symbol-icon buttons | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — right-aligned row that adds navigation-bar and IME padding | `MainBottomSheet` |
 | `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — Compose dialog drawn in the legacy XML alert-dialog style | `TagFilterAllDialog`, `MainOptionDialog`, `SketchpadScreen`, `WritingStreakCard`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `TagManagementScreen`, `TreeComponent` |
@@ -351,7 +351,9 @@ flowchart LR
 | File | Package | Composables and role | Used by / notes |
 | --- | --- | --- | --- |
 | `DevComponents.kt` | `presentation.dev.components` | `RefactoringBacklog`, `SampleDiaryData`, `Etc`, `ExportRealmToJson`, `DevModeSettings`, `ComposeDemo`, `Notification`, `LocationManager`, `AlertDialog`, `DebugToast`, `CustomLauncher`, `Coroutine`, `FingerPrint` — the 13 card sections of the dev console, each filtered by `LocalDevSearchQuery` | Both flavors' `DevActivity` |
-| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchBar` (with `LocalDevSearchQuery` and `DevSectionSearch`) — search field that filters dev cards and hides empty sections; added in PR #509 (issue #508) | `DevActivity` (foss and gms) |
+| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchHeader`, `DevSearchBar` (with `LocalDevSearchQuery` and `DevSectionSearch`) — the fixed `primaryColor` header at the top of the screen and the search field that filters dev cards and hides empty sections; the search field was added in PR #509 (issue #508), the top header in PR #622, and clearing focus from the clear button when the keyboard is closed in PR #625 | `DevActivity` (foss and gms) |
+| `DevBuildInfoComponents.kt` | `presentation.dev.components` | `DevBuildInfoCard`, `BuildInfoEntryColumn` — the build info summary card at the top, laying out version, version code, flavor, build type, commit, Android, manufacturer, model and commit title in two columns; PR #622 replaced the top bar and the `Check Build Info` card with it | Both flavors' `DevActivity` |
+| `ActionLogDialog.kt` | `presentation.dev.components` | `ActionLogDialog` — the recorded action log list opened by the `Action Log` card of the `Etc` section (issue #599 Phase 2) | Both flavors' `DevActivity` |
 | `DevActivity.kt` | `presentation.dev` (gms source set) | `GoogleMobileService` — GMS-only card for Google sign-in and sync checks | GMS `DevActivity`; the foss `DevActivity` hosts the same shared cards without this composable |
 | `Demo1Activity.kt` | `presentation.dev` | `NestedScrollConnection`, `FullScreenWithEdgeToEdge`, `FastScrollLazyColumnSample1`, `FastScrollLazyColumnSample2`, `FastScrollLazyColumnSample3`, `LargeTopAppBarSample` — Compose samples | `Demo1Activity` (declared in the manifest) |
 | `SelfDevelopmentRepoActivity.kt` | `presentation.dev` | `SelfDevelopmentRepo`, `SelfDevelopmentRepoContent` — repository browser screen built on `TreeContent` | `SelfDevelopmentRepoActivity` (declared in the manifest) |
@@ -447,8 +449,9 @@ flowchart TB
 
     subgraph DEV["Developer mode — presentation.dev.DevActivity"]
         DA["DevActivity (foss / gms)"]
-        DA --> DSB["DevSearchBar"]
+        DA --> DSH["DevSearchHeader → DevSearchBar"]
         DA --> CC["CardContainer"]
+        CC --> BI["DevBuildInfoCard"]
         CC --> RB["RefactoringBacklog → SimpleCard"]
         CC --> SD["SampleDiaryData → SimpleCard"]
         CC --> ETC["Etc → SimpleCard"]
