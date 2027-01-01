@@ -46,6 +46,7 @@ import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryOutlinedTextField
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -395,7 +396,11 @@ private fun DiarySymbolInput(
         Spacer(modifier = Modifier.width(4.dp))
         Text(
             text = "▼",
-            style = TextStyle(color = textColor, fontSize = 11.sp),
+            style =
+                TextStyle(
+                    color = textColor,
+                    fontSize = (LocalContext.current.config.settingFontSizeSp * FONT_SIZE_RATIO_XS).sp,
+                ),
         )
     }
 }

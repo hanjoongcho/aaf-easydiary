@@ -61,7 +61,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kizitonwose.calendar.compose.HorizontalCalendar
@@ -83,6 +82,7 @@ import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.helper.SettingConstants
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.presentation.components.CustomCircleIconButton
@@ -182,13 +182,15 @@ fun CalendarContent(
     // The settings and today are read once here instead of once per day cell and per diary row (a month used to
     // re-read context.config and the font for every visible label). They are refreshed when the screen resumes so
     // a font or theme changed in Settings still reaches the grid.
-    val eventFontSizeSp = 10.sp.value
+    // The diary labels, the day numbers and the "+N" count share the XS step of the app font size setting.
+    var xsFontSizeSp by remember { mutableStateOf(context.config.settingFontSizeSp * FONT_SIZE_RATIO_XS) }
     var today by remember { mutableStateOf(LocalDate.now()) }
     var fontFamily by remember { mutableStateOf(FontUtils.getComposeFontFamily(context)) }
     var textColor by remember { mutableStateOf(Color(context.config.textColor)) }
     var backgroundColor by remember { mutableStateOf(Color(context.config.backgroundColor)) }
     var lineSpacingScaleFactor by remember { mutableStateOf(context.config.lineSpacingScaleFactor) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        xsFontSizeSp = context.config.settingFontSizeSp * FONT_SIZE_RATIO_XS
         today = LocalDate.now()
         fontFamily = FontUtils.getComposeFontFamily(context)
         textColor = Color(context.config.textColor)
@@ -326,7 +328,7 @@ fun CalendarContent(
                         textColor = textColor,
                         backgroundColor = backgroundColor,
                         lineSpacingScaleFactor = lineSpacingScaleFactor,
-                        fontSizeSp = eventFontSizeSp,
+                        xsFontSizeSp = xsFontSizeSp,
                     ) { clicked ->
                         if (enableScroll) {
                             calendarViewModel.setSelectedDate(clicked)
@@ -637,7 +639,7 @@ fun DayContent(
     textColor: Color,
     backgroundColor: Color,
     lineSpacingScaleFactor: Float,
-    fontSizeSp: Float,
+    xsFontSizeSp: Float,
     onClick: (LocalDate) -> Unit,
 ) {
     val isCurrentMonth = day.position == DayPosition.MonthDate
@@ -710,7 +712,7 @@ fun DayContent(
                             color = if (isCurrentMonth) dayColor else dayColor.copy(alpha = 0.3f),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Normal,
-                            fontSize = 11.sp,
+                            fontSize = xsFontSizeSp,
                         )
                     }
                 }
@@ -721,7 +723,7 @@ fun DayContent(
                         text = "+$extraCount",
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.labelSmall,
-                        fontSize = 8.sp,
+                        fontSize = xsFontSizeSp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.align(Alignment.CenterEnd),
                     )
@@ -762,7 +764,7 @@ fun DayContent(
                             SimpleText(
                                 text = summaryLabel,
                                 maxLines = 1,
-                                fontSize = fontSizeSp,
+                                fontSize = xsFontSizeSp,
                                 fontColor = textColor,
                                 fontFamily = fontFamily,
                                 lineSpacingScaleFactor = lineSpacingScaleFactor,

@@ -27,6 +27,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 
@@ -96,7 +97,7 @@ fun DdayCard(
 /** The `ADD` card: one label, smaller padding and so a shorter card than a stored D-Day has. */
 @Composable
 private fun DdayAddLabel(textColor: Color) {
-    val textSize = ADD_LABEL_TEXT_SIZE_SP
+    val textSize = LocalContext.current.config.settingFontSizeSp * FONT_SIZE_RATIO_M
 
     SimpleText(
         text = stringResource(R.string.dashboard_dday_add),
@@ -229,12 +230,13 @@ private val CARD_CONTENT_PADDING = PaddingValues(horizontal = 14.dp, vertical = 
 private val NEW_ITEM_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertical = 5.dp)
 
 /**
- * `basic_text_medium` for the `ADD` card, which keeps its own small size so it stands out beside the stored cards.
+ * The label of the `ADD` card takes [FONT_SIZE_RATIO_M] of the app font size setting (`config.settingFontSizeSp`, in
+ * sp), the step of the body text, so it keeps its own smaller size beside the stored cards and still follows the size
+ * the user chose.
  *
  * The title of a stored card takes `config.settingFontSizeSp` (sp), the app font size setting the dashboard diary
  * title uses, and the target date and the remaining days in the badge take [FONT_SIZE_RATIO_XS] of the title.
  */
-private const val ADD_LABEL_TEXT_SIZE_SP = 15F
 private const val TARGET_DATE_ALPHA = 0.65F
 
 /**

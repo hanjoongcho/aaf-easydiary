@@ -45,7 +45,9 @@ import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_L
 import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -92,7 +94,7 @@ fun WritingStreakCard(
     val config = context.config
     val primaryColor = Color(config.primaryColor)
     val textColor = Color(config.textColor)
-    val titleFontSize = TITLE_FONT_SIZE_SP
+    val titleFontSize = config.settingFontSizeSp * FONT_SIZE_RATIO_L
 
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
@@ -292,8 +294,8 @@ private fun StreakHeatmap(
 ) {
     val context = LocalContext.current
     val shape = RoundedCornerShape(HEATMAP_CELL_RADIUS)
-    val monthFontSize = MONTH_FONT_SIZE_SP
-    val dayNumberFontSize = DAY_NUMBER_FONT_SIZE_SP
+    val monthFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_XS
+    val dayNumberFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_XS
     var openedDay by remember { mutableStateOf<StreakHeatmapDay?>(null) }
 
     Column(verticalArrangement = Arrangement.spacedBy(HEATMAP_CELL_SPACING)) {
@@ -505,10 +507,8 @@ private fun LocalDate.mediumDateLabel(locale: Locale): String =
 
 private const val DAYS_IN_WEEK = 7
 
-// The text sizes of the card, in sp (SimpleText reads its fontSize in sp).
-
-/** The card title keeps the size of the dashboard card titles of the app, whatever the text size is set to. */
-private const val TITLE_FONT_SIZE_SP = 17F
+// The text sizes of the card, in sp (SimpleText reads its fontSize in sp): the title, the month and the day numbers
+// take the shared FONT_SIZE_RATIO steps of the app font size setting.
 
 /** The upper bounds of the sizes that follow the text size setting, so a large setting keeps the card in shape. */
 private const val MAX_CURRENT_FONT_SIZE_SP = 36F
@@ -520,8 +520,6 @@ private const val BADGE_BACKGROUND_ALPHA = 0.08F
 private const val AT_RISK_BACKGROUND_ALPHA = 0.16F
 
 /** The month above a column and the day inside a square are small and quiet beside the numbers of the card. */
-private const val MONTH_FONT_SIZE_SP = 9F
-private const val DAY_NUMBER_FONT_SIZE_SP = 8F
 private const val MONTH_LABEL_ALPHA = 0.6F
 
 /** The day of a square without an entry is written faintly, so the square still reads as an empty one. */

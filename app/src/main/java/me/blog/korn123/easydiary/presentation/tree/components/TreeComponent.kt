@@ -64,6 +64,7 @@ import me.blog.korn123.easydiary.helper.ColorConstants.HIGHLIGHT_COLOR
 import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
 import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.helper.SELECTED_SEARCH_QUERY
@@ -195,7 +196,7 @@ fun TreeContent(
                                     TextStyle(
                                         fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context),
                                         color = Color(config.textColor),
-                                        fontSize = 16.sp,
+                                        fontSize = (config.settingFontSizeSp * FONT_SIZE_RATIO_M).sp,
                                     ),
                             )
                         }

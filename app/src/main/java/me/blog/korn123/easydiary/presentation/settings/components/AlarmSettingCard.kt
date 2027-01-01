@@ -44,6 +44,7 @@ import me.blog.korn123.easydiary.helper.ComposeConstants.HORIZONTAL_PADDING
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.ComposeConstants.VERTICAL_PADDING
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.utils.FontUtils
 
@@ -119,7 +120,7 @@ fun AlarmCard(
                                     )
                                 },
                             color = textColor,
-                            fontSize = TextUnit(11F, TextUnitType.Sp),
+                            fontSize = TextUnit(fontSize * FONT_SIZE_RATIO_XS, TextUnitType.Sp),
                         ),
                     modifier =
                         Modifier
@@ -151,6 +152,7 @@ fun AlarmCard(
                                     )
                                 },
                             color = Color(LocalContext.current.config.textColor),
+                            // Confirmed exception (#615): the large alarm time stays at 44 sp.
                             fontSize = TextUnit(44F, TextUnitType.Sp),
                         ),
                 )

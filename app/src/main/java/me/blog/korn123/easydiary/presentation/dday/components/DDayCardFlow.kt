@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 
 /**
@@ -49,7 +50,7 @@ fun DdayCardFlow(
 ) {
     val context = LocalContext.current
     val toggleTextColor = Color(context.config.textColor)
-    val toggleTextSize = TOGGLE_TEXT_SIZE_SP
+    val toggleTextSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_M
 
     // The content of the list and of the row under it, made here and not in the measure pass: a lambda made in the
     // measure pass is a new one on every pass, and the list would compose its cards again whenever it is only
@@ -216,6 +217,3 @@ private fun DdayExpandToggle(
 private const val MEASURE_KEY = "measure"
 private const val PLACE_KEY = "place"
 private const val TOGGLE_KEY = "toggle"
-
-/** `basic_text_medium`, which `applyGlobalSize` left at its own size. */
-private const val TOGGLE_TEXT_SIZE_SP = 15F
