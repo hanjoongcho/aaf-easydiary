@@ -43,5 +43,17 @@
         <attr name="applyGlobalColor" format="boolean" />
         <attr name="applyHighLight" format="boolean" />
         <attr name="applyBoldStyle" format="boolean" />
+        <!--
+            The step of the shared font size ratios (issue #615) that `Context.initTextSize` draws this view at, as
+            `settingFontSizeSp × FONT_SIZE_RATIO_*`: xs, s, m, l or xl (values 0..4, mapped in views.FixedTextView).
+            Without it a view with `applyGlobalSize` false keeps the fixed textSize of its layout.
+        -->
+        <attr name="fontSizeRatio" format="enum">
+            <enum name="xs" value="0" />
+            <enum name="s" value="1" />
+            <enum name="m" value="2" />
+            <enum name="l" value="3" />
+            <enum name="xl" value="4" />
+        </attr>
     </declare-styleable>
 </resources>

@@ -89,6 +89,7 @@ import me.blog.korn123.easydiary.extensions.diaryRepository
 import me.blog.korn123.easydiary.extensions.dpToPixel
 import me.blog.korn123.easydiary.extensions.getContrastColor
 import me.blog.korn123.easydiary.extensions.getDefaultDisplay
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeToast
@@ -982,6 +983,9 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
     }
 
     private fun openCustomOptionMenu() {
+        // The option menu items read the M step of the font size setting (style `text_popup_menu_item`), applied each
+        // time the menu opens so a font size change in the settings is in effect (issue #615).
+        initTextSize(popupMenuBinding.root)
         FontUtils.setFontsTypeface(this@DiaryMainActivity, null, popupMenuBinding.root, true)
 
         popupWindow =

@@ -17,6 +17,7 @@
             android:textSize="@dimen/basic_text_medium"
             app:applyGlobalColor="true"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="m"
             app:applyHighLight="false"
             app:layout_constraintEnd_toStartOf="@+id/image_d_day_sort_order"
             app:layout_constraintStart_toStartOf="parent"
@@ -47,6 +48,7 @@
                 android:textSize="@dimen/basic_text_medium"
                 app:applyGlobalColor="true"
                 app:applyGlobalSize="false"
+                app:fontSizeRatio="m"
                 android:text="@string/dashboard_dday_flexbox_option"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>

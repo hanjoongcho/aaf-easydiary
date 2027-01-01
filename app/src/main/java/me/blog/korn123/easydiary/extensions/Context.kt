@@ -1897,7 +1897,15 @@ fun Context.initTextSize(
         .forEach {
             when (it) {
                 is FixedTextView -> {
-                    if (it.applyGlobalSize) it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
+                    when {
+                        // A view with `app:fontSizeRatio` draws at that step of the setting instead of its fixed
+                        // layout size (issue #615). A view with only `applyGlobalSize = false` keeps its fixed size.
+                        it.fontSizeRatio > 0F -> {
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * it.fontSizeRatio)
+                        }
+
+                        it.applyGlobalSize -> it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp)
+                    }
                 }
 
                 is Button -> {}
@@ -1911,7 +1919,10 @@ fun Context.initTextSize(
                             it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * FONT_SIZE_RATIO_S)
                         }
 
-                        R.id.symbolTextArrow -> {}
+                        R.id.symbolTextArrow -> {
+                            // The small "▼" beside the symbol label of the editor follows the XS step.
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * FONT_SIZE_RATIO_XS)
+                        }
 
                         R.id.createdDate -> {}
 

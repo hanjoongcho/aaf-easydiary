@@ -19,6 +19,7 @@
             android:textSize="@dimen/basic_text_large"
             app:applyGlobalColor="true"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="l"
             app:applyHighLight="false" />
 
         <me.blog.korn123.easydiary.views.FixedCardView
@@ -40,7 +41,8 @@
                     android:id="@+id/diaryBackupUsingGMS"
                     style="@style/text_dashboard_summary_sub_title"
                     android:textSize="@dimen/basic_text_extra_small"
-                    tools:text="2020 11 27" />
+                    tools:text="2020 11 27"
+                    app:fontSizeRatio="xs" />
             </LinearLayout>
         </me.blog.korn123.easydiary.views.FixedCardView>
 
@@ -63,7 +65,8 @@
                     android:id="@+id/attachedPhotoBackupUsingGMS"
                     style="@style/text_dashboard_summary_sub_title"
                     android:textSize="@dimen/basic_text_extra_small"
-                    tools:text="2020 11 27" />
+                    tools:text="2020 11 27"
+                    app:fontSizeRatio="xs" />
             </LinearLayout>
         </me.blog.korn123.easydiary.views.FixedCardView>
     </LinearLayout>

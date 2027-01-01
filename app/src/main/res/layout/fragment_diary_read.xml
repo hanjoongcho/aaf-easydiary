@@ -53,6 +53,7 @@
                                 android:textSize="@dimen/basic_text_extra_small"
                                 app:applyGlobalColor="false"
                                 app:applyGlobalSize="false"
+                                app:fontSizeRatio="xs"
                                 tools:text="D+11" />
                         </me.blog.korn123.easydiary.views.FixedCardView>
 

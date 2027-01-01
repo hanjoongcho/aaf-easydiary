@@ -18,6 +18,7 @@ import me.blog.korn123.easydiary.domain.model.History
 import me.blog.korn123.easydiary.extensions.changeDrawableIconColor
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dpToPixel
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.utils.FontUtils
 
 class HistoryAdapter : BaseBannerAdapter<History>() {
@@ -30,6 +31,9 @@ class HistoryAdapter : BaseBannerAdapter<History>() {
         val context = holder.itemView.context
         val binding = ItemHistoryBinding.bind(holder.itemView)
         binding.run {
+            // A history page is bound by the pager after the activity's `initTextSize` walk, so the date badge reads
+            // the font size setting (S step, issue #615) here.
+            context.initTextSize(root)
             if (history.attachedPhotoPath.isEmpty()) {
                 context.changeDrawableIconColor(context.config.primaryColor, bannerImage)
             } else {

@@ -37,7 +37,8 @@
                 android:layout_height="wrap_content"
                 android:textSize="@dimen/basic_text_extra_small"
                 app:applyGlobalColor="false"
-                app:applyGlobalSize="false" />
+                app:applyGlobalSize="false"
+                app:fontSizeRatio="xs" />
         </androidx.appcompat.widget.LinearLayoutCompat>
     </me.blog.korn123.easydiary.views.FixedCardView>
 

@@ -23,6 +23,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/image_expend_chart"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="l"
             app:applyGlobalColor="true"
             app:applyHighLight="false"
             />

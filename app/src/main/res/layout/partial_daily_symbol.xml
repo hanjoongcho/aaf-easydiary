@@ -29,6 +29,7 @@
             android:visibility="gone"
             app:applyGlobalColor="true"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="s"
             tools:text="×3"
             tools:visibility="visible" />
     </LinearLayout>

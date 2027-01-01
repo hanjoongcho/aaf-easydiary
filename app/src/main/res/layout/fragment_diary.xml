@@ -39,6 +39,7 @@
             android:textSize="@dimen/basic_text_small"
             app:applyGlobalColor="false"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="s"
             app:applyHighLight="false" />
     </me.blog.korn123.easydiary.views.FixedCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>

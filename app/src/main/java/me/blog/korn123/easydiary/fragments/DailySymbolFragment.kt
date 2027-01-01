@@ -31,6 +31,7 @@ import me.blog.korn123.easydiary.databinding.PartialDailySymbolBinding
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.extensions.EMPTY
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.updateCardViewPolicy
 import me.blog.korn123.easydiary.extensions.updateDashboardInnerCard
 import me.blog.korn123.easydiary.helper.AAF_TEST
@@ -260,6 +261,9 @@ class DailySymbolFragment : Fragment() {
                 requireActivity().updateDashboardInnerCard(partialDailySymbolBinding.root)
                 selectedSymbolFlexBox.addView(partialDailySymbolBinding.root)
             }
+            // The selected symbol cards are inflated into the flex box here, so they are walked for the font size
+            // setting (S step, issue #615) as well as the card policy.
+            requireActivity().initTextSize(selectedSymbolFlexBox)
             requireActivity().updateCardViewPolicy(selectedSymbolFlexBox)
 
             dailyCardRecyclerView.minimumHeight = dailyCardRecyclerView.height

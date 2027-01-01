@@ -168,7 +168,8 @@
                         android:textColor="@color/white"
                         android:textSize="@dimen/basic_text_extra_small"
                         app:applyGlobalColor="false"
-                        app:applyGlobalSize="false" />
+                        app:applyGlobalSize="false"
+                        app:fontSizeRatio="xs" />
                 </me.blog.korn123.easydiary.views.FixedCardView>
             </androidx.appcompat.widget.LinearLayoutCompat>
         </androidx.constraintlayout.widget.ConstraintLayout>

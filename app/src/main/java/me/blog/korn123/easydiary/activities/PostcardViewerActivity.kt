@@ -23,11 +23,13 @@ import me.blog.korn123.easydiary.extensions.applyCollapsibleHeaderColors
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarInsets
 import me.blog.korn123.easydiary.extensions.applyHorizontalSystemBarMargins
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.spToPixelFloatValue
 import me.blog.korn123.easydiary.extensions.isLandScape
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openGridSettingDialog
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.helper.DIARY_POSTCARD_DIRECTORY
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XL
 import me.blog.korn123.easydiary.helper.GridItemDecorationPostcardViewer
 import me.blog.korn123.easydiary.helper.POSTCARD_SEQUENCE
 import me.blog.korn123.easydiary.helper.TransitionHelper
@@ -100,6 +102,9 @@ class PostcardViewerActivity : EasyDiaryActivity() {
     private fun applyHeaderColors() {
         binding.toolbarImage.setColorFilter(config.primaryColor.adjustAlpha(0.5F))
         applyCollapsibleHeaderColors(binding.appBar, binding.toolbarLayout)
+        // The 25sp expanded title of `CollapsingTextAppearance.Inverse` is a fixed size: the header takes the XL step
+        // of the font size setting (issue #615). The setter takes pixels.
+        binding.toolbarLayout.setExpandedTitleTextSize(spToPixelFloatValue(config.settingFontSizeSp * FONT_SIZE_RATIO_XL))
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

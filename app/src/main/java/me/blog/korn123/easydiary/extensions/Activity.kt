@@ -74,6 +74,7 @@ import me.blog.korn123.easydiary.enums.GridSpanMode
 import me.blog.korn123.easydiary.helper.CommonSymbolItems
 import me.blog.korn123.easydiary.helper.DIARY_EXECUTION_MODE
 import me.blog.korn123.easydiary.helper.EXECUTION_MODE_ACCESS_FROM_OUTSIDE
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.helper.FingerprintLockConstants
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_COARSE_LOCATION
 import me.blog.korn123.easydiary.helper.PERMISSION_ACCESS_FINE_LOCATION
@@ -732,6 +733,9 @@ suspend fun Activity.openFeelingSymbolDialog(
     val searchField =
         symbolDialog.findViewById<EditText>(R.id.diarySymbolGuide).apply {
             hint = searchHint
+            // The picker is a dialog, outside the activity's `initTextSize` walk, so its search field reads the M
+            // step of the font size setting itself instead of the fixed 14sp of `dialog_feeling_pager.xml` (#615).
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp * FONT_SIZE_RATIO_M)
         }
     // The app font reaches the sheet as well, starting with the search field in the bar.
     FontUtils.setFontsTypeface(this, null, symbolDialog as? ViewGroup)
@@ -1245,6 +1249,9 @@ fun Activity.setupDialogStuff(
             binding.dialogTitleTextview.apply {
                 setText(titleId)
                 setTextColor(config.textColor)
+                // `dialog_title.xml` keeps a fixed 14sp; the custom dialog title reads the M step of the font size
+                // setting as the shared dialog title does (issue #615).
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, config.settingFontSizeSp * FONT_SIZE_RATIO_M)
             }
             setCustomTitle(binding.dialogTitleTextview)
         }

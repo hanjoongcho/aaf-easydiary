@@ -12,6 +12,7 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.copyToClipboard
 import me.blog.korn123.easydiary.extensions.darkenColor
 import me.blog.korn123.easydiary.extensions.getThemeId
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.isColorLight
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.setupDialogStuff
@@ -93,7 +94,11 @@ class LineColorPickerDialog(
                 .setOnCancelListener { dialogDismissed() }
                 .create()
                 .apply {
-                    activity.setupDialogStuff(mDialogLineColorPickerBinding.root, this)
+                    activity.setupDialogStuff(mDialogLineColorPickerBinding.root, this) {
+                        // The line color picker does not run `Context.initTextSize` on its own, so its labels and hex
+                        // code read the font size setting (M) here (issue #615).
+                        activity.initTextSize(mDialogLineColorPickerBinding.root)
+                    }
                 }
     }
 

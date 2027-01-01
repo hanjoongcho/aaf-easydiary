@@ -118,6 +118,9 @@ class DailySymbolAdapter(
                 false -> binding.symbolOverflow.visibility = View.GONE
             }
 
+            // The symbol count cards are inflated into the flex box on every bind, so they are walked here as well
+            // to read the font size setting (S step, issue #615).
+            activity.initTextSize(binding.symbolFlexbox)
             activity.updateAppViews(binding.symbolFlexbox)
             activity.updateTextColors(binding.symbolFlexbox)
             activity.updateCardViewPolicy(binding.symbolFlexbox)
