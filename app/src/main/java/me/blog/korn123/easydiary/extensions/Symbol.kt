@@ -5,9 +5,11 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.domain.model.CustomSymbolCache
 import me.blog.korn123.easydiary.helper.SYMBOL_USER_CUSTOM_START
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
+import java.io.File
 
 /**
  * Creates the icon of a user custom symbol by decoding the picture that backs the symbol (issue #352).
@@ -58,6 +60,26 @@ fun Context.customSymbolDrawable(
  */
 fun Context.customSymbolImagePath(sequence: Int): String =
     if (sequence < SYMBOL_USER_CUSTOM_START) "" else CustomSymbolCache.imagePathOf(sequence).orEmpty()
+
+/**
+ * Whether this build can draw a picture for [sequence], the question a caller asks before it gives the symbol a spot
+ * of its own (the calendar's day rows).
+ *
+ * A number below 1 is a diary without a symbol, and a built-in number has a picture only when this flavor maps it to a
+ * drawable (the weather and task symbols every flavor has, or the full set of `gmsProd` and `lab`). A custom symbol is
+ * drawn only while its row is in [CustomSymbolCache] and the picture file that row names is still in the application
+ * data directory, so a deleted symbol or one whose picture went missing leaves nothing to draw. A caller that leaves
+ * a gap for the symbol asks here first, so a diary with nothing to draw starts its title at the row's left edge.
+ */
+fun Context.hasResolvableSymbol(sequence: Int): Boolean {
+    if (sequence < 1) return false
+    if (sequence < SYMBOL_USER_CUSTOM_START) {
+        return FlavorUtils.sequenceToSymbolResourceId(sequence) > 0
+    }
+    val imagePath = customSymbolImagePath(sequence)
+    if (imagePath.isEmpty()) return false
+    return File(EasyDiaryUtils.getApplicationDataDirectory(this) + imagePath).isFile
+}
 
 private fun BitmapFactory.Options.sampleSizeFor(
     width: Int,

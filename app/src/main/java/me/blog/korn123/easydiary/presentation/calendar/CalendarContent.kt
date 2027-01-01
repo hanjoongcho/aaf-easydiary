@@ -74,6 +74,7 @@ import me.blog.korn123.easydiary.activities.DiaryWritingActivity
 import me.blog.korn123.easydiary.domain.model.Diary
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.findActivity
+import me.blog.korn123.easydiary.extensions.hasResolvableSymbol
 import me.blog.korn123.easydiary.extensions.isVanillaIceCreamPlus
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.helper.CALENDAR_START_DAY_SATURDAY
@@ -734,6 +735,10 @@ fun DayContent(
             if (displayEvents.isNotEmpty()) {
                 displayEvents.forEach { diary ->
                     val summaryLabel = remember(diary) { EasyDiaryUtils.summaryDiaryLabel(context, diary) }
+                    // Only a symbol this build can draw gets the 10dp icon spot and the 2dp gap after it. A diary
+                    // with no symbol, a number this flavor has no drawable for, or a deleted custom symbol leaves
+                    // no gap at all, so its title starts at the cell's left edge and takes the whole row width.
+                    val hasSymbol = remember(diary.symbolSequence) { context.hasResolvableSymbol(diary.symbolSequence) }
                     Box(
                         modifier =
                             Modifier
@@ -746,13 +751,11 @@ fun DayContent(
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            // A diary without a symbol (0) keeps its width but draws nothing, as the old
-                            // initWeatherView hid its view for flags below 1.
-                            Box(
-                                modifier = Modifier.size(10.dp),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                if (diary.symbolSequence >= 1) {
+                            if (hasSymbol) {
+                                Box(
+                                    modifier = Modifier.size(10.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
                                     SymbolIcon(
                                         symbolSequence = diary.symbolSequence,
                                         symbolSize = 10.dp,
@@ -760,8 +763,8 @@ fun DayContent(
                                         showPlaceholderWhenMissing = false,
                                     )
                                 }
+                                Spacer(modifier = Modifier.width(2.dp))
                             }
-                            Spacer(modifier = Modifier.width(2.dp))
                             SimpleText(
                                 text = summaryLabel,
                                 maxLines = 1,

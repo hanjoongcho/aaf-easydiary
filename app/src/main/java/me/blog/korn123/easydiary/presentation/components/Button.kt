@@ -227,8 +227,10 @@ fun SymbolIconButton(
  * it states the symbol's name beside the icon.
  *
  * [showPlaceholderWhenMissing] draws the empty symbol (`ic_select_symbol`) when no drawable or custom symbol can
- * be resolved. A caller that keeps the icon's space itself (the calendar's day rows) passes false to leave the
- * spot blank instead, the way the old weather view hid itself for a symbol it had no resource for.
+ * be resolved. A caller that gives the icon a spot of its own passes false to draw nothing there instead, the way
+ * the old weather view hid itself for a symbol it had no resource for. The calendar's day rows ask
+ * [me.blog.korn123.easydiary.extensions.hasResolvableSymbol] first, keep the 10dp spot (and the 2dp gap after it)
+ * only when a symbol resolves, and pass false so a file that fails to load never falls back to the placeholder.
  */
 @Composable
 fun SymbolIcon(
