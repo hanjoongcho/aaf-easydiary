@@ -5,9 +5,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -42,9 +44,17 @@ import me.blog.korn123.easydiary.utils.FontUtils
  *
  ***************************************************************************************************/
 
+/**
+ * Vertically scrolling column of setting or dev cards.
+ *
+ * [contentPadding] is applied inside the scroll as leading space in front of the first card, so the top padding holds
+ * the first card below a floating bar on first render and still scrolls away behind it as the content moves up, like
+ * the `contentPadding` of a lazy list.
+ */
 @Composable
 fun CardContainer(
     modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val scrollState = rememberScrollState()
@@ -54,6 +64,10 @@ fun CardContainer(
                 .fillMaxWidth()
                 .verticalScroll(scrollState),
     ) {
+        val topPadding = contentPadding.calculateTopPadding()
+        if (topPadding > 0.dp) {
+            Spacer(modifier = Modifier.height(topPadding))
+        }
         content()
     }
 }

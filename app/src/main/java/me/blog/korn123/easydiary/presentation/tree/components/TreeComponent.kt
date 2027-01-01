@@ -21,15 +21,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
@@ -74,6 +69,7 @@ import me.blog.korn123.easydiary.presentation.components.CustomElevatedSquareBut
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.FastScroll
+import me.blog.korn123.easydiary.presentation.components.FloatingSearchBar
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.tree.FileNode
 import me.blog.korn123.easydiary.utils.EasyDiaryUtils
@@ -129,12 +125,6 @@ fun TreeContent(
         scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
     }
 
-    LaunchedEffect(topToolbarHeight) {
-        if (topToolbarHeight > 0.dp) {
-            scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
-        }
-    }
-
     var thumbVisible by remember { mutableStateOf(false) }
     var isDraggingThumb by remember { mutableStateOf(false) }
     var hideJob: Job? by remember { mutableStateOf(null) }
@@ -164,6 +154,9 @@ fun TreeContent(
         onDismiss = { showOptionDialog = false },
     )
 
+    // 검색창은 상태바 아래에 뜨고 목록은 상태바 뒤까지 이어지므로, 상단 콘텐츠 여백은 상태바 높이와 측정된 검색창 높이의 합이다.
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+
     Box(
         modifier =
             Modifier
@@ -176,7 +169,7 @@ fun TreeContent(
                 // 검색창은 목록 위에 겹쳐 뜨므로 contentPadding으로 높이를 확보한다.
                 // 높이 0인 Spacer를 첫 아이템으로 두면 LazyColumn이 그 아이템을 건너뛰고 첫 카드를 첫 가시 항목으로 고정해,
                 // 측정된 검색창 높이가 반영된 뒤에도 첫 카드가 검색창 아래에 겹친다.
-                contentPadding = PaddingValues(top = topToolbarHeight),
+                contentPadding = PaddingValues(top = statusBarTop + topToolbarHeight),
                 modifier =
                     Modifier
                         .weight(1f)
@@ -263,28 +256,27 @@ fun TreeContent(
             exit = fadeOut(tween(1000)),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                TreeToolbar(
-                    title = stringResource(R.string.tree_search_hint, total),
-                    currentQuery = currentQuery,
+                // 래퍼 Box가 상태바 패딩을 가지므로 검색창이 알려주는 높이는 검색창 자체(10dp 여백 포함)의 높이고,
+                // 콘텐츠 상단 여백은 상태바 높이와 이 높이를 더한다.
+                Box(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .padding(10.dp)
                             .zIndex(1f)
                             .align(Alignment.TopCenter)
-                            .onGloballyPositioned {
-                                topToolbarHeight =
-                                    with(density) {
-                                        it.size.height
-                                            .toDp()
-                                            .plus(20.dp)
-                                    }
-                            },
-                    callback = { query ->
-                        updateQuery(query)
-                        fetchDiary()
-                    },
-                )
+                            .statusBarsPadding(),
+                ) {
+                    FloatingSearchBar(
+                        query = currentQuery,
+                        onQueryChange = { query ->
+                            updateQuery(query)
+                            fetchDiary()
+                        },
+                        label = stringResource(R.string.tree_search_hint, total),
+                        modifier = Modifier.fillMaxWidth(),
+                        onHeightChanged = { topToolbarHeight = it },
+                    )
+                }
 
                 BottomToolBar(
                     modifier =
@@ -319,7 +311,8 @@ fun TreeContent(
             listState = listState,
             isDraggingThumb = isDraggingThumb,
             thumbVisible = thumbVisible,
-            modifier = Modifier.align(Alignment.TopEnd),
+            // 목록이 상태바 뒤까지 이어지므로 스크롤 썸 트랙은 상태바 아래에서 시작한다.
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding(),
             showDebugCard = showDebugCard,
             updateThumbVisible = { thumbVisible = it },
             updateDraggingThumb = { isDraggingThumb = it },
@@ -338,81 +331,6 @@ fun TreeContent(
         syncResult?.let { result ->
             MarkDownSyncResultDialog(result = result, onDismiss = { syncResult = null })
         }
-    }
-}
-
-@Composable
-fun TreeToolbar(
-    title: String,
-    currentQuery: String = "",
-    modifier: Modifier,
-    callback: (String) -> Unit,
-) {
-    val context = LocalContext.current
-    val config = context.config
-    var isFocused by remember { mutableStateOf(false) }
-    var text by remember(currentQuery) { mutableStateOf(currentQuery) }
-    val focusRequester = remember { FocusRequester() }
-    val textUnit = config.settingFontSizeSp.sp
-    val fontFamily = if (LocalInspectionMode.current) null else FontUtils.getComposeFontFamily(context)
-
-    Box(
-        modifier =
-            modifier
-                .shadow(elevation = 15.dp, shape = RoundedCornerShape(15.dp))
-                .background(
-                    color = if (isFocused) Color(config.primaryColor) else Color(config.backgroundColor),
-                    shape = RoundedCornerShape(15.dp),
-                ),
-    ) {
-        TextField(
-            value = text,
-            onValueChange = {
-                text = it
-                callback(it)
-            },
-            label = {
-                Text(
-                    text = title,
-                    style =
-                        TextStyle(
-                            fontFamily = fontFamily,
-                            color = if (isFocused) Color.White else Color(config.textColor),
-                            fontSize = textUnit,
-                        ),
-                )
-            },
-            colors =
-                TextFieldDefaults.colors(
-                    cursorColor = Color.White,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                ),
-            textStyle =
-                TextStyle(
-                    fontFamily = fontFamily,
-                    color = if (isFocused) Color.White else Color(config.textColor),
-                    fontSize = textUnit,
-                ),
-            singleLine = true,
-            trailingIcon = {
-                if (text.isNotEmpty()) {
-                    IconButton(onClick = {
-                        text = ""
-                        callback("")
-                    }) {
-                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.tree_search_clear), tint = Color.White)
-                    }
-                }
-            },
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .focusRequester(focusRequester)
-                    .onFocusChanged { isFocused = it.isFocused },
-        )
     }
 }
 

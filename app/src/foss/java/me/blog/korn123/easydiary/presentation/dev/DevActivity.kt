@@ -11,7 +11,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,11 +39,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -54,6 +58,7 @@ import me.blog.korn123.easydiary.extensions.applyFullScreenStatusBarTheme
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.openOverDueNotification
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
+import me.blog.korn123.easydiary.presentation.components.FloatingSearchBar
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
 import me.blog.korn123.easydiary.presentation.dev.components.*
 import me.blog.korn123.easydiary.presentation.settings.components.CardContainer
@@ -82,9 +87,9 @@ class DevActivity : BaseDevActivity() {
 
         binding.composeView.setContent {
             AppTheme {
-                // The fixed search header fills the status bar area with the primary color, so the status bar icons
-                // follow that color (white on a dark primary color) instead of the screen background.
-                applyFullScreenStatusBarTheme(config.primaryColor)
+                // The floating search bar sits over the screen background instead of a primary color header, so the
+                // status bar icons follow the screen background like the other Compose screens.
+                applyFullScreenStatusBarTheme()
                 updateNavigationBarAppearance()
 
                 val configuration = LocalConfiguration.current
@@ -93,43 +98,50 @@ class DevActivity : BaseDevActivity() {
                 var devSearchQuery by rememberSaveable { mutableStateOf("") }
                 var actionLogs by remember { mutableStateOf<List<ActionLog>?>(null) }
                 Box(modifier = Modifier.fillMaxSize()) {
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        // The search header sits outside the scroll, full-bleed behind the status bar: the primary
-                        // color band tops the screen and the Build Info card is the first item below it.
-                        DevSearchHeader(
-                            query = devSearchQuery,
-                            onQueryChange = { devSearchQuery = it },
-                        )
-                        CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
-                            // The header already takes the status bar height, so only the horizontal insets remain.
-                            Scaffold(
-                                modifier = Modifier.weight(1f),
-                                contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
-                                containerColor = Color(config.screenBackgroundColor),
-                                floatingActionButton = {
-                                    Box(modifier = Modifier.padding(bottom = bottomPadding)) {
-                                        FloatingActionButton(
-                                            onClick = { finishActivityWithPauseLock() },
-                                            containerColor = Color(config.primaryColor),
-                                            contentColor = Color.White,
-                                            shape = CircleShape,
-                                            elevation = FloatingActionButtonDefaults.elevation(8.dp),
-                                            modifier = Modifier.size(40.dp),
-                                        ) {
-                                            Icon(
-                                                painter = painterResource(id = R.drawable.ic_cross),
-                                                contentDescription = "Finish Activity",
-                                            )
-                                        }
+                    CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
+                        Scaffold(
+                            modifier = Modifier.fillMaxSize(),
+                            // The content runs edge to edge behind the transparent status bar, so only the horizontal
+                            // insets are excluded here. The top status bar inset is added inside the scroll together with
+                            // the floating bar height, so the cards scroll continuously behind the status bar and the
+                            // search bar, and the bar and the first card start below the status bar.
+                            contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
+                            containerColor = Color(config.screenBackgroundColor),
+                            floatingActionButton = {
+                                Box(modifier = Modifier.padding(bottom = bottomPadding)) {
+                                    FloatingActionButton(
+                                        onClick = { finishActivityWithPauseLock() },
+                                        containerColor = Color(config.primaryColor),
+                                        contentColor = Color.White,
+                                        shape = CircleShape,
+                                        elevation = FloatingActionButtonDefaults.elevation(8.dp),
+                                        modifier = Modifier.size(40.dp),
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(id = R.drawable.ic_cross),
+                                            contentDescription = "Finish Activity",
+                                        )
                                     }
-                                },
-                                floatingActionButtonPosition = FabPosition.Center,
-                                content = { innerPadding ->
+                                }
+                            },
+                            floatingActionButtonPosition = FabPosition.Center,
+                            content = { innerPadding ->
+                                // The bar height is measured as the bar lays out; the state lives with the content that
+                                // reads it, the same way Tree View keeps its top toolbar height.
+                                var devSearchBarHeight by remember { mutableStateOf(0.dp) }
+                                val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+                                Box(
+                                    modifier =
+                                        Modifier
+                                            .fillMaxSize()
+                                            .padding(innerPadding),
+                                ) {
                                     CardContainer(
-                                        modifier =
-                                            Modifier
-                                                .fillMaxSize()
-                                                .padding(innerPadding),
+                                        modifier = Modifier.fillMaxSize(),
+                                        // Cards scroll behind the status bar and the floating search bar; the status bar
+                                        // inset plus the measured bar height keeps the Build Info card below the bar on
+                                        // first render.
+                                        contentPadding = PaddingValues(top = statusBarTop + devSearchBarHeight),
                                     ) {
                                         DevBuildInfoCard(
                                             modifier = Modifier.fillMaxWidth(),
@@ -238,9 +250,28 @@ class DevActivity : BaseDevActivity() {
                                             modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding + 72.dp),
                                         )
                                     }
-                                },
-                            )
-                        }
+                                    // The wrapper carries the status bar padding, so the height reported by the bar is
+                                    // the bar itself (its 10dp margins included) and the content top inset adds the two.
+                                    Box(
+                                        modifier =
+                                            Modifier
+                                                .fillMaxWidth()
+                                                .zIndex(1f)
+                                                .align(Alignment.TopCenter)
+                                                .statusBarsPadding(),
+                                    ) {
+                                        FloatingSearchBar(
+                                            query = devSearchQuery,
+                                            onQueryChange = { devSearchQuery = it },
+                                            label = "Search dev tools...",
+                                            clearContentDescription = "Clear search",
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onHeightChanged = { devSearchBarHeight = it },
+                                        )
+                                    }
+                                }
+                            },
+                        )
                     }
                     AnimatedVisibility(
                         visible = baseDevViewModel.isLoading,

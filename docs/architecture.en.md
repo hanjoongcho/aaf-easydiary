@@ -184,7 +184,7 @@ The app has a single source root, `me.blog.korn123.easydiary` (72 package direct
 | `presentation.alarm` | 1 | Schedule ViewModel shared by settings | `AlarmViewModel` |
 | `presentation.base` | 1 | Base class for Compose-only screens | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose calendar and selected-date events | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 12 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.components` | 13 | Shared Compose components (see 3.1) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `FloatingSearchBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
 | `presentation.dday` | 2 | D-Day ViewModel and Compose edit dialog | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | Dashboard D-Day cards | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | Developer console base and Compose samples | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
@@ -282,17 +282,17 @@ flowchart LR
 
 ## 3. Jetpack Compose Components
 
-71 files declare a `@Composable` function (70 in `main`, 1 in `gms`: `GoogleMobileService` in the GMS `DevActivity.kt`), with 219 `@Composable` functions in total. The `foss` `DevActivity.kt` hosts the shared components inside its `setContent` block but declares no composable of its own. Every file below is listed with all composables it declares, including `@Preview` functions.
+71 files declare a `@Composable` function (70 in `main`, 1 in `gms`: `GoogleMobileService` in the GMS `DevActivity.kt`), with 217 `@Composable` functions in total. The `foss` `DevActivity.kt` hosts the shared components inside its `setContent` block but declares no composable of its own. Every file below is listed with all composables it declares, including `@Preview` functions.
 
 | Category | Files | @Composable functions | Packages |
 | --- | --- | --- | --- |
-| 3.1 Theme and common UI | 13 | 24 | `presentation/theme`, `presentation/components` |
+| 3.1 Theme and common UI | 14 | 25 | `presentation/theme`, `presentation/components` |
 | 3.2 Main screen | 8 | 12 | `presentation/main/components` |
 | 3.3 D-Day and writing streak cards | 5 | 17 | `presentation/dday`, `presentation/dday/components`, `presentation/streak/components` |
 | 3.4 Settings | 14 | 27 | `presentation/settings`, `presentation/settings/components` |
-| 3.5 Developer mode | 7 | 27 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
-| 3.6 Other Compose screens and charts | 24 | 112 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
-| **Total** | **71** | **219** | 70 files in `main`, 1 in `gms` |
+| 3.5 Developer mode | 6 | 25 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
+| 3.6 Other Compose screens and charts | 24 | 111 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
+| **Total** | **71** | **217** | 70 files in `main`, 1 in `gms` |
 
 ### 3.1 Theme and Common UI
 
@@ -303,9 +303,10 @@ flowchart LR
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — themed text, square, circle and symbol-icon buttons | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — right-aligned row that adds navigation-bar and IME padding | `MainBottomSheet` |
 | `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — Compose dialog drawn in the legacy XML alert-dialog style | `TagFilterAllDialog`, `MainOptionDialog`, `TagManagementScreen`, `TreeComponent`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `SketchpadScreen`, `WritingStreakCard`, `DashboardDayChoiceDialog` and the settings, D-Day and crop Compose dialogs |
-| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — the single-line outlined field every Compose screen shares; at least 48dp tall (56dp with a floating label), with the typed text and placeholder following the global font size (sp), family and line spacing like `SimpleText` (PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents`, `DevSearchComponents` |
+| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — the single-line outlined field every Compose screen shares; at least 48dp tall (56dp with a floating label), with the typed text and placeholder following the global font size (sp), family and line spacing like `SimpleText` (PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents` |
 | `EasyDiaryTextField.kt` | `presentation.components` | `EasyDiaryTextField` — the underlined field the Compose dialogs (issue #599 Phase 2) use, replacing the `MyEditText` of the XML dialogs, with text, hint and caret following the same settings | `DDayDialog`, `BackupPasswordDialogs` |
 | `FastScroll.kt` | `presentation.components` | `FastScroll` — draggable scrollbar thumb for lazy lists | `CompactLayout`, `MediumLayout`, `TreeComponent`, `DevComponents`, `Demo1Activity` |
+| `FloatingSearchBar.kt` | `presentation.components` | `FloatingSearchBar` — the floating search bar shared by Tree View and Dev Console. Card background and global text color at rest; inverted to primary color and white while the keyboard is visible or the query is not empty. The clear (X) button shows while the query is not empty, closing the keyboard clears focus (only on a visible-to-hidden change, not on first mount), and when the clear button is tapped with the keyboard closed it also clears focus (PR #625). Reports its measured height through `onHeightChanged` so the host starts its scrolling content below it with top content padding and items pass behind it | `TreeComponent`, both flavors' `DevActivity` |
 | `LoadingScreen.kt` | `presentation.components` | `LoadingScreen` — blocking loading overlay that locks the activity orientation while shown | XML overlay `partial_compose_loading_screen.xml` (`DiaryMainActivity`, `DiaryReadingActivity`, `DashboardActivity`), `DevActivity`, `SelfDevelopmentRepoActivity`, `TimelineScreen`, `TreeTimelineActivity` |
 | `SimpleText.kt` | `presentation.components` | `SimpleText` (text and `AnnotatedString` overloads) — text that follows the saved font size (sp), line spacing and family | Across most Compose components |
 | `TagChip.kt` | `presentation.components` | `TagChip`, `TagFilterBar`, `TagFilterAllChip`, `TagChipPreview` — tag chip and the horizontal tag filter row | `MainBottomSheet`, `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DiaryReadingActivity`, `LegacyItemCard`, `TagManagementScreen`, `TagFilterAllDialog` |
@@ -359,7 +360,7 @@ flowchart LR
 | File | Package | Composables and role | Used by / notes |
 | --- | --- | --- | --- |
 | `DevComponents.kt` | `presentation.dev.components` | `RefactoringBacklog`, `SampleDiaryData`, `Etc`, `ExportRealmToJson`, `DevModeSettings`, `ComposeDemo`, `Notification`, `LocationManager`, `AlertDialog`, `DebugToast`, `CustomLauncher`, `Coroutine`, `FingerPrint` — the 13 card sections of the dev console, each filtered by `LocalDevSearchQuery` | Both flavors' `DevActivity` |
-| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchHeader`, `DevSearchBar` (with `LocalDevSearchQuery` and `DevSectionSearch`) — the fixed `primaryColor` header at the top of the screen and the search field that filters dev cards and hides empty sections; the search field was added in PR #509 (issue #508), the top header in PR #622, and clearing focus from the clear button when the keyboard is closed in PR #625 | `DevActivity` (foss and gms) |
+| `DevSearchComponents.kt` | `presentation.dev.components` | `LocalDevSearchQuery` and `DevSectionSearch` — the search query local and section filter that keep matching dev cards and hide empty sections (declares no composables; the field itself is the shared `FloatingSearchBar`, which replaced the fixed `primaryColor` header of PR #622) | `DevComponents`, both flavors' `DevActivity` |
 | `DevBuildInfoComponents.kt` | `presentation.dev.components` | `DevBuildInfoCard`, `BuildInfoEntryColumn` — the build info summary card at the top, laying out version, version code, flavor, build type, commit, Android, manufacturer, model and commit title in two columns; PR #622 replaced the top bar and the `Check Build Info` card with it | Both flavors' `DevActivity` |
 | `ActionLogDialog.kt` | `presentation.dev.components` | `ActionLogDialog` — the recorded action log list opened by the `Action Log` card of the `Etc` section (issue #599 Phase 2) | Both flavors' `DevActivity` |
 | `DevActivity.kt` | `presentation.dev` (gms source set) | `GoogleMobileService` — GMS-only card for Google sign-in and sync checks | GMS `DevActivity`; the foss `DevActivity` hosts the same shared cards without this composable |
@@ -389,7 +390,7 @@ flowchart LR
 | `TimelineFilterPanel.kt` | `presentation.timeline.components` | `TimelineFilterPanel`, `StartDateInput`, `EndDateInput`, `SearchQueryInput`, `DiarySymbolInput`, `ActionButtons`, `TimelineFilterPanelPreview` — date, query and symbol filter panel | `TimelineScreen` |
 | `TimelineItemCard.kt` | `presentation.timeline.components` | `TimelineItemCard` — one diary card of the timeline | `TimelineScreen` |
 | `TreeTimelineActivity.kt` | `presentation.tree` | `TreeTimeline`, `TreeTimelineContent` — diary-link tree timeline screen | `TreeTimelineActivity` |
-| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — tree view, toolbar, option dialog and the `lab` folder sync result summary dialog | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
+| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — tree view, option dialog and the `lab` folder sync result summary dialog (the top search bar is the shared `FloatingSearchBar`) | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
 | `WritingTimeChart.kt` | `presentation.statistics.components` | `WritingTimeChart`, `WritingTimeChartBody`, `WritingTimeTallChart`, `WritingSegmentSummary`, `WritingSegmentCell`, `WritingTimeSummaryBar`, `WritingTimeSeries`, `segmentLabel`, `WritingTimeChartDashboardPreview`, `WritingTimeChartPreview`, `WritingTimeChartLandscapePreview` — 24-hour writing-time chart shown on the dashboard and the statistics screen | `WritingBarChartFragment`, `DashboardChartPagerAdapter` |
 | `SymbolUsageChart.kt` | `presentation.statistics.components` | `SymbolUsageChart`, `SymbolRanking`, `SymbolSummary`, `SymbolUsageRow`, `SymbolUsageBar`, `SymbolUsageChartDashboardPreview`, `SymbolUsageChartPreview` — all-symbol statistics rows | `SymbolBarChartFragment`, `DashboardChartPagerAdapter` |
 | `TagTopTenChart.kt` | `presentation.statistics.components` | `TagTopTenChart`, `TagChartBody`, `BalancedVerticalChart`, `TagRing`, `TagRingCenter`, `TagLegend`, `TagLegendRow`, `CompactTagLegend`, `ChartLegendTagChip`, `TagTopTenChartDashboardPreview`, `TagTopTenChartPreview`, `TagTopTenChartWidePreview` — tag TOP 10 ring and legend | `TagHorizontalBarChartFragment`, `DashboardChartPagerAdapter` |
@@ -459,7 +460,7 @@ flowchart TB
 
     subgraph DEV["Developer mode — presentation.dev.DevActivity"]
         DA["DevActivity (foss / gms)"]
-        DA --> DSH["DevSearchHeader → DevSearchBar"]
+        DA --> FSB["FloatingSearchBar (shared with Tree View)"]
         DA --> CC["CardContainer"]
         CC --> BI["DevBuildInfoCard"]
         CC --> RB["RefactoringBacklog → SimpleCard"]

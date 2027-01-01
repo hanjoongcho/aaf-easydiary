@@ -184,7 +184,7 @@ flowchart TB
 | `presentation.alarm` | 1 | 설정 화면이 함께 쓰는 일정 ViewModel | `AlarmViewModel` |
 | `presentation.base` | 1 | Compose 전용 화면의 베이스 클래스 | `EasyDiaryComposeBaseActivity` |
 | `presentation.calendar` | 4 | Compose 캘린더와 선택한 날짜 일기 목록 | `CalendarActivity`, `CalendarContent`, `CalendarViewModel`, `SelectedDateEventsActivity` |
-| `presentation.components` | 12 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
+| `presentation.components` | 13 | 공용 Compose 컴포넌트(3.1 참고) | `EasyDiaryAlertDialog`, `EasyDiaryActionBar`, `EasyDiaryOutlinedTextField`, `EasyDiaryTextField`, `FloatingSearchBar`, `TagChip`, `ZoomableImage`, `LoadingScreen` |
 | `presentation.dday` | 2 | D-Day ViewModel과 Compose 편집 다이얼로그 | `DDayViewModel`, `DDayDialog` (`@Composable DDayDialog`) |
 | `presentation.dday.components` | 4 | 대시보드 D-Day 카드 | `DDayCard`, `DDayCardFlow`, `DDayCardItem`, `DDaySection` |
 | `presentation.dev` | 4 | 개발자 화면 베이스와 Compose 샘플 | `BaseDevActivity`, `BaseDevViewModel`, `Demo1Activity`, `SelfDevelopmentRepoActivity` |
@@ -282,17 +282,17 @@ flowchart LR
 
 ## 3. Jetpack Compose 컴포넌트
 
-`@Composable` 함수를 선언한 파일은 71개(`main` 70개 + `gms` 1개: GMS `DevActivity.kt`의 `GoogleMobileService`)이고, `@Composable` 함수는 모두 219개입니다. `foss` `DevActivity.kt`는 `setContent` 블록에서 공용 컴포넌트를 쓰지만 자체 Composable은 선언하지 않습니다. 아래 표는 각 파일이 선언한 Composable을 `@Preview` 함수까지 포함해 모두 적었습니다.
+`@Composable` 함수를 선언한 파일은 71개(`main` 70개 + `gms` 1개: GMS `DevActivity.kt`의 `GoogleMobileService`)이고, `@Composable` 함수는 모두 217개입니다. `foss` `DevActivity.kt`는 `setContent` 블록에서 공용 컴포넌트를 쓰지만 자체 Composable은 선언하지 않습니다. 아래 표는 각 파일이 선언한 Composable을 `@Preview` 함수까지 포함해 모두 적었습니다.
 
 | 카테고리 | 파일 | @Composable 함수 | 패키지 |
 | --- | --- | --- | --- |
-| 3.1 테마와 공통 UI | 13 | 24 | `presentation/theme`, `presentation/components` |
+| 3.1 테마와 공통 UI | 14 | 25 | `presentation/theme`, `presentation/components` |
 | 3.2 메인 화면 | 8 | 12 | `presentation/main/components` |
 | 3.3 D-Day와 작성 잔디 카드 | 5 | 17 | `presentation/dday`, `presentation/dday/components`, `presentation/streak/components` |
 | 3.4 설정 | 14 | 27 | `presentation/settings`, `presentation/settings/components` |
-| 3.5 개발자 모드 | 7 | 27 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
-| 3.6 기타 Compose 화면과 차트 | 24 | 112 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
-| **합계** | **71** | **219** | `main` 70개, `gms` 1개 |
+| 3.5 개발자 모드 | 6 | 25 | `presentation/dev`, `presentation/dev/components`, GMS `presentation/dev` |
+| 3.6 기타 Compose 화면과 차트 | 24 | 111 | `presentation/{calendar,fingerprintlock,gallery,markdown,photoviewer,pinlock,postcard,sketchpad,statistics,symbol,tag,tagmanagement,timeline,tree}` |
+| **합계** | **71** | **217** | `main` 70개, `gms` 1개 |
 
 ### 3.1 테마와 공통 UI
 
@@ -303,9 +303,10 @@ flowchart LR
 | `Button.kt` | `presentation.components` | `CustomElevatedButton`, `CustomElevatedSquareButton`, `CustomCircleIconButton`, `SymbolIconButton`, `SymbolIcon` — 테마를 따르는 텍스트·정사각·원형·심벌 아이콘 버튼 | `BaseSettingsActivity`, `MainBottomSheet`, `TimelineScreen`, `TreeComponent`, `GalleryActivity`, `PostcardViewerActivity`, `SymbolUsageChart` |
 | `BottomToolBarContainer.kt` | `presentation.components` | `BottomToolBarContainer` — 내비게이션 바와 IME 패딩을 더하는 우측 정렬 행 | `MainBottomSheet` |
 | `EasyDiaryAlertDialog.kt` | `presentation.components` | `EasyDiaryAlertDialog`, `RowScope.EasyDiaryDialogButton` — 레거시 XML 알림 다이얼로그 모양으로 그린 Compose 다이얼로그 | `TagFilterAllDialog`, `MainOptionDialog`, `TagManagementScreen`, `TreeComponent`, `CustomSymbolEditorScreen`, `SymbolFilterPickerScreen`, `SketchpadScreen`, `WritingStreakCard`, `DashboardDayChoiceDialog`와 설정·D-Day·크롭 Compose 다이얼로그 |
-| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — 모든 Compose 화면이 공유하는 한 줄 외곽선 입력란. 최소 48dp(플로팅 라벨이 있으면 56dp)이고 입력 글자와 플레이스홀더가 `SimpleText`처럼 전역 글자 크기(sp)·글꼴·줄간격 설정을 따름(PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents`, `DevSearchComponents` |
+| `EasyDiaryOutlinedTextField.kt` | `presentation.components` | `EasyDiaryOutlinedTextField` — 모든 Compose 화면이 공유하는 한 줄 외곽선 입력란. 최소 48dp(플로팅 라벨이 있으면 56dp)이고 입력 글자와 플레이스홀더가 `SimpleText`처럼 전역 글자 크기(sp)·글꼴·줄간격 설정을 따름(PR #611) | `TagPickerScreen`, `TagManagementScreen`, `CustomSymbolEditorScreen`, `TimelineFilterPanel`, `TagFilterAllDialog`, `DevComponents` |
 | `EasyDiaryTextField.kt` | `presentation.components` | `EasyDiaryTextField` — Compose로 이전한 다이얼로그(이슈 #599 Phase 2)가 쓰는 밑줄 입력란. XML 다이얼로그의 `MyEditText`를 대신하며 글자·힌트·캐럿이 같은 설정을 따름 | `DDayDialog`, `BackupPasswordDialogs` |
 | `FastScroll.kt` | `presentation.components` | `FastScroll` — 레이지 리스트용 드래그 가능한 스크롤 막대 | `CompactLayout`, `MediumLayout`, `TreeComponent`, `DevComponents`, `Demo1Activity` |
+| `FloatingSearchBar.kt` | `presentation.components` | `FloatingSearchBar` — 트리 뷰와 개발자 콘솔이 함께 쓰는 플로팅 검색 바. 기본은 카드 배경색·전역 글자색이고 키보드가 보이거나 검색어가 비어 있지 않으면 `primaryColor`·흰색으로 반전됨. 검색어가 있을 때만 지우기(X) 버튼을 보이고, 키보드가 닫히면 포커스를 해제(처음 붙을 때가 아니라 보임→숨김으로 바뀔 때만)하며, 키보드가 닫힌 채 지우기 버튼을 누를 때도 포커스를 해제(PR #625). 측정한 높이를 `onHeightChanged`로 알려 호스트가 스크롤 콘텐츠의 상단 content padding으로 삼아 첫 항목이 검색 바 아래에서 시작하고 스크롤 시 바 뒤로 지나가게 함 | `TreeComponent`, 두 플레이버의 `DevActivity` |
 | `LoadingScreen.kt` | `presentation.components` | `LoadingScreen` — 표시 중에는 Activity 방향을 고정하는 차단형 로딩 오버레이 | XML 오버레이 `partial_compose_loading_screen.xml`(`DiaryMainActivity`, `DiaryReadingActivity`, `DashboardActivity`), `DevActivity`, `SelfDevelopmentRepoActivity`, `TimelineScreen`, `TreeTimelineActivity` |
 | `SimpleText.kt` | `presentation.components` | `SimpleText`(텍스트·`AnnotatedString` 두 오버로드) — 저장된 글자 크기(sp), 줄 간격, 글꼴을 따르는 텍스트 | 대부분의 Compose 컴포넌트 |
 | `TagChip.kt` | `presentation.components` | `TagChip`, `TagFilterBar`, `TagFilterAllChip`, `TagChipPreview` — 태그 칩과 가로 스크롤 태그 필터 줄 | `MainBottomSheet`, `DiaryMainItemAdapter`, `DiaryDashboardItemAdapter`, `DiaryReadingActivity`, `LegacyItemCard`, `TagManagementScreen`, `TagFilterAllDialog` |
@@ -359,7 +360,7 @@ flowchart LR
 | 파일 | 패키지 | Composable과 역할 | 사용처 / 비고 |
 | --- | --- | --- | --- |
 | `DevComponents.kt` | `presentation.dev.components` | `RefactoringBacklog`, `SampleDiaryData`, `Etc`, `ExportRealmToJson`, `DevModeSettings`, `ComposeDemo`, `Notification`, `LocationManager`, `AlertDialog`, `DebugToast`, `CustomLauncher`, `Coroutine`, `FingerPrint` — 개발자 화면의 카드 섹션 13개. 각 섹션이 `LocalDevSearchQuery`로 걸러짐 | 두 플레이버의 `DevActivity` |
-| `DevSearchComponents.kt` | `presentation.dev.components` | `DevSearchHeader`, `DevSearchBar`(`LocalDevSearchQuery`, `DevSectionSearch` 포함) — 화면 맨 위 `primaryColor` 고정 헤더와 개발 카드를 거르고 빈 섹션을 숨기는 검색 필드. 검색 필드는 PR #509(이슈 #508), 상단 헤더는 PR #622, 키보드가 닫혀 있을 때 지우기 버튼이 포커스를 해제하는 동작은 PR #625에서 추가 | `DevActivity`(foss, gms) |
+| `DevSearchComponents.kt` | `presentation.dev.components` | `LocalDevSearchQuery`, `DevSectionSearch` — 개발 카드를 거르고 빈 섹션을 숨기는 검색어 로컬과 섹션 필터(Composable은 선언하지 않으며, 검색 필드는 PR #622의 `primaryColor` 고정 헤더를 대체한 공용 `FloatingSearchBar`) | `DevComponents`, 두 플레이버의 `DevActivity` |
 | `DevBuildInfoComponents.kt` | `presentation.dev.components` | `DevBuildInfoCard`, `BuildInfoEntryColumn` — 버전·버전 코드·flavor·빌드 타입·커밋·Android·제조사·모델·커밋 제목을 2컬럼으로 보여 주는 상단 빌드 정보 요약 카드. PR #622에서 상단 툴바와 `Check Build Info` 카드를 대체 | 두 플레이버의 `DevActivity` |
 | `ActionLogDialog.kt` | `presentation.dev.components` | `ActionLogDialog` — `Etc` 섹션의 `Action Log` 카드가 여는 기록 목록 다이얼로그(이슈 #599 Phase 2) | 두 플레이버의 `DevActivity` |
 | `DevActivity.kt` | `presentation.dev` (gms 소스셋) | `GoogleMobileService` — Google 로그인·동기화 확인용 GMS 전용 카드 | GMS `DevActivity`. foss `DevActivity`는 이 Composable 없이 같은 공용 카드를 호스팅 |
@@ -389,7 +390,7 @@ flowchart LR
 | `TimelineFilterPanel.kt` | `presentation.timeline.components` | `TimelineFilterPanel`, `StartDateInput`, `EndDateInput`, `SearchQueryInput`, `DiarySymbolInput`, `ActionButtons`, `TimelineFilterPanelPreview` — 날짜·검색어·심벌 필터 패널 | `TimelineScreen` |
 | `TimelineItemCard.kt` | `presentation.timeline.components` | `TimelineItemCard` — 타임라인의 일기 카드 하나 | `TimelineScreen` |
 | `TreeTimelineActivity.kt` | `presentation.tree` | `TreeTimeline`, `TreeTimelineContent` — 일기 연결 트리 타임라인 화면 | `TreeTimelineActivity` |
-| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeToolbar`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — 트리 뷰, 툴바, 옵션 다이얼로그와 `lab` 폴더 동기화 결과 요약 다이얼로그 | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
+| `TreeComponent.kt` | `presentation.tree.components` | `TreeContent`, `TreeCard`, `NodeHeaderRow`, `OptionDialog`, `OptionSwitchRow`, `BottomToolBar`, `MarkDownSyncResultDialog` — 트리 뷰, 옵션 다이얼로그와 `lab` 폴더 동기화 결과 요약 다이얼로그(상단 검색 바는 공용 `FloatingSearchBar`) | `TreeTimelineActivity`, `SelfDevelopmentRepoActivity` |
 | `WritingTimeChart.kt` | `presentation.statistics.components` | `WritingTimeChart`, `WritingTimeChartBody`, `WritingTimeTallChart`, `WritingSegmentSummary`, `WritingSegmentCell`, `WritingTimeSummaryBar`, `WritingTimeSeries`, `segmentLabel`, `WritingTimeChartDashboardPreview`, `WritingTimeChartPreview`, `WritingTimeChartLandscapePreview` — 대시보드와 통계 화면이 함께 쓰는 24시간 작성시간 차트 | `WritingBarChartFragment`, `DashboardChartPagerAdapter` |
 | `SymbolUsageChart.kt` | `presentation.statistics.components` | `SymbolUsageChart`, `SymbolRanking`, `SymbolSummary`, `SymbolUsageRow`, `SymbolUsageBar`, `SymbolUsageChartDashboardPreview`, `SymbolUsageChartPreview` — 심벌 전체 통계 행 | `SymbolBarChartFragment`, `DashboardChartPagerAdapter` |
 | `TagTopTenChart.kt` | `presentation.statistics.components` | `TagTopTenChart`, `TagChartBody`, `BalancedVerticalChart`, `TagRing`, `TagRingCenter`, `TagLegend`, `TagLegendRow`, `CompactTagLegend`, `ChartLegendTagChip`, `TagTopTenChartDashboardPreview`, `TagTopTenChartPreview`, `TagTopTenChartWidePreview` — 태그 TOP 10 링과 범례 | `TagHorizontalBarChartFragment`, `DashboardChartPagerAdapter` |
@@ -459,7 +460,7 @@ flowchart TB
 
     subgraph DEV["개발자 모드 — presentation.dev.DevActivity"]
         DA["DevActivity (foss / gms)"]
-        DA --> DSH["DevSearchHeader → DevSearchBar"]
+        DA --> FSB["FloatingSearchBar (트리 뷰와 공용)"]
         DA --> CC["CardContainer"]
         CC --> BI["DevBuildInfoCard"]
         CC --> RB["RefactoringBacklog → SimpleCard"]
