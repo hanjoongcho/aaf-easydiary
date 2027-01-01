@@ -126,12 +126,12 @@ fun TreeContent(
         }
 
     val moveToTodayEntryAction = {
-        scrollToToday(treeData, listState, toggleWholeTree, topToolbarHeight, density, coroutineScope)
+        scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
     }
 
     LaunchedEffect(topToolbarHeight) {
         if (topToolbarHeight > 0.dp) {
-            scrollToToday(treeData, listState, toggleWholeTree, topToolbarHeight, density, coroutineScope)
+            scrollToToday(treeData, listState, toggleWholeTree, coroutineScope)
         }
     }
 
@@ -173,14 +173,16 @@ fun TreeContent(
         Column(modifier = Modifier.fillMaxSize()) {
             LazyColumn(
                 state = listState,
+                // 검색창은 목록 위에 겹쳐 뜨므로 contentPadding으로 높이를 확보한다.
+                // 높이 0인 Spacer를 첫 아이템으로 두면 LazyColumn이 그 아이템을 건너뛰고 첫 카드를 첫 가시 항목으로 고정해,
+                // 측정된 검색창 높이가 반영된 뒤에도 첫 카드가 검색창 아래에 겹친다.
+                contentPadding = PaddingValues(top = topToolbarHeight),
                 modifier =
                     Modifier
                         .weight(1f)
                         .fillMaxWidth()
                         .background(Color(config.screenBackgroundColor)),
             ) {
-                item { Spacer(modifier = Modifier.height(topToolbarHeight)) }
-
                 if (filteredTreeData.isEmpty()) {
                     item {
                         Box(
@@ -651,8 +653,6 @@ private fun scrollToToday(
     treeData: List<Pair<FileNode, Int>>,
     listState: LazyListState,
     toggleWholeTree: (Boolean) -> Unit,
-    topToolbarHeight: Dp,
-    density: Density,
     scope: CoroutineScope,
 ) {
     val tomorrowTimeMillis = EasyDiaryUtils.getCalendarInstance(false, Calendar.DAY_OF_MONTH, 1).timeInMillis
@@ -666,10 +666,8 @@ private fun scrollToToday(
         if (position != -1) {
             toggleWholeTree(true)
             scope.launch {
-                listState.scrollToItem(
-                    position + 1,
-                    with(density) { -topToolbarHeight.toPx().toInt() },
-                )
+                // 상단 검색창 높이는 contentPadding으로 확보되므로 해당 항목을 0 오프셋으로 맨 위에 맞춘다
+                listState.scrollToItem(position)
             }
         }
     }
