@@ -17,6 +17,7 @@ import me.blog.korn123.easydiary.databinding.FragmentWeightLineChartBinding
 import me.blog.korn123.easydiary.domain.model.WeightChartMode
 import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
 import me.blog.korn123.easydiary.extensions.fillPagerPage
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.helper.DAILY_SCALE
 import me.blog.korn123.easydiary.helper.StatisticsConstants
 import me.blog.korn123.easydiary.presentation.statistics.ChartCardShell
@@ -101,6 +102,9 @@ class DashboardChartPagerAdapter(
     ) {
         val itemView = holder.itemView
         (itemView as? FixedCardView)?.applyDashboardCardStyle()
+        // A page the pager binds after the activity's own `initTextSize` walk, or binds again as it comes back,
+        // reads the font size setting here so the chart title never falls back to the layout's fixed size (#615).
+        (itemView as? ViewGroup)?.let { activity.initTextSize(it) }
         val shell = ChartCardShell(activity, itemView, data.title, data.chartMode)
         when (data) {
             is DashboardChartCard.Weight -> {

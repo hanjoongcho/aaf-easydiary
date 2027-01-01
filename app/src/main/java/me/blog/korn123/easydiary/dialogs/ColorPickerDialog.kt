@@ -15,6 +15,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.DialogColorPickerBinding
 import me.blog.korn123.easydiary.extensions.applyColorFilter
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.onGlobalLayout
 import me.blog.korn123.easydiary.extensions.setBackgroundWithStroke
 import me.blog.korn123.easydiary.extensions.setupDialogStuff
@@ -164,6 +165,9 @@ class ColorPickerDialog(
             .create()
             .apply {
                 activity.setupDialogStuff(binding.root, this) {
+                    // The color picker does not run `Context.initTextSize` on its own, so the hex labels and field
+                    // read the font size setting (M) here (issue #615).
+                    activity.initTextSize(binding.root)
                     binding.colorPickerArrow.applyColorFilter(textColor)
                     binding.colorPickerHexArrow.applyColorFilter(textColor)
                     viewCursor.applyColorFilter(textColor)

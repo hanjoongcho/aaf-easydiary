@@ -69,6 +69,9 @@
 
     <!-- PostcardViewerActivity Theme -->
     <style name="CollapsingTextAppearance" parent="Base.TextAppearance.AppCompat.Widget.ActionBar.Title"/>
+    <!-- The expanded title of the postcard viewer and the gallery follows the XL step of the font size setting; the 25sp
+         here is the size the layout is inflated with until `CollapsingToolbarLayout.setExpandedTitleTextSize` in
+         PostcardViewerActivity and GalleryActivity sets the XL size on resume (issue #615). -->
     <style name="CollapsingTextAppearance.Inverse" >
         <item name="android:textSize">25sp</item>
     </style>
@@ -181,6 +184,8 @@
     </style>
     <style name="text_number_button">
         <item name="android:textSize">23sp</item>
+        <item name="applyGlobalSize">false</item>
+        <item name="fontSizeRatio">xl</item>
         <item name="android:textColor">@color/pinLockText</item>
         <item name="android:textStyle">bold</item>
         <item name="android:gravity">center</item>
@@ -219,12 +224,14 @@
         <item name="android:layout_height">26sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">@dimen/basic_text_small</item>
+        <item name="fontSizeRatio">s</item>
         <item name="android:background">@drawable/ic_star</item>
         <item name="layout_constraintTop_toTopOf">parent</item>
         <item name="layout_constraintLeft_toLeftOf">parent</item>
     </style>
     <style name="text_dashboard_description">
         <item name="applyGlobalSize">false</item>
+        <item name="fontSizeRatio">s</item>
         <item name="applyGlobalColor">true</item>
         <item name="android:ellipsize">end</item>
         <item name="android:singleLine">true</item>
@@ -277,6 +284,7 @@
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="applyGlobalColor">true</item>
         <item name="applyGlobalSize">false</item>
+        <item name="fontSizeRatio">m</item>
     </style>
 
     <style name="text_dashboard_summary_sub_title">
@@ -284,6 +292,7 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="applyGlobalColor">true</item>
         <item name="applyGlobalSize">false</item>
+        <item name="fontSizeRatio">m</item>
         <item name="android:textSize">@dimen/basic_text_medium</item>
         <item name="android:layout_marginStart">10dp</item>
         <item name="android:gravity">start</item>

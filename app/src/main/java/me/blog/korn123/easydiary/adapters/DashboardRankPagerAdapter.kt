@@ -12,6 +12,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.databinding.FragmentDashboardRankBinding
 import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
 import me.blog.korn123.easydiary.extensions.fillPagerPage
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.helper.DashboardConstants
 import me.blog.korn123.easydiary.presentation.diary.DiaryViewModel
 import me.blog.korn123.easydiary.utils.DateUtils
@@ -53,6 +54,9 @@ class DashboardRankPagerAdapter(
     ) {
         val binding = FragmentDashboardRankBinding.bind(holder.itemView)
         binding.root.applyDashboardCardStyle()
+        // A page the pager binds after the activity's own `initTextSize` walk, or binds again as it comes back,
+        // reads the font size setting here so the ranking card never falls back to the layout's fixed sizes (#615).
+        activity.initTextSize(binding.root)
         bindPeriod(binding, data)
     }
 

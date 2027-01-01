@@ -32,6 +32,7 @@
 
             <me.blog.korn123.easydiary.views.FixedTextView
                 app:applyGlobalSize="false"
+                app:fontSizeRatio="s"
                 android:textSize="13dp"
                 android:id="@+id/text_sync_from_date"
                 android:layout_width="0dp"
@@ -59,6 +60,7 @@
 
             <me.blog.korn123.easydiary.views.FixedTextView
                 app:applyGlobalSize="false"
+                app:fontSizeRatio="s"
                 android:textSize="13dp"
                 android:id="@+id/text_sync_to_date"
                 android:layout_width="0dp"

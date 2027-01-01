@@ -23,11 +23,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
-        <me.blog.korn123.easydiary.views.MyTextView
+        <me.blog.korn123.easydiary.views.FixedTextView
             app:layout_constraintTop_toBottomOf="@id/closePopup"
             app:layout_constraintStart_toStartOf="parent"
             tools:text="Description..."
             android:textSize="20sp"
+            app:applyGlobalSize="false"
+            app:fontSizeRatio="xl"
             android:id="@+id/description"
             android:layout_marginTop="20dp"
             android:layout_width="match_parent"
@@ -111,10 +113,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="1">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button2"
@@ -122,10 +124,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="2">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button3"
@@ -133,10 +135,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="3">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -150,10 +152,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="4">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button5"
@@ -161,10 +163,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="5">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button6"
@@ -172,10 +174,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="6">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -189,10 +191,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="7">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button8"
@@ -200,10 +202,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="8">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button9"
@@ -211,10 +213,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="9">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -227,10 +229,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/button0"
@@ -238,10 +240,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="0">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
             <LinearLayout
                 android:id="@+id/buttonDel"
@@ -249,10 +251,10 @@
                 android:layout_weight="1"
                 android:layout_width="0dp"
                 android:layout_height="match_parent">
-                <me.blog.korn123.easydiary.views.MyTextView
+                <me.blog.korn123.easydiary.views.FixedTextView
                     style="@style/text_number_button"
                     android:text="←">
-                </me.blog.korn123.easydiary.views.MyTextView>
+                </me.blog.korn123.easydiary.views.FixedTextView>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

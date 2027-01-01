@@ -534,6 +534,7 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             setupKeypadListeners(onclickListener)
 
             run {
+                initTextSize(this.root)
                 updateTextColors(this.root)
                 updateAppViews(this.root)
                 updateCardViewPolicy(this.root)
@@ -932,6 +933,9 @@ class DiaryReadingActivity : EasyDiaryActivity() {
             pmrBinding.root.apply {
                 updateAppViews(this)
                 updateTextColors(this)
+                // The option menu items read the M step of the font size setting (style `text_popup_menu_item`), and
+                // the popup is built each time the menu opens, so the current setting is in effect (issue #615).
+                initTextSize(this)
                 FontUtils.setFontsTypeface(applicationContext, null, this, true)
                 val fragment = getFragmentAt() ?: return
                 pmrBinding.run {

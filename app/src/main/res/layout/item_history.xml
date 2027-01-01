@@ -34,6 +34,7 @@
             android:textColor="?attr/colorPrimary"
             android:textSize="13dp"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="s"
             app:applyGlobalColor="false"
             tools:text="100" />
     </me.blog.korn123.easydiary.views.FixedCardView>

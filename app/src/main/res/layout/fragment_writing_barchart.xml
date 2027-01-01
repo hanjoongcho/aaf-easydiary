@@ -20,6 +20,7 @@
             tools:visibility="visible"
             tools:text="Chart Title"
             app:applyGlobalSize="false"
+            app:fontSizeRatio="l"
             app:applyGlobalColor="true"
             app:applyHighLight="false"
             app:layout_constraintTop_toTopOf="parent"

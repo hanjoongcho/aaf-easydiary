@@ -10,6 +10,7 @@ import me.blog.korn123.easydiary.databinding.PageDashboardBackupDriveBinding
 import me.blog.korn123.easydiary.databinding.PageDashboardBackupLocalBinding
 import me.blog.korn123.easydiary.extensions.applyDashboardCardStyle
 import me.blog.korn123.easydiary.extensions.fillPagerPage
+import me.blog.korn123.easydiary.extensions.initTextSize
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
 import me.blog.korn123.easydiary.utils.DateUtils
 import me.blog.korn123.easydiary.views.FixedCardView
@@ -71,6 +72,9 @@ class DashboardBackupPagerAdapter(
     ) {
         val itemView = holder.itemView
         (itemView as? FixedCardView)?.applyDashboardCardStyle()
+        // A page the pager binds after the activity's own `initTextSize` walk, or binds again as it comes back,
+        // reads the font size setting here so the backup card never falls back to the layout's fixed sizes (#615).
+        (itemView as? ViewGroup)?.let { itemView.context.initTextSize(it) }
         when (data) {
             is DashboardBackupCard.GoogleDrive ->
                 PageDashboardBackupDriveBinding.bind(itemView).run {

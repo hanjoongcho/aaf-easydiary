@@ -102,6 +102,9 @@ class StatisticsActivity : ChartBase() {
     }
 
     private fun openCustomOptionMenu() {
+        // The option menu items read the M step of the font size setting (style `text_popup_menu_item`), applied each
+        // time the menu opens so a font size change in the settings is in effect (issue #615).
+        initTextSize(popupMenuBinding.root)
         FontUtils.setFontsTypeface(this@StatisticsActivity, null, popupMenuBinding.root, true)
         // Bound the menu to the space left on screen, so the last chart of the menu scrolls into view in
         // landscape instead of being cut off below the screen.
