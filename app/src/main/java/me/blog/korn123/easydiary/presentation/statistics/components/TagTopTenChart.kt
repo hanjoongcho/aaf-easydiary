@@ -63,6 +63,9 @@ import me.blog.korn123.easydiary.domain.model.TagWithCount
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.TagTopTenChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -478,8 +481,8 @@ private fun TagRingCenter(
     // SimpleText takes its size in sp, so the hole is converted to sp before it caps those sizes.
     val holeSp = with(LocalDensity.current) { innerDiameter.toPx().toSp().value }
     val valueFontSize = minOf(labelFontSize * CENTER_VALUE_FONT_SCALE, holeSp * CENTER_VALUE_MAX_SHARE)
-    val nameFontSize = minOf(labelFontSize * CENTER_NAME_FONT_SCALE, holeSp * CENTER_NAME_MAX_SHARE)
-    val captionFontSize = minOf(labelFontSize * CENTER_CAPTION_FONT_SCALE, holeSp * CENTER_CAPTION_MAX_SHARE)
+    val nameFontSize = minOf(labelFontSize * FONT_SIZE_RATIO_M, holeSp * CENTER_NAME_MAX_SHARE)
+    val captionFontSize = minOf(labelFontSize * FONT_SIZE_RATIO_XS, holeSp * CENTER_CAPTION_MAX_SHARE)
 
     Column(
         modifier = Modifier.width(innerDiameter * CENTER_WIDTH_FRACTION),
@@ -596,7 +599,7 @@ private fun TagLegendRow(
         SimpleText(
             text = share.ranked.diaryCount.toString(),
             modifier = Modifier.widthIn(min = COUNT_MIN_WIDTH),
-            fontSize = labelFontSize * COUNT_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_M,
             fontWeight = FontWeight.SemiBold,
             fontColor = textColor,
             maxLines = 1,
@@ -606,7 +609,7 @@ private fun TagLegendRow(
         SimpleText(
             text = percentText(share.percent),
             modifier = Modifier.widthIn(min = PERCENT_MIN_WIDTH),
-            fontSize = labelFontSize * PERCENT_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_S,
             fontColor = textColor,
             alpha = if (isChosen) 1F else PERCENT_ALPHA,
             maxLines = 1,
@@ -704,7 +707,7 @@ private fun ChartLegendTagChip(
         SimpleText(
             text = share.ranked.tag.label,
             modifier = Modifier.weight(1F),
-            fontSize = labelFontSize * COMPACT_NAME_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_S,
             fontWeight = if (isChosen) FontWeight.SemiBold else FontWeight.Normal,
             fontColor = textColor,
             maxLines = 1,
@@ -712,7 +715,7 @@ private fun ChartLegendTagChip(
         Spacer(modifier = Modifier.width(COMPACT_COUNT_GAP))
         SimpleText(
             text = share.ranked.diaryCount.toString(),
-            fontSize = labelFontSize * COMPACT_COUNT_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_S,
             fontWeight = FontWeight.SemiBold,
             fontColor = textColor,
             maxLines = 1,
@@ -720,7 +723,7 @@ private fun ChartLegendTagChip(
         Spacer(modifier = Modifier.width(COMPACT_PERCENT_GAP))
         SimpleText(
             text = percentText(share.percent),
-            fontSize = labelFontSize * COMPACT_PERCENT_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_XS,
             fontColor = textColor,
             alpha = if (isChosen) 1F else PERCENT_ALPHA,
             maxLines = 1,
@@ -808,21 +811,16 @@ private const val COMPACT_WIDE_RING_WIDTH_FRACTION = 0.38F
 private const val COMPACT_TALL_RING_WIDTH_FRACTION = 0.7F
 private const val COMPACT_TALL_RING_HEIGHT_FRACTION = 0.5F
 private const val CENTER_WIDTH_FRACTION = 0.86F
+
+/** Confirmed exception (#615): the value in the middle of the ring stays at ×1.9, capped by the hole size. */
 private const val CENTER_VALUE_FONT_SCALE = 1.9F
 private const val CENTER_VALUE_MAX_SHARE = 0.30F
-private const val CENTER_NAME_FONT_SCALE = 0.95F
 private const val CENTER_NAME_MAX_SHARE = 0.13F
-private const val CENTER_CAPTION_FONT_SCALE = 0.8F
 private const val CENTER_CAPTION_MAX_SHARE = 0.11F
 private const val CENTER_NAME_MAX_LINES = 2
 private const val CENTER_CAPTION_ALPHA = 0.7F
 private const val CHOSEN_ROW_ALPHA = 0.16F
 private const val PERCENT_ALPHA = 0.7F
-private const val COUNT_FONT_SCALE = 0.95F
-private const val PERCENT_FONT_SCALE = 0.85F
-private const val COMPACT_NAME_FONT_SCALE = 0.9F
-private const val COMPACT_COUNT_FONT_SCALE = 0.85F
-private const val COMPACT_PERCENT_FONT_SCALE = 0.8F
 private const val EMPTY_STATE_ALPHA = 0.7F
 private val RING_MAX_SIZE = 260.dp
 private val COMPACT_RING_MAX_SIZE = 220.dp

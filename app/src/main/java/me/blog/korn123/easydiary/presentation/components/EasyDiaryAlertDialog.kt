@@ -33,6 +33,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
 import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
@@ -42,7 +43,7 @@ import me.blog.korn123.easydiary.utils.FontUtils
  * It is the Compose counterpart of `Context.updateAlertDialog`, and takes its look from the same places that
  * function paints: the window is the background color of the theme rounded by 3dp and as wide as the AppCompat
  * dialog window the XML dialogs got (see [DIALOG_WIDTH_FRACTION_PORTRAIT]), the title bar above it the
- * primary color with the title in bold white at [TITLE_FONT_SIZE_SCALE] times the text size setting
+ * primary color with the title in bold white at [FONT_SIZE_RATIO_M] times the text size setting
  * (`config.settingFontSizeSp`, in sp: the setting scales the title as it scales the body; the bar is left out
  * when the dialog carries no title), the
  * optional icon in white at the start of the title, the content on the background color with the 15dp padding
@@ -112,7 +113,7 @@ fun EasyDiaryAlertDialog(
     val configuration = LocalConfiguration.current
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
-    val titleFontSize = context.config.settingFontSizeSp * TITLE_FONT_SIZE_SCALE
+    val titleFontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_M
     val widthFraction =
         if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
             DIALOG_WIDTH_FRACTION_LANDSCAPE
@@ -197,7 +198,7 @@ fun EasyDiaryAlertDialog(
 }
 
 /**
- * A button of an [EasyDiaryAlertDialog], written in the text color of the theme at [BUTTON_FONT_SIZE_SCALE]
+ * A button of an [EasyDiaryAlertDialog], written in the text color of the theme at [FONT_SIZE_RATIO_M]
  * times the text size setting (`config.settingFontSizeSp`), with the app font and the ripple of a tappable
  * element.
  *
@@ -220,7 +221,7 @@ fun RowScope.EasyDiaryDialogButton(
         },
 ) {
     val context = LocalContext.current
-    val fontSize = context.config.settingFontSizeSp * BUTTON_FONT_SIZE_SCALE
+    val fontSize = context.config.settingFontSizeSp * FONT_SIZE_RATIO_M
 
     Box(
         modifier =
@@ -260,17 +261,8 @@ private const val TITLE_TEXT_MARGIN_DP = 5F
 /** The title icons are drawn at 24dp, the height the XML title takes around the default text size. */
 private const val TITLE_ICON_SIZE_DP = 24F
 
-/**
- * The title is the same size as the text size setting (`config.settingFontSizeSp`, in sp), so the setting scales
- * it as it scales the body.
- */
-private const val TITLE_FONT_SIZE_SCALE = 1.0F
-
 /** `dialog_message.xml` carries the message with the 15dp padding of the app cards. */
 private const val CONTENT_PADDING_DP = 15F
-
-/** The dialog buttons follow the text size setting (`config.settingFontSizeSp`), as the dialog title does. */
-private const val BUTTON_FONT_SIZE_SCALE = 1.0F
 
 /** The buttons of the XML dialog sit in a panel that keeps them 48dp tall and inside the window edge. */
 private const val BUTTON_PANEL_HORIZONTAL_PADDING_DP = 8F

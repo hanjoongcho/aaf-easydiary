@@ -43,9 +43,9 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.domain.model.Tag
 import me.blog.korn123.easydiary.domain.model.TagRules
 import me.blog.korn123.easydiary.extensions.config
-import me.blog.korn123.easydiary.helper.CHIP_FONT_SIZE_RATIO
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
 import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
@@ -60,7 +60,7 @@ class TagChipFontState {
     var fontFamily by mutableStateOf<FontFamily?>(null)
         private set
 
-    /** The global font size setting in sp; [TagChip] scales it by [CHIP_FONT_SIZE_RATIO]. */
+    /** The global font size setting in sp; [TagChip] scales it by [FONT_SIZE_RATIO_S]. */
     var fontSize by mutableStateOf(0F)
         private set
 
@@ -94,7 +94,7 @@ class TagChipFontState {
  * One tag of an entry (issue #270).
  *
  * One chip is drawn the same way on every screen that shows tags: a flat rounded rectangle of `card_radius` (8dp)
- * with a label at 85% of the global font size setting ([CHIP_FONT_SIZE_RATIO]). The label is drawn with [SimpleText]
+ * with a label at 85% of the global font size setting ([FONT_SIZE_RATIO_S]). The label is drawn with [SimpleText]
  * so it takes the font the writer chose in the settings; [fontFamily] and [fontSize] are parameters so a screen that
  * holds the setting as state passes it down and the chips follow at once, and the line height stays the font size
  * whatever the body line spacing is set to, so the chip keeps its compact one-line height.
@@ -115,7 +115,7 @@ class TagChipFontState {
  * label without border or ripple.
  * @param fontFamily The font family of the label; the default is the font chosen in Settings, and a host that
  * holds the setting as state passes it so a change reaches the chip at once.
- * @param fontSize The global font size setting in sp; the label is drawn at [CHIP_FONT_SIZE_RATIO] of it.
+ * @param fontSize The global font size setting in sp; the label is drawn at [FONT_SIZE_RATIO_S] of it.
  */
 @Composable
 fun TagChip(
@@ -136,7 +136,7 @@ fun TagChip(
     val backgroundColor = Color(context.config.backgroundColor)
     val primaryColor = Color(context.config.primaryColor)
     val textColor = Color(context.config.textColor)
-    val chipFontSize = fontSize * CHIP_FONT_SIZE_RATIO
+    val chipFontSize = fontSize * FONT_SIZE_RATIO_S
     val shape = RoundedCornerShape(ROUNDED_CORNER_SHAPE_SIZE.dp)
     val readOnlyInteractionSource = remember { MutableInteractionSource() }
     val chipBackground =

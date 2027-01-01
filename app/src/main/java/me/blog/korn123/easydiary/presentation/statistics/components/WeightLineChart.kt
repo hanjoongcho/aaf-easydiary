@@ -66,6 +66,7 @@ import me.blog.korn123.easydiary.domain.model.WeightPoint
 import me.blog.korn123.easydiary.domain.model.WeightSeries
 import me.blog.korn123.easydiary.domain.model.WeightStatistics
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.WeightChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -236,7 +237,7 @@ private fun WeightSeriesLegend(
                 Spacer(modifier = Modifier.width(LEGEND_SWATCH_GAP))
                 SimpleText(
                     text = item.label,
-                    fontSize = labelFontSize * LEGEND_FONT_SCALE,
+                    fontSize = labelFontSize * FONT_SIZE_RATIO_XS,
                     fontWeight = FontWeight.SemiBold,
                     alpha = LEGEND_ALPHA,
                     maxLines = 1,
@@ -293,7 +294,7 @@ private fun WeightPlot(
         // The marks are read at the font setting, but never so large that a weight leaves the plot no room. The cap
         // comes from the plot width in px, so it is turned into sp before it is compared with the sp font setting.
         val axisWidthCapSp = with(density) { (widthPx / AXIS_LABEL_WIDTH_DIVISOR).toSp().value }
-        val axisFontSizeSp = minOf(labelFontSize * AXIS_FONT_SCALE, axisWidthCapSp)
+        val axisFontSizeSp = minOf(labelFontSize * FONT_SIZE_RATIO_XS, axisWidthCapSp)
         val axisStyle =
             TextStyle(
                 fontFamily = fontFamily,
@@ -328,7 +329,7 @@ private fun WeightPlot(
         val valueStyle =
             TextStyle(
                 fontFamily = fontFamily,
-                fontSize = (labelFontSize * VALUE_FONT_SCALE).sp,
+                fontSize = (labelFontSize * FONT_SIZE_RATIO_XS).sp,
                 fontWeight = FontWeight.SemiBold,
                 color = textColor.copy(alpha = VALUE_ALPHA),
             )
@@ -526,12 +527,12 @@ private fun measureTooltip(
         TextStyle(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = (labelFontSize * TOOLTIP_FONT_SCALE).sp,
+            fontSize = (labelFontSize * FONT_SIZE_RATIO_XS).sp,
         )
     val valueStyle =
         TextStyle(
             fontFamily = fontFamily,
-            fontSize = (labelFontSize * TOOLTIP_FONT_SCALE).sp,
+            fontSize = (labelFontSize * FONT_SIZE_RATIO_XS).sp,
         )
     return TooltipLayouts(
         title = textMeasurer.measure(AnnotatedString(tooltipTitle(summary, heldPoint.first, heldPoint.second)), titleStyle),
@@ -943,11 +944,7 @@ private const val NO_POINT = -1
 private const val FIRST_MONTH = 1
 private const val WEIGHT_UNIT = "kg"
 private const val SAMPLE_AXIS_LABEL = "70.5kg"
-private const val AXIS_FONT_SCALE = 0.78F
 private const val AXIS_LABEL_WIDTH_DIVISOR = 9F
-private const val VALUE_FONT_SCALE = 0.72F
-private const val LEGEND_FONT_SCALE = 0.72F
-private const val TOOLTIP_FONT_SCALE = 0.78F
 private const val AXIS_LABEL_ALPHA = 0.62F
 private const val VALUE_ALPHA = 0.75F
 private const val LEGEND_ALPHA = 0.8F

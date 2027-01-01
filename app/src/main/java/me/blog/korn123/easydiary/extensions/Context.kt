@@ -1908,7 +1908,7 @@ fun Context.initTextSize(
                     when (it.id) {
                         R.id.contentsLength, R.id.locationLabel -> {
                             // The same 85% ratio Compose `TagChip` applies, so every chip label matches.
-                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * CHIP_FONT_SIZE_RATIO)
+                            it.setTextSize(TypedValue.COMPLEX_UNIT_SP, fontSizeSp * FONT_SIZE_RATIO_S)
                         }
 
                         R.id.symbolTextArrow -> {}
@@ -2723,14 +2723,23 @@ fun Context.applyMarkDownPolicy(
             val codeTextSizePx =
                 TypedValue.applyDimension(
                     TypedValue.COMPLEX_UNIT_SP,
-                    config.settingFontSizeSp * 0.8F,
+                    config.settingFontSizeSp * FONT_SIZE_RATIO_S,
                     resources.displayMetrics,
                 ).toInt()
             val codeBlockTheme =
                 object : AbstractMarkwonPlugin() {
                     override fun configureTheme(builder: MarkwonTheme.Builder) {
                         builder
-                            .headingTextSizeMultipliers(floatArrayOf(1.3F, 1.2F, 1.1F, 1.0F, .83F, .67F))
+                            .headingTextSizeMultipliers(
+                                floatArrayOf(
+                                    FONT_SIZE_RATIO_XL,
+                                    FONT_SIZE_RATIO_L,
+                                    FONT_SIZE_RATIO_M,
+                                    FONT_SIZE_RATIO_M,
+                                    FONT_SIZE_RATIO_S,
+                                    FONT_SIZE_RATIO_XS,
+                                ),
+                            )
                             .headingBreakHeight(0)
                             .codeBlockTextSize(codeTextSizePx)
                             .codeBlockBackgroundColor(config.backgroundColor.darkenColor())

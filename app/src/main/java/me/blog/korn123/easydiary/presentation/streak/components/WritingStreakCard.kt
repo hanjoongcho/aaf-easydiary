@@ -43,9 +43,9 @@ import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.dateAnchorTimeMillis
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.storedTimeFormat
-import me.blog.korn123.easydiary.helper.CHIP_FONT_SIZE_RATIO
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryAlertDialog
 import me.blog.korn123.easydiary.presentation.components.EasyDiaryDialogButton
 import me.blog.korn123.easydiary.presentation.components.SimpleText
@@ -118,6 +118,7 @@ fun WritingStreakCard(
         Row(verticalAlignment = Alignment.Bottom) {
             SimpleText(
                 text = "🔥 " + stringResource(R.string.writing_streak_current_days, uiState.summary.currentStreak),
+                // Confirmed exception (#615): the current streak number stays at ×1.6 with the 36 sp cap.
                 fontSize = (config.settingFontSizeSp * 1.6F).coerceAtMost(MAX_CURRENT_FONT_SIZE_SP),
                 fontWeight = FontWeight.Bold,
                 fontColor = primaryColor,
@@ -126,7 +127,7 @@ fun WritingStreakCard(
             SimpleText(
                 text = stringResource(R.string.writing_streak_longest_days, uiState.summary.longestStreak),
                 modifier = Modifier.weight(1F, fill = false),
-                fontSize = (config.settingFontSizeSp * CHIP_FONT_SIZE_RATIO).coerceAtMost(MAX_LONGEST_FONT_SIZE_SP),
+                fontSize = (config.settingFontSizeSp * FONT_SIZE_RATIO_S).coerceAtMost(MAX_LONGEST_FONT_SIZE_SP),
                 alpha = 0.7F,
                 fontColor = textColor,
                 maxLines = 1,
@@ -139,7 +140,7 @@ fun WritingStreakCard(
             summary = uiState.summary,
             primaryColor = primaryColor,
             textColor = textColor,
-            fontSizeSp = (config.settingFontSizeSp * 0.9F).coerceAtMost(MAX_STATUS_FONT_SIZE_SP),
+            fontSizeSp = (config.settingFontSizeSp * FONT_SIZE_RATIO_S).coerceAtMost(MAX_STATUS_FONT_SIZE_SP),
         )
 
         if (uiState.summary.heatmap.isNotEmpty()) {
@@ -206,7 +207,7 @@ private fun StreakRuleChip(
     onClick: () -> Unit,
 ) {
     // The rule chips stay the size of the tag chips of the app.
-    val ruleFontSize = LocalContext.current.config.settingFontSizeSp * CHIP_FONT_SIZE_RATIO
+    val ruleFontSize = LocalContext.current.config.settingFontSizeSp * FONT_SIZE_RATIO_S
 
     Box(
         modifier =

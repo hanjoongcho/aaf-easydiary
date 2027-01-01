@@ -27,6 +27,7 @@ import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 
 /**
@@ -111,7 +112,7 @@ private fun DdayAddLabel(textColor: Color) {
  *
  * The title takes the app font size setting the way the dashboard diary title does (`config.settingFontSizeSp`, in
  * sp), so the card grows and shrinks with the font the user chose. The date and the remaining days follow the
- * title at [SUB_TEXT_SIZE_RATIO] of its size, and differ from the title by weight, alpha and color instead: the
+ * title at [FONT_SIZE_RATIO_XS] of its size, and differ from the title by weight, alpha and color instead: the
  * title is the bold, crisp line of the card, and the date is the plain weight of the app at 65% alpha, so it reads
  * as the second line of the title rather than as a line of its own. The badge stands a little apart under the
  * date so the state of the D-Day reads before the details of it. The title is the only line that may be cut short,
@@ -125,8 +126,8 @@ private fun DdayContent(
     backgroundColor: Color,
 ) {
     val titleSize = LocalContext.current.config.settingFontSizeSp
-    val targetDateSize = titleSize * SUB_TEXT_SIZE_RATIO
-    val dayRemainingSize = titleSize * SUB_TEXT_SIZE_RATIO
+    val targetDateSize = titleSize * FONT_SIZE_RATIO_XS
+    val dayRemainingSize = titleSize * FONT_SIZE_RATIO_XS
 
     Column {
         SimpleText(
@@ -231,10 +232,9 @@ private val NEW_ITEM_CONTENT_PADDING = PaddingValues(horizontal = 10.dp, vertica
  * `basic_text_medium` for the `ADD` card, which keeps its own small size so it stands out beside the stored cards.
  *
  * The title of a stored card takes `config.settingFontSizeSp` (sp), the app font size setting the dashboard diary
- * title uses, and the target date and the remaining days in the badge take [SUB_TEXT_SIZE_RATIO] of the title.
+ * title uses, and the target date and the remaining days in the badge take [FONT_SIZE_RATIO_XS] of the title.
  */
 private const val ADD_LABEL_TEXT_SIZE_SP = 15F
-private const val SUB_TEXT_SIZE_RATIO = 0.70F
 private const val TARGET_DATE_ALPHA = 0.65F
 
 /**
