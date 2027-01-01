@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -115,15 +117,16 @@ class DevActivity : BaseDevActivity() {
                 val maxItemsInEachRow = if (configuration.orientation == Configuration.ORIENTATION_PORTRAIT) 2 else 3
                 val bottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
                 var devSearchQuery by rememberSaveable { mutableStateOf("") }
-                var devSearchBarHeight by remember { mutableStateOf(0.dp) }
                 var actionLogs by remember { mutableStateOf<List<ActionLog>?>(null) }
                 Box(modifier = Modifier.fillMaxSize()) {
                     CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
                         Scaffold(
                             modifier = Modifier.fillMaxSize(),
-                            // The floating bar overlays the top of the content; the content keeps the status bar inset so
-                            // the bar and the first card both start below it, like Tree View.
-                            contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
+                            // The content runs edge to edge behind the transparent status bar, so only the horizontal
+                            // insets are excluded here. The top status bar inset is added inside the scroll together with
+                            // the floating bar height, so the cards scroll continuously behind the status bar and the
+                            // search bar, and the bar and the first card start below the status bar.
+                            contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
                             containerColor = Color(config.screenBackgroundColor),
                             floatingActionButton = {
                                 Box(modifier = Modifier.padding(bottom = bottomPadding)) {
@@ -144,6 +147,10 @@ class DevActivity : BaseDevActivity() {
                             },
                             floatingActionButtonPosition = FabPosition.Center,
                             content = { innerPadding ->
+                                // The bar height is measured as the bar lays out; the state lives with the content that
+                                // reads it, the same way Tree View keeps its top toolbar height.
+                                var devSearchBarHeight by remember { mutableStateOf(0.dp) }
+                                val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
                                 Box(
                                     modifier =
                                         Modifier
@@ -152,9 +159,10 @@ class DevActivity : BaseDevActivity() {
                                 ) {
                                     CardContainer(
                                         modifier = Modifier.fillMaxSize(),
-                                        // Cards scroll behind the floating search bar; the measured bar height keeps the
-                                        // Build Info card below the bar on first render.
-                                        contentPadding = PaddingValues(top = devSearchBarHeight),
+                                        // Cards scroll behind the status bar and the floating search bar; the status bar
+                                        // inset plus the measured bar height keeps the Build Info card below the bar on
+                                        // first render.
+                                        contentPadding = PaddingValues(top = statusBarTop + devSearchBarHeight),
                                     ) {
                                         DevBuildInfoCard(
                                             modifier = Modifier.fillMaxWidth(),
@@ -264,18 +272,25 @@ class DevActivity : BaseDevActivity() {
                                             modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding + 72.dp),
                                         )
                                     }
-                                    FloatingSearchBar(
-                                        query = devSearchQuery,
-                                        onQueryChange = { devSearchQuery = it },
-                                        label = "Search dev tools...",
-                                        clearContentDescription = "Clear search",
+                                    // The wrapper carries the status bar padding, so the height reported by the bar is
+                                    // the bar itself (its 10dp margins included) and the content top inset adds the two.
+                                    Box(
                                         modifier =
                                             Modifier
                                                 .fillMaxWidth()
                                                 .zIndex(1f)
-                                                .align(Alignment.TopCenter),
-                                        onHeightChanged = { devSearchBarHeight = it },
-                                    )
+                                                .align(Alignment.TopCenter)
+                                                .statusBarsPadding(),
+                                    ) {
+                                        FloatingSearchBar(
+                                            query = devSearchQuery,
+                                            onQueryChange = { devSearchQuery = it },
+                                            label = "Search dev tools...",
+                                            clearContentDescription = "Clear search",
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onHeightChanged = { devSearchBarHeight = it },
+                                        )
+                                    }
                                 }
                             },
                         )
