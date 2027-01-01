@@ -26,8 +26,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -39,7 +45,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -55,16 +61,15 @@ import me.blog.korn123.easydiary.domain.model.ActionLog
 import me.blog.korn123.easydiary.enums.DialogMode
 import me.blog.korn123.easydiary.enums.ExportOption
 import me.blog.korn123.easydiary.extensions.actionLogRepository
+import me.blog.korn123.easydiary.extensions.applyFullScreenStatusBarTheme
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.extensions.makeSnackBar
 import me.blog.korn123.easydiary.extensions.makeToast
 import me.blog.korn123.easydiary.extensions.openOverDueNotification
 import me.blog.korn123.easydiary.extensions.showAlertDialog
 import me.blog.korn123.easydiary.extensions.updateNavigationBarAppearance
-import me.blog.korn123.easydiary.extensions.updateStatusBarAppearance
 import me.blog.korn123.easydiary.helper.DriveServiceHelper
 import me.blog.korn123.easydiary.helper.GDriveConstants
-import me.blog.korn123.easydiary.presentation.components.EasyDiaryActionBar
 import me.blog.korn123.easydiary.presentation.components.LoadingScreen
 import me.blog.korn123.easydiary.presentation.dev.components.*
 import me.blog.korn123.easydiary.presentation.settings.components.CardContainer
@@ -98,7 +103,9 @@ class DevActivity : BaseDevActivity() {
 
         binding.composeView.setContent {
             AppTheme {
-                updateStatusBarAppearance()
+                // The top app bar is gone, so the status bar now sits over the screen background color
+                // instead of the primary-colored bar and its icons follow that background (same as the calendar).
+                applyFullScreenStatusBarTheme()
                 updateNavigationBarAppearance()
 
                 val configuration = LocalConfiguration.current
@@ -109,14 +116,25 @@ class DevActivity : BaseDevActivity() {
                 Box(modifier = Modifier.fillMaxSize()) {
                     Scaffold(
                         contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
-                        topBar = {
-                            EasyDiaryActionBar(
-                                title = String.format(LocalLocale.current.platformLocale, "v%s_%s_%s (%d)", BuildConfig.VERSION_NAME, BuildConfig.FLAVOR, BuildConfig.BUILD_TYPE, BuildConfig.VERSION_CODE),
-                            ) {
-                                finishActivityWithPauseLock()
+                        containerColor = Color(config.screenBackgroundColor),
+                        floatingActionButton = {
+                            Box(modifier = Modifier.padding(bottom = bottomPadding)) {
+                                FloatingActionButton(
+                                    onClick = { finishActivityWithPauseLock() },
+                                    containerColor = Color(config.primaryColor),
+                                    contentColor = Color.White,
+                                    shape = CircleShape,
+                                    elevation = FloatingActionButtonDefaults.elevation(8.dp),
+                                    modifier = Modifier.size(40.dp),
+                                ) {
+                                    Icon(
+                                        painter = painterResource(id = R.drawable.ic_cross),
+                                        contentDescription = "Finish Activity",
+                                    )
+                                }
                             }
                         },
-                        containerColor = Color(config.screenBackgroundColor),
+                        floatingActionButtonPosition = FabPosition.Center,
                         content = { innerPadding ->
                             CompositionLocalProvider(LocalDevSearchQuery provides devSearchQuery) {
                                 Column(
@@ -125,13 +143,16 @@ class DevActivity : BaseDevActivity() {
                                             .fillMaxSize()
                                             .padding(innerPadding),
                                 ) {
-                                    DevSearchBar(
-                                        query = devSearchQuery,
-                                        onQueryChange = { devSearchQuery = it },
-                                    )
                                     CardContainer(
                                         modifier = Modifier.weight(1f),
                                     ) {
+                                        DevBuildInfoCard(
+                                            modifier = Modifier.fillMaxWidth(),
+                                        )
+                                        DevSearchBar(
+                                            query = devSearchQuery,
+                                            onQueryChange = { devSearchQuery = it },
+                                        )
                                         val settingCardModifier =
                                             Modifier
                                                 .weight(1f)
@@ -234,7 +255,7 @@ class DevActivity : BaseDevActivity() {
                                         FingerPrint(settingCardModifier, maxItemsInEachRow)
 
                                         Spacer(
-                                            modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding),
+                                            modifier = Modifier.padding(0.dp, 0.dp, 0.dp, bottomPadding + 72.dp),
                                         )
                                     }
                                 }
