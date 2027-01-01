@@ -380,6 +380,9 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
 
         lifecycleScope.launch {
             diaryViewModel.isLoading = true
+            // The first-run font defaults are stored before the font settings are read below, so the first frame
+            // already uses the stored default (Default typeface, 15.0 sp) instead of the getter fallback.
+            FontUtils.checkFontSetting(this@DiaryMainActivity)
             // The sheet opens the way the last session left it, the state being a setting of its own (issue #414).
             isBottomSheetCollapsed = config.isMainBottomSheetCollapsed
             isDisableFutureDiary = config.disableFutureDiary
@@ -389,7 +392,6 @@ open class DiaryMainActivity : ToolbarControlBaseActivity<FastScrollRecyclerView
             setupComposeView()
             popupMenuBinding = PopupMenuMainBinding.inflate(layoutInflater)
             rescheduleEnabledAlarms()
-            FontUtils.checkFontSetting(this@DiaryMainActivity)
             EasyDiaryUtils.initWorkingDirectory(this@DiaryMainActivity)
             // The symbols of the easter egg diary become rows of `custom_symbols` once, and the table is then read into
             // the copy the icons of the list, the picker and the widget resolve a sequence from (issue #352). Both run
