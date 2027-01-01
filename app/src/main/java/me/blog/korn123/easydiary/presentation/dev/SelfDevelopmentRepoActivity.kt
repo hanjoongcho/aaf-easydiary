@@ -100,8 +100,9 @@ class SelfDevelopmentRepoActivity : EasyDiaryComposeBaseActivity() {
     ) {
         AppTheme {
             Scaffold(
-                // 하단 패딩은 수동 관리
-                contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top),
+                // 하단 패딩은 수동 관리. 상단 상태바 inset은 목록이 상태바 뒤까지 이어지도록 TreeContent가 상태바 높이를
+                // 계산해 측정된 검색창 높이와 함께 LazyColumn contentPadding으로 더한다.
+                contentWindowInsets = WindowInsets.systemBars.only(WindowInsetsSides.Horizontal),
                 containerColor = backgroundColor,
                 content = { innerPadding ->
                     Box(modifier = Modifier.fillMaxSize()) {

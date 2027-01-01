@@ -154,6 +154,9 @@ fun TreeContent(
         onDismiss = { showOptionDialog = false },
     )
 
+    // 검색창은 상태바 아래에 뜨고 목록은 상태바 뒤까지 이어지므로, 상단 콘텐츠 여백은 상태바 높이와 측정된 검색창 높이의 합이다.
+    val statusBarTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+
     Box(
         modifier =
             Modifier
@@ -166,7 +169,7 @@ fun TreeContent(
                 // 검색창은 목록 위에 겹쳐 뜨므로 contentPadding으로 높이를 확보한다.
                 // 높이 0인 Spacer를 첫 아이템으로 두면 LazyColumn이 그 아이템을 건너뛰고 첫 카드를 첫 가시 항목으로 고정해,
                 // 측정된 검색창 높이가 반영된 뒤에도 첫 카드가 검색창 아래에 겹친다.
-                contentPadding = PaddingValues(top = topToolbarHeight),
+                contentPadding = PaddingValues(top = statusBarTop + topToolbarHeight),
                 modifier =
                     Modifier
                         .weight(1f)
@@ -253,20 +256,27 @@ fun TreeContent(
             exit = fadeOut(tween(1000)),
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                FloatingSearchBar(
-                    query = currentQuery,
-                    onQueryChange = { query ->
-                        updateQuery(query)
-                        fetchDiary()
-                    },
-                    label = stringResource(R.string.tree_search_hint, total),
+                // 래퍼 Box가 상태바 패딩을 가지므로 검색창이 알려주는 높이는 검색창 자체(10dp 여백 포함)의 높이고,
+                // 콘텐츠 상단 여백은 상태바 높이와 이 높이를 더한다.
+                Box(
                     modifier =
                         Modifier
                             .fillMaxWidth()
                             .zIndex(1f)
-                            .align(Alignment.TopCenter),
-                    onHeightChanged = { topToolbarHeight = it },
-                )
+                            .align(Alignment.TopCenter)
+                            .statusBarsPadding(),
+                ) {
+                    FloatingSearchBar(
+                        query = currentQuery,
+                        onQueryChange = { query ->
+                            updateQuery(query)
+                            fetchDiary()
+                        },
+                        label = stringResource(R.string.tree_search_hint, total),
+                        modifier = Modifier.fillMaxWidth(),
+                        onHeightChanged = { topToolbarHeight = it },
+                    )
+                }
 
                 BottomToolBar(
                     modifier =
@@ -301,7 +311,8 @@ fun TreeContent(
             listState = listState,
             isDraggingThumb = isDraggingThumb,
             thumbVisible = thumbVisible,
-            modifier = Modifier.align(Alignment.TopEnd),
+            // 목록이 상태바 뒤까지 이어지므로 스크롤 썸 트랙은 상태바 아래에서 시작한다.
+            modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding(),
             showDebugCard = showDebugCard,
             updateThumbVisible = { thumbVisible = it },
             updateDraggingThumb = { isDraggingThumb = it },
