@@ -133,9 +133,11 @@ fun RefactoringBacklog(
  * The samples are ordinary entries of the database, so the list, the calendar, the dashboard cards and the charts
  * all show them the way they show a diary the user wrote. The seeder keeps the sequences of what it wrote, so the
  * `Delete` card removes exactly those entries and never a diary of the user: the confirm dialog says how many of
- * them are still saved before anything is touched, and an earlier run that is still saved is offered as `Append` or
- * `Replace` instead of quietly writing a second set. The sample D-Days and the sample schedules (disabled, so they
- * never fire or back up until the user switches one on) a run inserted are recorded and removed the same way.
+ * them are still saved before anything is touched. Every generation card asks for confirmation first, naming the
+ * locale and the [SampleDiaryCatalog.ENTRY_COUNT] entries it is about to write, and an earlier run that is still
+ * saved is offered as `Append` or `Replace` instead of quietly writing a second set. The sample D-Days and the sample
+ * schedules (disabled, so they never fire or back up until the user switches one on) a run inserted are recorded and
+ * removed the same way.
  */
 @Composable
 fun SampleDiaryData(
@@ -190,7 +192,19 @@ fun SampleDiaryData(
             val existingDDays = runCatching { withContext(Dispatchers.IO) { seeder.recordedDDayCount() } }.getOrDefault(0)
             val existingSchedules = runCatching { withContext(Dispatchers.IO) { seeder.recordedAlarmCount() } }.getOrDefault(0)
             if (existing == 0 && existingDDays == 0 && existingSchedules == 0) {
-                generate(locale, replaceExisting = false)
+                currentContext.showAlertDialog(
+                    message =
+                        "Write ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries, D-Days and schedules " +
+                            "(assets/${locale.assetName})? They are saved like diaries you wrote and can be removed later " +
+                            "with Delete Sample Diary.",
+                    positiveListener = { _, _ -> generate(locale, replaceExisting = false) },
+                    negativeListener = { _, _ -> },
+                    dialogMode = DialogMode.WARNING,
+                    cancelable = true,
+                    paramTitle = "Sample Diary Data",
+                    positiveButtonLabel = "Write",
+                    negativeButtonLabel = "Cancel",
+                )
                 return@launch
             }
             currentContext.showAlertDialog(
@@ -199,7 +213,10 @@ fun SampleDiaryData(
                         if (existing > 0) append("$existing sample diaries written by an earlier run are still saved. ")
                         if (existingDDays > 0) append("$existingDDays sample D-Days written by an earlier run are still saved. ")
                         if (existingSchedules > 0) append("$existingSchedules sample schedules written by an earlier run are still saved. ")
-                        append("Appending writes ${locale.assetName} beside them, replacing removes the earlier run first.")
+                        append(
+                            "Appending writes ${SampleDiaryCatalog.ENTRY_COUNT} ${locale.displayName} sample diaries " +
+                                "(assets/${locale.assetName}) beside them, replacing removes the earlier run first.",
+                        )
                     },
                 positiveListener = { _, _ -> generate(locale, replaceExisting = false) },
                 negativeListener = { _, _ -> },
