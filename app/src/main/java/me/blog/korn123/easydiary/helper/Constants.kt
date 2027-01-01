@@ -642,12 +642,31 @@ const val POSTCARD_SEQUENCE = "postcard_sequence"
 // const val OPEN_URL_INFO = "open_url_info"
 const val THUMBNAIL_BACKGROUND_ALPHA = 170
 
-/**
- * The font size of a chip label (tag chips, the location chip and the character-count chip) as a ratio of the
- * global font size setting (`config.settingFontSizeSp`). Compose `TagChip` and the XML chips in
- * `Context.initTextSize` both read this constant, so the chips stay at the same scale in every screen.
+/*
+ * The five steps of the shared font size ratios, each a ratio of the global font size setting
+ * (`config.settingFontSizeSp`). Every relative text size of the app reads one of these constants, so text across
+ * screens stays on one scale (issue #615, `docs/ui/font-size-policy.ko.md`).
+ *
+ * At the default setting of 15 sp: XS 11.25 sp, S 12.75 sp, M 15.00 sp, L 17.25 sp, XL 19.50 sp.
  */
-const val CHIP_FONT_SIZE_RATIO = 0.85F
+
+/** Extra small: badges, captions, chart axes, legends and tooltips. */
+const val FONT_SIZE_RATIO_XS = 0.75F
+
+/**
+ * Small: chips, secondary lines and code. Compose `TagChip` and the tag, location and character-count chips in
+ * `Context.initTextSize` read this step, so the chip labels stay at the same scale in every screen.
+ */
+const val FONT_SIZE_RATIO_S = 0.85F
+
+/** Medium: body text, and the dialog title and buttons. */
+const val FONT_SIZE_RATIO_M = 1.00F
+
+/** Large: card titles and the small toolbar title. */
+const val FONT_SIZE_RATIO_L = 1.15F
+
+/** Extra large: the large toolbar title and the Markwon H1. */
+const val FONT_SIZE_RATIO_XL = 1.30F
 const val THUMBNAIL_SIZE_DEFAULT_DP = 50
 
 const val POSTCARD_BG_COLOR = "postcard_bg_color"

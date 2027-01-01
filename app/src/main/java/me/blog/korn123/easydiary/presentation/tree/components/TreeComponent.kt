@@ -64,6 +64,8 @@ import me.blog.korn123.easydiary.helper.ColorConstants.HIGHLIGHT_COLOR
 import me.blog.korn123.easydiary.helper.ComposeConstants.CARD_ELEVATION_DP
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DIARY_SEQUENCE
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.helper.SELECTED_SEARCH_QUERY
 import me.blog.korn123.easydiary.helper.TransitionHelper
 import me.blog.korn123.easydiary.helper.TransitionHelper.Companion.finishActivityWithTransition
@@ -485,7 +487,7 @@ fun TreeCard(
                     SimpleText(
                         modifier = Modifier.padding(top = 2.dp),
                         text = displaySubTitle,
-                        fontSize = fontSize * 0.8f,
+                        fontSize = fontSize * FONT_SIZE_RATIO_S,
                         fontFamily = fontFamily,
                         maxLines = 1,
                     )
@@ -495,7 +497,7 @@ fun TreeCard(
                     SimpleText(
                         modifier = Modifier.padding(top = 2.dp),
                         text = "[isFolderOpen: $isFolderOpen][level: $level][time: $currentTimeMillis]",
-                        fontSize = fontSize * 0.8f,
+                        fontSize = fontSize * FONT_SIZE_RATIO_XS,
                         fontFamily = fontFamily,
                     )
                 }

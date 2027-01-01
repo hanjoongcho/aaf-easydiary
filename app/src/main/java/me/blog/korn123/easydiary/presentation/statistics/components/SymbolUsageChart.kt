@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import me.blog.korn123.commons.utils.FlavorUtils
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.components.SymbolIcon
 import me.blog.korn123.easydiary.domain.model.SymbolUsageCount
@@ -267,7 +268,7 @@ private fun SymbolSummary(
                     text = stringResource(R.string.statistics_symbol_more, symbols.size - shownRows),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = ROW_HORIZONTAL_PADDING),
                     alpha = MORE_LINE_ALPHA,
-                    fontSize = labelFontSize * MORE_LINE_FONT_SCALE,
+                    fontSize = labelFontSize * FONT_SIZE_RATIO_S,
                     fontColor = textColor,
                     maxLines = 1,
                     textAlign = TextAlign.End,
@@ -319,7 +320,7 @@ private fun SymbolUsageRow(
         SimpleText(
             text = rank.toString(),
             modifier = Modifier.widthIn(min = rankWidth),
-            fontSize = labelFontSize * RANK_FONT_SCALE,
+            fontSize = labelFontSize * FONT_SIZE_RATIO_S,
             fontColor = textColor,
             alpha = RANK_ALPHA,
             maxLines = 1,
@@ -424,7 +425,6 @@ private fun previewSymbols(count: Int): List<SymbolUsageCount> =
         SymbolUsageCount(symbolSequence = sequence, diaryCount = (count - sequence + 1) * 3 + (sequence % 4))
     }
 
-private const val RANK_FONT_SCALE = 0.9F
 private const val ICON_FONT_SCALE = 1.35F
 
 /**
@@ -432,11 +432,10 @@ private const val ICON_FONT_SCALE = 1.35F
  * chart measured per digit instead of a fixed 1.6 lines, and the number starts at the row's own left edge instead
  * of ending on the column's right edge: at 1.6 lines a ranking below ten put its numbers at the end of empty space,
  * which read as the whole chart being pushed to the right while the counts ended at the row's right edge. The 0.56
- * of a line is a little wider than a digit at [RANK_FONT_SCALE], which is what keeps the icons of a one-digit rank
+ * of a line is a little wider than a digit at [FONT_SIZE_RATIO_S], which is what keeps the icons of a one-digit rank
  * and a two-digit one in the same column.
  */
 private const val RANK_DIGIT_WIDTH_FONT_SCALE = 0.56F
-private const val MORE_LINE_FONT_SCALE = 0.85F
 private const val RANK_ALPHA = 0.55F
 private const val BAR_TRACK_ALPHA = 0.10F
 private const val EMPTY_STATE_ALPHA = 0.7F

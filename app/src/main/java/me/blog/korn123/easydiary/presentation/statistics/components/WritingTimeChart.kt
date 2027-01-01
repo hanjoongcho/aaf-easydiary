@@ -73,6 +73,9 @@ import me.blog.korn123.easydiary.domain.model.WritingTimeSummary
 import me.blog.korn123.easydiary.extensions.config
 import me.blog.korn123.easydiary.helper.ComposeConstants.ROUNDED_CORNER_SHAPE_SIZE
 import me.blog.korn123.easydiary.helper.DashboardInnerCardStyle
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_M
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.presentation.components.SimpleText
 import me.blog.korn123.easydiary.presentation.statistics.WritingChartUiState
 import me.blog.korn123.easydiary.presentation.theme.AppTheme
@@ -459,10 +462,10 @@ private fun WritingSegmentCell(
                 .padding(horizontal = SEGMENT_CELL_HORIZONTAL_PADDING, vertical = SEGMENT_CELL_VERTICAL_PADDING),
     ) {
         val roomPx = constraints.maxWidth.toFloat()
-        val labelWidth = measuredWidth(textMeasurer, labelText, labelFontSize * SEGMENT_LABEL_FONT_SCALE, fontFamily)
-        val rangeWidth = measuredWidth(textMeasurer, rangeText, labelFontSize * SEGMENT_RANGE_FONT_SCALE, fontFamily)
-        val countWidth = measuredWidth(textMeasurer, countText, labelFontSize * SEGMENT_COUNT_FONT_SCALE, fontFamily)
-        val percentWidth = measuredWidth(textMeasurer, percentText, labelFontSize * SEGMENT_PERCENT_FONT_SCALE, fontFamily)
+        val labelWidth = measuredWidth(textMeasurer, labelText, labelFontSize * FONT_SIZE_RATIO_M, fontFamily)
+        val rangeWidth = measuredWidth(textMeasurer, rangeText, labelFontSize * FONT_SIZE_RATIO_XS, fontFamily)
+        val countWidth = measuredWidth(textMeasurer, countText, labelFontSize * FONT_SIZE_RATIO_S, fontFamily)
+        val percentWidth = measuredWidth(textMeasurer, percentText, labelFontSize * FONT_SIZE_RATIO_XS, fontFamily)
         val gapPx = with(density) { SEGMENT_TEXT_GAP.toPx() }
         // Both lines share one scale, so the name and its hours are drawn at the same size: whichever line is
         // tighter decides it, and a cell that has the room keeps the font it was given. The gap between the two
@@ -483,7 +486,7 @@ private fun WritingSegmentCell(
                 SimpleText(
                     text = labelText,
                     modifier = Modifier.weight(1F),
-                    fontSize = fontSize * SEGMENT_LABEL_FONT_SCALE,
+                    fontSize = fontSize * FONT_SIZE_RATIO_M,
                     fontWeight = FontWeight.SemiBold,
                     fontColor = valueColor,
                     maxLines = 1,
@@ -491,7 +494,7 @@ private fun WritingSegmentCell(
                 Spacer(modifier = Modifier.width(SEGMENT_TEXT_GAP))
                 SimpleText(
                     text = rangeText,
-                    fontSize = fontSize * SEGMENT_RANGE_FONT_SCALE,
+                    fontSize = fontSize * FONT_SIZE_RATIO_XS,
                     fontColor = textColor,
                     alpha = SEGMENT_RANGE_ALPHA,
                     maxLines = 1,
@@ -507,7 +510,7 @@ private fun WritingSegmentCell(
                 SimpleText(
                     text = countText,
                     modifier = Modifier.weight(1F),
-                    fontSize = fontSize * SEGMENT_COUNT_FONT_SCALE,
+                    fontSize = fontSize * FONT_SIZE_RATIO_S,
                     fontWeight = FontWeight.SemiBold,
                     fontColor = valueColor,
                     maxLines = 1,
@@ -515,7 +518,7 @@ private fun WritingSegmentCell(
                 Spacer(modifier = Modifier.width(SEGMENT_TEXT_GAP))
                 SimpleText(
                     text = percentText,
-                    fontSize = fontSize * SEGMENT_PERCENT_FONT_SCALE,
+                    fontSize = fontSize * FONT_SIZE_RATIO_XS,
                     fontColor = textColor,
                     alpha = SEGMENT_PERCENT_ALPHA,
                     maxLines = 1,
@@ -579,7 +582,7 @@ private fun segmentFontScale(
     lineSpacingScaleFactor: Float,
 ): Float {
     val needed =
-        fontHeight * lineSpacingScaleFactor * (SEGMENT_LABEL_FONT_SCALE + SEGMENT_COUNT_FONT_SCALE) +
+        fontHeight * lineSpacingScaleFactor * (FONT_SIZE_RATIO_M + FONT_SIZE_RATIO_S) +
             SEGMENT_LINE_GAP +
             SEGMENT_BAR_GAP +
             SEGMENT_BAR_HEIGHT +
@@ -621,12 +624,12 @@ private fun WritingTimeSummaryBar(
         TextStyle(
             fontFamily = fontFamily,
             fontWeight = FontWeight.SemiBold,
-            fontSize = (labelFontSize * SUMMARY_FONT_SCALE).sp,
+            fontSize = (labelFontSize * FONT_SIZE_RATIO_M).sp,
         )
     val totalStyle =
         TextStyle(
             fontFamily = fontFamily,
-            fontSize = (labelFontSize * TOTAL_FONT_SCALE).sp,
+            fontSize = (labelFontSize * FONT_SIZE_RATIO_S).sp,
         )
 
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
@@ -645,7 +648,7 @@ private fun WritingTimeSummaryBar(
                 SimpleText(
                     text = slotText,
                     modifier = Modifier.weight(1F),
-                    fontSize = labelFontSize * SUMMARY_FONT_SCALE,
+                    fontSize = labelFontSize * FONT_SIZE_RATIO_M,
                     fontWeight = FontWeight.SemiBold,
                     fontColor = if (isPeak) primaryColor else textColor,
                     maxLines = 1,
@@ -653,7 +656,7 @@ private fun WritingTimeSummaryBar(
                 Spacer(modifier = Modifier.width(SUMMARY_HORIZONTAL_GAP))
                 SimpleText(
                     text = totalText,
-                    fontSize = labelFontSize * TOTAL_FONT_SCALE,
+                    fontSize = labelFontSize * FONT_SIZE_RATIO_S,
                     fontColor = textColor,
                     alpha = TOTAL_ALPHA,
                     maxLines = 1,
@@ -663,9 +666,9 @@ private fun WritingTimeSummaryBar(
             // Stacked, each line still has to fit the width the card leaves it: a line wider than the card is
             // measured against it and drawn a little smaller rather than cut off at its end.
             val stackedSlotFontSize =
-                labelFontSize * SUMMARY_FONT_SCALE * (room / slotWidth).coerceAtMost(1F)
+                labelFontSize * FONT_SIZE_RATIO_M * (room / slotWidth).coerceAtMost(1F)
             val stackedTotalFontSize =
-                labelFontSize * TOTAL_FONT_SCALE * (room / totalWidth).coerceAtMost(1F)
+                labelFontSize * FONT_SIZE_RATIO_S * (room / totalWidth).coerceAtMost(1F)
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.End,
@@ -746,7 +749,7 @@ private fun WritingTimeSeries(
         // `00:00` have their room between two marks, whatever the setting is. The cap comes from the plot width in
         // px, so it is turned into sp before it is compared with the sp font setting.
         val axisWidthCapSp = with(density) { (widthPx / AXIS_LABEL_WIDTH_DIVISOR).toSp().value }
-        val axisFontSizeSp = minOf(labelFontSize * AXIS_FONT_SCALE, axisWidthCapSp)
+        val axisFontSizeSp = minOf(labelFontSize * FONT_SIZE_RATIO_XS, axisWidthCapSp)
         val axisLabelStyle =
             TextStyle(
                 fontFamily = fontFamily,
@@ -1153,15 +1156,8 @@ private const val MINUTES_PER_HOUR = 60
 private const val AXIS_GRID_COUNT = 4
 private const val AXIS_LABEL_WIDTH_DIVISOR = 12F
 private const val MONOTONE_TENSION_LIMIT = 9F
-private const val AXIS_FONT_SCALE = 0.78F
-private const val SUMMARY_FONT_SCALE = 0.95F
-private const val TOTAL_FONT_SCALE = 0.85F
 private const val TALL_SERIES_ASPECT = 1.55F
 private const val SEGMENTS_PER_ROW = 2
-private const val SEGMENT_LABEL_FONT_SCALE = 0.95F
-private const val SEGMENT_RANGE_FONT_SCALE = 0.78F
-private const val SEGMENT_COUNT_FONT_SCALE = 0.9F
-private const val SEGMENT_PERCENT_FONT_SCALE = 0.78F
 private const val SEGMENT_FONT_SCALE_MIN = 0.6F
 private const val SEGMENT_TEXT_SCALE_MIN = 0.55F
 private const val PERCENT_SUFFIX = "%"

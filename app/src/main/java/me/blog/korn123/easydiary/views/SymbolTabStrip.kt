@@ -14,6 +14,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.viewpager2.widget.ViewPager2
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XS
 import me.blog.korn123.easydiary.utils.FontUtils
 
 /**
@@ -121,7 +122,7 @@ class SymbolTabStrip
             val padding = (TAB_PADDING_DIPS * resources.displayMetrics.density).toInt()
             return TextView(context).apply {
                 gravity = Gravity.CENTER
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, context.config.settingFontSizeSp * TAB_TEXT_SIZE_RATIO)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, context.config.settingFontSizeSp * FONT_SIZE_RATIO_XS)
                 typeface = FontUtils.getTypeface(context, context.config.settingFontName)
                 setTextColor(context.config.textColor)
                 setAllCaps(true)
@@ -267,8 +268,5 @@ class SymbolTabStrip
         companion object {
             private const val TITLE_OFFSET_DIPS = 24
             private const val TAB_PADDING_DIPS = 16
-
-            /** The title of a tab is drawn smaller than the text of the settings, as the AOSP strip drew it. */
-            private const val TAB_TEXT_SIZE_RATIO = 0.7f
         }
     }

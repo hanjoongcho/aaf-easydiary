@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import me.blog.korn123.easydiary.R
 import me.blog.korn123.easydiary.extensions.config
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_L
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_S
+import me.blog.korn123.easydiary.helper.FONT_SIZE_RATIO_XL
 import me.blog.korn123.easydiary.utils.FontUtils
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -75,7 +78,7 @@ fun EasyDiaryActionBar(
                                 color = Color.White,
                                 fontSize =
                                     TextUnit(
-                                        currentTextUnit.value.times(1.1f),
+                                        currentTextUnit.value.times(FONT_SIZE_RATIO_L),
                                         TextUnitType.Sp,
                                     ),
                             ),
@@ -97,7 +100,7 @@ fun EasyDiaryActionBar(
                                 color = Color.White,
                                 fontSize =
                                     TextUnit(
-                                        currentTextUnit.value.times(0.9F),
+                                        currentTextUnit.value.times(FONT_SIZE_RATIO_S),
                                         TextUnitType.Sp,
                                     ),
                             ),
@@ -177,7 +180,7 @@ fun EasyDiaryLargeActionBar(
                                 color = Color.White,
                                 fontSize =
                                     TextUnit(
-                                        currentTextUnit.value.times(if (subTitle != null) 1.2F else 1.3F),
+                                        currentTextUnit.value.times(FONT_SIZE_RATIO_XL),
                                         TextUnitType.Sp,
                                     ),
                             ),
@@ -199,7 +202,7 @@ fun EasyDiaryLargeActionBar(
                                 color = Color.White,
                                 fontSize =
                                     TextUnit(
-                                        currentTextUnit.value.times(0.9F),
+                                        currentTextUnit.value.times(FONT_SIZE_RATIO_S),
                                         TextUnitType.Sp,
                                     ),
                             ),
