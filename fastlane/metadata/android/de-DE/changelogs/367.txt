@@ -1,0 +1,7 @@
+Kalender: Tippen schreibt am Tag; Liste/Neu bei Einträgen
+Wiederherstellen: Standort/Überfällig ohne Recht aus
+Schrift: Größe/Zeilenabstand live, mehr Texte skalieren
+Fonts: nur .ttf, Überschreiben bestätigt, Hinweise übersetzt
+Toasts & Dialoge: Speichern/Löschen, Zeitpläne übersetzt
+D-Day: heutige Ganztags-Einträge behalten das Badge
+Gesperrte Fotos: Teilen-Button aus, Absturz behoben

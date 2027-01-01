@@ -917,6 +917,17 @@
         Pannello: pulsanti riordinati, Calendario sempre visibile
     </string>
 
+    <string name="release_367">
+        v1.4.367.202701010 / 2027.01.01\n
+        Calendario: scrivi nel giorno toccato; elenco o nuovo\n
+        Ripristino: spegne posizione/scadenze senza permesso\n
+        Carattere: dimensione e interlinea live; più testi scalano\n
+        Font: solo .ttf, conferma sovrascrittura, avvisi tradotti\n
+        Toast e dialoghi: salva/elimina, orari tradotti\n
+        D-Day: le voci di oggi tutto il giorno tengono il badge\n
+        Foto bloccate: pulsante condividi nascosto, crash corretto
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->

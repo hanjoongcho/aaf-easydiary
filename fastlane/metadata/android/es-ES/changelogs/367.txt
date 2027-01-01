@@ -1,0 +1,7 @@
+Calendario: escribe en el día tocado; lista o nuevo
+Restaurar: apaga ubicación/vencidos sin permiso
+Fuente: tamaño e interlineado en vivo; más textos escalan
+Fuente: .ttf solo, confirmar sobrescritura, avisos traducidos
+Toasts y diálogos: guardar/borrar, horarios traducidos
+D-Day: eventos de todo el día de hoy mantienen la insignia
+Fotos bloqueadas: compartir oculto, crash corregido

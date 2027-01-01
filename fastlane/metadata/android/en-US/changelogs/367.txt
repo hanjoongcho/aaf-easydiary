@@ -1,0 +1,7 @@
+Calendar: write on tapped day; list/new if entries
+Restore: off location/overdue alerts without permission
+Font: size & line spacing apply live; more texts scale
+Fonts: .ttf picker, overwrite confirm, localized notices
+Toasts: save/edit/delete; schedule texts localized; Save/Cancel
+D-Day: today's all-day entries keep the badge all day
+Locked photos: share button hidden, crash fixed

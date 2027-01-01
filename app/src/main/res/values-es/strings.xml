@@ -917,6 +917,17 @@
         Panel: botones reordenados, Calendario siempre visible
     </string>
 
+    <string name="release_367">
+        v1.4.367.202701010 / 2027.01.01\n
+        Calendario: escribe en el día tocado; lista o nuevo\n
+        Restaurar: apaga ubicación/vencidos sin permiso\n
+        Fuente: tamaño e interlineado en vivo; más textos escalan\n
+        Fuente: .ttf solo, confirmar sobrescritura, avisos traducidos\n
+        Toasts y diálogos: guardar/borrar, horarios traducidos\n
+        D-Day: eventos de todo el día de hoy mantienen la insignia\n
+        Fotos bloqueadas: compartir oculto, crash corregido
+    </string>
+
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
     <!--  Resources added since version 1.4.47 here.                                                      -->
     <!--  //////////////////////////////////////////////////////////////////////////////////////////////  -->
