@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.kizitonwose.calendar.compose.HorizontalCalendar
@@ -712,7 +713,7 @@ fun DayContent(
                             color = if (isCurrentMonth) dayColor else dayColor.copy(alpha = 0.3f),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Normal,
-                            fontSize = xsFontSizeSp,
+                            fontSize = xsFontSizeSp.sp,
                         )
                     }
                 }
@@ -723,7 +724,7 @@ fun DayContent(
                         text = "+$extraCount",
                         color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.labelSmall,
-                        fontSize = xsFontSizeSp,
+                        fontSize = xsFontSizeSp.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.align(Alignment.CenterEnd),
                     )
