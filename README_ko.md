@@ -33,10 +33,25 @@
 - **취향대로 꾸며요.** 192가지 컬러 테마, 색상 선택기, 커스텀 TTF 폰트, 필요할 때 PIN·지문 잠금.
 
 ## 다운로드
-[Releases](https://github.com/hanjoongcho/aaf-easydiary/releases) 페이지에서 최신 APK를 다운로드하거나 아래 배너를 클릭하세요.  
+[Releases](https://github.com/hanjoongcho/aaf-easydiary/releases/latest) 페이지에서 최신 APK를 다운로드하거나 아래 배너를 클릭하세요.
 
 <a href='https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' width="258" height="98"/></a>
-<a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>     
+<a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>
+<a href='https://github.com/hanjoongcho/aaf-easydiary/releases/latest'><img alt='Get it on GitHub' src='screenshots/get-it-on-github.png' height="98"/></a>
+
+[GitHub 릴리스](https://github.com/hanjoongcho/aaf-easydiary/releases/latest)에는 APK가 두 개 붙어 있어요 — 지금 설치한 방식에 맞는 걸 고르면 돼요:
+
+| 빌드 | APK 파일 | 서명 키 |
+| --- | --- | --- |
+| Google Play | `app-gmsProdRelease-*.apk` | Google Play와 같은 키라서 Play판 위에 바로 업데이트돼요 |
+| FOSS | `app-fossRelease-*.apk` | F-Droid와 다른 키라서, 옮겨 갈 땐 백업 → 삭제 → 재설치 순서로 해요 |
+
+**Obtainium**([ImranR98/Obtainium](https://github.com/ImranR98/Obtainium))으로 새 릴리스를 자동으로 받아 갱신할 수 있어요. `hanjoongcho/aaf-easydiary`를 추가하고 쓰는 빌드에 맞게 APK 필터를 걸면 돼요:
+
+- Google Play 빌드: `app-gmsProdRelease-.*\.apk$`
+- FOSS 빌드: `app-fossRelease-.*\.apk$`
+
+> 빌드를 바꾸기 전에는 꼭 백업하세요. Google Play·F-Droid·GitHub FOSS 빌드는 서로 다른 서명 키로 서명돼서, 새 빌드를 설치하려면 기존 앱을 먼저 지워야 하고 지우면 폰에 저장된 일기도 함께 사라져요.
 
 ## 주요 기능
 

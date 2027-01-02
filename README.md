@@ -33,10 +33,25 @@
 - **Make it yours.** 192 color themes, a color picker, custom TTF fonts, and a PIN or fingerprint lock when you want one.
 
 ## Download
-Download the latest APK from the [Releases](https://github.com/hanjoongcho/aaf-easydiary/releases) page or click the badges below.  
+Download the latest APK from the [Releases](https://github.com/hanjoongcho/aaf-easydiary/releases/latest) page or click the badges below.
 
 <a href='https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' width="258" height="98"/></a>
-<a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>     
+<a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>
+<a href='https://github.com/hanjoongcho/aaf-easydiary/releases/latest'><img alt='Get it on GitHub' src='screenshots/get-it-on-github.png' height="98"/></a>
+
+Every [GitHub release](https://github.com/hanjoongcho/aaf-easydiary/releases/latest) carries two APKs — pick the one that matches how you installed the app:
+
+| Build | APK file | Signing key |
+| --- | --- | --- |
+| Google Play | `app-gmsProdRelease-*.apk` | Same key as Google Play, so it updates the Play build in place |
+| FOSS | `app-fossRelease-*.apk` | Different key from F-Droid — back up, uninstall, then reinstall to switch |
+
+**Obtainium** ([ImranR98/Obtainium](https://github.com/ImranR98/Obtainium)) can follow these releases for you. Add `hanjoongcho/aaf-easydiary` and set the APK filter to match your build:
+
+- Google Play build: `app-gmsProdRelease-.*\.apk$`
+- FOSS build: `app-fossRelease-.*\.apk$`
+
+> Back up your entries before switching builds. The Google Play, F-Droid and GitHub FOSS builds each use a different signing key, so the installed app has to be removed first — and removing it deletes the diary stored on the phone.
 
 ## Features
 
