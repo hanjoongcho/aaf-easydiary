@@ -13,9 +13,14 @@
 **하루하루를 소박하게, 오롯이 내 것으로.** Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애플리케이션입니다. 무료에 광고 없음, GPL-3.0 오픈소스이고 2017년부터 이어 왔으며, 일기는 내 기기에 저장됩니다.
 
 <p align="center">
-  <img src="screenshots/easydiary_home.png" width="220" alt="일기 카드와 사진 하이라이트, 태그 칩이 보이는 Easy Diary 홈 화면">
-  <img src="screenshots/easydiary_calendar.png" width="220" alt="연속 작성 히트맵이 함께 보이는 Easy Diary 캘린더">
-  <img src="screenshots/easydiary_dashboard.png" width="220" alt="심벌 순위와 태그 TOP 10 차트가 보이는 Easy Diary 대시보드">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/01.jpg" width="260" alt="나만의 다이어리 — Easy Diary 스플래시 화면">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/02.jpg" width="260" alt="사진 일기 카드와 태그, 빠른 실행 버튼이 보이는 Easy Diary 홈 피드">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/03.jpg" width="260" alt="사진과 태그가 함께 있는 Easy Diary 일기 상세 화면">
+</p>
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/04.jpg" width="260" alt="연속 작성 잔디맵이 보이는 Easy Diary 캘린더">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/05.jpg" width="260" alt="심벌 순위와 태그 TOP 10 차트가 보이는 Easy Diary 태그 통계">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/06.jpg" width="260" alt="일기 알림과 자동 백업을 설정하는 Easy Diary 스케줄 화면">
 </p>
 
 ## Easy Diary, 이런 점이 좋아요

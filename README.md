@@ -13,9 +13,14 @@
 **Your days, kept simply — and kept yours.** Easy Diary is a diary application optimized for the best user experience: free, ad-free and open source (GPL-3.0), maintained since 2017, with your entries stored on your device.
 
 <p align="center">
-  <img src="screenshots/easydiary_home.png" width="220" alt="Easy Diary home screen with diary cards, photo highlights and tag chips">
-  <img src="screenshots/easydiary_calendar.png" width="220" alt="Easy Diary calendar with the writing-streak heatmap">
-  <img src="screenshots/easydiary_dashboard.png" width="220" alt="Easy Diary dashboard with symbol rankings and the top 10 tag chart">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/01.jpg" width="260" alt="Easy Diary splash screen — Your Own Diary">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/02.jpg" width="260" alt="Easy Diary home feed with photo diary cards, tags and quick actions">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/03.jpg" width="260" alt="Easy Diary entry detail with attached photos and tags">
+</p>
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/04.jpg" width="260" alt="Easy Diary calendar with the writing-streak grass map">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/05.jpg" width="260" alt="Easy Diary tag statistics with symbol rankings and the top 10 tag chart">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/06.jpg" width="260" alt="Easy Diary schedule settings for diary reminders and auto backup">
 </p>
 
 ## Why Easy Diary
