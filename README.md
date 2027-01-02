@@ -2,40 +2,41 @@
 
 # Easy Diary
 
-[![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
+[![Awesome](https://raw.githubusercontent.com/sindresorhus/awesome/main/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
 [![GitHub Release](https://img.shields.io/github/v/release/hanjoongcho/aaf-easydiary?label=release)](https://github.com/hanjoongcho/aaf-easydiary/releases/latest)
 [![License][licensesvg]][LICENSE]
 [![Wiki](https://img.shields.io/badge/docs-wiki-blue)](https://github.com/hanjoongcho/aaf-easydiary/wiki)
 
-<img src="screenshots/ic_launcher.png" >
+<img src="screenshots/ic_launcher.png" width="96" alt="Easy Diary app icon">
 
-Easy Diary is a diary application optimized for the best user experience.
+**Your days, kept simply — and kept yours.** Easy Diary is a diary application optimized for the best user experience: free, ad-free and open source (GPL-3.0), maintained since 2017, with your entries stored on your device.
+
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/01.jpg" width="260" alt="Easy Diary splash screen — Your Own Diary">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/02.jpg" width="260" alt="Easy Diary home feed with photo diary cards, tags and quick actions">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/03.jpg" width="260" alt="Easy Diary entry detail with attached photos and tags">
+</p>
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/04.jpg" width="260" alt="Easy Diary calendar with the writing-streak grass map">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/05.jpg" width="260" alt="Easy Diary tag statistics with symbol rankings and the top 10 tag chart">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/en/06.jpg" width="260" alt="Easy Diary schedule settings for diary reminders and auto backup">
+</p>
+
+## Why Easy Diary
+
+- **No ads, no account, no in-app purchases.** Free and open source under GPL-3.0, and your entries stay on your device.
+- **Write it your way.** Keyboard or voice, Markdown preview, a sketch pad and photos right inside the entry.
+- **Find it again later.** Calendar, timeline, highlighted search, multi-tag filters, about 300 built-in symbols and room for your own custom symbols.
+- **See the bigger picture.** Dashboard rankings for symbols and tags, a writing-streak heatmap, the diary tree, a D-Day counter and "On This Day".
+- **Back it up safely.** Back up to the app, a folder you pick, or Google Drive in the Play build — with a password it becomes an AES-256 ZIP.
+- **Make it yours.** 192 color themes, a color picker, custom TTF fonts, and a PIN or fingerprint lock when you want one.
 
 ## Download
 Download the latest APK from the [Releases](https://github.com/hanjoongcho/aaf-easydiary/releases) page or click the badges below.  
 
 <a href='https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' width="258" height="98"/></a>
 <a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>     
-
-## Privacy Policy 
-* [Easy Diary Privacy Policy](https://hanjoongcho.github.io/aaf-easydiary/Privacy)
-  
-## User Manual  
-As of 2023, user manuals are available on Notion and YouTube. These manuals are based on versions before v1.4.360.202612150, so some features may differ from the current version.
-* [Easy Diary Manual v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
-
-For the latest features and more detailed explanations, see the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**. If a guide you need is still missing from the wiki, open an [issue](https://github.com/hanjoongcho/aaf-easydiary/issues) to request it, and we'll add it to the wiki.
-
-## Documentation
-* [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
-* [FAQ](./docs/faq/faq_en.md) — short answers to the questions that come up most
-* [Build Guide](./docs/build-guide.en.md) — requirements, the four flavors, signing, and the build, test and Room schema steps
-* [Android Version History](./docs/android-version-history.en.md) — every Android release from 1.0 to 17 and how Easy Diary handles each API level
-* [ADR and Diagram Guide](./docs/adr/README.en.md) — how architecture decisions and diagrams are recorded
-
-## Star History
-[![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## Features
 
@@ -88,7 +89,7 @@ Back up the database, tags, custom symbols, schedules and attached photos to the
 
 What each backup path carries and how to restore from it is described in **[Backup and Restore](https://github.com/hanjoongcho/aaf-easydiary/wiki/Backup-and-Restore)**. The app lock, symbols and tags, and schedules are on the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**.
 
-## Previews (v1.4.360.202612150 ~ Present)
+## Previews (v1.4.360.202612150 – Present)
 ### Overview
 https://github.com/user-attachments/assets/ce00f5bf-701d-4a02-ade7-0db7234e8a10
 
@@ -110,7 +111,7 @@ https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 ### Dashboard
 https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
-## Previews (2018 ~ 2026)
+## Previews (2018 – 2026)
 
 <details markdown="1">
 <summary>Expand / Collapse</summary>
@@ -205,6 +206,22 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 </details>
 
+## Documentation
+* [Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki) — backup and restore, app lock, symbols and tags, schedules and permissions
+* [FAQ](./docs/faq/faq_en.md) — short answers to the questions that come up most
+* [Build Guide](./docs/build-guide.en.md) — requirements, the four flavors, signing, and the build, test and Room schema steps
+* [Android Version History](./docs/android-version-history.en.md) — every Android release from 1.0 to 17 and how Easy Diary handles each API level
+* [ADR and Diagram Guide](./docs/adr/README.en.md) — how architecture decisions and diagrams are recorded
+
+## User Manual
+As of 2023, user manuals are available on Notion and YouTube. These manuals are based on versions before v1.4.360.202612150, so some features may differ from the current version.
+* [Easy Diary Manual v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
+
+For the latest features and more detailed explanations, see the **[Wiki Home](https://github.com/hanjoongcho/aaf-easydiary/wiki)**. If a guide you need is still missing from the wiki, open an [issue](https://github.com/hanjoongcho/aaf-easydiary/issues) to request it, and we'll add it to the wiki.
+
+## Privacy Policy
+* [Easy Diary Privacy Policy](https://hanjoongcho.github.io/aaf-easydiary/Privacy)
+
 ## How to Build
 The FOSS flavor and the Google development flavor (`gmsDev`) build out of the box, with nothing but Android Studio. `foss` and `gmsDev` share the fifteen 2D flat vector weather symbols in `app/src/weatherCommon/res`; the Google Play flavor (`gmsProd`) and the local `lab` need the icon resources that are not in the repository.
 
@@ -243,6 +260,12 @@ Special thanks to everyone who helped translate this app. The app ships in the 1
 | --- | --- |
 | Easy Diary | [GNU General Public License v3.0][LICENSE] |
 | Third-party libraries | [Third-Party License][THIRDPARTY.md] |
+
+## Star History
+
+If Easy Diary helped you keep a few days, a star ⭐ helps someone else find it too — thank you!
+
+[![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## Other Apps by the Developer (Ad-Free & No In-App Purchases)
 

@@ -2,40 +2,41 @@
 
 # Easy Diary
 
-[![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
+[![Awesome](https://raw.githubusercontent.com/sindresorhus/awesome/main/media/badge.svg)](https://github.com/unicodeveloper/awesome-opensource-apps)
 [![Awesome Kotlin Badge](https://kotlin.link/awesome-kotlin.svg)](https://github.com/KotlinBy/awesome-kotlin)
 [![GitHub Release](https://img.shields.io/github/v/release/hanjoongcho/aaf-easydiary?label=release)](https://github.com/hanjoongcho/aaf-easydiary/releases/latest)
 [![License][licensesvg]][LICENSE]
 [![Wiki](https://img.shields.io/badge/docs-wiki-blue)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))
 
-<img src="screenshots/ic_launcher.png" >
+<img src="screenshots/ic_launcher.png" width="96" alt="Easy Diary 앱 아이콘">
 
-Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애플리케이션입니다.
+**하루하루를 소박하게, 오롯이 내 것으로.** Easy Diary는 최고의 사용자 경험을 위해 최적화된 다이어리 애플리케이션입니다. 무료에 광고 없음, GPL-3.0 오픈소스이고 2017년부터 이어 왔으며, 일기는 내 기기에 저장됩니다.
+
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/01.jpg" width="260" alt="나만의 다이어리 — Easy Diary 스플래시 화면">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/02.jpg" width="260" alt="사진 일기 카드와 태그, 빠른 실행 버튼이 보이는 Easy Diary 홈 피드">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/03.jpg" width="260" alt="사진과 태그가 함께 있는 Easy Diary 일기 상세 화면">
+</p>
+<p align="center">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/04.jpg" width="260" alt="연속 작성 잔디맵이 보이는 Easy Diary 캘린더">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/05.jpg" width="260" alt="심벌 순위와 태그 TOP 10 차트가 보이는 Easy Diary 태그 통계">
+  <img src="https://aafactory.github.io/repo_images/2026/easydiary/ko/06.jpg" width="260" alt="일기 알림과 자동 백업을 설정하는 Easy Diary 스케줄 화면">
+</p>
+
+## Easy Diary, 이런 점이 좋아요
+
+- **광고도 계정도 인앱 결제도 없어요.** GPL-3.0 오픈소스이고, 일기는 내 기기 안에 그대로 저장돼요.
+- **내 방식대로 써요.** 키보드나 음성 입력, Markdown 미리보기, 스케치패드, 일기 안 사진 첨부까지.
+- **나중에 다시 찾아봐요.** 캘린더, 타임라인, 키워드 강조 검색, 태그 다중 필터, 약 300종 기본 심벌과 직접 만드는 커스텀 심벌.
+- **한눈에 돌아봐요.** 대시보드의 심벌·태그 순위, 연속 작성 히트맵, 일기 트리, D-Day, ‘과거의 오늘’.
+- **안전하게 백업해요.** 앱 내부 저장소, 직접 고른 폴더, Google Play 빌드는 Google Drive로 백업하고, 비밀번호를 걸면 AES-256 ZIP으로 잠겨요.
+- **취향대로 꾸며요.** 192가지 컬러 테마, 색상 선택기, 커스텀 TTF 폰트, 필요할 때 PIN·지문 잠금.
 
 ## 다운로드
 [Releases](https://github.com/hanjoongcho/aaf-easydiary/releases) 페이지에서 최신 APK를 다운로드하거나 아래 배너를 클릭하세요.  
 
 <a href='https://play.google.com/store/apps/details?id=me.blog.korn123.easydiary'><img alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png' width="258" height="98"/></a>
 <a href='https://f-droid.org/en/packages/me.blog.korn123.easydiary'><img alt='Get it on F-Droid' src='screenshots/fdroid.png' height="98"/></a>     
-
-## 개인정보 처리방침 
-* [Easy Diary 개인정보 처리방침](https://hanjoongcho.github.io/aaf-easydiary/Privacy_ko)
-  
-## 사용자 매뉴얼  
-2023년 기준으로 사용자 매뉴얼은 Notion과 YouTube에서 제공됩니다. 이 매뉴얼은 v1.4.360.202612150 이전 버전을 기준으로 작성되어 일부 기능이 현재 버전과 다를 수 있습니다.
-* [Easy Diary 매뉴얼 v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
-
-최신 기능과 더 자세한 설명은 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 을 참고해 주세요. 위키에 필요한 가이드가 아직 없다면 [이슈](https://github.com/hanjoongcho/aaf-easydiary/issues)로 등록해 주세요. 위키 페이지에 추가하겠습니다.
-
-## 문서
-* [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
-* [자주 묻는 질문](./docs/faq/faq_ko.md) — 가장 자주 나오는 질문에 짧게 답한 문서
-* [빌드 가이드](./docs/build-guide.ko.md) — 준비물, 네 가지 플레이버, 서명, 빌드·테스트·Room 스키마 절차
-* [안드로이드 버전 히스토리](./docs/android-version-history.ko.md) — Android 1.0부터 17까지의 버전 표와 API 레벨별 Easy Diary 대응
-* [ADR 및 다이어그램 가이드](./docs/adr/README.ko.md) — 아키텍처 결정과 다이어그램 기록 방식
-
-## 스타 히스토리
-[![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## 주요 기능
 
@@ -88,7 +89,7 @@ PIN 번호나 지문 인식이 일기와, 폰을 든 다른 사람 사이를 갈
 
 백업마다 무엇이 담기고 어떻게 복원하는지는 **[백업 및 복원](https://github.com/hanjoongcho/aaf-easydiary/wiki/%EB%B0%B1%EC%97%85-%EB%B0%8F-%EB%B3%B5%EC%9B%90)** 문서에 자세히 정리되어 있어요. 잠금, 심벌·태그, 스케줄은 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 에서 볼 수 있어요.
 
-## 미리보기 (v1.4.360.202612150 ~ 현재)
+## 미리보기 (v1.4.360.202612150 – 현재)
 ### 개요
 https://github.com/user-attachments/assets/ce00f5bf-701d-4a02-ade7-0db7234e8a10
 
@@ -110,7 +111,7 @@ https://github.com/user-attachments/assets/6722e469-7c76-4b41-b8e5-1c8c84a3ea4f
 ### 대시보드
 https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
-## 미리보기 (2018 ~ 2026)
+## 미리보기 (2018 – 2026)
 
 <details markdown="1">
 <summary>펼치기/닫기</summary>
@@ -205,6 +206,22 @@ https://github.com/user-attachments/assets/3f3ad3a6-76ba-4d38-b2dd-c65da4ed8781
 
 </details>
 
+## 문서
+* [위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4)) — 백업 및 복원, 보안 및 잠금, 일기 심벌 및 태그, 스케줄 및 권한
+* [자주 묻는 질문](./docs/faq/faq_ko.md) — 가장 자주 나오는 질문에 짧게 답한 문서
+* [빌드 가이드](./docs/build-guide.ko.md) — 준비물, 네 가지 플레이버, 서명, 빌드·테스트·Room 스키마 절차
+* [안드로이드 버전 히스토리](./docs/android-version-history.ko.md) — Android 1.0부터 17까지의 버전 표와 API 레벨별 Easy Diary 대응
+* [ADR 및 다이어그램 가이드](./docs/adr/README.ko.md) — 아키텍처 결정과 다이어그램 기록 방식
+
+## 사용자 매뉴얼
+2023년 기준으로 사용자 매뉴얼은 Notion과 YouTube에서 제공됩니다. 이 매뉴얼은 v1.4.360.202612150 이전 버전을 기준으로 작성되어 일부 기능이 현재 버전과 다를 수 있습니다.
+* [Easy Diary 매뉴얼 v0.1](https://spiced-skirt-15c.notion.site/User-Manual-v0-1-909b1fc94f5e40ccb8e8e560911c2e52)
+
+최신 기능과 더 자세한 설명은 **[위키 홈 (한국어)](https://github.com/hanjoongcho/aaf-easydiary/wiki/Home-(%ED%95%9C%EA%B5%AD%EC%96%B4))** 을 참고해 주세요. 위키에 필요한 가이드가 아직 없다면 [이슈](https://github.com/hanjoongcho/aaf-easydiary/issues)로 등록해 주세요. 위키 페이지에 추가하겠습니다.
+
+## 개인정보 처리방침
+* [Easy Diary 개인정보 처리방침](https://hanjoongcho.github.io/aaf-easydiary/Privacy_ko)
+
 ## 빌드 방법
 FOSS 플레이버와 구글 기능 개발용 플레이버(`gmsDev`)는 안드로이드 스튜디오만 있으면 별도 설정 없이 바로 빌드됩니다. `foss`와 `gmsDev`는 `app/src/weatherCommon/res`의 2D 플랫 벡터 날씨 심벌 15종을 함께 쓰고, Google Play 플레이버(`gmsProd`)와 로컬용 `lab`은 저장소에 없는 아이콘 리소스가 필요합니다.
 
@@ -243,6 +260,12 @@ FOSS 플레이버와 구글 기능 개발용 플레이버(`gmsDev`)는 안드로
 | --- | --- |
 | Easy Diary | [GNU General Public License v3.0][LICENSE] |
 | 서드파티 라이브러리 | [서드파티 라이선스][THIRDPARTY.md] |
+
+## 스타 히스토리
+
+Easy Diary 덕분에 며칠을 남겨 봤다면, 스타 ⭐ 하나로 다른 분에게도 소개해 주세요. 고마워요!
+
+[![Star History Chart](https://api.star-history.com/svg?repos=hanjoongcho/aaf-easydiary,hanjoongcho/aaf-easyphotomap,hanjoongcho/aaf-easypassword&type=Date)](https://star-history.com/#hanjoongcho/aaf-easydiary&hanjoongcho/aaf-easyphotomap&hanjoongcho/aaf-easypassword&Date)
 
 ## 광고, 인앱 결제가 완벽하게 없는 개발자의 다른 앱 소개
 
